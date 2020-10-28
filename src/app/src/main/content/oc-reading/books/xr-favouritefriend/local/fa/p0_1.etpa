@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دوستِ محبوب ما">
+		<timing id="0" start="0" end="0.422312925170068" text="دوست" />
+		<timing id="1" start="0.445532" end="1.062312925170068" text="محبوب" />
+		<timing id="2" start="1.076099" end="1.605079365079365" text="ما" />
+	</timings>
+</xml>

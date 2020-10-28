@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="در راه بازگشت به خانه، باد تندی وزید و کلاه مرا با خود برد.">
+		<timing id="0" start="0" end="0.19736961451247165" text="در"/>
+		<timing id="1" start="0.209705" end="0.5137414965986394" text="راه"/>
+		<timing id="2" start="0.54464" end="1.1356009070294784" text="بازگشت"/>
+		<timing id="3" start="1.160997" end="1.2480725623582767" text="به"/>
+		<timing id="4" start="1.260456" end="1.7843083900226757" text="خانه"/>
+		<timing id="5" start="1.930884" end="2.2624943310657595" text="باد"/>
+		<timing id="6" start="2.290068" end="2.812517006802721" text="تندی"/>
+		<timing id="7" start="2.824435" end="3.356734693877551" text="وزید"/>
+		<timing id="8" start="3.59619" end="3.7434920634920634" text="و"/>
+		<timing id="9" start="3.750349" end="4.184671201814059" text="کلاه"/>
+		<timing id="10" start="4.198754" end="4.479274376417234" text="مرا"/>
+		<timing id="11" start="4.483628117913832" end="4.631655328798186" text="با"/>
+		<timing id="12" start="4.638911" end="5.045986394557823" text="خود"/>
+		<timing id="13" start="5.057963" end="5.680181405895691" text="برد"/>
+	</timings>
+</xml>

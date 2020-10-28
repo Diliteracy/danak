@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فرهاد یک پیراهن بنفش دارد.">
+		<timing id="0" start="0" end="0.7140136054421768" text="فرهاد" />
+		<timing id="1" start="0.870748" end="1.15156462585034" text="یک" />
+		<timing id="2" start="1.204535" end="1.8554195011337868" text="پیراهن" />
+		<timing id="3" start="1.883664" end="2.4627664399092972" text="بنفش" />
+		<timing id="4" start="2.47365" end="3.048344671201814" text="دارد" />
+	</timings>
+</xml>

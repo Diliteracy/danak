@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="سنجاب هم به فاطمه نگاه کرد. آن‌ها به هم سلام کردند.">
+		<timing id="0" start="0" end="0.645079365079365" text="سنجاب"/>
+		<timing id="1" start="0.655441" end="0.839546485260771" text="هم"/>
+		<timing id="2" start="0.867588" end="0.910657596371882" text="به"/>
+		<timing id="3" start="0.9708843537414966" end="1.519455782312925" text="فاطمه"/>
+		<timing id="4" start="1.531065" end="1.938140589569161" text="نگاه"/>
+		<timing id="5" start="1.951065" end="2.27265306122449" text="کرد"/>
+		<timing id="6" start="2.864761" end="3.2645804988662133" text="آن‌ها"/>
+		<timing id="7" start="3.283446" end="3.396643990929705" text="به"/>
+		<timing id="8" start="3.400997" end="3.6143310657596373" text="هم"/>
+		<timing id="9" start="3.632471" end="4.25578231292517" text="سلام"/>
+		<timing id="10" start="4.293514" end="5.174421768707483" text="کردند"/>
+	</timings>
+</xml>

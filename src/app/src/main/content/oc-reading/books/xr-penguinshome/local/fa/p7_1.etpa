@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم پنگوئن فکر خوبی داشت. او می‌دانست باید چه‌کار کند.">
+		<timing id="0" start="0" end="0.38893424036281177" text="خانم" />
+		<timing id="1" start="0.41637" end="1.1239909297052155" text="پنگوئن" />
+		<timing id="2" start="1.2335600907029478" end="1.5680725623582767" text="فکر" />
+		<timing id="3" start="1.602902" end="1.9170975056689343" text="خوبی" />
+		<timing id="4" start="1.946848" end="2.446848" text="داشت" />
+		<timing id="5" start="2.753015" end="2.8836281179138323" text="او" />
+		<timing id="6" start="2.895238" end="3.430748299319728" text="می‌دانست" />
+		<timing id="7" start="3.46195" end="3.7892063492063492" text="باید" />
+		<timing id="8" start="3.826213" end="4.295691609977324" text="چه‌کار" />
+		<timing id="9" start="4.318185" end="4.974875283446712" text="کند" />
+	</timings>
+</xml>

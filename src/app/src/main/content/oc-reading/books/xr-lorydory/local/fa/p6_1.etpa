@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک پسر در مدرسه کنارِ دیده‌ندیده می‌نشست. او می‌خواست که بداند دیده‌ندیده چه شکلی است.">
+		<timing id="0" start="0" end="0.24090702947845805" text="یک"/>
+		<timing id="1" start="0.278639" end="0.7786390000000001" text="پسر"/>
+		<timing id="2" start="0.910657" end="1.1370521541950114" text="در"/>
+		<timing id="3" start="1.154467" end="1.8604988662131519" text="مدرسه"/>
+		<timing id="4" start="2.018684" end="2.5795918367346937" text="کنار"/>
+		<timing id="5" start="2.589024943310658" end="3.384308390022676" text="دیده‌ندیده"/>
+		<timing id="6" start="3.43873" end="4.250702947845805" text="می‌نشست"/>
+		<timing id="7" start="5.02204" end="5.17297052154195" text="او"/>
+		<timing id="8" start="5.182403" end="5.64390022675737" text="می‌خواست"/>
+		<timing id="9" start="5.856507" end="5.965351473922903" text="که"/>
+		<timing id="10" start="5.977687" end="6.477687" text="بداند"/>
+		<timing id="11" start="6.528435" end="7.47827664399093" text="دیده‌ندیده"/>
+		<timing id="12" start="7.568979" end="7.693786848072563" text="چه"/>
+		<timing id="13" start="7.711927" end="8.170521541950114" text="شکلی"/>
+		<timing id="14" start="8.226394557823129" end="8.70312925170068" text="است"/>
+	</timings>
+</xml>

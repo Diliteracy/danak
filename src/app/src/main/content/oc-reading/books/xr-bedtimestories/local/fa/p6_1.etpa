@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادرم یک قصه‌ هم درباره‌ی فیلی به‌نام خاکستری برای‌ام می‌گوید.">
+		<timing id="0" start="0" end="0.5093877551020408" text="مادرم"/>
+		<timing id="1" start="0.751746" end="1.0231292517006803" text="یک"/>
+		<timing id="2" start="1.0499773242630386" end="1.3678004535147392" text="قصه"/>
+		<timing id="3" start="1.4207709750566893" end="1.6761904761904762" text="هم"/>
+		<timing id="4" start="1.843083" end="2.5999092970521542" text="درباره‌ی"/>
+		<timing id="5" start="2.6855328798185942" end="3.194920634920635" text="فیلی"/>
+		<timing id="6" start="3.23084" end="3.665124716553288" text="به‌نام"/>
+		<timing id="7" start="3.692698412698413" end="4.748480725623582" text="خاکستری"/>
+		<timing id="8" start="4.908843537414966" end="5.486439909297052" text="برای‌ام"/>
+		<timing id="9" start="5.502383" end="6.356462585034014" text="می‌گوید"/>
+	</timings>
+</xml>

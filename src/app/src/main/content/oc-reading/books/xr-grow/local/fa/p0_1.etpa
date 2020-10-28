@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رشد کن، رشد کن، رشد کن!">
+		<timing id="0" start="0" end="0.6675736961451247" text="رشد" />
+		<timing id="1" start="0.736507" end="1.1588208616780045" text="کن" />
+		<timing id="2" start="1.209614" end="1.7219047619047618" text="رشد" />
+		<timing id="3" start="1.772698" end="2.2087981859410433" text="کن" />
+		<timing id="4" start="2.245203" end="2.6898866213151926" text="رشد" />
+		<timing id="5" start="2.768253" end="3.5287074829931973" text="کن" />
+	</timings>
+</xml>

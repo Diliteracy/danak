@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="موش برای خوابیدن به جای گرم و خشک نیاز داشت. او به اطراف نگاه کرد.">
+		<timing id="0" start="0" end="0.38022675736961453" text="موش"/>
+		<timing id="1" start="0.410109" end="0.77859410430839" text="برای"/>
+		<timing id="2" start="0.8185034013605442" end="1.5013151927437642" text="خوابیدن"/>
+		<timing id="3" start="1.738594" end="1.8750113378684807" text="به"/>
+		<timing id="4" start="1.888798185941043" end="2.348843537414966" text="جای"/>
+		<timing id="5" start="2.368283" end="2.7769614512471654" text="گرم"/>
+		<timing id="6" start="2.789126" end="2.8669387755102043" text="و"/>
+		<timing id="7" start="2.892335" end="3.3814058956916098" text="خشک"/>
+		<timing id="8" start="3.414058" end="3.914058" text="نیاز"/>
+		<timing id="9" start="3.940861" end="4.569251700680272" text="داشت"/>
+		<timing id="10" start="5.408798" end="5.543038548752834" text="او"/>
+		<timing id="11" start="5.554621" end="5.677278911564626" text="به"/>
+		<timing id="12" start="5.691065" end="6.342675736961451" text="اطراف"/>
+		<timing id="13" start="6.404353" end="6.778775510204081" text="نگاه"/>
+		<timing id="14" start="6.862222222222222" end="7.422403628117914" text="کرد"/>
+	</timings>
+</xml>

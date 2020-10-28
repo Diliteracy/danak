@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خانه باید محکم باشد. ما نمی‌خواهیم خانه‌ی ما فرو بریزد یا خراب شود.">
+		<timing id="0" start="0" end="0.41941043083900226" text="خانه"/>
+		<timing id="1" start="0.428095" end="0.8192290249433106" text="باید"/>
+		<timing id="2" start="0.881632" end="1.5056689342403629" text="محکم"/>
+		<timing id="3" start="1.552834" end="2.215328798185941" text="باشد"/>
+		<timing id="4" start="2.700045" end="2.903219954648526" text="ما"/>
+		<timing id="5" start="2.905396825396825" end="3.6215873015873017" text="نمی‌خواهیم"/>
+		<timing id="6" start="3.85814" end="4.395102040816327" text="خانه‌ی"/>
+		<timing id="7" start="4.411169" end="4.5619954648526075" text="ما"/>
+		<timing id="8" start="4.581945" end="5.081945" text="فرو"/>
+		<timing id="9" start="5.096054421768708" end="5.709206349206349" text="بریزد"/>
+		<timing id="10" start="5.911655" end="6.0821768707483" text="یا"/>
+		<timing id="11" start="6.135873" end="6.6184126984126985" text="خراب"/>
+		<timing id="12" start="6.638004" end="7.285260770975056" text="شود"/>
+	</timings>
+</xml>

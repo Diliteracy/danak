@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نام من چیستا است. می‌خواهم بخوابم.">
+		<timing id="0" start="0" end="0.41723356009070295" text="نام"/>
+		<timing id="1" start="0.441616" end="0.785124716553288" text="من"/>
+		<timing id="2" start="0.808344" end="1.4817233560090703" text="چیستا"/>
+		<timing id="3" start="1.512199" end="2.0789115646258503" text="است"/>
+		<timing id="4" start="2.610068" end="3.110068" text="می‌خواهم"/>
+		<timing id="5" start="3.129614" end="3.914013605442177" text="بخوابم"/>
+	</timings>
+</xml>

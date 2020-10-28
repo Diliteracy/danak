@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما الان موش نمی‌تواند وارد خانه‌اش شود! ای موش طمع‌کار!">
+		<timing id="0" start="0" end="0.3969160997732426" text="اما" />
+		<timing id="1" start="0.434648" end="0.9592743764172336" text="الان" />
+		<timing id="2" start="0.999183" end="1.2524263038548753" text="موش" />
+		<timing id="3" start="1.273469" end="2.0448072562358277" text="نمی‌تواند" />
+		<timing id="4" start="2.087619" end="2.4685714285714284" text="وارد" />
+		<timing id="5" start="2.561451247165533" end="3.1281632653061227" text="خانه‌اش" />
+		<timing id="6" start="3.139047619047619" end="3.662993" text="شود" />
+		<timing id="7" start="4.025759" end="4.3834920634920636" text="ای" />
+		<timing id="8" start="4.400181" end="4.864580498866213" text="موش" />
+		<timing id="9" start="4.900923" end="5.94140589569161" text="طمع‌کار" />
+	</timings>
+</xml>

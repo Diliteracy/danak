@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من خانه‌ی خود را با طناب محکم می‌کنم.">
+		<timing id="0" start="0" end="0.22058956916099773" text="من"/>
+		<timing id="1" start="0.251815" end="0.7045804988662131" text="خانه‌ی"/>
+		<timing id="2" start="0.756825" end="1.0115192743764172" text="خود"/>
+		<timing id="3" start="1.049251" end="1.2778231292517006" text="را"/>
+		<timing id="4" start="1.554285" end="1.715374149659864" text="با"/>
+		<timing id="5" start="1.758185941043084" end="2.28281179138322" text="طناب"/>
+		<timing id="6" start="2.448253" end="3.0026303854875285" text="محکم"/>
+		<timing id="7" start="3.0243990929705213" end="3.772517006802721" text="می‌کنم"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقت آن بود که بهاره با مادرش خداحافظی کند.">
+		<timing id="0" start="0" end="0.4056235827664399" text="وقت" />
+		<timing id="1" start="0.4883446712018141" end="0.7031292517006803" text="آن" />
+		<timing id="2" start="0.724172" end="1.0862585034013605" text="بود" />
+		<timing id="3" start="1.2517" end="1.3728798185941042" text="که" />
+		<timing id="4" start="1.402213" end="1.8205895691609977" text="بهاره" />
+		<timing id="5" start="1.838229" end="2.0070748299319727" text="با" />
+		<timing id="6" start="2.020136" end="2.538956916099773" text="مادرش" />
+		<timing id="7" start="2.565804" end="3.4561451247165533" text="خداحافظی" />
+		<timing id="8" start="3.500408" end="4.051882086167801" text="کند" />
+	</timings>
+</xml>

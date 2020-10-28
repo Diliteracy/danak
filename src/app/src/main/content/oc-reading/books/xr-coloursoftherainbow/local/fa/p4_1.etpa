@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باغ ما سبز است.">
+		<timing id="0" start="0" end="0.523021" text="باغ"/>
+		<timing id="1" start="0.5246258503401361" end="0.737233560090703" text="ما"/>
+		<timing id="2" start="0.844625" end="1.491156462585034" text="سبز"/>
+		<timing id="3" start="1.5528344671201815" end="2.0542403628117913" text="است"/>
+	</timings>
+</xml>

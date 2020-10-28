@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="«آخر ما به این‌جا رسیدیم. این یک رستوران است.»">
+		<timing id="0" start="0" end="0.3352380952380952" text="آخر"/>
+		<timing id="1" start="0.348299" end="0.5376870748299319" text="ما"/>
+		<timing id="2" start="0.549297" end="0.6044444444444445" text="به"/>
+		<timing id="3" start="0.62331" end="0.966530612244898" text="این‌جا"/>
+		<timing id="4" start="0.9708843537414966" end="1.6253968253968254" text="رسیدیم"/>
+		<timing id="5" start="2.182823" end="2.3234467120181406" text="این"/>
+		<timing id="6" start="2.333605" end="2.528798185941043" text="یک"/>
+		<timing id="7" start="2.539108" end="3.191292517006803" text="رستوران"/>
+		<timing id="8" start="3.2166893424036282" end="3.780498866213152" text="است"/>
+	</timings>
+</xml>

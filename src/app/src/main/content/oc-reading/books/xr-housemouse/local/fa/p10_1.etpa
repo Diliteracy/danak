@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک قفسه‌ی کتاب در خانه است که بالا و خشک است. امشب جایِ خواب موش گرم و دنج است.">
+		<timing id="0" start="0" end="0.21913832199546485" text="یک"/>
+		<timing id="1" start="0.3091156462585034" end="0.8823582766439909" text="قفسه‌ی"/>
+		<timing id="2" start="0.896244" end="1.3968253968253967" text="کتاب"/>
+		<timing id="3" start="1.6994104308390023" end="1.8372789115646257" text="در"/>
+		<timing id="4" start="1.865578" end="2.242902494331066" text="خانه"/>
+		<timing id="5" start="2.265122" end="2.7065759637188207" text="است"/>
+		<timing id="6" start="3.086802" end="3.2029024943310658" text="که"/>
+		<timing id="7" start="3.2420861678004536" end="3.7231746031746034" text="بالا"/>
+		<timing id="8" start="3.762358276643991" end="3.879909297052154" text="و"/>
+		<timing id="9" start="3.934331065759637" end="4.32108843537415" text="خشک"/>
+		<timing id="10" start="4.3740589569161" end="4.851519274376417" text="است"/>
+		<timing id="11" start="5.516916" end="6.076371882086168" text="امشب"/>
+		<timing id="12" start="6.321632" end="6.778049886621315" text="جای"/>
+		<timing id="13" start="6.817233" end="7.247528344671202" text="خواب"/>
+		<timing id="14" start="7.259138321995465" end="7.779455" text="موش"/>
+		<timing id="15" start="7.951383" end="8.431746031746032" text="گرم"/>
+		<timing id="16" start="8.449886" end="8.64" text="و"/>
+		<timing id="17" start="8.675555" end="9.054331065759637" text="دنج"/>
+		<timing id="18" start="9.180589569160997" end="9.652244897959184" text="است"/>
+	</timings>
+</xml>

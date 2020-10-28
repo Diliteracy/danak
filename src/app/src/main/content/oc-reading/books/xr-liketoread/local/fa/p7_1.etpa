@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدر و پدربزرگ‌ام سرشان شلوغ است.">
+		<timing id="0" start="0" end="0.2808163265306122" text="پدر"/>
+		<timing id="1" start="0.32290249433106577" end="0.4056235827664399" text="و"/>
+		<timing id="2" start="0.42293" end="1.32281179138322" text="پدربزرگ‌ام"/>
+		<timing id="3" start="1.3997278911564626" end="1.8648526077097505" text="سرشان"/>
+		<timing id="4" start="1.9439455782312924" end="2.3256235827664398" text="شلوغ"/>
+		<timing id="5" start="2.349569" end="2.874920634920635" text="است"/>
+	</timings>
+</xml>

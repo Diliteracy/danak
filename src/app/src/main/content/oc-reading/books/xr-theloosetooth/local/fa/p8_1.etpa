@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک، دو، سه، پونه زغال را به رویِ بام پرتاب می‌کند و یک آرزو می‌کند.">
+		<timing id="0" start="0" end="0.6849886621315193" text="یک" />
+		<timing id="1" start="1.014421" end="1.6087074829931973" text="دو" />
+		<timing id="2" start="1.690702" end="2.357551020408163" text="سه" />
+		<timing id="3" start="2.697142" end="3.053424036281179" text="پونه" />
+		<timing id="4" start="3.078496" end="3.607074829931973" text="زغال" />
+		<timing id="5" start="3.631679" end="3.8653968253968256" text="را" />
+		<timing id="6" start="3.884988" end="3.969886621315193" text="به" />
+		<timing id="7" start="3.983673469387755" end="4.309478458049886" text="روی" />
+		<timing id="8" start="4.334149" end="4.742675736961451" text="بام" />
+		<timing id="9" start="4.775328" end="5.462494331065759" text="پرتاب" />
+		<timing id="10" start="5.478458" end="6.127165532879818" text="می‌کند" />
+		<timing id="11" start="6.2940589569161" end="6.46312925170068" text="و" />
+		<timing id="12" start="6.475464" end="6.794739229024943" text="یک" />
+		<timing id="13" start="6.839002" end="7.354920634920635" text="آرزو" />
+		<timing id="14" start="7.366530612244898" end="8.052244897959184" text="می‌کند" />
+	</timings>
+</xml>

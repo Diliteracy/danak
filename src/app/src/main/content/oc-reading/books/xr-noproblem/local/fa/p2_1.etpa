@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آرزو با عصای زیر بغل راه می‌رود.">
+		<timing id="0" start="0" end="0.5333333333333333" text="آرزو" />
+		<timing id="1" start="0.6414512471655329" end="0.7902040816326531" text="با" />
+		<timing id="2" start="0.810521" end="1.2553287981859411" text="عصای" />
+		<timing id="3" start="1.287472" end="1.6007256235827665" text="زیر" />
+		<timing id="4" start="1.620317" end="1.9787755102040816" text="بغل" />
+		<timing id="5" start="1.990385" end="2.307482993197279" text="راه" />
+		<timing id="6" start="2.321269" end="3.080997732426304" text="می‌رود" />
+	</timings>
+</xml>

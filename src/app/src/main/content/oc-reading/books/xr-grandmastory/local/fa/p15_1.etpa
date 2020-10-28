@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما ناگهان، صدای بلندی را از جنگل شنیدند. نغمه گفت: نه! دیو دارد گریه می‌کند!»">
+		<timing id="0" start="0" end="0.49560090702947845" text="اما" />
+		<timing id="1" start="0.53043" end="1.383764172335601" text="ناگهان" />
+		<timing id="2" start="1.487528" end="2.242902494331066" text="صدای" />
+		<timing id="3" start="2.257414" end="2.7798639455782315" text="بلندی" />
+		<timing id="4" start="2.851700680272109" end="2.9670748299319727" text="را" />
+		<timing id="5" start="2.982312" end="3.1216326530612246" text="از" />
+		<timing id="6" start="3.141224" end="3.569342403628118" text="جنگل" />
+		<timing id="7" start="3.6165079365079364" end="4.440816326530612" text="شنیدند" />
+		<timing id="8" start="4.758639" end="5.101859410430839" text="نغمه" />
+		<timing id="9" start="5.125079" end="5.4327437641723355" text="گفت" />
+		<timing id="10" start="5.628662" end="6.128662" text="نه" />
+		<timing id="11" start="6.251972789115646" end="6.4812698412698415" text="دیو" />
+		<timing id="12" start="6.514648" end="6.894875283446712" text="دارد" />
+		<timing id="13" start="6.938412" end="7.370884353741497" text="گریه" />
+		<timing id="14" start="7.418049" end="8.243083900226758" text="می‌کند" />
+	</timings>
+</xml>

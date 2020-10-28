@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «نه! الان روی خانم گل‌بو افتاده است.»">
+		<timing id="0" start="0" end="0.5652607709750567" text="خورشید" />
+		<timing id="1" start="0.5986394557823129" end="1.2531519274376417" text="می‌گوید" />
+		<timing id="2" start="2.093424" end="2.911201814058957" text="نه" />
+		<timing id="3" start="3.069387" end="3.4082539682539683" text="الان" />
+		<timing id="4" start="3.42712" end="3.5983673469387756" text="روی" />
+		<timing id="5" start="3.635374" end="4.058412698412698" text="خانم" />
+		<timing id="6" start="4.10195" end="4.60195" text="گل‌بو" />
+		<timing id="7" start="4.620045" end="5.090975056689342" text="افتاده" />
+		<timing id="8" start="5.127981" end="5.781043083900227" text="است" />
+	</timings>
+</xml>

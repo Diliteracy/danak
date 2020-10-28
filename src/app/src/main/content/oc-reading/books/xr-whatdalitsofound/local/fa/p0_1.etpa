@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چیزی که دانا پیدا کرد">
+		<timing id="0" start="0" end="0.5086621315192744" text="چیزی" />
+		<timing id="1" start="0.525351" end="0.6472562358276645" text="که" />
+		<timing id="2" start="0.684263" end="1.0224036281179139" text="دانا" />
+		<timing id="3" start="1.049251" end="1.383764172335601" text="پیدا" />
+		<timing id="4" start="1.403123" end="2.089795918367347" text="کرد" />
+	</timings>
+</xml>

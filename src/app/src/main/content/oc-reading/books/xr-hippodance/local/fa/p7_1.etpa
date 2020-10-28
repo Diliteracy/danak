@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هیچ‌کس نمی‌خواهد اسب آبی در اطراف‌اش باشد. اشک‌های اسب آبی روی صورت‌اش سرازیر می‌شود.">
+		<timing id="0" start="0" end="0.4360997732426304" text="هیچ‌کس"/>
+		<timing id="1" start="0.5050340136054422" end="1.2727437641723356" text="نمی‌خواهد"/>
+		<timing id="2" start="1.386666" end="1.7284353741496599" text="اسب"/>
+		<timing id="3" start="1.742222" end="2.242222" text="آبی"/>
+		<timing id="4" start="2.469297" end="2.682630385487528" text="در"/>
+		<timing id="5" start="2.704399" end="3.4597732426303853" text="اطراف‌اش"/>
+		<timing id="6" start="3.495328" end="4.03374149659864" text="باشد"/>
+		<timing id="7" start="5.357341" end="5.9878458049886625" text="اشک‌های"/>
+		<timing id="8" start="6.00526" end="6.402176870748299" text="اسب"/>
+		<timing id="9" start="6.44281179138322" end="6.836825396825397" text="آبی"/>
+		<timing id="10" start="7.107482" end="7.375238095238095" text="روی"/>
+		<timing id="11" start="7.462312925170068" end="8.238004535147393" text="صورت‌اش"/>
+		<timing id="12" start="8.447709" end="9.221224489795919" text="سرازیر"/>
+		<timing id="13" start="9.264761" end="10.141315192743765" text="می‌شود"/>
+	</timings>
+</xml>

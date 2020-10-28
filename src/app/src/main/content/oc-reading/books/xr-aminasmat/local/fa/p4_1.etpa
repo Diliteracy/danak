@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در بالای تپه، آمنه روی حصیر خود احساس امنیت می‌کرد. هیچ مار یا عقرب و یا حشره‌ای به او نزدیک نمی‌شد.">
+		<timing id="0" start="0" end="0.23002267573696145" text="در" />
+		<timing id="1" start="0.259416" end="0.6530612244897959" text="بالای" />
+		<timing id="2" start="0.66975" end="1.2023582766439909" text="تپه" />
+		<timing id="3" start="1.521632" end="1.9838548752834466" text="آمنه" />
+		<timing id="4" start="2.00994" end="2.2378231292517006" text="روی" />
+		<timing id="5" start="2.258866" end="2.653605442176871" text="حصیر" />
+		<timing id="6" start="2.684081" end="3.184081" text="خود" />
+		<timing id="7" start="3.277641" end="3.8291156462585034" text="احساس" />
+		<timing id="8" start="3.9038548752834465" end="4.6715646258503405" text="امنیت" />
+		<timing id="9" start="4.680719" end="5.180719" text="می‌کرد" />
+		<timing id="10" start="5.804988" end="6.069115646258504" text="هیچ" />
+		<timing id="11" start="6.102494" end="6.439183673469388" text="مار" />
+		<timing id="12" start="6.463426" end="6.698231292517007" text="یا" />
+		<timing id="13" start="6.716778" end="7.258412698412698" text="عقرب" />
+		<timing id="14" start="7.278004" end="7.3658049886621315" text="و" />
+		<timing id="15" start="7.38249433106576" end="7.560997732426304" text="یا" />
+		<timing id="16" start="7.586394" end="8.239455782312925" text="حشره‌ای" />
+		<timing id="17" start="8.251065759637187" end="8.35482993197279" text="به" />
+		<timing id="18" start="8.364262" end="8.47891156462585" text="او" />
+		<timing id="19" start="8.499954" end="9.049977324263038" text="نزدیک" />
+		<timing id="20" start="9.108752" end="9.890249433106575" text="نمی‌شد" />
+	</timings>
+</xml>

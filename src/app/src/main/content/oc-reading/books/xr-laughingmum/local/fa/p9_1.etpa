@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بچه گوزن و مامان‌اش می‌خندند و می‌خندند.">
+		<timing id="0" start="0" end="0.3599092970521542" text="بچه"/>
+		<timing id="1" start="0.38458049886621315" end="0.8707482993197279" text="گوزن"/>
+		<timing id="2" start="1.124716553287982" end="1.2705668934240364" text="و"/>
+		<timing id="3" start="1.294512" end="1.9969160997732427" text="مامان‌اش"/>
+		<timing id="4" start="2.23492" end="3.1354195011337866" text="می‌خندند"/>
+		<timing id="5" start="3.2065306122448978" end="3.4147845804988664" text="و"/>
+		<timing id="6" start="3.429297" end="4.530068027210884" text="می‌خندند"/>
+	</timings>
+</xml>

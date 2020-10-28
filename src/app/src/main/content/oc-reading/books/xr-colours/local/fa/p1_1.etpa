@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدر رنگِ سیاه را دوست دارد. او یک شلوار سیاه رنگ دارد.">
+		<timing id="0" start="0" end="0.523021" text="پدر"/>
+		<timing id="1" start="0.66975" end="1.034013605442177" text="رنگ"/>
+		<timing id="2" start="1.136326530612245" end="1.5056689342403629" text="سیاه"/>
+		<timing id="3" start="1.525986" end="1.7785034013605443" text="را"/>
+		<timing id="4" start="1.801801" end="2.2291156462585033" text="دوست"/>
+		<timing id="5" start="2.271201" end="2.851700680272109" text="دارد"/>
+		<timing id="6" start="3.24136" end="3.315374149659864" text="او"/>
+		<timing id="7" start="3.374875283446712" end="3.6165079365079364" text="یک"/>
+		<timing id="8" start="3.6230385487528345" end="4.20281179138322" text="شلوار"/>
+		<timing id="9" start="4.269569160997732" end="4.7404988662131515" text="سیاه"/>
+		<timing id="10" start="4.751383" end="5.129433106575964" text="رنگ"/>
+		<timing id="11" start="5.137785" end="5.8659410430839" text="دارد"/>
+	</timings>
+</xml>

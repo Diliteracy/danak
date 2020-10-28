@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="الان، زمان برگشت به خانه است.">
+		<timing id="0" start="0" end="0.3287074829931973" text="الان"/>
+		<timing id="1" start="0.40199546485260773" end="0.7771428571428571" text="زمان"/>
+		<timing id="2" start="0.9200907029478458" end="1.5296145124716554" text="برگشت"/>
+		<timing id="3" start="1.541096" end="1.6137868480725623" text="به"/>
+		<timing id="4" start="1.6616780045351474" end="2.046984126984127" text="خانه"/>
+		<timing id="5" start="2.1529251700680274" end="2.6797278911564626" text="است"/>
+	</timings>
+</xml>

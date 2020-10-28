@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوراب کوچولو از دور، چند تیله می‌بیند.">
+		<timing id="0" start="0.0021768707482993197" end="0.2677551020408163" text="جوراب"/>
+		<timing id="1" start="0.338140589569161" end="0.8039909297052155" text="کوچولو"/>
+		<timing id="2" start="1.147936507936508" end="1.3445804988662131" text="از"/>
+		<timing id="3" start="1.4360090702947845" end="1.708843537414966" text="دور"/>
+		<timing id="4" start="1.731139" end="2.147845804988662" text="چند"/>
+		<timing id="5" start="2.1754195011337867" end="2.618049886621315" text="تیله"/>
+		<timing id="6" start="2.636916" end="3.4002721088435375" text="می‌بیند"/>
+	</timings>
+</xml>

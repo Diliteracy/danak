@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او گفت: «دانه‌ی جادویی! رشد کن! رشد کن! رشد کن!»">
+		<timing id="0" start="0" end="0.2089795918367347" text="او" />
+		<timing id="1" start="0.23365" end="0.73365" text="گفت" />
+		<timing id="2" start="1.097142" end="1.6638548752834468" text="دانه‌ی" />
+		<timing id="3" start="1.6957823129251701" end="2.4025396825396825" text="جادویی" />
+		<timing id="4" start="2.649977" end="3.1963718820861677" text="رشد" />
+		<timing id="5" start="3.286349" end="3.726077097505669" text="کن" />
+		<timing id="6" start="3.792834" end="4.398004535147392" text="رشد" />
+		<timing id="7" start="4.444444" end="4.868208616780046" text="کن" />
+		<timing id="8" start="4.900136" end="5.410975056689343" text="رشد" />
+		<timing id="9" start="5.455963" end="6.332517006802721" text="کن" />
+	</timings>
+</xml>

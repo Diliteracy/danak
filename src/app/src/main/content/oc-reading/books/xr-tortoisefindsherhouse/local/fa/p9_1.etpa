@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آسمان تاریک شد. لاک‌پشت با گریه گفت: «خانه‌ی من کجاست؟»">
+		<timing id="0" start="0" end="0.49342403628117915" text="آسمان" />
+		<timing id="1" start="0.544943" end="0.8932426303854876" text="تاریک" />
+		<timing id="2" start="0.909931" end="1.1704308390022675" text="شد" />
+		<timing id="3" start="1.419319" end="1.9649886621315193" text="لاک‌پشت" />
+		<timing id="4" start="1.9736961451247166" end="2.1340589569160997" text="با" />
+		<timing id="5" start="2.15365" end="2.453333333333333" text="گریه" />
+		<timing id="6" start="2.457687" end="2.882902494331066" text="گفت" />
+		<timing id="7" start="3.263129" end="3.763809523809524" text="خانه‌ی" />
+		<timing id="8" start="3.7667120181405895" end="3.994557823129252" text="من" />
+		<timing id="9" start="4.018503" end="4.727437641723356" text="کجاست" />
+	</timings>
+</xml>

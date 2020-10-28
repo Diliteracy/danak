@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌داند که بالگرد چه‌طور پرواز می‌کند.">
+		<timing id="0" start="0" end="0.13424036281179139" text="او" />
+		<timing id="1" start="0.143673" end="0.5928344671201814" text="می‌داند" />
+		<timing id="2" start="0.619884" end="0.8039909297052155" text="که" />
+		<timing id="3" start="0.816326" end="1.4534240362811792" text="بالگرد" />
+		<timing id="4" start="1.475918" end="1.9243537414965985" text="چه‌طور" />
+		<timing id="5" start="1.949923" end="2.5106575963718822" text="پرواز" />
+		<timing id="6" start="2.516866" end="3.266031746031746" text="می‌کند" />
+	</timings>
+</xml>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شما باید خانه‌ی مرا ببینی. لطفاً زودتر بیایید.">
+		<timing id="0" start="0" end="0.3185487528344671" text="شما"/>
+		<timing id="1" start="0.330674" end="0.6552380952380953" text="باید"/>
+		<timing id="2" start="0.679909" end="1.1697052154195011" text="خانه‌ی"/>
+		<timing id="3" start="1.186068" end="1.5005895691609978" text="مرا"/>
+		<timing id="4" start="1.51873" end="2.1434920634920633" text="ببینی"/>
+		<timing id="5" start="2.631836" end="3.005532879818594" text="لطفا"/>
+		<timing id="6" start="3.022353" end="3.563537414965986" text="زودتر"/>
+		<timing id="7" start="3.574421768707483" end="4.210793650793651" text="بیایید"/>
+	</timings>
+</xml>

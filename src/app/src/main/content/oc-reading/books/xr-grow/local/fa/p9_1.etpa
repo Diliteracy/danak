@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بعد از یک ماه، گیاهان رشد کردند.">
+		<timing id="0" start="0" end="0.27936507936507937" text="بعد" />
+		<timing id="1" start="0.2946031746031746" end="0.5253514739229025" text="از" />
+		<timing id="2" start="0.554376" end="0.7749659863945578" text="یک" />
+		<timing id="3" start="0.793832" end="1.293832" text="ماه" />
+		<timing id="4" start="1.3714285714285714" end="1.979501133786848" text="گیاهان" />
+		<timing id="5" start="2.004172" end="2.4235827664399094" text="رشد" />
+		<timing id="6" start="2.454058" end="3.409705215419501" text="کردند" />
+	</timings>
+</xml>

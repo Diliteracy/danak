@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گاهی اوقات هومان ادای پرستارها را درمی‌آورد. اما پدرش می‌گوید فوتبال خیلی بهتر است.">
+		<timing id="0" start="0" end="0.27718820861678006" text="گاهی" />
+		<timing id="1" start="0.33160997732426306" end="0.7974603174603174" text="اوقات" />
+		<timing id="2" start="1.007165" end="1.507165" text="هومان" />
+		<timing id="3" start="1.551383" end="2.0331972789115644" text="ادای" />
+		<timing id="4" start="2.054965" end="2.8168707482993196" text="پرستارها" />
+		<timing id="5" start="2.860408" end="3.026575963718821" text="را" />
+		<timing id="6" start="3.045502" end="3.934331065759637" text="درمی‌آورد" />
+		<timing id="7" start="4.292789" end="4.578684807256236" text="اما" />
+		<timing id="8" start="4.599002" end="4.992290249433107" text="پدرش" />
+		<timing id="9" start="5.01551" end="5.561904761904762" text="می‌گوید" />
+		<timing id="10" start="5.775238" end="6.349931972789116" text="فوتبال" />
+		<timing id="11" start="6.368719" end="6.67936507936508" text="خیلی" />
+		<timing id="12" start="6.697434" end="7.030566893424036" text="بهتر" />
+		<timing id="13" start="7.065396" end="7.565396" text="است" />
+	</timings>
+</xml>

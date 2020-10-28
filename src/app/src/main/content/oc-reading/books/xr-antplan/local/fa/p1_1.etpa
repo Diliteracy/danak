@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مورچه کوچولو دوست دارد کتاب بخواند. دیگران مورچه کوچولو را دست می‌اندازند.">
+		<timing id="0" start="0" end="0.30839002267573695" text="مورچه"/>
+		<timing id="1" start="0.321934" end="0.8219339999999999" text="کوچولو"/>
+		<timing id="2" start="1.045623" end="1.4273015873015873" text="دوست"/>
+		<timing id="3" start="1.455886" end="1.7893877551020407" text="دارد"/>
+		<timing id="4" start="1.8481632653061224" end="2.278458049886621" text="کتاب"/>
+		<timing id="5" start="2.314976" end="2.8524263038548754" text="بخواند"/>
+		<timing id="6" start="4.085986" end="4.577959183673469" text="دیگران"/>
+		<timing id="7" start="4.789841" end="5.174421768707483" text="مورچه"/>
+		<timing id="8" start="5.198414" end="5.580045351473923" text="کوچولو"/>
+		<timing id="9" start="5.592954" end="5.818775510204081" text="را"/>
+		<timing id="10" start="5.82813" end="6.222222222222222" text="دست"/>
+		<timing id="11" start="6.278095238095238" end="7.285986394557823" text="می‌اندازند"/>
+	</timings>
+</xml>

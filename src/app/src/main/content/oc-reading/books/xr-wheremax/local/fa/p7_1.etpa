@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پریا می‌تواند تیزپا را ببیند.">
+		<timing id="0" start="0" end="0.45351473922902497" text="پریا" />
+		<timing id="1" start="0.483265" end="1.1428571428571428" text="می‌تواند" />
+		<timing id="2" start="1.171156" end="1.5281632653061223" text="تیزپا" />
+		<timing id="3" start="1.557913" end="1.7473015873015874" text="را" />
+		<timing id="4" start="1.782857142857143" end="2.6630385487528345" text="ببیند" />
+	</timings>
+</xml>

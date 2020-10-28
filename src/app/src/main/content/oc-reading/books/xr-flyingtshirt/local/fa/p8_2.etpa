@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا می‌گوید: «نه! هرگز دست ما به آن نمی‌رسد.»">
+		<timing id="0" start="0" end="0.3417687074829932" text="دانا" />
+		<timing id="1" start="0.370808" end="0.9019501133786848" text="می‌گوید" />
+		<timing id="2" start="1.335147" end="2.1667120181405894" text="نه" />
+		<timing id="3" start="2.197913" end="2.8023582766439907" text="هرگز" />
+		<timing id="4" start="2.845895" end="3.1963718820861677" text="دست" />
+		<timing id="5" start="3.240634" end="3.407528344671202" text="ما" />
+		<timing id="6" start="3.448163" end="3.551201814058957" text="به" />
+		<timing id="7" start="3.562086" end="3.7340589569161" text="آن" />
+		<timing id="8" start="3.75873" end="4.844988662131519" text="نمی‌رسد" />
+	</timings>
+</xml>

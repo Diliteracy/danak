@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک موسیقی‌دان بشوم و در یک گروهِ موسیقی بنوازم.">
+		<timing id="0" start="0" end="0.265578231292517" text="من" />
+		<timing id="1" start="0.288798" end="0.6770068027210885" text="می‌خواهم" />
+		<timing id="2" start="0.694421" end="0.9919274376417233" text="وقتی" />
+		<timing id="3" start="1.035463" end="1.3960997732426303" text="بزرگ" />
+		<timing id="4" start="1.429478" end="1.7988208616780046" text="شدم" />
+		<timing id="5" start="2.006349" end="2.2675736961451247" text="یک" />
+		<timing id="6" start="2.294421" end="3.388662131519274" text="موسیقی‌دان" />
+		<timing id="7" start="3.425668" end="3.9742403628117913" text="بشوم" />
+		<timing id="8" start="4.197732" end="4.328344671201814" text="و" />
+		<timing id="9" start="4.342606" end="4.498140589569161" text="در" />
+		<timing id="10" start="4.518714" end="4.805804988662132" text="یک" />
+		<timing id="11" start="4.842086" end="5.219410430839003" text="گروه" />
+		<timing id="12" start="5.239002" end="5.839818594104308" text="موسیقی" />
+		<timing id="13" start="5.855426" end="7.289614512471656" text="بنوازم" />
+	</timings>
+</xml>

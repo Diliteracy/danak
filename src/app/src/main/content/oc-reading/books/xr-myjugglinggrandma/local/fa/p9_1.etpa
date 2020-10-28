@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ شب و روز تردستی می‌کرد. حتی زمانی که ماه در آسمان بود.">
+		<timing id="0" start="0" end="0.844625850340136" text="مادربزرگ" />
+		<timing id="1" start="1.010068" end="1.2792743764172336" text="شب" />
+		<timing id="2" start="1.295963" end="1.42875283446712" text="و" />
+		<timing id="3" start="1.4352834467120181" end="1.6682086167800454" text="روز" />
+		<timing id="4" start="1.684758" end="2.3481179138321995" text="تردستی" />
+		<timing id="5" start="2.359002" end="2.859002" text="می‌کرد" />
+		<timing id="6" start="3.21814" end="3.5359637188208617" text="حتی" />
+		<timing id="7" start="3.550476" end="3.9873015873015873" text="زمانی" />
+		<timing id="8" start="3.998911" end="4.219501133786848" text="که" />
+		<timing id="9" start="4.220952380952381" end="4.442993197278912" text="ماه" />
+		<timing id="10" start="4.464761" end="4.633106575963719" text="در" />
+		<timing id="11" start="4.636009070294785" end="5.053242630385488" text="آسمان" />
+		<timing id="12" start="5.075011337868481" end="5.664943310657597" text="بود" />
+	</timings>
+</xml>

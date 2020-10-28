@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم این گربه را هم نگه دارم. بیچاره دِلیر!">
+		<timing id="0" start="0" end="0.26049886621315194" text="من" />
+		<timing id="1" start="0.279365" end="0.7147392290249434" text="می‌خواهم" />
+		<timing id="2" start="0.76916" end="0.9614512471655329" text="این" />
+		<timing id="3" start="0.990476" end="1.3141043083900226" text="گربه" />
+		<timing id="4" start="1.328616" end="1.4773696145124717" text="را" />
+		<timing id="5" start="1.50204" end="1.7226303854875284" text="هم" />
+		<timing id="6" start="1.7342403628117913" end="2.094875283446712" text="نگه" />
+		<timing id="7" start="2.110668" end="2.610668" text="دارم" />
+		<timing id="8" start="3.0897052154195013" end="3.6520634920634922" text="بیچاره" />
+		<timing id="9" start="3.665124" end="4.399455782312925" text="دلیر" />
+	</timings>
+</xml>

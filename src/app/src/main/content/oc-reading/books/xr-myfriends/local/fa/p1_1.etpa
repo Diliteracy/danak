@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نامِ من امیر است.">
+		<timing id="0" start="0.0029024943310657597" end="0.2764625850340136" text="نام"/>
+		<timing id="1" start="0.3838548752834467" end="0.6443537414965986" text="من"/>
+		<timing id="2" start="0.8083446712018141" end="1.1733333333333333" text="امیر"/>
+		<timing id="3" start="1.2458956916099773" end="1.751655328798186" text="است"/>
+	</timings>
+</xml>

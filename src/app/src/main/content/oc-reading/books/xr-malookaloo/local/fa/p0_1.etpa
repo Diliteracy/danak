@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شاهو و پشمالو">
+		<timing id="0" start="0" end="0.5761451247165533" text="شاهو"/>
+		<timing id="1" start="0.5834013605442177" end="0.7161904761904762" text="و"/>
+		<timing id="2" start="0.728053" end="1.6653061224489796" text="پشمالو"/>
+	</timings>
+</xml>

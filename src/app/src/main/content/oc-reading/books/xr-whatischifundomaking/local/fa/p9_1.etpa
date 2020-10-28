@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید طناب‌ها را از سوراخ‌ها رد می‌کند و انتهای آن‌ها را گره می‌زند.">
+		<timing id="0" start="0" end="0.5558276643990929" text="خورشید" />
+		<timing id="1" start="0.765532" end="1.3554648526077098" text="طناب‌ها" />
+		<timing id="2" start="1.380861678004535" end="1.496235827664399" text="را" />
+		<timing id="3" start="1.506394" end="1.6928798185941043" text="از" />
+		<timing id="4" start="1.708117" end="2.268299319727891" text="سوراخ‌ها" />
+		<timing id="5" start="2.312562358276644" end="2.6608616780045353" text="رد" />
+		<timing id="6" start="2.683356" end="3.3226303854875283" text="می‌کند" />
+		<timing id="7" start="3.460498" end="3.5954648526077095" text="و" />
+		<timing id="8" start="3.601995" end="4.170884353741497" text="انتهای" />
+		<timing id="9" start="4.1984580498866215" end="4.528616780045351" text="آن‌ها" />
+		<timing id="10" start="4.5416780045351475" end="4.7194557823129255" text="را" />
+		<timing id="11" start="4.747029" end="5.116371882086168" text="گره" />
+		<timing id="12" start="5.141043" end="5.8100680272108844" text="می‌زند" />
+	</timings>
+</xml>

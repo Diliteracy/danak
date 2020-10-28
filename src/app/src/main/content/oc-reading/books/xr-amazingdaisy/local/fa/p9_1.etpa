@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او تلاش کرد و تلاش کرد و توانست هر روز کمی بالاتر بپرد.">
+		<timing id="0" start="0" end="0.1676190476190476" text="او" />
+		<timing id="1" start="0.18648526077097505" end="0.7495691609977324" text="تلاش" />
+		<timing id="2" start="0.76263" end="1.0107936507936508" text="کرد" />
+		<timing id="3" start="1.02458" end="1.1319727891156464" text="و" />
+		<timing id="4" start="1.156525" end="1.5941950113378685" text="تلاش" />
+		<timing id="5" start="1.602176" end="1.8909750566893424" text="کرد" />
+		<timing id="6" start="2.106485" end="2.2675736961451247" text="و" />
+		<timing id="7" start="2.280634" end="3.0077097505668933" text="توانست" />
+		<timing id="8" start="3.035283" end="3.4082539682539683" text="هر" />
+		<timing id="9" start="3.422766" end="3.7456689342403626" text="روز" />
+		<timing id="10" start="3.762358" end="4.175963718820862" text="کمی" />
+		<timing id="11" start="4.191926" end="4.807256235827665" text="بالاتر" />
+		<timing id="12" start="4.818866" end="5.581496598639456" text="بپرد" />
+	</timings>
+</xml>

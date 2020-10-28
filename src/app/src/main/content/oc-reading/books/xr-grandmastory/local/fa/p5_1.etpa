@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دیو گفت: با من بیا دختر کوچولو! او نغمه را ربود و به جنگل فرار کرد.">
+		<timing id="0" start="0" end="0.5318820861678004" text="دیو" />
+		<timing id="1" start="0.601541" end="1.124716553287982" text="گفت" />
+		<timing id="2" start="1.748752" end="2.0252154195011336" text="با" />
+		<timing id="3" start="2.0426303854875285" end="2.340861678004535" text="من" />
+		<timing id="4" start="2.364807" end="2.7109297052154195" text="بیا" />
+		<timing id="5" start="2.734875" end="3.2399092970521544" text="دختر" />
+		<timing id="6" start="3.250068" end="4.08671201814059" text="کوچولو" />
+		<timing id="7" start="4.541678" end="4.711473922902495" text="او" />
+		<timing id="8" start="4.744852" end="5.159183673469387" text="نغمه" />
+		<timing id="9" start="5.18458" end="5.40734693877551" text="را" />
+		<timing id="10" start="5.422585" end="5.970430839002268" text="ربود" />
+		<timing id="11" start="6.230204" end="6.3448526077097505" text="و" />
+		<timing id="12" start="6.367346" end="6.486349206349207" text="به" />
+		<timing id="13" start="6.505941" end="7.112562358276644" text="جنگل" />
+		<timing id="14" start="7.127074" end="7.706122448979592" text="فرار" />
+		<timing id="15" start="7.731519" end="8.311292517006803" text="کرد" />
+	</timings>
+</xml>

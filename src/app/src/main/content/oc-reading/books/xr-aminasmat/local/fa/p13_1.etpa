@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر آمنه به او غذای خوش‌مزه‌ای داد. آمنه روی حصیر‌ش نشست و آن را خورد. او به یاد پرنده‌ی کوچک افتاد. او با خود گفت: «سپاس پرنده‌ی کوچک!»">
+		<timing id="0" start="0" end="0.4491609977324263" text="مادر" />
+		<timing id="1" start="0.470712" end="0.9404081632653061" text="آمنه" />
+		<timing id="2" start="0.952743" end="1.09859410430839" text="به" />
+		<timing id="3" start="1.113106" end="1.4302040816326531" text="او" />
+		<timing id="4" start="1.527437" end="1.9424943310657596" text="غذای" />
+		<timing id="5" start="1.978049" end="2.816145124716553" text="خوش‌مزه‌ای" />
+		<timing id="6" start="2.839365" end="3.339365" text="داد" />
+		<timing id="7" start="3.831292" end="4.269569160997732" text="آمنه" />
+		<timing id="8" start="4.286258" end="4.4937868480725625" text="روی" />
+		<timing id="9" start="4.532244" end="5.204172335600907" text="حصیر‌ش" />
+		<timing id="10" start="5.223289" end="5.723289" text="نشست" />
+		<timing id="11" start="6.128616" end="6.247619047619048" text="و" />
+		<timing id="12" start="6.254875" end="6.423945578231293" text="آن" />
+		<timing id="13" start="6.437732" end="6.632925170068027" text="را" />
+		<timing id="14" start="6.65034" end="7.193832199546486" text="خورد" />
+		<timing id="15" start="8.251791383219954" end="8.412879818594105" text="او" />
+		<timing id="16" start="8.423038" end="8.502857142857144" text="به" />
+		<timing id="17" start="8.51882" end="8.878004535147392" text="یاد" />
+		<timing id="18" start="8.893242" end="9.433832199546485" text="پرنده‌ی" />
+		<timing id="19" start="9.448854" end="9.916371882086167" text="کوچک" />
+		<timing id="20" start="9.933061" end="10.487437641723355" text="افتاد" />
+		<timing id="21" start="10.903945" end="11.017142857142858" text="او" />
+		<timing id="22" start="11.031655" end="11.23845804988662" text="با" />
+		<timing id="23" start="11.254421" end="11.475736961451247" text="خود" />
+		<timing id="24" start="11.501859" end="12.029387755102041" text="گفت" />
+		<timing id="25" start="12.498866" end="12.965442176870749" text="سپاس" />
+		<timing id="26" start="12.990839" end="13.606893424036281" text="پرنده‌ی" />
+		<timing id="27" start="13.622131" end="14.597369614512472" text="کوچک" />
+	</timings>
+</xml>

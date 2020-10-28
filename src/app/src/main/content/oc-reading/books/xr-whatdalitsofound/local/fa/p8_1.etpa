@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها پیش آقای بهنام رفتند. ">
+		<timing id="0" start="0" end="0.6922448979591836" text="بچه‌ها" />
+		<timing id="1" start="0.828662" end="1.1189115646258503" text="پیش" />
+		<timing id="2" start="1.14321" end="1.5238095238095237" text="آقای" />
+		<timing id="3" start="1.542675" end="1.9504761904761905" text="بهنام" />
+		<timing id="4" start="1.98458" end="2.799455782312925" text="رفتند" />
+	</timings>
+</xml>

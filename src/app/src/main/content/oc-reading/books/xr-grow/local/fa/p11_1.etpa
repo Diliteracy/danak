@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید هر روز به گیاه خود نگاه می‌کرد و مرتب به او آب می‌داد. اما یک روز... نه! بز آن را خورده بود.">
+		<timing id="0" start="0" end="0.6000907029478458" text="خورشید" />
+		<timing id="1" start="0.634195" end="0.9200907029478458" text="هر" />
+		<timing id="2" start="0.952743" end="1.1522902494331067" text="روز" />
+		<timing id="3" start="1.195827" end="1.3090249433106576" text="به" />
+		<timing id="4" start="1.338049" end="1.6732879818594104" text="گیاه" />
+		<timing id="5" start="1.697233" end="1.900408163265306" text="خود" />
+		<timing id="6" start="1.935963" end="2.284263038548753" text="نگاه" />
+		<timing id="7" start="2.31619" end="2.81619" text="می‌کرد" />
+		<timing id="8" start="3.0817233560090704" end="3.175328798185941" text="و" />
+		<timing id="9" start="3.225396" end="3.7754195011337868" text="مرتب" />
+		<timing id="10" start="3.80517" end="3.894421768707483" text="به" />
+		<timing id="11" start="3.925623" end="4.0620408163265305" text="او" />
+		<timing id="12" start="4.084535" end="4.291337868480726" text="آب" />
+		<timing id="13" start="4.322539" end="4.822539" text="می‌داد" />
+		<timing id="14" start="5.024943" end="5.271655328798186" text="اما" />
+		<timing id="15" start="5.325351" end="5.569160997732427" text="یک" />
+		<timing id="16" start="5.590204" end="6.090204" text="روز" />
+		<timing id="17" start="6.931156" end="7.709750566893424" text="نه" />
+		<timing id="18" start="9.867029" end="10.150022675736961" text="بز" />
+		<timing id="19" start="10.195011" end="10.353197278911564" text="آن" />
+		<timing id="20" start="10.379797" end="10.47655328798186" text="را" />
+		<timing id="21" start="10.517913" end="11.004807256235827" text="خورده" />
+		<timing id="22" start="11.015691609977324" end="11.704308390022677" text="بود" />
+	</timings>
+</xml>

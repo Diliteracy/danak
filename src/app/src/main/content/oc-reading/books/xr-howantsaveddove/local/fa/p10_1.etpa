@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پسر فریاد زد! کبوتر که ترسیده بود، پرید و رفت.">
+		<timing id="0" start="0" end="0.44988662131519275" text="پسر"/>
+		<timing id="1" start="0.5093877551020408" end="1.2596825396825397" text="فریاد"/>
+		<timing id="2" start="1.283628" end="1.6319274376417234" text="زد"/>
+		<timing id="3" start="2.287165" end="2.807437641723356" text="کبوتر"/>
+		<timing id="4" start="2.822675" end="2.982312925170068" text="که"/>
+		<timing id="5" start="3.005075" end="3.567891156462585" text="ترسیده"/>
+		<timing id="6" start="3.6310204081632653" end="3.9691609977324265" text="بود"/>
+		<timing id="7" start="4.167981" end="4.559092970521542" text="پرید"/>
+		<timing id="8" start="4.581587" end="4.679546485260771" text="و"/>
+		<timing id="9" start="4.689705" end="5.363809523809524" text="رفت"/>
+	</timings>
+</xml>

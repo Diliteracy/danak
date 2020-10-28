@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حلزون از او پرسید: «تو خانه‌ی لاک‌پشت را ندیده‌ای؟»">
+		<timing id="0" start="0" end="0.5652607709750567" text="حلزون" />
+		<timing id="1" start="0.613877" end="0.8555102040816327" text="از" />
+		<timing id="2" start="0.889614" end="1.0906122448979592" text="او" />
+		<timing id="3" start="1.1058503401360544" end="1.650746" text="پرسید" />
+		<timing id="4" start="2.312562" end="2.4061678004535145" text="تو" />
+		<timing id="5" start="2.431564" end="2.8023582766439907" text="خانه‌ی" />
+		<timing id="6" start="2.821144" end="3.3676190476190477" text="لاک‌پشت" />
+		<timing id="7" start="3.394075" end="3.549750566893424" text="را" />
+		<timing id="8" start="3.560634" end="4.654875283446712" text="ندیده‌ای" />
+	</timings>
+</xml>

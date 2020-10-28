@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش کیک را هل داد. اما کیکِ بزرگ، حرکت نکرد.">
+		<timing id="0" start="0" end="0.30403628117913833" text="موش" />
+		<timing id="1" start="0.364263" end="0.6741043083900227" text="کیک" />
+		<timing id="2" start="0.693696" end="0.8743764172335601" text="را" />
+		<timing id="3" start="0.916462" end="1.2001814058956917" text="هل" />
+		<timing id="4" start="1.217596" end="1.6043537414965987" text="داد" />
+		<timing id="5" start="2.04916" end="2.3938321995464853" text="اما" />
+		<timing id="6" start="2.4156" end="2.816145124716553" text="کیک" />
+		<timing id="7" start="2.834285" end="3.3668934240362813" text="بزرگ" />
+		<timing id="8" start="3.625215" end="4.27827664399093" text="حرکت" />
+		<timing id="9" start="4.296417" end="5.057596371882086" text="نکرد" />
+	</timings>
+</xml>

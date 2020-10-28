@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مورچه‌ها همه پشت سر هم رژه می‌روند.">
+		<timing id="0" start="0" end="0.5558276643990929" text="مورچه‌ها"/>
+		<timing id="1" start="0.723446" end="1.0978684807256236" text="همه"/>
+		<timing id="2" start="1.105956" end="1.3968253968253967" text="پشت"/>
+		<timing id="3" start="1.4403628117913831" end="1.6551473922902495" text="سر"/>
+		<timing id="4" start="1.675674" end="1.9112925170068027" text="هم"/>
+		<timing id="5" start="1.922902" end="2.320544217687075" text="رژه"/>
+		<timing id="6" start="2.345203" end="3.0585034013605443" text="می‌روند"/>
+	</timings>
+</xml>

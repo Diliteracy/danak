@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روزِ بعد بچه‌ها دیدند که کسی در جاده سوار بر دوچرخه است.">
+		<timing id="0" start="0" end="0.43174603174603177" text="روز" />
+		<timing id="1" start="0.456417" end="0.7626303854875284" text="بعد" />
+		<timing id="2" start="0.950566" end="1.450566" text="بچه‌ها" />
+		<timing id="3" start="1.474668" end="1.8692063492063493" text="دیدند" />
+		<timing id="4" start="1.879128" end="2.0411791383219953" text="که" />
+		<timing id="5" start="2.062946" end="2.3648072562358275" text="کسی" />
+		<timing id="6" start="2.377868" end="2.5875736961451246" text="در" />
+		<timing id="7" start="2.602709" end="2.898140589569161" text="جاده" />
+		<timing id="8" start="2.924263" end="3.4017233560090703" text="سوار" />
+		<timing id="9" start="3.431473" end="3.5831292517006803" text="بر" />
+		<timing id="10" start="3.594318" end="4.093968253968254" text="دوچرخه" />
+		<timing id="11" start="4.10993" end="4.799274376417234" text="است" />
+	</timings>
+</xml>

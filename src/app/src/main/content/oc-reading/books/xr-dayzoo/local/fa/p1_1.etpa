@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما داریم به باغ‌وحش می‌رویم.">
+		<timing id="0" start="0" end="0.18140589569160998" text="ما"/>
+		<timing id="1" start="0.198095" end="0.6312925170068027" text="داریم"/>
+		<timing id="2" start="0.7082086167800453" end="0.785124716553288" text="به"/>
+		<timing id="3" start="0.844625850340136" end="1.552108843537415" text="باغ‌وحش"/>
+		<timing id="4" start="1.623219954648526" end="2.4068934240362814" text="می‌رویم"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فریبا یک ستاره است.">
+		<timing id="0" start="0" end="0.6421768707482993" text="فریبا" />
+		<timing id="1" start="0.669024" end="0.9070294784580499" text="یک" />
+		<timing id="2" start="0.918639" end="1.5129251700680273" text="ستاره" />
+		<timing id="3" start="1.533968" end="2.2799092970521544" text="است" />
+	</timings>
+</xml>

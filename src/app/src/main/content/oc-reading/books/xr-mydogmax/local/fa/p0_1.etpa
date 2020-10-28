@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سگِ من تیزپا">
+		<timing id="0" start="0" end="0.44988662131519275" text="سگ" />
+		<timing id="1" start="0.471655" end="0.8344671201814059" text="من" />
+		<timing id="2" start="0.875827" end="1.6282993197278912" text="تیزپا" />
+	</timings>
+</xml>

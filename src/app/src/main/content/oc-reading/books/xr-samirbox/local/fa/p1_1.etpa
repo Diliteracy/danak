@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدربزرگ سمیر نمی‌تواند روزنامه بخواند چون عینک او شکسته است.">
+		<timing id="0" start="0" end="0.7691609977324263" text="پدربزرگ" />
+		<timing id="1" start="0.846077097505669" end="1.2531519274376417" text="سمیر" />
+		<timing id="2" start="1.271097" end="2.103582766439909" text="نمی‌تواند" />
+		<timing id="3" start="2.142766" end="2.5984580498866214" text="روزنامه" />
+		<timing id="4" start="2.630385" end="3.1463038548752835" text="بخواند" />
+		<timing id="5" start="3.605623" end="3.8849886621315193" text="چون" />
+		<timing id="6" start="3.914739" end="4.442267573696145" text="عینک" />
+		<timing id="7" start="4.4727437641723355" end="4.557641723356009" text="او" />
+		<timing id="8" start="4.592471" end="5.331156462585034" text="شکسته" />
+		<timing id="9" start="5.360907" end="6.029931972789115" text="است" />
+	</timings>
+</xml>

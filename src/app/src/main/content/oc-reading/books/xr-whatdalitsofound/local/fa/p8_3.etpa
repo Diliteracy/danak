@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او پول را به آقای بهنام نشان داد. ">
+		<timing id="0" start="0" end="0.24453514739229024" text="او" />
+		<timing id="1" start="0.267029" end="0.5202721088435374" text="پول" />
+		<timing id="2" start="0.539863" end="0.7198185941043084" text="را" />
+		<timing id="3" start="0.733605" end="0.8431746031746031" text="به" />
+		<timing id="4" start="0.8801814058956916" end="1.248798185941043" text="آقای" />
+		<timing id="5" start="1.290158" end="1.7095691609977324" text="بهنام" />
+		<timing id="6" start="1.743066" end="2.243066" text="نشان" />
+		<timing id="7" start="2.255699" end="2.755699" text="داد" />
+	</timings>
+</xml>

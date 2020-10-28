@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بال‌های بالگرد خیلی تند در هوا می‌چرخند و سبب می‌شوند که بالگرد در آسمان بماند.">
+		<timing id="0" start="0" end="0.6574149659863946" text="بال‌های" />
+		<timing id="1" start="0.6770068027210885" end="1.4026303854875284" text="بالگرد" />
+		<timing id="2" start="1.579682" end="2.0549659863945577" text="خیلی" />
+		<timing id="3" start="2.069478" end="2.3626303854875284" text="تند" />
+		<timing id="4" start="2.38585" end="2.6136961451247167" text="در" />
+		<timing id="5" start="2.643798" end="2.9939229024943312" text="هوا" />
+		<timing id="6" start="3.000453" end="3.924172335600907" text="می‌چرخند" />
+		<timing id="7" start="4.133877551020408" end="4.228934240362812" text="و" />
+		<timing id="8" start="4.274648526077097" end="4.68172335600907" text="سبب" />
+		<timing id="9" start="4.691156" end="5.517641723356009" text="می‌شوند" />
+		<timing id="10" start="5.547392" end="5.738231292517007" text="که" />
+		<timing id="11" start="5.752018" end="6.442086167800453" text="بالگرد" />
+		<timing id="12" start="6.462587" end="6.693151927437642" text="در" />
+		<timing id="13" start="6.712018" end="7.36" text="آسمان" />
+		<timing id="14" start="7.37814" end="8.156734693877551" text="بماند" />
+	</timings>
+</xml>

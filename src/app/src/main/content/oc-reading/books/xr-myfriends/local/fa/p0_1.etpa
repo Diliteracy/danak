@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دوستان من">
+		<timing id="0" start="0" end="0.5086621315192744" text="دوستان"/>
+		<timing id="1" start="0.615328798185941" end="1.0586848072562358" text="من"/>
+	</timings>
+</xml>

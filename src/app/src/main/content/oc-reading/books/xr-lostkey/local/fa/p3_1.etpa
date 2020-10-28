@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید زیرِ میز را نگاه می‌کند. کلید آن‌جا هم نیست.">
+		<timing id="0" start="0.211156462585034" end="0.6958730158730159" text="خورشید"/>
+		<timing id="1" start="0.875827664399093" end="1.2023582766439909" text="زیر"/>
+		<timing id="2" start="1.217808" end="1.5310657596371882" text="میز"/>
+		<timing id="3" start="1.5513832199546485" end="1.7015873015873015" text="را"/>
+		<timing id="4" start="1.7284353741496599" end="2.1275283446712017" text="نگاه"/>
+		<timing id="5" start="2.1485714285714286" end="2.6717460317460318" text="می‌کند"/>
+		<timing id="6" start="3.119455782312925" end="3.455419501133787" text="کلید"/>
+		<timing id="7" start="3.5076643990929703" end="3.98012" text="آن‌جا"/>
+		<timing id="8" start="4.029387755102041" end="4.201360544217687" text="هم"/>
+		<timing id="9" start="4.231256" end="4.731256" text="نیست"/>
+	</timings>
+</xml>

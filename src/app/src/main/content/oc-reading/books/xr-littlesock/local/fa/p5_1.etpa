@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="موش راهِ خانه را بلد نیست.">
+		<timing id="0" start="0.0036281179138321997" end="0.50140589569161" text="موش"/>
+		<timing id="1" start="0.6886167800453514" end="0.9004988662131519" text="راه"/>
+		<timing id="2" start="0.9730612244897959" end="1.2930612244897959" text="خانه"/>
+		<timing id="3" start="1.3170068027210884" end="1.4831746031746031" text="را"/>
+		<timing id="4" start="1.495776" end="1.9047619047619047" text="بلد"/>
+		<timing id="5" start="1.924245" end="2.716734693877551" text="نیست"/>
+	</timings>
+</xml>

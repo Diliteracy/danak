@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها یک پرنده‌ی پرسروصدا را دیدند. آن پرنده به آن‌ها سلام کرد و خوش‌آمد گفت.">
+		<timing id="0" start="0" end="0.47891156462585033" text="آن‌ها"/>
+		<timing id="1" start="0.596462" end="0.9070294784580499" text="یک"/>
+		<timing id="2" start="0.957097" end="1.5673469387755101" text="پرنده‌ی"/>
+		<timing id="3" start="1.613061" end="2.554920634920635" text="پرسروصدا"/>
+		<timing id="4" start="2.5853968253968254" end="2.746485260770975" text="را"/>
+		<timing id="5" start="2.785668" end="3.445260770975057" text="دیدند"/>
+		<timing id="6" start="4.208616" end="4.401632653061225" text="آن"/>
+		<timing id="7" start="4.424852" end="4.924852" text="پرنده"/>
+		<timing id="8" start="5.101133" end="5.270204081632653" text="به"/>
+		<timing id="9" start="5.276734" end="5.485714285714286" text="آن‌ها"/>
+		<timing id="10" start="5.5974603174603175" end="6.139501133786848" text="سلام"/>
+		<timing id="11" start="6.209886" end="6.516825396825396" text="کرد"/>
+		<timing id="12" start="6.682267" end="6.804897959183673" text="و"/>
+		<timing id="13" start="6.820751" end="7.513832199546485" text="خوش‌آمد"/>
+		<timing id="14" start="7.572607709750567" end="8.169795918367347" text="گفت"/>
+	</timings>
+</xml>

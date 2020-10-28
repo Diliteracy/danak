@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک روز چیزی روی سرِ فاطمه افتاد. آن یک کتابِ خیلی کوچک بود.">
+		<timing id="0" start="0" end="0.2851700680272109" text="یک"/>
+		<timing id="1" start="0.3461224489795918" end="0.676281179138322" text="روز"/>
+		<timing id="2" start="0.830113" end="1.3170068027210884" text="چیزی"/>
+		<timing id="3" start="1.3235374149659864" end="1.5513832199546485" text="روی"/>
+		<timing id="4" start="1.593469387755102" end="1.9475736961451247" text="سر"/>
+		<timing id="5" start="2.0005442176870747" end="2.518639455782313" text="فاطمه"/>
+		<timing id="6" start="2.529523" end="3.070113378684807" text="افتاد"/>
+		<timing id="7" start="3.649886" end="3.833469387755102" text="آن"/>
+		<timing id="8" start="3.844353" end="4.155646258503402" text="یک"/>
+		<timing id="9" start="4.165079365079365" end="4.540226757369615" text="کتاب"/>
+		<timing id="10" start="4.596825" end="5.226666666666667" text="خیلی"/>
+		<timing id="11" start="5.268774" end="5.791927437641723" text="کوچک"/>
+		<timing id="12" start="5.80281179138322" end="6.384081" text="بود"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او تند‌تر از یک خرگوش می‌دود.">
+		<timing id="0" start="0" end="0.42158730158730157" text="او"/>
+		<timing id="1" start="0.499954" end="1.2030839002267573" text="تندتر"/>
+		<timing id="2" start="1.2263038548752834" end="1.448344671201814" text="از"/>
+		<timing id="3" start="1.4519727891156462" end="1.6616780045351474" text="یک"/>
+		<timing id="4" start="1.6769160997732426" end="2.3045804988662133" text="خرگوش"/>
+		<timing id="5" start="2.315464" end="3.082448979591837" text="می‌دود"/>
+	</timings>
+</xml>

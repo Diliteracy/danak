@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر‌بزرگ به ما گفته باید همه‌جا را خوب نگاه کنیم.">
+		<timing id="0" start="0" end="0.9004988662131519" text="مادربزرگ"/>
+		<timing id="1" start="0.930249" end="1.09859410430839" text="به"/>
+		<timing id="2" start="1.116606" end="1.3322448979591837" text="ما"/>
+		<timing id="3" start="1.368526" end="1.78140589569161" text="گفته"/>
+		<timing id="4" start="1.8300226757369615" end="2.195011337868481" text="باید"/>
+		<timing id="5" start="2.4047165532879817" end="2.8937868480725624" text="همه‌جا"/>
+		<timing id="6" start="2.903219" end="2.9982766439909296" text="را"/>
+		<timing id="7" start="3.048344671201814" end="3.368344671201814" text="خوب"/>
+		<timing id="8" start="3.379229" end="3.823310657596372" text="نگاه"/>
+		<timing id="9" start="3.907482993197279" end="4.433560090702948" text="کنیم"/>
+	</timings>
+</xml>

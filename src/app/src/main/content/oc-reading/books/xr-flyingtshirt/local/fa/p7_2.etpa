@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا می‌گوید: «نه! الان روی آقای بهنام افتاده است.»">
+		<timing id="0" start="0" end="0.5231746031746032" text="دانا" />
+		<timing id="1" start="0.542766" end="1.1559183673469389" text="می‌گوید" />
+		<timing id="2" start="1.99619" end="2.576689342403628" text="نه" />
+		<timing id="3" start="3.453968" end="3.874104308390023" text="الان" />
+		<timing id="4" start="3.8849886621315193" end="4.165804988662131" text="روی" />
+		<timing id="5" start="4.174512" end="4.571428571428571" text="آقای" />
+		<timing id="6" start="4.600453" end="5.0213151927437645" text="بهنام" />
+		<timing id="7" start="5.043809" end="5.500226757369615" text="افتاده" />
+		<timing id="8" start="5.516916" end="6.151836734693878" text="است" />
+	</timings>
+</xml>

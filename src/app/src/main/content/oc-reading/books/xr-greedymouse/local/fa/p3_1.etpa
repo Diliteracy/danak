@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش تلاش کرد که کیک را به سوی خود بکشد. اما کیک بزرگ حرکت نکرد.">
+		<timing id="0" start="0" end="0.26049886621315194" text="موش" />
+		<timing id="1" start="0.277188" end="0.687891156462585" text="تلاش" />
+		<timing id="2" start="0.729048" end="1.0811791383219955" text="کرد" />
+		<timing id="3" start="1.235736" end="1.3866666666666667" text="که" />
+		<timing id="4" start="1.414965" end="1.6798185941043084" text="کیک" />
+		<timing id="5" start="1.708117" end="1.9657142857142857" text="را" />
+		<timing id="6" start="2.097052154195011" end="2.189206349206349" text="به" />
+		<timing id="7" start="2.215328" end="2.528798185941043" text="سوی" />
+		<timing id="8" start="2.57814" end="2.8741950113378687" text="خود" />
+		<timing id="9" start="2.893786" end="3.6165079365079364" text="بکشد" />
+		<timing id="10" start="4.012698" end="4.344308390022675" text="اما" />
+		<timing id="11" start="4.366077" end="4.706394557823129" text="کیک" />
+		<timing id="12" start="4.742675" end="5.293424036281179" text="بزرگ" />
+		<timing id="13" start="5.505306" end="6.093061224489796" text="حرکت" />
+		<timing id="14" start="6.111201" end="6.787482993197279" text="نکرد" />
+	</timings>
+</xml>

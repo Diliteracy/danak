@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی که چهره‌اش شبیه من است.">
+		<timing id="0" start="0" end="0.3504761904761905" text="یکی"/>
+		<timing id="1" start="0.372244" end="0.5108390022675737" text="که"/>
+		<timing id="2" start="0.526802" end="1.1087528344671203" text="چهره‌اش"/>
+		<timing id="3" start="1.1087528344671203" end="1.588390022675737" text="شبیه"/>
+		<timing id="4" start="1.7509297052154196" end="2.040453514739229" text="من"/>
+		<timing id="5" start="2.1609070294784583" end="2.5955555555555554" text="است"/>
+	</timings>
+</xml>

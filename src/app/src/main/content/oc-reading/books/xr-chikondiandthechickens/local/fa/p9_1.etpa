@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین در روز عروسی خیلی هیجان‌زده است. او برای آن روز یک لباس و کفش نو پوشیده است.">
+		<timing id="0" start="0" end="0.5268027210884354" text="شیرین" />
+		<timing id="1" start="0.617505" end="0.7887528344671202" text="در" />
+		<timing id="2" start="0.817052" end="1.1377777777777778" text="روز" />
+		<timing id="3" start="1.162534" end="1.7545578231292518" text="عروسی" />
+		<timing id="4" start="1.802448" end="2.1275283446712017" text="خیلی" />
+		<timing id="5" start="2.2254875283446713" end="2.939501133786848" text="هیجان‌زده" />
+		<timing id="6" start="2.980861" end="3.2616780045351472" text="است" />
+		<timing id="7" start="3.577324" end="3.6941496598639456" text="او" />
+		<timing id="8" start="3.722794" end="4.053333333333334" text="برای" />
+		<timing id="9" start="4.077464" end="4.255056689342403" text="آن" />
+		<timing id="10" start="4.289886" end="4.511927437641724" text="روز" />
+		<timing id="11" start="4.680997" end="4.883446712018141" text="یک" />
+		<timing id="12" start="4.932789" end="5.512562358276644" text="لباس" />
+		<timing id="13" start="5.530248" end="5.643174603174603" text="و" />
+		<timing id="14" start="5.668496" end="6.072743764172335" text="کفش" />
+		<timing id="15" start="6.116281" end="6.266485260770975" text="نو" />
+		<timing id="16" start="6.296961" end="6.724353741496599" text="پوشیده" />
+		<timing id="17" start="6.741043" end="7.241043" text="است" />
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سمیر به سراغ جعبه‌ی ابزارش می‌رود.">
+		<timing id="0" start="0" end="0.5551020408163265" text="سمیر" />
+		<timing id="1" start="0.564173" end="0.6472562358276645" text="به" />
+		<timing id="2" start="0.668163" end="1.1203628117913833" text="سراغ" />
+		<timing id="3" start="1.136326" end="1.636326" text="جعبه‌ی" />
+		<timing id="4" start="1.660226" end="2.3082086167800453" text="ابزارش" />
+		<timing id="5" start="2.335056" end="3.1296145124716555" text="می‌رود" />
+	</timings>
+</xml>

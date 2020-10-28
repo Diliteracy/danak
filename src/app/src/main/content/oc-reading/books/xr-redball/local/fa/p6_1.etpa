@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="توپ قرمزم را محکم شوت می‌کنم.">
+		<timing id="0" start="0" end="0.5478458049886621" text="توپ" />
+		<timing id="1" start="0.60517" end="1.2858049886621314" text="قرمزم" />
+		<timing id="2" start="1.303219" end="1.5898412698412698" text="را" />
+		<timing id="3" start="1.658049" end="2.364081632653061" text="محکم" />
+		<timing id="4" start="2.422131" end="2.8212244897959184" text="شوت" />
+		<timing id="5" start="2.843718" end="3.919818594104308" text="می‌کنم" />
+	</timings>
+</xml>

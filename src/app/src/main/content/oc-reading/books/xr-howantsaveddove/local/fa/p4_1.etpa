@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این وحشتناک بود! باید چه‌کاری می‌کردم؟">
+		<timing id="0" start="0" end="0.30839002267573695" text="این"/>
+		<timing id="1" start="0.364988" end="1.4048072562358276" text="وحشتناک"/>
+		<timing id="2" start="1.458503" end="1.8960544217687074" text="بود"/>
+		<timing id="3" start="2.537505" end="2.830657596371882" text="باید"/>
+		<timing id="4" start="2.866899" end="3.42421768707483" text="چه‌کاری"/>
+		<timing id="5" start="3.432925" end="4.4175963718820865" text="می‌کردم"/>
+	</timings>
+</xml>

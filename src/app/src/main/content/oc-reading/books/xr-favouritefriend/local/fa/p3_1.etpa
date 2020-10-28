@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من کرگدن هستم. وقتی یک کک روی پوست من می‌نشیند، خشمگین می‌شوم.">
+		<timing id="0" start="0" end="0.2851700680272109" text="من" />
+		<timing id="1" start="0.29678" end="0.8903401360544217" text="کرگدن" />
+		<timing id="2" start="0.915011" end="1.4323809523809523" text="هستم" />
+		<timing id="3" start="2.013605" end="2.374240362811791" text="وقتی" />
+		<timing id="4" start="2.380363" end="2.626031746031746" text="یک" />
+		<timing id="5" start="2.636916" end="3.05124716553288" text="کک" />
+		<timing id="6" start="3.208707" end="3.5294331065759637" text="روی" />
+		<timing id="7" start="3.544671" end="3.8726530612244896" text="پوست" />
+		<timing id="8" start="3.880634" end="4.0547845804988665" text="من" />
+		<timing id="9" start="4.072199" end="4.780408163265306" text="می‌نشیند" />
+		<timing id="10" start="4.983582" end="5.625759637188208" text="خشمگین" />
+		<timing id="11" start="5.666394" end="6.275192743764173" text="می‌شوم" />
+	</timings>
+</xml>

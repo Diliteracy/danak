@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وای! آن کاغذ، پول بود! ">
+		<timing id="0" start="0" end="0.8039909297052155" text="وای" />
+		<timing id="1" start="1.136326" end="1.3264399092970522" text="آن" />
+		<timing id="2" start="1.338049" end="1.7980952380952382" text="کاغذ" />
+		<timing id="3" start="1.848429" end="2.28281179138322" text="پول" />
+		<timing id="4" start="2.296598" end="3.0592290249433107" text="بود" />
+	</timings>
+</xml>

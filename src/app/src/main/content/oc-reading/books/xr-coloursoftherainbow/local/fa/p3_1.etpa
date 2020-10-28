@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="زرده‌ی تخم‌مرغ، زرد است.">
+		<timing id="0" start="0" end="0.6624943310657596" text="زرده‌ی"/>
+		<timing id="1" start="0.674831" end="1.5426757369614512" text="تخم‌مرغ"/>
+		<timing id="2" start="1.806077" end="2.320544217687075" text="زرد"/>
+		<timing id="3" start="2.329977" end="2.856780045351474" text="است"/>
+	</timings>
+</xml>

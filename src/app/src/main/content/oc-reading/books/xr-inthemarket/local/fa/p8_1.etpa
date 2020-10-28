@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها با اتوبوس به خانه برمی‌گردند.">
+		<timing id="0" start="0" end="0.37006802721088433" text="آن‌ها"/>
+		<timing id="1" start="0.40997732426303857" end="0.6327437641723356" text="با"/>
+		<timing id="2" start="0.648361" end="1.2821768707482992" text="اتوبوس"/>
+		<timing id="3" start="1.563718" end="1.6529705215419501" text="به"/>
+		<timing id="4" start="1.675464" end="2.0484353741496597" text="خانه"/>
+		<timing id="5" start="2.089795" end="3.3480272108843536" text="برمی‌گردند"/>
+	</timings>
+</xml>

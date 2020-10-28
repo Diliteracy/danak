@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="به سپهر و پریا و تیزپا نگاه کن.">
+		<timing id="0" start="0" end="0.1001360544217687" text="به" />
+		<timing id="1" start="0.13569160997732427" end="0.7575510204081632" text="سپهر" />
+		<timing id="2" start="0.7727891156462585" end="0.9672562358276644" text="و" />
+		<timing id="3" start="1.00314" end="1.5586394557823129" text="پریا" />
+		<timing id="4" start="1.581133" end="1.8031746031746032" text="و" />
+		<timing id="5" start="1.829297" end="2.430113378684807" text="تیزپا" />
+		<timing id="6" start="2.444625" end="2.913378684807256" text="نگاه" />
+		<timing id="7" start="2.933696" end="3.4503401360544217" text="کن" />
+	</timings>
+</xml>

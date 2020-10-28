@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باران به ذرت و سبزیجات کمک می‌کند تا رشد کنند. باران خوب است.">
+		<timing id="0" start="0" end="0.5659863945578232" text="باران"/>
+		<timing id="1" start="0.87365" end="0.971609977324263" text="به"/>
+		<timing id="2" start="0.989024" end="1.4955102040816326" text="ذرت"/>
+		<timing id="3" start="1.5325170068027212" end="1.5724263038548754" text="و"/>
+		<timing id="4" start="1.6580498866213151" end="2.417777777777778" text="سبزیجات"/>
+		<timing id="5" start="2.443174603174603" end="2.8676643990929707" text="کمک"/>
+		<timing id="6" start="2.899591" end="3.4169614512471655" text="می‌کند"/>
+		<timing id="7" start="3.436553" end="3.6687528344671203" text="تا"/>
+		<timing id="8" start="3.68681" end="4.142585034013606" text="رشد"/>
+		<timing id="9" start="4.166530612244898" end="4.6780952380952385" text="کنند"/>
+		<timing id="10" start="5.220136" end="5.754195011337869" text="باران"/>
+		<timing id="11" start="6.001632" end="6.346303854875283" text="خوب"/>
+		<timing id="12" start="6.409433106575964" end="6.862947845804989" text="است"/>
+	</timings>
+</xml>

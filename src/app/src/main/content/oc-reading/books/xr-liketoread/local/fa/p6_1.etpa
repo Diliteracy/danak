@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="برای چه کسی می‌توانم کتاب بخوانم؟">
+		<timing id="0" start="0" end="0.3838548752834467" text="برای"/>
+		<timing id="1" start="0.4614965986394558" end="0.5667120181405896" text="چه"/>
+		<timing id="2" start="0.6682993197278911" end="0.9375056689342404" text="کسی"/>
+		<timing id="3" start="0.95492" end="1.581859410430839" text="می‌توانم"/>
+		<timing id="4" start="1.6522448979591837" end="1.9736961451247166" text="کتاب"/>
+		<timing id="5" start="2.035374149659864" end="2.8524263038548754" text="بخوانم"/>
+	</timings>
+</xml>

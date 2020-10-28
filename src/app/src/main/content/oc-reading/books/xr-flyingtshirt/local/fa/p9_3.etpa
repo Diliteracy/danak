@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «من از چوب برای درآوردن آن استفاده می‌کنم. این کار آسان است.»">
+		<timing id="0" start="0" end="0.4876190476190476" text="خورشید" />
+		<timing id="1" start="0.513015" end="1.1762358276643992" text="می‌گوید" />
+		<timing id="2" start="2.017958" end="2.195011337868481" text="من" />
+		<timing id="3" start="2.212426" end="2.4047165532879817" text="از" />
+		<timing id="4" start="2.418503" end="2.639092970521542" text="چوب" />
+		<timing id="5" start="2.649251" end="2.985215419501134" text="برای" />
+		<timing id="6" start="2.998276" end="3.663673469387755" text="درآوردن" />
+		<timing id="7" start="3.7057596371882084" end="3.91546485260771" text="آن" />
+		<timing id="8" start="3.929251" end="4.532244897959184" text="استفاده" />
+		<timing id="9" start="4.55619" end="5.074285714285714" text="می‌کنم" />
+		<timing id="10" start="5.816598" end="5.976961451247165" text="این" />
+		<timing id="11" start="5.987845" end="6.277369614512471" text="کار" />
+		<timing id="12" start="6.30204" end="6.7214512471655325" text="آسان" />
+		<timing id="13" start="6.756281" end="7.353469387755102" text="است" />
+	</timings>
+</xml>

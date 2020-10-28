@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک سگِ کوچولو در این خانه هست. سگ کوچولو از موش دعوت می‌کند تا کنار او بخوابد.">
+		<timing id="0" start="0" end="0.2786394557823129" text="یک"/>
+		<timing id="1" start="0.37369614512471655" end="0.7778684807256235" text="سگِ"/>
+		<timing id="2" start="0.799221" end="1.3032199546485261" text="کوچولو"/>
+		<timing id="3" start="1.401179" end="1.6957823129251701" text="در"/>
+		<timing id="4" start="1.719379" end="1.9301587301587302" text="این"/>
+		<timing id="5" start="1.949024" end="2.3444897959183675" text="خانه"/>
+		<timing id="6" start="2.3727891156462584" end="2.942403628117914" text="هست"/>
+		<timing id="7" start="4.027936" end="4.408888888888889" text="سگِ"/>
+		<timing id="8" start="4.424852" end="4.95092970521542" text="کوچولو"/>
+		<timing id="9" start="5.2818140589569165" end="5.4741043083900225" text="از"/>
+		<timing id="10" start="5.494421" end="5.791201814058957" text="موش"/>
+		<timing id="11" start="5.809342" end="6.322358276643991" text="دعوت"/>
+		<timing id="12" start="6.336145" end="6.971791383219955" text="می‌کند"/>
+		<timing id="13" start="7.214149" end="7.444897959183673" text="تا"/>
+		<timing id="14" start="7.458684" end="7.929614512471655" text="کنار"/>
+		<timing id="15" start="7.944126" end="8.141496598639456" text="او"/>
+		<timing id="16" start="8.166893" end="9.05795918367347" text="بخوابد"/>
+	</timings>
+</xml>

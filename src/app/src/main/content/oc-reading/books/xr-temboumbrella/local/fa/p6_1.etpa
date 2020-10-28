@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چتر، بز را از او دور نگه می‌دارد.">
+		<timing id="0" start="0" end="0.48616780045351476" text="چتر"/>
+		<timing id="1" start="0.8518820861678005" end="1.1856689342403628" text="بز"/>
+		<timing id="2" start="1.2045351473922903" end="1.5107482993197279" text="را"/>
+		<timing id="3" start="1.8140589569160999" end="2.043356009070295" text="از"/>
+		<timing id="4" start="2.1253514739229025" end="2.2900680272108844" text="او"/>
+		<timing id="5" start="2.4373696145124715" end="2.7537414965986393" text="دور"/>
+		<timing id="6" start="2.7769614512471654" end="3.1709750566893424" text="نگه"/>
+		<timing id="7" start="3.238458049886621" end="3.9894784580498865" text="می‌دارد"/>
+	</timings>
+</xml>

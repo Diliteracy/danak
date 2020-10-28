@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر به او گفت: «وقتی از تپه بالا می‌روی، حصیر‌ت را هم همراه خودت ببر. حصیر از تو محافظت می‌کند.»">
+		<timing id="0" start="0" end="0.41505668934240364" text="مادر" />
+		<timing id="1" start="0.428843" end="0.5913832199546485" text="به" />
+		<timing id="2" start="0.610249" end="0.7408616780045352" text="او" />
+		<timing id="3" start="0.760453" end="1.260453" text="گفت" />
+		<timing id="4" start="2.942403" end="3.2921541950113378" text="وقتی" />
+		<timing id="5" start="3.330612244897959" end="3.5272562358276645" text="از" />
+		<timing id="6" start="3.548299" end="3.9103854875283446" text="تپه" />
+		<timing id="7" start="3.951746" end="4.237641723356009" text="بالا" />
+		<timing id="8" start="4.252879" end="4.797097505668934" text="می‌روی" />
+		<timing id="9" start="5.000272" end="5.5082086167800455" text="حصیر‌ت" />
+		<timing id="10" start="5.526349" end="5.664943310657597" text="را" />
+		<timing id="11" start="5.67873" end="5.905124716553288" text="هم" />
+		<timing id="12" start="6.088707" end="6.558185941043084" text="همراه" />
+		<timing id="13" start="6.6184126984126985" end="7.02984126984127" text="خودت" />
+		<timing id="14" start="7.058866" end="7.595102040816326" text="ببر" />
+		<timing id="15" start="7.893333" end="8.320725623582767" text="حصیر" />
+		<timing id="16" start="8.333061" end="8.520997732426304" text="از" />
+		<timing id="17" start="8.543297" end="8.690793650793651" text="تو" />
+		<timing id="18" start="8.703129" end="9.43092970521542" text="محافظت" />
+		<timing id="19" start="9.52671201814059" end="10.299501133786848" text="می‌کند" />
+	</timings>
+</xml>

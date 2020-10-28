@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="در خانه یک طوطی هم هست. طوطی از موش می‌خواهد که کنار او بخوابد.">
+		<timing id="0" start="0" end="0.11537414965986395" text="در"/>
+		<timing id="1" start="0.18358276643990928" end="0.6131519274376417" text="خانه"/>
+		<timing id="2" start="0.847528" end="1.1653514739229025" text="یک"/>
+		<timing id="3" start="1.183602" end="1.6253968253968254" text="طوطی"/>
+		<timing id="4" start="1.6711111111111112" end="1.8764625850340135" text="هم"/>
+		<timing id="5" start="1.9134693877551021" end="2.5360544217687075" text="هست"/>
+		<timing id="6" start="3.163407" end="3.670204081632653" text="طوطی"/>
+		<timing id="7" start="3.924172" end="4.2470748299319725" text="از"/>
+		<timing id="8" start="4.271020408163265" end="4.591746031746032" text="موش"/>
+		<timing id="9" start="4.609164" end="5.320272108843538" text="می‌خواهد"/>
+		<timing id="10" start="5.593832" end="5.688888888888889" text="که"/>
+		<timing id="11" start="5.73750566893424" end="6.109024943310658" text="کنار"/>
+		<timing id="12" start="6.159092" end="6.356462585034014" text="او"/>
+		<timing id="13" start="6.384036" end="7.23374149659864" text="بخوابد"/>
+	</timings>
+</xml>

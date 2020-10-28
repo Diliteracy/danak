@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا گفت: «نه، من آن را پیدا کرده‌ام. سپس بچه‌ها برگشتند و فرار کردند. ">
+		<timing id="0" start="0" end="0.4491609977324263" text="دانا" />
+		<timing id="1" start="0.4709297052154195" end="0.986167" text="گفت" />
+		<timing id="2" start="1.14068" end="1.64068" text="نه" />
+		<timing id="3" start="1.700136" end="1.9127437641723355" text="من" />
+		<timing id="4" start="1.931495" end="2.061496598639456" text="آن" />
+		<timing id="5" start="2.081087" end="2.218231292517007" text="را" />
+		<timing id="6" start="2.243628" end="2.5309750566893423" text="پیدا" />
+		<timing id="7" start="2.552743" end="3.086077097505669" text="کرده‌ام" />
+		<timing id="8" start="3.26458" end="3.8058956916099773" text="سپس" />
+		<timing id="9" start="3.845079" end="4.3740589569161" text="بچه‌ها" />
+		<timing id="10" start="4.39873" end="5.127981859410431" text="برگشتند" />
+		<timing id="11" start="5.146122" end="5.265124716553288" text="و" />
+		<timing id="12" start="5.290521" end="5.837641723356009" text="فرار" />
+		<timing id="13" start="5.876825" end="6.865850340136054" text="کردند" />
+	</timings>
+</xml>

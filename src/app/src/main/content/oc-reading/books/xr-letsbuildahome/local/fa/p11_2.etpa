@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نگاه کنید! من یک قلعه‌ی زیبا برای خودم و برادرم ساخته‌ام.">
+		<timing id="0" start="0" end="0.34829931972789113" text="نگاه"/>
+		<timing id="1" start="0.375873" end="0.766984126984127" text="کنید"/>
+		<timing id="2" start="1.1080272108843536" end="1.4222222222222223" text="من"/>
+		<timing id="3" start="1.443265" end="1.7741496598639457" text="یک"/>
+		<timing id="4" start="1.794467" end="2.3648072562358275" text="قلعه‌ی"/>
+		<timing id="5" start="2.394425" end="2.9068480725623584" text="زیبا"/>
+		<timing id="6" start="3.147755" end="3.657142857142857" text="برای"/>
+		<timing id="7" start="3.781950113378685" end="4.25365" text="خودم"/>
+		<timing id="8" start="4.277231" end="4.44952380952381" text="و"/>
+		<timing id="9" start="4.474920634920635" end="5.192562358276644" text="برادرم"/>
+		<timing id="10" start="5.225882" end="6.296961451247165" text="ساخته‌ام"/>
+	</timings>
+</xml>

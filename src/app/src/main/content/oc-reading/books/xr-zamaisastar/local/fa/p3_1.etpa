@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بعد تخت‌خواب‌ام را مرتب می‌کنم.">
+		<timing id="0" start="0" end="0.4070748299319728" text="بعد" />
+		<timing id="1" start="0.460045" end="1.2785487528344672" text="تخت‌خواب‌ام" />
+		<timing id="2" start="1.308299" end="1.4831746031746031" text="را" />
+		<timing id="3" start="1.4984126984126984" end="2.1028571428571428" text="مرتب" />
+		<timing id="4" start="2.126077" end="2.969251700680272" text="می‌کنم" />
+	</timings>
+</xml>

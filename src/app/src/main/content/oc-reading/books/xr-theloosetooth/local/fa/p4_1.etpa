@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ برای کشیدن دندان، یک نخ را به دور دندان می‌بندد و سپس آن را می‌کشد. با کشیدن نخ، دندان هم بیرون می‌افتد.">
+		<timing id="0" start="0" end="0.827936507936508" text="مادربزرگ" />
+		<timing id="1" start="0.930249" end="1.304671201814059" text="برای" />
+		<timing id="2" start="1.316278" end="1.8597732426303855" text="کشیدن" />
+		<timing id="3" start="1.890249" end="2.3495691609977323" text="دندان" />
+		<timing id="4" start="2.58975" end="2.8299319727891157" text="یک" />
+		<timing id="5" start="2.861859" end="3.165170068027211" text="نخ" />
+		<timing id="6" start="3.186152" end="3.4996825396825395" text="را" />
+		<timing id="7" start="3.596916" end="3.7035827664399092" text="به" />
+		<timing id="8" start="3.716643" end="4.085986394557823" text="دور" />
+		<timing id="9" start="4.122993" end="4.619319727891156" text="دندان" />
+		<timing id="10" start="4.645442" end="5.478458049886621" text="می‌بندد" />
+		<timing id="11" start="5.845623" end="5.974784580498866" text="و" />
+		<timing id="12" start="6.030657596371882" end="6.491428571428571" text="سپس" />
+		<timing id="13" start="6.542947" end="6.729433106575963" text="آن" />
+		<timing id="14" start="6.739591" end="6.969614512471655" text="را" />
+		<timing id="15" start="6.978321995464853" end="7.71265306122449" text="می‌کشد" />
+		<timing id="16" start="7.99492" end="8.132063492063493" text="با" />
+		<timing id="17" start="8.153105" end="8.673378684807256" text="کشیدن" />
+		<timing id="18" start="8.689032" end="9.084807256235827" text="نخ" />
+		<timing id="19" start="9.184217" end="9.711020408163265" text="دندان" />
+		<timing id="20" start="9.721904" end="9.98530612244898" text="هم" />
+		<timing id="21" start="9.992562" end="10.308934240362811" text="بیرون" />
+		<timing id="22" start="10.31619" end="11.15936507936508" text="می‌افتد" />
+	</timings>
+</xml>

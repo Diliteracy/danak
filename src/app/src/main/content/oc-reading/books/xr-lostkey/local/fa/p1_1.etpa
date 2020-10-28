@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کمک! پدر کلیدش را گم کرده است.">
+		<timing id="0" start="0.04208616780045352" end="0.5376870748299319" text="کمک"/>
+		<timing id="1" start="0.7626303854875284" end="1.1704308390022675" text="پدر"/>
+		<timing id="2" start="1.267664" end="1.7059410430839002" text="کلیدش"/>
+		<timing id="3" start="1.751655328798186" end="1.8532426303854874" text="را"/>
+		<timing id="4" start="1.9011337868480727" end="2.147120181405896" text="گم"/>
+		<timing id="5" start="2.216780045351474" end="2.5999092970521542" text="کرده"/>
+		<timing id="6" start="2.6586848072562357" end="2.9714285714285715" text="است"/>
+	</timings>
+</xml>

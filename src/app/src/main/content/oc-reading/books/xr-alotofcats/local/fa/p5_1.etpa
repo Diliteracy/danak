@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من کتاب خواندن را دوست دارم. وقتی من کتاب می‌خوانم، گربه‌ها کنار من می‌نشینند.">
+		<timing id="0" start="0" end="0.23365079365079366" text="من" />
+		<timing id="1" start="0.261224" end="0.6022675736961451" text="کتاب" />
+		<timing id="2" start="0.645079" end="1.0608616780045352" text="خواندن" />
+		<timing id="3" start="1.079002" end="1.311201814058957" text="را" />
+		<timing id="4" start="1.322811" end="1.7248072562358276" text="دوست" />
+		<timing id="5" start="1.742947" end="2.2523356009070294" text="دارم" />
+		<timing id="6" start="2.926439" end="3.236281179138322" text="وقتی" />
+		<timing id="7" start="3.248616" end="3.4750113378684806" text="من" />
+		<timing id="8" start="3.51492" end="3.8806349206349204" text="کتاب" />
+		<timing id="9" start="3.890793650793651" end="4.488707482993197" text="می‌خوانم" />
+		<timing id="10" start="4.823945" end="5.308662131519275" text="گربه‌ها" />
+		<timing id="11" start="5.334058" end="5.764353741496599" text="کنار" />
+		<timing id="12" start="5.773061224489796" end="6.0154195011337865" text="من" />
+		<timing id="13" start="6.022675" end="7.176417233560091" text="می‌نشینند" />
+	</timings>
+</xml>

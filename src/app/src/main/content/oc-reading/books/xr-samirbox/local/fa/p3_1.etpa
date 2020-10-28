@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او چه چیزی پیدا می‌کند؟ بله! یک ذره‌بین که دارد برق می‌زند.">
+		<timing id="0" start="0" end="0.12770975056689343" text="او" />
+		<timing id="1" start="0.138594" end="0.3178231292517007" text="چه" />
+		<timing id="2" start="0.330884" end="0.6008163265306122" text="چیزی" />
+		<timing id="3" start="0.644353" end="0.9280725623582766" text="پیدا" />
+		<timing id="4" start="0.945487" end="1.4802721088435373" text="می‌کند" />
+		<timing id="5" start="2.062946" end="2.562946" text="بله" />
+		<timing id="6" start="2.689886" end="2.8988662131519276" text="یک" />
+		<timing id="7" start="3.0091609977324265" end="3.619410430839002" text="ذره‌بین" />
+		<timing id="8" start="3.660045" end="3.7979138321995465" text="که" />
+		<timing id="9" start="3.818956" end="4.218049886621316" text="دارد" />
+		<timing id="10" start="4.275374" end="4.619319727891156" text="برق" />
+		<timing id="11" start="4.654149659863946" end="5.5626303854875285" text="می‌زند" />
+	</timings>
+</xml>

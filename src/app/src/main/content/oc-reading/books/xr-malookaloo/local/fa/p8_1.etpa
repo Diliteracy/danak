@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آفرین به شاهو و پشمالو!">
+		<timing id="0" start="0" end="0.6704761904761904" text="آفرین"/>
+		<timing id="1" start="0.694509" end="0.7648072562358277" text="به"/>
+		<timing id="2" start="0.8373696145124716" end="1.3670748299319728" text="شاهو"/>
+		<timing id="3" start="1.390294" end="1.5499319727891157" text="و"/>
+		<timing id="4" start="1.570249" end="2.47437641723356" text="پشمالو"/>
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن شب، ماه به آسمان آمد. کلاهِ من که بالای درخت بود روی سرِ ماه بود. ">
+		<timing id="0" start="0" end="0.2147845804988662" text="آن"/>
+		<timing id="1" start="0.259047619047619" end="0.5463945578231293" text="شب"/>
+		<timing id="2" start="0.793832" end="1.1609977324263039" text="ماه"/>
+		<timing id="3" start="1.168979" end="1.2829024943310658" text="به"/>
+		<timing id="4" start="1.290158" end="1.9439455782312924" text="آسمان"/>
+		<timing id="5" start="2.0048979591836735" end="2.4961451247165534" text="آمد"/>
+		<timing id="6" start="2.830657" end="3.168072562358277" text="کلاه"/>
+		<timing id="7" start="3.263854875283447" end="3.5816780045351475" text="من"/>
+		<timing id="8" start="3.680362" end="3.842902494331066" text="که"/>
+		<timing id="9" start="3.885714" end="4.259410430839003" text="بالای"/>
+		<timing id="10" start="4.393650793650794" end="4.89578231292517" text="درخت"/>
+		<timing id="11" start="4.910294784580499" end="5.322448979591837" text="بود"/>
+		<timing id="12" start="5.391383" end="5.663492063492064" text="روی"/>
+		<timing id="13" start="5.6997732426303855" end="6.079274376417233" text="سر"/>
+		<timing id="14" start="6.098726" end="6.489251700680272" text="ماه"/>
+		<timing id="15" start="6.530612" end="7.135056689342403" text="بود"/>
+	</timings>
+</xml>

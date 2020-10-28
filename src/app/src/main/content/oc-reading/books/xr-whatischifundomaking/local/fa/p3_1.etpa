@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید به دو قوطی نیاز دارد. عمو جمشید به او یک قوطی می‌دهد. خانم گل‌بو به او یک قوطیِ  دیگر می‌دهد.">
+		<timing id="0" start="0" end="0.5551020408163265" text="خورشید" />
+		<timing id="1" start="0.6741043083900227" end="0.8409977324263038" text="به" />
+		<timing id="2" start="0.856961" end="1.044172335600907" text="دو" />
+		<timing id="3" start="1.072471" end="1.448344671201814" text="قوطی" />
+		<timing id="4" start="1.4556" end="1.7922902494331066" text="نیاز" />
+		<timing id="5" start="1.806077" end="2.322721088435374" text="دارد" />
+		<timing id="6" start="2.824126" end="3.0439909297052155" text="عمو" />
+		<timing id="7" start="3.088979" end="3.588979" text="جمشید" />
+		<timing id="8" start="3.805170068027211" end="3.944489795918367" text="به" />
+		<timing id="9" start="3.955374" end="4.091791383219955" text="او" />
+		<timing id="10" start="4.102674" end="4.395102040816327" text="یک" />
+		<timing id="11" start="4.454603" end="4.818866213151927" text="قوطی" />
+		<timing id="12" start="4.835555" end="5.3434920634920635" text="می‌دهد" />
+		<timing id="13" start="5.82458" end="6.265034013605442" text="خانم" />
+		<timing id="14" start="6.297505" end="6.976870748299319" text="گل‌بو" />
+		<timing id="15" start="7.04" end="7.16843537414966" text="به" />
+		<timing id="16" start="7.180045" end="7.303401360544218" text="او" />
+		<timing id="17" start="7.317188" end="7.601632653061224" text="یک" />
+		<timing id="18" start="7.804081" end="8.248888888888889" text="قوطی" />
+		<timing id="19" start="8.282266" end="8.836643990929705" text="دیگر" />
+		<timing id="20" start="8.85043" end="9.55718820861678" text="می‌دهد" />
+	</timings>
+</xml>

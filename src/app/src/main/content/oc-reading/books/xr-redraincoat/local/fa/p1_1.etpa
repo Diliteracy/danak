@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روزِ یک‌شنبه، مادرِ مانی یک بارانی قرمز به او داد.">
+		<timing id="0" start="0" end="0.3831292517006803" text="روز" />
+		<timing id="1" start="0.411428" end="1.2125170068027211" text="یک‌شنبه" />
+		<timing id="2" start="1.316281" end="1.782857142857143" text="مادر" />
+		<timing id="3" start="1.7966439909297052" end="2.1333333333333333" text="مانی" />
+		<timing id="4" start="2.168163" end="2.459863945578231" text="یک" />
+		<timing id="5" start="2.492517" end="3.219591836734694" text="بارانی" />
+		<timing id="6" start="3.257324" end="3.7239002267573698" text="قرمز" />
+		<timing id="7" start="3.746715" end="3.900952380952381" text="به" />
+		<timing id="8" start="3.9270748299319727" end="4.035192743764172" text="او" />
+		<timing id="9" start="4.083083" end="4.77968253968254" text="داد" />
+	</timings>
+</xml>

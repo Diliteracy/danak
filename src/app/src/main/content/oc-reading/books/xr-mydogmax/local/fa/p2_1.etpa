@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک سگ دارم.">
+		<timing id="0" start="0" end="0.301859410430839" text="من" />
+		<timing id="1" start="0.317097" end="0.4897959183673469" text="یک" />
+		<timing id="2" start="0.518819" end="1.0188190000000001" text="سگ" />
+		<timing id="3" start="1.054331" end="1.654421768707483" text="دارم" />
+	</timings>
+</xml>

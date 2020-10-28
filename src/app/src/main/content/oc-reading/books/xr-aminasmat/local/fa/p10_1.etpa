@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس از مدتی، پرنده‌ی کوچک روی یک شاخه نشست و آواز خواند. در زیر آن درخت، آمنه ردپای مادرش را دید.">
+		<timing id="0" start="0" end="0.1654421768707483" text="پس" />
+		<timing id="1" start="0.20535147392290248" end="0.37732426303854877" text="از" />
+		<timing id="2" start="0.392562" end="1.110204081632653" text="مدتی" />
+		<timing id="3" start="1.244444" end="1.8438095238095238" text="پرنده‌ی" />
+		<timing id="4" start="1.853272" end="2.382222222222222" text="کوچک" />
+		<timing id="5" start="2.527346" end="2.8168707482993196" text="روی" />
+		<timing id="6" start="2.853877551020408" end="3.013514739229025" text="یک" />
+		<timing id="7" start="3.026575963718821" end="3.4082539682539683" text="شاخه" />
+		<timing id="8" start="3.429297" end="3.9466666666666668" text="نشست" />
+		<timing id="9" start="4.180316" end="4.292789115646259" text="و" />
+		<timing id="10" start="4.316819" end="4.895056689342404" text="آواز" />
+		<timing id="11" start="4.913922" end="5.413922" text="خواند" />
+		<timing id="12" start="6.296961" end="6.468208616780045" text="در" />
+		<timing id="13" start="6.492879" end="6.778775510204081" text="زیر" />
+		<timing id="14" start="6.796916" end="6.973968253968254" text="آن" />
+		<timing id="15" start="6.997131" end="7.497131" text="درخت" />
+		<timing id="16" start="7.768526" end="8.32798185941043" text="آمنه" />
+		<timing id="17" start="8.461496" end="9.172607709750567" text="ردپای" />
+		<timing id="18" start="9.203083" end="9.822040816326531" text="مادرش" />
+		<timing id="19" start="9.830748" end="10.034648526077097" text="را" />
+		<timing id="20" start="10.044807" end="10.684807256235828" text="دید" />
+	</timings>
+</xml>

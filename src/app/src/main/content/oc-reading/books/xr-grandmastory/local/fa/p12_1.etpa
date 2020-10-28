@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نوید، آرام در قفس را باز کرد. آن‌ها بی‌سروصدا از غار بیرون آمدند.">
+		<timing id="0" start="0" end="0.8221315192743764" text="نوید" />
+		<timing id="1" start="1.111655" end="1.8351020408163266" text="آرام" />
+		<timing id="2" start="1.86702947845805" end="2.2124263038548753" text="در" />
+		<timing id="3" start="2.2298412698412697" end="2.824126984126984" text="قفس" />
+		<timing id="4" start="2.839365" end="3.160090702947846" text="را" />
+		<timing id="5" start="3.173877" end="3.643356009070295" text="باز" />
+		<timing id="6" start="3.668027" end="4.187573696145125" text="کرد" />
+		<timing id="7" start="5.013333" end="5.632290249433106" text="آن‌ها" />
+		<timing id="8" start="5.648002" end="6.978321995464853" text="بی‌سروصدا" />
+		<timing id="9" start="7.164081" end="7.499319727891156" text="از" />
+		<timing id="10" start="7.580589" end="8.037732426303855" text="غار" />
+		<timing id="11" start="8.063129" end="8.563129" text="بیرون" />
+		<timing id="12" start="8.585578" end="9.818412698412699" text="آمدند" />
+	</timings>
+</xml>

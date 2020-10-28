@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها تندتر و تند‌تر می‌روند. مردم از جلوی آن‌ها خودشان را کنار می‌کشند.">
+		<timing id="0" start="0" end="0.43174603174603177" text="آن‌ها"/>
+		<timing id="1" start="0.468752" end="1.1392290249433106" text="تندتر"/>
+		<timing id="2" start="1.154467" end="1.3191836734693878" text="و"/>
+		<timing id="3" start="1.364907" end="2.0005442176870747" text="تندتر"/>
+		<timing id="4" start="2.016506" end="2.74140589569161" text="می‌روند"/>
+		<timing id="5" start="3.030929" end="3.7231746031746034" text="مردم"/>
+		<timing id="6" start="3.811278" end="4.089614512471655" text="از"/>
+		<timing id="7" start="4.100351" end="4.521360544217687" text="جلوی"/>
+		<timing id="8" start="4.533696" end="5.033696" text="آن‌ها"/>
+		<timing id="9" start="5.195464" end="5.765804988662132" text="خودشان"/>
+		<timing id="10" start="5.800752" end="5.98639455782313" text="را"/>
+		<timing id="11" start="5.99129" end="6.3927437641723355" text="کنار"/>
+		<timing id="12" start="6.41233560090703" end="7.270748299319728" text="می‌کشند"/>
+	</timings>
+</xml>

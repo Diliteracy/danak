@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیلا ناراحت بود. با خود می‌گفت، شاید جوجه‌های دیگر درست می‌گویند.">
+		<timing id="0" start="0" end="0.4266666666666667" text="شیلا" />
+		<timing id="1" start="0.448435" end="1.1080272108843536" text="ناراحت" />
+		<timing id="2" start="1.153741" end="1.4360090702947845" text="بود" />
+		<timing id="3" start="1.9345124716553288" end="2.0382766439909297" text="با" />
+		<timing id="4" start="2.067301" end="2.351746031746032" text="خود" />
+		<timing id="5" start="2.371337" end="2.8328344671201813" text="می‌گفت" />
+		<timing id="6" start="3.370521" end="3.765986394557823" text="شاید" />
+		<timing id="7" start="3.773968" end="4.397278911564626" text="جوجه‌های" />
+		<timing id="8" start="4.416145" end="4.818140589569161" text="دیگر" />
+		<timing id="9" start="4.834829" end="5.288344671201814" text="درست" />
+		<timing id="10" start="5.302857" end="6.172154195011338" text="می‌گویند" />
+	</timings>
+</xml>

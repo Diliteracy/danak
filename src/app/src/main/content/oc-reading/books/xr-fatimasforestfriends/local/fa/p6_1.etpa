@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فاطمه به یک شاخه‌ی بزرگ رسید. سنجاب در آن‌جا منتظر او بود.">
+		<timing id="0" start="0" end="0.54421768707483" text="فاطمه"/>
+		<timing id="1" start="0.735782" end="0.8206802721088435" text="به"/>
+		<timing id="2" start="0.860589" end="1.0100680272108844" text="یک"/>
+		<timing id="3" start="1.018775" end="1.646439909297052" text="شاخه‌ی"/>
+		<timing id="4" start="1.658083" end="2.2922448979591836" text="بزرگ"/>
+		<timing id="5" start="2.3004" end="2.734875283446712" text="رسید"/>
+		<timing id="6" start="3.254421" end="4.055510204081632" text="سنجاب"/>
+		<timing id="7" start="4.250702" end="4.461133786848072" text="در"/>
+		<timing id="8" start="4.461133786848072" end="4.741224489795918" text="آن‌جا"/>
+		<timing id="9" start="4.759365" end="5.461768707482993" text="منتظر"/>
+		<timing id="10" start="5.475555" end="5.730975056689342" text="او"/>
+		<timing id="11" start="5.737251" end="6.246893424036281" text="بود"/>
+	</timings>
+</xml>

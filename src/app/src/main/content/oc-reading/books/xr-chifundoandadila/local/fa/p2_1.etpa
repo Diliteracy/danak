@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا و دوست‌اش سام دارند دنبال آن‌ها می‌روند. پسرها دارند با هم یواش حرف می‌زنند و می‌خندند.">
+		<timing id="0" start="0" end="0.3795011337868481" text="دانا" />
+		<timing id="1" start="0.397641" end="0.5667120181405896" text="و" />
+		<timing id="2" start="0.584852" end="1.0231292517006803" text="دوست‌اش" />
+		<timing id="3" start="1.073094" end="1.573094" text="سام" />
+		<timing id="4" start="1.791564" end="2.303854875283447" text="دارند" />
+		<timing id="5" start="2.35102" end="2.903219954648526" text="دنبال" />
+		<timing id="6" start="2.90975" end="3.2631292517006805" text="آن‌ها" />
+		<timing id="7" start="3.295056689342404" end="3.9938321995464854" text="می‌روند" />
+		<timing id="8" start="4.6447165532879815" end="5.138866213151927" text="پسرها" />
+		<timing id="9" start="5.164263" end="5.664263" text="دارند" />
+		<timing id="10" start="5.842721088435374" end="6.032108843537415" text="با" />
+		<timing id="11" start="6.049523" end="6.329614512471656" text="هم" />
+		<timing id="12" start="6.339047" end="6.947845804988662" text="یواش" />
+		<timing id="13" start="6.964535" end="7.279455782312925" text="حرف" />
+		<timing id="14" start="7.300498" end="8.027573696145124" text="می‌زنند" />
+		<timing id="15" start="8.125532" end="8.30185941043084" text="و" />
+		<timing id="16" start="8.324353" end="9.359092970521543" text="می‌خندند" />
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا به آسمان نگاه می‌کند و یک هواپیما را می‌بیند.">
+		<timing id="0" start="0" end="0.3729705215419501" text="رویا" />
+		<timing id="1" start="0.379353" end="0.49777777777777776" text="به" />
+		<timing id="2" start="0.51755" end="1.0463492063492064" text="آسمان" />
+		<timing id="3" start="1.059095" end="1.4585034013605442" text="نگاه" />
+		<timing id="4" start="1.46721" end="1.9504761904761905" text="می‌کند" />
+		<timing id="5" start="2.1355102040816325" end="2.2356462585034014" text="و" />
+		<timing id="6" start="2.263219954648526" end="2.47437641723356" text="یک" />
+		<timing id="7" start="2.488163" end="3.140498866213152" text="هواپیما" />
+		<timing id="8" start="3.160090702947846" end="3.3342403628117916" text="را" />
+		<timing id="9" start="3.353832" end="4.21297052154195" text="می‌بیند" />
+	</timings>
+</xml>

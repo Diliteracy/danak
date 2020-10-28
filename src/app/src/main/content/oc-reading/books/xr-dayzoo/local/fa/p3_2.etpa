@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نگاه کن! یک شیر.">
+		<timing id="0" start="0" end="0.46730158730158733" text="نگاه"/>
+		<timing id="1" start="0.524229" end="0.8192290249433106" text="کن"/>
+		<timing id="2" start="1.010793" end="1.3024943310657597" text="یک"/>
+		<timing id="3" start="1.369251700680272" end="2.1253514739229025" text="شیر"/>
+	</timings>
+</xml>

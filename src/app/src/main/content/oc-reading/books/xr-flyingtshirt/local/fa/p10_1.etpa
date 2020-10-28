@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها به خانه برمی‌گردند.">
+		<timing id="0" start="0" end="0.5863038548752835" text="بچه‌ها" />
+		<timing id="1" start="0.597188" end="0.7096598639455782" text="به" />
+		<timing id="2" start="0.734331" end="1.1210884353741497" text="خانه" />
+		<timing id="3" start="1.129795" end="2.3691609977324264" text="برمی‌گردند" />
+	</timings>
+</xml>

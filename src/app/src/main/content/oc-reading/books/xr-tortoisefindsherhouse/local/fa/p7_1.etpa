@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش هم خانه‌ی لاک‌پشت را ندیده بود.">
+		<timing id="0" start="0" end="0.32580498866213153" text="موش" />
+		<timing id="1" start="0.357006" end="0.6320181405895692" text="هم" />
+		<timing id="2" start="0.740861" end="1.1755102040816328" text="خانه‌ی" />
+		<timing id="3" start="1.19365" end="1.7298866213151927" text="لاک‌پشت" />
+		<timing id="4" start="1.755283" end="1.949750566893424" text="را" />
+		<timing id="5" start="1.964263" end="2.3771428571428572" text="ندیده" />
+		<timing id="6" start="2.402539" end="2.902539" text="بود" />
+	</timings>
+</xml>

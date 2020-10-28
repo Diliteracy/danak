@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ گفت: «آن را به روی بام بیانداز تا کلاغ آن را با خود ببرد و در دل‌ات یک آرزو بکن.»">
+		<timing id="0" start="0" end="0.8010884353741496" text="مادربزرگ" />
+		<timing id="1" start="0.810991" end="1.310991" text="گفت" />
+		<timing id="2" start="1.890249" end="2.026666666666667" text="آن" />
+		<timing id="3" start="2.049131" end="2.237097505668934" text="را" />
+		<timing id="4" start="2.263308" end="2.353922902494331" text="به" />
+		<timing id="5" start="2.364081632653061" end="2.6877097505668934" text="روی" />
+		<timing id="6" start="2.707301" end="2.9830385487528344" text="بام" />
+		<timing id="7" start="3.005532" end="3.644807256235828" text="بیانداز" />
+		<timing id="8" start="3.920544" end="4.12952380952381" text="تا" />
+		<timing id="9" start="4.181768" end="4.6512471655328795" text="کلاغ" />
+		<timing id="10" start="4.691882086167801" end="4.839909297052154" text="آن" />
+		<timing id="11" start="4.861466" end="5.058321995464852" text="را" />
+		<timing id="12" start="5.075011337868481" end="5.228843537414966" text="با" />
+		<timing id="13" start="5.261496" end="5.536507936507936" text="خود" />
+		<timing id="14" start="5.564807" end="6.290430839002267" text="ببرد" />
+		<timing id="15" start="6.487074" end="6.6321995464852606" text="و" />
+		<timing id="16" start="6.653968" end="6.8854421768707486" text="در" />
+		<timing id="17" start="6.906485" end="7.386848072562358" text="دل‌ات" />
+		<timing id="18" start="7.611065" end="7.911473922902494" text="یک" />
+		<timing id="19" start="7.964444" end="8.499954648526078" text="آرزو" />
+		<timing id="20" start="8.502131519274377" end="9.071746031746033" text="بکن" />
+	</timings>
+</xml>

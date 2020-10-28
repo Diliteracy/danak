@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آرزوی او این است که وقتی بزرگ شد یک خلبان شود.">
+		<timing id="0" start="0" end="0.5478458049886621" text="آرزوی" />
+		<timing id="1" start="0.5572789115646258" end="0.7742403628117914" text="او" />
+		<timing id="2" start="0.782222" end="0.9462131519274376" text="این" />
+		<timing id="3" start="0.974512" end="1.273469387755102" text="است" />
+		<timing id="4" start="1.488979" end="1.5905668934240362" text="که" />
+		<timing id="5" start="1.605804" end="2.0397278911564625" text="وقتی" />
+		<timing id="6" start="2.066574" end="2.47437641723356" text="بزرگ" />
+		<timing id="7" start="2.488163" end="2.842267573696145" text="شد" />
+		<timing id="8" start="2.986666" end="3.191292517006803" text="یک" />
+		<timing id="9" start="3.215963718820862" end="3.8458049886621315" text="خلبان" />
+		<timing id="10" start="3.861043" end="4.451700680272109" text="شود" />
+	</timings>
+</xml>

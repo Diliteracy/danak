@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باران بند آمد.">
+		<timing id="0" start="0" end="0.4636734693877551" text="باران"/>
+		<timing id="1" start="0.58195" end="0.8308390022675737" text="بند"/>
+		<timing id="2" start="0.9491156462585034" end="1.6500680272108843" text="آمد"/>
+	</timings>
+</xml>

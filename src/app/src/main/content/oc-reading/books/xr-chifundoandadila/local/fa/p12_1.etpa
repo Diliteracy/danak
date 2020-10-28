@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر می‌گوید: «دانا! تو ملافه مرا برداشتی، خواهرت را ترساندی و سبب شدی تخم‌مرغ‌هایی که خریده بود، بشکنند.»">
+		<timing id="0" start="0" end="0.37514739229024946" text="مادر" />
+		<timing id="1" start="0.383129" end="0.8946938775510204" text="می‌گوید" />
+		<timing id="2" start="1.267664" end="1.767664" text="دانا" />
+		<timing id="3" start="2.138412" end="2.30312925170068" text="تو" />
+		<timing id="4" start="2.316657" end="2.845170068027211" text="ملافه" />
+		<timing id="5" start="2.872743" end="3.1049433106575965" text="مرا" />
+		<timing id="6" start="3.139773" end="4.123718820861678" text="برداشتی" />
+		<timing id="7" start="4.249977" end="4.821043083900227" text="خواهرت" />
+		<timing id="8" start="4.911020408163266" end="5.019138321995465" text="را" />
+		<timing id="9" start="5.039236" end="5.920362811791383" text="ترساندی" />
+		<timing id="10" start="6.08" end="6.191020408163265" text="و" />
+		<timing id="11" start="6.208435" end="6.624943310657597" text="سبب" />
+		<timing id="12" start="6.643083900226757" end="6.940589569160998" text="شدی" />
+		<timing id="13" start="6.964535" end="7.664761904761905" text="تخم‌مرغ‌هایی" />
+		<timing id="14" start="7.685094" end="7.777959183673469" text="که" />
+		<timing id="15" start="7.798276" end="8.216235827664399" text="خریده" />
+		<timing id="16" start="8.235101" end="8.430294784580498" text="بود" />
+		<timing id="17" start="8.45061224489796" end="9.351111111111111" text="بشکنند" />
+	</timings>
+</xml>

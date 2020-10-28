@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدر به سرِ کار می‌رود. او دیر به خانه برمی‌گردد.">
+		<timing id="0" start="0" end="0.45931972789115644" text="پدر"/>
+		<timing id="1" start="0.675555" end="0.7278004535147392" text="به"/>
+		<timing id="2" start="0.7611791383219955" end="1.0949659863945578" text="سر"/>
+		<timing id="3" start="1.130011" end="1.469387755102041" text="کار"/>
+		<timing id="4" start="1.4839" end="2.0215873015873016" text="می‌رود"/>
+		<timing id="5" start="2.69424" end="2.909750566893424" text="او"/>
+		<timing id="6" start="2.9300680272108846" end="3.2188662131519274" text="دیر"/>
+		<timing id="7" start="3.245714" end="3.359637188208617" text="به"/>
+		<timing id="8" start="3.369745" end="3.7108390022675737" text="خانه"/>
+		<timing id="9" start="3.73043" end="5.049614512471655" text="برمی‌گردد"/>
+	</timings>
+</xml>

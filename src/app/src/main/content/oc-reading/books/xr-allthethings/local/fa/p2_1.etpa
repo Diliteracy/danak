@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک سرآشپز بشوم و برای خانواده و دوستان‌ام غذا بپزم.">
+		<timing id="0" start="0" end="0.3969160997732426" text="من" />
+		<timing id="1" start="0.436825" end="0.8555102040816327" text="می‌خواهم" />
+		<timing id="2" start="0.873859" end="1.2284807256235828" text="وقتی" />
+		<timing id="3" start="1.248072" end="1.6580498866213151" text="بزرگ" />
+		<timing id="4" start="1.693605" end="2.1130158730158732" text="شدم" />
+		<timing id="5" start="2.298775" end="2.5462131519274376" text="یک" />
+		<timing id="6" start="2.575963" end="3.411156462585034" text="سرآشپز" />
+		<timing id="7" start="3.432925" end="3.961904761904762" text="بشوم" />
+		<timing id="8" start="4.199909" end="4.334875283446712" text="و" />
+		<timing id="9" start="4.376235" end="4.747755102040816" text="برای" />
+		<timing id="10" start="4.765895" end="5.508934240362811" text="خانواده" />
+		<timing id="11" start="5.527074829931973" end="5.689614512471655" text="و" />
+		<timing id="12" start="5.708158" end="6.526984126984127" text="دوستان‌ام" />
+		<timing id="13" start="6.607528" end="7.024761904761904" text="غذا" />
+		<timing id="14" start="7.055238095238095" end="8.009433106575964" text="بپزم" />
+	</timings>
+</xml>

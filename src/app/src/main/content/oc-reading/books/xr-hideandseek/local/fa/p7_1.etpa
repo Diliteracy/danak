@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پونه گریه می‌کند. آن‌ها او را فراموش کرده‌اند.">
+		<timing id="0" start="0" end="0.523021" text="پونه"/>
+		<timing id="1" start="0.583401" end="1.1058503401360544" text="گریه"/>
+		<timing id="2" start="1.127619" end="1.6522448979591837" text="می‌کند"/>
+		<timing id="3" start="2.47492" end="2.9648979591836735" text="آن‌ها"/>
+		<timing id="4" start="2.981587" end="3.1296145124716555" text="او"/>
+		<timing id="5" start="3.144126" end="3.3023129251700682" text="را"/>
+		<timing id="6" start="3.3676190476190477" end="4.08671201814059" text="فراموش"/>
+		<timing id="7" start="4.099773242630386" end="4.982131519274376" text="کرده‌اند"/>
+	</timings>
+</xml>

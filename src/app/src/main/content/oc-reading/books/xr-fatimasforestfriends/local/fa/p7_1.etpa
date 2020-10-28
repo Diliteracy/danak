@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فاطمه و سنجاب با هم در بالای درخت بازی کردند. آن‌ها بسیار شاد بودند.">
+		<timing id="0" start="0" end="0.523021" text="فاطمه"/>
+		<timing id="1" start="0.534607" end="0.6965986394557823" text="و"/>
+		<timing id="2" start="0.713287" end="1.311201814058957" text="سنجاب"/>
+		<timing id="3" start="1.467936" end="1.672562358276644" text="با"/>
+		<timing id="4" start="1.6878" end="2.0411791383219953" text="هم"/>
+		<timing id="5" start="2.197913" end="2.422857142857143" text="در"/>
+		<timing id="6" start="2.453333" end="2.9380498866213154" text="بالای"/>
+		<timing id="7" start="2.969173" end="3.469173" text="درخت"/>
+		<timing id="8" start="3.720997" end="4.070748299319728" text="بازی"/>
+		<timing id="9" start="4.114285714285714" end="4.73687074829932" text="کردند"/>
+		<timing id="10" start="5.03873" end="5.53873" text="آن‌ها"/>
+		<timing id="11" start="5.590204" end="6.151836734693878" text="بسیار"/>
+		<timing id="12" start="6.17795918367347" end="6.611156462585034" text="شاد"/>
+		<timing id="13" start="6.627845" end="7.431111111111111" text="بودند"/>
+	</timings>
+</xml>

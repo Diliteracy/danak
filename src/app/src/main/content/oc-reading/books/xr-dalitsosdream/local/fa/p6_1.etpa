@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او برای آقا بهنام دست تکان می‌دهد. او برای خانم گل‌بو دست تکان داد.">
+		<timing id="0" start="0" end="0.1414965986394558" text="او"/>
+		<timing id="1" start="0.152654" end="0.6189569160997732" text="برای"/>
+		<timing id="2" start="0.63492" end="0.9331519274376417" text="آقا"/>
+		<timing id="3" start="0.943313" end="1.4991383219954648" text="بهنام"/>
+		<timing id="4" start="1.612335" end="2.1667120181405894" text="دست"/>
+		<timing id="5" start="2.177596" end="2.5331519274376415" text="تکان"/>
+		<timing id="6" start="2.542585" end="3.109297052154195" text="می‌دهد"/>
+		<timing id="7" start="3.937959" end="4.070748299319728" text="او"/>
+		<timing id="8" start="4.092596" end="4.387120181405896" text="برای"/>
+		<timing id="9" start="4.469115646258503" end="4.992290249433107" text="خانم"/>
+		<timing id="10" start="5.05034" end="5.743310657596372" text="گل‌بو"/>
+		<timing id="11" start="5.863764" end="6.363764" text="دست"/>
+		<timing id="12" start="6.407981" end="6.788208616780046" text="تکان"/>
+		<timing id="13" start="6.801936" end="7.301224489795918" text="داد"/>
+	</timings>
+</xml>

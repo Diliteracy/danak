@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="لباس من نارنجی است.">
+		<timing id="0" start="0" end="0.5347845804988662" text="لباس"/>
+		<timing id="1" start="0.6668480725623582" end="0.9280725623582766" text="من"/>
+		<timing id="2" start="1.139954" end="1.8169614512471655" text="نارنجی"/>
+		<timing id="3" start="1.9272562358276644" end="2.3880272108843537" text="است"/>
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او به سرعت به بالای لاکِ لاک‌پشت رفت و روی آن نشست.">
+		<timing id="0" start="0" end="0.11972789115646258" text="او" />
+		<timing id="1" start="0.140647" end="0.2597732426303855" text="به" />
+		<timing id="2" start="0.277913" end="0.7779130000000001" text="سرعت" />
+		<timing id="3" start="0.941133" end="1.0993197278911564" text="به" />
+		<timing id="4" start="1.114557" end="1.614557" text="بالای" />
+		<timing id="5" start="1.623219954648526" end="1.8960544217687074" text="لاک" />
+		<timing id="6" start="1.935238" end="2.6173242630385487" text="لاک‌پشت" />
+		<timing id="7" start="2.643795" end="3.0273015873015874" text="رفت" />
+		<timing id="8" start="3.184761" end="3.337142857142857" text="و" />
+		<timing id="9" start="3.358095" end="3.617233560090703" text="روی" />
+		<timing id="10" start="3.630855" end="3.8559637188208615" text="آن" />
+		<timing id="11" start="3.870476" end="4.6512471655328795" text="نشست" />
+	</timings>
+</xml>

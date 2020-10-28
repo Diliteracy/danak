@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این آرزو است، آرزو معلم است.">
+		<timing id="0" start="0" end="0.1255328798185941" text="این" />
+		<timing id="1" start="0.14802721088435375" end="0.6465306122448979" text="آرزو" />
+		<timing id="2" start="0.672653" end="1.172653" text="است" />
+		<timing id="3" start="1.576054" end="1.969342403628118" text="آرزو" />
+		<timing id="4" start="1.993157" end="2.4627664399092972" text="معلم" />
+		<timing id="5" start="2.475102" end="2.985215419501134" text="است" />
+	</timings>
+</xml>

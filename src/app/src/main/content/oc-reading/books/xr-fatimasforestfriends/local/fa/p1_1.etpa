@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فاطمه کتاب خواندن را خیلی دوست دارد. او دوست دارد در جنگل کتاب بخواند.">
+		<timing id="0" start="0" end="0.6733786848072563" text="فاطمه"/>
+		<timing id="1" start="0.922267" end="1.2872562358276645" text="کتاب"/>
+		<timing id="2" start="1.319183" end="1.817687074829932" text="خواندن"/>
+		<timing id="3" start="1.83365" end="1.9453968253968255" text="را"/>
+		<timing id="4" start="1.967253" end="2.5621768707482993" text="خیلی"/>
+		<timing id="5" start="2.5749" end="2.8843537414965987" text="دوست"/>
+		<timing id="6" start="2.913127" end="3.413127" text="دارد"/>
+		<timing id="7" start="3.74204" end="3.9379591836734695" text="او"/>
+		<timing id="8" start="3.969886" end="4.271746031746032" text="دوست"/>
+		<timing id="9" start="4.285532" end="4.703492063492064" text="دارد"/>
+		<timing id="10" start="4.919002267573696" end="5.1105668934240365" text="در"/>
+		<timing id="11" start="5.155555555555556" end="5.7549206349206345" text="جنگل"/>
+		<timing id="12" start="5.937052" end="6.395646258503401" text="کتاب"/>
+		<timing id="13" start="6.405567" end="7.270748299319728" text="بخواند"/>
+	</timings>
+</xml>

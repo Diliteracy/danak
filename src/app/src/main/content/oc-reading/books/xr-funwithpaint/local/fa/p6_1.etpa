@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این سوی در را که مینا قرمز کرده دوست داری؟">
+		<timing id="0" start="0" end="0.13859410430839003" text="این"/>
+		<timing id="1" start="0.2198639455782313" end="0.5594557823129251" text="سوی"/>
+		<timing id="2" start="0.576012" end="0.8555102040816327" text="در"/>
+		<timing id="3" start="0.861854" end="1.1123809523809525" text="را"/>
+		<timing id="4" start="1.381207" end="1.5216326530612245" text="که"/>
+		<timing id="5" start="1.533446" end="1.8336507936507938" text="مینا"/>
+		<timing id="6" start="1.85687" end="2.276281179138322" text="قرمز"/>
+		<timing id="7" start="2.314739" end="2.824126984126984" text="کرده"/>
+		<timing id="8" start="2.9467573696145126" end="3.315374149659864" text="دوست"/>
+		<timing id="9" start="3.342947" end="4.11718820861678" text="داری"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چوبِ بازیِ من پشتِ در نیست.">
+		<timing id="0" start="0" end="0.2917006802721088" text="چوب" />
+		<timing id="1" start="0.304761" end="0.7822222222222223" text="بازی" />
+		<timing id="2" start="0.7880272108843538" end="1.103673469387755" text="من" />
+		<timing id="3" start="1.329342" end="1.708843537414966" text="پشت" />
+		<timing id="4" start="1.738594" end="2.1086621315192744" text="در" />
+		<timing id="5" start="2.1217233560090705" end="2.7711564625850342" text="نیست" />
+	</timings>
+</xml>

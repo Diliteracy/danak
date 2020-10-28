@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌خواهم بیرون بروم و بازی کنم. اما دوستان من باران را دوست ندارند.">
+		<timing id="0" start="0" end="0.2728344671201814" text="من"/>
+		<timing id="1" start="0.292426" end="0.954920634920635" text="می‌خواهم"/>
+		<timing id="2" start="0.963504" end="1.3910204081632653" text="بیرون"/>
+		<timing id="3" start="1.407709" end="2.076734693877551" text="بروم"/>
+		<timing id="4" start="2.261043" end="2.4729251700680273" text="و"/>
+		<timing id="5" start="2.498321" end="3.0171428571428573" text="بازی"/>
+		<timing id="6" start="3.024388" end="3.6498866213151926" text="کنم"/>
+		<timing id="7" start="4.085260770975057" end="4.4045351473922905" text="اما"/>
+		<timing id="8" start="4.424126" end="4.985759637188209" text="دوستان"/>
+		<timing id="9" start="4.996643990929705" end="5.318095238095238" text="من"/>
+		<timing id="10" start="5.520544" end="5.98204081632653" text="بارا"/>
+		<timing id="11" start="5.99365" end="6.224399092970522" text="را"/>
+		<timing id="12" start="6.265759" end="6.596643990929706" text="دوست"/>
+		<timing id="13" start="6.612607" end="7.315736961451247" text="ندارند"/>
+	</timings>
+</xml>

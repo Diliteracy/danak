@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک روز هومان با پدرش بازی می‌کرد. او فراموش کرده بود که لباس پرستارها را پوشیده است.">
+		<timing id="0" start="0" end="0.2829931972789116" text="یک" />
+		<timing id="1" start="0.35192743764172335" end="0.6124263038548753" text="روز" />
+		<timing id="2" start="0.642176" end="0.9556462585034013" text="هومان" />
+		<timing id="3" start="0.97814" end="1.1160090702947847" text="با" />
+		<timing id="4" start="1.156643" end="1.5811337868480726" text="پدرش" />
+		<timing id="5" start="1.623219" end="2.0179591836734696" text="بازی" />
+		<timing id="6" start="2.0513378684807257" end="2.648571" text="می‌کرد" />
+		<timing id="7" start="2.946757" end="3.07156462585034" text="او" />
+		<timing id="8" start="3.123083" end="3.6273922902494333" text="فراموش" />
+		<timing id="9" start="3.662947" end="3.98875283446712" text="کرده" />
+		<timing id="10" start="4.005442" end="4.350113378684807" text="بود" />
+		<timing id="11" start="4.402043" end="4.534421768707483" text="که" />
+		<timing id="12" start="4.550385" end="5.009705215419501" text="لباس" />
+		<timing id="13" start="5.051065" end="5.7824943310657595" text="پرستارها" />
+		<timing id="14" start="5.810068" end="5.96172335600907" text="را" />
+		<timing id="15" start="6.024126" end="6.404353741496599" text="پوشیده" />
+		<timing id="16" start="6.46458" end="6.973968253968254" text="است" />
+	</timings>
+</xml>

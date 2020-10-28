@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او تندتر از فیل می‌دود.">
+		<timing id="0" start="0" end="0.27718820861678006" text="او"/>
+		<timing id="1" start="0.470204" end="1.1261678004535147" text="تندتر"/>
+		<timing id="2" start="1.14140589569161" end="1.2792743764172336" text="از"/>
+		<timing id="3" start="1.3496598639455781" end="1.6914285714285715" text="فیل"/>
+		<timing id="4" start="1.703764" end="2.451156462585034" text="می‌دود"/>
+	</timings>
+</xml>

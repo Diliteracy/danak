@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این‌جا جایی است که قالی‌های‌مان را نگه می‌داریم.">
+		<timing id="0" start="0" end="0.3795011337868481" text="این‌جا"/>
+		<timing id="1" start="0.415782" end="0.7764172335600907" text="جایی"/>
+		<timing id="2" start="0.8736507936507937" end="1.2466213151927437" text="است"/>
+		<timing id="3" start="1.562267" end="1.6957823129251701" text="که"/>
+		<timing id="4" start="1.706752" end="2.5861224489795918" text="قالی‌های‌مان"/>
+		<timing id="5" start="2.600634" end="2.8052607709750568" text="را"/>
+		<timing id="6" start="2.84009" end="3.2406349206349208" text="نگه"/>
+		<timing id="7" start="3.269659" end="4.025759637188209" text="می‌داریم"/>
+	</timings>
+</xml>

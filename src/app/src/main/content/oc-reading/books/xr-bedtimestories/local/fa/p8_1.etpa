@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="قصه‌ای که من بیش‌تر از همه دوست دارم، درباره‌ی یک ببر است. او درونِ گودالی می‌افتد.">
+		<timing id="0" start="0" end="0.39111111111111113" text="قصه‌ای"/>
+		<timing id="1" start="0.41387" end="0.6066213151927438" text="که"/>
+		<timing id="2" start="0.6109750566893424" end="0.8453514739229024" text="من"/>
+		<timing id="3" start="0.863492" end="1.2705668934240364" text="بیش‌تر"/>
+		<timing id="4" start="1.280725" end="1.426575963718821" text="از"/>
+		<timing id="5" start="1.4897052154195012" end="1.8205895691609977" text="همه"/>
+		<timing id="6" start="1.8742857142857143" end="2.1732426303854875" text="دوست"/>
+		<timing id="7" start="2.2175056689342405" end="2.5629024943310657" text="دارم"/>
+		<timing id="8" start="2.890158" end="3.52" text="درباره‌ی"/>
+		<timing id="9" start="3.53883" end="3.841451247165533" text="یک"/>
+		<timing id="10" start="3.87755" end="4.334149659863946" text="ببر"/>
+		<timing id="11" start="4.348599" end="4.848599" text="است"/>
+		<timing id="12" start="5.526349" end="5.722993197278911" text="او"/>
+		<timing id="13" start="5.744624" end="6.244624" text="درون"/>
+		<timing id="14" start="6.269387" end="6.851337868480726" text="گودالی"/>
+		<timing id="15" start="6.8706" end="7.713378684807256" text="می‌افتد"/>
+	</timings>
+</xml>

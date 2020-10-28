@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اکنون همه‌ی جانداران دارند می‌رقصند. تو هم دوست داری برقصی؟">
+		<timing id="0" start="0" end="0.4985034013605442" text="اکنون"/>
+		<timing id="1" start="0.719863" end="1.3235374149659864" text="همه‌ی"/>
+		<timing id="2" start="1.350939" end="2.230566893424036" text="جانداران"/>
+		<timing id="3" start="2.411972" end="2.9438548752834466" text="دارند"/>
+		<timing id="4" start="2.977233" end="3.8820861678004537" text="می‌رقصند"/>
+		<timing id="5" start="4.60625850340136" end="4.7129251700680275" text="تو"/>
+		<timing id="6" start="4.7259863945578235" end="4.888526077097506" text="هم"/>
+		<timing id="7" start="4.995918367346939" end="5.345668934240363" text="دوست"/>
+		<timing id="8" start="5.349297052154195" end="5.675102040816326" text="داری"/>
+		<timing id="9" start="5.691065" end="6.572698412698412" text="برقصی"/>
+	</timings>
+</xml>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا مانند پرنده‌ها بال ندارد.">
+		<timing id="0" start="0" end="0.523021" text="رویا" />
+		<timing id="1" start="0.546619" end="1.0775510204081633" text="مانند" />
+		<timing id="2" start="1.089886" end="1.7066666666666668" text="پرنده‌ها" />
+		<timing id="3" start="1.849614" end="2.1754195011337867" text="بال" />
+		<timing id="4" start="2.189206" end="2.984489795918367" text="ندارد" />
+	</timings>
+</xml>

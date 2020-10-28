@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش یک نخ را به دور کیک پیچید. او باید کیک را به خانه‌اش می‌برد.">
+		<timing id="0" start="0" end="0.3178231292517007" text="موش" />
+		<timing id="1" start="0.3294331065759637" end="0.5572789115646258" text="یک" />
+		<timing id="2" start="0.572517" end="0.8700226757369615" text="نخ" />
+		<timing id="3" start="0.881632" end="1.0993197278911564" text="را" />
+		<timing id="4" start="1.121088" end="1.225578231292517" text="به" />
+		<timing id="5" start="1.242993" end="1.5201814058956915" text="دور" />
+		<timing id="6" start="1.549206" end="1.938140589569161" text="کیک" />
+		<timing id="7" start="1.983129" end="2.614421768707483" text="پیچید" />
+		<timing id="8" start="3.589659" end="3.739138321995465" text="او" />
+		<timing id="9" start="3.755102" end="4.115736961451248" text="باید" />
+		<timing id="10" start="4.141859" end="4.357369614512471" text="کیک" />
+		<timing id="11" start="4.395102" end="4.538775510204082" text="را" />
+		<timing id="12" start="4.563584" end="4.65922902494331" text="به" />
+		<timing id="13" start="4.707845" end="5.283265306122449" text="خانه‌اش" />
+		<timing id="14" start="5.320272" end="6.021224489795919" text="می‌برد" />
+	</timings>
+</xml>

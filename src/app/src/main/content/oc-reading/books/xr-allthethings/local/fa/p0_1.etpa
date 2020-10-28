@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کارهایی که من دوست دارم در آینده انجام بدهم.">
+		<timing id="0" start="0" end="0.6661224489795918" text="کارهایی" />
+		<timing id="1" start="0.700952" end="0.8707482993197279" text="که" />
+		<timing id="2" start="0.91356" end="1.2103401360544217" text="من" />
+		<timing id="3" start="1.238639" end="1.6507936507936507" text="دوست" />
+		<timing id="4" start="1.671836" end="2.1043083900226756" text="دارم" />
+		<timing id="5" start="2.126077" end="2.396734693877551" text="در" />
+		<timing id="6" start="2.440591" end="3.078095238095238" text="آینده" />
+		<timing id="7" start="3.123809" end="3.681814058956916" text="انجام" />
+		<timing id="8" start="3.705034" end="4.543854875283447" text="بدهم" />
+	</timings>
+</xml>

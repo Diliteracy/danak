@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی که می‌تواند کارهایی را انجام دهد که من می‌توانم انجام دهم.">
+		<timing id="0" start="0" end="0.2750113378684807" text="یکی"/>
+		<timing id="1" start="0.35410430839002266" end="0.4876190476190476" text="که"/>
+		<timing id="2" start="0.514467" end="1.3351473922902495" text="می‌تواند"/>
+		<timing id="3" start="1.51437641723356" end="2.134784580498866" text="کارهایی"/>
+		<timing id="4" start="2.152925" end="2.2886167800453516" text="را"/>
+		<timing id="5" start="2.31619" end="2.8814512471655327" text="انجام"/>
+		<timing id="6" start="2.903219" end="3.3190022675736963" text="دهد"/>
+		<timing id="7" start="3.338594" end="3.4808163265306122" text="که"/>
+		<timing id="8" start="3.515646258503401" end="3.904580498866213" text="من"/>
+		<timing id="9" start="3.991655" end="4.794195011337869" text="می‌توانم"/>
+		<timing id="10" start="4.937868" end="5.513287981859411" text="انجام"/>
+		<timing id="11" start="5.567709750566894" end="6.214965986394557" text="دهم"/>
+	</timings>
+</xml>

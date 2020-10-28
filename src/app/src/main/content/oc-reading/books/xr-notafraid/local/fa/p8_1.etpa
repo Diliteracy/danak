@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من صدای قدم زدن کسی را می‌شنوم. تو کی هستی؟ تو کی هستی؟">
+		<timing id="0" start="0" end="0.16834467120181407" text="من" />
+		<timing id="1" start="0.19446712018140588" end="0.6436281179138322" text="صدای" />
+		<timing id="2" start="0.661768" end="0.9970068027210884" text="قدم" />
+		<timing id="3" start="1.018049" end="1.4142403628117914" text="زدن" />
+		<timing id="4" start="1.434557" end="1.7777777777777777" text="کسی" />
+		<timing id="5" start="1.7835827664399093" end="1.9279818594104308" text="را" />
+		<timing id="6" start="1.9359637188208616" end="2.5970068027210886" text="می‌شنوم" />
+		<timing id="7" start="3.207981" end="3.3313378684807256" text="تو" />
+		<timing id="8" start="3.345124" end="3.505487528344671" text="کی" />
+		<timing id="9" start="3.515646258503401" end="4.176689342403628" text="هستی" />
+		<timing id="10" start="4.429931" end="4.557641723356009" text="تو" />
+		<timing id="11" start="4.571428" end="4.751383219954649" text="کی" />
+		<timing id="12" start="4.763718" end="5.511836734693878" text="هستی" />
+	</timings>
+</xml>

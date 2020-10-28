@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر می‌گوید: «تو مثل ستاره‌ی صبح هستی فریبا!&quot;">
+		<timing id="0" start="0" end="0.518095238095238" text="مادر" />
+		<timing id="1" start="0.531882" end="1.2342857142857142" text="می‌گوید" />
+		<timing id="2" start="1.86195" end="1.969342403628118" text="تو" />
+		<timing id="3" start="1.993287" end="2.241451247165533" text="مثل" />
+		<timing id="4" start="2.324172335600907" end="2.9561904761904763" text="ستاره‌ی" />
+		<timing id="5" start="2.980861" end="3.5047619047619047" text="صبح" />
+		<timing id="6" start="3.527256" end="3.9016780045351473" text="هستی" />
+		<timing id="7" start="3.923446" end="5.009705215419501" text="فریبا&quot;" />
+	</timings>
+</xml>

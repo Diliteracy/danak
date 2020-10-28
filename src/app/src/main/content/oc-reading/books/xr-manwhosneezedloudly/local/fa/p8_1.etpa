@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تنها راه چاره‌اش این است که ما هم مانند او بلند عطسه کنیم. اچوو! اچوو!">
+		<timing id="0" start="0" end="0.36281179138321995" text="تنها"/>
+		<timing id="1" start="0.374421" end="0.64" text="راه"/>
+		<timing id="2" start="0.659591" end="1.242267573696145" text="چاره‌اش"/>
+		<timing id="3" start="1.400453" end="1.5151020408163265" text="این"/>
+		<timing id="4" start="1.570249433106576" end="1.7654421768707482" text="است"/>
+		<timing id="5" start="1.785034" end="1.8844444444444444" text="که"/>
+		<timing id="6" start="1.895047" end="2.119546485260771" text="ما"/>
+		<timing id="7" start="2.128979" end="2.4322902494331067" text="هم"/>
+		<timing id="8" start="2.451641" end="2.76390022675737" text="مانند"/>
+		<timing id="9" start="2.775161" end="2.9946485260770976" text="او"/>
+		<timing id="10" start="3.007709" end="3.5352380952380953" text="بلند"/>
+		<timing id="11" start="3.550135" end="3.947392290249433" text="عطسه"/>
+		<timing id="12" start="3.962946" end="4.34140589569161" text="کنیم"/>
+		<timing id="13" start="4.749206" end="5.28108843537415" text="اچوو"/>
+		<timing id="14" start="6.508117" end="7.169160997732426" text="اچوو"/>
+	</timings>
+</xml>

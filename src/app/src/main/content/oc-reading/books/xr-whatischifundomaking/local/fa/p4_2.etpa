@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او دارد چه چیزی درست می‌کند؟">
+		<timing id="0" start="0" end="0.12263038548752835" text="او" />
+		<timing id="1" start="0.13424" end="0.43247165532879817" text="دارد" />
+		<timing id="2" start="0.458594" end="0.6668480725623582" text="چه" />
+		<timing id="3" start="0.676281179138322" end="0.9331519274376417" text="چیزی" />
+		<timing id="4" start="0.938956" end="1.3075736961451248" text="درست" />
+		<timing id="5" start="1.3496598639455781" end="2.062222222222222" text="می‌کند" />
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من داستان‌های پدربزرگ‌ام را خیلی دوست دارم. من پیشِ او می‌خوابم و به داستان‌های‌اش گوش می‌دهم.">
+		<timing id="0" start="0" end="0.28444444444444444" text="من"/>
+		<timing id="1" start="0.297505" end="1.0681179138321995" text="داستان‌های"/>
+		<timing id="2" start="1.081503" end="1.9802267573696146" text="پدربزرگ‌ام"/>
+		<timing id="3" start="1.995464" end="2.128253968253968" text="را"/>
+		<timing id="4" start="2.140924" end="2.772607709750567" text="خیلی"/>
+		<timing id="5" start="2.797278" end="3.074467120181406" text="دوست"/>
+		<timing id="6" start="3.1020408163265305" end="3.4612244897959186" text="دارم"/>
+		<timing id="7" start="4.130975" end="4.403809523809524" text="من"/>
+		<timing id="8" start="4.427842" end="4.756462585034013" text="پیش"/>
+		<timing id="9" start="4.770975" end="4.930612244897959" text="او"/>
+		<timing id="10" start="4.9799546485260775" end="5.494944" text="می‌خوابم"/>
+		<timing id="11" start="5.712834" end="5.849251700680272" text="و"/>
+		<timing id="12" start="5.862312" end="5.983492063492063" text="به"/>
+		<timing id="13" start="6.001715" end="6.908662131519274" text="داستان‌هایش"/>
+		<timing id="14" start="6.971791" end="7.291065759637188" text="گوش"/>
+		<timing id="15" start="7.312064" end="8.036281179138323" text="می‌دهم"/>
+	</timings>
+</xml>

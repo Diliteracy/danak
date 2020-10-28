@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="«ما به یک رستوران نیاز داریم. من این را از کتابی که خواندم فهمیدم.»">
+		<timing id="0" start="0" end="0.23727891156462586" text="ما"/>
+		<timing id="1" start="0.250332" end="0.301859410430839" text="به"/>
+		<timing id="2" start="0.327981" end="0.5841269841269842" text="یک"/>
+		<timing id="3" start="0.622585" end="1.296689342403628" text="رستوران"/>
+		<timing id="4" start="1.314829" end="1.6769160997732426" text="نیاز"/>
+		<timing id="5" start="1.697608" end="2.076734693877551" text="داریم"/>
+		<timing id="6" start="2.419229" end="2.6398185941043084" text="من"/>
+		<timing id="7" start="2.664449" end="2.832108843537415" text="این"/>
+		<timing id="8" start="2.849603" end="3.086077097505669" text="را"/>
+		<timing id="9" start="3.256598" end="3.4430839002267573" text="از"/>
+		<timing id="10" start="3.475736" end="3.808798185941043" text="کتابی"/>
+		<timing id="11" start="3.823977" end="3.9183673469387754" text="که"/>
+		<timing id="12" start="3.931528" end="4.625850340136054" text="خواندم"/>
+		<timing id="13" start="4.680272108843537" end="5.627210884353741" text="فهمیدم"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آسمان، آبی روشن است.">
+		<timing id="0" start="0" end="0.669750566893424" text="آسمان"/>
+		<timing id="1" start="0.946213" end="1.5034920634920634" text="آبی"/>
+		<timing id="2" start="1.510407" end="1.999092970521542" text="روشن"/>
+		<timing id="3" start="2.0658503401360546" end="2.516065" text="است"/>
+	</timings>
+</xml>

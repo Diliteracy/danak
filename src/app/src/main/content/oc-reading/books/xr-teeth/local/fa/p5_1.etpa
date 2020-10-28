@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شماری از ماهی‌ها هم دندان‌هایِ تیزی دارند.">
+		<timing id="0" start="0" end="0.45424036281179136" text="شماری"/>
+		<timing id="1" start="0.5746938775510204" end="0.7814965986394558" text="از"/>
+		<timing id="2" start="0.827936507936508" end="1.47156462585034" text="ماهی‌ها"/>
+		<timing id="3" start="1.6007256235827665" end="1.8459863945578232" text="هم"/>
+		<timing id="4" start="2.074557" end="2.864036281179138" text="دندان‌های"/>
+		<timing id="5" start="3.0294784580498866" end="3.3951927437641722" text="تیزی"/>
+		<timing id="6" start="3.5323356009070297" end="4.183945578231293" text="دارند"/>
+	</timings>
+</xml>

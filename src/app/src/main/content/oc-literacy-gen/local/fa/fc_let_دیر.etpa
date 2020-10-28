@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="د - ای - ر">
+		<timing id="0" start="0" end="0.42448979591836733" text="د"/>
+		<timing id="1" start="0.591383" end="1.0296598639455783" text="ای"/>
+		<timing id="2" start="1.155918" end="1.9853061224489796" text="ر"/>
+	</timings>
+</xml>

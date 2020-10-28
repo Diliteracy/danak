@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد می‌وزد و می‌وزد و می‌وزد.">
+		<timing id="0" start="0" end="0.3054875283446712" text="باد" />
+		<timing id="1" start="0.344671" end="1.0615873015873016" text="می‌وزد" />
+		<timing id="2" start="1.072471" end="1.299591836734694" text="و" />
+		<timing id="3" start="1.319183" end="1.9192743764172335" text="می‌وزد" />
+		<timing id="4" start="1.944671201814059" end="2.0477097505668933" text="و" />
+		<timing id="5" start="2.074557" end="2.9518367346938774" text="می‌وزد" />
+	</timings>
+</xml>

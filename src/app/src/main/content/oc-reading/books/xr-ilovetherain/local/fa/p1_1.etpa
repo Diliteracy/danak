@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="به بیرون نگاه کن. دارد باران می‌بارد.">
+		<timing id="0" start="0" end="0.1110204081632653" text="به"/>
+		<timing id="1" start="0.12916" end="0.48036281179138324" text="بیرون"/>
+		<timing id="2" start="0.489701" end="0.8402721088435374" text="نگاه "/>
+		<timing id="3" start="0.866225" end="1.366225" text="کن"/>
+		<timing id="4" start="1.475192" end="1.8815419501133788" text="دارد"/>
+		<timing id="5" start="1.970793" end="2.470793" text="باران"/>
+		<timing id="6" start="2.496175" end="3.298684807256236" text="می‌بارد"/>
+	</timings>
+</xml>

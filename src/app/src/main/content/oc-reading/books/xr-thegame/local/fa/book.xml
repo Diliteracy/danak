@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book id="xr-thegameEN" indent="N" lineheight="1.5" paraheight="1.33" letterspacing="1" fontsize="50" noparas="true">
+	<page pageno="0">
+		<para>بازی</para>
+	</page>
+	<page pageno="1">
+		<para>بچه‌ها دارند بازی می‌کنند.</para>
+	</page>
+	<page pageno="2">
+		<para>خورشید توپ را پرتاب می‌کند.</para>
+	</page>
+	<page pageno="3">
+		<para>توپ توی قوطی می‌افتد.</para>
+	</page>
+	<page pageno="4">
+		<para>دانا توپ را پرتاب می‌کند.</para>
+	</page>
+	<page pageno="5">
+		<para>اما توپ به هدف نمی‌خورد.</para>
+	</page>
+	<page pageno="6">
+		<para>پونه توپ را پرتاب می‌کند.</para>
+	</page>
+	<page pageno="7">
+		<para>توپ خیلی بالا می‌رود.</para>
+	</page>
+	<page pageno="8">
+		<para>نه!</para>
+	</page>
+</book>

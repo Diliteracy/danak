@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گاوی به نام مِهتر">
+		<timing id="0" start="0" end="0.4034467120181406" text="گاوی" />
+		<timing id="1" start="0.414331" end="0.5217233560090703" text="به" />
+		<timing id="2" start="0.528979" end="0.8199546485260771" text="نام" />
+		<timing id="3" start="0.830113" end="1.7059410430839002" text="مهتر" />
+	</timings>
+</xml>

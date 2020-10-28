@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دندان‌هایِ جلوی موش بزرگ‌تر است.">
+		<timing id="0" start="0" end="0.8061678004535148" text="دندان‌های"/>
+		<timing id="1" start="0.893968253968254" end="1.395374149659864" text="جلوی"/>
+		<timing id="2" start="1.410839" end="1.910839" text="موش"/>
+		<timing id="3" start="2.1231746031746033" end="2.8894331065759635" text="بزرگ‌تر"/>
+		<timing id="4" start="2.9482086167800454" end="3.4133333333333336" text="است"/>
+	</timings>
+</xml>

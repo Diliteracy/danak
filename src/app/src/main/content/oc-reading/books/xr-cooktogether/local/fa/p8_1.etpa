@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آفرین! غذا خوشمزه به‌نظر می‌رسد.">
+		<timing id="0" start="0" end="0.8293877551020408" text="آفرین"/>
+		<timing id="1" start="1.093514" end="1.3634467120181406" text="غذا"/>
+		<timing id="2" start="1.390831" end="2.147120181405896" text="خوشمزه"/>
+		<timing id="3" start="2.161843" end="2.636190476190476" text="به‌نظر"/>
+		<timing id="4" start="2.642488" end="3.4082539682539683" text="می‌رسد"/>
+	</timings>
+</xml>

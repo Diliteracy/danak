@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باران در اولین روز مدرسه">
+		<timing id="0" start="0" end="0.4012698412698413" text="باران" />
+		<timing id="1" start="0.420984" end="0.6603174603174603" text="در" />
+		<timing id="2" start="0.67184" end="1.1914739229024944" text="اولین" />
+		<timing id="3" start="1.219047" end="1.6159637188208618" text="روز" />
+		<timing id="4" start="1.647891" end="2.4997732426303854" text="مدرسه" />
+	</timings>
+</xml>

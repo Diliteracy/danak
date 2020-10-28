@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سپس خودم را می‌شویم. من برای شستن خودم، به کمک کسی نیاز ندارم.">
+		<timing id="0" start="0" end="0.43464852607709753" text="سپس" />
+		<timing id="1" start="0.5072108843537415" end="0.8409977324263038" text="خودم" />
+		<timing id="2" start="0.880181" end="1.0448979591836736" text="را" />
+		<timing id="3" start="1.073197" end="1.86702947845805" text="می‌شویم" />
+		<timing id="4" start="2.320544" end="2.4997732426303854" text="من" />
+		<timing id="5" start="2.5824943310657598" end="2.914104308390023" text="برای" />
+		<timing id="6" start="2.992471655328798" end="3.4975056689342403" text="شستن" />
+		<timing id="7" start="3.51492" end="4.01492" text="خودم" />
+		<timing id="8" start="4.190476" end="4.31891156462585" text="به" />
+		<timing id="9" start="4.364625" end="4.8" text="کمک" />
+		<timing id="10" start="4.832653" end="5.186031746031746" text="کسی" />
+		<timing id="11" start="5.204172" end="5.6315646258503405" text="نیاز" />
+		<timing id="12" start="5.663492" end="6.8317460317460315" text="ندارم" />
+	</timings>
+</xml>

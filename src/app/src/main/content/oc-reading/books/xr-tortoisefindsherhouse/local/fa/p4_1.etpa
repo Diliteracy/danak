@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گنجشک از آن‌ها پرسید: «شما دنبال چه چیزی می‌گردید؟»">
+		<timing id="0" start="0" end="0.4556916099773243" text="گنجشک" />
+		<timing id="1" start="0.498503" end="0.7444897959183674" text="از" />
+		<timing id="2" start="0.7880272108843538" end="1.026031746031746" text="آن‌ها" />
+		<timing id="3" start="1.044596" end="1.5695238095238095" text="پرسید" />
+		<timing id="4" start="2.360453" end="2.673922902494331" text="شما" />
+		<timing id="5" start="2.702222" end="3.149206349206349" text="دنبال" />
+		<timing id="6" start="3.170249" end="3.3378684807256236" text="چه" />
+		<timing id="7" start="3.358911" end="3.6941496598639456" text="چیزی" />
+		<timing id="8" start="3.717369" end="4.569251700680272" text="می‌گردید" />
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="توپ قرمزم الان کجاست؟">
+		<timing id="0" start="0" end="0.2967800453514739" text="توپ" />
+		<timing id="1" start="0.37587301587301586" end="0.9788662131519275" text="قرمزم" />
+		<timing id="2" start="1.004988" end="1.3866666666666667" text="الان" />
+		<timing id="3" start="1.418594" end="2.3989115646258505" text="کجاست" />
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ناگهان فکر خوبی به ذهن‌ام رسید.">
+		<timing id="0" start="0" end="0.6995011337868481" text="ناگهان"/>
+		<timing id="1" start="0.816326" end="1.1747845804988661" text="فکر"/>
+		<timing id="2" start="1.182766" end="1.5862131519274376" text="خوبی"/>
+		<timing id="3" start="1.602176" end="1.6696598639455782" text="به"/>
+		<timing id="4" start="1.7494784580498866" end="2.1587301587301586" text="ذهن‌ام"/>
+		<timing id="5" start="2.173968253968254" end="2.8052607709750568" text="رسید"/>
+	</timings>
+</xml>

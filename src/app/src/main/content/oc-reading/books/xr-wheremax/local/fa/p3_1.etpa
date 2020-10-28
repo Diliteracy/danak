@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="تیزپا دنبال توپ می‌دود.">
+		<timing id="0" start="0" end="0.6653968253968254" text="تیزپا" />
+		<timing id="1" start="0.791655" end="1.4374603174603175" text="دنبال" />
+		<timing id="2" start="1.451972" end="1.7284353741496599" text="توپ" />
+		<timing id="3" start="1.766167" end="2.673922902494331" text="می‌دود" />
+	</timings>
+</xml>

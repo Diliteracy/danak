@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="توپِ بزرگِ قرمز من.">
+		<timing id="0" start="0" end="0.7437641723356009" text="توپ" />
+		<timing id="1" start="0.814875" end="1.6957823129251701" text="بزرگ" />
+		<timing id="2" start="1.739319" end="2.430113378684807" text="قرمز" />
+		<timing id="3" start="2.459243" end="3.3197278911564627" text="من" />
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید پرسید: «سلام سارا. دنبال چی می‌گردی؟ » ">
+		<timing id="0" start="0" end="0.48616780045351476" text="خورشید" />
+		<timing id="1" start="0.508661" end="1.1820408163265306" text="پرسید" />
+		<timing id="2" start="1.66623" end="2.0564172335600905" text="سلام" />
+		<timing id="3" start="2.070929" end="2.5955555555555554" text="سارا" />
+		<timing id="4" start="2.779138" end="3.1695238095238096" text="دنبال" />
+		<timing id="5" start="3.196918" end="3.4597732426303853" text="چی" />
+		<timing id="6" start="3.485895" end="4.6940589569161" text="می‌گردی" />
+	</timings>
+</xml>

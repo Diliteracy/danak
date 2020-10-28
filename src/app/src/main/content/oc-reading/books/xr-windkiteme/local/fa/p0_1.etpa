@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد، بادبادک و من">
+		<timing id="0" start="0" end="0.523021" text="باد" />
+		<timing id="1" start="1.074648" end="1.8648526077097505" text="بادبادک" />
+		<timing id="2" start="1.932335" end="2.0956009070294783" text="و" />
+		<timing id="3" start="2.1137414965986396" end="2.620272" text="من" />
+	</timings>
+</xml>

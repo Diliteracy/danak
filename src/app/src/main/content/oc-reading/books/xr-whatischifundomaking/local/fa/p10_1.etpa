@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «نگاه کن پونه! من به تو نشان خواهم داد که باید چه‌کار بکنی.»">
+		<timing id="0" start="0" end="0.39546485260770975" text="خورشید" />
+		<timing id="1" start="0.407074" end="0.9723356009070295" text="می‌گوید" />
+		<timing id="2" start="1.211065" end="1.570249433106576" text="نگاه" />
+		<timing id="3" start="1.581133" end="1.7966439909297052" text="کن" />
+		<timing id="4" start="1.818609" end="2.318609" text="پونه" />
+		<timing id="5" start="2.782766" end="3.0091609977324265" text="من" />
+		<timing id="6" start="3.019319" end="3.1230839002267574" text="به" />
+		<timing id="7" start="3.129614" end="3.2711111111111113" text="تو" />
+		<timing id="8" start="3.281995" end="3.6179591836734692" text="نشان" />
+		<timing id="9" start="3.670929" end="3.98875283446712" text="خواهم" />
+		<timing id="10" start="4.009795" end="4.364625850340136" text="داد" />
+		<timing id="11" start="4.44009" end="4.566349206349206" text="که" />
+		<timing id="12" start="4.572344" end="4.866757369614512" text="باید" />
+		<timing id="13" start="4.901587301587302" end="5.270204081632653" text="چه‌کار" />
+		<timing id="14" start="5.310839" end="5.980589569160998" text="بکنی" />
+	</timings>
+</xml>

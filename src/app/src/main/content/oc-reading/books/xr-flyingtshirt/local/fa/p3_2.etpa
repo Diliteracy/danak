@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="درها به‌هم کوبیده می‌شوند. مرغ‌ها سروصدا می‌کنند. سگ پارس می‌کند.">
+		<timing id="0" start="0" end="0.35845804988662133" text="درها" />
+		<timing id="1" start="0.416507" end="0.8228571428571428" text="به‌هم" />
+		<timing id="2" start="0.856235" end="1.3699773242630386" text="کوبیده" />
+		<timing id="3" start="1.3844897959183673" end="2.0252154195011336" text="می‌شوند" />
+		<timing id="4" start="2.606439" end="3.155736961451247" text="مرغ‌ها" />
+		<timing id="5" start="3.192743" end="3.8603174603174604" text="سروصدا" />
+		<timing id="6" start="3.880634" end="4.570702947845805" text="می‌کنند" />
+		<timing id="7" start="5.063401" end="5.563401" text="سگ" />
+		<timing id="8" start="5.601088" end="6.101088" text="پارس" />
+		<timing id="9" start="6.126439" end="6.915192743764172" text="می‌کند" />
+	</timings>
+</xml>

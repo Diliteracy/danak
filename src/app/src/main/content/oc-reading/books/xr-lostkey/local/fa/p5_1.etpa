@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر کشوها را نگاه می‌کند. کلید آن‌جا نیست.">
+		<timing id="0" start="0.022494331065759637" end="0.5" text="مادر"/>
+		<timing id="1" start="0.680634" end="1.0782766439909297" text="کشوها"/>
+		<timing id="2" start="1.1203628117913833" end="1.2248526077097506" text="را"/>
+		<timing id="3" start="1.2814512471655328" end="1.6979591836734693" text="نگاه"/>
+		<timing id="4" start="1.7313378684807257" end="2.391655328798186" text="می‌کند"/>
+		<timing id="5" start="2.751564" end="3.044716553287982" text="کلید"/>
+		<timing id="6" start="3.078095238095238" end="3.474285714285714" text="آن‌جا"/>
+		<timing id="7" start="3.5294331065759637" end="4.114285714285714" text="نیست"/>
+	</timings>
+</xml>

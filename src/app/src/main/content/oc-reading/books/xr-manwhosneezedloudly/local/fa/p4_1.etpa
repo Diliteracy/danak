@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اچوو! آن‌قدر بلند عطسه کرد که موش‌ها به لانه‌های‌شان فرار کردند.">
+		<timing id="0" start="0" end="0.5899319727891157" text="اچوو"/>
+		<timing id="1" start="1.391746" end="2.110113378684807" text="آن‌قدر"/>
+		<timing id="2" start="2.167437641723356" end="2.716734693877551" text="بلند"/>
+		<timing id="3" start="2.748662" end="3.113650793650794" text="عطسه"/>
+		<timing id="4" start="3.128888" end="3.4292970521541952" text="کرد"/>
+		<timing id="5" start="3.467675" end="3.6310204081632653" text="که"/>
+		<timing id="6" start="3.65424" end="4.15424" text="موش‌ها"/>
+		<timing id="7" start="4.302947" end="4.407437641723356" text="به"/>
+		<timing id="8" start="4.425578" end="5.243356009070295" text="لانه‌هایشان"/>
+		<timing id="9" start="5.257142" end="5.757142" text="فرار"/>
+		<timing id="10" start="5.775238" end="6.548027210884354" text="کردند"/>
+	</timings>
+</xml>

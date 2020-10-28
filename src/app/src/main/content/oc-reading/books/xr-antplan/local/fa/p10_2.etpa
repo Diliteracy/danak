@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها یک همبرگر را می‌برند. آن‌ها یک کیک را می‌برند.">
+		<timing id="0" start="0" end="0.440453514739229" text="آن‌ها"/>
+		<timing id="1" start="0.585578" end="0.8468027210884354" text="یک"/>
+		<timing id="2" start="0.9483900226757369" end="1.8024489795918368" text="همبرگر"/>
+		<timing id="3" start="1.816235827664399" end="2.0593197278911566" text="را"/>
+		<timing id="4" start="2.070719" end="2.8879818594104307" text="می‌برند"/>
+		<timing id="5" start="3.544671201814059" end="3.973514739229025" text="آن‌ها"/>
+		<timing id="6" start="4.097596" end="4.461133786848072" text="یک"/>
+		<timing id="7" start="4.562721" end="4.955283446712018" text="کیک"/>
+		<timing id="8" start="4.983278" end="5.187482993197279" text="را"/>
+		<timing id="9" start="5.24834" end="6.215691609977324" text="می‌برند"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="توپ خیلی بالا می‌رود.">
+		<timing id="0" start="0" end="0.16689342403628118" text="توپ"/>
+		<timing id="1" start="0.2568707482993197" end="0.7945578231292517" text="خیلی"/>
+		<timing id="2" start="0.8039909297052155" end="1.1421315192743764" text="بالا"/>
+		<timing id="3" start="1.205986394557823" end="1.9613605442176871" text="می‌رود"/>
+	</timings>
+</xml>

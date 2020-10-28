@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سارا گفت: «آقای بهنام پول‌اش را گم کرده است. او خیلی ناراحت است.»">
+		<timing id="0" start="0" end="0.392562358276644" text="سارا" />
+		<timing id="1" start="0.5434920634920635" end="0.9817687074829932" text="گفت" />
+		<timing id="2" start="1.40916" end="1.7864852607709751" text="آقای" />
+		<timing id="3" start="1.827845" end="2.2291156462585033" text="بهنام" />
+		<timing id="4" start="2.252335" end="2.5861224489795918" text="پول‌اش" />
+		<timing id="5" start="2.597732" end="2.6840816326530614" text="را" />
+		<timing id="6" start="2.705124" end="2.969251700680272" text="گم" />
+		<timing id="7" start="2.990294" end="3.3313378684807256" text="کرده" />
+		<timing id="8" start="3.363265" end="3.863265" text="است" />
+		<timing id="9" start="4.000362" end="4.070748299319728" text="او" />
+		<timing id="10" start="4.081389" end="4.463310657596372" text="خیلی" />
+		<timing id="11" start="4.531519274376417" end="5.111292517006802" text="ناراحت" />
+		<timing id="12" start="5.133061224489796" end="5.6794557823129255" text="است" />
+	</timings>
+</xml>

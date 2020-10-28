@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من دختر بزرگی هستم. من از هیچ چیزی نمی‌ترسم.">
+		<timing id="0" start="0" end="0.2575963718820862" text="من" />
+		<timing id="1" start="0.289523" end="0.7502947845804989" text="دختر" />
+		<timing id="2" start="0.7626303854875284" end="1.2386394557823128" text="بزرگی" />
+		<timing id="3" start="1.258956" end="1.8387301587301588" text="هستم" />
+		<timing id="4" start="2.081087" end="2.3147392290249433" text="من" />
+		<timing id="5" start="2.328526" end="2.589750566893424" text="از" />
+		<timing id="6" start="2.611519" end="2.8357369614512473" text="هیچ" />
+		<timing id="7" start="2.853877" end="3.1528344671201816" text="چیزی" />
+		<timing id="8" start="3.181859" end="4.221678004535147" text="نمی‌ترسم" />
+	</timings>
+</xml>

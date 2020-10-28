@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی آمنه به خانه رسید، مردم روستا خیلی خوش‌حال شدند. مادر آمنه از همه خوش‌حال‌تر بود.">
+		<timing id="0" start="0" end="0.34104308390022675" text="وقتی" />
+		<timing id="1" start="0.352701" end="0.7894784580498866" text="آمنه" />
+		<timing id="2" start="0.805442" end="0.8932426303854876" text="به" />
+		<timing id="3" start="0.909206" end="1.2342857142857142" text="خانه" />
+		<timing id="4" start="1.247346" end="1.793015873015873" text="رسید" />
+		<timing id="5" start="2.026666" end="2.6006349206349206" text="مردم" />
+		<timing id="6" start="2.626031746031746" end="3.1441269841269843" text="روستا" />
+		<timing id="7" start="3.229024" end="3.8080725623582765" text="خیلی" />
+		<timing id="8" start="3.830566" end="4.352290249433106" text="خوش‌حال" />
+		<timing id="9" start="4.37604" end="4.87604" text="شدند" />
+		<timing id="10" start="5.6439" end="6.040816326530612" text="مادر" />
+		<timing id="11" start="6.064148" end="6.817959183673469" text="آمنه" />
+		<timing id="12" start="6.860770975056689" end="7.058140589569161" text="از" />
+		<timing id="13" start="7.080634" end="7.422403628117914" text="همه" />
+		<timing id="14" start="7.4412698412698415" end="8.26702947845805" text="خوش‌حال‌تر" />
+		<timing id="15" start="8.273560090702947" end="8.792426" text="بود" />
+	</timings>
+</xml>

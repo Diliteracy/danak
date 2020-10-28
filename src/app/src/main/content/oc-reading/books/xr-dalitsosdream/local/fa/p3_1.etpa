@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="در خواب دید، ماشین اسباب‌بازی‌اش درست شد اما بزرگ و بزرگ‌تر می‌شد. ">
+		<timing id="0" start="0" end="0.21043083900226758" text="در"/>
+		<timing id="1" start="0.231231" end="0.5659863945578232" text="خواب"/>
+		<timing id="2" start="0.57964" end="0.9701587301587301" text="دید"/>
+		<timing id="3" start="1.106575" end="1.655873015873016" text="ماشین"/>
+		<timing id="4" start="1.686506" end="2.8821768707482995" text="اسباب‌بازی‌اش"/>
+		<timing id="5" start="2.972154" end="3.447437641723356" text="درست"/>
+		<timing id="6" start="3.4546938775510205" end="3.8922448979591837" text="شد"/>
+		<timing id="7" start="4.228208" end="4.628027210884354" text="اما"/>
+		<timing id="8" start="4.684625" end="5.4262131519274375" text="بزرگ"/>
+		<timing id="9" start="5.431712" end="5.699047619047619" text="و"/>
+		<timing id="10" start="5.708461" end="6.585034013605442" text="بزرگ‌تر"/>
+		<timing id="11" start="6.607627" end="7.4615873015873015" text="می‌شد"/>
+	</timings>
+</xml>

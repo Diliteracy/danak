@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز دوشنبه، هوا روشن و آفتابی بود.">
+		<timing id="0" start="0" end="0.4005442176870748" text="روز" />
+		<timing id="1" start="0.409572" end="1.1290702947845805" text="دوشنبه" />
+		<timing id="2" start="1.272743" end="1.6856235827664399" text="هوا" />
+		<timing id="3" start="1.696889" end="2.1848526077097508" text="روشن" />
+		<timing id="4" start="2.1979138321995464" end="2.290793650793651" text="و" />
+		<timing id="5" start="2.322721" end="2.874920634920635" text="آفتابی" />
+		<timing id="6" start="3.033106575963719" end="3.6897959183673468" text="بود" />
+	</timings>
+</xml>

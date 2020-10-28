@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مورچه کوچولو فریاد زد: «من یک جای خوب را بلدم.»">
+		<timing id="0" start="0" end="0.2960544217687075" text="مورچه"/>
+		<timing id="1" start="0.31709750566893424" end="0.6828117913832199" text="کوچولو"/>
+		<timing id="2" start="0.7720634920634921" end="1.3075736961451248" text="فریاد"/>
+		<timing id="3" start="1.3206349206349206" end="1.6914285714285715" text="زد"/>
+		<timing id="4" start="2.144217" end="2.3843990929705217" text="من"/>
+		<timing id="5" start="2.408344" end="2.5737868480725625" text="یک"/>
+		<timing id="6" start="2.589642" end="2.7856689342403627" text="جای"/>
+		<timing id="7" start="2.807994" end="3.0273015873015874" text="خوب"/>
+		<timing id="8" start="3.0657596371882088" end="3.2420861678004536" text="را"/>
+		<timing id="9" start="3.260226" end="4.13968253968254" text="بلدم"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر من یک پیراهن نارنجی دارد.">
+		<timing id="0" start="0" end="0.4339229024943311" text="مادر" />
+		<timing id="1" start="0.444807" end="0.719092970521542" text="من" />
+		<timing id="2" start="0.864217" end="1.1203628117913833" text="یک" />
+		<timing id="3" start="1.181315" end="1.7175510204081632" text="پیراهن" />
+		<timing id="4" start="1.7385941043083901" end="2.4838095238095237" text="نارنجی" />
+		<timing id="5" start="2.494693" end="3.0817233560090704" text="دارد" />
+	</timings>
+</xml>

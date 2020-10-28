@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آقای بهنام پول را گرفت و با عصبانیت گفت: «شما این پول را دزدیده‌اید. شما بچه‌های شروری هستید.»">
+		<timing id="0" start="0" end="0.32580498866213153" text="آقای" />
+		<timing id="1" start="0.343945" end="0.7394104308390023" text="بهنام" />
+		<timing id="2" start="0.749635" end="0.875827664399093" text="پول" />
+		<timing id="3" start="0.8917913832199547" end="1.0594104308390022" text="را" />
+		<timing id="4" start="1.092063" end="1.4505215419501134" text="گرفت" />
+		<timing id="5" start="1.66458" end="1.7835827664399093" text="و" />
+		<timing id="6" start="1.801723" end="1.9170975056689343" text="با" />
+		<timing id="7" start="1.934512" end="2.6122448979591835" text="عصبانیت" />
+		<timing id="8" start="2.666666" end="3.166666" text="گفت" />
+		<timing id="9" start="3.373424" end="3.7209977324263037" text="شما" />
+		<timing id="10" start="3.743492" end="3.866122448979592" text="این" />
+		<timing id="11" start="3.886439" end="4.032290249433107" text="پول" />
+		<timing id="12" start="4.047528" end="4.174512471655329" text="را" />
+		<timing id="13" start="4.214421" end="5.061224489795919" text="دزدیده‌اید" />
+		<timing id="14" start="5.225941" end="5.529251700680272" text="شما" />
+		<timing id="15" start="5.566258" end="6.13297052154195" text="بچه‌های" />
+		<timing id="16" start="6.166379" end="6.812879818594104" text="شروری" />
+		<timing id="17" start="6.853514" end="7.814965986394558" text="هستید" />
+	</timings>
+</xml>

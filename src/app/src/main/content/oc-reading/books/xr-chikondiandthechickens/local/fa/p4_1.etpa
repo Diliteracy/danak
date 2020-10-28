@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی شیرین سر و نوک اولین مرغ را می‌شوید، آن مرغ ساکت و بی‌حال می‌شود. برای مرغ‌های دیگر هم، این اتفاق می‌افتد.">
+		<timing id="0" start="0" end="0.3613605442176871" text="وقتی" />
+		<timing id="1" start="0.4273922902494331" end="0.8504308390022676" text="شیرین" />
+		<timing id="2" start="1.056507" end="1.3307936507936509" text="سر" />
+		<timing id="3" start="1.357641" end="1.474467120181406" text="و" />
+		<timing id="4" start="1.487234" end="1.7248072562358276" text="نوک" />
+		<timing id="5" start="1.8089795918367346" end="2.2211337868480725" text="اولین" />
+		<timing id="6" start="2.284263" end="2.48453514739229" text="مرغ" />
+		<timing id="7" start="2.511383" end="2.6267573696145123" text="را" />
+		<timing id="8" start="2.652154" end="3.162267573696145" text="می‌شوید" />
+		<timing id="9" start="3.403174" end="3.582403628117914" text="آن" />
+		<timing id="10" start="3.607074" end="3.78702947845805" text="مرغ" />
+		<timing id="11" start="3.847981" end="4.371156462585034" text="ساکت" />
+		<timing id="12" start="4.398004" end="4.509024943310657" text="و" />
+		<timing id="13" start="4.556916" end="5.085170068027211" text="بی‌حال" />
+		<timing id="14" start="5.148299" end="5.718639455782313" text="می‌شود" />
+		<timing id="15" start="5.959546" end="6.380408163265306" text="برای" />
+		<timing id="16" start="6.399153" end="6.812879818594104" text="مرغ‌های" />
+		<timing id="17" start="6.826666" end="7.132154195011338" text="دیگر" />
+		<timing id="18" start="7.160453" end="7.660453" text="هم" />
+		<timing id="19" start="7.938321" end="8.034104308390022" text="این" />
+		<timing id="20" start="8.072562358276643" end="8.538412698412698" text="اتفاق" />
+		<timing id="21" start="8.580498" end="9.29015873015873" text="می‌افتد" />
+	</timings>
+</xml>

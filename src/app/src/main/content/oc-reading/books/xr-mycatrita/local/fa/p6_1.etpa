@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="و الان دارد در میان خاک‌ها سر به سر یک نفر می‌گذارد.">
+		<timing id="0" start="0" end="0.12843537414965986" text="و" />
+		<timing id="1" start="0.136788" end="0.49560090702947845" text="الان" />
+		<timing id="2" start="0.530997" end="0.8047165532879819" text="دارد" />
+		<timing id="3" start="0.813254" end="1.0710204081632653" text="در" />
+		<timing id="4" start="1.081179" end="1.3627210884353742" text="میان" />
+		<timing id="5" start="1.39102" end="2.00562358276644" text="خاک‌ها" />
+		<timing id="6" start="2.115918" end="2.4068934240362814" text="سر" />
+		<timing id="7" start="2.421405" end="2.523718820861678" text="به" />
+		<timing id="8" start="2.534603" end="2.815419501133787" text="سر" />
+		<timing id="9" start="2.821224" end="3.0396371882086166" text="یک" />
+		<timing id="10" start="3.07229" end="3.44453514739229" text="نفر" />
+		<timing id="11" start="3.479365" end="4.325442176870748" text="می‌گذارد" />
+	</timings>
+</xml>

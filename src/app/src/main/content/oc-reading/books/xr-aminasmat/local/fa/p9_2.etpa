@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پرنده‌ی کوچک راه را به او نشان داد.">
+		<timing id="0" start="0" end="0.579047619047619" text="پرنده‌ی" />
+		<timing id="1" start="0.594285" end="1.1181859410430839" text="کوچک" />
+		<timing id="2" start="1.319183" end="1.6" text="راه" />
+		<timing id="3" start="1.626848" end="1.8009977324263038" text="را" />
+		<timing id="4" start="1.81551" end="1.9403174603174602" text="به" />
+		<timing id="5" start="1.954104" end="2.0890702947845803" text="او" />
+		<timing id="6" start="2.106485" end="2.593378684807256" text="نشان" />
+		<timing id="7" start="2.604988" end="3.104988" text="داد" />
+	</timings>
+</xml>

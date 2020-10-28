@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او از کنار دیوارِ ریخته می‌گذرد.">
+		<timing id="0" start="0" end="0.19156462585034015" text="او"/>
+		<timing id="1" start="0.23582766439909297" end="0.4636734693877551" text="از"/>
+		<timing id="2" start="0.479637" end="1.2197732426303856" text="کنار"/>
+		<timing id="3" start="1.253151" end="1.9221768707482993" text="دیوارِ"/>
+		<timing id="4" start="1.9250793650793652" end="2.634739229024943" text="ریخته"/>
+		<timing id="5" start="2.846751" end="3.7630839002267575" text="می‌گذرد"/>
+	</timings>
+</xml>

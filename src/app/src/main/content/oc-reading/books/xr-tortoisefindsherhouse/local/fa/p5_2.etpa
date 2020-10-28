@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت گفت: «من نمی‌توانم ادامه بدهم.»">
+		<timing id="0" start="0" end="0.5500226757369614" text="لاک‌پشت" />
+		<timing id="1" start="0.624761" end="0.9171882086167801" text="گفت" />
+		<timing id="2" start="1.6" end="1.8742857142857143" text="من" />
+		<timing id="3" start="1.892426" end="2.596281179138322" text="نمی‌توانم" />
+		<timing id="4" start="2.630385" end="3.053424036281179" text="ادامه" />
+		<timing id="5" start="3.06864" end="3.7463945578231295" text="بدهم" />
+	</timings>
+</xml>

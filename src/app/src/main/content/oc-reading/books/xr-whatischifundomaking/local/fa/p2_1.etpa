@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید به او می‌گوید: «پونه گریه نکن. من برای تو چیزی درست می‌کنم تا با آن بازی کنی.»">
+		<timing id="0" start="0" end="0.46512471655328796" text="خورشید" />
+		<timing id="1" start="0.497052" end="0.6552380952380953" text="به" />
+		<timing id="2" start="0.667573" end="0.7742403628117914" text="او" />
+		<timing id="3" start="0.7807709750566894" end="1.370702947845805" text="می‌گوید" />
+		<timing id="4" start="2.578866" end="2.9736054421768707" text="پونه" />
+		<timing id="5" start="2.983764" end="3.3741496598639458" text="گریه" />
+		<timing id="6" start="3.397369" end="3.99891156462585" text="نکن" />
+		<timing id="7" start="4.275374" end="4.576507936507936" text="من" />
+		<timing id="8" start="4.585215" end="4.985759637188209" text="برای" />
+		<timing id="9" start="5.000997" end="5.252063492063492" text="تو" />
+		<timing id="10" start="5.450158" end="5.923265306122449" text="چیزی" />
+		<timing id="11" start="5.937052" end="6.270113378684807" text="درست" />
+		<timing id="12" start="6.320181405895692" end="6.7628117913832195" text="می‌کنم" />
+		<timing id="13" start="6.790385" end="7.006621315192744" text="تا" />
+		<timing id="14" start="7.019682" end="7.1742403628117914" text="با" />
+		<timing id="15" start="7.201814" end="7.433287981859411" text="آن" />
+		<timing id="16" start="7.460861678004536" end="7.953560090702948" text="بازی" />
+		<timing id="17" start="7.987664" end="8.560181405895692" text="کنی" />
+	</timings>
+</xml>

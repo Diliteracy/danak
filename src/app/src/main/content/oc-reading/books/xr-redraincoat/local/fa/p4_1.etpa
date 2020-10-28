@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر گفت: «نه مانی! تو نمی‌توانی امروز بارانی قرمزت را بپوشی. خورشید در آسمان می‌درخشد و گرم‌ات می‌شود.»">
+		<timing id="0" start="0" end="0.4926984126984127" text="مادر" />
+		<timing id="1" start="0.50721" end="1.0072100000000002" text="گفت" />
+		<timing id="2" start="1.222675" end="1.7313378684807257" text="نه" />
+		<timing id="3" start="1.758185" end="2.297324263038549" text="مانی" />
+		<timing id="4" start="2.75882" end="2.8669387755102043" text="تو" />
+		<timing id="5" start="2.904671" end="3.71156462585034" text="نمی‌توانی" />
+		<timing id="6" start="3.739863" end="4.27609977324263" text="امروز" />
+		<timing id="7" start="4.353015" end="5.056145124716553" text="بارانی" />
+		<timing id="8" start="5.088072" end="5.724444444444444" text="قرمزت" />
+		<timing id="9" start="5.74839" end="5.916009070294785" text="را" />
+		<timing id="10" start="5.94068" end="6.521179138321996" text="بپوشی" />
+		<timing id="11" start="6.844081" end="7.484807256235828" text="خورشید" />
+		<timing id="12" start="7.502947" end="7.646621315192744" text="در" />
+		<timing id="13" start="7.661859410430839" end="8.122630385487529" text="آسمان" />
+		<timing id="14" start="8.16907" end="8.965804988662132" text="می‌درخشد" />
+		<timing id="15" start="9.133424" end="9.295238095238096" text="و" />
+		<timing id="16" start="9.340952" end="9.878639455782313" text="گرم‌ات" />
+		<timing id="17" start="9.914195011337869" end="10.809614512471656" text="می‌شود" />
+	</timings>
+</xml>

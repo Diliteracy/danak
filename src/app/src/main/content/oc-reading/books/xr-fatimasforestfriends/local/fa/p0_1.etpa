@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دوستانِ جنگلی فاطمه">
+		<timing id="0" start="0" end="0.6501587301587302" text="دوستان"/>
+		<timing id="1" start="0.679909" end="1.3685260770975056" text="جنگلی"/>
+		<timing id="2" start="1.396825" end="2.3024036281179137" text="فاطمه"/>
+	</timings>
+</xml>

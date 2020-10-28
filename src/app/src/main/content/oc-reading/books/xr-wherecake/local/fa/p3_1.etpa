@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سپهر به زیر میز نگاه می‌کند.">
+		<timing id="0" start="0" end="0.5906575963718821" text="سپهر" />
+		<timing id="1" start="0.8613151927437642" end="0.9389569160997733" text="به" />
+		<timing id="2" start="0.956371" end="1.3351473922902495" text="زیر" />
+		<timing id="3" start="1.359288" end="1.6333786848072562" text="میز" />
+		<timing id="4" start="1.6486167800453515" end="2.053514739229025" text="نگاه" />
+		<timing id="5" start="2.07432" end="2.8248526077097504" text="می‌کند" />
+	</timings>
+</xml>

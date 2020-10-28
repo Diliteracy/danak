@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هیچ کیکی آن‌جا نیست.">
+		<timing id="0" start="0" end="0.45714285714285713" text="هیچ" />
+		<timing id="1" start="0.475283" end="0.8569614512471655" text="کیکی" />
+		<timing id="2" start="0.9389569160997733" end="1.3699773242630386" text="آن‌جا" />
+		<timing id="3" start="1.400453" end="1.9983673469387755" text="نیست" />
+	</timings>
+</xml>

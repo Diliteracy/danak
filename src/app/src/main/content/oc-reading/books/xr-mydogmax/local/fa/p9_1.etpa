@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="تیزپا مراقب باش!">
+		<timing id="0" start="0" end="0.5580045351473923" text="تیزپا" />
+		<timing id="1" start="0.57687" end="1.1341496598639456" text="مراقب" />
+		<timing id="2" start="1.153741" end="1.7494784580498866" text="باش" />
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دیده‌ندیده به همه‌ی چیزهایی که دوست داشت فکر کرد و پس از آن یک نقاشی کشید.">
+		<timing id="0" start="0" end="0.8243083900226758" text="دیده‌ندیده"/>
+		<timing id="1" start="1.027482" end="1.147936507936508" text="به"/>
+		<timing id="2" start="1.166802" end="1.7443990929705215" text="همه‌ی"/>
+		<timing id="3" start="1.750886" end="2.434467120181406" text="چیز‌هایی"/>
+		<timing id="4" start="2.442448" end="2.6042630385487526" text="که"/>
+		<timing id="5" start="2.618049" end="3.0258503401360546" text="دوست"/>
+		<timing id="6" start="3.0904308390022677" end="3.500408163265306" text="داشت"/>
+		<timing id="7" start="3.542494" end="4.012698412698413" text="فکر"/>
+		<timing id="8" start="4.036384" end="4.536384" text="کرد"/>
+		<timing id="9" start="4.942947" end="5.080090702947846" text="و"/>
+		<timing id="10" start="5.088909" end="5.289795918367347" text="پس"/>
+		<timing id="11" start="5.305759" end="5.511111111111111" text="از"/>
+		<timing id="12" start="5.517641" end="5.797006802721088" text="آن"/>
+		<timing id="13" start="6.034285" end="6.318730158730158" text="یک"/>
+		<timing id="14" start="6.328888" end="7.006621315192744" text="نقاشی"/>
+		<timing id="15" start="7.013877" end="7.616145124716553" text="کشید"/>
+	</timings>
+</xml>

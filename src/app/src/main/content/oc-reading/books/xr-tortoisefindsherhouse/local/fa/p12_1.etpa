@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت لبخند زد و گفت: «آه! این خانه‌ی من است.» به دوستان‌اش گفت: «بیایید و زیر آن پناه بگیرید.»">
+		<timing id="0" start="0" end="0.6755555555555556" text="لاک‌پشت" />
+		<timing id="1" start="0.841723" end="1.3721541950113378" text="لبخند" />
+		<timing id="2" start="1.378368" end="1.6304761904761904" text="زد" />
+		<timing id="3" start="1.645081" end="1.7429478458049887" text="و" />
+		<timing id="4" start="1.758911" end="2.258911" text="گفت" />
+		<timing id="5" start="2.883628" end="3.383628" text="آه" />
+		<timing id="6" start="3.585306" end="3.71156462585034" text="این" />
+		<timing id="7" start="3.757278" end="4.3218140589569165" text="خانه‌ی" />
+		<timing id="8" start="4.337777" end="4.5075736961451245" text="من" />
+		<timing id="9" start="4.543854875283447" end="4.934240362811791" text="است" />
+		<timing id="10" start="5.432018" end="5.539410430839002" text="به" />
+		<timing id="11" start="5.553197" end="6.122086167800454" text="دوستان‌اش" />
+		<timing id="12" start="6.144723" end="6.394920634920635" text="گفت" />
+		<timing id="13" start="6.751927" end="7.253333333333333" text="بیایید" />
+		<timing id="14" start="7.292517" end="7.44344671201814" text="و" />
+		<timing id="15" start="7.469569160997732" end="7.666938775510204" text="زیر" />
+		<timing id="16" start="7.682176" end="7.898412698412699" text="آن" />
+		<timing id="17" start="7.922358" end="8.319274376417233" text="پناه" />
+		<timing id="18" start="8.337414" end="9.04562358276644" text="بگیرید" />
+	</timings>
+</xml>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مانی پرسید: «امروز می‌توانم بارانی قرمزم را بپوشم؟»">
+		<timing id="0" start="0" end="0.42594104308390024" text="مانی" />
+		<timing id="1" start="0.46077" end="0.9774149659863945" text="پرسید" />
+		<timing id="2" start="1.534693" end="2.034693" text="امروز" />
+		<timing id="3" start="2.0549659863945577" end="2.6064399092970523" text="می‌توانم" />
+		<timing id="4" start="2.698594" end="3.2239455782312927" text="بارانی" />
+		<timing id="5" start="3.289251" end="3.84" text="قرمزم" />
+		<timing id="6" start="3.867573" end="4.0199546485260775" text="را" />
+		<timing id="7" start="4.059138" end="5.529251700680272" text="بپوشم" />
+	</timings>
+</xml>

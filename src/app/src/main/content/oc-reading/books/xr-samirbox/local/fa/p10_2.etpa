@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هر چیز آهنی به آن می‌چسبد.">
+		<timing id="0" start="0" end="0.46439909297052157" text="هر" />
+		<timing id="1" start="0.492698" end="0.8736507936507937" text="چیز" />
+		<timing id="2" start="0.891509" end="1.2277551020408164" text="آهنی" />
+		<timing id="3" start="1.269841" end="1.3467573696145125" text="به" />
+		<timing id="4" start="1.377233" end="1.5151020408163265" text="آن" />
+		<timing id="5" start="1.55356" end="2.6231292517006803" text="می‌چسبد" />
+	</timings>
+</xml>

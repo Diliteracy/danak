@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فاطمه می‌خواست از نزدیک سنجاب را ببیند. او برای رسیدن به سنجاب از چند بادکنک استفاده کرد.">
+		<timing id="0" start="0" end="0.4781859410430839" text="فاطمه"/>
+		<timing id="1" start="0.502857" end="0.9737868480725623" text="می‌خواست"/>
+		<timing id="2" start="1.205986" end="1.4577777777777778" text="از"/>
+		<timing id="3" start="1.468541" end="1.906938775510204" text="نزدیک"/>
+		<timing id="4" start="1.932335" end="2.5875736961451246" text="سنجاب"/>
+		<timing id="5" start="2.596295" end="2.7486621315192745" text="را"/>
+		<timing id="6" start="2.781315" end="3.326984126984127" text="ببیند"/>
+		<timing id="7" start="3.915464" end="4.043174603174603" text="او"/>
+		<timing id="8" start="4.067601" end="4.398004535147392" text="برای"/>
+		<timing id="9" start="4.403083" end="4.9806802721088435" text="رسیدن"/>
+		<timing id="10" start="5.007528" end="5.0626757369614515" text="به"/>
+		<timing id="11" start="5.096054421768708" end="5.69687074829932" text="سنجاب"/>
+		<timing id="12" start="5.923265" end="6.101043083900227" text="از"/>
+		<timing id="13" start="6.127273" end="6.521179138321996" text="چند"/>
+		<timing id="14" start="6.557565" end="7.220680272108844" text="بادکنک"/>
+		<timing id="15" start="7.321541" end="7.931791383219955" text="استفاده"/>
+		<timing id="16" start="7.946103" end="8.48326530612245" text="کرد"/>
+	</timings>
+</xml>

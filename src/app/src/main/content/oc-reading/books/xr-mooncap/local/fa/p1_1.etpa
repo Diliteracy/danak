@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک روز با خانواده‌ام به شهربازی رفتیم.">
+		<timing id="0" start="0" end="0.26485260770975055" text="یک"/>
+		<timing id="1" start="0.281541" end="0.5173696145124717" text="روز"/>
+		<timing id="2" start="0.529705" end="0.6871655328798186" text="با"/>
+		<timing id="3" start="0.710385" end="1.6500680272108843" text="خانواده"/>
+		<timing id="4" start="1.731337" end="1.799546485260771" text="به"/>
+		<timing id="5" start="1.8133333333333332" end="2.6862585034013606" text="شهربازی"/>
+		<timing id="6" start="2.710204" end="3.5011337868480727" text="رفتیم"/>
+	</timings>
+</xml>

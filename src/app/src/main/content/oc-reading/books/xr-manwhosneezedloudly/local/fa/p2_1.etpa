@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اچوو! اولین‌باری که او عطسه کرد عمو رامین ناگهان به زمین افتاد.">
+		<timing id="0" start="0" end="0.5746938775510204" text="اچوو"/>
+		<timing id="1" start="1.655873" end="2.370612244897959" text="اولین‌باری"/>
+		<timing id="2" start="2.404282" end="2.5425850340136056" text="که"/>
+		<timing id="3" start="2.552743" end="2.679002267573696" text="او"/>
+		<timing id="4" start="2.694197" end="3.032380952380952" text="عطسه"/>
+		<timing id="5" start="3.048344" end="3.541043083900227" text="کرد"/>
+		<timing id="6" start="3.649886" end="3.832018140589569" text="عمو"/>
+		<timing id="7" start="3.842902" end="4.230385487528345" text="رامین"/>
+		<timing id="8" start="4.236769" end="4.7194557823129255" text="ناگهان"/>
+		<timing id="9" start="4.732517" end="4.814512471655329" text="به"/>
+		<timing id="10" start="4.82975" end="5.227392290249433" text="زمین"/>
+		<timing id="11" start="5.235837" end="5.94140589569161" text="افتاد"/>
+	</timings>
+</xml>

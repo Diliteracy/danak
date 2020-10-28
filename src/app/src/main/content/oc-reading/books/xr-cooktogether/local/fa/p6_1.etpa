@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="همه‌ی این‌ها را خرد کن.">
+		<timing id="0" start="0" end="0.5478458049886621" text="همه‌ی"/>
+		<timing id="1" start="0.5551020408163265" end="0.8344671201814059" text="این‌ها"/>
+		<timing id="2" start="0.839443" end="0.9708843537414966" text="را"/>
+		<timing id="3" start="1.0565079365079366" end="1.533968253968254" text="خرد"/>
+		<timing id="4" start="1.559928" end="2.059928" text="کن"/>
+	</timings>
+</xml>

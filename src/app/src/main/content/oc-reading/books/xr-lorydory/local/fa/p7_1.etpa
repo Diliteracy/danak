@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="برای همین پسر از دیده‌ندیده خواست که خودش را نقاشی کند. دیده‌ندیده گفت: «باشد.»">
+		<timing id="0" start="0" end="0.428843537414966" text="برای"/>
+		<timing id="1" start="0.454965" end="0.9549650000000001" text="همین"/>
+		<timing id="2" start="1.195827" end="1.4868027210884354" text="پسر"/>
+		<timing id="3" start="1.494058" end="1.7422222222222221" text="از"/>
+		<timing id="4" start="1.771247" end="2.5788662131519273" text="دیده‌ندیده"/>
+		<timing id="5" start="2.628934" end="3.0817233560090704" text="خواست"/>
+		<timing id="6" start="3.328435" end="3.407528344671202" text="که"/>
+		<timing id="7" start="3.414784" end="3.8458049886621315" text="خودش"/>
+		<timing id="8" start="3.863219" end="4.0199546485260775" text="را"/>
+		<timing id="9" start="4.036642" end="4.71437641723356" text="نقاشی"/>
+		<timing id="10" start="4.765170068027211" end="5.223322" text="کند"/>
+		<timing id="11" start="6.138049" end="6.804172335600907" text="دیده‌ندیده"/>
+		<timing id="12" start="6.840453" end="7.26421768707483" text="گفت"/>
+		<timing id="13" start="7.541405" end="8.367165532879818" text="باشد"/>
+	</timings>
+</xml>

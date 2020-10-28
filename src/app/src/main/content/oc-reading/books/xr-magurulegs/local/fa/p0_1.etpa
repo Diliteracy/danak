@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جهان‌بخش به همه پا می‌بخشد">
+		<timing id="0" start="0.020317460317460317" end="0.7575510204081632" text="جهان‌بخش"/>
+		<timing id="1" start="0.8039909297052155" end="0.953469387755102" text="به"/>
+		<timing id="2" start="0.9708843537414966" end="1.412063492063492" text="همه"/>
+		<timing id="3" start="1.5354195011337868" end="1.7284353741496599" text="پا"/>
+		<timing id="4" start="1.7835827664399093" end="2.551292517006803" text="می‌بخشد"/>
+	</timings>
+</xml>

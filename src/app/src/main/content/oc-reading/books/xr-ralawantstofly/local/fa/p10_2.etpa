@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او درباره‌ی همه‌ی جاهایی که می‌تواند در آینده ببیند، فکر می‌کند.">
+		<timing id="0" start="0" end="0.09215419501133787" text="او" />
+		<timing id="1" start="0.097233" end="0.7401360544217687" text="درباره‌ی" />
+		<timing id="2" start="0.7535" end="1.2241269841269842" text="همه‌ی" />
+		<timing id="3" start="1.235736" end="1.5956462585034015" text="جاهایی" />
+		<timing id="4" start="1.607981" end="1.768344671201814" text="که" />
+		<timing id="5" start="1.781164" end="2.4192290249433106" text="می‌تواند" />
+		<timing id="6" start="2.438095" end="2.6746485260770974" text="در" />
+		<timing id="7" start="2.691337" end="3.213786848072562" text="آینده" />
+		<timing id="8" start="3.223219" end="3.762358276643991" text="ببیند" />
+		<timing id="9" start="3.861043" end="4.403083900226758" text="فکر" />
+		<timing id="10" start="4.442993197278912" end="5.214331065759637" text="می‌کند" />
+	</timings>
+</xml>

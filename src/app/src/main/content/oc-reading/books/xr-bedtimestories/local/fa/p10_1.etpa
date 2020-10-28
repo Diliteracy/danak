@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من هر شب به قصه‌های مادرم گوش می‌دهم و پس از آن می‌خوابم.">
+		<timing id="0" start="0" end="0.24816326530612245" text="من"/>
+		<timing id="1" start="0.276462" end="0.4600453514739229" text="هر"/>
+		<timing id="2" start="0.494149" end="0.8707482993197279" text="شب"/>
+		<timing id="3" start="1.167528" end="1.2625850340136053" text="به"/>
+		<timing id="4" start="1.27492" end="1.9185487528344671" text="قصه‌های"/>
+		<timing id="5" start="1.930884" end="2.6238548752834467" text="مادرم"/>
+		<timing id="6" start="2.855328" end="3.184761904761905" text="گوش"/>
+		<timing id="7" start="3.201739" end="3.7413151927437642" text="می‌دهم"/>
+		<timing id="8" start="4.112108" end="4.263038548752834" text="و"/>
+		<timing id="9" start="4.298594" end="4.497414965986395" text="پس"/>
+		<timing id="10" start="4.504671" end="4.753560090702948" text="از"/>
+		<timing id="11" start="4.773957" end="5.006077097505669" text="آن"/>
+		<timing id="12" start="5.221587" end="6.147482993197279" text="می‌خوابم"/>
+	</timings>
+</xml>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فکری به ذهن موش رسید. او باید یک گوشه از کیک را گاز می‌زد.">
+		<timing id="0" start="0" end="0.46439909297052157" text="فکری" />
+		<timing id="1" start="0.4956" end="0.5928344671201814" text="به" />
+		<timing id="2" start="0.612426" end="1.0267573696145125" text="ذهن" />
+		<timing id="3" start="1.0434467120181405" end="1.2640362811791384" text="موش" />
+		<timing id="4" start="1.28748" end="1.78748" text="رسید" />
+		<timing id="5" start="2.681179" end="2.821950113378685" text="او" />
+		<timing id="6" start="2.859682" end="3.359682" text="باید" />
+		<timing id="7" start="3.480816" end="3.849433106575964" text="یک" />
+		<timing id="8" start="3.873378" end="4.199909297052154" text="گوشه" />
+		<timing id="9" start="4.214421768707483" end="4.337777777777778" text="از" />
+		<timing id="10" start="4.363174" end="4.611337868480725" text="کیک" />
+		<timing id="11" start="4.633106" end="4.841360544217687" text="را" />
+		<timing id="12" start="4.86458" end="5.2070748299319725" text="گاز" />
+		<timing id="13" start="5.219410430839003" end="5.839092970521542" text="می‌زد" />
+	</timings>
+</xml>

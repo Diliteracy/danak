@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن شب موش خوابِ پرندگان زیادی را دید که سر و صدا می‌کنند. او نتوانست کنار طوطی بخوابد.">
+		<timing id="0" start="0" end="0.15891156462585035" text="آن"/>
+		<timing id="1" start="0.21768707482993196" end="0.6124263038548753" text="شب"/>
+		<timing id="2" start="0.640725" end="1.140725" text="موش"/>
+		<timing id="3" start="1.351111" end="1.7915646258503402" text="خواب"/>
+		<timing id="4" start="1.9345124716553288" end="2.6775510204081634" text="پرندگان"/>
+		<timing id="5" start="2.68916" end="3.190566893424036" text="زیادی"/>
+		<timing id="6" start="3.2551473922902496" end="3.467755102040816" text="را"/>
+		<timing id="7" start="3.485895" end="3.8000907029478457" text="دید"/>
+		<timing id="8" start="4.091564" end="4.171609977324263" text="که"/>
+		<timing id="9" start="4.247800453514739" end="4.44734693877551" text="سر"/>
+		<timing id="10" start="4.477823129251701" end="4.531519274376417" text="و"/>
+		<timing id="11" start="4.567074829931973" end="4.910294784580499" text="صدا"/>
+		<timing id="12" start="4.94077" end="5.691791383219955" text="می‌کنند"/>
+		<timing id="13" start="6.578503" end="6.67936507936508" text="او"/>
+		<timing id="14" start="6.698299" end="7.460136054421769" text="نتوانست"/>
+		<timing id="15" start="7.495691" end="7.912925170068028" text="کنار"/>
+		<timing id="16" start="7.927336" end="8.272108843537415" text="طوطی"/>
+		<timing id="17" start="8.287345" end="9.092789115646259" text="بخوابد"/>
+	</timings>
+</xml>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز یکشنبه، روز تولد میلاد است. امروز، روز گرفتن آن هدیه‌ی غافل‌گیر کننده است.">
+		<timing id="0" start="0" end="0.3707936507936508" text="روز" />
+		<timing id="1" start="0.391836" end="1.0238548752834467" text="یکشنبه" />
+		<timing id="2" start="1.22848" end="1.517278911564626" text="روز" />
+		<timing id="3" start="1.538321" end="2.2922448979591836" text="تولد" />
+		<timing id="4" start="2.308208" end="2.6956916099773243" text="میلاد" />
+		<timing id="5" start="2.732698412698413" end="3.043265306122449" text="است" />
+		<timing id="6" start="3.485895" end="3.975691609977324" text="امروز" />
+		<timing id="7" start="4.105578" end="4.429206349206349" text="روز" />
+		<timing id="8" start="4.448072" end="4.990113378684807" text="گرفتن" />
+		<timing id="9" start="5.016235" end="5.2680272108843536" text="آن" />
+		<timing id="10" start="5.307936507936508" end="5.950839002267574" text="هدیه‌ی" />
+		<timing id="11" start="5.984943" end="6.6532426303854875" text="غافل‌گیر" />
+		<timing id="12" start="6.70331" end="7.145215419501134" text="کننده" />
+		<timing id="13" start="7.171337" end="7.673469387755102" text="است" />
+	</timings>
+</xml>

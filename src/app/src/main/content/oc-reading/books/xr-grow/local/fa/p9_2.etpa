@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها گفتند: «نگاه کن مادر!»">
+		<timing id="0" start="0" end="0.48036281179138324" text="بچه‌ها" />
+		<timing id="1" start="0.511564" end="1.036190476190476" text="گفتند" />
+		<timing id="2" start="1.322086" end="1.7015873015873015" text="نگاه" />
+		<timing id="3" start="1.732789" end="1.9185487528344671" text="کن" />
+		<timing id="4" start="1.9243537414965985" end="2.8792743764172335" text="مادر" />
+	</timings>
+</xml>

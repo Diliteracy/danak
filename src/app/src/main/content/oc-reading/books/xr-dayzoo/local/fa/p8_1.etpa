@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کاش هر روز مثل امروز بود.">
+		<timing id="0" start="0" end="0.2329251700680272" text="کاش"/>
+		<timing id="1" start="0.3686167800453515" end="0.6530612244897959" text="هر"/>
+		<timing id="2" start="0.668299" end="0.8910657596371883" text="روز"/>
+		<timing id="3" start="0.905578" end="1.2263038548752834" text="مثل"/>
+		<timing id="4" start="1.3750566893424037" end="1.8648526077097505" text="امروز"/>
+		<timing id="5" start="1.878639455782313" end="2.4531460000000003" text="بود"/>
+	</timings>
+</xml>

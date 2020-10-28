@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدر شیر مِهتر را می‌فروشد.">
+		<timing id="0" start="0" end="0.2909750566893424" text="پدر" />
+		<timing id="1" start="0.31492063492063493" end="0.7132879818594104" text="شیر" />
+		<timing id="2" start="0.720544" end="1.1762358276643992" text="مهتر" />
+		<timing id="3" start="1.183492" end="1.3286167800453514" text="را" />
+		<timing id="4" start="1.338049" end="2.507755102040816" text="می‌فروشد" />
+	</timings>
+</xml>

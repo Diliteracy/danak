@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="حشره‌های زیادی به جنگلِ کنارِ دریا آمدند.">
+		<timing id="0" start="0" end="0.6487074829931972" text="حشره‌های"/>
+		<timing id="1" start="0.7067573696145125" end="1.2241269841269842" text="زیادی"/>
+		<timing id="2" start="1.459954" end="1.5709750566893423" text="به"/>
+		<timing id="3" start="1.5963718820861679" end="2.0760090702947847" text="جنگلِ"/>
+		<timing id="4" start="2.2320181405895694" end="2.705124716553288" text="کنارِ"/>
+		<timing id="5" start="2.727619" end="3.2333786848072563" text="دریا"/>
+		<timing id="6" start="3.3131972789115647" end="4.268117913832199" text="آمدند"/>
+	</timings>
+</xml>

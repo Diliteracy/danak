@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پیراهن بلند می‌شود.">
+		<timing id="0" start="0" end="0.5362358276643991" text="پیراهن" />
+		<timing id="1" start="0.547845" end="0.9607256235827665" text="بلند" />
+		<timing id="2" start="1.0020861678004536" end="1.7951927437641724" text="می‌شود" />
+	</timings>
+</xml>

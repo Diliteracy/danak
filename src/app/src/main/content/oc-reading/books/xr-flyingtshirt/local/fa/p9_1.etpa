@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="همان‌طور که بچه‌ها دارند چوب پیدا می‌کنند، باد پیراهن را دوباره با خود می‌برد.">
+		<timing id="0" start="0" end="0.6291156462585034" text="همان‌طور" />
+		<timing id="1" start="0.649433" end="0.7793197278911564" text="که" />
+		<timing id="2" start="0.803265" end="1.3155555555555556" text="بچه‌ها" />
+		<timing id="3" start="1.341678" end="1.7523809523809524" text="دارند" />
+		<timing id="4" start="1.7756" end="2.120997732426304" text="چوب" />
+		<timing id="5" start="2.136235" end="2.4772789115646257" text="پیدا" />
+		<timing id="6" start="2.515011" end="3.1709750566893424" text="می‌کنند" />
+		<timing id="7" start="3.365442" end="3.8291156462585034" text="باد" />
+		<timing id="8" start="3.867573" end="4.363900226757369" text="پیراهن" />
+		<timing id="9" start="4.378412" end="4.593922902494331" text="را" />
+		<timing id="10" start="4.618594" end="5.146122448979592" text="دوباره" />
+		<timing id="11" start="5.156281" end="5.325351473922902" text="با" />
+		<timing id="12" start="5.349297" end="5.587301587301587" text="خود" />
+		<timing id="13" start="5.60399" end="6.362993197278912" text="می‌برد" />
+	</timings>
+</xml>

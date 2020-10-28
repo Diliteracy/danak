@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="الان خرگوش خسته است. او می‌خوابد. ناگهان شاخ‌های او می‌افتند.">
+		<timing id="0" start="0" end="0.367891156462585" text="الان" />
+		<timing id="1" start="0.388934" end="0.9063038548752834" text="خرگوش" />
+		<timing id="2" start="0.9258956916099773" end="1.3155555555555556" text="خسته" />
+		<timing id="3" start="1.3467573696145125" end="1.726984126984127" text="است" />
+		<timing id="4" start="2.295147" end="2.4526077097505667" text="او" />
+		<timing id="5" start="2.455510204081633" end="3.115827664399093" text="می‌خوابد" />
+		<timing id="6" start="3.838548" end="4.3290702947845805" text="ناگهان" />
+		<timing id="7" start="4.368979591836735" end="5.040907029478458" text="شاخ‌های" />
+		<timing id="8" start="5.048888" end="5.219410430839003" text="او" />
+		<timing id="9" start="5.229569" end="6.151111111111111" text="می‌افتند" />
+	</timings>
+</xml>

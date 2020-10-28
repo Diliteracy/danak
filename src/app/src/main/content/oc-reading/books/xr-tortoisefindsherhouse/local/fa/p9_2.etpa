@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بالای تپه‌ها رعد و برق زد.">
+		<timing id="0" start="0" end="0.4143310657596372" text="بالای" />
+		<timing id="1" start="0.465124" end="0.9070294784580499" text="تپه‌ها" />
+		<timing id="2" start="0.91356" end="1.2582312925170067" text="رعد" />
+		<timing id="3" start="1.266213" end="1.3765079365079365" text="و" />
+		<timing id="4" start="1.399002" end="1.7407709750566893" text="برق" />
+		<timing id="5" start="1.750204" end="2.250204" text="زد" />
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="داستانی که آن را از همه بیش‌تر دوست دارم، داستانِ دیده‌ندیده است.">
+		<timing id="0" start="0" end="0.483265306122449" text="داستانی"/>
+		<timing id="1" start="0.5652607709750567" end="0.7031292517006803" text="که"/>
+		<timing id="2" start="0.719818" end="0.9200907029478458" text="آن"/>
+		<timing id="3" start="0.935614" end="1.1065759637188208" text="را"/>
+		<timing id="4" start="1.121088" end="1.3191836734693878" text="از"/>
+		<timing id="5" start="1.3554648526077098" end="1.7117460317460318" text="همه"/>
+		<timing id="6" start="1.7291609977324263" end="2.2603174603174603" text="بیشتر"/>
+		<timing id="7" start="2.298049" end="2.634739229024943" text="دوست"/>
+		<timing id="8" start="2.661587" end="3.0693877551020408" text="دارم"/>
+		<timing id="9" start="3.335691" end="3.98875283446712" text="داستان"/>
+		<timing id="10" start="4.046077" end="4.797823129251701" text="دیده‌ندیده"/>
+		<timing id="11" start="4.849579" end="5.424036281179139" text="است"/>
+	</timings>
+</xml>

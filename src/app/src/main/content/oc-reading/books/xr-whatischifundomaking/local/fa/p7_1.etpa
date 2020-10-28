@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید روی قوطی‌ها نشانه می‌گذارد. پس از آن، جای نشانه‌ها را سوراخ می‌کند.">
+		<timing id="0" start="0" end="0.5340589569160997" text="خورشید" />
+		<timing id="1" start="0.727074" end="1.0376417233560091" text="روی" />
+		<timing id="2" start="1.068117" end="1.5738775510204082" text="قوطی‌ها" />
+		<timing id="3" start="1.688526" end="2.2603174603174603" text="نشانه" />
+		<timing id="4" start="2.275555" end="3.0214965986394557" text="می‌گذارد" />
+		<timing id="5" start="3.535238" end="3.7224489795918365" text="پس" />
+		<timing id="6" start="3.731882" end="3.9466666666666668" text="از" />
+		<timing id="7" start="3.96916" end="4.32108843537415" text="آن" />
+		<timing id="8" start="4.444444" end="4.855873015873016" text="جای" />
+		<timing id="9" start="4.863854" end="5.381950113378685" text="نشانه‌ها" />
+		<timing id="10" start="5.402267" end="5.541587301587302" text="را" />
+		<timing id="11" start="5.575691" end="6.128616780045351" text="سوراخ" />
+		<timing id="12" start="6.148934" end="6.77079365079365" text="می‌کند" />
+	</timings>
+</xml>

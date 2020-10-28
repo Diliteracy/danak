@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر رنگ نارنجی را دوست دارد. او یک دامنِ نارنجی دارد.">
+		<timing id="0" start="0" end="0.6922448979591836" text="مادر"/>
+		<timing id="1" start="0.940408" end="1.3503854875283448" text="رنگ"/>
+		<timing id="2" start="1.3801360544217687" end="2.068027210884354" text="نارنجی"/>
+		<timing id="3" start="2.071858" end="2.2610430839002267" text="را"/>
+		<timing id="4" start="2.275841" end="2.6478004535147392" text="دوست"/>
+		<timing id="5" start="2.673377" end="3.173377" text="دارد"/>
+		<timing id="6" start="3.580952" end="3.6731065759637187" text="او"/>
+		<timing id="7" start="3.705034013605442" end="3.92562358276644" text="یک"/>
+		<timing id="8" start="3.975691" end="4.530793650793651" text="دامن"/>
+		<timing id="9" start="4.599002267573696" end="5.305759637188209" text="نارنجی"/>
+		<timing id="10" start="5.314467" end="5.838367346938775" text="دارد"/>
+	</timings>
+</xml>

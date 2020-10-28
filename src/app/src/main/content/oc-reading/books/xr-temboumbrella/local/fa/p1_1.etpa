@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این خانمِ گل‌بو است.">
+		<timing id="0" start="0" end="0.2583219954648526" text="این"/>
+		<timing id="1" start="0.4985034013605442" end="0.9266213151927437" text="خانم"/>
+		<timing id="2" start="0.9672562358276644" end="1.3365986394557823" text="گل‌بو"/>
+		<timing id="3" start="1.4606802721088434" end="1.9845804988662132" text="است"/>
+	</timings>
+</xml>

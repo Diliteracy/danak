@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این ریتا، گربه‌ی خانگی من است. او هیچ‌وقت دوست ندارد با من بازی کند.">
+		<timing id="0" start="0" end="0.14802721088435375" text="این" />
+		<timing id="1" start="0.172698" end="0.6341950113378685" text="ریتا" />
+		<timing id="2" start="0.660317" end="1.079002267573696" text="گربه‌ی" />
+		<timing id="3" start="1.1326984126984128" end="1.7197278911564626" text="خانگی" />
+		<timing id="4" start="1.745157" end="1.9141950113378685" text="من" />
+		<timing id="5" start="1.933786" end="2.3336054421768706" text="است" />
+		<timing id="6" start="3.100589" end="3.2021768707482994" text="او" />
+		<timing id="7" start="3.210158" end="3.855238095238095" text="هیچ‌وقت" />
+		<timing id="8" start="3.8646712018140588" end="4.12734693877551" text="دوست" />
+		<timing id="9" start="4.151224" end="4.619319727891156" text="ندارد" />
+		<timing id="10" start="4.63746" end="4.793469387755102" text="با" />
+		<timing id="11" start="4.811609" end="5.031473922902494" text="من" />
+		<timing id="12" start="5.046712" end="5.379773242630385" text="بازی" />
+		<timing id="13" start="5.409312" end="5.988571428571428" text="کند" />
+	</timings>
+</xml>

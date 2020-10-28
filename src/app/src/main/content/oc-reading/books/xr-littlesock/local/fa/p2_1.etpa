@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوراب کوچولو از سبد بیرون می‌افتد.">
+		<timing id="0" start="0.00798185941043084" end="0.3141950113378685" text="جوراب"/>
+		<timing id="1" start="0.362811" end="0.7960090702947846" text="کوچولو"/>
+		<timing id="2" start="1.0470748299319728" end="1.1595464852607709" text="از"/>
+		<timing id="3" start="1.2103401360544217" end="1.669337" text="سبد"/>
+		<timing id="4" start="1.745124716553288" end="2.105034013605442" text="بیرون"/>
+		<timing id="5" start="2.182684" end="2.8393650793650793" text="می‌افتد"/>
+	</timings>
+</xml>

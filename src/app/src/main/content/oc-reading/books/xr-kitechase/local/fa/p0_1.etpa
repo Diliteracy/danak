@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تعقیبِ بادبادک">
+		<timing id="0" start="0.013786848072562358" end="0.6603174603174603" text="تعقیب"/>
+		<timing id="1" start="0.8054421768707483" end="1.8372789115646257" text="باد‌بادک"/>
+	</timings>
+</xml>

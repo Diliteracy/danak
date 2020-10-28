@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ در بانک تردستی می‌کرد. او در کتاب‌خانه هم تردستی می‌کرد.">
+		<timing id="0" start="0" end="0.846077097505669" text="مادربزرگ" />
+		<timing id="1" start="1.039091" end="1.273469387755102" text="در" />
+		<timing id="2" start="1.281451" end="1.586938775510204" text="بانک" />
+		<timing id="3" start="1.6" end="2.306031746031746" text="تردستی" />
+		<timing id="4" start="2.319818" end="2.819818" text="می‌کرد" />
+		<timing id="5" start="3.470657" end="3.544671201814059" text="او" />
+		<timing id="6" start="3.563385" end="3.7732426303854876" text="در" />
+		<timing id="7" start="3.786303" end="4.4183219954648525" text="کتاب‌خانه" />
+		<timing id="8" start="4.453877551020408" end="4.6788208616780045" text="هم" />
+		<timing id="9" start="4.695510204081633" end="5.4262131519274375" text="تردستی" />
+		<timing id="10" start="5.433469" end="6.157641723356009" text="می‌کرد" />
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی که همه‌ی این کارهای سخت را مانند من انجام دهد.">
+		<timing id="0" start="0" end="0.2764625850340136" text="یکی"/>
+		<timing id="1" start="0.36426303854875286" end="0.4709297052154195" text="که"/>
+		<timing id="2" start="0.482539" end="1.1878458049886622" text="همه‌ی"/>
+		<timing id="3" start="1.217358" end="1.3736054421768706" text="این"/>
+		<timing id="4" start="1.4258503401360545" end="2.0099773242630388" text="کارهای"/>
+		<timing id="5" start="2.0890702947845803" end="2.553469387755102" text="سخت"/>
+		<timing id="6" start="2.574512" end="2.93297052154195" text="را"/>
+		<timing id="7" start="3.054149" end="3.4670294784580498" text="مانند"/>
+		<timing id="8" start="3.6709297052154195" end="3.871927437641723" text="من"/>
+		<timing id="9" start="3.921995" end="4.347210884353742" text="انجام"/>
+		<timing id="10" start="4.441541" end="5.032199546485261" text="دهد"/>
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا می‌گوید: «نه! پیراهن‌ام دارد پرواز می‌کند!»">
+		<timing id="0" start="0" end="0.35337868480725626" text="دانا" />
+		<timing id="1" start="0.3613605442176871" end="0.9200907029478458" text="می‌گوید" />
+		<timing id="2" start="1.613061224489796" end="2.165986394557823" text="نه" />
+		<timing id="3" start="2.512108" end="3.1361451247165535" text="پیراهن‌ام" />
+		<timing id="4" start="3.157188" end="3.436553287981859" text="دارد" />
+		<timing id="5" start="3.500408" end="4.140408163265306" text="پرواز" />
+		<timing id="6" start="4.160725" end="5.051791383219955" text="می‌کند" />
+	</timings>
+</xml>

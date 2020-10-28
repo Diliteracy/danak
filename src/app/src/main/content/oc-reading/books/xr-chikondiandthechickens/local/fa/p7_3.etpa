@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم زرین مرغ‌ها را درون یک کدو تنبل پنهان می‌کند.">
+		<timing id="0" start="0" end="0.39981859410430837" text="خانم" />
+		<timing id="1" start="0.4818140589569161" end="1.0238548752834467" text="زرین" />
+		<timing id="2" start="1.258231" end="1.6950566893424037" text="مرغ‌ها" />
+		<timing id="3" start="1.745124" end="1.872108843537415" text="را" />
+		<timing id="4" start="1.893301" end="2.141315192743764" text="درون" />
+		<timing id="5" start="2.1754195011337867" end="2.4736507936507937" text="یک" />
+		<timing id="6" start="2.5317" end="2.8480725623582765" text="کدو" />
+		<timing id="7" start="2.881451" end="3.3959183673469386" text="تنبل" />
+		<timing id="8" start="3.509115" end="3.908934240362812" text="پنهان" />
+		<timing id="9" start="3.942312925170068" end="4.598321" text="می‌کند" />
+	</timings>
+</xml>

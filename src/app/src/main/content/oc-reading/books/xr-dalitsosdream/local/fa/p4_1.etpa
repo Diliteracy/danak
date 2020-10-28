@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ماشین اسباب‌بازی او تبدیل به یک جیپ واقعی شد. آن ماشین، زرد و درخشان است. او سوار ماشین می‌شود.">
+		<timing id="0" start="0" end="0.5108390022675737" text="ماشین"/>
+		<timing id="1" start="0.5536507936507936" end="1.4461678004535148" text="اسباب‌بازی"/>
+		<timing id="2" start="1.468662" end="1.7980952380952382" text="او"/>
+		<timing id="3" start="2.094875" end="2.679002267573696" text="تبدیل"/>
+		<timing id="4" start="2.688435" end="2.7820408163265307" text="به"/>
+		<timing id="5" start="2.795929" end="3.127437641723356" text="یک"/>
+		<timing id="6" start="3.14668" end="3.5083900226757367" text="جیپ"/>
+		<timing id="7" start="3.5998185941043084" end="4.0620408163265305" text="واقعی"/>
+		<timing id="8" start="4.12952380952381" end="4.526795" text="شد"/>
+		<timing id="9" start="5.201269" end="5.3710657596371885" text="آن"/>
+		<timing id="10" start="5.425487" end="6.021224489795919" text="ماشین"/>
+		<timing id="11" start="6.209886" end="6.780952380952381" text="زرد"/>
+		<timing id="12" start="6.793287" end="6.953650793650794" text="و"/>
+		<timing id="13" start="6.959949" end="7.72281179138322" text="درخشان"/>
+		<timing id="14" start="7.747065" end="8.139319727891156" text="است"/>
+		<timing id="15" start="8.64" end="9.015873015873016" text="او"/>
+		<timing id="16" start="9.137777" end="9.790113378684808" text="سوار"/>
+		<timing id="17" start="9.848163265306123" end="10.46421768707483" text="ماشین"/>
+		<timing id="18" start="10.487884" end="11.24281179138322" text="می‌شود"/>
+	</timings>
+</xml>

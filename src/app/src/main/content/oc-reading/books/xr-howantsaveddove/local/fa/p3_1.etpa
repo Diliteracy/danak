@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها می‌خواستند کبوتر را برای شام خود شکار کنند.">
+		<timing id="0" start="0" end="0.4143310657596372" text="آن‌ها"/>
+		<timing id="1" start="0.427402" end="1.2691156462585034" text="می‌خواستند"/>
+		<timing id="2" start="1.441814" end="2.0259410430839004" text="کبوتر"/>
+		<timing id="3" start="2.032471655328798" end="2.2690249433106575" text="را"/>
+		<timing id="4" start="2.4439" end="2.899591836734694" text="برای"/>
+		<timing id="5" start="2.95546485260771" end="3.3146485260770975" text="شام"/>
+		<timing id="6" start="3.330612" end="3.726077097505669" text="خود"/>
+		<timing id="7" start="3.826213" end="4.445170068027211" text="شکار"/>
+		<timing id="8" start="4.462585" end="5.35655328798186" text="کنند"/>
+	</timings>
+</xml>

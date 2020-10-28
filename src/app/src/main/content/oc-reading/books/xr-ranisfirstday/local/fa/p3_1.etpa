@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بهاره و مادرش خیلی زود به مدرسه رسیدند.">
+		<timing id="0" start="0" end="0.422312925170068" text="بهاره" />
+		<timing id="1" start="0.435294" end="0.5746938775510204" text="و" />
+		<timing id="2" start="0.602993" end="1.124716553287982" text="مادرش" />
+		<timing id="3" start="1.317732" end="1.697233560090703" text="خیلی" />
+		<timing id="4" start="1.719002" end="2.078185941043084" text="زود" />
+		<timing id="5" start="2.091488" end="2.215328798185941" text="به" />
+		<timing id="6" start="2.250158" end="2.8016326530612243" text="مدرسه" />
+		<timing id="7" start="2.812517" end="3.70140589569161" text="رسیدند" />
+	</timings>
+</xml>

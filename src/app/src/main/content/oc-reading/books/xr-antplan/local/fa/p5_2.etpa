@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تمام غذاها قدیمی و قهوه‌ای می‌شوند.">
+		<timing id="0" start="0" end="0.4614965986394558" text="تمام"/>
+		<timing id="1" start="0.5035827664399093" end="1.0681179138321995" text="غذاها"/>
+		<timing id="2" start="1.2923356009070295" end="1.794467120181406" text="قدیمی"/>
+		<timing id="3" start="1.832917" end="2.0070748299319727" text="و"/>
+		<timing id="4" start="2.026666666666667" end="2.6071655328798187" text="قهوه‌ای"/>
+		<timing id="5" start="2.6136961451247167" end="3.4068027210884355" text="می‌شوند"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گاهی ما با هم شنا می‌کنیم.">
+		<timing id="0" start="0" end="0.2851700680272109" text="گاهی"/>
+		<timing id="1" start="0.298538" end="0.4999546485260771" text="ما"/>
+		<timing id="2" start="0.52416" end="0.7466666666666667" text="با"/>
+		<timing id="3" start="0.8373696145124716" end="1.0565079365079366" text="هم"/>
+		<timing id="4" start="1.0855328798185941" end="1.448344671201814" text="شنا"/>
+		<timing id="5" start="1.5346938775510204" end="2.122448979591837" text="می‌کنیم"/>
+	</timings>
+</xml>

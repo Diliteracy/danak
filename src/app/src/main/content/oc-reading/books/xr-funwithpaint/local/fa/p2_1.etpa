@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دو مردِ کارگر دارند دیوار را رنگ می‌کنند.">
+		<timing id="0" start="0" end="0.10303854875283447" text="دو"/>
+		<timing id="1" start="0.18793650793650793" end="0.4230385487528345" text="مرد"/>
+		<timing id="2" start="0.5870294784580499" end="1.230657596371882" text="کارگر"/>
+		<timing id="3" start="1.540498" end="2.0789115646258503" text="دارند"/>
+		<timing id="4" start="2.1507482993197278" end="2.6840816326530614" text="دیوار"/>
+		<timing id="5" start="2.694649" end="2.842267573696145" text="را"/>
+		<timing id="6" start="2.8988662131519276" end="3.3668934240362813" text="رنگ"/>
+		<timing id="7" start="3.448888888888889" end="4.308027210884354" text="می‌کنند"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک بچه گوزن دارد تند می‌دود.">
+		<timing id="0" start="0" end="0.25396825396825395" text="یک"/>
+		<timing id="1" start="0.272834" end="0.6262131519274377" text="بچه"/>
+		<timing id="2" start="0.650884" end="1.3199092970521542" text="گوزن"/>
+		<timing id="3" start="1.633378" end="2.1151927437641724" text="دارد"/>
+		<timing id="4" start="2.1369614512471657" end="2.7087528344671203" text="تند"/>
+		<timing id="5" start="2.7435827664399093" end="3.579501133786848" text="می‌دود"/>
+	</timings>
+</xml>

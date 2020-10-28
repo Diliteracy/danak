@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌های دیگر هم داشتند به مدرسه می‌رفتند.">
+		<timing id="0" start="0" end="0.6900680272108843" text="بچه‌های" />
+		<timing id="1" start="0.706269" end="1.0746485260770975" text="دیگر" />
+		<timing id="2" start="1.090612" end="1.3148299319727892" text="هم" />
+		<timing id="3" start="1.34004" end="1.9062131519274377" text="داشتند" />
+		<timing id="4" start="2.08907" end="2.221859410430839" text="به" />
+		<timing id="5" start="2.238548" end="2.8560544217687074" text="مدرسه" />
+		<timing id="6" start="2.88" end="3.851609977324263" text="می‌رفتند" />
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در همین هنگام، دانا به خانه می‌آید و با خنده سلام می‌کند.">
+		<timing id="0" start="0" end="0.1872108843537415" text="در" />
+		<timing id="1" start="0.206224" end="0.5616326530612245" text="همین" />
+		<timing id="2" start="0.5848526077097506" end="1.1559183673469389" text="هنگام" />
+		<timing id="3" start="1.387392" end="1.7407709750566893" text="دانا" />
+		<timing id="4" start="1.76718" end="1.864126984126984" text="به" />
+		<timing id="5" start="1.88215" end="2.224761904761905" text="خانه" />
+		<timing id="6" start="2.248489" end="2.7588208616780046" text="می‌آید" />
+		<timing id="7" start="3.033106" end="3.168072562358277" text="و" />
+		<timing id="8" start="3.184761" end="3.33859410430839" text="با" />
+		<timing id="9" start="3.358911" end="3.7456689342403626" text="خنده" />
+		<timing id="10" start="3.762358" end="4.2884353741496595" text="سلام" />
+		<timing id="11" start="4.307969" end="5.039455782312925" text="می‌کند" />
+	</timings>
+</xml>

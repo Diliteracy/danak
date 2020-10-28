@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<playlist>
+    <!-- Animals -->
+    <video id="animals_barbary_macaque" frame="animals_barbary_macaque" file="animals_barbary_macaque.mp4" subtitles="" title="Animals: Barbary macaque"/>
+    <video id="animals_black_bear" frame="animals_black_bear" file="animals_black_bear.mp4" subtitles="" title="Animals: Black bear"/>
+    <video id="animals_giraffe" frame="animals_giraffe" file="animals_giraffe.mp4" subtitles="animals_giraffe.srt" title="Animals: Giraffe"/>
+    <video id="animals_kenya" frame="animals_kenya" file="animals_kenya.mp4" subtitles="" title="Animals: Kenya"/>
+    <video id="animals_whale" frame="animals_whale" file="animals_whale.mp4" subtitles="" title="Animals: Whale"/>
+
+    <!-- Birds -->
+    <video id="birds_swan" frame="birds_swan" file="birds_swan.mp4" subtitles="" title="Birds: Swan"/>
+
+    <!-- Cities Aerial -->
+    <video id="cities_aerial_london" frame="cities_aerial_london" file="cities_aerial_london.mp4" subtitles="" title="Cities Aerial: London"/>
+    <video id="cities_aerial_night" frame="cities_aerial_night" file="cities_aerial_night.mp4" subtitles="" title="Cities Aerial: Night"/>
+
+    <!-- Countries Aerial -->
+    <video id="countries_aerial_norway" frame="countries_aerial_norway" file="countries_aerial_norway.mp4" subtitles="" title="Countries Aerial: Norway"/>
+    <video id="countries_aerial_uae" frame="countries_aerial_uae" file="countries_aerial_uae.mp4" subtitles="" title="Countries Aerial: UAE"/>
+
+    <!-- Countries Markets -->
+    <video id="countries_market_india" frame="countries_market_india" file="countries_market_india.mp4" subtitles="" title="Countries Market: India"/>
+
+    <!-- Dinosaurs -->
+    <video id="dinosaurs_trex_walk" frame="dinosaurs_trex_walk" file="dinosaurs_trex_walk.mp4" subtitles="" title="Dinosaurs: T-Rex"/>
+
+    <!-- Drawing -->
+    <video id="drawing_duck" frame="drawing_duck" file="drawing_duck.mp4" subtitles="" title="Drawing: Duck"/>
+    <video id="drawing_elephant" frame="drawing_elephant" file="drawing_elephant.mp4" subtitles="" title="Drawing: Elephant"/>
+    <video id="drawing_ship" frame="drawing_ship" file="drawing_ship.mp4" subtitles="" title="Drawing: Ship"/>
+    <video id="drawing_turtle" frame="drawing_turtle" file="drawing_turtle.mp4" subtitles="" title="Drawing: Turtle"/>
+
+    <!-- Earth -->
+    <video id="earth_rotation" frame="earth_rotation" file="earth_rotation.mp4" subtitles="earth_rotation.srt" title="Earth: Rotation"/>
+
+    <!-- Plants -->
+    <video id="flowers_rose" frame="flowers_rose" file="flowers_rose.mp4" subtitles="" title="Plants: Rose"/>
+    <video id="plants_bean_timelapse" frame="plants_bean_timelapse" file="plants_bean_timelapse.mp4" subtitles="plants_bean_timelapse.srt" title="Plants: Bean timelapse"/>
+
+    <!-- Him -->
+    <video id="him_honey" frame="him_honey" file="him_honey.mp4" subtitles="" title="Honey"/>
+
+    <!-- Insects -->
+    <video id="insects_beetle" frame="insects_beetle" file="insects_beetle.mp4" subtitles="" title="Insects: Beetle"/>
+    <video id="insects_butterfly" frame="insects_butterfly" file="insects_butterfly.mp4" subtitles="" title="Insects: Butterfly"/>
+    <video id="insects_mantis" frame="insects_mantis" file="insects_mantis.mp4" subtitles="" title="Insects: Mantis"/>
+    <video id="insects_spider" frame="insects_spider" file="insects_spider.mp4" subtitles="" title="Insects: Spider"/>
+
+    <!-- Jobs -->
+    <video id="jobs_construction_turbine" frame="jobs_construction_turbine" file="jobs_construction_turbine.mp4" subtitles="" title="Jobs: Turbine construction"/>
+
+    <!-- Marine -->
+    <video id="marine_diving" frame="marine_diving" file="marine_diving.mp4" subtitles="" title="Marine: Diving"/>
+    <video id="marine_jellyfish" frame="marine_jellyfish" file="marine_jellyfish.mp4" subtitles="" title="Marine: Jellyfish"/>
+
+    <!-- Origami -->
+    <video id="origami_elephant" frame="origami_elephant" file="origami_elephant.mp4" subtitles="" title="Origami: Elephant"/>
+    <video id="origami_paper_plane" frame="origami_paper_plane" file="origami_paper_plane.mp4" subtitles="origami_paper_plane.srt" title="Origami: Paper plane"/>
+    <video id="origami_rabbit" frame="origami_rabbit" file="origami_rabbit.mp4" subtitles="" title="Origami: Rabbit"/>
+
+    <!-- Space -->
+    <video id="space_capsule" frame="space_capsule" file="space_capsule.mp4" subtitles="" title="Space: Capsule"/>
+    <video id="space_falcon_launch" frame="space_falcon_launch" file="space_falcon_launch.mp4" subtitles="space_falcon_launch.srt" title="Space: Falcon launch"/>
+    <video id="space_milkway" frame="space_milkway" file="space_milkway.mp4" subtitles="" title="Space: Milkyway"/>
+    <video id="space_shuttle_launch" frame="space_shuttle_launch" file="space_shuttle_launch.mp4" subtitles="" title="Space: Shuttle launch"/>
+
+    <!-- Sport -->
+    <video id="sport_bodyboarding" frame="sport_bodyboarding" file="sport_bodyboarding.mp4" subtitles="" title="Sport: Bodyboarding"/>
+    <video id="sport_motorbike_jump" frame="sport_motorbike_jump" file="sport_motorbike_jump.mp4" subtitles="" title="Sport: Motorbike jump"/>
+
+    <!-- Transport -->
+    <video id="transport_aeroplane_takeoff" frame="transport_aeroplane_takeoff" file="transport_aeroplane_takeoff.mp4" subtitles="" title="Transport: Aeroplane takeoff"/>
+    <video id="transport_aeroplane_view" frame="transport_aeroplane_view" file="transport_aeroplane_view.mp4" subtitles="" title="Transport: Aeroplane view"/>
+    <video id="travel_cruise_ship" frame="travel_cruise_ship" file="travel_cruise_ship.mp4" subtitles="" title="Transport: Cruise ship"/>
+
+    <!-- Ubongo -->
+    <video id="ubongo_counting_1_fingers1to5_sw" frame="ubongo_counting_1_fingers1to5_sw" file="ubongo_counting_1_fingers1to5_sw.mp4" subtitles="" title="Ubongo: Counting Fingers 1 to 5 (Swahili)"/>
+    <video id="ubongo_counting_2_fingers1to10_sw" frame="ubongo_counting_2_fingers1to10_sw" file="ubongo_counting_2_fingers1to10_sw.mp4" subtitles="" title="Ubongo: Counting Fingers 1 to 10 (Swahili)"/>
+    <video id="ubongo_counting_3_crocodile1to10_sw" frame="ubongo_counting_3_crocodile1to10_sw" file="ubongo_counting_3_crocodile1to10_sw.mp4" subtitles="" title="Ubongo: Counting Crocodile 1 to 10 (Swahili) "/>
+    <video id="ubongo_counting_4_train1to10_sw" frame="ubongo_counting_4_train1to10_sw" file="ubongo_counting_4_train1to10_sw.mp4" subtitles="" title="Ubongo: Counting Train 1 to 10 (Swahili)"/>
+    <video id="ubongo_counting_5_truck1to10_sw" frame="ubongo_counting_5_truck1to10_sw" file="ubongo_counting_5_truck1to10_sw.mp4" subtitles="" title="Ubongo: Counting Truck 1 to 10 (Swahili)"/>
+
+</playlist>

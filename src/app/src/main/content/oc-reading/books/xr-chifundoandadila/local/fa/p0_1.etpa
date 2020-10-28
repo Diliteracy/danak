@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید و میترا می‌ترسند">
+		<timing id="0" start="0" end="0.5536507936507936" text="خورشید" />
+		<timing id="1" start="0.566712" end="0.6995011337868481" text="و" />
+		<timing id="2" start="0.711111" end="1.243718820861678" text="میترا" />
+		<timing id="3" start="1.254003" end="2.5215419501133787" text="می‌ترسند" />
+	</timings>
+</xml>

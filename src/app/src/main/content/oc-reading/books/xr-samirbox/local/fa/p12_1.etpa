@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="جعبه‌ی ابزار سمیر عالی است.">
+		<timing id="0" start="0" end="0.7045804988662131" text="جعبه‌ی" />
+		<timing id="1" start="0.71031" end="1.1682539682539683" text="ابزار" />
+		<timing id="2" start="1.2524263038548753" end="1.6783673469387754" text="سمیر" />
+		<timing id="3" start="1.736417" end="2.106485260770975" text="عالی" />
+		<timing id="4" start="2.220408163265306" end="2.949659863945578" text="است" />
+	</timings>
+</xml>

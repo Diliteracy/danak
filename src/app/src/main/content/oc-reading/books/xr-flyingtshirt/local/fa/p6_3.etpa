@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا می‌گوید: «من از خانم گل‌بو می‌ترسم. بیایید فرار کنیم.»">
+		<timing id="0" start="0" end="0.3795011337868481" text="دانا" />
+		<timing id="1" start="0.394013" end="1.0129705215419502" text="می‌گوید" />
+		<timing id="2" start="1.622494" end="1.8147845804988663" text="من" />
+		<timing id="3" start="1.828571" end="2.0114285714285716" text="از" />
+		<timing id="4" start="2.037551" end="2.4235827664399094" text="خانم" />
+		<timing id="5" start="2.451156" end="2.8792743764172335" text="گل‌بو" />
+		<timing id="6" start="2.8908843537414968" end="3.5983673469387756" text="می‌ترسم" />
+		<timing id="7" start="3.757278" end="4.081632653061225" text="بیایید" />
+		<timing id="8" start="4.10993" end="4.593197278911565" text="فرار" />
+		<timing id="9" start="4.646167" end="5.244807256235828" text="کنیم" />
+	</timings>
+</xml>

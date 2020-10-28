@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نه! حالِ مادر خوب نیست.">
+		<timing id="0" start="0" end="0.6595918367346939" text="نه"/>
+		<timing id="1" start="0.767709" end="1.1435827664399092" text="حال"/>
+		<timing id="2" start="1.166802" end="1.5550113378684807" text="مادر"/>
+		<timing id="3" start="1.581859" end="1.957732426303855" text="خوب"/>
+		<timing id="4" start="1.9736961451247166" end="2.599183673469388" text="نیست"/>
+	</timings>
+</xml>

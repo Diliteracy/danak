@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک روز صبح، وقتی که نغمه داشت آواز می‌خواند دیوی را روبروی‌اش دید. او پوستی ضخیم، بازوهایی بلند و چشم‌هایی قرمز داشت.">
+		<timing id="0" start="0" end="0.3570068027210884" text="یک" />
+		<timing id="1" start="0.378775" end="0.6523356009070295" text="روز" />
+		<timing id="2" start="0.679909" end="1.3133786848072562" text="صبح" />
+		<timing id="3" start="1.501315" end="2.0339229024943313" text="وقتی" />
+		<timing id="4" start="2.060045" end="2.2211337868480725" text="که" />
+		<timing id="5" start="2.237823" end="2.6579591836734693" text="نغمه" />
+		<timing id="6" start="2.668843" end="3.0955102040816325" text="داشت" />
+		<timing id="7" start="3.164444" end="3.7420408163265306" text="آواز" />
+		<timing id="8" start="3.760907" end="4.537324263038549" text="می‌خواند" />
+		<timing id="9" start="4.762267" end="5.370340136054422" text="دیوی" />
+		<timing id="10" start="5.38848" end="5.614875283446712" text="را" />
+		<timing id="11" start="5.635918" end="6.512471655328798" text="روبروی‌اش" />
+		<timing id="12" start="6.569795" end="7.084263038548753" text="دید" />
+		<timing id="13" start="7.582766" end="7.843990929705216" text="او" />
+		<timing id="14" start="7.863582" end="8.524625850340136" text="پوستی" />
+		<timing id="15" start="8.546394" end="9.253877551020409" text="ضخیم" />
+		<timing id="16" start="9.510748" end="10.628934240362812" text="بازوهایی" />
+		<timing id="17" start="10.6478" end="11.485895691609977" text="بلند" />
+		<timing id="18" start="11.615782" end="11.76671201814059" text="و" />
+		<timing id="19" start="11.787755" end="12.823945578231292" text="چشم‌هایی" />
+		<timing id="20" start="12.854349" end="13.495873015873016" text="قرمز" />
+		<timing id="21" start="13.51619" end="14.10249433106576" text="داشت" />
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما هرکسی ابتدا باید دانش‌آموز خوبی باشد.">
+		<timing id="0" start="0" end="0.3961904761904762" text="اما" />
+		<timing id="1" start="0.411428" end="1.0514285714285714" text="هرکسی" />
+		<timing id="2" start="1.101496" end="1.888798185941043" text="ابتدا" />
+		<timing id="3" start="1.937414" end="2.465668934240363" text="باید" />
+		<timing id="4" start="2.475827" end="3.536689342403628" text="دانش‌آموز" />
+		<timing id="5" start="3.575873" end="3.8806349206349204" text="خوبی" />
+		<timing id="6" start="3.912562" end="4.651972789115646" text="باشد" />
+	</timings>
+</xml>

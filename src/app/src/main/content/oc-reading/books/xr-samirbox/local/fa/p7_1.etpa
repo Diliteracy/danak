@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بله! یک قیف با دهانه‌ی بزرگ.">
+		<timing id="0" start="0" end="0.6087981859410431" text="بله" />
+		<timing id="1" start="0.840997" end="1.2741950113378684" text="یک" />
+		<timing id="2" start="1.326439" end="1.6602267573696146" text="قیف" />
+		<timing id="3" start="1.685623" end="1.872108843537415" text="با" />
+		<timing id="4" start="1.895328" end="2.532426303854875" text="دهانه‌ی" />
+		<timing id="5" start="2.585396" end="3.4394557823129253" text="بزرگ" />
+	</timings>
+</xml>

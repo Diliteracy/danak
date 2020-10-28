@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید چه چیزی درست می‌کند؟">
+		<timing id="0" start="0" end="0.494875283446712" text="خورشید" />
+		<timing id="1" start="0.509387" end="0.6682993197278911" text="چه" />
+		<timing id="2" start="0.677379" end="0.9977324263038548" text="چیزی" />
+		<timing id="3" start="1.015873" end="1.3990022675736962" text="درست" />
+		<timing id="4" start="1.424399" end="2.1710657596371883" text="می‌کند" />
+	</timings>
+</xml>

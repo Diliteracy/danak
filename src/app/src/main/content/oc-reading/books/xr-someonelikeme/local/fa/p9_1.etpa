@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تو هم ویژه هستی. در دنیا فقط یکی از تو هست.">
+		<timing id="0" start="0" end="0.07401360544217687" text="تو"/>
+		<timing id="1" start="0.15383219954648525" end="0.3896598639455782" text="هم"/>
+		<timing id="2" start="0.3961904761904762" end="0.6545124716553288" text="ویژه"/>
+		<timing id="3" start="0.7328798185941043" end="1.230657596371882" text="هستی"/>
+		<timing id="4" start="1.749478" end="2.0317460317460316" text="در"/>
+		<timing id="5" start="2.046984" end="2.364081632653061" text="دنیا"/>
+		<timing id="6" start="2.427936507936508" end="2.901043083900227" text="فقط"/>
+		<timing id="7" start="3.098412" end="3.437278911564626" text="یکی"/>
+		<timing id="8" start="3.565714285714286" end="3.7239002267573698" text="از"/>
+		<timing id="9" start="3.7420408163265306" end="3.8312925170068026" text="تو"/>
+		<timing id="10" start="3.8915192743764173" end="4.42702947845805" text="هست"/>
+	</timings>
+</xml>

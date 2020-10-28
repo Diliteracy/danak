@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حتی اگر آب سرد باشد یا صابون نباشد، خودم را تمیز می‌کنم.">
+		<timing id="0" start="0" end="0.4397278911564626" text="حتی" />
+		<timing id="1" start="0.482539" end="0.982539" text="اگر" />
+		<timing id="2" start="1.011519" end="1.2582312925170067" text="آب" />
+		<timing id="3" start="1.287256" end="1.8126077097505668" text="سرد" />
+		<timing id="4" start="1.9395918367346938" end="2.555646258503401" text="باشد" />
+		<timing id="5" start="2.920634" end="3.092607709750567" text="یا" />
+		<timing id="6" start="3.1484807256235827" end="3.7122902494331065" text="صابون" />
+		<timing id="7" start="3.736235" end="4.448798185941043" text="نباشد" />
+		<timing id="8" start="4.658503" end="5.158503" text="خودم" />
+		<timing id="9" start="5.168616" end="5.342766439909297" text="را" />
+		<timing id="10" start="5.357278" end="5.876825396825397" text="تمیز" />
+		<timing id="11" start="5.897868" end="6.839727891156462" text="می‌کنم" />
+	</timings>
+</xml>

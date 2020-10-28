@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هومان می‌گوید وقتی بزرگ شد می‌خواهد پرستار شود. شما می‌خواهید چه‌کاره شوید؟">
+		<timing id="0" start="0" end="0.3490249433106576" text="هومان"/>
+		<timing id="1" start="0.3729705215419501" end="0.7720634920634921" text="می‌گوید"/>
+		<timing id="2" start="1.010793" end="1.359092970521542" text="وقتی"/>
+		<timing id="3" start="1.373605" end="1.8039002267573696" text="بزرگ"/>
+		<timing id="4" start="1.834376" end="2.134784580498866" text="شد"/>
+		<timing id="5" start="2.337233" end="2.837233" text="می‌خواهد"/>
+		<timing id="6" start="2.866938" end="3.4829931972789114" text="پرستار"/>
+		<timing id="7" start="3.494603" end="3.994603" text="شود"/>
+		<timing id="8" start="4.505396" end="4.818140589569161" text="شما"/>
+		<timing id="9" start="4.848616" end="5.23827664399093" text="می‌خواهید"/>
+		<timing id="10" start="5.269478" end="5.683809523809524" text="‌چه‌کاره"/>
+		<timing id="11" start="5.710657" end="6.466757369614513" text="شوید"/>
+	</timings>
+</xml>

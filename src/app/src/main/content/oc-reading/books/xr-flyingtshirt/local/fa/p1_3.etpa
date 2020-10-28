@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="»پیراهن‌ات را ببین! خیلی کثیف شده است. باید آن را بشویم.»">
+		<timing id="0" start="0" end="0.5725170068027211" text="پیراهن‌ات" />
+		<timing id="1" start="0.6501587301587302" end="0.8388208616780045" text="را" />
+		<timing id="2" start="0.863492" end="1.395374149659864" text="ببین" />
+		<timing id="3" start="1.462857" end="2.0099773242630388" text="خیلی" />
+		<timing id="4" start="2.039727" end="2.4569614512471656" text="کثیف" />
+		<timing id="5" start="2.474376" end="2.8001814058956915" text="شده" />
+		<timing id="6" start="2.834285" end="3.155736961451247" text="است" />
+		<timing id="7" start="3.4140589569161" end="3.7601814058956915" text="باید" />
+		<timing id="8" start="3.775458" end="3.9314285714285715" text="آن" />
+		<timing id="9" start="3.95031" end="4.128798185941043" text="را" />
+		<timing id="10" start="4.141859410430839" end="4.924807256235828" text="بشویم" />
+	</timings>
+</xml>

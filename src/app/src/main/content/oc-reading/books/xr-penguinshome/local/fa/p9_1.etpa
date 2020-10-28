@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="همه خیلی سخت کار کردند. آن‌ها زیباترین خانه را ساختند.">
+		<timing id="0" start="0" end="0.29315192743764173" text="همه" />
+		<timing id="1" start="0.38458049886621315" end="0.658140589569161" text="خیلی" />
+		<timing id="2" start="0.670476" end="1.1834920634920636" text="سخت" />
+		<timing id="3" start="1.219773" end="1.5477551020408162" text="کار" />
+		<timing id="4" start="1.563188" end="2.168888888888889" text="کردند" />
+		<timing id="5" start="2.549115" end="3.049115" text="آن‌ها" />
+		<timing id="6" start="3.095806" end="4.080181405895692" text="زیباترین" />
+		<timing id="7" start="4.097596" end="4.5010430839002264" text="خانه" />
+		<timing id="8" start="4.5075736961451245" end="4.590294784580498" text="را" />
+		<timing id="9" start="4.639637188208617" end="5.5459410430839" text="ساختند" />
+	</timings>
+</xml>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیلای شگفت‌انگیز">
+		<timing id="0" start="0" end="0.7590022675736962" text="شیلای" />
+		<timing id="1" start="0.7960090702947846" end="2.141315192743764" text="شگفت‌انگیز" />
+	</timings>
+</xml>

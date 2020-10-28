@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن شب ماه و من هر دو کلاه بر سر داشتیم. ما لبخند می زدیم. ما خوش‌حال بودیم.">
+		<timing id="0" start="0" end="0.1799546485260771" text="آن"/>
+		<timing id="1" start="0.192946" end="0.6929460000000001" text="شب"/>
+		<timing id="2" start="1.317006" end="1.7081179138321996" text="ماه"/>
+		<timing id="3" start="1.744399" end="1.9323356009070294" text="و"/>
+		<timing id="4" start="1.947573" end="2.2886167800453516" text="من"/>
+		<timing id="5" start="2.464943" end="2.7602721088435374" text="هر"/>
+		<timing id="6" start="2.785049" end="2.9917460317460316" text="دو"/>
+		<timing id="7" start="3.001179" end="3.5207256235827664" text="کلاه"/>
+		<timing id="8" start="3.5541043083900226" end="3.7667120181405895" text="بر"/>
+		<timing id="9" start="3.789206" end="4.143310657596372" text="سر"/>
+		<timing id="10" start="4.16" end="4.920453514739229" text="داشتیم"/>
+		<timing id="11" start="5.25424" end="5.433469387755102" text="ما"/>
+		<timing id="12" start="5.447981" end="6.091609977324263" text="لبخند"/>
+		<timing id="13" start="6.128616" end="6.73233560090703" text="می‌زدیم"/>
+		<timing id="14" start="7.148843" end="7.28453514739229" text="ما"/>
+		<timing id="15" start="7.299047" end="8.089251700680272" text="خوش‌حال"/>
+		<timing id="16" start="8.128435" end="8.99482993197279" text="بودیم"/>
+	</timings>
+</xml>

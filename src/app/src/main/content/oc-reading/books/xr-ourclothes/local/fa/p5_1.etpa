@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر من یک دامن سبز دارد.">
+		<timing id="0" start="0" end="0.43174603174603177" text="مادر" />
+		<timing id="1" start="0.462947" end="0.6951473922902495" text="من" />
+		<timing id="2" start="0.853333" end="1.1326984126984128" text="یک" />
+		<timing id="3" start="1.160997" end="1.629750566893424" text="دامن" />
+		<timing id="4" start="1.7168253968253968" end="2.278458049886621" text="سبز" />
+		<timing id="5" start="2.309659863945578" end="2.9155555555555557" text="دارد" />
+	</timings>
+</xml>

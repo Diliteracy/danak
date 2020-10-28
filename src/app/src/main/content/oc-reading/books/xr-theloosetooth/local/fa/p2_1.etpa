@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ گفت: «چیزی نیست عزیزم! وقتی یک دندان لق بشود و بیافتد، دندان تازه‌ای جای آن رشد می‌کند.»">
+		<timing id="0" start="0" end="0.6864399092970521" text="مادربزرگ" />
+		<timing id="1" start="0.70103" end="1.20103" text="گفت" />
+		<timing id="2" start="1.687346" end="2.103582766439909" text="چیزی" />
+		<timing id="3" start="2.107936507936508" end="2.3466666666666667" text="نیست" />
+		<timing id="4" start="2.37064" end="3.075918367346939" text="عزیزم" />
+		<timing id="5" start="3.385759" end="3.7536507936507935" text="وقتی" />
+		<timing id="6" start="3.771065" end="4.007619047619047" text="یک" />
+		<timing id="7" start="4.041723" end="4.474920634920635" text="دندان" />
+		<timing id="8" start="4.504459" end="4.751383219954649" text="لق" />
+		<timing id="9" start="4.764444" end="5.27891156462585" text="بشود" />
+		<timing id="10" start="5.306485" end="5.514013605442177" text="و" />
+		<timing id="11" start="5.529977" end="6.299863945578231" text="بیافتد" />
+		<timing id="12" start="6.495782" end="7.0501587301587305" text="دندان" />
+		<timing id="13" start="7.092244" end="7.643718820861678" text="تازه‌ای" />
+		<timing id="14" start="7.805532" end="8.182857142857143" text="جای" />
+		<timing id="15" start="8.198095" end="8.36498866213152" text="آن" />
+		<timing id="16" start="8.417959" end="8.76625850340136" text="رشد" />
+		<timing id="17" start="8.828662" end="9.621043083900227" text="می‌کند" />
+	</timings>
+</xml>

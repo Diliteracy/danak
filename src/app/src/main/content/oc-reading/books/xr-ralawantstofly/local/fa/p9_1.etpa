@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا خیال می‌کند وقتی خلبان بشود چه‌کار می‌کند.">
+		<timing id="0" start="0" end="0.2982312925170068" text="رویا" />
+		<timing id="1" start="0.315646" end="0.6951473922902495" text="خیال" />
+		<timing id="2" start="0.6995011337868481" end="1.224172" text="می‌کند" />
+		<timing id="3" start="1.317732" end="1.6536961451247165" text="وقتی" />
+		<timing id="4" start="1.668934" end="2.1398639455782313" text="خلبان" />
+		<timing id="5" start="2.1696145124716555" end="2.7254421768707484" text="بشود" />
+		<timing id="6" start="2.774784" end="3.2087074829931974" text="چه‌کار" />
+		<timing id="7" start="3.224671" end="3.8378231292517007" text="می‌کند" />
+	</timings>
+</xml>

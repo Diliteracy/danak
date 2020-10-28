@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من به همه‌جا نگاه می‌کنم تا کسی را پیدا کنم که درست شبیه من است.">
+		<timing id="0" start="0.023021" end="0.22421768707482992" text="من"/>
+		<timing id="1" start="0.263152" end="0.338140589569161" text="به"/>
+		<timing id="2" start="0.41723356009070295" end="0.8881632653061224" text="همه‌جا"/>
+		<timing id="3" start="0.9411337868480726" end="1.3728798185941042" text="نگاه"/>
+		<timing id="4" start="1.394648" end="1.9011337868480727" text="می‌کنم"/>
+		<timing id="5" start="2.275555" end="2.433015873015873" text="تا"/>
+		<timing id="6" start="2.495419" end="2.848798185941043" text="کسی"/>
+		<timing id="7" start="2.882176" end="3.0955102040816325" text="را"/>
+		<timing id="8" start="3.111473922902494" end="3.4300226757369616" text="پیدا"/>
+		<timing id="9" start="3.549750566893424" end="3.84" text="کنم"/>
+		<timing id="10" start="3.982222222222222" end="4.112834467120181" text="که"/>
+		<timing id="11" start="4.147664" end="4.647619047619048" text="درست"/>
+		<timing id="12" start="4.6940589569161" end="5.1170975056689345" text="شبیه"/>
+		<timing id="13" start="5.308662131519275" end="5.529977324263038" text="من"/>
+		<timing id="14" start="5.558276" end="6.0836281179138325" text="است"/>
+	</timings>
+</xml>

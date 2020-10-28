@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اما چه کسی بهترین دوستِ من است؟ کی؟ کی؟ کی؟">
+		<timing id="0" start="0.0007256235827664399" end="0.22421768707482992" text="اما"/>
+		<timing id="1" start="0.45714285714285713" end="0.5630839002267574" text="چه"/>
+		<timing id="2" start="0.6559637188208617" end="1.036190476190476" text="کسی"/>
+		<timing id="3" start="1.1392290249433106" end="1.647891156462585" text="بهترین"/>
+		<timing id="4" start="1.7015873015873015" end="1.9889342403628119" text="دوست"/>
+		<timing id="5" start="2.128253968253968" end="2.2574149659863947" text="من"/>
+		<timing id="6" start="2.3778684807256236" end="3.084625850340136" text="است"/>
+		<timing id="7" start="4.057687074829932" end="4.559092970521542" text="کی"/>
+		<timing id="8" start="5.454166" end="5.954166" text="کی"/>
+		<timing id="9" start="7.08136" end="7.632108843537415" text="کی"/>
+	</timings>
+</xml>

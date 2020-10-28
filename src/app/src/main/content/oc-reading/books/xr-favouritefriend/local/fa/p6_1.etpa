@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دُم‌جنبانک دندان‌های مرا تمیز می‌کند. او دوستِ محبوب من است.">
+		<timing id="0" start="0" end="1.0173242630385488" text="دم‌جنبانک" />
+		<timing id="1" start="1.150113" end="1.9664399092970521" text="دندان‌های" />
+		<timing id="2" start="1.980952" end="2.245079365079365" text="مرا" />
+		<timing id="3" start="2.28136" end="2.7189115646258504" text="تمیز" />
+		<timing id="4" start="2.72907" end="3.2936054421768706" text="می‌کند" />
+		<timing id="5" start="3.875595" end="4.022131519274376" text="او" />
+		<timing id="6" start="4.028662131519274" end="4.4937868480725625" text="دوست" />
+		<timing id="7" start="4.504671201814059" end="5.033650793650794" text="محبوب" />
+		<timing id="8" start="5.037278911564626" end="5.286167800453515" text="من" />
+		<timing id="9" start="5.291972789115646" end="5.807936" text="است" />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا عموی سمیر می‌تواند روغن را در بطری بریزد.">
+		<timing id="0" start="0" end="0.40997732426303857" text="حالا" />
+		<timing id="1" start="0.440453" end="0.8126984126984127" text="عموی" />
+		<timing id="2" start="0.848979" end="1.211065759637188" text="سمیر" />
+		<timing id="3" start="1.235011" end="1.830748299319728" text="می‌تواند" />
+		<timing id="4" start="1.853242" end="2.180498866213152" text="روغن" />
+		<timing id="5" start="2.198639" end="2.3248979591836734" text="را" />
+		<timing id="6" start="2.342312" end="2.5048526077097506" text="در" />
+		<timing id="7" start="2.533151" end="2.911201814058957" text="بطری" />
+		<timing id="8" start="2.980861678004535" end="3.846530612244898" text="بریزد" />
+	</timings>
+</xml>

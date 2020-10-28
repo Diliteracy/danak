@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="«من هیچ خانه‌ای ندیده‌ام اما به شما کمک می‌کنم آن را پیدا کنید.» گنجشک این را گفت و در آسمان پرواز کرد.">
+		<timing id="0" start="0" end="0.29968253968253966" text="من" />
+		<timing id="1" start="0.306385" end="0.5892063492063492" text="هیچ" />
+		<timing id="2" start="0.624761" end="1.116734693877551" text="خانه‌ای" />
+		<timing id="3" start="1.130523" end="1.745124716553288" text="ندیده‌ام" />
+		<timing id="4" start="1.945396" end="2.1921088435374148" text="اما" />
+		<timing id="5" start="2.2029931972789116" end="2.2965986394557825" text="به" />
+		<timing id="6" start="2.319818" end="2.647074829931973" text="شما" />
+		<timing id="7" start="2.673922" end="3.040362811791383" text="کمک" />
+		<timing id="8" start="3.069387" end="3.5323356009070297" text="می‌کنم" />
+		<timing id="9" start="3.554104" end="3.694875283446712" text="آن" />
+		<timing id="10" start="3.702131" end="3.88281179138322" text="را" />
+		<timing id="11" start="3.902403" end="4.247800453514739" text="پیدا" />
+		<timing id="12" start="4.265215" end="4.765215" text="کنید" />
+		<timing id="13" start="5.474829" end="5.9943764172335605" text="گنجشک" />
+		<timing id="14" start="6.20916" end="6.32453514739229" text="این" />
+		<timing id="15" start="6.339773" end="6.579954648526077" text="را" />
+		<timing id="16" start="6.586485260770975" end="6.922448979591837" text="گفت" />
+		<timing id="17" start="7.143764" end="7.278730158730159" text="و" />
+		<timing id="18" start="7.288888" end="7.4964172335600905" text="در" />
+		<timing id="19" start="7.517163" end="7.95718820861678" text="آسمان" />
+		<timing id="20" start="8.011609977324262" end="8.592108843537416" text="پرواز" />
+		<timing id="21" start="8.602993" end="9.147936507936508" text="کرد" />
+	</timings>
+</xml>

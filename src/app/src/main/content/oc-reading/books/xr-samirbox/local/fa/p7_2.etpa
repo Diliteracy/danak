@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شما با قیف می‌توانید هر چیزی را در بطری بریزید.">
+		<timing id="0" start="0" end="0.3599092970521542" text="شما" />
+		<timing id="1" start="0.385306" end="0.5463945578231293" text="با" />
+		<timing id="2" start="0.574693" end="0.8076190476190476" text="قیف" />
+		<timing id="3" start="0.822857" end="1.4338321995464853" text="می‌توانید" />
+		<timing id="4" start="1.607256" end="1.9076643990929705" text="هر" />
+		<timing id="5" start="1.931446" end="2.255963718820862" text="چیزی" />
+		<timing id="6" start="2.355374149659864" end="2.465668934240363" text="را" />
+		<timing id="7" start="2.479455" end="2.693514739229025" text="در" />
+		<timing id="8" start="2.722539" end="3.1187301587301586" text="بطری" />
+		<timing id="9" start="3.140498" end="4.037369614512472" text="بریزید" />
+	</timings>
+</xml>

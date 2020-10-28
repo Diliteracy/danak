@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پیراهن هم‌چنان پرواز می‌کند. بچه‌ها او را تعقیب می‌کنند تا این‌که به جاده می‌رسند.">
+		<timing id="0" start="0" end="0.4731065759637188" text="پیراهن" />
+		<timing id="1" start="0.509097" end="1.1653514739229025" text="هم‌چنان" />
+		<timing id="2" start="1.187845" end="1.740045351473923" text="پرواز" />
+		<timing id="3" start="1.766893" end="2.311111111111111" text="می‌کند" />
+		<timing id="4" start="3.0425396825396827" end="3.531609977324263" text="بچه‌ها" />
+		<timing id="5" start="3.550476" end="3.6796371882086167" text="او" />
+		<timing id="6" start="3.692698" end="3.7957369614512473" text="را" />
+		<timing id="7" start="3.813151" end="4.283356009070295" text="تعقیب" />
+		<timing id="8" start="4.32907" end="4.908843537414966" text="می‌کنند" />
+		<timing id="9" start="5.167165" end="5.297052154195011" text="تا" />
+		<timing id="10" start="5.315192" end="5.620680272108843" text="این‌که" />
+		<timing id="11" start="5.629387755102041" end="5.79047619047619" text="به" />
+		<timing id="12" start="5.813696" end="6.2077097505668934" text="جاده" />
+		<timing id="13" start="6.250521" end="7.053061224489796" text="می‌رسند" />
+	</timings>
+</xml>

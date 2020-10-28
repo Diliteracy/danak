@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خانم گل‌بو دارد به فروشگاه می‌رود. او می‌خواهد ماهی و گوجه بخرد.">
+		<timing id="0" start="0" end="0.42086167800453517" text="خانم"/>
+		<timing id="1" start="0.442335" end="0.910657596371882" text="گل‌بو"/>
+		<timing id="2" start="0.9317" end="1.4026303854875284" text="دارد"/>
+		<timing id="3" start="1.607981" end="1.692154195011338" text="به"/>
+		<timing id="4" start="1.7473015873015874" end="2.413424036281179" text="فروشگاه"/>
+		<timing id="5" start="2.434165" end="3.0853514739229024" text="می‌رود"/>
+		<timing id="6" start="3.487607" end="3.617233560090703" text="او"/>
+		<timing id="7" start="3.640632" end="4.196281179138322" text="می‌خواهد"/>
+		<timing id="8" start="4.362448" end="4.825396825396825" text="ماهی"/>
+		<timing id="9" start="4.837006" end="5.003174603174603" text="و"/>
+		<timing id="10" start="5.015161" end="5.437823129251701" text="گوجه"/>
+		<timing id="11" start="5.478458049886621" end="6.202630385487528" text="بخرد"/>
+	</timings>
+</xml>

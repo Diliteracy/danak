@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="توپ به سر پدر خورد. هومان پارچه‌ای را دور سر پدر پیچاند و سر پدر را بست.">
+		<timing id="0" start="0" end="0.34249433106575966" text="توپ" />
+		<timing id="1" start="0.354104" end="0.48036281179138324" text="به" />
+		<timing id="2" start="0.514467" end="0.7931065759637188" text="سر" />
+		<timing id="3" start="0.835192" end="1.2596825396825397" text="پدر" />
+		<timing id="4" start="1.287256" end="1.787256" text="خورد" />
+		<timing id="5" start="2.349569" end="2.7573696145124718" text="هومان" />
+		<timing id="6" start="2.792199" end="3.198548752834467" text="پارچه‌ای" />
+		<timing id="7" start="3.2145124716553286" end="3.346575963718821" text="را" />
+		<timing id="8" start="3.365442" end="3.565714285714286" text="دور" />
+		<timing id="9" start="3.629569" end="3.916190476190476" text="سر" />
+		<timing id="10" start="3.948117" end="4.293514739229025" text="پدر" />
+		<timing id="11" start="4.341405" end="4.997369614512472" text="پیچاند" />
+		<timing id="12" start="5.255691" end="5.3783219954648525" text="و" />
+		<timing id="13" start="5.403927" end="5.748390022675737" text="سر" />
+		<timing id="14" start="5.781768" end="6.085079365079365" text="پدر" />
+		<timing id="15" start="6.123537" end="6.2759183673469385" text="را" />
+		<timing id="16" start="6.31365" end="7.000816326530612" text="بست" />
+	</timings>
+</xml>

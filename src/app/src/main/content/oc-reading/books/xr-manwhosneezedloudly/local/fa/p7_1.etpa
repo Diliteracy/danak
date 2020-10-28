@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اچوو! برای این‌که مرد دیگر عطسه نکند باید چه‌کار کنیم؟">
+		<timing id="0" start="0" end="0.523021" text="اچوو"/>
+		<timing id="1" start="1.180589" end="1.491156462585034" text="برای"/>
+		<timing id="2" start="1.5063945578231293" end="1.7073922902494332" text="که"/>
+		<timing id="3" start="1.718276" end="2.1006802721088436" text="مرد"/>
+		<timing id="4" start="2.101251" end="2.443174603174603" text="دیگر"/>
+		<timing id="5" start="2.469297" end="2.8509750566893426" text="عطسه"/>
+		<timing id="6" start="2.869115" end="3.369115" text="نکنم"/>
+		<timing id="7" start="3.38721" end="3.6789115646258503" text="باید"/>
+		<timing id="8" start="3.691972" end="4.146213151927437" text="چه‌کار"/>
+		<timing id="9" start="4.16095" end="4.696961451247166" text="کنیم"/>
+	</timings>
+</xml>

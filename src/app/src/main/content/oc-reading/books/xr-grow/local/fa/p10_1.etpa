@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه هر روز به گیاه خود نگاه می‌کرد اما به آن آب نمی‌داد و بعد یک روز... نه! گیاهِ او مرده بود.">
+		<timing id="0" start="0" end="0.3548299319727891" text="پونه" />
+		<timing id="1" start="0.394013" end="0.7219954648526077" text="هر" />
+		<timing id="2" start="0.750294" end="0.9433106575963719" text="روز" />
+		<timing id="3" start="0.962902" end="1.0855328798185941" text="به" />
+		<timing id="4" start="1.108027" end="1.3583673469387756" text="گیاه" />
+		<timing id="5" start="1.389569" end="1.6210430839002268" text="خود" />
+		<timing id="6" start="1.679092" end="2.024489795918367" text="نگاه" />
+		<timing id="7" start="2.076734" end="2.576734" text="می‌کرد" />
+		<timing id="8" start="2.926439" end="3.2043537414965986" text="اما" />
+		<timing id="9" start="3.232653" end="3.324081632653061" text="به" />
+		<timing id="10" start="3.349478" end="3.5700680272108842" text="آن" />
+		<timing id="11" start="3.616507" end="3.842902494331066" text="آب" />
+		<timing id="12" start="3.875555" end="4.619319727891156" text="نمی‌داد" />
+		<timing id="13" start="5.290521" end="5.546666666666667" text="و" />
+		<timing id="14" start="5.58585" end="5.9609977324263035" text="بعد" />
+		<timing id="15" start="5.991473" end="6.3448526077097505" text="یک" />
+		<timing id="16" start="6.386938" end="6.886938" text="روز" />
+		<timing id="17" start="7.494965" end="8.211882086167801" text="نه" />
+		<timing id="18" start="8.632018" end="9.05578231292517" text="گیاه" />
+		<timing id="19" start="9.08263" end="9.290884353741497" text="او" />
+		<timing id="20" start="9.324263" end="9.82857142857143" text="مرده" />
+		<timing id="21" start="9.84671201814059" end="10.671020408163265" text="بود" />
+	</timings>
+</xml>

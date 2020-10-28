@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید یک سوراخ کوچک در بیرون از خانه کند. دانه را در آن گذاشت و روی آن خاک ریخت و روی خاک آب پاشید.">
+		<timing id="0" start="0" end="0.6225850340136054" text="خورشید" />
+		<timing id="1" start="0.64" end="0.8018140589569162" text="یک" />
+		<timing id="2" start="0.830113" end="1.3235374149659864" text="سوراخ" />
+		<timing id="3" start="1.407709" end="1.9374149659863946" text="کوچک" />
+		<timing id="4" start="2.122448" end="2.328526077097506" text="در" />
+		<timing id="5" start="2.3430385487528347" end="2.5999092970521542" text="بیرون" />
+		<timing id="6" start="2.617324" end="2.779138321995465" text="از" />
+		<timing id="7" start="2.815419" end="3.1789569160997733" text="خانه" />
+		<timing id="8" start="3.231201" end="3.7456689342403626" text="کند" />
+		<timing id="9" start="4.321088" end="4.677369614512472" text="دانه" />
+		<timing id="10" start="4.70204" end="4.793469387755102" text="را" />
+		<timing id="11" start="4.840634" end="5.081541950113379" text="در" />
+		<timing id="12" start="5.110566" end="5.310839002267573" text="آن" />
+		<timing id="13" start="5.344217" end="5.859410430839002" text="گذاشت" />
+		<timing id="14" start="6.099591" end="6.2345578231292516" text="و" />
+		<timing id="15" start="6.250521541950113" end="6.53859410430839" text="روی" />
+		<timing id="16" start="6.606802" end="6.794013605442177" text="آن" />
+		<timing id="17" start="6.84916" end="7.169886621315193" text="خاک" />
+		<timing id="18" start="7.298321995464852" end="7.732244897959184" text="ریخت" />
+		<timing id="19" start="8.145123" end="8.281541950113379" text="و" />
+		<timing id="20" start="8.354104308390022" end="8.624036281179139" text="روی" />
+		<timing id="21" start="8.683537" end="9.213242630385487" text="خاک" />
+		<timing id="22" start="9.42585" end="9.762539682539682" text="آب" />
+		<timing id="23" start="9.816961" end="10.707301587301588" text="پاشید" />
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک دختر بزرگ هستم. من به تنهایی از خانه بیرون می‌روم.">
+		<timing id="0" start="0" end="0.19664399092970522" text="من" />
+		<timing id="1" start="0.211882" end="0.48471655328798186" text="یک" />
+		<timing id="2" start="0.502857" end="1.002857" text="دختر" />
+		<timing id="3" start="1.0100680272108844" end="1.528888888888889" text="بزرگ" />
+		<timing id="4" start="1.5905668934240362" end="2.097052154195011" text="هستم" />
+		<timing id="5" start="2.517188" end="2.711655328798186" text="من" />
+		<timing id="6" start="2.739229" end="2.8589569160997734" text="به" />
+		<timing id="7" start="2.881451" end="3.4285714285714284" text="تنهایی" />
+		<timing id="8" start="3.46195" end="3.6810884353741495" text="از" />
+		<timing id="9" start="3.693424036281179" end="4.055510204081632" text="خانه" />
+		<timing id="10" start="4.0678458049886626" end="4.4183219954648525" text="بیرون" />
+		<timing id="11" start="4.4321088435374145" end="5.100408163265306" text="می‌روم" />
+	</timings>
+</xml>

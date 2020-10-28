@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها می‌خواهند برای خورشید یک دفتر بخرند.">
+		<timing id="0" start="0" end="0.27573696145124715" text="آن‌ها"/>
+		<timing id="1" start="0.296054" end="0.9527437641723356" text="می‌خواهند"/>
+		<timing id="2" start="1.183492" end="1.5905668934240362" text="برای"/>
+		<timing id="3" start="1.6435374149659865" end="2.255963718820862" text="خورشید"/>
+		<timing id="4" start="2.462766" end="2.7232653061224488" text="یک"/>
+		<timing id="5" start="2.732698" end="3.2341043083900227" text="دفتر"/>
+		<timing id="6" start="3.284172335600907" end="4.025759637188209" text="بخرند"/>
+	</timings>
+</xml>

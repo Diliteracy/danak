@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا مادربزرگ سمیر می‌تواند خیاطی کند.">
+		<timing id="0" start="0" end="0.4078004535147392" text="حالا" />
+		<timing id="1" start="0.439002" end="1.2611337868480725" text="مادربزرگ" />
+		<timing id="2" start="1.354013605442177" end="1.768344671201814" text="سمیر" />
+		<timing id="3" start="1.7922902494331066" end="2.3814965986394556" text="می‌تواند" />
+		<timing id="4" start="2.408344" end="3.013514739229025" text="خیاطی" />
+		<timing id="5" start="3.029523" end="3.859591836734694" text="کند" />
+	</timings>
+</xml>

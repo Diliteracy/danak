@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چتر، باران را از او دور نگه می‌دارد.">
+		<timing id="0" start="0" end="0.4731065759637188" text="چتر"/>
+		<timing id="1" start="0.8272108843537415" end="1.3583673469387756" text="باران"/>
+		<timing id="2" start="1.438185941043084" end="1.6573242630385487" text="را"/>
+		<timing id="4" start="1.740045351473923" end="1.9903854875283447" text="از"/>
+		<timing id="5" start="2.1710657596371883" end="2.4272108843537414" text="او"/>
+		<timing id="3" start="2.4504308390022675" end="2.82702947845805" text="دور"/>
+		<timing id="6" start="2.838639455782313" end="3.2333786848072563" text="نگه"/>
+		<timing id="7" start="3.3146485260770975" end="4.011972789115647" text="می‌دارد"/>
+	</timings>
+</xml>

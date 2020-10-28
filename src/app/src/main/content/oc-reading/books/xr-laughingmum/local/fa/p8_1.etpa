@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مامان از راه می‌رسد. او می‌خواهد سنگِ بدجنس را بزند.">
+		<timing id="0" start="0" end="0.6044444444444445" text="مامان"/>
+		<timing id="1" start="0.90195" end="1.1486621315192744" text="از"/>
+		<timing id="2" start="1.230657596371882" end="1.550657596371882" text="راه"/>
+		<timing id="3" start="1.576054" end="2.299501133786848" text="می‌رسد"/>
+		<timing id="4" start="2.980136" end="3.1499319727891155" text="او"/>
+		<timing id="5" start="3.168798" end="3.718095238095238" text="می‌خواهد"/>
+		<timing id="6" start="3.907482993197279" end="4.480725623582766" text="سنگِ"/>
+		<timing id="7" start="4.633832199546485" end="5.183854875283447" text="بدجنس"/>
+		<timing id="8" start="5.3021315192743765" end="5.487891156462585" text="را"/>
+		<timing id="9" start="5.531428" end="6.256326530612245" text="بزند"/>
+	</timings>
+</xml>

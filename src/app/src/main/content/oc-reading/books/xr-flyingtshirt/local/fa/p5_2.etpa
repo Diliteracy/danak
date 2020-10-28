@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا می‌گوید: «نه! پیراهن روی یک بز افتاده است.»">
+		<timing id="0" start="0" end="0.28879818594104306" text="دانا" />
+		<timing id="1" start="0.328707" end="0.9099319727891156" text="می‌گوید" />
+		<timing id="2" start="1.881541" end="2.530249433106576" text="نه" />
+		<timing id="3" start="4.171609977324263" end="4.720907029478458" text="پیراهن" />
+		<timing id="4" start="4.781859" end="5.059047619047619" text="روی" />
+		<timing id="5" start="5.074285" end="5.325351473922902" text="یک" />
+		<timing id="6" start="5.395011" end="5.7411337868480725" text="بز" />
+		<timing id="7" start="5.779591" end="6.36734693877551" text="افتاده" />
+		<timing id="8" start="6.404353" end="6.917369614512472" text="است" />
+	</timings>
+</xml>

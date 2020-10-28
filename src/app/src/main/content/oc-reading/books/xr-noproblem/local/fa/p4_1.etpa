@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="الیاس نابینا است. اما او بسیار خوب درباره‌ی موسیقی حرف می‌زند.">
+		<timing id="0" start="0" end="0.3816780045351474" text="الیاس" />
+		<timing id="1" start="0.4266666666666667" end="0.9774149659863945" text="نابینا" />
+		<timing id="2" start="0.989293" end="1.489293" text="است" />
+		<timing id="3" start="2.163809" end="2.4206802721088434" text="اما" />
+		<timing id="4" start="2.440432" end="2.567981859410431" text="او" />
+		<timing id="5" start="2.594334" end="3.0106122448979593" text="بسیار" />
+		<timing id="6" start="3.048957" end="3.451065759637188" text="خوب" />
+		<timing id="7" start="3.472108" end="4.0961451247165535" text="درباره‌ی" />
+		<timing id="8" start="4.121948" end="4.52281179138322" text="موسیقی" />
+		<timing id="9" start="4.543987" end="4.919002267573696" text="حرف" />
+		<timing id="10" start="4.96399" end="5.8303854875283445" text="می‌زند" />
+	</timings>
+</xml>

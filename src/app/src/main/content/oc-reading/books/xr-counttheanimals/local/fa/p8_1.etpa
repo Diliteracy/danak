@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم هشت قورباغه را ببینم. آن‌ها دارند در آب شنا می‌کنند.">
+		<timing id="0" start="0" end="0.24235827664399093" text="من"/>
+		<timing id="1" start="0.248888" end="0.9977324263038548" text="می‌توانم"/>
+		<timing id="2" start="1.167528" end="1.5949206349206348" text="هشت"/>
+		<timing id="3" start="1.636281" end="2.043356009070295" text="قورباغه"/>
+		<timing id="4" start="2.1652607709750566" end="2.2886167800453516" text="را"/>
+		<timing id="5" start="2.311836" end="2.9503854875283446" text="ببینم"/>
+		<timing id="6" start="3.354557" end="3.6999546485260772" text="آن‌ها"/>
+		<timing id="7" start="3.714467" end="4.222403628117914" text="دارند"/>
+		<timing id="8" start="4.233559" end="4.4662131519274375" text="در"/>
+		<timing id="9" start="4.48" end="4.787664399092971" text="آب"/>
+		<timing id="10" start="4.944399" end="5.464671201814059" text="شنا"/>
+		<timing id="11" start="5.479909" end="6.408707482993197" text="می‌کنند"/>
+	</timings>
+</xml>

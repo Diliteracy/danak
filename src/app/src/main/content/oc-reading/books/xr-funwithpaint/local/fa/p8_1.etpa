@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر هر دو طرف را دوست دارد.">
+		<timing id="0" start="0" end="0.5485714285714286" text="مادر"/>
+		<timing id="1" start="0.8453514739229024" end="1.2858049886621314" text="هر"/>
+		<timing id="2" start="1.31125" end="1.4156916099773242" text="دو"/>
+		<timing id="3" start="1.4628571428571429" end="1.859047619047619" text="طرف"/>
+		<timing id="4" start="1.969342403628118" end="2.17687074829932" text="را"/>
+		<timing id="5" start="2.194395" end="2.522267573696145" text="دوست"/>
+		<timing id="6" start="2.5592743764172337" end="3.101315192743764" text="دارد"/>
+	</timings>
+</xml>

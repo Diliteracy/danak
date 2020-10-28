@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="توپ توی قوطی می‌افتد.">
+		<timing id="0" start="0" end="0.3468480725623583" text="توپ"/>
+		<timing id="1" start="0.511564" end="0.8105215419501134" text="توی"/>
+		<timing id="2" start="0.833015873015873" end="1.200907029478458" text="قوطی"/>
+		<timing id="3" start="1.222692" end="2.020136054421769" text="می‌افتد"/>
+	</timings>
+</xml>

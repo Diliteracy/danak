@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا می‌تواند با یک بالون پرواز کند.">
+		<timing id="0" start="0" end="0.3185487528344671" text="رویا" />
+		<timing id="1" start="0.327256" end="1.0267573696145125" text="می‌تواند" />
+		<timing id="2" start="1.1602721088435375" end="1.3300680272108845" text="با" />
+		<timing id="3" start="1.339501" end="1.605079365079365" text="یک" />
+		<timing id="4" start="1.624671" end="2.09124716553288" text="بالون" />
+		<timing id="5" start="2.106521" end="2.7029478458049887" text="پرواز" />
+		<timing id="6" start="2.714022" end="3.279092970521542" text="کند" />
+	</timings>
+</xml>

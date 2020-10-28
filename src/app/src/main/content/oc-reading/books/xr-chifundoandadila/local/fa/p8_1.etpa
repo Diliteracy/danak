@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر به او گفت: «یک نفر به شما کلک زده است. حالا تخم‌مرغ‌ها کجا هستند؟» خورشید می‌گوید: «آن‌ها را انداختم.»">
+		<timing id="0" start="0" end="0.34467120181405897" text="مادر" />
+		<timing id="1" start="0.363537" end="0.45714285714285713" text="به" />
+		<timing id="2" start="0.470929" end="0.6080725623582767" text="او" />
+		<timing id="3" start="0.619637" end="1.044172335600907" text="گفت" />
+		<timing id="4" start="1.917823" end="2.2262131519274377" text="یک" />
+		<timing id="5" start="2.2690249433106575" end="2.634739229024943" text="نفر" />
+		<timing id="6" start="2.658684" end="2.7834920634920635" text="به" />
+		<timing id="7" start="2.80478" end="3.1666213151927436" text="شما" />
+		<timing id="8" start="3.185487" end="3.680362811791383" text="کلک" />
+		<timing id="9" start="3.692698" end="3.975691609977324" text="زده" />
+		<timing id="10" start="3.988027" end="4.297868480725624" text="است" />
+		<timing id="11" start="4.742675" end="5.0278458049886625" text="حالا" />
+		<timing id="12" start="5.045986" end="5.781043083900227" text="تخم‌مرغ‌ها" />
+		<timing id="13" start="5.804064" end="6.071292517006802" text="کجا" />
+		<timing id="14" start="6.097409" end="6.746122448979592" text="هستند" />
+		<timing id="15" start="7.465941" end="7.931791383219955" text="خورشید" />
+		<timing id="16" start="7.936145124716553" end="8.444852000000001" text="می‌گوید" />
+		<timing id="17" start="8.683537" end="8.97015873015873" text="آن‌ها" />
+		<timing id="18" start="8.985396" end="9.177687074829931" text="را" />
+		<timing id="19" start="9.195102" end="10.149297052154195" text="انداختم" />
+	</timings>
+</xml>

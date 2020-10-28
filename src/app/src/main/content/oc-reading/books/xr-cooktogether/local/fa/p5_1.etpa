@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تو به پیاز، کلم و لوبیا نیاز داری.">
+		<timing id="0" start="0" end="0.1436734693877551" text="تو"/>
+		<timing id="1" start="0.15238" end="0.3635374149659864" text="به"/>
+		<timing id="2" start="0.386031" end="1.0731972789115647" text="پیاز"/>
+		<timing id="3" start="1.345306" end="1.845306" text="کلم"/>
+		<timing id="4" start="1.933786" end="2.0796371882086166" text="و"/>
+		<timing id="5" start="2.090579" end="2.694965986394558" text="لوبیا"/>
+		<timing id="6" start="2.710002" end="3.0592290249433107" text="نیاز"/>
+		<timing id="7" start="3.07063" end="3.694875283446712" text="داری"/>
+	</timings>
+</xml>

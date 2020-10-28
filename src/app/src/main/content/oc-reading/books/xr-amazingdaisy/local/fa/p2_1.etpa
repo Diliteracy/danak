@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بقیه‌ی جوجه‌ها به شیلا می‌خندیدند. آن‌ها می‌گفتند: «جوجه‌ها که نمی‌توانند پرواز کنند.»">
+		<timing id="0" start="0" end="0.6907936507936508" text="بقیه‌ی" />
+		<timing id="1" start="0.737233" end="1.3010430839002267" text="جوجه‌ها" />
+		<timing id="2" start="1.451247" end="1.5775056689342404" text="به" />
+		<timing id="3" start="1.587664" end="2.0382766439909297" text="شیلا" />
+		<timing id="4" start="2.049885" end="3.140498866213152" text="می‌خندیدند" />
+		<timing id="5" start="4.053333" end="4.320362811791383" text="آن‌ها" />
+		<timing id="6" start="4.351564" end="5.239727891156463" text="می‌گفتند" />
+		<timing id="7" start="6.187392" end="6.704036281179138" text="جوجه‌ها" />
+		<timing id="8" start="6.709841" end="6.79546485260771" text="که" />
+		<timing id="9" start="6.839002267573696" end="7.783038548752835" text="نمی‌توانند" />
+		<timing id="10" start="7.878095" end="8.409251700680272" text="پرواز" />
+		<timing id="11" start="8.428843" end="9.187845804988662" text="کنند" />
+	</timings>
+</xml>

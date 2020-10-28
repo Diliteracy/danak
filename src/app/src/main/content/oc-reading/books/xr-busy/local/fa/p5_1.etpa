@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پونه دارد به مادربزرگ کمک می‌کند. او انبه‌ها را در سبد می‌گذارد.">
+		<timing id="0" start="0" end="0.2786394557823129" text="پونه"/>
+		<timing id="1" start="0.295097" end="0.7067573696145125" text="دارد"/>
+		<timing id="2" start="0.946213" end="1.1007709750566894" text="به"/>
+		<timing id="3" start="1.116421" end="1.9127437641723355" text="مادربزرگ"/>
+		<timing id="4" start="1.923628" end="2.3481179138321995" text="کمک"/>
+		<timing id="5" start="2.359563" end="3.0592290249433107" text="می‌کند"/>
+		<timing id="6" start="3.291428" end="3.4634013605442178" text="او"/>
+		<timing id="7" start="3.499081" end="3.9814965986394557" text="انبه‌ها"/>
+		<timing id="8" start="4.014875283446712" end="4.229659863945578" text="را"/>
+		<timing id="9" start="4.401632" end="4.591020408163265" text="در"/>
+		<timing id="10" start="4.601904" end="5.232471655328798" text="سبد"/>
+		<timing id="11" start="5.240999" end="6.322358276643991" text="می‌گذارد"/>
+	</timings>
+</xml>

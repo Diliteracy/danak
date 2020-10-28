@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عمو جمشید به او می‌گوید: «مراقب باش!»">
+		<timing id="0" start="0" end="0.19446712018140588" text="عمو" />
+		<timing id="1" start="0.23179" end="0.6574149659863946" text="جمشید" />
+		<timing id="2" start="0.667573" end="0.8054421768707483" text="به" />
+		<timing id="3" start="0.819229" end="0.9295238095238095" text="او" />
+		<timing id="4" start="0.9346031746031747" end="1.508616" text="می‌گوید" />
+		<timing id="5" start="1.758911" end="2.2029931972789116" text="مراقب" />
+		<timing id="6" start="2.222585" end="2.853151927437642" text="باش" />
+	</timings>
+</xml>

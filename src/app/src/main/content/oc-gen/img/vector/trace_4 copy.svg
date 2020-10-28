@@ -1,0 +1,11 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" 
+    xmlns:xlink="http://www.w3.org/1999/xlink" width="400px" height="609px" viewBox="0 0 400 609">
+    <g>
+        <g id="Layer 2">
+            <path id="p1" d="M281,140c0,0-220.3,42.3,0,152" stroke="rgb(0%,0%,0%)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke-dashoffset="0" stroke-dasharray="12,42" fill="none" />
+            <path id="p2" d="M276,292c0,0-175.1,45-180.9-159.7V461" stroke="rgb(0%,0%,0%)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke-dashoffset="0" stroke-dasharray="12,42" fill="none" />
+        </g>
+    </g>
+</svg>

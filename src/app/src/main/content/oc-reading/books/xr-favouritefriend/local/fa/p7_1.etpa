@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک زرافه هستم. از این‌که نمی‌توانم سرم را بخارانم ناراحت‌ام.">
+		<timing id="0" start="0" end="0.24235827664399093" text="من" />
+		<timing id="1" start="0.253242" end="0.4614965986394558" text="یک" />
+		<timing id="2" start="0.473832" end="1.2212244897959184" text="زرافه" />
+		<timing id="3" start="1.2342857142857142" end="1.9279818594104308" text="هستم" />
+		<timing id="4" start="2.540663" end="2.7980045351473923" text="از" />
+		<timing id="5" start="2.81687" end="3.088979591836735" text="این‌که" />
+		<timing id="6" start="3.122358" end="3.9546485260770976" text="نمی‌توانم" />
+		<timing id="7" start="4.10195" end="4.614240362811791" text="سرم" />
+		<timing id="8" start="4.62077" end="4.829750566893424" text="را" />
+		<timing id="9" start="4.837732426303855" end="5.56843537414966" text="بخارانم" />
+		<timing id="10" start="5.628274" end="6.626394557823129" text="ناراحت‌ام" />
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هیچ‌کس شبیه من نیست.">
+		<timing id="0" start="0" end="0.37151927437641724" text="هیچ‌کس"/>
+		<timing id="1" start="0.4295691609977324" end="0.8185034013605442" text="شبیه"/>
+		<timing id="2" start="0.9164625850340136" end="1.2175963718820861" text="من"/>
+		<timing id="3" start="1.2400907029478458" end="1.8546938775510204" text="نیست"/>
+	</timings>
+</xml>

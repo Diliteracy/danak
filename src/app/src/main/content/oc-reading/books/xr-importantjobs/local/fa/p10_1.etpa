@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="با شنیدن این جمله، آن‌ها بحث را تمام می‌کنند.">
+		<timing id="0" start="0" end="0.1908390022675737" text="با" />
+		<timing id="1" start="0.220589" end="0.7836734693877551" text="شنیدن" />
+		<timing id="2" start="0.798911" end="0.9157369614512472" text="این" />
+		<timing id="3" start="0.9295238095238095" end="1.484625850340136" text="جمله" />
+		<timing id="4" start="1.729886" end="2.1275283446712017" text="آن‌ها" />
+		<timing id="5" start="2.158004535147392" end="2.6107936507936507" text="بحث" />
+		<timing id="6" start="2.655782" end="2.8110657596371884" text="را" />
+		<timing id="7" start="2.8212244897959184" end="3.297233560090703" text="تمام" />
+		<timing id="8" start="3.320453" end="4.206439909297052" text="می‌کنند" />
+	</timings>
+</xml>

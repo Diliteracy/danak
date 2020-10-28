@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز بعد، یک خانه از سنگ ساختند. آن خانه بسیار محکم بود.">
+		<timing id="0" start="0" end="0.2967800453514739" text="روز" />
+		<timing id="1" start="0.31492" end="0.669750566893424" text="بعد" />
+		<timing id="2" start="0.819954" end="1.05578231292517" text="یک" />
+		<timing id="3" start="1.075374" end="1.3844897959183673" text="خانه" />
+		<timing id="4" start="1.417142" end="1.540498866213152" text="از" />
+		<timing id="5" start="1.555833" end="1.9780498866213152" text="سنگ" />
+		<timing id="6" start="1.999818" end="2.7624489795918366" text="ساختند" />
+		<timing id="7" start="3.307392" end="3.4438095238095237" text="آن" />
+		<timing id="8" start="3.477188" end="3.8029931972789117" text="خانه" />
+		<timing id="9" start="3.820032" end="4.302222222222222" text="بسیار" />
+		<timing id="10" start="4.332698" end="4.7608163265306125" text="محکم" />
+		<timing id="11" start="4.807256235827665" end="5.35655328798186" text="بود" />
+	</timings>
+</xml>

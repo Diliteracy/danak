@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نه پشمالو! زمین باغ را زیر و رو نکن.">
+		<timing id="0" start="0" end="0.34249433106575966" text="نه"/>
+		<timing id="1" start="0.3874829931972789" end="1.299591836734694" text="پشمالو"/>
+		<timing id="2" start="1.4882539682539682" end="1.8982312925170068" text="زمین"/>
+		<timing id="3" start="2.060045351473923" end="2.314013605442177" text="باغ"/>
+		<timing id="4" start="2.324897" end="2.4039909297052153" text="را"/>
+		<timing id="5" start="2.5273469387755103" end="2.6383673469387756" text="زیر"/>
+		<timing id="6" start="2.6514285714285712" end="2.7123809523809523" text="و"/>
+		<timing id="7" start="2.724716" end="2.865487528344671" text="رو"/>
+		<timing id="8" start="2.875212" end="3.7384126984126986" text="نکن"/>
+	</timings>
+</xml>

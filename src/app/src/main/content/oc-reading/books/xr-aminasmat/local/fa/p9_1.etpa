@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ناگهان آمنه به یک دوراهی رسید. او باید از کدام راه می‌رفت؟">
+		<timing id="0" start="0" end="0.5006802721088436" text="ناگهان" />
+		<timing id="1" start="0.53043" end="1.2212244897959184" text="آمنه" />
+		<timing id="2" start="1.390294" end="1.5129251700680273" text="به" />
+		<timing id="3" start="1.53687" end="1.7342403628117913" text="یک" />
+		<timing id="4" start="1.753529" end="2.280634920634921" text="دوراهی" />
+		<timing id="5" start="2.294421768707483" end="2.813098" text="رسید" />
+		<timing id="6" start="3.554642" end="3.6774603174603175" text="او" />
+		<timing id="7" start="3.688344" end="4.005442176870749" text="باید" />
+		<timing id="8" start="4.014148" end="4.228208616780045" text="از" />
+		<timing id="9" start="4.262312" end="4.660680272108843" text="کدام" />
+		<timing id="10" start="4.69043" end="5.003174603174603" text="راه" />
+		<timing id="11" start="5.034376" end="5.778140589569161" text="می‌رفت" />
+	</timings>
+</xml>

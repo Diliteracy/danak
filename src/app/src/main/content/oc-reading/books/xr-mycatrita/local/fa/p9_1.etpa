@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دیر وقت است. اما الان او کجاست؟ او در سبد خود نیست.">
+		<timing id="0" start="0" end="0.20099773242630387" text="دیر" />
+		<timing id="1" start="0.209705" end="0.5877551020408164" text="وقت" />
+		<timing id="2" start="0.598639" end="1.009342403628118" text="است" />
+		<timing id="3" start="1.543401" end="1.8575963718820863" text="اما" />
+		<timing id="4" start="1.869206" end="2.274829931972789" text="الان" />
+		<timing id="5" start="2.283537" end="2.3960090702947845" text="او" />
+		<timing id="6" start="2.425034" end="3.1310657596371883" text="کجاست" />
+		<timing id="7" start="4.068571" end="4.1505668934240365" text="او" />
+		<timing id="8" start="4.167981" end="4.3218140589569165" text="در" />
+		<timing id="9" start="4.32907" end="4.710748299319728" text="سبد" />
+		<timing id="10" start="4.77968253968254" end="5.0626757369614515" text="خود" />
+		<timing id="11" start="5.082267" end="5.7817687074829935" text="نیست" />
+	</timings>
+</xml>

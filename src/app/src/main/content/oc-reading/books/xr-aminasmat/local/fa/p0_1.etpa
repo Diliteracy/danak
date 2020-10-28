@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حصیرِ آمنه">
+		<timing id="0" start="0" end="0.6516099773242631" text="حصیر" />
+		<timing id="1" start="0.668299" end="1.5673469387755101" text="آمنه" />
+	</timings>
+</xml>

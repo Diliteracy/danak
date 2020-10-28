@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من به همه‌ی چهره‌ها نگاه می‌کنم.">
+		<timing id="0" start="0" end="0.19229024943310657" text="من"/>
+		<timing id="1" start="0.226394" end="0.31927437641723355" text="به"/>
+		<timing id="2" start="0.37369614512471655" end="0.838866" text="همه‌ی"/>
+		<timing id="3" start="0.9462131519274376" end="1.4505215419501134" text="چهره‌ها"/>
+		<timing id="4" start="1.479546" end="1.979546" text="نگاه"/>
+		<timing id="5" start="2.027391" end="2.7160090702947848" text="می‌کنم"/>
+	</timings>
+</xml>

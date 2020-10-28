@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من به زودی دندان‌هایِ محکمی خواهم داشت.">
+		<timing id="0" start="0" end="0.4005442176870748" text="من"/>
+		<timing id="1" start="0.410407" end="0.549297052154195" text="به"/>
+		<timing id="2" start="0.560907029478458" end="1.05365" text="زودی"/>
+		<timing id="3" start="1.1065759637188208" end="1.912018140589569" text="دندان‌های"/>
+		<timing id="4" start="1.9468480725623583" end="2.576689342403628" text="محکمی"/>
+		<timing id="5" start="2.662312925170068" end="3.0490702947845807" text="خواهم"/>
+		<timing id="6" start="3.058165" end="3.7993650793650793" text="داشت"/>
+	</timings>
+</xml>

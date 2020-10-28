@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باران به ما غذا می‌دهد. ممنون‌ام باران!">
+		<timing id="0" start="0" end="0.43029478458049886" text="باران"/>
+		<timing id="1" start="0.44263" end="0.6175056689342404" text="به"/>
+		<timing id="2" start="0.63492" end="0.9331519274376417" text="ما"/>
+		<timing id="3" start="0.981043" end="1.4701133786848073" text="غذا"/>
+		<timing id="4" start="1.497687074829932" end="2.198639455782313" text="می‌دهد"/>
+		<timing id="5" start="2.628208" end="3.4750113378684806" text="ممنون‌ام"/>
+		<timing id="6" start="3.4880725623582767" end="4.194829931972789" text="باران"/>
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من مورچه هستم. و این هم دوست عزیزِ من کبوتر است.">
+		<timing id="0" start="0" end="0.41941043083900226" text="من"/>
+		<timing id="1" start="0.520997" end="0.9063038548752834" text="مورچه"/>
+		<timing id="2" start="0.9795918367346939" end="1.4628571428571429" text="هستم"/>
+		<timing id="3" start="1.909115" end="2.1028571428571428" text="و"/>
+		<timing id="4" start="2.112641" end="2.2777324263038548" text="این"/>
+		<timing id="5" start="2.352471" end="2.690612244897959" text="هم"/>
+		<timing id="6" start="2.882176" end="3.382176" text="دوست"/>
+		<timing id="7" start="3.393741" end="3.9212698412698415" text="عزیز"/>
+		<timing id="8" start="3.961904" end="4.27827664399093" text="من"/>
+		<timing id="9" start="4.447346" end="5.025668934240363" text="کبوتر"/>
+		<timing id="10" start="5.038730158730159" end="5.558111" text="است"/>
+	</timings>
+</xml>

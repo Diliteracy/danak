@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او داشت پرنده‌ای را که هم‌رنگ حصیر‌ش بود دنبال می‌کرد.">
+		<timing id="0" start="0" end="0.1306122448979592" text="او" />
+		<timing id="1" start="0.146575" end="0.476734693877551" text="داشت" />
+		<timing id="2" start="0.509387" end="1.0993197278911564" text="پرنده‌ای" />
+		<timing id="3" start="1.118911" end="1.4011791383219954" text="را" />
+		<timing id="4" start="1.537596" end="1.6507936507936507" text="که" />
+		<timing id="5" start="1.663129" end="2.253061224489796" text="هم‌رنگ" />
+		<timing id="6" start="2.275555" end="2.924263038548753" text="حصیر‌ش" />
+		<timing id="7" start="2.93194" end="3.247165532879819" text="بود" />
+		<timing id="8" start="3.388662" end="4.037369614512472" text="دنبال" />
+		<timing id="9" start="4.070022" end="4.785487528344671" text="می‌کرد" />
+	</timings>
+</xml>

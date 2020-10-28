@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سام هر روز شیر تازه می‌خورد.">
+		<timing id="0" start="0" end="0.4070748299319728" text="سام" />
+		<timing id="1" start="0.428843" end="0.7836734693877551" text="هر" />
+		<timing id="2" start="0.790929" end="1.076825396825397" text="روز" />
+		<timing id="3" start="1.086984" end="1.4592290249433106" text="شیر" />
+		<timing id="4" start="1.477369" end="1.914920634920635" text="تازه" />
+		<timing id="5" start="1.925079" end="2.6775510204081634" text="می‌خورد" />
+	</timings>
+</xml>

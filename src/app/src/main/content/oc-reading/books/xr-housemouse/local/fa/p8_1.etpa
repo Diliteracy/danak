@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="موش از او دور شد. چون جایی که ماهی در آن زندگی می‌کرد برای خوابیدن خیلی خیس و سرد بود.">
+		<timing id="0" start="0" end="0.40199546485260773" text="موش"/>
+		<timing id="1" start="0.663219" end="0.953469387755102" text="از"/>
+		<timing id="2" start="0.994039" end="1.2299319727891156" text="او"/>
+		<timing id="3" start="1.250975" end="1.5375963718820862" text="دور"/>
+		<timing id="4" start="1.562267573696145" end="2.0796371882086166" text="شد"/>
+		<timing id="5" start="2.467845" end="2.7210884353741496" text="چون"/>
+		<timing id="6" start="2.745894" end="3.0998639455782313" text="جایی"/>
+		<timing id="7" start="3.12474" end="3.284172335600907" text="که"/>
+		<timing id="8" start="3.345124" end="3.8639455782312924" text="ماهی"/>
+		<timing id="9" start="3.901678" end="4.174512471655329" text="در"/>
+		<timing id="10" start="4.20136" end="4.400907029478458" text="آن"/>
+		<timing id="11" start="4.432108" end="5.043083900226757" text="زندگی"/>
+		<timing id="12" start="5.074285" end="5.756371882086168" text="می‌کرد"/>
+		<timing id="13" start="6.082176" end="6.463854875283447" text="برای"/>
+		<timing id="14" start="6.493605442176871" end="7.2424489795918365" text="خوابیدن"/>
+		<timing id="15" start="7.505124" end="8.158185941043083" text="خیلی"/>
+		<timing id="16" start="8.221315192743765" end="8.605170068027212" text="خیس"/>
+		<timing id="17" start="8.642902" end="8.732154195011338" text="او"/>
+		<timing id="18" start="8.750294" end="9.270566893424036" text="سرد"/>
+		<timing id="19" start="9.308299" end="9.914195011337869" text="بود"/>
+	</timings>
+</xml>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی از قصه‌ها درباره‌ی یک قورباغه‌ی پُرحرف است.">
+		<timing id="0" start="0" end="0.33160997732426306" text="یکی"/>
+		<timing id="1" start="0.44843537414965984" end="0.5870294784580499" text="از"/>
+		<timing id="2" start="0.629001" end="1.1972789115646258" text="قصه‌ها"/>
+		<timing id="3" start="1.506394" end="2.4025396825396825" text="درباره‌ی"/>
+		<timing id="4" start="2.413323" end="2.716734693877551" text="یک"/>
+		<timing id="5" start="2.79873" end="3.607800453514739" text="قورباغه‌ی"/>
+		<timing id="6" start="3.654726" end="4.305850340136055" text="پرحرف"/>
+		<timing id="7" start="4.358095" end="4.900136054421769" text="است"/>
+	</timings>
+</xml>

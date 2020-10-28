@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا فوتبال بازی کرده است.">
+		<timing id="0" start="0" end="0.29532879818594104" text="دانا" />
+		<timing id="1" start="0.372244" end="1.031111111111111" text="فوتبال" />
+		<timing id="2" start="1.044172" end="1.3779591836734695" text="بازی" />
+		<timing id="3" start="1.410612" end="1.8009977324263038" text="کرده" />
+		<timing id="4" start="1.824217" end="2.324217" text="است" />
+	</timings>
+</xml>

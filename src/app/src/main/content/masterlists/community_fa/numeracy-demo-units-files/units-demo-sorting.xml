@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="1533111586000">
+    <level id="1">
+        <!-- first level -->
+        <unit id="2.OC_SectionIT" target="OC_SectionIT" config="oc-introduction" params="eventit" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0002" ub_index="4" awardStar="-1"/>
+        <unit id="13.OC_Sorting_S1" target="OC_Sorting_S1" config="oc-sorting" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0013" ub_index="15" awardStar="-1"/>
+        <unit id="14.OC_Sorting_S2" target="OC_Sorting_S2" config="oc-sorting" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0014" ub_index="16" awardStar="-1"/>
+        <unit id="15.OC_Sorting_S3" target="OC_Sorting_S3" config="oc-sorting" params="event3" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0015" ub_index="17" awardStar="-1"/>
+        <unit id="29.OC_Sorting_S4" target="OC_Sorting_S4" config="oc-sorting" params="event4" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0029" ub_index="32" awardStar="1"/>
+        <unit id="30.OC_Sorting_S5" target="OC_Sorting_S5" config="oc-sorting" params="event5" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0030" ub_index="33" awardStar="-1"/>
+        <unit id="72.OC_Sorting_S6" target="OC_Sorting_S6" config="oc-sorting" params="event6" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0072" ub_index="79" awardStar="-1"/>
+        <unit id="73.OC_Sorting_S7" target="OC_Sorting_S7" config="oc-sorting" params="event7" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0073" ub_index="80" awardStar="-1"/>
+    </level>
+</content>

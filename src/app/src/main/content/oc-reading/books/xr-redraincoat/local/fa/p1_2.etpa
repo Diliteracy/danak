@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او از مادرش پرسید: «می‌توانم آن را بپوشم؟»">
+		<timing id="0" start="0" end="0.11319727891156463" text="او" />
+		<timing id="1" start="0.1255328798185941" end="0.35337868480725626" text="از" />
+		<timing id="2" start="0.38458" end="0.905578231292517" text="مادرش" />
+		<timing id="3" start="0.94331" end="1.751655328798186" text="پرسید" />
+		<timing id="4" start="2.262494" end="2.948934240362812" text="می‌توانم" />
+		<timing id="5" start="2.997551" end="3.1346938775510202" text="آن" />
+		<timing id="6" start="3.1695238095238096" end="3.298684807256236" text="را" />
+		<timing id="7" start="3.316825" end="4.384943310657596" text="بپوشم" />
+	</timings>
+</xml>

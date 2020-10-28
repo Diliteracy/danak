@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مینا و سینا می‌خواهند به آن دو مرد کمک کنند.">
+		<timing id="0" start="0" end="0.2960544217687075" text="مینا"/>
+		<timing id="1" start="0.34829931972789113" end="0.446984126984127" text="و"/>
+		<timing id="2" start="0.5253514739229025" end="1.0151473922902494" text="سینا"/>
+		<timing id="3" start="1.250249" end="1.92" text="می‌خواهند"/>
+		<timing id="4" start="2.119546" end="2.2799092970521544" text="به"/>
+		<timing id="5" start="2.285927" end="2.5193650793650795" text="آن "/>
+		<timing id="6" start="2.532426303854875" end="2.705124716553288" text="دو"/>
+		<timing id="7" start="2.733424" end="3.198548752834467" text="مرد"/>
+		<timing id="8" start="3.277641" end="3.651337868480726" text="کمک"/>
+		<timing id="9" start="3.660045" end="4.362448979591837" text="کنند"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پیراهنِ پسر قرمز است.">
+		<timing id="0" start="0" end="0.6545124716553288" text="پیراهن"/>
+		<timing id="1" start="0.680127" end="1.1801270000000001" text="پسر"/>
+		<timing id="2" start="1.327891" end="1.7407709750566893" text="قرمز"/>
+		<timing id="3" start="1.8205895691609977" end="2.27265306122449" text="است"/>
+	</timings>
+</xml>

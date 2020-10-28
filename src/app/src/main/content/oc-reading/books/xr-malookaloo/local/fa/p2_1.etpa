@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ هم دنبال سیب‌زمینی می‌گردد.">
+		<timing id="0" start="0" end="0.8257596371882087" text="مادربزرگ"/>
+		<timing id="1" start="0.9063038548752834" end="1.1406802721088436" text="هم"/>
+		<timing id="2" start="1.295238" end="1.629750566893424" text="دنبال"/>
+		<timing id="3" start="1.7763265306122449" end="2.507755102040816" text="سیب‌زمینی"/>
+		<timing id="4" start="2.546829" end="3.4909750566893423" text="می‌گردد"/>
+	</timings>
+</xml>

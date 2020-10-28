@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="«به خودت نگاه کن، ریتا!»">
+		<timing id="0" start="0" end="0.06820861678004535" text="به" />
+		<timing id="1" start="0.126258" end="0.5282539682539683" text="خودت" />
+		<timing id="2" start="0.548571" end="0.8917913832199547" text="نگاه" />
+		<timing id="3" start="0.917188" end="1.129795918367347" text="کن" />
+		<timing id="4" start="1.155918" end="1.821315192743764" text="ریتا" />
+	</timings>
+</xml>

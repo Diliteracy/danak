@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عموی سمیر در آشپزخانه است. او نمی‌تواند روغن را در بطری بریزد.">
+		<timing id="0" start="0" end="0.3969160997732426" text="عموی" />
+		<timing id="1" start="0.50140589569161" end="0.926666" text="سمیر" />
+		<timing id="2" start="0.956371" end="1.1762358276643992" text="در" />
+		<timing id="3" start="1.208888" end="1.9591836734693877" text="آشپزخانه" />
+		<timing id="4" start="1.983129" end="2.475827664399093" text="است" />
+		<timing id="5" start="4.731065" end="4.834104308390023" text="او" />
+		<timing id="6" start="4.866031" end="5.588027210884354" text="نمی‌تواند" />
+		<timing id="7" start="5.607908" end="5.9399546485260775" text="روغن" />
+		<timing id="8" start="5.984943" end="6.139501133786848" text="را" />
+		<timing id="9" start="6.158367" end="6.333242630385487" text="در" />
+		<timing id="10" start="6.355736" end="6.698956916099773" text="بطری" />
+		<timing id="11" start="6.713469" end="7.632108843537415" text="بریزد" />
+	</timings>
+</xml>

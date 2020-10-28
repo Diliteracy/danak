@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا گفت: «وای نه! این آقای بهنام است. الان من به دردسر می‌افتم.»">
+		<timing id="0" start="0" end="0.34249433106575966" text="دانا" />
+		<timing id="1" start="0.370793" end="0.7386848072562359" text="گفت" />
+		<timing id="2" start="0.983945" end="1.4839449999999998" text="وای" />
+		<timing id="3" start="1.496961" end="2.023764172335601" text="نه" />
+		<timing id="4" start="2.053513" end="2.185578231292517" text="این" />
+		<timing id="5" start="2.2044444444444444" end="2.5759637188208617" text="آقای" />
+		<timing id="6" start="2.597006" end="3.1608163265306124" text="بهنام" />
+		<timing id="7" start="3.201451247165533" end="3.5519274376417234" text="است" />
+		<timing id="8" start="3.785578" end="4.148390022675737" text="الان" />
+		<timing id="9" start="4.17306" end="4.359546485260771" text="من" />
+		<timing id="10" start="4.384217" end="4.5010430839002264" text="به" />
+		<timing id="11" start="4.527891" end="5.083718820861678" text="دردسر" />
+		<timing id="12" start="5.141043" end="6.098140589569161" text="می‌افتم" />
+	</timings>
+</xml>

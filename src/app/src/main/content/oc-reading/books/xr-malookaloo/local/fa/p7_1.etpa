@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پشمالوی باهوش! تو سیب‌زمینی پیدا کردی.">
+		<timing id="0" start="0" end="0.8170521541950113" text="پشمالوی"/>
+		<timing id="1" start="0.824308" end="1.540498866213152" text="باهوش"/>
+		<timing id="2" start="1.7893877551020407" end="1.8946031746031746" text="تو"/>
+		<timing id="3" start="1.9838548752834466" end="2.724716553287982" text="سیب‌زمینی"/>
+		<timing id="4" start="2.734875" end="3.0868027210884352" text="پیدا"/>
+		<timing id="5" start="3.103492" end="3.855238095238095" text="کردی"/>
+	</timings>
+</xml>

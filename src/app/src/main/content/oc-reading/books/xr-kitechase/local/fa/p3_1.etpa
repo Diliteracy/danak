@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها نمی‌توانند مرا بگیرند!">
+		<timing id="0" start="0" end="0.2728344671201814" text="آن‌ها"/>
+		<timing id="1" start="0.2917" end="1.1145578231292517" text="نمی‌توانند"/>
+		<timing id="2" start="1.158095238095238" end="1.4657596371882087" text="مرا"/>
+		<timing id="3" start="1.483717" end="2.253061224489796" text="بگیرند"/>
+	</timings>
+</xml>

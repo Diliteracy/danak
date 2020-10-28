@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او از روی جوی آب می‌پرد.">
+		<timing id="0" start="0" end="0.14802721088435375" text="او"/>
+		<timing id="1" start="0.20244897959183675" end="0.4556916099773243" text="از"/>
+		<timing id="2" start="0.4890702947845805" end="0.8910657596371883" text="روی"/>
+		<timing id="3" start="0.920816" end="1.347482993197279" text="جوی"/>
+		<timing id="4" start="1.372154" end="1.809705215419501" text="آب"/>
+		<timing id="5" start="1.862675" end="2.6978684807256235" text="می‌پرد"/>
+	</timings>
+</xml>

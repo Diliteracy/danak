@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هومان و پدرش گاهی بیرون از خانه فوتبال بازی می‌کنند. دوستان هومان هم همین‌طور.">
+		<timing id="0" start="0" end="0.4121541950113379" text="هومان" />
+		<timing id="1" start="0.433922" end="0.6196825396825397" text="و" />
+		<timing id="2" start="0.668299" end="1.168299" text="پدرش" />
+		<timing id="3" start="1.393197" end="1.684172335600907" text="گاهی" />
+		<timing id="4" start="1.700861" end="2.032471655328798" text="بیرون" />
+		<timing id="5" start="2.065124" end="2.2363718820861678" text="از" />
+		<timing id="6" start="2.263219" end="2.5317006802721087" text="خانه" />
+		<timing id="7" start="2.564353" end="3.086077097505669" text="فوتبال" />
+		<timing id="8" start="3.105668" end="3.3574603174603173" text="بازی" />
+		<timing id="9" start="3.454693" end="4.04390022675737" text="می‌کنند" />
+		<timing id="10" start="5.021315" end="5.592380952380952" text="دوستان" />
+		<timing id="11" start="5.617052" end="6.117052" text="هومان" />
+		<timing id="12" start="6.129541" end="6.299863945578231" text="هم" />
+		<timing id="13" start="6.367346" end="7.209795918367347" text="همین‌طور" />
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد دارد شدید می‌وزد. برای پروازِ بادبادک من، خوب است.">
+		<timing id="0" start="0" end="0.3287074829931973" text="باد" />
+		<timing id="1" start="0.378775" end="0.8126984126984127" text="دارد" />
+		<timing id="2" start="0.8504308390022676" end="1.3489342403628117" text="شدید" />
+		<timing id="3" start="1.415691" end="2.1754195011337867" text="می‌وزد" />
+		<timing id="4" start="3.211252" end="3.6281179138321997" text="برای" />
+		<timing id="5" start="3.656417" end="4.3834920634920636" text="پرواز" />
+		<timing id="6" start="4.411791" end="5.082267573696146" text="بادبادک" />
+		<timing id="7" start="5.104036" end="5.326802721088435" text="من" />
+		<timing id="8" start="5.349297" end="5.648253968253968" text="خوب" />
+		<timing id="9" start="5.664943" end="6.174331065759637" text="است" />
+	</timings>
+</xml>

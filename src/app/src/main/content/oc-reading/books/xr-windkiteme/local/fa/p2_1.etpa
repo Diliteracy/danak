@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما باد کم کم شدیدتر می‌شود. باد، بادبادک مرا از دست‌ام بیرون می‌کشد.">
+		<timing id="0" start="0" end="0.2750113378684807" text="اما" />
+		<timing id="1" start="0.306938" end="0.5565532879818594" text="باد" />
+		<timing id="2" start="0.757551" end="0.9890249433106576" text="کم" />
+		<timing id="3" start="0.999183" end="1.1653514739229025" text="کم" />
+		<timing id="4" start="1.2045351473922903" end="2.024489795918367" text="شدیدتر" />
+		<timing id="5" start="2.062222" end="2.6006349206349206" text="می‌شود" />
+		<timing id="6" start="3.101315192743764" end="3.457596371882086" text="باد" />
+		<timing id="7" start="3.663673" end="4.286258503401361" text="بادبادک" />
+		<timing id="8" start="4.355192743764173" end="4.602630385487529" text="مرا" />
+		<timing id="9" start="4.62077" end="4.798548752834467" text="از" />
+		<timing id="10" start="4.840634" end="5.370340136054422" text="دست‌ام" />
+		<timing id="11" start="5.38702947845805" end="5.870294784580499" text="بیرون" />
+		<timing id="12" start="5.889160997732426" end="6.757732426303855" text="می‌کشد" />
+	</timings>
+</xml>

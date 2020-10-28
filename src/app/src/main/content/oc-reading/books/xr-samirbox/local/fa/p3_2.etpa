@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="از پشت ذره‌بین همه چیز بزرگ‌تر به نظر می‌رسد.">
+		<timing id="0" start="0" end="0.18140589569160998" text="از" />
+		<timing id="1" start="0.218412" end="0.48471655328798186" text="پشت" />
+		<timing id="2" start="0.518819" end="1.1813151927437642" text="ذره‌بین" />
+		<timing id="3" start="1.359818" end="1.715374149659864" text="همه" />
+		<timing id="4" start="1.758185" end="2.001995464852608" text="چیز" />
+		<timing id="5" start="2.027391" end="2.726893424036281" text="بزرگ‌تر" />
+		<timing id="6" start="2.7377777777777776" end="2.8415419501133785" text="به" />
+		<timing id="7" start="2.878548" end="3.2021768707482994" text="نظر" />
+		<timing id="8" start="3.226122" end="4.169433106575964" text="می‌رسد" />
+	</timings>
+</xml>

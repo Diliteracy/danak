@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کیک کوچک‌تر شد.">
+		<timing id="0" start="0" end="0.523021" text="کیک" />
+		<timing id="1" start="0.661768" end="1.294512471655329" text="کوچک‌تر" />
+		<timing id="2" start="1.3300680272108845" end="1.818458" text="شد" />
+	</timings>
+</xml>

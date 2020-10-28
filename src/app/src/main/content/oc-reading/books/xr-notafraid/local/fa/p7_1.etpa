@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این خواهر من است که دارد از چاه آب برمی‌دارد. من نمی‌ترسم.">
+		<timing id="0" start="0" end="0.1306122448979592" text="این" />
+		<timing id="1" start="0.153832" end="0.8351927437641723" text="خواهر" />
+		<timing id="2" start="0.860589" end="1.0238548752834467" text="من" />
+		<timing id="3" start="1.039092970521542" end="1.2299319727891156" text="است" />
+		<timing id="4" start="1.2458956916099773" end="1.4048072562358276" text="که" />
+		<timing id="5" start="1.419319" end="1.8496145124716554" text="دارد" />
+		<timing id="6" start="2.150022" end="2.36843537414966" text="از" />
+		<timing id="7" start="2.422857" end="2.7668027210884354" text="چاه" />
+		<timing id="8" start="2.835736" end="3.159365079365079" text="آب" />
+		<timing id="9" start="3.17678" end="3.9299773242630387" text="برمی‌دارد" />
+		<timing id="10" start="4.265215" end="4.514829931972789" text="من" />
+		<timing id="11" start="4.527891" end="5.511836734693878" text="نمی‌ترسم" />
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا در کابین خلبان و در جلوی هواپیما خواهد نشست.">
+		<timing id="0" start="0" end="0.31709750566893424" text="رویا" />
+		<timing id="1" start="0.325294" end="0.5304308390022676" text="در" />
+		<timing id="2" start="0.544943" end="0.8780045351473923" text="کابین" />
+		<timing id="3" start="0.9607256235827665" end="1.5535600907029479" text="خلبان" />
+		<timing id="4" start="1.6573242630385487" end="1.7668934240362812" text="و" />
+		<timing id="5" start="1.783582" end="1.9715192743764172" text="در" />
+		<timing id="6" start="1.987482" end="2.3430385487528347" text="جلوی" />
+		<timing id="7" start="2.368182" end="2.9249886621315193" text="هواپیما" />
+		<timing id="8" start="2.969251700680272" end="3.459047619047619" text="خواهد" />
+		<timing id="9" start="3.475134" end="4.261587301587301" text="نشست" />
+	</timings>
+</xml>

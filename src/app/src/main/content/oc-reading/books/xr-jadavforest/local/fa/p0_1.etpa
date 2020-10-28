@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جمال یک جنگل می‌کارد">
+		<timing id="0" start="0" end="0.44843537414965984" text="جمال"/>
+		<timing id="1" start="0.5318820861678004" end="0.7909297052154195" text="یک"/>
+		<timing id="2" start="0.8692970521541951" end="1.4011791383219954" text="جنگل"/>
+		<timing id="3" start="1.4556" end="2.3394104308390022" text="می‌کارد"/>
+	</timings>
+</xml>

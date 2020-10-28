@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دوستِ محبوب ما دُم‌جنبانک است. او دوست بسیار مفیدی است.">
+		<timing id="0" start="0" end="0.4549659863945578" text="دوست" />
+		<timing id="1" start="0.474557" end="1.0470748299319728" text="محبوب" />
+		<timing id="2" start="1.063764" end="1.286530612244898" text="ما" />
+		<timing id="3" start="1.531065" end="2.5179138321995467" text="دم‌جنبانک" />
+		<timing id="4" start="2.549115" end="2.856780045351474" text="است" />
+		<timing id="5" start="4.593197" end="4.728888888888889" text="او" />
+		<timing id="6" start="4.734693" end="5.252789115646259" text="دوست" />
+		<timing id="7" start="5.276734" end="5.8717460317460315" text="بسیار" />
+		<timing id="8" start="5.887709" end="6.325260770975056" text="مفیدی" />
+		<timing id="9" start="6.36734693877551" end="6.849886621315193" text="است" />
+	</timings>
+</xml>

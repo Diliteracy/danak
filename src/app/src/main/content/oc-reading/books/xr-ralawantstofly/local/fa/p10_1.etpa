@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="با هواپیما، رویا می‌تواند همه‌جا برود.">
+		<timing id="0" start="0" end="0.09215419501133787" text="با" />
+		<timing id="1" start="0.102312" end="0.8591383219954648" text="هواپیما" />
+		<timing id="2" start="0.962176" end="1.3141043083900226" text="رویا" />
+		<timing id="3" start="1.32136" end="2.0070748299319727" text="می‌تواند" />
+		<timing id="4" start="2.109387" end="2.7668027210884354" text="همه‌جا" />
+		<timing id="5" start="2.7813151927437643" end="3.4815419501133786" text="برود" />
+	</timings>
+</xml>

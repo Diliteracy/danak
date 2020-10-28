@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ سمیر نمی‌تواند خیاطی کند.">
+		<timing id="0" start="0" end="0.7560997732426303" text="مادربزرگ" />
+		<timing id="1" start="0.814875" end="1.2451700680272109" text="سمیر" />
+		<timing id="2" start="1.280725" end="1.9853061224489796" text="نمی‌تواند" />
+		<timing id="3" start="2.001269" end="2.611519274376417" text="خیاطی" />
+		<timing id="4" start="2.62225" end="3.388662131519274" text="کند" />
+	</timings>
+</xml>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من به او می‌گویم: «بیرون نرو ریتا!» اما او بیرون می‌رود و من هم باید دنبال او بروم.">
+		<timing id="0" start="0" end="0.20825396825396825" text="من" />
+		<timing id="1" start="0.230022" end="0.36643990929705217" text="به" />
+		<timing id="2" start="0.379501" end="0.5239002267573696" text="او" />
+		<timing id="3" start="0.550022" end="1.050022" text="می‌گویم" />
+		<timing id="4" start="1.396825" end="1.715374149659864" text="بیرون" />
+		<timing id="5" start="1.726516" end="2.012154195011338" text="نرو" />
+		<timing id="6" start="2.023038" end="2.523038" text="ریتا" />
+		<timing id="7" start="3.065759" end="3.400997732426304" text="اما" />
+		<timing id="8" start="3.411156" end="3.6150566893424037" text="او" />
+		<timing id="9" start="3.631746" end="4.035918367346939" text="بیرون" />
+		<timing id="10" start="4.077277" end="4.577277" text="می‌رود" />
+		<timing id="11" start="4.775328" end="4.926984126984127" text="و" />
+		<timing id="12" start="4.945124" end="5.119274376417233" text="من" />
+		<timing id="13" start="5.132335" end="5.362358276643991" text="هم" />
+		<timing id="14" start="5.373968" end="5.691791383219955" text="باید" />
+		<timing id="15" start="5.701224" end="6.058956916099773" text="دنبال" />
+		<timing id="16" start="6.064036281179138" end="6.25124716553288" text="او" />
+		<timing id="17" start="6.263582" end="6.988480725623583" text="بروم" />
+	</timings>
+</xml>

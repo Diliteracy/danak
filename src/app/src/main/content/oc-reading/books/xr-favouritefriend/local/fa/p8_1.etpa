@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دُم‌جنبانک می‌تواند همان جایی را که می‌خارد، برای‌ام بخاراند. او دوستِ محبوب من است.">
+		<timing id="0" start="0" end="0.9926530612244898" text="دم‌جنبانک" />
+		<timing id="1" start="1.156643" end="1.901859410430839" text="می‌تواند" />
+		<timing id="2" start="1.978775" end="2.3118367346938777" text="همان" />
+		<timing id="3" start="2.3524716553287983" end="2.6238548752834467" text="جایی" />
+		<timing id="4" start="2.632459" end="2.7784126984126982" text="را" />
+		<timing id="5" start="2.816145" end="2.9837641723356008" text="که" />
+		<timing id="6" start="2.9895691609977324" end="3.7630839002267575" text="می‌خارد" />
+		<timing id="7" start="4.075827" end="4.597551020408163" text="برای‌ام" />
+		<timing id="8" start="4.614965" end="5.4675736961451245" text="بخاراند" />
+		<timing id="9" start="6.02848" end="6.219319727891157" text="او" />
+		<timing id="10" start="6.238185" end="6.6597732426303855" text="دوست" />
+		<timing id="11" start="6.664779" end="7.322993197278912" text="محبوب" />
+		<timing id="12" start="7.334603" end="7.5377777777777775" text="من" />
+		<timing id="13" start="7.54721" end="8.2097052154195" text="است" />
+	</timings>
+</xml>

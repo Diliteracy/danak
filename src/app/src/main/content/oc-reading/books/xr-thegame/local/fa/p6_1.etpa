@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پونه توپ را پرتاب می‌کند.">
+		<timing id="0" start="0" end="0.4419047619047619" text="پونه"/>
+		<timing id="1" start="0.507607" end="0.7524716553287982" text="توپ"/>
+		<timing id="2" start="0.7793197278911564" end="0.9491156462585034" text="را"/>
+		<timing id="3" start="1.0187755102040816" end="1.6507936507936507" text="پرتاب"/>
+		<timing id="4" start="1.6950566893424037" end="2.353922902494331" text="می‌کند"/>
+	</timings>
+</xml>

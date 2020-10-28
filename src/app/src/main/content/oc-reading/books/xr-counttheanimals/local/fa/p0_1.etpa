@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جانوران را بشمار">
+		<timing id="0" start="0" end="0.7706122448979592" text="جانوران"/>
+		<timing id="1" start="0.7793197278911564" end="0.9643537414965987" text="را"/>
+		<timing id="2" start="0.983945" end="1.8713832199546485" text="بشمار"/>
+	</timings>
+</xml>

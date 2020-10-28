@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خواهرِ کوچکِ من خوابیده است. او یک نوزاد است.">
+		<timing id="0" start="0" end="0.39111111111111113" text="خواهر"/>
+		<timing id="1" start="0.5565532879818594" end="0.9186394557823129" text="کوچک"/>
+		<timing id="2" start="1.0282086167800453" end="1.2589569160997733" text="من"/>
+		<timing id="3" start="1.489705" end="2.1485714285714286" text="خوابیده"/>
+		<timing id="4" start="2.2225850340136053" end="2.711655328798186" text="است"/>
+		<timing id="5" start="3.149954" end="3.2565986394557824" text="او"/>
+		<timing id="6" start="3.266031" end="3.496780045351474" text="یک"/>
+		<timing id="7" start="3.516582" end="4.179591836734694" text="نوزاد"/>
+		<timing id="8" start="4.237641723356009" end="4.730340136054422" text="است"/>
+	</timings>
+</xml>

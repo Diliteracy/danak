@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ به او می‌گوید: «مراقب باش!»">
+		<timing id="0" start="0" end="0.6690249433106576" text="مادربزرگ" />
+		<timing id="1" start="0.695381" end="0.7923809523809524" text="به" />
+		<timing id="2" start="0.809287" end="0.9309750566893424" text="او" />
+		<timing id="3" start="0.947688" end="1.4708390022675737" text="می‌گوید" />
+		<timing id="4" start="1.756734" end="2.3118367346938777" text="مراقب" />
+		<timing id="5" start="2.328526" end="2.8458956916099774" text="باش" />
+	</timings>
+</xml>
