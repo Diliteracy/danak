@@ -1,0 +1,6 @@
+Copy svg files of this folder to /main/content/oc-gen/img/vector/trace_N.svg & /main/content/oc-count20/vector/trace_N.svg
+Copy png files of this folder to /main/content/oc-gen/img/shared_3/tracing_dashN.png & /main/content/oc-count20/shared_3/5_dashN.png
+
+Remember:
+Path names must be p[0-9]+
+Search for p[0-9]+ in source code and you find out

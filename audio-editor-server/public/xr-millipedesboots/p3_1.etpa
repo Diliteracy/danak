@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هیچ چکمه‌ای این‌جا نیست.">
+		<timing id="0" start="0.06167800453514739" end="0.3236281179138322" text="هیچ"/>
+		<timing id="1" start="0.3729705215419501" end="1.1697052154195011" text="چکمه‌ای"/>
+		<timing id="2" start="1.3765079365079365" end="1.7777777777777777" text="این‌جا"/>
+		<timing id="3" start="1.878639455782313" end="2.4061678004535145" text="نیست"/>
+	</timings>
+</xml>

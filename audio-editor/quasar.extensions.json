@@ -1,0 +1,29 @@
+{
+  "@quasar/icon-genie": {
+    "minify_dev": "pngquant",
+    "minify_build": "zopfli",
+    "cordova": {
+      "background_color": "#000074",
+      "splashscreen_type": "pure"
+    },
+    "build_always": true,
+    "__internal": {
+      "dev": {
+        "spa": {
+          "iconHash": "4d51a37379dd97b6ea90c055e3743021"
+        },
+        "electron": {
+          "iconHash": "4d51a37379dd97b6ea90c055e3743021"
+        }
+      },
+      "build": {
+        "spa": {
+          "iconHash": "4d51a37379dd97b6ea90c055e3743021"
+        },
+        "electron": {
+          "iconHash": "4d51a37379dd97b6ea90c055e3743021"
+        }
+      }
+    }
+  }
+}

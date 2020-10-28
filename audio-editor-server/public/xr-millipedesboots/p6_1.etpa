@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آیا چکمه‌هایم را پیدا خواهم‌کرد؟">
+		<timing id="0" start="0.014512471655328799" end="0.2452607709750567" text="آیا"/>
+		<timing id="1" start="0.3548299319727891" end="1.2030839002267573" text="چکمه‌هایم"/>
+		<timing id="2" start="1.2466213151927437" end="1.5129251700680273" text="را"/>
+		<timing id="3" start="1.702312925170068" end="2.1028571428571428" text="پیدا"/>
+		<timing id="4" start="2.118095238095238" end="3.070113378684807" text="خواهم‌کرد"/>
+	</timings>
+</xml>

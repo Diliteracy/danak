@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او یک دسته‌ی خیلی بلند برای کج‌بیلش درست کرد.">
+		<timing id="0" start="0.018140589569160998" end="0.0674829931972789" text="او"/>
+		<timing id="1" start="0.12480725623582767" end="0.3178231292517007" text="یک"/>
+		<timing id="2" start="0.3816780045351474" end="0.7698160000000001" text="دسته‌ی"/>
+		<timing id="3" start="0.789927" end="1.1073015873015872" text="خیلی"/>
+		<timing id="4" start="1.158095238095238" end="1.6878004535147393" text="بلند"/>
+		<timing id="5" start="1.8271201814058957" end="2.1877551020408164" text="برای"/>
+		<timing id="6" start="2.250923" end="3.0084353741496597" text="کج‌بیلش"/>
+		<timing id="7" start="3.039582" end="3.4779138321995466" text="درست"/>
+		<timing id="8" start="3.5664399092970522" end="3.8109750566893426" text="کرد"/>
+	</timings>
+</xml>

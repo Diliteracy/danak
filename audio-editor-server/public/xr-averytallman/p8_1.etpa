@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او یک تخت‌خواب خیلی بزرگ ساخت.">
+		<timing id="0" start="0.028299319727891157" end="0.0783673469387755" text="او"/>
+		<timing id="1" start="0.108326" end="0.35918367346938773" text="یک"/>
+		<timing id="2" start="0.43464852607709753" end="0.9433106575963719" text="تخت‌خواب"/>
+		<timing id="3" start="1.0724716553287983" end="1.5448526077097506" text="خیلی"/>
+		<timing id="4" start="1.6326530612244898" end="2.0116579999999997" text="بزرگ"/>
+		<timing id="5" start="2.1369614512471657" end="2.530454" text="ساخت"/>
+	</timings>
+</xml>

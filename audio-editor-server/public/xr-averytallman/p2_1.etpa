@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="درِ خانه‌ی او بسیار پایین است.">
+		<timing id="0" start="0.03192743764172336" end="0.24018140589569162" text="درِ"/>
+		<timing id="1" start="0.28879818594104306" end="0.7960090702947846" text="خانه‌ی"/>
+		<timing id="2" start="0.8613151927437642" end="1.0594104308390022" text="او"/>
+		<timing id="3" start="1.4200453514739229" end="1.95265306122449" text="بسیار"/>
+		<timing id="4" start="1.9802267573696146" end="2.35" text="پایین"/>
+		<timing id="5" start="2.4141496598639454" end="2.784632" text="است"/>
+	</timings>
+</xml>
