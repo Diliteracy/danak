@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="org.onebillion.onecourse"
+    android:installLocation="internalOnly"
+
+    >
+<!--    android:sharedUserId="${appuserid}"  -->
+
+    <!--    joker: these permissions make app blocked -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<!--    mohammad: Microphone didn't used in current version so we don't need it for now.-->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+<!--    mohammad: Camera didn't used in current version so we don't need it for now.-->
+    <uses-permission android:name="android.permission.CAMERA"/>
+
+<!--    mohammad: Because it's a dangerous permission if app really needs it, app MUST
+        request this permission on runtime but as app doesn't do that I assume that app doesn't
+        really needs it. Plus there isn't any code or comment referring to this permission.  -->
+<!--    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>-->
+
+
+<!--    mohammad: Location permissions used only in analytics managers so
+                                                                    we don't need them by now.-->
+<!--    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />-->
+<!--    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />-->
+
+
+<!--    mohammad: Because it's a dangerous permission if app really needs it, app MUST
+        request this permission on runtime but as app doesn't do that I assume that app doesn't
+        really needs it. Plus there isn't any code or comment referring to this permission.  -->
+<!--    <uses-permission android:name="android.permission.READ_PHONE_STATE" />-->
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+<!--  mohammad: unnecessary permission  -->
+<!--    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>-->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <!--    joker: unknown permission -->
+<!--    <uses-permission android:name="android.permission.ACCESS_SUPERUSER"/>-->
+
+<!--    joker: Apparently this is needed for overlay windows in OPENGL E.S. But I could not find anything related to this -->
+<!--    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>-->
+
+    <!--    joker: these permissions only work in system apps -->
+<!-- joker: This is needed only if brightness_manager_enabled is enabled in plist settings. -->
+<!--    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>-->
+<!--    <uses-permission android:name="android.permission.MANAGE_DEVICE_ADMINS"/>-->
+<!--    <uses-permission android:name="android.permission.READ_LOGS" />-->
+<!--    <uses-permission android:name="android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS" />-->
+<!--    <uses-permission android:name="android.permission.MODIFY_PHONE_STATE"/>-->
+<!--    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />-->
+<!--    <uses-permission android:name="android.permission.SET_TIME" />-->
+<!--    <uses-permission android:name="android.permission.DEVICE_POWER" />-->
+
+<!--        mohammad: Camera didn't used in current version so we don't need it for now.-->
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+
+    <uses-feature
+        android:name="android.software.device_admin"
+        android:required="true"/>
+
+
+<!--    joker: android:requestLegacyExternalStorage="true" is needed for Android 10 scoped storage policies-->
+<!--    joker: see https://stackoverflow.com/questions/56821095/android-q-file-mkdirs-returns-false -->
+    <application
+        android:requestLegacyExternalStorage="true"
+        android:allowBackup="true"
+        android:icon="${appIcon}"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:showOnLockScreen="true"
+        android:supportsRtl="false"
+        tools:replace="android:supportsRtl"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+
+        <receiver
+            android:name="org.onebillion.onecourse.receivers.OBStartUpBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.HOME"/>
+            </intent-filter>
+        </receiver>
+
+
+        <receiver android:name="org.onebillion.onecourse.receivers.OBHeadphoneReceiver" >
+            <intent-filter>
+                <action android:name="android.intent.action.HEADSET_PLUG" />
+            </intent-filter>
+        </receiver>
+
+
+        <receiver
+            android:name="org.onebillion.onecourse.receivers.OBDeviceAdminReceiver"
+            android:description="@string/device_admin_description"
+            android:label="@string/device_admin_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_policies"/>
+
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/>
+                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED"/>
+            </intent-filter>
+        </receiver>
+
+
+        <receiver android:name="org.onebillion.onecourse.receivers.OBShutdownReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+                <action android:name="android.intent.action.QUICKBOOT_POWEROFF" />
+            </intent-filter>
+        </receiver>
+
+
+        <service
+            android:name="org.onebillion.onecourse.utils.OBAutoStartActivityService"
+            android:enabled="true"
+            android:exported="true">
+        </service>
+
+        <!--android:debuggable="true"-->
+
+        <!--android:theme="@android:style/Theme.Holo.Light.NoActionBar.Fullscreen"-->
+        <!--android:theme="@style/AppTheme.NoActionBar">-->
+        <!--android:theme="@android:style/Theme.NoTitleBar">-->
+        <!--android:theme="@android:style/Theme.NoTitleBar.Fullscreen"-->
+
+        <!--android:excludeFromRecents="true"-->
+
+
+        <activity
+            android:name="org.onebillion.onecourse.mainui.MainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!--
+        <receiver android:name="org.onebillion.onecourse.receivers.OBBatteryReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_BATTERY_LOW"/>
+                <action android:name="android.intent.action.ACTION_BATTERY_OKAY"/>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+-->
+        <receiver android:name="org.onebillion.onecourse.receivers.OBAlarmReceiver"></receiver>
+    </application>
+
+</manifest>
