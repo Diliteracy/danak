@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز چهارشنبه هوا خیلی گرم بود.">
+		<timing id="0" start="0" end="0.40852607709750566" text="روز" />
+		<timing id="1" start="0.432471" end="1.068843537414966" text="چهارشنبه" />
+		<timing id="2" start="1.102947" end="1.3619954648526078" text="هوا" />
+		<timing id="3" start="1.383764" end="1.9221768707482993" text="خیلی" />
+		<timing id="4" start="1.943945" end="2.2857142857142856" text="گرم" />
+		<timing id="5" start="2.36263" end="3.0693877551020408" text="بود" />
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این فقط یک چاه است. من نمی‌ترسم.">
+		<timing id="0" start="0" end="0.1349659863945578" text="این" />
+		<timing id="1" start="0.160362" end="0.6196825396825397" text="فقط" />
+		<timing id="2" start="0.637097" end="0.9266213151927437" text="یک" />
+		<timing id="3" start="0.949841" end="1.274920634920635" text="چاه" />
+		<timing id="4" start="1.29814" end="1.79814" text="است" />
+		<timing id="5" start="2.323446" end="2.5650793650793653" text="من" />
+		<timing id="6" start="2.583219" end="3.642630385487528" text="نمی‌ترسم" />
+	</timings>
+</xml>

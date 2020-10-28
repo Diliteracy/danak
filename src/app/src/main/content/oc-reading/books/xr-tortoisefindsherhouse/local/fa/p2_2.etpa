@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت پاسخ داد: «دارم دنبال خانه‌ام می‌گردم. تو آن را ندیده‌ای؟»">
+		<timing id="0" start="0" end="0.7611791383219955" text="لاک‌پشت" />
+		<timing id="1" start="0.776417" end="1.2168707482993197" text="پاسخ" />
+		<timing id="2" start="1.2299319727891156" end="1.5804081632653062" text="داد" />
+		<timing id="3" start="2.2704761904761903" end="2.7341496598639456" text="دارم" />
+		<timing id="4" start="2.741812" end="3.1586394557823128" text="دنبال" />
+		<timing id="5" start="3.1927437641723357" end="3.707936507936508" text="خانه‌ام" />
+		<timing id="6" start="3.73551" end="4.629478458049887" text="می‌گردم" />
+		<timing id="7" start="4.898684" end="5.035827664399093" text="تو" />
+		<timing id="8" start="5.0479" end="5.21578231292517" text="آن" />
+		<timing id="9" start="5.223038" end="5.376145124716554" text="را" />
+		<timing id="10" start="5.40517" end="6.4878004535147396" text="ندیده‌ای" />
+	</timings>
+</xml>

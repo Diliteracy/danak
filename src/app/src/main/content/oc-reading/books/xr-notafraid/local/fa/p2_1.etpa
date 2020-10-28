@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خیلی تاریک است! کسی آن‌جاست؟ تو کی هستی؟">
+		<timing id="0" start="0" end="0.338140589569161" text="خیلی" />
+		<timing id="1" start="0.3707936507936508" end="0.6915192743764172" text="تاریک" />
+		<timing id="2" start="0.7227210884353742" end="1.230702" text="است" />
+		<timing id="3" start="1.6" end="1.8829931972789116" text="کسی" />
+		<timing id="4" start="1.906938" end="2.536780045351474" text="آن‌جاست" />
+		<timing id="5" start="3.140498866213152" end="3.3023129251700682" text="تو" />
+		<timing id="6" start="3.332063" end="3.553378684807256" text="کی" />
+		<timing id="7" start="3.605623" end="4.56780045351474" text="هستی" />
+	</timings>
+</xml>

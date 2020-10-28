@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها تا غروب خورشید رژه می‌روند.">
+		<timing id="0" start="0" end="0.31709750566893424" text="آن‌ها"/>
+		<timing id="1" start="0.327256" end="0.5137414965986394" text="تا"/>
+		<timing id="2" start="0.587755" end="0.9012244897959184" text="غروب"/>
+		<timing id="3" start="0.925553" end="1.5375963718820862" text="خورشید"/>
+		<timing id="4" start="1.761088" end="2.134784580498866" text="رژه"/>
+		<timing id="5" start="2.171791" end="2.961269841269841" text="می‌روند"/>
+	</timings>
+</xml>

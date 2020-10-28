@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس فکری به ذهن‌اش رسید. او برای مادربزرگ یک هدیه خرید.">
+		<timing id="0" start="0" end="0.24018140589569162" text="پس" />
+		<timing id="1" start="0.25687" end="0.6305668934240363" text="فکری" />
+		<timing id="2" start="0.645079" end="0.7343310657596371" text="به" />
+		<timing id="3" start="0.750294" end="1.250294" text="ذهن‌اش" />
+		<timing id="4" start="1.258231" end="1.758231" text="رسید" />
+		<timing id="5" start="2.330702" end="2.4649433106575964" text="او" />
+		<timing id="6" start="2.47365" end="2.8466213151927438" text="برای" />
+		<timing id="7" start="2.856054" end="3.6281179138321997" text="مادربزرگ" />
+		<timing id="8" start="3.784852" end="4.072199546485261" text="یک" />
+		<timing id="9" start="4.091065" end="4.520634920634921" text="هدیه" />
+		<timing id="10" start="4.553287981859411" end="5.3021315192743765" text="خرید" />
+	</timings>
+</xml>

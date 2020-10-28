@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بیایید از هر چیزی که در ساحل هست استفاده کنیم. ما می‌توانیم بهترین خانه را بسازیم.">
+		<timing id="0" start="0" end="0.3816780045351474" text="بیایید" />
+		<timing id="1" start="0.4448072562358277" end="0.64" text="از" />
+		<timing id="2" start="0.661076" end="0.8293877551020408" text="هر" />
+		<timing id="3" start="0.854784" end="1.0898866213151928" text="چیزی" />
+		<timing id="4" start="1.116734" end="1.2393650793650794" text="که" />
+		<timing id="5" start="1.274195" end="1.4338321995464853" text="در" />
+		<timing id="6" start="1.5100226757369615" end="1.8234920634920635" text="ساحل" />
+		<timing id="7" start="1.85034" end="2.1696145124716555" text="هست" />
+		<timing id="8" start="2.262494" end="2.807437641723356" text="استفاده" />
+		<timing id="9" start="2.82522" end="3.32522" text="کنیم" />
+		<timing id="10" start="3.438004" end="3.650612244897959" text="ما" />
+		<timing id="11" start="3.670204" end="4.505396825396826" text="می‌توانیم" />
+		<timing id="12" start="4.597551" end="5.202721088435374" text="بهترین" />
+		<timing id="13" start="5.235374" end="5.593832199546485" text="خانه" />
+		<timing id="14" start="5.616326" end="5.802086167800454" text="را" />
+		<timing id="15" start="5.813696145124717" end="6.708390022675737" text="بسازیم" />
+	</timings>
+</xml>

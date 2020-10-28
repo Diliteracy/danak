@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="روزی، چند پسر آمدند. آن‌ها در دستان خود تیرکمان داشتند.">
+		<timing id="0" start="0" end="0.6668480725623582" text="روزی"/>
+		<timing id="1" start="0.870748" end="1.2379138321995464" text="چند"/>
+		<timing id="2" start="1.264036" end="1.7001360544217687" text="پسر"/>
+		<timing id="3" start="1.708117" end="2.5150113378684806" text="آمدند"/>
+		<timing id="4" start="3.124535" end="3.549750566893424" text="آن‌ها"/>
+		<timing id="5" start="3.580952" end="3.8646712018140588" text="در"/>
+		<timing id="6" start="3.877006" end="4.453877551020408" text="دستان"/>
+		<timing id="7" start="4.461133786848072" end="4.913922902494331" text="خود"/>
+		<timing id="8" start="5.03365" end="5.787573696145125" text="تیرکمان"/>
+		<timing id="9" start="5.806439" end="6.671383219954649" text="داشتند"/>
+	</timings>
+</xml>

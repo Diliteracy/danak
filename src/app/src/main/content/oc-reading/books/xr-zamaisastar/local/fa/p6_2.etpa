@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌گویم: «من هیچ‌وقت مسواک زدن را فراموش نمی‌کنم.»">
+		<timing id="0" start="0" end="0.36426303854875286" text="من" />
+		<timing id="1" start="0.390385" end="0.9440362811791383" text="می‌گویم" />
+		<timing id="2" start="1.367074" end="1.6217687074829932" text="من" />
+		<timing id="3" start="1.706666" end="2.4337414965986395" text="هیچ‌وقت" />
+		<timing id="4" start="2.454058" end="2.9699773242630387" text="مسواک" />
+		<timing id="5" start="3.0178684807256237" end="3.390839002267574" text="زدن" />
+		<timing id="6" start="3.424943" end="3.5983673469387756" text="را" />
+		<timing id="7" start="3.607818" end="4.186122448979591" text="فراموش" />
+		<timing id="8" start="4.209342" end="5.1998185941043085" text="نمی‌کنم" />
+	</timings>
+</xml>

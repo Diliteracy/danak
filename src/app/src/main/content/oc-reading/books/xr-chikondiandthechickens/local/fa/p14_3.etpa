@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این بهترین نمایشی است که مهمان‌ها تا این زمان دیده‌اند.">
+		<timing id="0" start="0" end="0.21043083900226758" text="این" />
+		<timing id="1" start="0.230748" end="0.8932426303854876" text="بهترین" />
+		<timing id="2" start="0.92297" end="1.4991383219954648" text="نمایشی" />
+		<timing id="3" start="1.528888" end="1.7603628117913832" text="است" />
+		<timing id="4" start="1.972244" end="2.099954648526077" text="که" />
+		<timing id="5" start="2.117369" end="2.7189115646258504" text="مهمان‌ها" />
+		<timing id="6" start="2.903945" end="3.0839002267573696" text="تا" />
+		<timing id="7" start="3.106001" end="3.2355555555555555" text="این" />
+		<timing id="8" start="3.255873" end="3.718095238095238" text="زمان" />
+		<timing id="9" start="3.747845" end="4.549659863945578" text="دیده‌اند" />
+	</timings>
+</xml>

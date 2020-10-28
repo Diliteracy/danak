@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت با زحمت به راه خود ادامه می‌داد اما هیچ نشانه‌ای از خانه‌اش پیدا نمی‌کرد.">
+		<timing id="0" start="0" end="0.628390022675737" text="لاک‌پشت" />
+		<timing id="1" start="0.772063" end="0.8983219954648526" text="با" />
+		<timing id="2" start="0.912834" end="1.4563265306122448" text="زحمت" />
+		<timing id="3" start="1.491882" end="1.593469387755102" text="به" />
+		<timing id="4" start="1.605079" end="1.8126077097505668" text="راه" />
+		<timing id="5" start="1.822766439909297" end="2.0774603174603175" text="خود" />
+		<timing id="6" start="2.105759" end="2.4424489795918367" text="ادامه" />
+		<timing id="7" start="2.5527437641723356" end="2.961315" text="می‌داد" />
+		<timing id="8" start="3.36907" end="3.5816780045351475" text="اما" />
+		<timing id="9" start="3.6578684807256234" end="4.091791383219955" text="هیچ" />
+		<timing id="10" start="4.110657" end="4.823219954648526" text="نشانه‌ای" />
+		<timing id="11" start="4.961088" end="5.130158730158731" text="از" />
+		<timing id="12" start="5.147573" end="5.608344671201814" text="خانه‌اش" />
+		<timing id="13" start="5.65551" end="5.966077097505669" text="پیدا" />
+		<timing id="14" start="5.979138321995465" end="6.791111111111111" text="نمی‌کرد" />
+	</timings>
+</xml>

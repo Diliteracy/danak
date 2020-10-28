@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سام پس از مدرسه، به مِهتر سر می‌زند.">
+		<timing id="0" start="0" end="0.34757369614512473" text="سام" />
+		<timing id="1" start="0.364263" end="0.6000907029478458" text="پس" />
+		<timing id="2" start="0.606621" end="0.8337414965986395" text="از" />
+		<timing id="3" start="0.853333" end="1.502766439909297" text="مدرسه" />
+		<timing id="4" start="1.6391836734693876" end="1.8155102040816327" text="به" />
+		<timing id="5" start="1.830748" end="2.2080725623582764" text="مهتر" />
+		<timing id="6" start="2.2922448979591836" end="2.6731972789115646" text="سر" />
+		<timing id="7" start="2.696417" end="3.4147845804988664" text="می‌زند" />
+	</timings>
+</xml>

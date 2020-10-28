@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دوست دارم کتاب بخوانم">
+		<timing id="0" start="0" end="0.2699319727891156" text="دوست"/>
+		<timing id="1" start="0.3004081632653061" end="0.6661224489795918" text="دارم"/>
+		<timing id="2" start="0.745941" end="1.1566439909297053" text="کتاب"/>
+		<timing id="3" start="1.2625850340136053" end="1.8517913832199546" text="بخوانم"/>
+	</timings>
+</xml>

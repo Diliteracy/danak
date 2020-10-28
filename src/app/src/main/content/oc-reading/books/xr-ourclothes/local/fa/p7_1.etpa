@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سارا لباس‌های آبی و سبز دارد.">
+		<timing id="0" start="0" end="0.523021" text="سارا" />
+		<timing id="1" start="0.657414" end="1.4302040816326531" text="لباس‌های" />
+		<timing id="2" start="1.454149" end="1.8271201814058957" text="آبی" />
+		<timing id="3" start="1.837278" end="1.954829931972789" text="و" />
+		<timing id="4" start="1.9889342403628119" end="2.5658049886621317" text="سبز" />
+		<timing id="5" start="2.579591" end="3.1956462585034013" text="دارد" />
+	</timings>
+</xml>

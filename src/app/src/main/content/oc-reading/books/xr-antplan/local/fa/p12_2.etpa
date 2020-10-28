@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تو واقعا باهوشی پسر!">
+		<timing id="0" start="0" end="0.15528344671201813" text="تو"/>
+		<timing id="1" start="0.173636" end="0.9440362811791383" text="واقعا"/>
+		<timing id="2" start="0.95885" end="1.5303401360544218" text="باهوشی"/>
+		<timing id="3" start="1.5332426303854876" end="2.180498866213152" text="پسر"/>
+	</timings>
+</xml>

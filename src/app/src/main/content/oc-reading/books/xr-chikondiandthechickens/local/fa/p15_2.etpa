@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مرغ‌ها کمی کثیف شده‌اند. اما شیرین به آن‌ها می‌گوید: »نگران نباشید! نگران نباشید! دیگر شستنی در کار نیست. خوب بخوابید!«">
+		<timing id="0" start="0" end="0.48689342403628116" text="مرغ‌ها" />
+		<timing id="1" start="0.49337" end="0.7633560090702948" text="کمی" />
+		<timing id="2" start="0.804716" end="1.1537414965986394" text="کثیف" />
+		<timing id="3" start="1.172184" end="1.6870748299319729" text="شده‌اند" />
+		<timing id="4" start="1.774149" end="2.0643990929705214" text="اما" />
+		<timing id="5" start="2.092698" end="2.4765532879818593" text="شیرین" />
+		<timing id="6" start="2.501224" end="2.5795918367346937" text="به" />
+		<timing id="7" start="2.6086167800453515" end="2.813968253968254" text="آن‌ها" />
+		<timing id="8" start="2.840587" end="3.340587" text="می‌گوید" />
+		<timing id="9" start="4.683174" end="5.155555555555556" text="نگران" />
+		<timing id="10" start="5.18458" end="5.8681179138322" text="نباشید" />
+		<timing id="11" start="5.888435" end="6.272290249433107" text="نگران" />
+		<timing id="12" start="6.298412" end="6.798412" text="نباشید" />
+		<timing id="13" start="6.990657" end="7.2540589569161" text="دیگر" />
+		<timing id="14" start="7.303401" end="7.8113378684807255" text="شستنی" />
+		<timing id="15" start="7.822205" end="8.062403628117913" text="در" />
+		<timing id="16" start="8.129886" end="8.34031746031746" text="کار" />
+		<timing id="17" start="8.352869" end="8.64" text="نیست" />
+		<timing id="18" start="8.813424036281178" end="8.969433106575964" text="خوب" />
+		<timing id="19" start="9.015147" end="10.0259410430839" text="بخوابید" />
+	</timings>
+</xml>

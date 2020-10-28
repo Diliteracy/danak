@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک دکتر بشوم و بیماران را درمان کنم.">
+		<timing id="0" start="0" end="0.23945578231292516" text="من" />
+		<timing id="1" start="0.26848" end="0.6646712018140589" text="می‌خواهم" />
+		<timing id="2" start="0.687971" end="1.0180498866213152" text="وقتی" />
+		<timing id="3" start="1.038696" end="1.443265306122449" text="بزرگ" />
+		<timing id="4" start="1.462741" end="1.962741" text="شدم" />
+		<timing id="5" start="2.028117" end="2.27265306122449" text="یک" />
+		<timing id="6" start="2.35102" end="2.885079365079365" text="دکتر" />
+		<timing id="7" start="2.914104" end="3.4394557823129253" text="بشوم" />
+		<timing id="8" start="3.729705" end="3.8849886621315193" text="و" />
+		<timing id="9" start="3.93941" end="4.569977324263038" text="بیماران" />
+		<timing id="10" start="4.589569" end="4.794195011337869" text="را" />
+		<timing id="11" start="4.842086" end="5.50312925170068" text="درمان" />
+		<timing id="12" start="5.545941" end="6.36952380952381" text="کنم" />
+	</timings>
+</xml>

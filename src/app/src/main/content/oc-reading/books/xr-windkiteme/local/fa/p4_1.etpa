@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد به دور خودش می‌چرخد و بادبادک مرا بالاتر می‌برد.">
+		<timing id="0" start="0" end="0.36643990929705217" text="باد" />
+		<timing id="1" start="0.4854421768707483" end="0.6312925170068027" text="به" />
+		<timing id="2" start="0.667573" end="0.9150113378684808" text="دور" />
+		<timing id="3" start="0.923718820861678" end="1.3866666666666667" text="خودش" />
+		<timing id="4" start="1.404081" end="2.2407256235827666" text="می‌چرخد" />
+		<timing id="5" start="2.493242" end="2.6760997732426306" text="و" />
+		<timing id="6" start="2.691337" end="3.371972789115646" text="بادبادک" />
+		<timing id="7" start="3.390839" end="3.694875283446712" text="مرا" />
+		<timing id="8" start="3.719546" end="4.488707482993197" text="بالاتر" />
+		<timing id="9" start="4.534421" end="5.18530612244898" text="می‌برد" />
+	</timings>
+</xml>

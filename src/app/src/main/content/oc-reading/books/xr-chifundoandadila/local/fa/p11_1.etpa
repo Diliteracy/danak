@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «مادر! کار دانا بوده.» او پارچه را از کیف دانا می‌کشد و می‌کشد و می‌کشد.">
+		<timing id="0" start="0" end="0.46802721088435373" text="خورشید" />
+		<timing id="1" start="0.497867" end="1.020952380952381" text="می‌گوید" />
+		<timing id="2" start="1.440362" end="1.940362" text="مادر" />
+		<timing id="3" start="2.085442" end="2.3648072562358275" text="کار" />
+		<timing id="4" start="2.38077" end="2.7820408163265307" text="دانا" />
+		<timing id="5" start="2.80806" end="3.30806" text="بوده" />
+		<timing id="6" start="4.001814" end="4.124444444444444" text="او" />
+		<timing id="7" start="4.149485" end="4.46984126984127" text="پارچه" />
+		<timing id="8" start="4.495238" end="4.607709750566894" text="را" />
+		<timing id="9" start="4.630691" end="4.765170068027211" text="از" />
+		<timing id="10" start="4.775518" end="4.995918367346939" text="کیف" />
+		<timing id="11" start="5.02204" end="5.366712018140589" text="دانا" />
+		<timing id="12" start="5.386303" end="5.81514739229025" text="می‌کشد" />
+		<timing id="13" start="5.830385" end="5.9878458049886625" text="و" />
+		<timing id="14" start="6.008888" end="6.419591836734694" text="می‌کشد" />
+		<timing id="15" start="6.436281" end="6.58140589569161" text="و" />
+		<timing id="16" start="6.590113378684808" end="7.390476190476191" text="می‌کشد" />
+	</timings>
+</xml>

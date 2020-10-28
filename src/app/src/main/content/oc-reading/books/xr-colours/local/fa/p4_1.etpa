@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید رنگ زرد را دوست دارد. او یک دامن زرد رنگ دارد.">
+		<timing id="0" start="0.023021" end="0.5841269841269842" text="خورشید"/>
+		<timing id="1" start="0.754648" end="1.124716553287982" text="رنگ"/>
+		<timing id="2" start="1.149387" end="1.6769160997732426" text="زرد"/>
+		<timing id="3" start="1.713922" end="1.9308843537414966" text="را"/>
+		<timing id="4" start="1.954829" end="2.303854875283447" text="دوست"/>
+		<timing id="5" start="2.324172" end="2.824172" text="دارد"/>
+		<timing id="6" start="3.280544" end="3.436553287981859" text="او"/>
+		<timing id="7" start="3.445260770975057" end="3.718095238095238" text="یک"/>
+		<timing id="8" start="3.75873" end="4.422675736961451" text="دامن"/>
+		<timing id="9" start="4.428072" end="4.951655328798186" text="زرد"/>
+		<timing id="10" start="4.954557823129251" end="5.20562358276644" text="رنگ"/>
+		<timing id="11" start="5.223764" end="5.784671201814059" text="دارد"/>
+	</timings>
+</xml>

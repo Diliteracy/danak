@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بادبادک مالِ من است. هورا!">
+		<timing id="0" start="0.02394557823129252" end="0.6741043083900227" text="بادبادک"/>
+		<timing id="1" start="0.8126984126984127" end="1.1370521541950114" text="مال"/>
+		<timing id="2" start="1.15655" end="1.37578231292517" text="من"/>
+		<timing id="3" start="1.431655328798186" end="1.913371" text="است"/>
+		<timing id="4" start="2.1434920634920633" end="3.120181405895692" text="هورا"/>
+	</timings>
+</xml>

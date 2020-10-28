@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اسب آبی می‌خواهد برقصد. او روی آب رودخانه شِلوپ‌ شُولوپ می‌کند.">
+		<timing id="0" start="0" end="0.2851700680272109" text="اسب"/>
+		<timing id="1" start="0.38458049886621315" end="0.7031292517006803" text="آبی"/>
+		<timing id="2" start="0.713287" end="1.3264399092970522" text="می‌خواهد"/>
+		<timing id="3" start="1.387392" end="2.1587301587301586" text="برقصد"/>
+		<timing id="4" start="3.330612" end="3.4982312925170067" text="او"/>
+		<timing id="5" start="3.509115" end="3.8537868480725623" text="روی"/>
+		<timing id="6" start="3.865396" end="4.186122448979591" text="آب"/>
+		<timing id="7" start="4.224580498866213" end="4.9393197278911565" text="رودخانه"/>
+		<timing id="8" start="5.186031" end="5.639546485260771" text="شِلوپ"/>
+		<timing id="9" start="5.695419501133787" end="6.137324263038549" text="شُولوپ"/>
+		<timing id="10" start="6.153287" end="6.874557823129252" text="می‌کند"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من الان بزرگ شده‌ام. می‌توانم خودم لباس‌های‌ام را بپوشم.">
+		<timing id="0" start="0" end="0.2967800453514739" text="من" />
+		<timing id="1" start="0.330884" end="0.8997732426303855" text="الان" />
+		<timing id="2" start="0.917913" end="1.4454421768707484" text="بزرگ" />
+		<timing id="3" start="1.466592" end="2.199365079365079" text="شده‌ام" />
+		<timing id="4" start="2.602811" end="3.254421768707483" text="می‌توانم" />
+		<timing id="5" start="3.278367" end="3.8668480725623584" text="خودم" />
+		<timing id="6" start="3.886412" end="4.675918367346939" text="لباس‌های‌ام" />
+		<timing id="7" start="4.693333" end="4.827573696145125" text="را" />
+		<timing id="8" start="4.850793" end="5.7476643990929706" text="بپوشم" />
+	</timings>
+</xml>

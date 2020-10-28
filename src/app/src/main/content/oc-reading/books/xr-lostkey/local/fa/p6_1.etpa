@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پونه قابلمه‌ی غذا را نگاه می‌کند. کلید آن‌جا نیست.">
+		<timing id="0" start="0.03192743764172336" end="0.5115646258503401" text="پونه"/>
+		<timing id="1" start="0.657414" end="1.243718820861678" text="قابلمه‌ی"/>
+		<timing id="2" start="1.2858049886621314" end="1.5658956916099773" text="غذا"/>
+		<timing id="3" start="1.6166893424036282" end="1.725532879818594" text="را"/>
+		<timing id="4" start="1.749739" end="2.1333333333333333" text="نگاه"/>
+		<timing id="5" start="2.151753" end="2.7849433106575963" text="می‌کند"/>
+		<timing id="6" start="3.366893" end="3.680362811791383" text="کلید"/>
+		<timing id="7" start="3.7268027210884354" end="4.0751020408163265" text="آن‌جا"/>
+		<timing id="8" start="4.100106" end="4.617868480725623" text="نیست"/>
+	</timings>
+</xml>

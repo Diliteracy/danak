@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک صدا می‌شنوم. کریک، کریک، کریک. این صدای چیست؟">
+		<timing id="0" start="0" end="0.25179138321995465" text="من" />
+		<timing id="1" start="0.27356" end="0.4890702947845805" text="یک" />
+		<timing id="2" start="0.527528" end="0.9462131519274376" text="صدا" />
+		<timing id="3" start="0.9520181405895691" end="1.713922902494331" text="می‌شنوم" />
+		<timing id="4" start="2.226938" end="2.715283446712018" text="کریک" />
+		<timing id="5" start="3.124535" end="3.624535" text="کریک" />
+		<timing id="6" start="3.924897" end="4.424897" text="کریک" />
+		<timing id="7" start="5.088072" end="5.204897959183674" text="این" />
+		<timing id="8" start="5.228117" end="5.706303854875284" text="صدای" />
+		<timing id="9" start="5.730975" end="6.409433106575964" text="چیست" />
+	</timings>
+</xml>

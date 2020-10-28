@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک روز مادر آمنه به او یک حصیر جدید داد. این حصیر، رنگ‌های زیبایی داشت.">
+		<timing id="0" start="0" end="0.22276643990929706" text="یک" />
+		<timing id="1" start="0.2815419501133787" end="0.5028571428571429" text="روز" />
+		<timing id="2" start="0.521723" end="0.9389569160997733" text="مادر" />
+		<timing id="3" start="0.95492" end="1.4984126984126984" text="آمنه" />
+		<timing id="4" start="1.512925" end="1.6290249433106576" text="به" />
+		<timing id="5" start="1.641092" end="1.7712471655328799" text="او" />
+		<timing id="6" start="1.805351" end="2.109387755102041" text="یک" />
+		<timing id="7" start="2.129705" end="2.6434467120181404" text="حصیر" />
+		<timing id="8" start="2.667392" end="3.1876643990929705" text="جدید" />
+		<timing id="9" start="3.202176" end="3.622312925170068" text="داد" />
+		<timing id="10" start="4.263061" end="4.445170068027211" text="این" />
+		<timing id="11" start="4.472018" end="5.014784580498866" text="حصیر" />
+		<timing id="12" start="5.169342" end="5.875374149659864" text="رنگ‌های" />
+		<timing id="13" start="5.901567" end="6.5770521541950115" text="زیبایی" />
+		<timing id="14" start="6.618412" end="7.217777777777778" text="داشت" />
+	</timings>
+</xml>

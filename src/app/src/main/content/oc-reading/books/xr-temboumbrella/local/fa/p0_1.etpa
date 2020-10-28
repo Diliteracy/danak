@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چتر خانم گل‌بو">
+		<timing id="0" start="0" end="0.513015873015873" text="چتر"/>
+		<timing id="1" start="0.5333333333333333" end="1.0398185941043083" text="خانم"/>
+		<timing id="2" start="1.0913378684807256" end="1.949750566893424" text="گل‌بو"/>
+	</timings>
+</xml>

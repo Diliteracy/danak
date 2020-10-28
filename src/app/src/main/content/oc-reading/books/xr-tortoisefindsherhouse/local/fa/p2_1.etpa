@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حلزون از او پرسید: «داری دنبال چه چیزی می‌گردی؟»">
+		<timing id="0" start="0" end="0.44843537414965984" text="حلزون" />
+		<timing id="1" start="0.467301" end="0.7626303854875284" text="از" />
+		<timing id="2" start="0.782947" end="0.8830839002267574" text="او" />
+		<timing id="3" start="0.910657" end="1.533968253968254" text="پرسید" />
+		<timing id="4" start="2.201541" end="2.499047619047619" text="داری" />
+		<timing id="5" start="2.514285" end="2.938775510204082" text="دنبال" />
+		<timing id="6" start="2.957641" end="3.1789569160997733" text="چه" />
+		<timing id="7" start="3.192018" end="3.538140589569161" text="چیزی" />
+		<timing id="8" start="3.559183" end="4.524263038548753" text="می‌گردی" />
+	</timings>
+</xml>

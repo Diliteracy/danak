@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="1533111586000">
+    <level id="1">
+        <unit id="1046.OC_AddSubtract_S1" target="OC_AddSubtract_S1" config="oc-addsubtract" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1046" ub_index="1140" awardStar="-1"/>
+        <unit id="1076.OC_AddSubtract_S2" target="OC_AddSubtract_S1" config="oc-addsubtract" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1076" ub_index="1172" awardStar="-1"/>
+        <unit id="1047.OC_MoreAddSubtract_S1" target="OC_MoreAddSubtract_S1" config="oc-moreaddsubtract" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1047" ub_index="1141" awardStar="-1"/>
+        <unit id="1060.OC_MoreAddSubtract_S2a" target="OC_MoreAddSubtract_S2" config="oc-moreaddsubtract" params="event2/start=2a" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1060" ub_index="1155" awardStar="-1"/>
+        <unit id="1061.OC_MoreAddSubtract_S2k" target="OC_MoreAddSubtract_S2" config="oc-moreaddsubtract" params="event2/start=2k" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1061" ub_index="1156" awardStar="-1"/>
+        <unit id="1077.OC_MoreAddSubtract_S3a" target="OC_MoreAddSubtract_S2" config="oc-moreaddsubtract" params="event3/start=3a" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1077" ub_index="1173" awardStar="-1"/>
+    </level>
+</content>

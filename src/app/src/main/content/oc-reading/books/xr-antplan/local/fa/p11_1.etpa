@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="وقتی مورچه‌ها به پیشِ ملکه برمی‌گردند، ملکه خوش‌حال است.">
+		<timing id="0" start="0" end="0.3461224489795918" text="وقتی"/>
+		<timing id="1" start="0.350476" end="0.9621768707482993" text="مورچه‌ها"/>
+		<timing id="2" start="1.1653514739229025" end="1.3249886621315192" text="به"/>
+		<timing id="3" start="1.3365986394557823" end="1.6268480725623582" text="پیش"/>
+		<timing id="4" start="1.64726" end="2.158004535147392" text="ملکه"/>
+		<timing id="5" start="2.202267" end="3.2420861678004536" text="برمیگردند"/>
+		<timing id="6" start="3.470657" end="3.8639455782312924" text="ملکه"/>
+		<timing id="7" start="3.873642" end="4.517006802721088" text="خوش‌حال"/>
+		<timing id="8" start="4.53476" end="5.045986394557823" text="است"/>
+	</timings>
+</xml>

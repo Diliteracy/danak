@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ن - او - ر - اَ - ف - ک - اَ - ن">
+		<timing id="0" start="0" end="0.4905215419501134" text="ن"/>
+		<timing id="1" start="0.729251" end="1.0898866213151928" text="او"/>
+		<timing id="2" start="1.157369" end="1.5709750566893423" text="ر"/>
+		<timing id="3" start="1.713197" end="2.0651247165532878" text="اَ"/>
+		<timing id="4" start="2.14204" end="2.6187755102040815" text="ف"/>
+		<timing id="5" start="2.666666" end="2.9315192743764173" text="ک"/>
+		<timing id="6" start="3.157913" end="3.5388662131519273" text="اَ"/>
+		<timing id="7" start="3.5729705215419503" end="4.165804988662131" text="ن"/>
+	</timings>
+</xml>

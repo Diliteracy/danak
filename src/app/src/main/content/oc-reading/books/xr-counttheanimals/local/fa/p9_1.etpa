@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم نُه ماهی را ببینم. آن‌ها هم دارند در آب شنا می‌کنند.">
+		<timing id="0" start="0" end="0.2416326530612245" text="من"/>
+		<timing id="1" start="0.257231" end="0.9280725623582766" text="می‌توانم"/>
+		<timing id="2" start="1.080453" end="1.406984126984127" text="نه"/>
+		<timing id="3" start="1.417868" end="1.779954648526077" text="ماهی"/>
+		<timing id="4" start="1.791328" end="1.9765986394557824" text="را"/>
+		<timing id="5" start="1.999092" end="2.8132426303854876" text="ببینم"/>
+		<timing id="6" start="3.083174" end="3.4401814058956917" text="آن‌ها"/>
+		<timing id="7" start="3.448068" end="3.7463945578231295" text="هم"/>
+		<timing id="8" start="3.760181" end="4.237641723356009" text="دارند"/>
+		<timing id="9" start="4.408888" end="4.62875283446712" text="در"/>
+		<timing id="10" start="4.686077097505669" end="4.858775510204081" text="آب"/>
+		<timing id="11" start="4.87838" end="5.25641723356009" text="شنا"/>
+		<timing id="12" start="5.317369" end="6.299863945578231" text="می‌کنند"/>
+	</timings>
+</xml>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آمنه حصیرش را خیلی دوست داشت. او روی حصیر‌ش خیلی راحت می‌خوابید. او همیشه خواب‌های خوب می‌دید.">
+		<timing id="0" start="0" end="0.5340589569160997" text="آمنه" />
+		<timing id="1" start="0.654512" end="1.1682539682539683" text="حصیرش" />
+		<timing id="2" start="1.1921995464852608" end="1.3039455782312925" text="را" />
+		<timing id="3" start="1.330068" end="1.8728344671201813" text="خیلی" />
+		<timing id="4" start="1.9287074829931974" end="2.2922448979591836" text="دوست" />
+		<timing id="5" start="2.306757" end="2.806757" text="داشت" />
+		<timing id="6" start="4.183219" end="4.326893424036281" text="او" />
+		<timing id="7" start="4.336326" end="4.605532879818594" text="روی" />
+		<timing id="8" start="4.62077" end="5.230294784580499" text="حصیر‌ش" />
+		<timing id="9" start="5.40517" end="5.7687074829931975" text="خیلی" />
+		<timing id="10" start="5.78975" end="6.407256235827664" text="راحت" />
+		<timing id="11" start="6.421043" end="7.164807256235828" text="می‌خوابید" />
+		<timing id="12" start="7.844642" end="8.01233560090703" text="او" />
+		<timing id="13" start="8.033378" end="8.650884353741496" text="همیشه" />
+		<timing id="14" start="8.741587" end="9.43092970521542" text="خواب‌های" />
+		<timing id="15" start="9.465547" end="9.914195011337869" text="خوب" />
+		<timing id="16" start="9.941768" end="10.750839002267574" text="می‌دید" />
+	</timings>
+</xml>

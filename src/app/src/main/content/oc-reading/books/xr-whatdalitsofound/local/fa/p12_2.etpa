@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها با هم گفتند: « یک بادبادک! متشکریم آقای بهنام.»">
+		<timing id="0" start="0" end="0.5652607709750567" text="بچه‌ها" />
+		<timing id="1" start="0.590657" end="0.6951473922902495" text="با" />
+		<timing id="2" start="0.723305" end="0.857687074829932" text="هم" />
+		<timing id="3" start="0.885986" end="1.3373242630385487" text="گفتند" />
+		<timing id="4" start="1.615238" end="1.943219954648526" text="یک" />
+		<timing id="5" start="1.970068" end="2.9975510204081632" text="بادبادک" />
+		<timing id="6" start="3.143401" end="3.8276643990929706" text="متشکریم" />
+		<timing id="7" start="3.862153" end="4.173061224489796" text="آقای" />
+		<timing id="8" start="4.204097" end="5.1308843537414965" text="بهنام" />
+	</timings>
+</xml>

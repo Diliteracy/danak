@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها می‌خواهند گوجه و لوبیا بخرند.">
+		<timing id="0" start="0" end="0.31564625850340133" text="آن‌ها"/>
+		<timing id="1" start="0.330884" end="0.9454875283446712" text="می‌خواهند"/>
+		<timing id="2" start="1.248072" end="1.745124716553288" text="گوجه"/>
+		<timing id="3" start="1.761088" end="1.9272562358276644" text="و"/>
+		<timing id="4" start="1.954829" end="2.4816326530612245" text="لوبیا"/>
+		<timing id="5" start="2.517913" end="3.334965986394558" text="بخرند"/>
+	</timings>
+</xml>

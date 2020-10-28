@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هوای گرم وارد بالون می‌شود و آن را بلند می‌کند.">
+		<timing id="0" start="0" end="0.46947845804988664" text="هوای" />
+		<timing id="1" start="0.490521" end="0.990521" text="گرم" />
+		<timing id="2" start="1.09424" end="1.5811337868480726" text="وارد" />
+		<timing id="3" start="1.591292" end="2.040453514739229" text="بالون" />
+		<timing id="4" start="2.0411791383219953" end="2.589024943310658" text="می‌شود" />
+		<timing id="5" start="2.707301" end="2.914104308390023" text="و" />
+		<timing id="6" start="2.924711" end="3.1383219954648527" text="آن" />
+		<timing id="7" start="3.140498866213152" end="3.3356916099773244" text="را" />
+		<timing id="8" start="3.34585" end="3.861768707482993" text="بلند" />
+		<timing id="9" start="3.875816" end="4.723809523809524" text="می‌کند" />
+	</timings>
+</xml>

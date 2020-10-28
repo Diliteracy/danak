@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در کلاس، من همه چیز را خیلی خوب انجام می‌دهم.">
+		<timing id="0" start="0" end="0.31564625850340133" text="در" />
+		<timing id="1" start="0.348299" end="0.8613151927437642" text="کلاس" />
+		<timing id="2" start="1.19365" end="1.454875283446712" text="من" />
+		<timing id="3" start="1.489705" end="2.0694784580498866" text="همه" />
+		<timing id="4" start="2.081814" end="2.459863945578231" text="چیز" />
+		<timing id="5" start="2.489614" end="2.726893424036281" text="را" />
+		<timing id="6" start="2.771882" end="3.368344671201814" text="خیلی" />
+		<timing id="7" start="3.386838" end="3.8044444444444445" text="خوب" />
+		<timing id="8" start="3.850158" end="4.425578231292517" text="انجام" />
+		<timing id="9" start="4.446621" end="5.299954648526077" text="می‌دهم" />
+	</timings>
+</xml>

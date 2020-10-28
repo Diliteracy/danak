@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سوزن‌های او کف اتاق افتاده‌اند.">
+		<timing id="0" start="0" end="0.753922902494331" text="سوزن‌های" />
+		<timing id="1" start="0.8163265306122449" end="0.9375056689342404" text="او" />
+		<timing id="2" start="0.949115" end="1.2045351473922903" text="کف" />
+		<timing id="3" start="1.3003174603174603" end="1.647891156462585" text="اتاق" />
+		<timing id="4" start="1.6878" end="2.978684807256236" text="افتاده‌اند" />
+	</timings>
+</xml>

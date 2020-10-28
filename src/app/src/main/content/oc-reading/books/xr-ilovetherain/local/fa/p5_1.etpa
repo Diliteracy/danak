@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من آب می‌نوشم. و با آن بازی می‌کنم.">
+		<timing id="0" start="0" end="0.38893424036281177" text="من"/>
+		<timing id="1" start="0.41941" end="0.7582766439909298" text="آب"/>
+		<timing id="2" start="0.7706122448979592" end="1.5833106575963718" text="می‌نوشم"/>
+		<timing id="3" start="2.154376" end="2.306031746031746" text="و"/>
+		<timing id="4" start="2.319818" end="2.540408163265306" text="با"/>
+		<timing id="5" start="2.556269" end="2.919909297052154" text="آن"/>
+		<timing id="6" start="2.97941" end="3.505487528344671" text="بازی"/>
+		<timing id="7" start="3.514920634920635" end="4.242721088435374" text="می‌کنم"/>
+	</timings>
+</xml>

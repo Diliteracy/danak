@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شیر دارد می‌آید. من می‌توانم جانوران زیادی را ببینم، تو چه‌طور؟">
+		<timing id="0" start="0" end="0.42594104308390024" text="شیر"/>
+		<timing id="1" start="0.450651" end="0.8417233560090703" text="دارد"/>
+		<timing id="2" start="0.877278" end="1.5927437641723357" text="می‌آید"/>
+		<timing id="3" start="2.178321" end="2.411972789115646" text="من"/>
+		<timing id="4" start="2.436481" end="2.991020408163265" text="می‌توانم"/>
+		<timing id="5" start="3.194920634920635" end="3.9415873015873015" text="جانوران"/>
+		<timing id="6" start="3.955374" end="4.454603174603174" text="زیادی"/>
+		<timing id="7" start="4.511927437641724" end="4.698412698412699" text="را"/>
+		<timing id="8" start="4.715827664399093" end="5.282513" text="ببینم"/>
+		<timing id="9" start="5.784671" end="5.9189115646258506" text="تو"/>
+		<timing id="10" start="5.928344" end="6.766439909297052" text="چطور"/>
+	</timings>
+</xml>

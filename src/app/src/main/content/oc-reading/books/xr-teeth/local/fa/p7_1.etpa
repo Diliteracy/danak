@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نگاه کن. دندان‌هایِ شیری من دارند می‌افتند.">
+		<timing id="0" start="0" end="0.39328798185941044" text="نگاه"/>
+		<timing id="1" start="0.403105" end="0.6929705215419502" text="کن"/>
+		<timing id="2" start="0.920816" end="1.641360544217687" text="دندان‌های"/>
+		<timing id="3" start="1.7436734693877551" end="2.083265306122449" text="شیری"/>
+		<timing id="4" start="2.2719274376417236" end="2.590868" text="من"/>
+		<timing id="5" start="2.617823" end="3.12453514739229" text="دارند"/>
+		<timing id="6" start="3.1927437641723357" end="4.234013605442177" text="می‌افتند"/>
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="در شب می‌توانستی شکل بدن او را در زیر پتوی‌اش ببینی.">
+		<timing id="0" start="0" end="0.19519274376417234" text="در"/>
+		<timing id="1" start="0.208253" end="0.5572789115646258" text="شب"/>
+		<timing id="2" start="0.726349" end="1.552108843537415" text="می‌توانستی"/>
+		<timing id="3" start="1.563718" end="2.1812244897959183" text="شکل"/>
+		<timing id="4" start="2.189931" end="2.6630385487528345" text="بدن"/>
+		<timing id="5" start="2.672471" end="2.830657596371882" text="او"/>
+		<timing id="6" start="2.845062" end="3.1129251700680274" text="را"/>
+		<timing id="7" start="3.384308" end="3.5584580498866214" text="در"/>
+		<timing id="8" start="3.570793" end="3.9350566893424035" text="زیر"/>
+		<timing id="9" start="3.964081" end="4.658503401360544" text="پتوی‌اش"/>
+		<timing id="10" start="4.709297" end="5.544489795918367" text="ببینی"/>
+	</timings>
+</xml>

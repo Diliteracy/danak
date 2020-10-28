@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک کیک گم شده است. کجاست؟">
+		<timing id="0" start="0" end="0.3765986394557823" text="یک" />
+		<timing id="1" start="0.411428" end="0.8083446712018141" text="کیک" />
+		<timing id="2" start="0.832687" end="1.0579591836734694" text="گم" />
+		<timing id="3" start="1.086984" end="1.4156916099773242" text="شده" />
+		<timing id="4" start="1.435283" end="1.935283" text="است" />
+		<timing id="5" start="2.298049" end="3.205079365079365" text="کجاست" />
+	</timings>
+</xml>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه گفت: «دانه‌ی جادویی؟» دانا پرسید: «جایزه چیست مادر؟» مادر لبخند زد و گفت: «این یک راز است.»">
+		<timing id="0" start="0" end="0.3896598639455782" text="پونه" />
+		<timing id="1" start="0.435374" end="0.9353739999999999" text="گفت" />
+		<timing id="2" start="1.623219" end="2.153650793650794" text="دانه‌ی" />
+		<timing id="3" start="2.192108" end="3.276190476190476" text="جادویی" />
+		<timing id="4" start="4.313106" end="4.639637188208617" text="دانا" />
+		<timing id="5" start="4.66140589569161" end="5.408072562358277" text="پرسید" />
+		<timing id="6" start="6.307845" end="6.786031746031746" text="جایزه" />
+		<timing id="7" start="6.809251" end="7.192380952380953" text="چیست" />
+		<timing id="8" start="7.221405" end="7.975328798185941" text="مادر" />
+		<timing id="9" start="8.662494" end="9.002086167800453" text="مادر" />
+		<timing id="10" start="9.026031" end="9.651519274376417" text="لبخند" />
+		<timing id="11" start="9.677594" end="9.96063492063492" text="زد" />
+		<timing id="12" start="9.99619" end="10.210975056689342" text="و" />
+		<timing id="13" start="10.231292" end="10.74140589569161" text="گفت" />
+		<timing id="14" start="11.525804" end="11.745668934240364" text="این" />
+		<timing id="15" start="11.768888" end="12.033015873015874" text="یک" />
+		<timing id="16" start="12.152743764172335" end="12.687528344671202" text="راز" />
+		<timing id="17" start="12.731065" end="13.343492063492063" text="است" />
+	</timings>
+</xml>

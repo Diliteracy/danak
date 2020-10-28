@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر پیراهن را روی بند رخت آویزان می‌کند.">
+		<timing id="0" start="0" end="0.5355102040816326" text="مادر" />
+		<timing id="1" start="0.749569" end="1.2654875283446712" text="پیراهن" />
+		<timing id="2" start="1.2894331065759637" end="1.4207709750566893" text="را" />
+		<timing id="3" start="1.438911" end="1.7277097505668935" text="روی" />
+		<timing id="4" start="1.768344" end="2.057142857142857" text="بند" />
+		<timing id="5" start="2.096326" end="2.5244444444444443" text="رخت" />
+		<timing id="6" start="2.655056" end="3.2754648526077097" text="آویزان" />
+		<timing id="7" start="3.2936054421768706" end="4.081632653061225" text="می‌کند" />
+	</timings>
+</xml>

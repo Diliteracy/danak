@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گاو، دندان‌هایِ بزرگ و قوی دارد.">
+		<timing id="0" start="0" end="0.5478458049886621" text="گاو"/>
+		<timing id="1" start="0.677006" end="1.5100226757369615" text="دندان‌های"/>
+		<timing id="2" start="1.6239455782312926" end="2.1151927437641724" text="بزرگ"/>
+		<timing id="3" start="2.1616326530612247" end="2.276281179138322" text="و"/>
+		<timing id="4" start="2.328823" end="2.78421768707483" text="قوی"/>
+		<timing id="5" start="2.7936507936507935" end="3.411156462585034" text="دارد"/>
+	</timings>
+</xml>

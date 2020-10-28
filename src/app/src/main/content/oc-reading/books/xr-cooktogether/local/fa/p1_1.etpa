@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما همیشه همراه مادرمان غذا درست می‌کنیم.">
+		<timing id="0" start="0" end="0.14077097505668934" text="ما"/>
+		<timing id="1" start="0.18430839002267574" end="0.8555102040816327" text="همیشه"/>
+		<timing id="2" start="1.031836" end="1.6036281179138323" text="همراه"/>
+		<timing id="3" start="1.613061" end="2.492517006802721" text="مادرمان"/>
+		<timing id="4" start="2.5970068027210886" end="2.974331065759637" text="غذا"/>
+		<timing id="5" start="2.98779" end="3.403174603174603" text="درست"/>
+		<timing id="6" start="3.422766" end="4.094693877551021" text="می‌کنیم"/>
+	</timings>
+</xml>

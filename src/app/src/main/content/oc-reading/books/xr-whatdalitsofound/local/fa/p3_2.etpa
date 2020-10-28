@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هیچ‌کس او را نمی‌دید. ">
+		<timing id="0" start="0" end="0.523021" text="هیچ‌کس" />
+		<timing id="1" start="0.538412" end="0.6363718820861678" text="او" />
+		<timing id="2" start="0.645804" end="0.7727891156462585" text="را" />
+		<timing id="3" start="0.796009" end="1.8104308390022676" text="نمی‌دید" />
+	</timings>
+</xml>

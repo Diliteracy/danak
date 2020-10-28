@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او بین ساقه‌های ذرت قایم می‌شود. تو می‌توانی او را ببینی؟">
+		<timing id="0" start="0" end="0.12625850340136055" text="او"/>
+		<timing id="1" start="0.138594" end="0.43247165532879817" text="بین"/>
+		<timing id="2" start="0.4796371882086168" end="1.146485260770975" text="ساقه‌های"/>
+		<timing id="3" start="1.2023582766439909" end="1.8009977324263038" text="ذرت"/>
+		<timing id="4" start="2.037551" end="2.4010884353741497" text="قایم"/>
+		<timing id="5" start="2.426485260770975" end="2.9460317460317462" text="می‌شود"/>
+		<timing id="6" start="4.159274" end="4.30077097505669" text="تو"/>
+		<timing id="7" start="4.305850340136055" end="4.912471655328798" text="می‌توانی"/>
+		<timing id="8" start="4.921904" end="5.038730158730159" text="او"/>
+		<timing id="9" start="5.042358" end="5.250612244897959" text="را"/>
+		<timing id="10" start="5.266037" end="6.284625850340136" text="ببینی"/>
+	</timings>
+</xml>

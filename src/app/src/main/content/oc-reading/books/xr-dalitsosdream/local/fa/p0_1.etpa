@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خوابِ دانا">
+		<timing id="0" start="0" end="0.6458049886621315" text="خواب"/>
+		<timing id="1" start="0.663815" end="1.4868027210884354" text="دانا"/>
+	</timings>
+</xml>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گاهی سارا به‌تنهایی شنا می‌کند.">
+		<timing id="0" start="0" end="0.19374149659863946" text="گاهی"/>
+		<timing id="1" start="0.37804988662131517" end="0.7140136054421768" text="سارا"/>
+		<timing id="2" start="0.7568253968253968" end="1.3489342403628117" text="به‌تنهایی"/>
+		<timing id="3" start="1.413514739229025" end="1.7777777777777777" text="شنا"/>
+		<timing id="4" start="1.8488888888888888" end="2.4286621315192742" text="می‌کند"/>
+	</timings>
+</xml>

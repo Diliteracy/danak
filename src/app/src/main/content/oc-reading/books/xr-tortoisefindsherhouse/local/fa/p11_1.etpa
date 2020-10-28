@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت گریه کرد و از ترس خودش را در لاک‌اش جمع کرد.">
+		<timing id="0" start="0" end="0.5696145124716553" text="لاک‌پشت" />
+		<timing id="1" start="0.605895" end="1.0129705215419502" text="گریه" />
+		<timing id="2" start="1.02603" end="1.3373242630385487" text="کرد" />
+		<timing id="3" start="1.445442" end="1.6449886621315193" text="و" />
+		<timing id="4" start="1.65556" end="1.7922902494331066" text="از" />
+		<timing id="5" start="1.809563" end="2.078185941043084" text="ترس" />
+		<timing id="6" start="2.092698" end="2.470748299319728" text="خودش" />
+		<timing id="7" start="2.482358" end="2.615873015873016" text="را" />
+		<timing id="8" start="2.627482" end="2.779138321995465" text="در" />
+		<timing id="9" start="2.795102" end="3.295102" text="لاک‌اش" />
+		<timing id="10" start="3.313197" end="3.7463945578231295" text="جمع" />
+		<timing id="11" start="3.794285" end="4.294285" text="کرد" />
+	</timings>
+</xml>

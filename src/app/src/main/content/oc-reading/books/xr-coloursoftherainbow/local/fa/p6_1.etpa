@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="توت‌ها آبی تیره هستند.">
+		<timing id="0" start="0" end="0.6682993197278911" text="توت‌ها"/>
+		<timing id="1" start="0.978866" end="1.5216326530612245" text="آبی"/>
+		<timing id="2" start="1.531899" end="1.9874829931972788" text="تیره"/>
+		<timing id="3" start="2.001995464852608" end="2.6586848072562357" text="هستند"/>
+	</timings>
+</xml>

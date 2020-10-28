@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا چیزی نمی‌گوید. او فقط به مادر نگاه می‌کند. او منتظر است که مادر بگوید تنبیه‌اش چیست.">
+		<timing id="0" start="0" end="0.36934240362811793" text="دانا" />
+		<timing id="1" start="0.393287" end="0.7103854875283446" text="چیزی" />
+		<timing id="2" start="0.719818" end="1.41859410430839" text="نمی‌گوید" />
+		<timing id="3" start="1.807528" end="1.8996825396825396" text="او" />
+		<timing id="4" start="1.918903" end="2.385124716553288" text="فقط" />
+		<timing id="5" start="2.436643" end="2.5853968253968254" text="به" />
+		<timing id="6" start="2.597732" end="3.0142403628117913" text="مادر" />
+		<timing id="7" start="3.04399" end="3.432199546485261" text="نگاه" />
+		<timing id="8" start="3.463401" end="4.046802721088436" text="می‌کند" />
+		<timing id="9" start="4.945124" end="5.112018140589569" text="او" />
+		<timing id="10" start="5.136689" end="5.544489795918367" text="منتظر" />
+		<timing id="11" start="5.577142" end="5.822403628117914" text="است" />
+		<timing id="12" start="6.000181" end="6.098866213151927" text="که" />
+		<timing id="13" start="6.111927" end="6.4747392290249435" text="مادر" />
+		<timing id="14" start="6.49941" end="6.907936507936508" text="بگوید" />
+		<timing id="15" start="6.93043" end="7.623401360544218" text="تنبیه‌اش" />
+		<timing id="16" start="7.652426" end="8.245986394557823" text="چیست" />
+	</timings>
+</xml>

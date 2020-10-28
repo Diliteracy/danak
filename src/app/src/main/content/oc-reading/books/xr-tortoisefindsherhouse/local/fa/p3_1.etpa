@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حلزون که روی لاک‌پشت می‌لغزید، گفت: «نه، من خانه‌ی تو را ندیده‌ام اما به تو کمک می‌کنم که آن را پیدا کنی.»">
+		<timing id="0" start="0" end="0.523021" text="حلزون" />
+		<timing id="1" start="0.759727" end="0.8671201814058956" text="که" />
+		<timing id="2" start="0.8751020408163265" end="1.1123809523809525" text="روی" />
+		<timing id="3" start="1.12907" end="1.745124716553288" text="لاک‌پشت" />
+		<timing id="4" start="1.765453" end="2.4482539682539683" text="می‌لغزید" />
+		<timing id="5" start="2.472396" end="2.972396" text="گفت" />
+		<timing id="6" start="3.4917" end="4.053333333333334" text="نه" />
+		<timing id="7" start="4.477823" end="4.6926077097505665" text="من" />
+		<timing id="8" start="4.727437" end="5.101133786848073" text="خانه‌ی" />
+		<timing id="9" start="5.127981" end="5.2680272108843536" text="تو" />
+		<timing id="10" start="5.283265" end="5.4262131519274375" text="را" />
+		<timing id="11" start="5.449433" end="6.096689342403628" text="ندیده‌ام" />
+		<timing id="12" start="6.495782" end="6.779501133786848" text="اما" />
+		<timing id="13" start="6.809977" end="6.912290249433107" text="به" />
+		<timing id="14" start="6.934784" end="7.067573696145125" text="تو" />
+		<timing id="15" start="7.105306" end="7.486258503401361" text="کمک" />
+		<timing id="16" start="7.529795" end="7.975328798185941" text="می‌کنم" />
+		<timing id="17" start="7.989115646258504" end="8.143673469387755" text="که" />
+		<timing id="18" start="8.160361" end="8.365714285714287" text="آن" />
+		<timing id="19" start="8.394013" end="8.532607709750566" text="را" />
+		<timing id="20" start="8.557608" end="8.942585034013605" text="پیدا" />
+		<timing id="21" start="8.962902" end="9.53251700680272" text="کنی" />
+	</timings>
+</xml>

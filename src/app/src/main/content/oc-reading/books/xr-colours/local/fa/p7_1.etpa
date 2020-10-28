@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خانم گل‌بو رنگ آبی را دوست دارد.او یک چتر آبی دارد.">
+		<timing id="0" start="0" end="0.523021" text="خانم"/>
+		<timing id="1" start="0.537412" end="1.2328344671201814" text="گل‌بو"/>
+		<timing id="2" start="1.330793" end="1.830793" text="رنگ"/>
+		<timing id="3" start="1.847437" end="2.268299319727891" text="آبی"/>
+		<timing id="4" start="2.2820861678004536" end="2.466394557823129" text="را"/>
+		<timing id="5" start="2.494693" end="2.8611337868480726" text="دوست"/>
+		<timing id="6" start="2.872018" end="3.372018" text="دارد"/>
+		<timing id="7" start="3.754376" end="3.9183673469387754" text="او"/>
+		<timing id="8" start="3.9234467120181407" end="4.184671201814059" text="یک"/>
+		<timing id="9" start="4.200634" end="4.750657596371882" text="چتر"/>
+		<timing id="10" start="4.759365" end="5.155555555555556" text="آبی"/>
+		<timing id="11" start="5.167165" end="5.91092970521542" text="دارد"/>
+	</timings>
+</xml>

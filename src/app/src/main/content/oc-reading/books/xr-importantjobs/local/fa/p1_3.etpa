@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او نمی‌داند وقتی مدرسه‌اش را تمام کرد، چه‌کار کند.">
+		<timing id="0" start="0" end="0.18140589569160998" text="او" />
+		<timing id="1" start="0.200272" end="0.8925170068027211" text="نمی‌داند" />
+		<timing id="2" start="0.918639" end="1.2691156462585034" text="وقتی" />
+		<timing id="3" start="1.289433" end="2.030294784580499" text="مدرسه‌اش" />
+		<timing id="4" start="2.041904" end="2.159455782312925" text="را" />
+		<timing id="5" start="2.181224" end="2.5607256235827665" text="تمام" />
+		<timing id="6" start="2.590476" end="3.090476" text="کرد" />
+		<timing id="7" start="3.14848" end="3.6208616780045353" text="چه‌کار" />
+		<timing id="8" start="3.678185" end="4.330521541950113" text="کند" />
+	</timings>
+</xml>

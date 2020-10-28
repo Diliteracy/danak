@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بعضی از دوستان‌ام بزرگ‌تر از من هستند.">
+		<timing id="0" start="0.010158730158730159" end="0.2909750566893424" text="بعضی"/>
+		<timing id="1" start="0.4658503401360544" end="0.5362358276643991" text="از"/>
+		<timing id="2" start="0.6254875283446713" end="1.1334240362811792" text="دوستان‌ام"/>
+		<timing id="3" start="1.522358276643991" end="2.2965986394557825" text="بزرگ‌تر"/>
+		<timing id="4" start="2.353922902494331" end="2.480907029478458" text="از"/>
+		<timing id="5" start="2.5476643990929704" end="2.6877097505668934" text="من"/>
+		<timing id="6" start="2.8110657596371884" end="3.613605442176871" text="هستند"/>
+	</timings>
+</xml>

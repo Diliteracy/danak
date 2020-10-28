@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌بیند چیزی از کیف دانا بیرون زده است. آن یک پارچه‌ی سفید است.">
+		<timing id="0" start="0" end="0.44770975056689344" text="خورشید" />
+		<timing id="1" start="0.473299" end="0.9890249433106576" text="می‌بیند" />
+		<timing id="2" start="1.18712" end="1.4461678004535148" text="چیزی" />
+		<timing id="3" start="1.5085714285714287" end="1.7059410430839002" text="از" />
+		<timing id="4" start="1.7160997732426304" end="1.9170975056689343" text="کیف" />
+		<timing id="5" start="2.055691609977324" end="2.432335" text="دانا" />
+		<timing id="6" start="2.469297052154195" end="2.7987301587301587" text="بیرون" />
+		<timing id="7" start="2.84308" end="3.0737414965986396" text="زده" />
+		<timing id="8" start="3.1100226757369613" end="3.592607" text="است" />
+		<timing id="9" start="4.354467" end="4.486530612244898" text="آن" />
+		<timing id="10" start="4.507573" end="4.8152380952380955" text="یک" />
+		<timing id="11" start="4.879818" end="5.363083900226758" text="پارچه‌ی" />
+		<timing id="12" start="5.40734693877551" end="5.9196371882086165" text="سفید" />
+		<timing id="13" start="5.931972" end="6.496507936507936" text="است" />
+	</timings>
+</xml>

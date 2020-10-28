@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="قصه‌ی دیگر درباره‌ی یک موشِ کوچک است.">
+		<timing id="0" start="0" end="0.40852607709750566" text="قصه‌ی"/>
+		<timing id="1" start="0.4295691609977324" end="0.939002" text="دیگر"/>
+		<timing id="2" start="1.198004" end="1.944671201814059" text="درباره‌ی"/>
+		<timing id="3" start="1.944671201814059" end="2.1928344671201816" text="یک"/>
+		<timing id="4" start="2.313287" end="2.729795918367347" text="موش"/>
+		<timing id="5" start="2.758892" end="3.2769160997732425" text="کوچک"/>
+		<timing id="6" start="3.3502040816326533" end="3.794001" text="است"/>
+	</timings>
+</xml>

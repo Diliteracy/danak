@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها سارا را دیدند.">
+		<timing id="0" start="0" end="0.31492063492063493" text="آن‌ها" />
+		<timing id="1" start="0.374421768707483" end="0.785124716553288" text="سارا" />
+		<timing id="2" start="0.816326" end="0.9585487528344672" text="را" />
+		<timing id="3" start="0.989024" end="1.7277097505668935" text="دیدند" />
+	</timings>
+</xml>

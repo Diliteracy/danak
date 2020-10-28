@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا آمنه احساس آرامش می‌کرد. او می‌توانست ردپاها را دنبال کند. پرنده‌ی کوچک به او گفت: «خدانگهدار!» و پرواز کرد.">
+		<timing id="0" start="0" end="0.36643990929705217" text="حالا" />
+		<timing id="1" start="0.383854" end="0.8482539682539683" text="آمنه" />
+		<timing id="2" start="0.862602" end="1.4621315192743765" text="احساس" />
+		<timing id="3" start="1.533242" end="2.2066213151927436" text="آرامش" />
+		<timing id="4" start="2.229188" end="2.729188" text="می‌کرد" />
+		<timing id="5" start="3.780498" end="3.90530612244898" text="او" />
+		<timing id="6" start="3.924172" end="4.642539682539683" text="می‌توانست" />
+		<timing id="7" start="4.842086" end="5.570612244897959" text="ردپاها" />
+		<timing id="8" start="5.581496" end="5.73750566893424" text="را" />
+		<timing id="9" start="5.749841" end="6.33469387755102" text="دنبال" />
+		<timing id="10" start="6.355011" end="6.855011" text="کند" />
+		<timing id="11" start="7.324444" end="7.829478458049887" text="پرنده‌ی" />
+		<timing id="12" start="7.856326" end="8.273560090702947" text="کوچک" />
+		<timing id="13" start="8.289879" end="8.39764172335601" text="به" />
+		<timing id="14" start="8.408526" end="8.54421768707483" text="او" />
+		<timing id="15" start="8.55365" end="9.05365" text="گفت" />
+		<timing id="16" start="9.303219" end="10.748662131519275" text="خدانگهدار" />
+		<timing id="17" start="11.878458" end="12.04607709750567" text="و" />
+		<timing id="18" start="12.068571" end="12.74485260770975" text="پرواز" />
+		<timing id="19" start="12.768072" end="13.290521541950113" text="کرد" />
+	</timings>
+</xml>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در همین هنگام، نوید، برادر نغمه، دنبال او می‌گشت. او صدا می‌زد: نغمه! نغمه! او ردپاهای بزرگی را روی زمین دید. نه!">
+		<timing id="0" start="0" end="0.24961451247165534" text="در" />
+		<timing id="1" start="0.27356" end="0.6828117913832199" text="همین" />
+		<timing id="2" start="0.695873" end="1.438185941043084" text="هنگام" />
+		<timing id="3" start="1.650793" end="2.3198185941043086" text="نوید" />
+		<timing id="4" start="2.519365" end="3.1833106575963717" text="برادر" />
+		<timing id="5" start="3.203628" end="3.749297052154195" text="نغمه" />
+		<timing id="6" start="3.977868" end="4.592471655328798" text="دنبال" />
+		<timing id="7" start="4.611337" end="4.7746031746031745" text="او" />
+		<timing id="8" start="4.786938" end="5.488616780045351" text="می‌گشت" />
+		<timing id="9" start="6.171428" end="6.272290249433107" text="او" />
+		<timing id="10" start="6.294784" end="6.671383219954649" text="صدا" />
+		<timing id="11" start="6.704761" end="7.246802721088436" text="می‌زد" />
+		<timing id="12" start="7.518911" end="8.251065759637187" text="نغمه" />
+		<timing id="13" start="8.412154" end="9.234285714285715" text="نغمه" />
+		<timing id="14" start="10.139138" end="10.268299319727891" text="او" />
+		<timing id="15" start="10.286439" end="11.27546485260771" text="ردپاهای" />
+		<timing id="16" start="11.310294" end="11.744943310657597" text="بزرگی" />
+		<timing id="17" start="11.761632" end="11.921269841269842" text="را" />
+		<timing id="18" start="11.932154" end="12.13750566893424" text="روی" />
+		<timing id="19" start="12.158548" end="12.658548" text="زمین" />
+		<timing id="20" start="12.682448" end="13.182448" text="دید" />
+		<timing id="21" start="13.664943" end="14.786031746031746" text="نه" />
+	</timings>
+</xml>

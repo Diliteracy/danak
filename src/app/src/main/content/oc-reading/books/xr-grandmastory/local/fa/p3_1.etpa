@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نغمه صدای زیبایی داشت. او زمانی که کار می‌کرد آواز می‌خواند. حتی پرنده‌ها دوست داشتند صدای‌اش را بشنوند.">
+		<timing id="0" start="0" end="0.6298412698412699" text="نغمه" />
+		<timing id="1" start="0.833741" end="1.42875283446712" text="صدای" />
+		<timing id="2" start="1.445442" end="2.1043083900226756" text="زیبایی" />
+		<timing id="3" start="2.11882" end="2.639092970521542" text="داشت" />
+		<timing id="4" start="3.221768" end="3.3356916099773244" text="او" />
+		<timing id="5" start="3.351655" end="3.871201814058957" text="زمانی" />
+		<timing id="6" start="3.894421" end="4.0620408163265305" text="که" />
+		<timing id="7" start="4.081632" end="4.444444444444445" text="کار" />
+		<timing id="8" start="4.471292" end="5.119274376417233" text="می‌کرد" />
+		<timing id="9" start="5.183854" end="5.838367346938775" text="آواز" />
+		<timing id="10" start="5.849251700680272" end="6.510294784580499" text="می‌خواند" />
+		<timing id="11" start="6.981224" end="7.522539682539683" text="حتی" />
+		<timing id="12" start="7.560997" end="8.476009070294785" text="پرنده‌ها" />
+		<timing id="13" start="8.659591" end="9.087709750566894" text="دوست" />
+		<timing id="14" start="9.113106" end="9.670385487528344" text="داشتند" />
+		<timing id="15" start="9.769795" end="10.406893424036282" text="صدای‌اش" />
+		<timing id="16" start="10.447528" end="10.699319727891156" text="را" />
+		<timing id="17" start="10.710929" end="11.657142857142857" text="بشنوند" />
+	</timings>
+</xml>

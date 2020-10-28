@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او هیچ حرفی نمی‌زند. حتی زمانی که یک مورچه پای او را گاز می‌گیرد.">
+		<timing id="0" start="0" end="0.10884353741496598" text="او"/>
+		<timing id="1" start="0.12263" end="0.3236281179138322" text="هیچ"/>
+		<timing id="2" start="0.342494" end="0.8337414965986395" text="حرفی"/>
+		<timing id="3" start="0.85551" end="1.6058049886621315" text="نمی‌زند"/>
+		<timing id="4" start="2.091972" end="2.443174603174603" text="حتی"/>
+		<timing id="5" start="2.4961451247165534" end="2.995374149659864" text="زمانی"/>
+		<timing id="6" start="3.013514" end="3.0940589569160997" text="که"/>
+		<timing id="7" start="3.247165532879819" end="3.503310657596372" text="یک"/>
+		<timing id="8" start="3.5170975056689344" end="4.111383219954648" text="مورچه"/>
+		<timing id="9" start="4.277551020408163" end="4.587392290249433" text="پای"/>
+		<timing id="10" start="4.60263" end="4.74702947845805" text="او"/>
+		<timing id="11" start="4.754285" end="4.948027210884354" text="را"/>
+		<timing id="12" start="4.970521" end="5.326077097505669" text="گاز"/>
+		<timing id="13" start="5.361632" end="6.191746031746032" text="می‌گیرد"/>
+	</timings>
+</xml>

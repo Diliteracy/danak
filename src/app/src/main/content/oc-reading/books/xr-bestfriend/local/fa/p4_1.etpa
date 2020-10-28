@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بعضی از دوستانِ من، دم دارند.">
+		<timing id="0" start="0.0029024943310657597" end="0.32145124716553286" text="بعضی"/>
+		<timing id="1" start="0.3707936507936508" end="0.5224489795918368" text="از"/>
+		<timing id="2" start="0.64" end="1.0601360544217686" text="دوستان"/>
+		<timing id="3" start="1.1791383219954648" end="1.4302040816326531" text="من"/>
+		<timing id="4" start="1.7741496598639457" end="2.0484353741496597" text="دم"/>
+		<timing id="5" start="2.132607709750567" end="2.939501133786848" text="دارند"/>
+	</timings>
+</xml>

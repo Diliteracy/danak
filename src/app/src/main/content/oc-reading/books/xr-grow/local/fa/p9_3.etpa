@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا گفت: «من برای گیاه خود یک حصار درست کردم، مادر!»">
+		<timing id="0" start="0" end="0.5086621315192744" text="دانا" />
+		<timing id="1" start="0.533776" end="1.033776" text="گفت" />
+		<timing id="2" start="1.701587" end="1.9657142857142857" text="من" />
+		<timing id="3" start="1.982403" end="2.3466666666666667" text="برای" />
+		<timing id="4" start="2.376417" end="2.6565079365079365" text="گیاه" />
+		<timing id="5" start="2.720362" end="3.220362" text="خود" />
+		<timing id="6" start="3.273287" end="3.60562358276644" text="یک" />
+		<timing id="7" start="3.647709" end="4.133877551020408" text="حصار" />
+		<timing id="8" start="4.158547" end="4.523537414965986" text="درست" />
+		<timing id="9" start="4.542782" end="4.983582766439909" text="کردم" />
+		<timing id="10" start="5.01043" end="5.847800453514739" text="مادر" />
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدربزرگ نگران بود. این تردستی‌ها ممکن بود مادربزرگ را به دردسر بیندازد.">
+		<timing id="0" start="0" end="0.6436281179138322" text="پدربزرگ" />
+		<timing id="1" start="0.661043" end="1.2654875283446712" text="نگران" />
+		<timing id="2" start="1.296689" end="1.796689" text="بود" />
+		<timing id="3" start="2.190657" end="2.3103854875283445" text="این" />
+		<timing id="4" start="2.325623" end="3.0940589569160997" text="تردستی‌ها" />
+		<timing id="5" start="3.115102" end="3.5570068027210886" text="ممکن" />
+		<timing id="6" start="3.572266" end="3.7652607709750567" text="بود" />
+		<timing id="7" start="3.777596" end="4.429931972789116" text="مادربزرگ" />
+		<timing id="8" start="4.440816" end="4.590294784580498" text="را" />
+		<timing id="9" start="4.608435" end="4.741950113378685" text="به" />
+		<timing id="10" start="4.751383" end="5.433469387755102" text="دردسر" />
+		<timing id="11" start="5.448707" end="6.442086167800453" text="بیندازد" />
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم هفت گورخر را ببینم. آن‌ها به سوی آب می‌دوند.">
+		<timing id="0" start="0" end="0.3548299319727891" text="من"/>
+		<timing id="1" start="0.374471" end="1.0840816326530611" text="می‌توانم"/>
+		<timing id="2" start="1.211065" end="1.672562358276644" text="هفت"/>
+		<timing id="3" start="1.712471" end="2.2733786848072564" text="گورخر"/>
+		<timing id="4" start="2.285905" end="2.427936507936508" text="را"/>
+		<timing id="5" start="2.441784" end="3.1230839002267574" text="ببینم"/>
+		<timing id="6" start="3.562811" end="4.001814058956916" text="آن‌ها"/>
+		<timing id="7" start="4.030839" end="4.112108843537415" text="به"/>
+		<timing id="8" start="4.1578231292517005" end="4.584489795918367" text="سوی"/>
+		<timing id="9" start="4.597969" end="4.949478458049887" text="آب"/>
+		<timing id="10" start="4.979229" end="6.0292063492063495" text="می‌دوند"/>
+	</timings>
+</xml>

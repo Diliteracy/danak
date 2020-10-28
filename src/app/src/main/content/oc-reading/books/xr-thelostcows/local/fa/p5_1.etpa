@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اما الان آن‌ها نمی‌توانند گاوها را پیدا کنند.">
+		<timing id="0" start="0" end="0.23002267573696145" text="اما"/>
+		<timing id="1" start="0.2764625850340136" end="0.7836734693877551" text="الان"/>
+		<timing id="2" start="0.9629024943310658" end="1.2821768707482992" text="آن‌ها"/>
+		<timing id="3" start="1.306736" end="2.218231292517007" text="نمی‌توانند"/>
+		<timing id="4" start="2.272653" end="2.622403628117914" text="گاوها"/>
+		<timing id="5" start="2.701496598639456" end="2.8248526077097504" text="را"/>
+		<timing id="6" start="2.835535" end="3.1854875283446713" text="پیدا"/>
+		<timing id="7" start="3.2239455782312927" end="3.8537868480725623" text="کنند"/>
+	</timings>
+</xml>

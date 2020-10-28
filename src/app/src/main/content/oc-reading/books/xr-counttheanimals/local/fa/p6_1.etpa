@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم شش گراز را ببینم. چهارتا از آن‌ها بچه هستند.">
+		<timing id="0" start="0" end="0.3178231292517007" text="من"/>
+		<timing id="1" start="0.329949" end="1.0478004535147392" text="می‌توانم"/>
+		<timing id="2" start="1.151564" end="1.5165532879818595" text="شش"/>
+		<timing id="3" start="1.533242" end="1.986031746031746" text="گراز"/>
+		<timing id="4" start="2.00562358276644" end="2.1681632653061222" text="را"/>
+		<timing id="5" start="2.191383" end="2.711655328798186" text="ببینم"/>
+		<timing id="6" start="3.358911" end="3.8668480725623584" text="چهارتا"/>
+		<timing id="7" start="3.872653" end="4.0678458049886626" text="از"/>
+		<timing id="8" start="4.074669" end="4.574669" text="آن‌ها"/>
+		<timing id="9" start="4.652698" end="5.066303854875283" text="بچه"/>
+		<timing id="10" start="5.184580498866213" end="6.020498866213152" text="هستند"/>
+	</timings>
+</xml>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی دیگر مانند من در دنیا وجود دارد؟">
+		<timing id="0" start="0" end="0.3729705215419501" text="یکی"/>
+		<timing id="1" start="0.384031" end="0.8424489795918367" text="دیگر"/>
+		<timing id="2" start="0.864217" end="1.3714285714285714" text="مانند"/>
+		<timing id="3" start="1.4998639455782312" end="1.8946031746031746" text="من"/>
+		<timing id="4" start="1.90496" end="2.1485714285714286" text="در"/>
+		<timing id="5" start="2.2240362811791385" end="2.6514285714285712" text="دنیا"/>
+		<timing id="6" start="2.680912" end="3.159365079365079" text="وجود"/>
+		<timing id="7" start="3.209433" end="4.027936507936508" text="دارد"/>
+	</timings>
+</xml>

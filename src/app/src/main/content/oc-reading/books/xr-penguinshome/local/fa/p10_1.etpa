@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پنگوئن‌ها در خانه‌ی جدیدشان خوش‌حال بودند. این خانه امن و محکم بود.">
+		<timing id="0" start="0" end="0.6545124716553288" text="پنگوئن‌ها" />
+		<timing id="1" start="0.899773" end="1.0594104308390022" text="در" />
+		<timing id="2" start="1.094965" end="1.5187301587301587" text="خانه‌ی" />
+		<timing id="3" start="1.556621" end="2.3045804988662133" text="جدیدشان" />
+		<timing id="4" start="2.433741" end="3.1346938775510202" text="خوش‌حال" />
+		<timing id="5" start="3.1717" end="3.7188208616780045" text="بودند" />
+		<timing id="6" start="4.17814" end="4.290612244897959" text="این" />
+		<timing id="7" start="4.321088" end="4.83265306122449" text="خانه" />
+		<timing id="8" start="5.001723" end="5.315192743764173" text="امن" />
+		<timing id="9" start="5.334058" end="5.555374149659864" text="و" />
+		<timing id="10" start="5.581496" end="6.103219954648526" text="محکم" />
+		<timing id="11" start="6.147482" end="6.680816326530612" text="بود" />
+	</timings>
+</xml>

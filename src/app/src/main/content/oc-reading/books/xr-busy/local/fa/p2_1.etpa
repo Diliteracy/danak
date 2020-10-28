@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید و شاهو به مدرسه می‌روند. آن‌ها زود به خانه برمی‌گردند.">
+		<timing id="0" start="0" end="0.6385487528344671" text="خورشید"/>
+		<timing id="1" start="0.658913" end="0.8141496598639456" text="و"/>
+		<timing id="2" start="0.840272" end="1.6224943310657596" text="شاهو"/>
+		<timing id="3" start="1.668934" end="1.82421768707483" text="به"/>
+		<timing id="4" start="1.841977" end="2.4605895691609976" text="مدرسه"/>
+		<timing id="5" start="2.491791" end="3.2406349206349208" text="می‌روند"/>
+		<timing id="6" start="3.718095" end="4.108480725623583" text="آن‌ها"/>
+		<timing id="7" start="4.121498" end="4.562721088435374" text="زود"/>
+		<timing id="8" start="4.589647" end="4.686077097505669" text="به"/>
+		<timing id="9" start="4.739773242630386" end="5.090249433106576" text="خانه"/>
+		<timing id="10" start="5.105699" end="6.243265306122449" text="برمی‌گردند"/>
+	</timings>
+</xml>

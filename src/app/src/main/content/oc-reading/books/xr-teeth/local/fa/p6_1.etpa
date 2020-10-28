@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شیر دندان‌هایِ بزرگ و تیزی دارد.">
+		<timing id="0" start="0" end="0.48108843537414964" text="شیر"/>
+		<timing id="1" start="0.722721" end="1.5121995464852607" text="دندان‌های"/>
+		<timing id="2" start="1.5840362811791384" end="2.247256235827664" text="بزرگ"/>
+		<timing id="3" start="2.2603174603174603" end="2.4105215419501134" text="و"/>
+		<timing id="4" start="2.4584126984126984" end="2.930295" text="تیزی"/>
+		<timing id="5" start="2.9569160997732427" end="3.5519274376417234" text="دارد"/>
+	</timings>
+</xml>

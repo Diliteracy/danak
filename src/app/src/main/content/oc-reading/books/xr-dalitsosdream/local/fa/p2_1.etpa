@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن شب، خواب دید که او می‌تواند ماشین اسباب‌بازی‌اش را درست کند. این کار خیلی راحت بود.">
+		<timing id="0" start="0" end="0.16979591836734695" text="آن"/>
+		<timing id="1" start="0.23147392290249433" end="0.6320181405895692" text="شب"/>
+		<timing id="2" start="0.835192" end="1.273469387755102" text="خواب"/>
+		<timing id="3" start="1.310121" end="1.6442630385487529" text="دید"/>
+		<timing id="4" start="1.826394" end="1.9570068027210885" text="که"/>
+		<timing id="5" start="1.965714" end="2.179047619047619" text="او"/>
+		<timing id="6" start="2.191389" end="2.992471655328798" text="می‌تواند"/>
+		<timing id="7" start="3.146303" end="3.808798185941043" text="ماشین"/>
+		<timing id="8" start="3.8936961451247165" end="5.147573696145125" text="اسباب‌بازی‌اش"/>
+		<timing id="9" start="5.16506" end="5.577868480725623" text="را"/>
+		<timing id="10" start="5.689614" end="6.154013605442177" text="درست"/>
+		<timing id="11" start="6.167975" end="6.698231292517007" text="کند"/>
+		<timing id="12" start="7.344036" end="7.499319727891156" text="این"/>
+		<timing id="13" start="7.542131" end="7.823673469387755" text="کار"/>
+		<timing id="14" start="7.964444" end="8.451337868480726" text="خیلی"/>
+		<timing id="15" start="8.459622" end="9.013696145124717" text="راحت"/>
+		<timing id="16" start="9.018775510204081" end="9.541995" text="بود"/>
+	</timings>
+</xml>

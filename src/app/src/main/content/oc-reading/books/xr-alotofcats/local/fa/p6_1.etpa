@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک روز تلاش کردم دلیر را بیاورم تا کنار گربه‌ها بنشیند.">
+		<timing id="0" start="0" end="0.23219954648526078" text="یک" />
+		<timing id="1" start="0.247437" end="0.4448072562358277" text="روز" />
+		<timing id="2" start="0.478109" end="0.839546485260771" text="تلاش" />
+		<timing id="3" start="0.8504308390022676" end="1.368571" text="کردم" />
+		<timing id="4" start="1.5738775510204082" end="1.999092970521542" text="دلیر" />
+		<timing id="5" start="2.009977" end="2.1979138321995464" text="را" />
+		<timing id="6" start="2.237121" end="3.0164172335600905" text="بیاورم" />
+		<timing id="7" start="3.0875283446712016" end="3.2319274376417235" text="تا" />
+		<timing id="8" start="3.247891" end="3.70140589569161" text="کنار" />
+		<timing id="9" start="3.725351" end="4.27827664399093" text="گربه‌ها" />
+		<timing id="10" start="4.30312" end="5.2542403628117915" text="بنشیند" />
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دندانِ پونه لق شده است. پونه به مادربزرگ می‌گوید: «ببین مادربزرگ! دندانِ من لق شده است».">
+		<timing id="0" start="0" end="0.4941496598639456" text="دندان" />
+		<timing id="1" start="0.5601814058956917" end="0.8489795918367347" text="پونه" />
+		<timing id="2" start="0.863492" end="1.1305215419501133" text="لق" />
+		<timing id="3" start="1.14068" end="1.5085714285714287" text="شده" />
+		<timing id="4" start="1.522358" end="2.022358" text="است" />
+		<timing id="5" start="2.889336" end="3.139047619047619" text="پونه" />
+		<timing id="6" start="3.147755" end="3.2565986394557824" text="به" />
+		<timing id="7" start="3.266031" end="3.973514739229025" text="مادربزرگ" />
+		<timing id="8" start="3.9988" end="4.5895691609977325" text="می‌گوید" />
+		<timing id="9" start="5.277460317460317" end="5.630113378684808" text="ببین" />
+		<timing id="10" start="5.65825" end="6.524081632653061" text="مادربزرگ" />
+		<timing id="11" start="6.787482" end="7.180045351473923" text="دندان" />
+		<timing id="12" start="7.211972789115646" end="7.39265306122449" text="من" />
+		<timing id="13" start="7.409342" end="7.7082993197278915" text="لق" />
+		<timing id="14" start="7.7772335600907025" end="8.07328798185941" text="شده" />
+		<timing id="15" start="8.091428" end="8.62548752834467" text="است" />
+	</timings>
+</xml>

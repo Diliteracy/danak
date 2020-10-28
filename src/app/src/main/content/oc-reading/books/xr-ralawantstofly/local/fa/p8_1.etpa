@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بعد از آن رویا یک آرزو می‌کند.">
+		<timing id="0" start="0" end="0.20970521541950113" text="بعد" />
+		<timing id="1" start="0.217256" end="0.35192743764172335" text="از" />
+		<timing id="2" start="0.37369614512471655" end="0.4818140589569161" text="آن" />
+		<timing id="3" start="0.490521" end="0.8838095238095238" text="رویا" />
+		<timing id="4" start="0.895419" end="1.1987301587301586" text="یک" />
+		<timing id="5" start="1.227029" end="1.7030385487528346" text="آرزو" />
+		<timing id="6" start="1.7197278911564626" end="2.4286621315192742" text="می‌کند" />
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چوب بازیِ من زیر تخت نیست.">
+		<timing id="0" start="0" end="0.301859410430839" text="چوب" />
+		<timing id="1" start="0.328665" end="0.7560997732426303" text="بازی" />
+		<timing id="2" start="0.782947" end="1.1261678004535147" text="من" />
+		<timing id="3" start="1.315555" end="1.6819954648526076" text="زیر" />
+		<timing id="4" start="1.701587" end="2.1645351473922902" text="تخت" />
+		<timing id="5" start="2.176508" end="2.8458956916099774" text="نیست" />
+	</timings>
+</xml>

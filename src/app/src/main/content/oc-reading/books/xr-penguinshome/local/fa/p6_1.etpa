@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نه! یک توفان، سنگ‌ها را پراکنده و خانه را خراب کرد.">
+		<timing id="0" start="0" end="0.615328798185941" text="نه" />
+		<timing id="1" start="1.032562" end="1.311201814058957" text="یک" />
+		<timing id="2" start="1.330793" end="1.8372789115646257" text="توفان" />
+		<timing id="3" start="1.933061" end="2.56" text="سنگ‌ها" />
+		<timing id="4" start="2.588299" end="2.736326530612245" text="را" />
+		<timing id="5" start="2.77551" end="3.3095691609977322" text="پراکنده" />
+		<timing id="6" start="3.334965986394558" end="3.465578231292517" text="و" />
+		<timing id="7" start="3.493877" end="3.7848526077097504" text="خانه" />
+		<timing id="8" start="3.808798" end="3.9350566893424035" text="را" />
+		<timing id="9" start="3.961904" end="4.4619040000000005" text="خراب" />
+		<timing id="10" start="4.493145" end="5.1519274376417235" text="کرد" />
+	</timings>
+</xml>

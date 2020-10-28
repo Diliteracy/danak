@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ در فروشگاه با انبه تردستی می‌کرد. اما این کار نتیجه‌ی خوبی نداشت.">
+		<timing id="0" start="0" end="0.7524716553287982" text="مادربزرگ" />
+		<timing id="1" start="0.768435" end="0.966530612244898" text="در" />
+		<timing id="2" start="0.980317" end="1.6123356009070295" text="فروشگاه" />
+		<timing id="3" start="1.737868" end="1.8808163265306121" text="با" />
+		<timing id="4" start="1.898329" end="2.2690249433106575" text="انبه" />
+		<timing id="5" start="2.28136" end="2.9685260770975055" text="تردستی" />
+		<timing id="6" start="2.981587" end="3.481587" text="می‌کرد" />
+		<timing id="7" start="3.898775" end="4.146213151927437" text="اما" />
+		<timing id="8" start="4.16145" end="4.290612244897959" text="این" />
+		<timing id="9" start="4.333424" end="4.529342403628118" text="کار" />
+		<timing id="10" start="4.541678" end="5.022766439909297" text="نتیجه‌ی" />
+		<timing id="11" start="5.073560090702948" end="5.434920634920635" text="خوبی" />
+		<timing id="12" start="5.465396" end="6.144580498866213" text="نداشت" />
+	</timings>
+</xml>

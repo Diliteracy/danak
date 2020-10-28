@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در روز جمعه، ابرهای سیاه و بزرگی در آسمان وجود داشت.">
+		<timing id="0" start="0" end="0.32" text="در" />
+		<timing id="1" start="0.339591" end="0.6907936507936508" text="روز" />
+		<timing id="2" start="0.704224" end="1.2183219954648525" text="جمعه" />
+		<timing id="3" start="1.481723" end="2.2965986394557825" text="ابرهای" />
+		<timing id="4" start="2.314013" end="2.8988662131519276" text="سیاه" />
+		<timing id="5" start="2.9222" end="3.0418140589569163" text="و" />
+		<timing id="6" start="3.077369" end="3.5541043083900226" text="بزرگی" />
+		<timing id="7" start="3.583854" end="3.7616326530612243" text="در" />
+		<timing id="8" start="3.787755" end="4.295691609977324" text="آسمان" />
+		<timing id="9" start="4.31746" end="4.6991383219954646" text="وجود" />
+		<timing id="10" start="4.723809" end="5.408798185941043" text="داشت" />
+	</timings>
+</xml>

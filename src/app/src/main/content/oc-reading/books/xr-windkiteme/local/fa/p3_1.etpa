@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من تلاش می‌کنم تا دنبال بادبادک‌ام بدوم. اما باد مرا با خود می‌برد.">
+		<timing id="0" start="0" end="0.2147845804988662" text="من" />
+		<timing id="1" start="0.241632" end="0.6791836734693878" text="تلاش" />
+		<timing id="2" start="0.699501" end="1.2553287981859411" text="می‌کنم" />
+		<timing id="3" start="1.37941" end="1.550657596371882" text="تا" />
+		<timing id="4" start="1.582585" end="2.142766439909297" text="دنبال" />
+		<timing id="5" start="2.179047" end="3.005532879818594" text="بادبادک‌ام" />
+		<timing id="6" start="3.036734" end="3.6397278911564626" text="بدوم" />
+		<timing id="7" start="4.284807" end="4.64108843537415" text="اما" />
+		<timing id="8" start="4.670839" end="4.977777777777778" text="باد" />
+		<timing id="9" start="5.167891" end="5.4733786848072565" text="مرا" />
+		<timing id="10" start="5.500226" end="5.6315646258503405" text="با" />
+		<timing id="11" start="5.693968" end="5.927619047619047" text="خود" />
+		<timing id="12" start="5.977687" end="6.769342403628118" text="می‌برد" />
+	</timings>
+</xml>

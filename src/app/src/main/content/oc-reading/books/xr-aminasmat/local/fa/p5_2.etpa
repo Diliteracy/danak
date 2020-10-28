@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او در میان تپه‌ها گم شد. او خیلی می‌ترسید.">
+		<timing id="0" start="0" end="0.16834467120181407" text="او" />
+		<timing id="1" start="0.178503" end="0.44335600907029477" text="در" />
+		<timing id="2" start="0.47076" end="0.8497052154195012" text="میان" />
+		<timing id="3" start="0.863492" end="1.3866666666666667" text="تپه‌ها" />
+		<timing id="4" start="1.438146" end="1.6754648526077098" text="گم" />
+		<timing id="5" start="1.696507" end="2.196507" text="شد" />
+		<timing id="6" start="4.113560090702948" end="4.213696145124716" text="او" />
+		<timing id="7" start="4.239818" end="4.784036281179138" text="خیلی" />
+		<timing id="8" start="4.804353" end="5.682358276643991" text="می‌ترسید" />
+	</timings>
+</xml>

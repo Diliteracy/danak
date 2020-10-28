@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نمی‌دانم این داستان واقعی است یا نه. تو چه فکر می‌کنی؟">
+		<timing id="0" start="0" end="0.6363718820861678" text="نمی‌دانم"/>
+		<timing id="1" start="0.644269" end="0.8983219954648526" text="این"/>
+		<timing id="2" start="0.907089" end="1.4200453514739229" text="داستان"/>
+		<timing id="3" start="1.426575" end="1.9236281179138321" text="واقعی"/>
+		<timing id="4" start="1.9671655328798185" end="2.2537868480725622" text="است"/>
+		<timing id="5" start="2.2915192743764172" end="2.504126984126984" text="یا"/>
+		<timing id="6" start="2.527346" end="2.817596371882086" text="نه"/>
+		<timing id="7" start="3.395192" end="3.505487528344671" text="تو"/>
+		<timing id="8" start="3.5541043083900226" end="3.6622222222222223" text="چه"/>
+		<timing id="9" start="3.694875" end="4.0823582766439905" text="فکر"/>
+		<timing id="10" start="4.102674" end="4.917551020408164" text="می‌کنی"/>
+	</timings>
+</xml>

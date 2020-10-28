@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="امین و سگ‌اش به خانه می‌روند.">
+		<timing id="0" start="0" end="0.24888888888888888" text="امین"/>
+		<timing id="1" start="0.25324263038548755" end="0.38675736961451246" text="و"/>
+		<timing id="2" start="0.45714285714285713" end="0.891026" text="سگ‌اش"/>
+		<timing id="3" start="0.9077551020408163" end="0.9904761904761905" text="به"/>
+		<timing id="4" start="1.0514285714285714" end="1.3569160997732426" text="خانه"/>
+		<timing id="5" start="1.3779591836734695" end="2.2146031746031745" text="می‌روند"/>
+	</timings>
+</xml>

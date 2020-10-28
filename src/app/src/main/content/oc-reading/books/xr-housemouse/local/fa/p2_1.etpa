@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این خانه، انگار خانه‌ی زیبایی است. در باز است و موش وارد خانه می‌شود.">
+		<timing id="0" start="0" end="0.11464852607709751" text="این"/>
+		<timing id="1" start="0.17560090702947845" end="0.7118367346938775" text="خانه"/>
+		<timing id="2" start="1.071746" end="1.6" text="انگار"/>
+		<timing id="3" start="1.633415" end="2.215328798185941" text="خانه‌ی"/>
+		<timing id="4" start="2.237705" end="2.816145124716553" text="زیبایی"/>
+		<timing id="5" start="2.905396825396825" end="3.3937414965986394" text="است"/>
+		<timing id="6" start="4.323401" end="4.624399092970521" text="در"/>
+		<timing id="7" start="4.639224" end="4.900136054421769" text="باز"/>
+		<timing id="8" start="4.931337868480726" end="5.219410430839003" text="است"/>
+		<timing id="9" start="5.484263" end="5.636643990929705" text="و"/>
+		<timing id="10" start="5.661827" end="5.9399546485260775" text="موش"/>
+		<timing id="11" start="5.95223" end="6.4747392290249435" text="وارد"/>
+		<timing id="12" start="6.532789115646258" end="6.888344671201814" text="خانه"/>
+		<timing id="13" start="6.920997" end="7.663310657596372" text="می‌شود"/>
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا او کسی را عصبانی کرده است. «از او دور بمان، ریتا!»">
+		<timing id="0" start="0" end="0.28807256235827666" text="حالا" />
+		<timing id="1" start="0.301133" end="0.4078004535147392" text="او" />
+		<timing id="2" start="0.430294" end="0.7016780045351474" text="کسی" />
+		<timing id="3" start="0.730702947845805" end="0.9266213151927437" text="را" />
+		<timing id="4" start="0.94974" end="1.4802721088435373" text="عصبانی" />
+		<timing id="5" start="1.499138" end="1.8800907029478457" text="کرده" />
+		<timing id="6" start="1.8917" end="2.2356462585034014" text="است" />
+		<timing id="7" start="3.154285" end="3.351655328798186" text="از" />
+		<timing id="8" start="3.373424" end="3.5584580498866214" text="او" />
+		<timing id="9" start="3.572244" end="3.7797732426303856" text="دور" />
+		<timing id="10" start="3.795011" end="4.295011000000001" text="بمان" />
+		<timing id="11" start="4.344308" end="5.127981859410431" text="ریتا" />
+	</timings>
+</xml>

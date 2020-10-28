@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او یک مرغ پیدا می‌کند.">
+		<timing id="0" start="0" end="0.10158730158730159" text="او"/>
+		<timing id="1" start="0.13714285714285715" end="0.3896598639455782" text="یک"/>
+		<timing id="2" start="0.425215" end="0.925215" text="مرغ"/>
+		<timing id="3" start="0.973786" end="1.3242630385487528" text="پیدا"/>
+		<timing id="4" start="1.352562" end="2.00562358276644" text="می‌کند"/>
+	</timings>
+</xml>

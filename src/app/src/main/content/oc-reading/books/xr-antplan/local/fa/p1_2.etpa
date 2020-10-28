@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="« مورچه‌ها کتاب نمی‌خوانند. مورچه‌ها غذا جمع می‌کنند.»">
+		<timing id="0" start="0" end="0.4941496598639456" text="مورچه‌ها"/>
+		<timing id="1" start="0.5384126984126985" end="0.9396825396825397" text="کتاب"/>
+		<timing id="2" start="0.9570975056689343" end="1.7886621315192743" text="نمی‌خوانند"/>
+		<timing id="3" start="2.105034" end="2.605034" text="مورچه‌ها"/>
+		<timing id="4" start="2.620428" end="3.048344671201814" text="غذا"/>
+		<timing id="5" start="3.077691" end="3.432199546485261" text="جمع"/>
+		<timing id="6" start="3.442087" end="4.257233560090703" text="می‌کنند"/>
+	</timings>
+</xml>

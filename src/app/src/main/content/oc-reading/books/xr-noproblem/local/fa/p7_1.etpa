@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او کیوان است. او خیلی خوب فوتبال بازی می‌کند.">
+		<timing id="0" start="0" end="0.1364172335600907" text="او" />
+		<timing id="1" start="0.15746" end="0.7031292517006803" text="کیوان" />
+		<timing id="2" start="0.722721" end="1.05578231292517" text="است" />
+		<timing id="3" start="1.721904" end="1.821315192743764" text="او" />
+		<timing id="4" start="1.834376" end="2.1355102040816325" text="خیلی" />
+		<timing id="5" start="2.151434" end="2.3945578231292517" text="خوب" />
+		<timing id="6" start="2.418503" end="3.0316553287981858" text="فوتبال" />
+		<timing id="7" start="3.050521" end="3.376326530612245" text="بازی" />
+		<timing id="8" start="3.401723" end="4.234739229024943" text="می‌کند" />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز پنج‌شنبه شمار کمی ابر در آسمان وجود داشت.">
+		<timing id="0" start="0" end="0.513015873015873" text="روز" />
+		<timing id="1" start="0.531882" end="1.4490702947845806" text="پنج‌شنبه" />
+		<timing id="2" start="1.708117" end="2.4468027210884356" text="شمار" />
+		<timing id="3" start="2.473361" end="2.8502494331065757" text="کمی" />
+		<timing id="4" start="2.888707" end="3.2435374149659864" text="ابر" />
+		<timing id="5" start="3.270385" end="3.4829931972789114" text="در" />
+		<timing id="6" start="3.509841" end="3.9778684807256237" text="آسمان" />
+		<timing id="7" start="3.995283" end="4.3769614512471655" text="وجود" />
+		<timing id="8" start="4.41034" end="5.049614512471655" text="داشت" />
+	</timings>
+</xml>

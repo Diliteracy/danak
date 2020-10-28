@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم سیمین مرغ‌ها را روی بام می‌گذارد.">
+		<timing id="0" start="0" end="0.4273922902494331" text="خانم" />
+		<timing id="1" start="0.518095238095238" end="0.8917913832199547" text="سیمین" />
+		<timing id="2" start="1.0753741496598639" end="1.6290249433106576" text="مرغ‌ها" />
+		<timing id="3" start="1.6333786848072562" end="1.7480272108843538" text="را" />
+		<timing id="4" start="1.762539" end="2.0150566893424036" text="روی" />
+		<timing id="5" start="2.068027210884354" end="2.4322902494331067" text="بام" />
+		<timing id="6" start="2.46204" end="3.160090702947846" text="می‌گذارد" />
+	</timings>
+</xml>

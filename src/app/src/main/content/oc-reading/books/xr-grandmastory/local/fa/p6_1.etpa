@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نغمه به او لگد زد. جیغ کشید. فریاد زد. اما کسی صدای‌اش را نشنید. آن‌ها به اعماق جنگل رفتند.">
+		<timing id="0" start="0" end="0.5456689342403628" text="نغمه" />
+		<timing id="1" start="0.5616326530612245" end="0.6842630385487528" text="به" />
+		<timing id="2" start="0.709659" end="0.8366439909297052" text="او" />
+		<timing id="3" start="0.859863" end="1.3895691609977325" text="لگد" />
+		<timing id="4" start="1.433106" end="1.933106" text="زد" />
+		<timing id="5" start="2.287165" end="2.787165" text="جیغ" />
+		<timing id="6" start="2.796769" end="3.3857596371882086" text="کشید" />
+		<timing id="7" start="3.567165" end="4.294240362811792" text="فریاد" />
+		<timing id="8" start="4.322374" end="4.822374" text="زد" />
+		<timing id="9" start="5.302131" end="5.699047619047619" text="اما" />
+		<timing id="10" start="5.730249" end="6.106122448979592" text="کسی" />
+		<timing id="11" start="6.170702" end="6.819410430839002" text="صدای‌اش" />
+		<timing id="12" start="6.8723809523809525" end="7.0922448979591834" text="را" />
+		<timing id="13" start="7.101678004535147" end="7.772154195011338" text="نشنید" />
+		<timing id="14" start="8.400544" end="8.836643990929705" text="آن‌ها" />
+		<timing id="15" start="8.887437" end="9.04562358276644" text="به" />
+		<timing id="16" start="9.068843" end="9.727709750566893" text="اعماق" />
+		<timing id="17" start="9.75746" end="10.30312925170068" text="جنگل" />
+		<timing id="18" start="10.321269" end="11.22031746031746" text="رفتند" />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="&quot; تو باید غذایی که ما نیاز داریم جمع کنی!&quot;">
+		<timing id="0" start="0" end="0.1400453514739229" text="تو"/>
+		<timing id="1" start="0.165816" end="0.5217233560090703" text="باید"/>
+		<timing id="2" start="0.740136" end="1.167528344671202" text="غذایی"/>
+		<timing id="3" start="1.171133" end="1.3090249433106576" text="که"/>
+		<timing id="4" start="1.33297" end="1.4824489795918367" text="ما"/>
+		<timing id="5" start="1.487223" end="1.9025850340136055" text="نیاز"/>
+		<timing id="6" start="1.930884" end="2.2770068027210884" text="داریم"/>
+		<timing id="7" start="2.289783" end="2.639092970521542" text="جمع"/>
+		<timing id="8" start="2.67742" end="3.308843537414966" text="کنی"/>
+	</timings>
+</xml>

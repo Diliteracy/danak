@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="از ماه هم گذشته است.">
+		<timing id="0" start="0" end="0.2510657596371882" text="از" />
+		<timing id="1" start="0.3657142857142857" end="0.780816" text="ماه" />
+		<timing id="2" start="0.8003628117913832" end="1.0224036281179139" text="هم" />
+		<timing id="3" start="1.084081" end="1.5397732426303854" text="گذشته" />
+		<timing id="4" start="1.5840362811791384" end="2.322721088435374" text="است" />
+	</timings>
+</xml>

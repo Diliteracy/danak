@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من صدای‌اش می‌زنم: «بیا این‌جا ریتا!» اما او فقط از من فرار می‌کند. ریتا هر کاری که دوست داشته باشد انجام می‌دهد.">
+		<timing id="0" start="0" end="0.14947845804988663" text="من" />
+		<timing id="1" start="0.20244897959183675" end="0.7408616780045352" text="صدای‌اش" />
+		<timing id="2" start="0.775691" end="1.296689342403628" text="می‌زنم" />
+		<timing id="3" start="1.5963718820861679" end="1.8866213151927438" text="بیا" />
+		<timing id="4" start="1.8996825396825396" end="2.167437641723356" text="این‌جا" />
+		<timing id="5" start="2.175419" end="2.675419" text="ریتا" />
+		<timing id="6" start="3.527981" end="3.8639455782312924" text="اما" />
+		<timing id="7" start="3.879909" end="3.9843990929705217" text="او" />
+		<timing id="8" start="4.001814" end="4.501814" text="فقط" />
+		<timing id="9" start="4.596825" end="4.807981859410431" text="از" />
+		<timing id="10" start="4.81814" end="4.999546485260771" text="من" />
+		<timing id="11" start="5.102585034013606" end="5.564807256235827" text="فرار" />
+		<timing id="12" start="5.62358276643991" end="6.223756" text="می‌کند" />
+		<timing id="13" start="7.312834" end="7.717006802721088" text="ریتا" />
+		<timing id="14" start="7.751836" end="8.037006802721088" text="هر" />
+		<timing id="15" start="8.047165" end="8.324353741496598" text="کاری" />
+		<timing id="16" start="8.332286" end="8.525351473922903" text="که" />
+		<timing id="17" start="8.536961" end="8.869297052154195" text="دوست" />
+		<timing id="18" start="8.89687" end="9.30031746031746" text="داشته" />
+		<timing id="19" start="9.311201" end="9.772698412698412" text="باشد" />
+		<timing id="20" start="9.79882" end="10.301678004535148" text="انجام" />
+		<timing id="21" start="10.311111" end="10.983038548752834" text="می‌دهد" />
+	</timings>
+</xml>

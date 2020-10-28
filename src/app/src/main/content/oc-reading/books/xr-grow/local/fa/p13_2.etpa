@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر خندید و گفت: «خب... تو خیلی خوب کار کردی. پس من به تو یک جایزه می‌دهم.»">
+		<timing id="0" start="0" end="0.4331972789115646" text="مادر" />
+		<timing id="1" start="0.462947" end="0.8787301587301587" text="خندید" />
+		<timing id="2" start="0.89687" end="1.0550566893424036" text="و" />
+		<timing id="3" start="1.0753741496598639" end="1.5811337868480726" text="گفت" />
+		<timing id="4" start="1.822766" end="2.449705215419501" text="خب" />
+		<timing id="5" start="2.642721" end="2.7718820861678006" text="تو" />
+		<timing id="6" start="2.819773" end="3.3835827664399094" text="خیلی" />
+		<timing id="7" start="3.414784" end="3.6789115646258503" text="خوب" />
+		<timing id="8" start="3.695202" end="3.9713378684807257" text="کار" />
+		<timing id="9" start="4.006893" end="4.577233560090703" text="کردی" />
+		<timing id="10" start="5.220861" end="5.471927437641724" text="پس" />
+		<timing id="11" start="5.49297" end="5.712108843537415" text="من" />
+		<timing id="12" start="5.7317" end="5.831111111111111" text="به" />
+		<timing id="13" start="5.843446" end="5.938503401360544" text="تو" />
+		<timing id="14" start="5.95791" end="6.236009070294784" text="یک" />
+		<timing id="15" start="6.269387" end="6.959455782312925" text="جایزه" />
+		<timing id="16" start="6.971791383219955" end="7.730793650793651" text="می‌دهم" />
+	</timings>
+</xml>

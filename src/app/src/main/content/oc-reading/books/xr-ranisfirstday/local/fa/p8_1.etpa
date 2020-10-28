@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بهاره احساس بهتری پیدا کرد و برای رفتن به مدرسه آماده شد.">
+		<timing id="0" start="0" end="0.6690249433106576" text="بهاره" />
+		<timing id="1" start="0.748843" end="1.2720181405895692" text="احساس" />
+		<timing id="2" start="1.3815873015873017" end="1.9504761904761905" text="بهتری" />
+		<timing id="3" start="1.974421" end="2.2799092970521544" text="پیدا" />
+		<timing id="4" start="2.312338" end="2.7399546485260773" text="کرد" />
+		<timing id="5" start="2.991746" end="3.1230839002267574" text="و" />
+		<timing id="6" start="3.156462" end="3.5787755102040815" text="برای" />
+		<timing id="7" start="3.600544" end="3.980045351473923" text="رفتن" />
+		<timing id="8" start="3.994557" end="4.106303854875283" text="به" />
+		<timing id="9" start="4.122003" end="4.871111111111111" text="مدرسه" />
+		<timing id="10" start="5.013333" end="5.453061224489796" text="آماده" />
+		<timing id="11" start="5.5147392290249435" end="6.168526077097506" text="شد" />
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا پدربزرگِ سمیر می‌تواند روزنامه را بخواند.">
+		<timing id="0" start="0" end="0.4614965986394558" text="حالا" />
+		<timing id="1" start="0.5478458049886621" end="1.1936507936507936" text="پدربزرگ" />
+		<timing id="2" start="1.22848" end="1.7306122448979593" text="سمیر" />
+		<timing id="3" start="1.8009977324263038" end="2.3002267573696145" text="می‌تواند" />
+		<timing id="4" start="2.314739" end="2.873469387755102" text="روزنامه" />
+		<timing id="5" start="2.9351473922902493" end="3.0621315192743763" text="را" />
+		<timing id="6" start="3.104217" end="4.059138321995465" text="بخواند" />
+	</timings>
+</xml>

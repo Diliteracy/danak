@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ! هیچ سیب‌زمینی‌ای این‌جا نیست.">
+		<timing id="0" start="0" end="0.827936507936508" text="مادربزرگ"/>
+		<timing id="1" start="1.057959" end="1.3380498866213153" text="هیچ"/>
+		<timing id="2" start="1.3895691609977325" end="2.4380952380952383" text="سیب‌زمینی‌ای"/>
+		<timing id="3" start="2.4504308390022675" end="2.7980045351473923" text="این‌جا"/>
+		<timing id="4" start="2.832108843537415" end="3.53015873015873" text="نیست"/>
+	</timings>
+</xml>

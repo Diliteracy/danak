@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی به خانه رسید، پول را به خورشید نشان داد.">
+		<timing id="0" start="0" end="0.39764172335600906" text="وقتی" />
+		<timing id="1" start="0.411817" end="0.5601814058956917" text="به" />
+		<timing id="2" start="0.58195" end="0.8642176870748299" text="خانه" />
+		<timing id="3" start="0.900498" end="1.4309297052154195" text="رسید" />
+		<timing id="4" start="1.696507" end="1.852517006802721" text="پول" />
+		<timing id="5" start="1.870657" end="2.043356009070295" text="را" />
+		<timing id="6" start="2.068752" end="2.1732426303854875" text="به" />
+		<timing id="7" start="2.205895" end="2.657233560090703" text="خورشید" />
+		<timing id="8" start="2.689886" end="3.1644444444444444" text="نشان" />
+		<timing id="9" start="3.191292" end="3.8058956916099773" text="داد" />
+	</timings>
+</xml>

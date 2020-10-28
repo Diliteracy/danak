@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پرنده‌ی کوچک پرواز کرد و آمنه هم به دنبال‌اش راه افتاد.">
+		<timing id="0" start="0" end="0.4897959183673469" text="پرنده‌ی" />
+		<timing id="1" start="0.503504" end="1.0398185941043083" text="کوچک" />
+		<timing id="2" start="1.219047" end="1.901859410430839" text="پرواز" />
+		<timing id="3" start="1.918548" end="2.2095238095238097" text="کرد" />
+		<timing id="4" start="2.411972" end="2.566530612244898" text="و" />
+		<timing id="5" start="2.585396" end="2.9794104308390024" text="آمنه" />
+		<timing id="6" start="2.999727" end="3.1746031746031744" text="هم" />
+		<timing id="7" start="3.187664" end="3.2921541950113378" text="به" />
+		<timing id="8" start="3.305941" end="3.9379591836734695" text="دنبال‌اش" />
+		<timing id="9" start="3.951746" end="4.229659863945578" text="راه" />
+		<timing id="10" start="4.248526" end="4.9799546485260775" text="افتاد" />
+	</timings>
+</xml>

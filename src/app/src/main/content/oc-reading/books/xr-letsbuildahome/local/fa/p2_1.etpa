@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من خانه‌هایی را که در سراسر جهان ساخته شده‌اند، دیده‌ام.">
+		<timing id="0" start="0" end="0.2039002267573696" text="من"/>
+		<timing id="1" start="0.247437" end="0.8910657596371883" text="خانه‌هایی"/>
+		<timing id="2" start="0.9258956916099773" end="1.1733333333333333" text="را"/>
+		<timing id="3" start="1.4164172335600906" end="1.5187301587301587" text="که"/>
+		<timing id="4" start="1.543935" end="1.746575963718821" text="در"/>
+		<timing id="5" start="1.8082539682539682" end="2.589024943310658" text="سراسر"/>
+		<timing id="6" start="2.609342" end="3.054875283446712" text="جهان"/>
+		<timing id="7" start="3.075192" end="3.536689342403628" text="ساخته"/>
+		<timing id="8" start="3.5649886621315194" end="4.222403628117914" text="شده‌اند"/>
+		<timing id="9" start="4.326893424036281" end="5.267301587301588" text="دیده‌ام"/>
+	</timings>
+</xml>

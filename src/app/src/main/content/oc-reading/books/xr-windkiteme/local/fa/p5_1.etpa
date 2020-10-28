@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد مرا هم از زمین جدا می‌کند. من همراه باد دارم می‌چرخم.">
+		<timing id="0" start="0" end="0.4440816326530612" text="باد" />
+		<timing id="1" start="0.556553" end="0.9317006802721088" text="مرا" />
+		<timing id="2" start="0.941859410430839" end="1.18421768707483" text="هم" />
+		<timing id="3" start="1.199455" end="1.3765079365079365" text="از" />
+		<timing id="4" start="1.3830385487528345" end="1.7160997732426304" text="زمین" />
+		<timing id="5" start="1.745124" end="2.1463945578231294" text="جدا" />
+		<timing id="6" start="2.1630839002267575" end="2.7319727891156464" text="می‌کند" />
+		<timing id="7" start="3.303038" end="3.559909297052154" text="من" />
+		<timing id="8" start="3.591111111111111" end="4.122267573696145" text="همراه" />
+		<timing id="9" start="4.145487" end="4.619319727891156" text="باد" />
+		<timing id="10" start="4.678095" end="5.056145124716553" text="دارم" />
+		<timing id="11" start="5.081541" end="6.107573696145125" text="می‌چرخم" />
+	</timings>
+</xml>

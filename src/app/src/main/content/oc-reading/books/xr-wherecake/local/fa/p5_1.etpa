@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کیمیا به بالای درخت نگاه می‌کند.">
+		<timing id="0" start="0" end="0.6334693877551021" text="کیمیا" />
+		<timing id="1" start="0.788027" end="0.8983219954648526" text="به" />
+		<timing id="2" start="0.92517" end="1.4570521541950114" text="بالای" />
+		<timing id="3" start="1.470113" end="2.0128798185941044" text="درخت" />
+		<timing id="4" start="2.034683" end="2.3546485260770975" text="نگاه" />
+		<timing id="5" start="2.383627" end="3.1172789115646258" text="می‌کند" />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ناگهان او یک تکه کاغذ روی زمین پیدا کرد. ">
+		<timing id="0" start="0" end="0.5717913832199546" text="ناگهان" />
+		<timing id="1" start="0.734331" end="0.9070294784580499" text="او" />
+		<timing id="2" start="0.947664" end="1.1595464852607709" text="یک" />
+		<timing id="3" start="1.230657" end="1.5492063492063493" text="تکه" />
+		<timing id="4" start="1.564372" end="2.0818140589569163" text="کاغذ" />
+		<timing id="5" start="2.106485" end="2.2741043083900228" text="روی" />
+		<timing id="6" start="2.308208" end="2.700045351473923" text="زمین" />
+		<timing id="7" start="2.722833" end="3.2" text="پیدا" />
+		<timing id="8" start="3.223356" end="3.8058956916099773" text="کرد" />
+	</timings>
+</xml>

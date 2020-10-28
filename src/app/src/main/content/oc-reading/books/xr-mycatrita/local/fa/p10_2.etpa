@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="با تمام این‌ها، ریتا شیرین و دوست داشتنی است.">
+		<timing id="0" start="0" end="0.19229024943310657" text="با" />
+		<timing id="1" start="0.212607" end="0.7205442176870749" text="تمام" />
+		<timing id="2" start="0.737233" end="1.237233" text="این‌ها" />
+		<timing id="3" start="1.30975" end="1.6914285714285715" text="ریتا" />
+		<timing id="4" start="1.7690702947845804" end="2.2690249433106575" text="شیرین" />
+		<timing id="5" start="2.428662" end="2.6100680272108843" text="و" />
+		<timing id="6" start="2.632176" end="2.954013605442177" text="دوست" />
+		<timing id="7" start="2.9598185941043083" end="3.4808163265306122" text="داشتنی" />
+		<timing id="8" start="3.5062131519274375" end="3.9793197278911565" text="است" />
+	</timings>
+</xml>

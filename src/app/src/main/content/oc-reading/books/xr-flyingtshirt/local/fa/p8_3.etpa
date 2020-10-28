@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «بیایید یک چوب پیدا کنیم.»">
+		<timing id="0" start="0" end="0.5304308390022676" text="خورشید" />
+		<timing id="1" start="0.546394" end="1.1784126984126984" text="می‌گوید" />
+		<timing id="2" start="1.78068" end="2.215328798185941" text="بیایید" />
+		<timing id="3" start="2.22331" end="2.482358276643991" text="یک" />
+		<timing id="4" start="2.510657" end="2.8458956916099774" text="چوب" />
+		<timing id="5" start="2.882176" end="3.2333786848072563" text="پیدا" />
+		<timing id="6" start="3.260952" end="3.760952" text="کنیم" />
+	</timings>
+</xml>

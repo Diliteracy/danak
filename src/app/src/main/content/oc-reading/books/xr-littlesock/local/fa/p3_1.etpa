@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوراب کوچولو از خودش می‌پرسد چگونه باید به خانه برگردد؟">
+		<timing id="0" start="0.0007256235827664399" end="0.2800907029478458" text="جوراب"/>
+		<timing id="1" start="0.315201" end="0.7082086167800453" text="کوچولو"/>
+		<timing id="2" start="0.714859" end="0.8975963718820862" text="از"/>
+		<timing id="3" start="1.00281179138322" end="1.3264399092970522" text="خودش"/>
+		<timing id="4" start="1.4389115646258503" end="2.317641723356009" text="می‌پرسد"/>
+		<timing id="5" start="2.393106575963719" end="2.9416780045351474" text="چگونه"/>
+		<timing id="6" start="2.95328798185941" end="3.365442176870748" text="باید"/>
+		<timing id="7" start="3.388252" end="3.4663038548752834" text="به"/>
+		<timing id="8" start="3.483552" end="3.894421768707483" text="خانه"/>
+		<timing id="9" start="3.915747" end="4.762267573696145" text="برگردد"/>
+	</timings>
+</xml>

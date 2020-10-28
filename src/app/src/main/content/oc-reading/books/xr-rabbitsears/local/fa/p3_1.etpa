@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فکری به ذهن‌ خرگوش رسید. او برای خودش شاخ درست کرد.">
+		<timing id="0" start="0" end="0.40199546485260773" text="فکری" />
+		<timing id="1" start="0.414331" end="0.5166439909297053" text="به" />
+		<timing id="2" start="0.529705" end="0.8163265306122449" text="ذهن‌" />
+		<timing id="3" start="0.838095" end="1.3866666666666667" text="خرگوش" />
+		<timing id="4" start="1.416417" end="1.916417" text="رسید" />
+		<timing id="5" start="2.446734" end="2.6129705215419503" text="او" />
+		<timing id="6" start="2.627482" end="2.9605442176870747" text="برای" />
+		<timing id="7" start="2.972879" end="3.5091156462585036" text="خودش" />
+		<timing id="8" start="3.612879" end="4.088163265306123" text="شاخ" />
+		<timing id="9" start="4.105578" end="4.556190476190476" text="درست" />
+		<timing id="10" start="4.581587" end="5.088072562358277" text="کرد" />
+	</timings>
+</xml>

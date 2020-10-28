@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نسیم وزید و برگ‌هایی را که روی زمین بود، در اطراف لاک‌پشت و دوستان‌اش چرخاند و چرخاند.">
+		<timing id="0" start="0" end="0.4818140589569161" text="نسیم" />
+		<timing id="1" start="0.5239" end="1.0239" text="وزید" />
+		<timing id="2" start="1.186394" end="1.3598185941043084" text="و" />
+		<timing id="3" start="1.395374" end="1.9221768707482993" text="برگ‌هایی" />
+		<timing id="4" start="1.934512" end="2.071655328798186" text="را" />
+		<timing id="5" start="2.094875" end="2.1942857142857144" text="که" />
+		<timing id="6" start="2.2029931972789116" end="2.390204081632653" text="روی" />
+		<timing id="7" start="2.39748" end="2.830657596371882" text="زمین" />
+		<timing id="8" start="2.861859410430839" end="3.149206349206349" text="بود" />
+		<timing id="9" start="3.285623" end="3.503310657596372" text="در" />
+		<timing id="10" start="3.525804" end="4.022857142857143" text="اطراف" />
+		<timing id="11" start="4.028649" end="4.749206349206349" text="لاک‌پشت" />
+		<timing id="12" start="4.942947" end="5.1722448979591835" text="و" />
+		<timing id="13" start="5.321723" end="6.021224489795919" text="دوستان‌اش" />
+		<timing id="14" start="6.034285" end="6.597369614512472" text="چرخاند" />
+		<timing id="15" start="6.6140589569161" end="6.73015873015873" text="و" />
+		<timing id="16" start="6.736793" end="7.5784126984126985" text="چرخاند" />
+	</timings>
+</xml>

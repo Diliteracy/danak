@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="امروز، روز شست‌وشو است.">
+		<timing id="0" start="0.0014512471655328798" end="0.549297052154195" text="امروز"/>
+		<timing id="1" start="0.6842630385487528" end="0.8613151927437642" text="روز"/>
+		<timing id="2" start="1.0840816326530611" end="1.677641723356009" text="شست‌وشو"/>
+		<timing id="3" start="1.7545578231292518" end="2.224807" text="است"/>
+	</timings>
+</xml>

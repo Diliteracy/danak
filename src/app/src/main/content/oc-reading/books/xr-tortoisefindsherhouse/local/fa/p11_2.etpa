@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="درون لاک او خیلی گرم و دنج بود.">
+		<timing id="0" start="0.023021" end="0.4048979591836735" text="درون" />
+		<timing id="1" start="0.421587" end="0.6770068027210885" text="لاک" />
+		<timing id="2" start="0.695873" end="1.0238548752834467" text="او" />
+		<timing id="3" start="1.10077" end="1.5158276643990929" text="خیلی" />
+		<timing id="4" start="1.554285" end="1.8873469387755102" text="گرم" />
+		<timing id="5" start="1.907664" end="2.0926984126984127" text="و" />
+		<timing id="6" start="2.105759" end="2.5084807256235826" text="دنج" />
+		<timing id="7" start="2.532426" end="3.032426" text="بود" />
+	</timings>
+</xml>

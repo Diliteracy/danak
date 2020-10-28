@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس از آن، خورشید به طناب نیاز دارد. مادر چند طناب دارد.">
+		<timing id="0" start="0" end="0.18648526077097505" text="پس" />
+		<timing id="1" start="0.203679" end="0.4295691609977324" text="از" />
+		<timing id="2" start="0.439727" end="0.6443537414965986" text="آن" />
+		<timing id="3" start="0.670476" end="1.1704759999999998" text="خورشید" />
+		<timing id="4" start="1.37941" end="1.484625850340136" text="به" />
+		<timing id="5" start="1.506394" end="1.9874829931972788" text="طناب" />
+		<timing id="6" start="1.999818" end="2.3459410430839003" text="نیاز" />
+		<timing id="7" start="2.361179" end="2.9561904761904763" text="دارد" />
+		<timing id="8" start="3.412607" end="3.8784580498866212" text="مادر" />
+		<timing id="9" start="3.924172" end="4.405986394557823" text="چند" />
+		<timing id="10" start="4.416145" end="4.864580498866213" text="طناب" />
+		<timing id="11" start="4.881269" end="5.466122448979592" text="دارد" />
+	</timings>
+</xml>

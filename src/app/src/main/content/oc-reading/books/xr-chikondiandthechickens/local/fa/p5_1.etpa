@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا مرغ‌ها خیلی تمیز شده‌اند. شیرین آن‌ها را روی سبزه‌ها می‌گذارد. مرغ‌ها اصلا حرکت نمی‌کنند.">
+		<timing id="0" start="0" end="0.5463945578231293" text="حالا" />
+		<timing id="1" start="0.583401" end="1.1595464852607709" text="مرغ‌ها" />
+		<timing id="2" start="1.333696" end="1.8982312925170068" text="خیلی" />
+		<timing id="3" start="1.927981" end="2.2835374149659864" text="تمیز" />
+		<timing id="4" start="2.314013" end="2.9039455782312924" text="شده‌اند" />
+		<timing id="5" start="3.162993" end="3.662993" text="شیرین" />
+		<timing id="6" start="3.873378" end="4.122267573696145" text="آن‌ها" />
+		<timing id="7" start="4.219501133786848" end="4.361723356009071" text="را" />
+		<timing id="8" start="4.379863" end="4.551836734693878" text="روی" />
+		<timing id="9" start="4.588999" end="5.181678004535147" text="سبزه‌ها" />
+		<timing id="10" start="5.217959" end="5.773786848072563" text="می‌گذارد" />
+		<timing id="11" start="6.064761" end="6.461678004535147" text="مرغ‌ها" />
+		<timing id="12" start="6.484346" end="6.778775510204081" text="اصلا" />
+		<timing id="13" start="6.83102" end="7.230839002267573" text="حرکت" />
+		<timing id="14" start="7.291791" end="8.166167800453515" text="نمی‌کنند" />
+	</timings>
+</xml>

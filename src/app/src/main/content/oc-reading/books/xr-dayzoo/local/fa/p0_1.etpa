@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک روز در باغ‌وحش">
+		<timing id="0" start="0" end="0.27573696145124715" text="یک"/>
+		<timing id="1" start="0.30839" end="0.6334693877551021" text="روز"/>
+		<timing id="2" start="0.7437641723356009" end="0.9926530612244898" text="در"/>
+		<timing id="3" start="1.009342403628118" end="2.032471655328798" text="باغ‌وحش"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="تیزپا می‌تواند بالاتر از من بپرد.">
+		<timing id="0" start="0" end="0.4048979591836735" text="تیزپا" />
+		<timing id="1" start="0.420136" end="1.0550566893424036" text="می‌تواند" />
+		<timing id="2" start="1.285804" end="1.8220408163265307" text="بالاتر" />
+		<timing id="3" start="1.831473" end="2.05859410430839" text="از" />
+		<timing id="4" start="2.113015" end="2.4112471655328798" text="من" />
+		<timing id="5" start="2.431564" end="3.176780045351474" text="بپرد" />
+	</timings>
+</xml>

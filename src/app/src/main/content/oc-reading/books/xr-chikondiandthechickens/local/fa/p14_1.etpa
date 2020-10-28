@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم زرین و سیمین به‌هم نگاه می‌کنند و می‌خندند.">
+		<timing id="0" start="0" end="0.33015873015873015" text="خانم" />
+		<timing id="1" start="0.44625850340136053" end="0.9077551020408163" text="زرین" />
+		<timing id="2" start="0.931646" end="1.0499773242630386" text="و" />
+		<timing id="3" start="1.073922" end="1.448344671201814" text="سیمین" />
+		<timing id="4" start="1.468662" end="1.7407709750566893" text="به‌هم" />
+		<timing id="5" start="1.781405" end="2.0796371882086166" text="نگاه" />
+		<timing id="6" start="2.104308" end="2.604308" text="می‌کنند" />
+		<timing id="7" start="2.655782" end="2.8466213151927438" text="و" />
+		<timing id="8" start="2.875646" end="3.620136054421769" text="می‌خندند" />
+	</timings>
+</xml>

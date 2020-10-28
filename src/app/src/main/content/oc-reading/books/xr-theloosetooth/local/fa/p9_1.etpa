@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا از او می‌پرسد: «آرزوی‌ات چه بود؟» پونه جواب می‌دهد: «این یک راز است.»">
+		<timing id="0" start="0" end="0.23945578231292516" text="دانا" />
+		<timing id="1" start="0.30984126984126986" end="0.49124716553287984" text="از" />
+		<timing id="2" start="0.5101133786848072" end="0.6189569160997732" text="او" />
+		<timing id="3" start="0.6305668934240363" end="1.3003174603174603" text="می‌پرسد" />
+		<timing id="4" start="1.724807" end="2.2537868480725622" text="آرزوی‌ات" />
+		<timing id="5" start="2.266122" end="2.520090702947846" text="چه" />
+		<timing id="6" start="2.533819" end="3.033819" text="بود" />
+		<timing id="7" start="3.734784580498866" end="4.000362811791383" text="پونه" />
+		<timing id="8" start="4.024308" end="4.387845804988662" text="جواب" />
+		<timing id="9" start="4.400907" end="5.064126984126984" text="می‌دهد" />
+		<timing id="10" start="5.503129" end="5.715736961451247" text="این" />
+		<timing id="11" start="5.728072" end="6.0633106575963716" text="یک" />
+		<timing id="12" start="6.073469" end="6.479092970521542" text="راز" />
+		<timing id="13" start="6.49578231292517" end="7.0022675736961455" text="است" />
+	</timings>
+</xml>

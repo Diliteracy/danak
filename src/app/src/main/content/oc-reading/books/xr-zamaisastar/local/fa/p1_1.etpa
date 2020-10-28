@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من همیشه زود بیدار می‌شوم و مانند برادرم تنبل نیستم.">
+		<timing id="0" start="0" end="0.28807256235827666" text="من" />
+		<timing id="1" start="0.332335" end="0.7938321995464852" text="همیشه" />
+		<timing id="2" start="0.9041269841269841" end="1.334421768707483" text="زود" />
+		<timing id="3" start="1.3678" end="1.761814058956916" text="بیدار" />
+		<timing id="4" start="1.797369" end="2.5026757369614514" text="می‌شوم" />
+		<timing id="5" start="2.841541" end="3.0708390022675736" text="و" />
+		<timing id="6" start="3.101315" end="3.660045351473923" text="مانند" />
+		<timing id="7" start="3.686893" end="4.345034013605442" text="برادرم" />
+		<timing id="8" start="4.354076" end="4.972698412698413" text="تنبل" />
+		<timing id="9" start="5.000272" end="5.992199546485261" text="نیستم" />
+	</timings>
+</xml>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر عصبانی است.">
+		<timing id="0" start="0" end="0.5340589569160997" text="مادر"/>
+		<timing id="1" start="0.684988" end="1.3939229024943312" text="عصبانی"/>
+		<timing id="2" start="1.5412244897959184" end="2.0839909297052155" text="است"/>
+	</timings>
+</xml>

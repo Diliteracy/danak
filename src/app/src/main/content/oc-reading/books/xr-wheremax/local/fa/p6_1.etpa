@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پریا و سپهر دنبال تیزپا می‌گردند.">
+		<timing id="0" start="0" end="0.514467120181406" text="پریا" />
+		<timing id="1" start="0.52577" end="0.671201814058957" text="و" />
+		<timing id="2" start="0.698775" end="1.4243990929705215" text="سپهر" />
+		<timing id="3" start="1.56009" end="2.237097505668934" text="دنبال" />
+		<timing id="4" start="2.289342" end="2.9482086167800454" text="تیزپا" />
+		<timing id="5" start="2.975782" end="4.115011337868481" text="می‌گردند" />
+	</timings>
+</xml>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خرگوش شاخ‌هایی را که درست کرده، روی سرش می‌گذارد. اکنون می‌تواند به آن مهمانی برود.">
+		<timing id="0" start="0" end="0.5710657596371882" text="خرگوش" />
+		<timing id="1" start="0.687891" end="1.2444444444444445" text="شاخ‌هایی" />
+		<timing id="2" start="1.253877" end="1.3685260770975056" text="را" />
+		<timing id="3" start="1.380136" end="1.5230839002267573" text="که" />
+		<timing id="4" start="1.5368707482993198" end="1.878639455782313" text="درست" />
+		<timing id="5" start="1.902921" end="2.402921" text="کرده" />
+		<timing id="6" start="2.49687" end="2.7486621315192745" text="روی" />
+		<timing id="7" start="2.760841" end="3.2021768707482994" text="سرش" />
+		<timing id="8" start="3.227573" end="3.9916553287981857" text="می‌گذارد" />
+		<timing id="9" start="4.679546" end="5.093151927437642" text="اکنون" />
+		<timing id="10" start="5.096054421768708" end="5.697596371882086" text="می‌تواند" />
+		<timing id="11" start="5.717188" end="5.842721088435374" text="به" />
+		<timing id="12" start="5.857233" end="6.101043083900227" text="آن" />
+		<timing id="13" start="6.114829" end="6.656145124716553" text="مهمانی" />
+		<timing id="14" start="6.664852" end="7.365079365079365" text="برود" />
+	</timings>
+</xml>

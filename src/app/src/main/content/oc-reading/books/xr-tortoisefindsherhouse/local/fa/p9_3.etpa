@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باران قطره قطره قطره می‌بارید.">
+		<timing id="0" start="0" end="0.5558276643990929" text="باران" />
+		<timing id="1" start="0.763356" end="1.298140589569161" text="قطره" />
+		<timing id="2" start="1.389569" end="1.8612244897959183" text="قطره" />
+		<timing id="3" start="1.917823" end="2.443174603174603" text="قطره" />
+		<timing id="4" start="2.554195" end="3.4880725623582767" text="می‌بارید" />
+	</timings>
+</xml>

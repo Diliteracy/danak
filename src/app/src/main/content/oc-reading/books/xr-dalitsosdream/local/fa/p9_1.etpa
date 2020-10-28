@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اما ناگهان... نه! جیپ با یک درخت تصادف می‌کند.">
+		<timing id="0" start="0" end="0.35192743764172335" text="اما"/>
+		<timing id="1" start="0.4331972789115646" end="1.0731972789115647" text="ناگهان"/>
+		<timing id="2" start="1.155192" end="1.655192" text="نه"/>
+		<timing id="3" start="3.196371" end="3.696371" text="جیپ"/>
+		<timing id="4" start="3.838548" end="4.057687074829932" text="با"/>
+		<timing id="5" start="4.06712" end="4.4524263038548755" text="یک"/>
+		<timing id="6" start="4.493061" end="5.075011337868481" text="درخت"/>
+		<timing id="7" start="5.135238" end="5.958820861678005" text="تصادف"/>
+		<timing id="8" start="5.974058" end="6.835374149659864" text="می‌کند"/>
+	</timings>
+</xml>

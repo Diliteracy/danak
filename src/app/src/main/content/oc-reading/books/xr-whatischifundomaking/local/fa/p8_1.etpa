@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید طناب را از وسط می‌بُرَد. همه دارند به او نگاه می‌کنند.">
+		<timing id="0" start="0" end="0.4310204081632653" text="خورشید" />
+		<timing id="1" start="0.445532" end="0.844625850340136" text="طناب" />
+		<timing id="2" start="0.86204" end="1.0376417233560091" text="را" />
+		<timing id="3" start="1.061587" end="1.3257142857142856" text="از" />
+		<timing id="4" start="1.3300680272108845" end="1.7538321995464852" text="وسط" />
+		<timing id="5" start="1.830022" end="2.6151473922902495" text="می‌برد" />
+		<timing id="6" start="2.893061" end="3.213061224489796" text="همه" />
+		<timing id="7" start="3.22975" end="3.6259410430839" text="دارند" />
+		<timing id="8" start="3.64263" end="3.7580045351473923" text="به" />
+		<timing id="9" start="3.772517" end="3.9169160997732426" text="او" />
+		<timing id="10" start="3.927074" end="4.3842176870748295" text="نگاه" />
+		<timing id="11" start="4.39437641723356" end="5.235374149659864" text="می‌کنند" />
+	</timings>
+</xml>

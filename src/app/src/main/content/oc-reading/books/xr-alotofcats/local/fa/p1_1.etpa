@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک سگ دارم. نامِ آن دِلیر است. او زیاد مبارزه نمی‌کند.">
+		<timing id="0" start="0" end="0.23945578231292516" text="من" />
+		<timing id="1" start="0.256145" end="0.4883446712018141" text="یک" />
+		<timing id="2" start="0.522448" end="0.9099319727891156" text="سگ" />
+		<timing id="3" start="0.932426" end="1.432426" text="دارم" />
+		<timing id="4" start="1.879365" end="2.2537868480725622" text="نام" />
+		<timing id="5" start="2.308208" end="2.5505668934240364" text="آن" />
+		<timing id="6" start="2.597006" end="2.9779591836734696" text="دلیر" />
+		<timing id="7" start="3.040362811791383" end="3.489569" text="است" />
+		<timing id="8" start="4.2877097505668935" end="4.402358276643991" text="او" />
+		<timing id="9" start="4.418321" end="4.918321" text="زیاد" />
+		<timing id="10" start="4.933514" end="5.471927437641724" text="مبارزه" />
+		<timing id="11" start="5.489342" end="6.3448526077097505" text="نمی‌کند" />
+	</timings>
+</xml>

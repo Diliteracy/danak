@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او یک بسته به خورشید داد. خورشید آن را باز کرد. ">
+		<timing id="0" start="0" end="0.13859410430839003" text="او" />
+		<timing id="1" start="0.161814" end="0.3047619047619048" text="یک" />
+		<timing id="2" start="0.378049" end="0.7829478458049887" text="بسته" />
+		<timing id="3" start="0.79746" end="0.8634920634920635" text="به" />
+		<timing id="4" start="0.88526" end="1.3082993197278912" text="خورشید" />
+		<timing id="5" start="1.352562" end="1.852562" text="داد" />
+		<timing id="6" start="1.967165" end="2.4772789115646257" text="خورشید" />
+		<timing id="7" start="2.552018140589569" end="2.6485260770975056" text="آن" />
+		<timing id="8" start="2.663764" end="2.8357369614512473" text="را" />
+		<timing id="9" start="2.861133" end="3.180408163265306" text="باز" />
+		<timing id="10" start="3.205079" end="3.7928344671201812" text="کرد" />
+	</timings>
+</xml>

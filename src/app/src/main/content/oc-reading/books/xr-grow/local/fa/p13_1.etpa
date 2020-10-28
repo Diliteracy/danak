@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا به مادر گفت: «پس من جایزه را بردم. جایزه‌ام چیست مادر؟»">
+		<timing id="0" start="0" end="0.40634920634920635" text="دانا" />
+		<timing id="1" start="0.420861" end="0.5318820861678004" text="به" />
+		<timing id="2" start="0.556381" end="0.936780045351474" text="مادر" />
+		<timing id="3" start="0.950225" end="1.450225" text="گفت" />
+		<timing id="4" start="1.753106" end="1.9751473922902494" text="پس" />
+		<timing id="5" start="1.986031" end="2.221859410430839" text="من" />
+		<timing id="6" start="2.262494" end="2.7813151927437643" text="جایزه" />
+		<timing id="7" start="2.8023582766439907" end="2.969251700680272" text="را" />
+		<timing id="8" start="2.983764" end="3.483764" text="بردم" />
+		<timing id="9" start="3.7188208616780045" end="4.268843537414966" text="جایزه‌ام" />
+		<timing id="10" start="4.28263" end="4.594648526077098" text="چیست" />
+		<timing id="11" start="4.609379" end="5.582947845804989" text="مادر" />
+	</timings>
+</xml>

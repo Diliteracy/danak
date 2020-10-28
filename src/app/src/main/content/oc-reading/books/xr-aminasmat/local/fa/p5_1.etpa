@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما یک روز آمنه فراموش کرد تا حصیر‌ش را با خودش ببرد.">
+		<timing id="0" start="0" end="0.31564625850340133" text="اما" />
+		<timing id="1" start="0.330158" end="0.5935600907029478" text="یک" />
+		<timing id="2" start="0.608798" end="0.8504308390022676" text="روز" />
+		<timing id="3" start="0.899773" end="1.4425396825396826" text="آمنه" />
+		<timing id="4" start="1.658775" end="2.295873015873016" text="فراموش" />
+		<timing id="5" start="2.333605" end="2.5984580498866214" text="کرد" />
+		<timing id="6" start="2.617324" end="2.797278911564626" text="تا" />
+		<timing id="7" start="2.823401" end="3.4532426303854877" text="حصیر‌ش" />
+		<timing id="8" start="3.467755" end="3.846530612244898" text="را" />
+		<timing id="9" start="3.89297" end="4.064943310657596" text="با" />
+		<timing id="10" start="4.09034" end="4.547482993197279" text="خودش" />
+		<timing id="11" start="4.59102" end="5.431292517006803" text="ببرد" />
+	</timings>
+</xml>

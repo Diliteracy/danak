@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="همه‌ی مورچه‌ها باید بیش‌تر کار کنند.">
+		<timing id="0" start="0" end="0.5239002267573696" text="همه‌ی"/>
+		<timing id="1" start="0.543755" end="1.1443083900226758" text="مورچه‌ها"/>
+		<timing id="2" start="1.383038" end="1.7625396825396826" text="باید"/>
+		<timing id="3" start="1.800181" end="2.4112471655328798" text="بیشتر"/>
+		<timing id="4" start="2.446802" end="2.6630385487528345" text="کار"/>
+		<timing id="5" start="2.706575" end="3.3937414965986394" text="کنند"/>
+	</timings>
+</xml>

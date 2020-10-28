@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها با هم گفت‌وگو کردند که چه‌کار باید بکنند. آن‌ها تصمیم گرفتند که یک خانه بسازند.">
+		<timing id="0" start="0" end="0.31056689342403626" text="آن‌ها" />
+		<timing id="1" start="0.322176" end="0.428843537414966" text="با" />
+		<timing id="2" start="0.452789" end="0.6980498866213152" text="هم" />
+		<timing id="3" start="0.706757" end="1.2386394557823128" text="گفت‌وگو" />
+		<timing id="4" start="1.250975" end="1.8321995464852607" text="کردند" />
+		<timing id="5" start="2.075283" end="2.1710657596371883" text="که" />
+		<timing id="6" start="2.199365079365079" end="2.7196371882086168" text="چه‌کار" />
+		<timing id="7" start="2.725442" end="3.1296145124716555" text="باید" />
+		<timing id="8" start="3.14195" end="3.959002267573696" text="بکنند" />
+		<timing id="9" start="4.41687" end="4.715827664399093" text="آن‌ها" />
+		<timing id="10" start="4.732517" end="5.146848072562358" text="تصمیم" />
+		<timing id="11" start="5.162811" end="5.971882086167801" text="گرفتند" />
+		<timing id="12" start="6.048072" end="6.169251700680272" text="که" />
+		<timing id="13" start="6.177969" end="6.403628117913832" text="یک" />
+		<timing id="14" start="6.425396" end="6.84625850340136" text="خانه" />
+		<timing id="15" start="6.864399" end="7.7017687074829935" text="بسازند" />
+	</timings>
+</xml>

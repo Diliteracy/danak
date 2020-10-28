@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ناگهان بهاره دیگر نمی‌خواست وارد مدرسه شود.">
+		<timing id="0" start="0" end="0.5398639455782313" text="ناگهان" />
+		<timing id="1" start="0.556553" end="0.9890249433106576" text="بهاره" />
+		<timing id="2" start="1.012243" end="1.436734693877551" text="دیگر" />
+		<timing id="3" start="1.460185" end="2.0876190476190475" text="نمی‌خواست" />
+		<timing id="4" start="2.1021315192743764" end="2.5425850340136056" text="وارد" />
+		<timing id="5" start="2.565804" end="3.1644444444444444" text="مدرسه" />
+		<timing id="6" start="3.203628" end="3.871201814058957" text="شود" />
+	</timings>
+</xml>

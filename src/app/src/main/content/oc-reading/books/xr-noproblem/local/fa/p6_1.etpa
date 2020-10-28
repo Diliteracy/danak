@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آوا نمی‌تواند بشنود. او از زبانِ اشاره برای حرف زدن استفاده می‌کند.">
+		<timing id="0" start="0" end="0.2946031746031746" text="آوا" />
+		<timing id="1" start="0.31492" end="1.0521541950113378" text="نمی‌تواند" />
+		<timing id="2" start="1.073197" end="1.799546485260771" text="بشنود" />
+		<timing id="3" start="2.345941" end="2.488888888888889" text="او" />
+		<timing id="4" start="2.507755" end="2.649251700680272" text="از" />
+		<timing id="5" start="2.665941" end="3.180408163265306" text="زبان" />
+		<timing id="6" start="3.208707" end="3.8341950113378687" text="اشاره" />
+		<timing id="7" start="3.852335" end="4.140408163265306" text="برای" />
+		<timing id="8" start="4.163628" end="4.508299319727891" text="حرف" />
+		<timing id="9" start="4.525714" end="4.9059410430839" text="زدن" />
+		<timing id="10" start="4.931337" end="5.500226757369615" text="استفاده" />
+		<timing id="11" start="5.526349" end="6.296961451247165" text="می‌کند" />
+	</timings>
+</xml>

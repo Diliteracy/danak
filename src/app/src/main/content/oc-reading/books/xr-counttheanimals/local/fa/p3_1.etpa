@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم سه بوفالو را ببینم. آن‌ها هم دارند آب می‌نوشند.">
+		<timing id="0" start="0" end="0.30839002267573695" text="من"/>
+		<timing id="1" start="0.319604" end="0.9317006802721088" text="می‌توانم"/>
+		<timing id="2" start="1.153741" end="1.486077097505669" text="سه"/>
+		<timing id="3" start="1.50712" end="2.1231746031746033" text="بوفالو"/>
+		<timing id="4" start="2.1921088435374148" end="2.4061678004535145" text="را"/>
+		<timing id="5" start="2.4156" end="3.0526984126984127" text="ببینم"/>
+		<timing id="6" start="3.829841" end="4.268843537414966" text="آن‌ها"/>
+		<timing id="7" start="4.297142" end="4.624399092970521" text="هم"/>
+		<timing id="8" start="4.652249" end="5.201269841269841" text="دارند"/>
+		<timing id="9" start="5.513287" end="5.799909297052154" text="آب"/>
+		<timing id="10" start="5.838367" end="6.897052154195011" text="می‌نوشند"/>
+	</timings>
+</xml>

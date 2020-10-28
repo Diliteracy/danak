@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر و پدرم چیزهایی را برای ما خریدند. آن‌ها برای من یک کلاه آبی روشن خریدند.">
+		<timing id="0" start="0" end="0.3272562358276644" text="مادر"/>
+		<timing id="1" start="0.343219" end="0.4614965986394558" text="و"/>
+		<timing id="2" start="0.481814" end="0.923718820861678" text="پدرم"/>
+		<timing id="3" start="1.269841" end="1.852517006802721" text="چیزهایی"/>
+		<timing id="4" start="1.86195" end="2.012154195011338" text="را"/>
+		<timing id="5" start="2.028843" end="2.3981859410430837" text="برای"/>
+		<timing id="6" start="2.420253" end="2.5229931972789115" text="ما"/>
+		<timing id="7" start="2.540417" end="3.459047619047619" text="خریدند"/>
+		<timing id="8" start="4.169432" end="4.590294784580498" text="آن‌ها"/>
+		<timing id="9" start="4.762267573696145" end="5.2890702947845805" text="برای"/>
+		<timing id="10" start="5.302857" end="5.624308390022676" text="من"/>
+		<timing id="11" start="5.775963" end="6.158367346938776" text="یک"/>
+		<timing id="12" start="6.187179" end="6.687179" text="کلاه"/>
+		<timing id="13" start="6.70331" end="7.172789115646259" text="آبی"/>
+		<timing id="14" start="7.222131" end="7.722131" text="روشن"/>
+		<timing id="15" start="7.736598" end="8.819954648526076" text="خریدند"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه می‌گوید: «من از بز می‌ترسم. بیایید فرار کنیم.»">
+		<timing id="0" start="0" end="0.31564625850340133" text="پونه" />
+		<timing id="1" start="0.33015873015873015" end="0.9520181405895691" text="می‌گوید" />
+		<timing id="2" start="1.705941" end="1.926530612244898" text="من" />
+		<timing id="3" start="1.943219" end="2.158004535147392" text="از" />
+		<timing id="4" start="2.1746938775510203" end="2.4025396825396825" text="بز" />
+		<timing id="5" start="2.448253" end="3.130340136054422" text="می‌ترسم" />
+		<timing id="6" start="3.5584580498866214" end="3.93578231292517" text="بیایید" />
+		<timing id="7" start="3.955374" end="4.407437641723356" text="فرار" />
+		<timing id="8" start="4.449523" end="4.992290249433107" text="کنیم" />
+	</timings>
+</xml>

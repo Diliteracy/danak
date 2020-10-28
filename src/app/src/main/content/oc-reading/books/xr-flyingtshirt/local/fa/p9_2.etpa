@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text=" پیراهن پرواز می‌کند تا این‌که به درون یک برکه‌ی گِل‌آلود‌ می‌افتد.">
+		<timing id="0" start="0" end="0.46947845804988664" text="پیراهن" />
+		<timing id="1" start="0.495577" end="1.1762358276643992" text="پرواز" />
+		<timing id="2" start="1.19365" end="1.69365" text="می‌کند" />
+		<timing id="3" start="1.899682" end="2.0774603174603175" text="تا" />
+		<timing id="4" start="2.0861678004535147" end="2.5607256235827665" text="این‌که" />
+		<timing id="5" start="2.652879" end="2.807437641723356" text="به" />
+		<timing id="6" start="2.826303" end="3.2718367346938777" text="درون" />
+		<timing id="7" start="3.303576" end="3.6259410430839" text="یک" />
+		<timing id="8" start="3.657868" end="4.277551020408163" text="برکه‌ی" />
+		<timing id="9" start="4.299319" end="4.926984126984127" text="گل‌آلود‌" />
+		<timing id="10" start="4.948027" end="5.88625850340136" text="می‌افتد" />
+	</timings>
+</xml>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عمو جمشید می‌گوید: «کار تو عالی بود خورشید. تو یک روز مهندس خوبی خواهی شد.»">
+		<timing id="0" start="0" end="0.20317460317460317" text="عمو" />
+		<timing id="1" start="0.235102" end="0.6770068027210885" text="جمشید" />
+		<timing id="2" start="0.689342" end="1.205986394557823" text="می‌گوید" />
+		<timing id="3" start="1.586938" end="1.847437641723356" text="کار" />
+		<timing id="4" start="1.864126" end="2.070204081632653" text="تو" />
+		<timing id="5" start="2.144217" end="2.4983219954648526" text="عالی" />
+		<timing id="6" start="2.521541" end="2.7544671201814057" text="بود" />
+		<timing id="7" start="2.766802" end="3.5047619047619047" text="خورشید" />
+		<timing id="8" start="4.464036" end="4.595374149659864" text="تو" />
+		<timing id="9" start="4.607709" end="4.762993197278911" text="یک" />
+		<timing id="10" start="4.802902494331065" end="5.108390022675737" text="روز" />
+		<timing id="11" start="5.163537" end="5.701950113378685" text="مهندس" />
+		<timing id="12" start="5.762176870748299" end="6.020498866213152" text="خوبی" />
+		<timing id="13" start="6.047346" end="6.336145124716554" text="خواهی" />
+		<timing id="14" start="6.400725" end="6.900725" text="شد" />
+	</timings>
+</xml>

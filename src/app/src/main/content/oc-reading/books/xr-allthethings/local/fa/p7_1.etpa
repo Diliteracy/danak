@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک فضاورد بشوم و به ماه سفر کنم.">
+		<timing id="0" start="0" end="0.23582766439909297" text="من" />
+		<timing id="1" start="0.272834" end="0.772834" text="می‌خواهم" />
+		<timing id="2" start="0.845351" end="1.1697052154195011" text="وقتی" />
+		<timing id="3" start="1.203809" end="1.689251700680272" text="بزرگ" />
+		<timing id="4" start="1.710294" end="2.210294" text="شدم" />
+		<timing id="5" start="2.411247" end="2.647074829931973" text="یک" />
+		<timing id="6" start="2.673197" end="3.5998185941043084" text="فضاورد" />
+		<timing id="7" start="3.64263" end="4.171609977324263" text="بشوم" />
+		<timing id="8" start="4.41469387755102" end="4.540226757369615" text="و" />
+		<timing id="9" start="4.572154" end="4.7129251700680275" text="به" />
+		<timing id="10" start="4.735419" end="4.923356009070295" text="ماه" />
+		<timing id="11" start="4.963048" end="5.463048" text="سفر" />
+		<timing id="12" start="5.507482" end="6.338321995464852" text="کنم" />
+	</timings>
+</xml>

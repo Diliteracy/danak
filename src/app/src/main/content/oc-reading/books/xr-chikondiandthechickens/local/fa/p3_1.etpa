@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین می‌خواهد به مادرش کمک کند. او می‌گوید: »من می‌دانم چه‌کار کنم. مرغ‌ها را می‌شویم.«">
+		<timing id="0" start="0" end="0.5246258503401361" text="شیرین" />
+		<timing id="1" start="0.550022" end="1.068843537414966" text="می‌خواهد" />
+		<timing id="2" start="1.139229" end="1.2821768707482992" text="به" />
+		<timing id="3" start="1.299219" end="1.7589115646258504" text="مادرش" />
+		<timing id="4" start="1.787936" end="2.11156462585034" text="کمک" />
+		<timing id="5" start="2.15873" end="2.65873" text="کند" />
+		<timing id="6" start="2.909024" end="3.0077097505668933" text="او" />
+		<timing id="7" start="3.0214965986394557" end="3.621712" text="می‌گوید" />
+		<timing id="8" start="4.179591" end="4.374784580498866" text="من" />
+		<timing id="9" start="4.438639" end="4.874013605442177" text="می‌دانم" />
+		<timing id="10" start="4.929886" end="5.337687074829932" text="چه‌کار" />
+		<timing id="11" start="5.395011" end="5.6656689342403626" text="کنم" />
+		<timing id="12" start="5.908027210884354" end="6.270839002267573" text="مرغ‌ها" />
+		<timing id="13" start="6.297687" end="6.489977324263038" text="را" />
+		<timing id="14" start="6.51342" end="7.500045351473923" text="می‌شویم" />
+	</timings>
+</xml>

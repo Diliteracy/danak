@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگِ تردست من">
+		<timing id="0" start="0" end="0.9730612244897959" text="مادربزرگ" />
+		<timing id="1" start="0.983219" end="1.7197278911564626" text="تردست" />
+		<timing id="2" start="1.729966" end="2.249433106575964" text="من" />
+	</timings>
+</xml>

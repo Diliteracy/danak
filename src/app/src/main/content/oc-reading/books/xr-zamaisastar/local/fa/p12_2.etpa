@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما در روز، آن‌چه بیش‌تر از همه دوست دارم، بازی کردن و بازی کردن و بازی کردن است.">
+		<timing id="0" start="0" end="0.4549659863945578" text="اما" />
+		<timing id="1" start="0.478911" end="0.7568253968253968" text="در" />
+		<timing id="2" start="0.772789" end="1.1138321995464853" text="روز" />
+		<timing id="3" start="1.303219" end="1.5956462585034015" text="آن‌چه" />
+		<timing id="4" start="1.7654421768707482" end="2.193560090702948" text="بیش‌تر" />
+		<timing id="5" start="2.219682" end="2.3836734693877553" text="از" />
+		<timing id="6" start="2.398911" end="2.7319727891156464" text="همه" />
+		<timing id="7" start="2.753741" end="3.128888888888889" text="دوست" />
+		<timing id="8" start="3.166621" end="3.6760090702947847" text="دارم" />
+		<timing id="9" start="3.786303" end="4.382040816326531" text="بازی" />
+		<timing id="10" start="4.400593" end="4.8631292517006806" text="کردن" />
+		<timing id="11" start="4.897233" end="5.08952380952381" text="و" />
+		<timing id="12" start="5.12653" end="5.648979591836735" text="بازی" />
+		<timing id="13" start="5.67818" end="6.14530612244898" text="کردن" />
+		<timing id="14" start="6.154013" end="6.325260770975056" text="و" />
+		<timing id="15" start="6.362267" end="6.734512471655329" text="بازی" />
+		<timing id="16" start="6.757732" end="7.196734693877551" text="کردن" />
+		<timing id="17" start="7.217777" end="7.799002267573696" text="است" />
+	</timings>
+</xml>

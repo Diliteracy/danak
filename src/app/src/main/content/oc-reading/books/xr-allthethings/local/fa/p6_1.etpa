@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک مکانیک بشوم و ماشین‌ها و تراکتورها را تعمیر کنم.">
+		<timing id="0" start="0" end="0.23582766439909297" text="من" />
+		<timing id="1" start="0.271383" end="0.6726530612244898" text="می‌خواهم" />
+		<timing id="2" start="0.691705" end="1.0224036281179139" text="وقتی" />
+		<timing id="3" start="1.048526" end="1.3815873015873017" text="بزرگ" />
+		<timing id="4" start="1.411337" end="1.911337" text="شدم" />
+		<timing id="5" start="1.933786" end="2.1754195011337867" text="یک" />
+		<timing id="6" start="2.189206" end="2.8197732426303856" text="مکانیک" />
+		<timing id="7" start="2.82848" end="3.32848" text="بشوم" />
+		<timing id="8" start="3.568616" end="3.70140589569161" text="و" />
+		<timing id="9" start="3.743492" end="4.391473922902494" text="ماشین‌ها" />
+		<timing id="10" start="4.401632" end="4.528616780045351" text="و" />
+		<timing id="11" start="4.542967" end="5.352925170068027" text="تراکتورها" />
+		<timing id="12" start="5.367189" end="5.490068027210884" text="را" />
+		<timing id="13" start="5.510385" end="6.0974149659863945" text="تعمیر" />
+		<timing id="14" start="6.111927437641723" end="6.7896598639455785" text="کنم" />
+	</timings>
+</xml>

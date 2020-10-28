@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باریدن باران در اولین روز مدرسه او را هیجان زده کرده بود.">
+		<timing id="0" start="0" end="0.5819501133786849" text="باریدن" />
+		<timing id="1" start="0.6058956916099774" end="1.0158730158730158" text="باران" />
+		<timing id="2" start="1.027482" end="1.2640362811791384" text="در" />
+		<timing id="3" start="1.292335" end="1.8314739229024943" text="اولین" />
+		<timing id="4" start="1.854178" end="2.1355102040816325" text="روز" />
+		<timing id="5" start="2.152925" end="2.96562358276644" text="مدرسه" />
+		<timing id="6" start="3.173877" end="3.257324263038549" text="او" />
+		<timing id="7" start="3.270385" end="3.4002721088435375" text="را" />
+		<timing id="8" start="3.441632" end="4.112834467120181" text="هیجان" />
+		<timing id="9" start="4.125572" end="4.5010430839002264" text="زده" />
+		<timing id="10" start="4.525714" end="4.903764172335601" text="کرده" />
+		<timing id="11" start="4.939319" end="5.439319" text="بود" />
+	</timings>
+</xml>

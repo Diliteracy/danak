@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم چهار پرنده را ببینم. آن‌ها سفید هستند.">
+		<timing id="0" start="0" end="0.2677551020408163" text="من"/>
+		<timing id="1" start="0.288086" end="1.0383673469387755" text="می‌توانم"/>
+		<timing id="2" start="1.22195" end="1.72195" text="چهار"/>
+		<timing id="3" start="1.73424" end="2.2233106575963717" text="پرنده"/>
+		<timing id="4" start="2.228390022675737" end="2.430839002267574" text="را"/>
+		<timing id="5" start="2.442354" end="3.181859410430839" text="ببینم"/>
+		<timing id="6" start="3.498956" end="3.836371882086168" text="آن‌ها"/>
+		<timing id="7" start="3.9183673469387754" end="4.381315192743764" text="سفید"/>
+		<timing id="8" start="4.394376" end="5.23827664399093" text="هستند"/>
+	</timings>
+</xml>

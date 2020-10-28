@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خانه‌ی تازه‌ای برای موش">
+		<timing id="0" start="0" end="0.5376870748299319" text="خانه‌ی"/>
+		<timing id="1" start="0.6087981859410431" end="1.2829024943310658" text="تازه‌ای"/>
+		<timing id="2" start="1.306848" end="1.8321995464852607" text="برای"/>
+		<timing id="3" start="1.835827664399093" end="2.3597278911564628" text="موش"/>
+	</timings>
+</xml>

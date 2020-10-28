@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوراب کوچولو گم‌شده است">
+		<timing id="0" start="0.0007256235827664399" end="0.36426303854875286" text="جوراب"/>
+		<timing id="1" start="0.44988662131519275" end="1.0122448979591836" text="کوچولو"/>
+		<timing id="2" start="1.048828" end="1.5949206349206348" text="گم‌شده"/>
+		<timing id="3" start="1.6616780045351474" end="2.08725" text="است"/>
+	</timings>
+</xml>

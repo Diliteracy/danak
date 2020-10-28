@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="امین و سگ‌اش گرسنه شده‌اند.">
+		<timing id="0" start="0" end="0.2960544217687075" text="امین"/>
+		<timing id="1" start="0.304047" end="0.4048979591836735" text="و"/>
+		<timing id="2" start="0.46730158730158733" end="0.9375056689342404" text="سگ‌اش"/>
+		<timing id="3" start="1.199455" end="1.6602267573696146" text="گرسنه"/>
+		<timing id="4" start="1.6856235827664399" end="2.482358276643991" text="شده‌اند"/>
+	</timings>
+</xml>

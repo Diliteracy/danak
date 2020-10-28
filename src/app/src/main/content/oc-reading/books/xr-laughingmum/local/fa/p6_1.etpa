@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نه! پای او به سنگ گیر می‌کند و می‌افتد.">
+		<timing id="0" start="0" end="0.5601814058956917" text="نه"/>
+		<timing id="1" start="0.887437641723356" end="1.2096145124716553" text="پای"/>
+		<timing id="2" start="1.225578231292517" end="1.4077097505668934" text="او"/>
+		<timing id="3" start="1.5434013605442176" end="1.623219954648526" text="به"/>
+		<timing id="4" start="1.6740136054421768" end="2.162358276643991" text="سنگ"/>
+		<timing id="5" start="2.251609" end="2.624580498866213" text="گیر"/>
+		<timing id="6" start="2.63619" end="3.1020408163265305" text="می‌کند"/>
+		<timing id="7" start="3.1499319727891155" end="3.263854875283447" text="و"/>
+		<timing id="8" start="3.292438" end="4.138231292517006" text="می‌افتد"/>
+	</timings>
+</xml>

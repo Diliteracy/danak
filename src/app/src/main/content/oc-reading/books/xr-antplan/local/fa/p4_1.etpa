@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="&quot; مورچه کوچولو! تو نباید کتاب بخوانی!&quot;">
+		<timing id="0" start="0" end="0.301859410430839" text="مورچه"/>
+		<timing id="1" start="0.323628" end="0.823628" text="کوچولو"/>
+		<timing id="2" start="0.963628" end="1.1058503401360544" text="تو"/>
+		<timing id="3" start="1.120782" end="1.6166893424036282" text="نباید"/>
+		<timing id="4" start="1.643537" end="1.9954648526077097" text="کتاب"/>
+		<timing id="5" start="2.0063492063492063" end="2.7834920634920635" text="بخوانی"/>
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چیزی نگذشت که ناپدید شد. موش از بس خورده بود سرش گیج رفت و دراز کشید.">
+		<timing id="0" start="0" end="0.4230385487528345" text="چیزی" />
+		<timing id="1" start="0.47746" end="1.1443083900226758" text="نگذشت" />
+		<timing id="2" start="1.1834920634920636" end="1.352562358276644" text="که" />
+		<timing id="3" start="1.378684" end="1.980952380952381" text="ناپدید" />
+		<timing id="4" start="2.006349" end="2.506349" text="شد" />
+		<timing id="5" start="2.845408" end="3.2333786848072563" text="موش" />
+		<timing id="6" start="3.292879" end="3.6281179138321997" text="از" />
+		<timing id="7" start="3.6752834467120183" end="3.966984126984127" text="بس" />
+		<timing id="8" start="4.007619" end="4.539501133786848" text="خورده" />
+		<timing id="9" start="4.560544217687075" end="4.961088435374149" text="بود" />
+		<timing id="10" start="5.077188" end="5.692517006802721" text="سرش" />
+		<timing id="11" start="5.717913" end="6.002358276643991" text="گیج" />
+		<timing id="12" start="6.0154195011337865" end="6.302040816326531" text="رفت" />
+		<timing id="13" start="6.323083" end="6.424671201814059" text="و" />
+		<timing id="14" start="6.450068" end="6.881814058956916" text="دراز" />
+		<timing id="15" start="6.903582" end="7.531972789115646" text="کشید" />
+	</timings>
+</xml>

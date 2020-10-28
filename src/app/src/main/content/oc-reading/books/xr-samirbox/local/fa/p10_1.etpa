@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سمیر این‌بار چه چیزی پیدا می‌کند؟ بله! یک آهن‌ربا. ">
+		<timing id="0" start="0" end="0.6501587301587302" text="سمیر" />
+		<timing id="1" start="0.674829" end="1.0354648526077097" text="این‌بار" />
+		<timing id="2" start="1.055056" end="1.205986394557823" text="چه" />
+		<timing id="3" start="1.237913" end="1.5085714285714287" text="چیزی" />
+		<timing id="4" start="1.528888" end="1.847437641723356" text="پیدا" />
+		<timing id="5" start="1.864126984126984" end="2.451156462585034" text="می‌کند" />
+		<timing id="6" start="3.644807" end="4.173786848072562" text="بله" />
+		<timing id="7" start="4.483628" end="4.812335600907029" text="یک" />
+		<timing id="8" start="4.874739" end="6.272290249433107" text="آهن‌ربا" />
+	</timings>
+</xml>

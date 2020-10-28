@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="عنکبوت راهِ خانه را بلد نیست.">
+		<timing id="0" start="0.0007256235827664399" end="0.5398639455782313" text="عنکبوت"/>
+		<timing id="1" start="0.5710657596371882" end="0.7219954648526077" text="راه"/>
+		<timing id="2" start="0.8620408163265306" end="1.1058503401360544" text="خانه"/>
+		<timing id="3" start="1.116398" end="1.291609977324263" text="را"/>
+		<timing id="4" start="1.295951" end="1.6747392290249432" text="بلد"/>
+		<timing id="5" start="1.68047" end="2.4322902494331067" text="نیست"/>
+	</timings>
+</xml>

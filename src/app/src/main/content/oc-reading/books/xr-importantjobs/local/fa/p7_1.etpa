@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس از آن، لیلا از یک کشاورز می‌پرسد.">
+		<timing id="0" start="0" end="0.24961451247165534" text="پس" />
+		<timing id="1" start="0.26702947845804986" end="0.4941496598639456" text="از" />
+		<timing id="2" start="0.528979" end="0.8293877551020408" text="آن" />
+		<timing id="3" start="1.105124" end="1.5847619047619048" text="لیلا" />
+		<timing id="4" start="1.59492" end="1.8220408163265307" text="از" />
+		<timing id="5" start="1.837278" end="2.097777777777778" text="یک" />
+		<timing id="6" start="2.116643" end="2.8974149659863944" text="کشاورز" />
+		<timing id="7" start="2.932244" end="3.7979138321995465" text="می‌پرسد" />
+	</timings>
+</xml>

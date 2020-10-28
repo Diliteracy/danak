@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="حالا هر کسی می‌تواند دیده‌ندیده را ببیند. او خیلی خوش‌حال است.">
+		<timing id="0" start="0" end="0.2503401360544218" text="حالا"/>
+		<timing id="1" start="0.262413" end="0.4926984126984127" text="هر"/>
+		<timing id="2" start="0.513015" end="0.8228571428571428" text="کسی"/>
+		<timing id="3" start="0.838332" end="1.4802721088435373" text="می‌تواند"/>
+		<timing id="4" start="1.733514" end="2.501224489795918" text="دیده‌ندیده"/>
+		<timing id="5" start="2.528798" end="2.74140589569161" text="را"/>
+		<timing id="6" start="2.753015" end="3.4068027210884355" text="ببیند"/>
+		<timing id="7" start="3.679637" end="3.7892063492063492" text="او"/>
+		<timing id="8" start="3.803718" end="4.316009070294784" text="خیلی"/>
+		<timing id="9" start="4.350113378684807" end="4.838458049886621" text="خوش‌حال"/>
+		<timing id="10" start="4.865306" end="5.426938775510204" text="است"/>
+	</timings>
+</xml>

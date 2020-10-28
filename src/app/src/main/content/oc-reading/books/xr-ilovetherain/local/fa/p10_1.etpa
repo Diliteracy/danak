@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="الان موهای من خیس شده‌اند. اما من خیلی خوش‌حال‌ام. ممنون‌ام از تو مادر!">
+		<timing id="0" start="0" end="0.523021" text="الان"/>
+		<timing id="1" start="0.7590022675736962" end="1.2415419501133786" text="موهای"/>
+		<timing id="2" start="1.2625850340136053" end="1.4164172335600906" text="من"/>
+		<timing id="3" start="1.4868027210884354" end="1.8009977324263038" text="خیس"/>
+		<timing id="4" start="1.8191383219954649" end="2.4315646258503403" text="شده‌اند"/>
+		<timing id="5" start="3.248015" end="3.6498866213151926" text="اما"/>
+		<timing id="6" start="3.664399" end="3.9248979591836735" text="من"/>
+		<timing id="7" start="4.115736" end="4.648344671201814" text="خیلی"/>
+		<timing id="8" start="4.722358276643991" end="5.500226757369615" text="خوش‌حال‌ام"/>
+		<timing id="9" start="6.02195" end="6.767891156462585" text="ممنون‌ام"/>
+		<timing id="10" start="6.777368" end="6.984126984126984" text="از"/>
+		<timing id="11" start="6.989931972789115" end="7.160453514739229" text="تو"/>
+		<timing id="12" start="7.177862" end="7.8040816326530615" text="مادر"/>
+	</timings>
+</xml>

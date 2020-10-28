@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه می‌گوید: «مادربزرگ! من هر روز دندان‌های جدیدم را مسواک می‌زنم.» مادربزرگ لبخند می‌زند.">
+		<timing id="0" start="0" end="0.23365079365079366" text="پونه" />
+		<timing id="1" start="0.254693" end="0.7764172335600907" text="می‌گوید" />
+		<timing id="2" start="1.520181" end="2.380770975056689" text="مادربزرگ" />
+		<timing id="3" start="2.576689" end="2.828480725623583" text="من" />
+		<timing id="4" start="2.8517" end="3.1920181405895693" text="هر" />
+		<timing id="5" start="3.197097505668934" end="3.4155102040816328" text="روز" />
+		<timing id="6" start="3.427622" end="4.210068027210884" text="دندان‌های" />
+		<timing id="7" start="4.229939" end="4.768798185941043" text="جدیدم" />
+		<timing id="8" start="4.774595" end="4.965442176870749" text="را" />
+		<timing id="9" start="4.9734240362811795" end="5.5082086167800455" text="مسواک" />
+		<timing id="10" start="5.514739" end="6.184489795918368" text="می‌زنم" />
+		<timing id="11" start="6.748299" end="7.572607709750567" text="مادربزرگ" />
+		<timing id="12" start="7.709024" end="8.367891156462585" text="لبخند" />
+		<timing id="13" start="8.39619" end="9.111655328798186" text="می‌زند" />
+	</timings>
+</xml>

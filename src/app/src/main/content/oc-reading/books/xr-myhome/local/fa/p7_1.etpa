@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما غذاهای لذیذی در آشپزخانه می‌پزیم.">
+		<timing id="0" start="0" end="0.23873015873015874" text="ما"/>
+		<timing id="1" start="0.26630385487528346" end="0.9861224489795918" text="غذاهای"/>
+		<timing id="2" start="1.011519" end="1.509297052154195" text="لذیذ"/>
+		<timing id="3" start="1.6653061224489796" end="1.9040362811791383" text="در"/>
+		<timing id="4" start="1.9424943310657596" end="2.738503401360544" text="آشپزخانه"/>
+		<timing id="5" start="2.755192" end="3.4982312925170067" text="می‌پزیم"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شاهو دارد سبزی می‌چیند.">
+		<timing id="0" start="0" end="0.44625850340136053" text="شاهو"/>
+		<timing id="1" start="0.4876190476190476" end="0.971609977324263" text="دارد"/>
+		<timing id="2" start="1.076825396825397" end="1.560090702947846" text="سبزی"/>
+		<timing id="3" start="1.586938" end="2.3836734693877553" text="می‌چیند"/>
+	</timings>
+</xml>

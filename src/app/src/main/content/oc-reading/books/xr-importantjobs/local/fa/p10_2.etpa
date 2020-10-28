@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها به توافق می‌رسند که همه‌ی شغل‌ها در جای خود مهم هستند.">
+		<timing id="0" start="0" end="0.32" text="آن‌ها" />
+		<timing id="1" start="0.333786" end="0.46439909297052157" text="به" />
+		<timing id="2" start="0.483265" end="1.0811791383219955" text="توافق" />
+		<timing id="3" start="1.105124" end="1.8263945578231293" text="می‌رسند" />
+		<timing id="4" start="2.056417" end="2.1775963718820863" text="که" />
+		<timing id="5" start="2.194285" end="2.5824943310657598" text="همه‌ی" />
+		<timing id="6" start="2.604988" end="3.409705215419501" text="شغل‌ها" />
+		<timing id="7" start="3.496780045351474" end="3.7601814058956915" text="در" />
+		<timing id="8" start="3.802993" end="4.10485260770975" text="جای" />
+		<timing id="9" start="4.14839" end="4.564172335600907" text="خود" />
+		<timing id="10" start="4.631655" end="5.198367346938776" text="مهم" />
+		<timing id="11" start="5.238276" end="6.205532879818594" text="هستند" />
+	</timings>
+</xml>

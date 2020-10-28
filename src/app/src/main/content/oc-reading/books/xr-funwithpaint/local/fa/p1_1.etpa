@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مینا و سینا دارند در باغ بازی می‌کنند.">
+		<timing id="0" start="0" end="0.2706575963718821" text="مینا"/>
+		<timing id="1" start="0.3352380952380952" end="0.43464852607709753" text="و"/>
+		<timing id="2" start="0.5079365079365079" end="0.9193650793650794" text="سینا"/>
+		<timing id="3" start="1.230657596371882" end="1.702312925170068" text="دارند "/>
+		<timing id="4" start="1.794467120181406" end="2.0731065759637186" text="در"/>
+		<timing id="5" start="2.0861678004535147" end="2.4714739229024945" text="باغ"/>
+		<timing id="6" start="2.499047" end="3.0338321995464854" text="بازی"/>
+		<timing id="7" start="3.048344" end="3.907482993197279" text="می‌کنند"/>
+	</timings>
+</xml>

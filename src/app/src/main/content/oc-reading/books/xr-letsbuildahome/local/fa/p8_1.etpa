@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من هم می‌خواهم خانه‌ام را در جای بلندی بسازم. خانه‌ی ما امن و دِنج خواهد بود.">
+		<timing id="0" start="0" end="0.17922902494331067" text="من"/>
+		<timing id="1" start="0.200337" end="0.4527891156462585" text="هم"/>
+		<timing id="2" start="0.462218" end="1.0463492063492064" text="می‌خواهم"/>
+		<timing id="3" start="1.259682" end="1.8104308390022676" text="خانه‌ام"/>
+		<timing id="4" start="1.820589" end="2.168888888888889" text="را"/>
+		<timing id="5" start="2.308934" end="2.5142857142857142" text="در"/>
+		<timing id="6" start="2.54107" end="2.9648979591836735" text="جای"/>
+		<timing id="7" start="3.001904" end="3.6215873015873017" text="بلندی"/>
+		<timing id="8" start="3.667301" end="4.378412698412698" text="بسازم"/>
+		<timing id="9" start="5.235958" end="5.818775510204081" text="خانه‌ی"/>
+		<timing id="10" start="5.827482993197279" end="6.256234" text="ما"/>
+		<timing id="11" start="6.484172" end="6.812154195011338" text="امن"/>
+		<timing id="12" start="6.825941" end="6.953650793650794" text="و"/>
+		<timing id="13" start="6.97234" end="7.3999092970521545" text="دنج"/>
+		<timing id="14" start="7.439818" end="7.930340136054422" text="خواهد"/>
+		<timing id="15" start="7.965895" end="8.465895" text="بود"/>
+	</timings>
+</xml>

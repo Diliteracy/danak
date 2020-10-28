@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا همه لبخند می‌زدند. ">
+		<timing id="0" start="0" end="0.3250793650793651" text="حالا" />
+		<timing id="1" start="0.345396" end="0.700952380952381" text="همه" />
+		<timing id="2" start="0.717354" end="1.2408163265306122" text="لبخند" />
+		<timing id="3" start="1.285079" end="2.0876190476190475" text="می‌زدند" />
+	</timings>
+</xml>

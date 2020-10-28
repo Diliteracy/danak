@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اچوو! آن‌قدر بلند عطسه کرد که ماهی از ترس از آب بیرون افتاد.">
+		<timing id="0" start="0" end="0.523021" text="اچوو"/>
+		<timing id="1" start="1.650793" end="2.284988662131519" text="آن‌قدر"/>
+		<timing id="2" start="2.301678" end="2.742857142857143" text="بلند"/>
+		<timing id="3" start="2.758095" end="3.1165532879818594" text="عطسه"/>
+		<timing id="4" start="3.134912" end="3.416235827664399" text="کرد"/>
+		<timing id="5" start="3.607074" end="3.759455782312925" text="که"/>
+		<timing id="6" start="3.77687" end="4.104126984126984" text="ماهی"/>
+		<timing id="7" start="4.111383" end="4.331972789115646" text="از"/>
+		<timing id="8" start="4.358095" end="4.673015873015873" text="ترس"/>
+		<timing id="9" start="4.734693" end="4.949478458049887" text="از"/>
+		<timing id="10" start="4.97298" end="5.196190476190476" text="آب"/>
+		<timing id="11" start="5.269478" end="5.691065759637188" text="بیرون"/>
+		<timing id="12" start="5.756371882086168" end="6.504489795918367" text="افتاد"/>
+	</timings>
+</xml>

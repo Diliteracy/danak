@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه خوش‌حال است. او خیلی قدبلند شده است.">
+		<timing id="0" start="0" end="0.2452607709750567" text="پونه" />
+		<timing id="1" start="0.26573" end="0.8264852607709751" text="خوش‌حال" />
+		<timing id="2" start="0.851882" end="1.1972789115646258" text="است" />
+		<timing id="3" start="1.365623" end="1.492607709750567" text="او" />
+		<timing id="4" start="1.5368707482993198" end="2.0230385487528344" text="خیلی" />
+		<timing id="5" start="2.048435" end="2.636916099773243" text="قدبلند" />
+		<timing id="6" start="2.658684" end="2.8879818594104307" text="شده" />
+		<timing id="7" start="2.919909" end="3.419909" text="است" />
+	</timings>
+</xml>

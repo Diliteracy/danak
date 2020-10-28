@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کلیدِ گم‌شده">
+		<timing id="0" start="0.02394557823129252" end="0.48689342403628116" text="کلید"/>
+		<timing id="1" start="0.498749" end="1.2974149659863945" text="گم‌شده"/>
+	</timings>
+</xml>

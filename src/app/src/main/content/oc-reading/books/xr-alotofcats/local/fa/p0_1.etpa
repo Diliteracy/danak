@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شمارِ زیادی گربه">
+		<timing id="0" start="0" end="0.5957369614512472" text="شمار" />
+		<timing id="1" start="0.609523" end="1.2328344671201814" text="زیادی" />
+		<timing id="2" start="1.256054" end="2.045532879818594" text="گربه" />
+	</timings>
+</xml>

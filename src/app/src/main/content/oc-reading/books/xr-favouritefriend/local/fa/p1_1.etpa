@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دوستِ محبوبِ ما همیشه به ما کمک می‌کند. می‌توانی حدس بزنی که او چه کسی است؟">
+		<timing id="0" start="0" end="0.3453968253968254" text="دوست" />
+		<timing id="1" start="0.383129" end="0.846077097505669" text="محبوب" />
+		<timing id="2" start="0.87365" end="1.0231292517006803" text="ما" />
+		<timing id="3" start="1.068117" end="1.7081179138321996" text="همیشه" />
+		<timing id="4" start="1.721179" end="1.8314739229024943" text="به" />
+		<timing id="5" start="1.845565" end="2.0063492063492063" text="ما" />
+		<timing id="6" start="2.031746" end="2.417777777777778" text="کمک" />
+		<timing id="7" start="2.430839" end="2.974331065759637" text="می‌کند" />
+		<timing id="8" start="3.797244" end="4.368979591836735" text="می‌توانی" />
+		<timing id="9" start="4.380589" end="4.819591836734694" text="حدس" />
+		<timing id="10" start="4.847891" end="5.3028571428571425" text="بزنی" />
+		<timing id="11" start="5.521269" end="5.640997732426304" text="که" />
+		<timing id="12" start="5.656235" end="5.7817687074829935" text="او" />
+		<timing id="13" start="5.799909" end="5.9675283446712015" text="چه" />
+		<timing id="14" start="5.982766" end="6.3107482993197275" text="کسی" />
+		<timing id="15" start="6.322358" end="6.826666666666667" text="است" />
+	</timings>
+</xml>

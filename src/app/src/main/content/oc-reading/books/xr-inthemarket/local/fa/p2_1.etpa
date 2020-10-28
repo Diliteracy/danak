@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها می‌خواهند ماهی بخرند.">
+		<timing id="0" start="0" end="0.32580498866213153" text="آن‌ها"/>
+		<timing id="1" start="0.35555555555555557" end="1.0405442176870747" text="می‌خواهند"/>
+		<timing id="2" start="1.289433" end="1.725532879818594" text="ماهی"/>
+		<timing id="3" start="1.762539" end="2.620952380952381" text="بخرند"/>
+	</timings>
+</xml>

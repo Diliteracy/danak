@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا با خودش فکر کرد: «این که جایزه نیست. این کار و زحمت است.» اما چیزی نگفت.">
+		<timing id="0" start="0" end="0.4157823129251701" text="دانا" />
+		<timing id="1" start="0.426666" end="0.5797732426303854" text="با" />
+		<timing id="2" start="0.598639" end="0.9853968253968254" text="خودش" />
+		<timing id="3" start="1.012187" end="1.285079365079365" text="فکر" />
+		<timing id="4" start="1.33297" end="1.83297" text="کرد" />
+		<timing id="5" start="2.434467" end="2.5999092970521542" text="این" />
+		<timing id="6" start="2.622403" end="2.835011337868481" text="که" />
+		<timing id="7" start="2.865487" end="3.5831292517006803" text="جایزه" />
+		<timing id="8" start="3.599092970521542" end="4.162445" text="نیست" />
+		<timing id="9" start="4.73034" end="4.903038548752835" text="این" />
+		<timing id="10" start="4.925532" end="5.214331065759637" text="کار" />
+		<timing id="11" start="5.246984" end="5.39718820861678" text="و" />
+		<timing id="12" start="5.427664" end="5.995827664399093" text="زحمت" />
+		<timing id="13" start="6.0495238095238095" end="6.483492" text="است" />
+		<timing id="14" start="7.098049" end="7.420226757369615" text="اما" />
+		<timing id="15" start="7.436892" end="7.857777777777778" text="چیزی" />
+		<timing id="16" start="7.875918367346939" end="8.716916099773243" text="نگفت" />
+	</timings>
+</xml>

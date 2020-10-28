@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="روز بعد، مادرم به من یک کلاه قرمز درخشان داد. من آن کلاه را دوست داشتم.">
+		<timing id="0" start="0" end="0.3461224489795918" text="روز"/>
+		<timing id="1" start="0.39764172335600906" end="0.7002267573696145" text="بعد"/>
+		<timing id="2" start="0.880181" end="1.4875283446712018" text="مادرم"/>
+		<timing id="3" start="1.519618" end="1.6384580498866212" text="به"/>
+		<timing id="4" start="1.649342" end="1.912018140589569" text="من"/>
+		<timing id="5" start="1.922902" end="2.2378231292517006" text="یک"/>
+		<timing id="6" start="2.246513" end="2.6993197278911563" text="کلاه"/>
+		<timing id="7" start="2.714557" end="3.2834467120181405" text="قرمز"/>
+		<timing id="8" start="3.3603628117913833" end="4.08453514739229" text="درخشان"/>
+		<timing id="9" start="4.096145" end="4.423401360544218" text="داد"/>
+		<timing id="10" start="4.729614" end="4.958911564625851" text="من"/>
+		<timing id="11" start="4.963265" end="5.175873015873016" text="آن"/>
+		<timing id="12" start="5.18971" end="5.469024943310657" text="کلاه"/>
+		<timing id="13" start="5.482811" end="5.697596371882086" text="را"/>
+		<timing id="14" start="5.721541" end="6.072743764172335" text="دوست"/>
+		<timing id="15" start="6.090158" end="6.888344671201814" text="داشتم"/>
+	</timings>
+</xml>

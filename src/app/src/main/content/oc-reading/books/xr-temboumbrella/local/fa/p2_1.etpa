@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او یک چترِ آبی دارد.">
+		<timing id="0" start="0" end="0.07909297052154195" text="او"/>
+		<timing id="1" start="0.1349659863945578" end="0.4549659863945578" text="یک"/>
+		<timing id="2" start="0.4774603174603175" end="0.7887528344671202" text="چتر"/>
+		<timing id="3" start="0.9977324263038548" end="1.423673469387755" text="آبی"/>
+		<timing id="4" start="1.4780952380952381" end="2.10140589569161" text="دارد"/>
+	</timings>
+</xml>

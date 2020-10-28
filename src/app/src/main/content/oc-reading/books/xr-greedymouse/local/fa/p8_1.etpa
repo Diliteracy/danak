@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش خورد و خورد.">
+		<timing id="0" start="0" end="0.523021" text="موش" />
+		<timing id="1" start="0.613877" end="1.103673469387755" text="خورد" />
+		<timing id="2" start="1.1356009070294784" end="1.230657596371882" text="و" />
+		<timing id="3" start="1.266938" end="2.010702947845805" text="خورد" />
+	</timings>
+</xml>

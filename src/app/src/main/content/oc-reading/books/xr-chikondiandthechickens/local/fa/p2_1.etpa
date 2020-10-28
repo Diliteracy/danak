@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر شیرین سرش خیلی شلوغ است. او دارد خانه را برای مراسم عروسی تمیز می‌کند.">
+		<timing id="0" start="0.277188" end="0.7161904761904762" text="مادر" />
+		<timing id="1" start="0.759002" end="1.1682539682539683" text="شیرین" />
+		<timing id="2" start="1.185668" end="1.5840362811791384" text="سرش" />
+		<timing id="3" start="1.61515" end="1.9874829931972788" text="خیلی" />
+		<timing id="4" start="2.0259410430839004" end="2.3560997732426303" text="شلوغ" />
+		<timing id="5" start="2.394557" end="2.894557" text="است" />
+		<timing id="6" start="3.120907" end="3.2682086167800453" text="او" />
+		<timing id="7" start="3.282534" end="3.6143310657596373" text="دارد" />
+		<timing id="8" start="3.67238" end="4.022857142857143" text="خانه" />
+		<timing id="9" start="4.058412698412698" end="4.20281179138322" text="را" />
+		<timing id="10" start="4.238367" end="4.568526077097506" text="برای" />
+		<timing id="11" start="4.606984" end="5.136689342403628" text="مراسم" />
+		<timing id="12" start="5.197641723356009" end="5.620680272108843" text="عروسی" />
+		<timing id="13" start="5.658412" end="6.040816326530612" text="تمیز" />
+		<timing id="14" start="6.0770975056689345" end="6.689523809523809" text="می‌کند" />
+	</timings>
+</xml>

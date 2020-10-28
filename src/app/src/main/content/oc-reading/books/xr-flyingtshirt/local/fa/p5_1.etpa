@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد، پیراهن را به زمین کشاورزی می‌برد.">
+		<timing id="0" start="0" end="0.6421768707482993" text="باد" />
+		<timing id="1" start="0.756099" end="1.3257142857142856" text="پیراهن" />
+		<timing id="2" start="1.354739" end="1.4984126984126984" text="را" />
+		<timing id="3" start="1.533242" end="1.624671201814059" text="به" />
+		<timing id="4" start="1.644988" end="2.126077097505669" text="زمین" />
+		<timing id="5" start="2.1732426303854875" end="3.023673469387755" text="کشاورزی" />
+		<timing id="6" start="3.038185" end="3.8537868480725623" text="می‌برد" />
+	</timings>
+</xml>

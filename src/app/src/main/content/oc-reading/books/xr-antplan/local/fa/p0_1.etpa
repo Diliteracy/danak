@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مورچه کوچولو یک نقشه‌ی زیرکانه دارد">
+		<timing id="0" start="0" end="0.43029478458049886" text="مورچه"/>
+		<timing id="1" start="0.4556916099773243" end="0.9338775510204081" text="کوچولو"/>
+		<timing id="2" start="1.097142" end="1.4193197278911565" text="یک"/>
+		<timing id="3" start="1.443265" end="2.0926984126984127" text="نقشه‌ی"/>
+		<timing id="4" start="2.147120181405896" end="2.843718820861678" text="زیرکانه"/>
+		<timing id="5" start="2.87492" end="3.473560090702948" text="دارد"/>
+	</timings>
+</xml>

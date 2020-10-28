@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دُم‌جنبانک با همه‌ی ما فرق می‌کند. ما چهار پا داریم اما او دو بال دارد.">
+		<timing id="0" start="0" end="0.9222675736961451" text="دم‌جنبانک" />
+		<timing id="1" start="1.080453" end="1.3010430839002267" text="با" />
+		<timing id="2" start="1.327165" end="1.9062131519274377" text="همه‌ی" />
+		<timing id="3" start="1.915646" end="2.1072108843537416" text="ما" />
+		<timing id="4" start="2.121723" end="2.5999092970521542" text="فرق" />
+		<timing id="5" start="2.6042630385487526" end="3.131111" text="می‌کند" />
+		<timing id="6" start="3.840187" end="4.077278911564626" text="ما" />
+		<timing id="7" start="4.090222" end="4.560544217687075" text="چهار" />
+		<timing id="8" start="4.580861" end="4.8087074829931975" text="پا" />
+		<timing id="9" start="4.822494" end="5.322494" text="داریم" />
+		<timing id="10" start="5.573514" end="5.945759637188209" text="اما" />
+		<timing id="11" start="5.967528" end="6.238185941043084" text="او" />
+		<timing id="12" start="6.259229" end="6.513197278911565" text="دو" />
+		<timing id="13" start="6.539319" end="6.994285714285715" text="بال" />
+		<timing id="14" start="7.008798" end="7.769251700680272" text="دارد" />
+	</timings>
+</xml>

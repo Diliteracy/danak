@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نه! آبِ دریا خانه‌ی شنی آن‌ها را شست و با خود برد.">
+		<timing id="0" start="0" end="0.6704761904761904" text="نه" />
+		<timing id="1" start="1.185668" end="1.3917460317460317" text="آب" />
+		<timing id="2" start="1.412789" end="1.9279818594104308" text="دریا" />
+		<timing id="3" start="2.040452" end="2.5382312925170067" text="خانه‌ی" />
+		<timing id="4" start="2.565516" end="2.984489795918367" text="شنی" />
+		<timing id="5" start="2.999727" end="3.2936054421768706" text="آن‌ها" />
+		<timing id="6" start="3.3146485260770975" end="3.4184126984126983" text="را" />
+		<timing id="7" start="3.4648526077097506" end="3.943809" text="شست" />
+		<timing id="8" start="4.064943" end="4.208616780045351" text="و" />
+		<timing id="9" start="4.228208616780045" end="4.386394557823129" text="با" />
+		<timing id="10" start="4.41034" end="4.712199546485261" text="خود" />
+		<timing id="11" start="4.724535" end="5.5423129251700685" text="برد" />
+	</timings>
+</xml>

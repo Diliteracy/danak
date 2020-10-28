@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما او می‌داند که راه‌های دیگری هست که او می‌تواند پرواز کند.">
+		<timing id="0" start="0" end="0.26049886621315194" text="اما" />
+		<timing id="1" start="0.276462" end="0.4527891156462585" text="او" />
+		<timing id="2" start="0.466575" end="1.1624489795918367" text="می‌داند" />
+		<timing id="3" start="1.2763718820861678" end="1.426575963718821" text="که" />
+		<timing id="4" start="1.43746" end="2.0477097505668933" text="راه‌های" />
+		<timing id="5" start="2.069478" end="2.4751020408163265" text="دیگری" />
+		<timing id="6" start="2.520090702947846" end="3.007755" text="هست" />
+		<timing id="7" start="3.196371" end="3.3030385487528346" text="که" />
+		<timing id="8" start="3.308843" end="3.4793650793650794" text="او" />
+		<timing id="9" start="3.495328" end="4.259410430839003" text="می‌تواند" />
+		<timing id="10" start="4.294979" end="4.963990929705216" text="پرواز" />
+		<timing id="11" start="4.977607" end="5.479183673469388" text="کند" />
+	</timings>
+</xml>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هفت روز تا تولد میلاد مانده است. این یعنی یک هفته‌ی کامل!">
+		<timing id="0" start="0" end="0.45641723356009073" text="هفت" />
+		<timing id="1" start="0.531156462585034" end="0.780045351473923" text="روز" />
+		<timing id="2" start="0.7989115646258503" end="0.9462131519274376" text="تا" />
+		<timing id="3" start="0.979591" end="1.5673469387755101" text="تولد" />
+		<timing id="4" start="1.621043" end="2.1420408163265305" text="میلاد" />
+		<timing id="5" start="2.184126" end="2.605714285714286" text="مانده" />
+		<timing id="6" start="2.632562" end="3.132562" text="است" />
+		<timing id="7" start="3.683265306122449" end="3.858140589569161" text="این" />
+		<timing id="8" start="3.876281179138322" end="4.210068027210884" text="یعنی" />
+		<timing id="9" start="4.218775" end="4.527891156462585" text="یک" />
+		<timing id="10" start="4.552917" end="5.104761904761904" text="هفته‌ی" />
+		<timing id="11" start="5.146122" end="5.954467120181406" text="کامل" />
+	</timings>
+</xml>

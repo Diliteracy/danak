@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اچوو! آن‌قدر بلند عطسه کرد که پرندگان از روی شاخه‌های درختان پرواز کردند.">
+		<timing id="0" start="0" end="0.523021" text="اچوو"/>
+		<timing id="1" start="1.865578" end="2.4968707482993198" text="آن‌قدر"/>
+		<timing id="2" start="2.521636" end="2.977233560090703" text="بلند"/>
+		<timing id="3" start="3.012416" end="3.400997732426304" text="عطسه"/>
+		<timing id="4" start="3.435827" end="3.676734693877551" text="کرد"/>
+		<timing id="5" start="3.711564" end="3.8458049886621315" text="که"/>
+		<timing id="6" start="3.858778" end="4.573605442176871" text="پرندگان"/>
+		<timing id="7" start="4.599727" end="4.778956916099773" text="از"/>
+		<timing id="8" start="4.8500680272108845" end="5.072108843537415" text="روی"/>
+		<timing id="9" start="5.121451247165533" end="5.83328798185941" text="شاخه‌های"/>
+		<timing id="10" start="5.847074" end="6.41015873015873" text="درختان"/>
+		<timing id="11" start="6.484172" end="7.149569160997732" text="پرواز"/>
+		<timing id="12" start="7.164081" end="7.904943310657597" text="کردند"/>
+	</timings>
+</xml>

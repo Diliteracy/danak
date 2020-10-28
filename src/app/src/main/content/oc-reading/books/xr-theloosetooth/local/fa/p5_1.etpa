@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه می‌گوید: «با دندان افتاده‌ام چه‌کار کنم مادربزرگ؟»">
+		<timing id="0" start="0" end="0.27936507936507937" text="پونه" />
+		<timing id="1" start="0.302813" end="1.0238548752834467" text="می‌گوید" />
+		<timing id="2" start="1.6304761904761904" end="1.787936507936508" text="با" />
+		<timing id="3" start="1.796643" end="2.241451247165533" text="دندان" />
+		<timing id="4" start="2.271201" end="3.0127891156462585" text="افتاده‌ام" />
+		<timing id="5" start="3.109297" end="3.4975056689342403" text="چه‌کار" />
+		<timing id="6" start="3.509115" end="3.8378231292517007" text="کنم" />
+		<timing id="7" start="3.861768" end="4.989387755102041" text="مادربزرگ" />
+	</timings>
+</xml>

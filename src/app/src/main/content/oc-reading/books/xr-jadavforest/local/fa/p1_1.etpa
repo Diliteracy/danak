@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جمال درختان را دوست دارد.">
+		<timing id="0" start="0" end="0.4890702947845805" text="جمال"/>
+		<timing id="1" start="0.507936" end="1.1377777777777778" text="درختان"/>
+		<timing id="2" start="1.1450340136054422" end="1.3445804988662131" text="را"/>
+		<timing id="3" start="1.360771" end="1.8684807256235827" text="دوست"/>
+		<timing id="4" start="1.883718" end="2.5338775510204083" text="دارد"/>
+	</timings>
+</xml>

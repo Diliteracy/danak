@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ریتا! اتاق خواب مرا به‌هم ریخته‌ای! من باید آن را تمیز و مرتب کنم.">
+		<timing id="0" start="0" end="0.5804988662131519" text="ریتا" />
+		<timing id="1" start="0.942585" end="1.2654875283446712" text="اتاق" />
+		<timing id="2" start="1.2770975056689342" end="1.5724263038548754" text="خواب" />
+		<timing id="3" start="1.579682" end="1.840907029478458" text="مرا" />
+		<timing id="4" start="1.859047" end="2.1928344671201816" text="به‌هم" />
+		<timing id="5" start="2.206621" end="2.9082993197278912" text="ریخته‌ای" />
+		<timing id="6" start="3.178231" end="3.394467120181406" text="من" />
+		<timing id="7" start="3.407528" end="3.757278911564626" text="باید" />
+		<timing id="8" start="3.776145" end="3.89297052154195" text="آن" />
+		<timing id="9" start="3.910447" end="4.039546485260771" text="را" />
+		<timing id="10" start="4.05043" end="4.4183219954648525" text="تمیز" />
+		<timing id="11" start="4.423997" end="4.5757823129251705" text="و" />
+		<timing id="12" start="4.586633" end="5.086633" text="مرتب" />
+		<timing id="13" start="5.146122" end="5.735328798185941" text="کنم" />
+	</timings>
+</xml>

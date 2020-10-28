@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تو دوست داری چه‌کاری انجام دهی؟">
+		<timing id="0" start="0" end="0.10303854875283447" text="تو"/>
+		<timing id="1" start="0.13424036281179139" end="0.38675736961451246" text="دوست"/>
+		<timing id="2" start="0.42086167800453517" end="0.5746938775510204" text="داری"/>
+		<timing id="3" start="0.607429" end="1.0129705215419502" text="چه‌کاری"/>
+		<timing id="4" start="1.1319727891156464" end="1.5564625850340137" text="انجام"/>
+		<timing id="5" start="1.598435" end="2.2407256235827666" text="دهی"/>
+	</timings>
+</xml>

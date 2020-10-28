@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او جوراب‌ها را از بندِ رخت پایین می‌کشد. پدر اگر ببیند که او چه‌کار می‌کند، عصبانی خواهد شد.">
+		<timing id="0" start="0" end="0.12698412698412698" text="او" />
+		<timing id="1" start="0.135691" end="0.6530612244897959" text="جوراب‌ها" />
+		<timing id="2" start="0.66975" end="0.7691609977324263" text="را" />
+		<timing id="3" start="0.78077" end="0.9912018140589569" text="از" />
+		<timing id="4" start="1.031826" end="1.3177324263038548" text="بند" />
+		<timing id="5" start="1.3714285714285714" end="1.5949206349206348" text="رخت" />
+		<timing id="6" start="1.723356" end="2.1304308390022677" text="پایین" />
+		<timing id="7" start="2.136235827664399" end="2.64803" text="می‌کشد" />
+		<timing id="8" start="3.284172" end="3.591111111111111" text="پدر" />
+		<timing id="9" start="3.599092" end="4.001088435374149" text="اگر" />
+		<timing id="10" start="4.021404" end="4.453877551020408" text="ببیند" />
+		<timing id="11" start="4.504671201814059" end="4.6439909297052155" text="که" />
+		<timing id="12" start="4.654875" end="4.794195011337869" text="او" />
+		<timing id="13" start="4.821043" end="5.273106575963719" text="چه‌کار" />
+		<timing id="14" start="5.294729" end="5.794729" text="می‌کند" />
+		<timing id="15" start="6.081451" end="6.743219954648526" text="عصبانی" />
+		<timing id="16" start="6.767165" end="7.128526077097506" text="خواهد" />
+		<timing id="17" start="7.134331" end="7.634331" text="شد" />
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه می‌گوید: «باید دنبال آن بدویم.»">
+		<timing id="0" start="0" end="0.33378684807256237" text="پونه" />
+		<timing id="1" start="0.356281" end="0.9774149659863945" text="می‌گوید" />
+		<timing id="2" start="1.383038" end="1.7821315192743765" text="باید" />
+		<timing id="3" start="1.798095" end="2.2755555555555556" text="دنبال" />
+		<timing id="4" start="2.295147" end="2.4946938775510206" text="آن" />
+		<timing id="5" start="2.541859410430839" end="3.5040362811791383" text="بدویم" />
+	</timings>
+</xml>

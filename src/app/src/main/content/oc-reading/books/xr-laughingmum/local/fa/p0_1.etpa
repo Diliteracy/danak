@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خندیدن با مامان">
+		<timing id="0" start="0" end="0.9099319727891156" text="خندیدن"/>
+		<timing id="1" start="1.0514285714285714" end="1.263310657596372" text="با"/>
+		<timing id="2" start="1.2836281179138322" end="2.0462585034013605" text="مامان"/>
+	</timings>
+</xml>

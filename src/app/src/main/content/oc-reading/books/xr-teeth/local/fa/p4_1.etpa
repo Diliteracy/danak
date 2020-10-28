@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="تمساح دندان‌های تیزی دارد.">
+		<timing id="0" start="0" end="0.523021" text="تمساح"/>
+		<timing id="1" start="0.7597278911564626" end="1.5941950113378685" text="دندان‌های"/>
+		<timing id="2" start="1.601297" end="2.0281179138321996" text="تیزی"/>
+		<timing id="3" start="2.038527" end="2.6231292517006803" text="دارد"/>
+	</timings>
+</xml>

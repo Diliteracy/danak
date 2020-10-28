@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدر و مادر مورچه کوچولو به او می‌گویند: «ما به تو افتخار می‌کنیم.»">
+		<timing id="0" start="0" end="0.22784580498866214" text="پدر"/>
+		<timing id="1" start="0.240181" end="0.3983673469387755" text="و"/>
+		<timing id="2" start="0.415782" end="0.7996371882086167" text="مادر"/>
+		<timing id="3" start="0.817052" end="1.14140589569161" text="مورچه"/>
+		<timing id="4" start="1.162206" end="1.662206" text="کوچولو"/>
+		<timing id="5" start="1.84526" end="1.9773242630385488" text="به"/>
+		<timing id="6" start="1.988934" end="2.1819501133786847" text="او"/>
+		<timing id="7" start="2.1884807256235828" end="2.986666666666667" text="می‌گویند"/>
+		<timing id="8" start="3.694149" end="3.8523356009070295" text="ما"/>
+		<timing id="9" start="3.863219954648526" end="3.945215419501134" text="به"/>
+		<timing id="10" start="3.953334" end="4.1512925170068025" text="تو"/>
+		<timing id="11" start="4.163628" end="4.88562358276644" text="افتخار"/>
+		<timing id="12" start="4.892154195011338" end="5.5154648526077095" text="می‌کنیم"/>
+	</timings>
+</xml>

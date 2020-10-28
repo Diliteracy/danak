@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌گوید: «نجاری مهم‌ترین شغلِ دنیاست. اگر ما نباشیم، هیچ میز و صندلی‌ای در خانه‌ها و مدرسه‌ها نیست.»">
+		<timing id="0" start="0" end="0.18358276643990928" text="او" />
+		<timing id="1" start="0.197369" end="0.9063038548752834" text="می‌گوید" />
+		<timing id="2" start="1.404081" end="2.086893424036281" text="نجاری" />
+		<timing id="3" start="2.105034" end="2.614421768707483" text="مهم‌ترین" />
+		<timing id="4" start="2.646349" end="2.988843537414966" text="شغل" />
+		<timing id="5" start="3.028752" end="3.7543764172335603" text="دنیاست" />
+		<timing id="6" start="4.323265" end="4.646893424036281" text="اگر" />
+		<timing id="7" start="4.687528" end="4.854421768707483" text="ما" />
+		<timing id="8" start="4.866757369614512" end="5.742585034013605" text="نباشیم" />
+		<timing id="9" start="5.799183" end="6.1249886621315195" text="هیچ" />
+		<timing id="10" start="6.148208" end="6.44281179138322" text="میز" />
+		<timing id="11" start="6.455873015873016" end="6.553832199546485" text="و" />
+		<timing id="12" start="6.567619" end="7.219229024943311" text="صندلی‌ای" />
+		<timing id="13" start="7.242448" end="7.432562358276644" text="در" />
+		<timing id="14" start="7.45941" end="7.97968253968254" text="خانه‌ها" />
+		<timing id="15" start="8.002554" end="8.171247165532879" text="و" />
+		<timing id="16" start="8.207032" end="8.87655328798186" text="مدرسه‌ها" />
+		<timing id="17" start="8.904852" end="9.534693877551021" text="نیست" />
+	</timings>
+</xml>

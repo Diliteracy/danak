@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یکی مانند من">
+		<timing id="0" start="0" end="0.3504761904761905" text="یکی"/>
+		<timing id="1" start="0.47891156462585033" end="0.9730612244897959" text="مانند"/>
+		<timing id="2" start="1.0470748299319728" end="1.5209070294784581" text="من"/>
+	</timings>
+</xml>

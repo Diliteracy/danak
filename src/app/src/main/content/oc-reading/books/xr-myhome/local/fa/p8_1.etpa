@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما صندلی‌ها را برای مهمان‌های مهم خود بیرون می‌آوریم.">
+		<timing id="0" start="0" end="0.1327891156462585" text="ما"/>
+		<timing id="1" start="0.22857142857142856" end="0.893968253968254" text="صندلی‌ها"/>
+		<timing id="2" start="0.911383" end="1.1421315192743764" text="را"/>
+		<timing id="3" start="1.429478" end="1.8895238095238096" text="برای"/>
+		<timing id="4" start="1.921451" end="2.701496598639456" text="مهمان‌های"/>
+		<timing id="5" start="2.756643" end="3.130340136054422" text="مهم"/>
+		<timing id="6" start="3.216689" end="3.582403628117914" text="خود"/>
+		<timing id="7" start="3.599092" end="4.073650793650794" text="بیرون"/>
+		<timing id="8" start="4.098321" end="5.125079365079365" text="می‌آوریم"/>
+	</timings>
+</xml>

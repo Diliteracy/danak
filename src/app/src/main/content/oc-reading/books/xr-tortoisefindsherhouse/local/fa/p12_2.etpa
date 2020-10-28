@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس آن‌ها کنار هم نشستند و منتظر ماندند تا توفان تمام شود.">
+		<timing id="0" start="0" end="0.2895238095238095" text="پس" />
+		<timing id="1" start="0.302585" end="0.7248979591836735" text="آن‌ها" />
+		<timing id="2" start="0.751746" end="1.0644897959183675" text="کنار" />
+		<timing id="3" start="1.083209" end="1.3177324263038548" text="هم" />
+		<timing id="4" start="1.333854" end="1.9940136054421769" text="نشستند" />
+		<timing id="5" start="2.17687" end="2.3590022675736964" text="و" />
+		<timing id="6" start="2.378826" end="2.9126530612244896" text="منتظر" />
+		<timing id="7" start="2.926708" end="3.426708" text="ماندند" />
+		<timing id="8" start="3.459408" end="3.632471655328798" text="تا" />
+		<timing id="9" start="3.6556916099773242" end="4.187182" text="توفان" />
+		<timing id="10" start="4.211235" end="4.609160997732427" text="تمام" />
+		<timing id="11" start="4.633106" end="5.270204081632653" text="شود" />
+	</timings>
+</xml>

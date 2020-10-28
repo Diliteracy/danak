@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دکتر گفت که هومان یک روز پرستار خوبی خواهد شد. هومان خیلی خوش‌حال بود.">
+		<timing id="0" start="0" end="0.4796371882086168" text="دکتر" />
+		<timing id="1" start="0.515192" end="0.8206802721088435" text="گفت" />
+		<timing id="2" start="0.846077" end="0.9708843537414966" text="که" />
+		<timing id="3" start="0.997006" end="1.3873922902494331" text="هومان" />
+		<timing id="4" start="1.420045" end="1.618140589569161" text="یک" />
+		<timing id="5" start="1.640634" end="1.9062131519274377" text="روز" />
+		<timing id="6" start="1.952653" end="2.657233560090703" text="پرستار" />
+		<timing id="7" start="2.678276" end="2.9895691609977324" text="خوبی" />
+		<timing id="8" start="3.029478" end="3.3356916099773244" text="خواهد" />
+		<timing id="9" start="3.368344" end="3.868344" text="شد" />
+		<timing id="10" start="4.356643" end="4.727437641723356" text="هومان" />
+		<timing id="11" start="4.746026" end="5.37469387755102" text="خیلی" />
+		<timing id="12" start="5.384684" end="5.9058503401360545" text="خوش‌حال" />
+		<timing id="13" start="5.9261678004535145" end="6.49578231292517" text="بود" />
+	</timings>
+</xml>

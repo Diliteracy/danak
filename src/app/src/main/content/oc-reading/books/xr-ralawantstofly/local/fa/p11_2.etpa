@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او پشت دستگاه کنترل هواپیما می‌نشیند و هواپیما را به پرواز درمی‌آورد.">
+		<timing id="0" start="0" end="0.14657596371882087" text="او" />
+		<timing id="1" start="0.166167" end="0.5086621315192744" text="پشت" />
+		<timing id="2" start="0.536235" end="1.1145578231292517" text="دستگاه" />
+		<timing id="3" start="1.126167" end="1.6261224489795918" text="کنترل" />
+		<timing id="4" start="1.639909" end="2.2240362811791385" text="هواپیما" />
+		<timing id="5" start="2.247981" end="2.9750566893424035" text="می‌نشیند" />
+		<timing id="6" start="3.231927" end="3.3081179138321994" text="و" />
+		<timing id="7" start="3.318276" end="3.868299319727891" text="هواپیما" />
+		<timing id="8" start="3.889342" end="4.148390022675737" text="را" />
+		<timing id="9" start="4.27827664399093" end="4.371156462585034" text="به" />
+		<timing id="10" start="4.390022" end="5.002448979591836" text="پرواز" />
+		<timing id="11" start="5.014784580498866" end="5.995827664399093" text="درمی‌آورد" />
+	</timings>
+</xml>

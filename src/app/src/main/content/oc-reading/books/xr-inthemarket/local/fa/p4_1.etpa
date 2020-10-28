@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها می‌خواهند برای دانا کفش بخرند.">
+		<timing id="0" start="0" end="0.31564625850340133" text="آن‌ها"/>
+		<timing id="1" start="0.34321995464852606" end="1.0122448979591836" text="می‌خواهند"/>
+		<timing id="2" start="1.2248526077097506" end="1.7298866213151927" text="برای"/>
+		<timing id="3" start="1.774875" end="2.2066213151927436" text="دانا"/>
+		<timing id="4" start="2.390204081632653" end="2.861859410430839" text="کفش"/>
+		<timing id="5" start="2.88" end="3.760907029478458" text="بخرند"/>
+	</timings>
+</xml>

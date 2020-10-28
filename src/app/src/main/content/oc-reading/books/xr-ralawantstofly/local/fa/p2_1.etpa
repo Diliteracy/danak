@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا آرزو دارد که بتواند مانند یک پرنده پرواز کند.">
+		<timing id="0" start="0" end="0.523021" text="رویا" />
+		<timing id="1" start="0.671927" end="1.1326984126984128" text="آرزو" />
+		<timing id="2" start="1.149387" end="1.4853514739229026" text="دارد" />
+		<timing id="3" start="1.512199" end="1.6754648526077098" text="که" />
+		<timing id="4" start="1.689251" end="2.422857142857143" text="بتواند" />
+		<timing id="5" start="2.557823" end="2.9358730158730157" text="مانند" />
+		<timing id="6" start="2.9960997732426304" end="3.238458049886621" text="یک" />
+		<timing id="7" start="3.269659" end="3.9604535147392292" text="پرنده" />
+		<timing id="8" start="4.008344671201814" end="4.654875283446712" text="پرواز" />
+		<timing id="9" start="4.659989" end="5.257142857142857" text="کند" />
+	</timings>
+</xml>

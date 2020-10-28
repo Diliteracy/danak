@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر به مزرعه می‌رود. او می‌خواهد ذرت بچیند.">
+		<timing id="0" start="0" end="0.4360997732426304" text="مادر"/>
+		<timing id="1" start="0.45726" end="0.6341950113378685" text="به"/>
+		<timing id="2" start="0.668454" end="1.242267573696145" text="مزرعه"/>
+		<timing id="3" start="1.265408" end="1.8909750566893424" text="می‌رود"/>
+		<timing id="4" start="2.196462" end="2.351746031746032" text="او"/>
+		<timing id="5" start="2.398185" end="2.985215419501134" text="می‌خواهد"/>
+		<timing id="6" start="3.0839" end="3.7746938775510204" text="ذرت"/>
+		<timing id="7" start="3.796026" end="4.658503401360544" text="بچیند"/>
+	</timings>
+</xml>

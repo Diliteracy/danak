@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عمو گفت: «آفرین دانا!»">
+		<timing id="0" start="0" end="0.3765986394557823" text="عمو" />
+		<timing id="1" start="0.400652" end="0.9636281179138322" text="گفت" />
+		<timing id="2" start="1.30975" end="2.1021315192743764" text="آفرین" />
+		<timing id="3" start="2.134058" end="3.0526984126984127" text="دانا" />
+	</timings>
+</xml>

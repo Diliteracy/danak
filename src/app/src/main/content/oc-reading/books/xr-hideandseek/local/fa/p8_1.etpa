@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ناگهان او صدای پدرش را می‌شنود. او فریاد می‌زند: «پونه! پونه! کجایی؟»">
+		<timing id="0" start="0" end="0.6653968253968254" text="ناگهان"/>
+		<timing id="1" start="1.018775" end="1.2509750566893425" text="او"/>
+		<timing id="2" start="1.287256" end="1.992562358276644" text="صدای"/>
+		<timing id="3" start="2.024383" end="2.5759637188208617" text="پدرش"/>
+		<timing id="4" start="2.605714285714286" end="2.9438548752834466" text="را"/>
+		<timing id="5" start="3.030929" end="3.8646712018140588" text="می‌شنود"/>
+		<timing id="6" start="5.039455" end="5.138866213151927" text="او"/>
+		<timing id="7" start="5.171519274376418" end="5.789750566893424" text="فریاد"/>
+		<timing id="8" start="5.807891" end="6.438458049886622" text="می‌زند"/>
+		<timing id="9" start="6.90140589569161" end="7.484081632653061" text="پونه"/>
+		<timing id="10" start="7.925986" end="8.602267573696144" text="پونه"/>
+		<timing id="11" start="8.713287" end="9.804625850340136" text="کجایی"/>
+	</timings>
+</xml>

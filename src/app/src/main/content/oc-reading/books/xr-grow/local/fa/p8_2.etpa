@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بعد از آن، روی دانه را با خاک پوشاند.">
+		<timing id="0" start="0" end="0.30984126984126986" text="بعد" />
+		<timing id="1" start="0.328707" end="0.4818140589569161" text="از" />
+		<timing id="2" start="0.5318820861678004" end="0.7648072562358277" text="آن" />
+		<timing id="3" start="1.009342" end="1.3975510204081634" text="روی" />
+		<timing id="4" start="1.428752" end="1.7248072562358276" text="دانه" />
+		<timing id="5" start="1.748752" end="1.9047619047619047" text="را" />
+		<timing id="6" start="1.9170975056689343" end="2.0839909297052155" text="با" />
+		<timing id="7" start="2.108662" end="2.5331519274376415" text="خاک" />
+		<timing id="8" start="2.576689" end="3.495328798185941" text="پوشاند" />
+	</timings>
+</xml>

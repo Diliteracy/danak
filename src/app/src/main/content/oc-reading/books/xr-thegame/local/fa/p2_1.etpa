@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید توپ را پرتاب می‌کند.">
+		<timing id="0" start="0" end="0.5797732426303854" text="خورشید"/>
+		<timing id="1" start="0.603855" end="0.8685714285714285" text="توپ"/>
+		<timing id="2" start="0.878004" end="1.1312471655328797" text="را"/>
+		<timing id="3" start="1.1370521541950114" end="1.7901133786848074" text="پرتاب"/>
+		<timing id="4" start="1.8191383219954649" end="2.660136054421769" text="می‌کند"/>
+	</timings>
+</xml>

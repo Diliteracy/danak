@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="موش کوچک درون ریش‌های پادشاه زندگی می‌کند. شاه، موش را با خود به همه جا می‌برد.">
+		<timing id="0" start="0" end="0.36498866213151926" text="موش"/>
+		<timing id="1" start="0.387522" end="0.9498412698412698" text="کوچک"/>
+		<timing id="2" start="1.215419" end="1.715419" text="درون"/>
+		<timing id="3" start="1.756009" end="2.436643990929705" text="ریش‌های"/>
+		<timing id="4" start="2.515736" end="3.097687074829932" text="پادشاه"/>
+		<timing id="5" start="3.14641" end="3.759455782312925" text="زندگی"/>
+		<timing id="6" start="3.777596371882086" end="4.389297052154195" text="می‌کند"/>
+		<timing id="7" start="5.181678" end="5.701224489795918" text="شاه"/>
+		<timing id="8" start="5.956643" end="6.293333333333333" text="موش"/>
+		<timing id="9" start="6.305668" end="6.469659863945578" text="را"/>
+		<timing id="10" start="6.483446" end="6.669931972789116" text="با"/>
+		<timing id="11" start="6.679724" end="7.04" text="خود"/>
+		<timing id="12" start="7.222857142857142" end="7.337505668934241" text="به"/>
+		<timing id="13" start="7.391927437641724" end="7.724263038548753" text="همه"/>
+		<timing id="14" start="7.794648526077098" end="8.045714285714286" text="جا"/>
+		<timing id="15" start="8.056687" end="8.796734693877552" text="می‌برد"/>
+	</timings>
+</xml>

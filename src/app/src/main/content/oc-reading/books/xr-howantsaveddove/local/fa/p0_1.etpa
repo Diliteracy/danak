@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چگونه مورچه جانِ کبوتر را نجات داد">
+		<timing id="0" start="0" end="0.514467120181406" text="چگونه"/>
+		<timing id="1" start="0.527528" end="1.28" text="مورچه"/>
+		<timing id="2" start="1.448344" end="1.931609977324263" text="جان"/>
+		<timing id="3" start="1.955213" end="2.54984126984127" text="کبوتر"/>
+		<timing id="4" start="2.55382" end="2.795827664399093" text="را"/>
+		<timing id="5" start="2.808163" end="3.3647165532879817" text="نجات"/>
+		<timing id="6" start="3.395192" end="3.895192" text="داد"/>
+	</timings>
+</xml>

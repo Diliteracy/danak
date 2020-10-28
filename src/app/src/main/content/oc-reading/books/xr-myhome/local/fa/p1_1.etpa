@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این خانه‌ی من است.">
+		<timing id="0" start="0" end="0.13569160997732427" text="این"/>
+		<timing id="1" start="0.20535147392290248" end="0.7568699999999999" text="خانه‌ی"/>
+		<timing id="2" start="0.812698" end="1.0782766439909297" text="من"/>
+		<timing id="3" start="1.1043990929705216" end="1.615283" text="است"/>
+	</timings>
+</xml>

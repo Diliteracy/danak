@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا هواپیماها را بیشتر از همه دوست دارد.">
+		<timing id="0" start="0" end="0.4926984126984127" text="رویا" />
+		<timing id="1" start="0.661043" end="1.480997732426304" text="هواپیماها" />
+		<timing id="2" start="1.495641" end="1.7697959183673468" text="را" />
+		<timing id="3" start="1.8917006802721088" end="2.3016780045351473" text="بیشتر" />
+		<timing id="4" start="2.309659" end="2.5128344671201814" text="از" />
+		<timing id="5" start="2.530975" end="2.8974149659863944" text="همه" />
+		<timing id="6" start="2.911201814058957" end="3.2551473922902496" text="دوست" />
+		<timing id="7" start="3.261678" end="3.761678" text="دارد" />
+	</timings>
+</xml>

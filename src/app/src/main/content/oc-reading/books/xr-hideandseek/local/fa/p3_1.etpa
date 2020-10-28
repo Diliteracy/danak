@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دانا و خورشید او را صدا می‌زنند. پونه پاسخ نمی‌دهد.">
+		<timing id="0" start="0" end="0.38675736961451246" text="دانا"/>
+		<timing id="1" start="0.421587" end="0.513015873015873" text="و"/>
+		<timing id="2" start="0.5384126984126985" end="1.115283446712018" text="خورشید"/>
+		<timing id="3" start="1.301768" end="1.4461678004535148" text="او"/>
+		<timing id="4" start="1.44907" end="1.5644444444444445" text="را"/>
+		<timing id="5" start="1.613061224489796" end="2.0709297052154194" text="صدا"/>
+		<timing id="6" start="2.09052" end="2.9300680272108846" text="می‌زنند"/>
+		<timing id="7" start="3.692698" end="4.162902494331066" text="پونه"/>
+		<timing id="8" start="4.181768" end="4.654149659863946" text="پاسخ"/>
+		<timing id="9" start="4.668038" end="5.71936507936508" text="نمی‌دهد"/>
+	</timings>
+</xml>

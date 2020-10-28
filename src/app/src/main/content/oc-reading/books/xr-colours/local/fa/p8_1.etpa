@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بز، رنگ سبز را دوست دارد. چه خوش‌مزه!">
+		<timing id="0" start="0" end="0.3613605442176871" text="بز"/>
+		<timing id="1" start="0.528253" end="0.941859410430839" text="رنگ"/>
+		<timing id="2" start="0.989750566893424" end="1.484625850340136" text="سبز"/>
+		<timing id="3" start="1.489384" end="1.7030385487528346" text="را"/>
+		<timing id="4" start="1.716384" end="2.052063492063492" text="دوست"/>
+		<timing id="5" start="2.062946" end="2.562946" text="دارد"/>
+		<timing id="6" start="2.785668" end="2.9380498866213154" text="چه"/>
+		<timing id="7" start="2.985215" end="4.195555555555556" text="خوش‌مزه"/>
+	</timings>
+</xml>

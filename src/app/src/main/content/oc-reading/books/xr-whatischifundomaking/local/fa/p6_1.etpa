@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید پیش عمو جمشید می‌رود.">
+		<timing id="0" start="0" end="0.5028571428571429" text="خورشید" />
+		<timing id="1" start="0.521723" end="0.7822222222222223" text="پیش" />
+		<timing id="2" start="0.80399" end="1.0434467120181405" text="عمو" />
+		<timing id="3" start="1.078276" end="1.5332426303854876" text="جمشید" />
+		<timing id="4" start="1.567346" end="2.3590022675736964" text="می‌رود" />
+	</timings>
+</xml>

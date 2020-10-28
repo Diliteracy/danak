@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خوش‌بختانه من خیلی تند می‌دوم.">
+		<timing id="0" start="0.026122" end="0.8591383219954648" text="خوش‌بختانه"/>
+		<timing id="1" start="1.0652154195011339" end="1.2959637188208617" text="من"/>
+		<timing id="2" start="1.3264399092970522" end="1.8793650793650793" text="خیلی"/>
+		<timing id="3" start="1.8967800453514738" end="2.2639455782312927" text="تند"/>
+		<timing id="4" start="2.2857142857142856" end="3.0897052154195013" text="می‌دوم"/>
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما یک بستنی و یک عروسک گرفتیم.">
+		<timing id="0" start="0" end="0.13351473922902493" text="ما"/>
+		<timing id="1" start="0.2198639455782313" end="0.4731065759637188" text="یک"/>
+		<timing id="2" start="0.536235" end="1.200907029478458" text="بستنی"/>
+		<timing id="3" start="1.3881179138321995" end="1.5310657596371882" text="و"/>
+		<timing id="4" start="1.5840362811791384" end="1.8126077097505668" text="یک"/>
+		<timing id="5" start="1.8467120181405896" end="2.5295238095238095" text="عروسک"/>
+		<timing id="6" start="2.54501" end="3.2921541950113378" text="گرفتیم"/>
+	</timings>
+</xml>

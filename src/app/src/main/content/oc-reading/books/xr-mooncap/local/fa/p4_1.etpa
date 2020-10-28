@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باد کلاه‌ام را به بالای یک درخت بلند برد. کلاه من به یک شاخه گیر کرد.">
+		<timing id="0" start="0" end="0.33886621315192744" text="باد"/>
+		<timing id="1" start="0.566712" end="1.0601360544217686" text="کلاهم"/>
+		<timing id="2" start="1.073197" end="1.3859410430839003" text="را"/>
+		<timing id="3" start="1.417142" end="1.5876643990929704" text="به"/>
+		<timing id="4" start="1.618866" end="2.094875283446712" text="بالای"/>
+		<timing id="5" start="2.1072108843537416" end="2.3626303854875284" text="یک"/>
+		<timing id="6" start="2.38077" end="2.8945124716553288" text="درخت"/>
+		<timing id="7" start="2.9547392290249435" end="3.4401814058956917" text="بلند"/>
+		<timing id="8" start="3.456145" end="3.956145" text="برد"/>
+		<timing id="9" start="4.498866" end="4.835555555555556" text="کلاه"/>
+		<timing id="10" start="4.879092970521542" end="5.145396825396825" text="من"/>
+		<timing id="11" start="5.274557" end="5.404444444444445" text="به"/>
+		<timing id="12" start="5.416679" end="5.654784580498866" text="یک"/>
+		<timing id="13" start="5.662756" end="6.135873015873016" text="شاخه"/>
+		<timing id="14" start="6.183038" end="6.446439909297053" text="گیر"/>
+		<timing id="15" start="6.464719" end="7.075555555555556" text="کرد"/>
+	</timings>
+</xml>

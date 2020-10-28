@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این‌جا جایی است که مورچه کوچولو کتاب می‌خواند.">
+		<timing id="0" start="0" end="0.44117913832199546" text="این‌جا"/>
+		<timing id="1" start="0.653061" end="1.028934240362812" text="جایی"/>
+		<timing id="2" start="1.124716553287982" end="1.3728798185941042" text="است"/>
+		<timing id="3" start="1.392471" end="1.5180045351473923" text="که"/>
+		<timing id="4" start="1.529919" end="1.8314739229024943" text="مورچه"/>
+		<timing id="5" start="1.9475736961451247" end="2.4424489795918367" text="کوچولو"/>
+		<timing id="6" start="2.524444" end="2.9939229024943312" text="کتاب"/>
+		<timing id="7" start="3.031655" end="3.8443537414965987" text="می‌خواند"/>
+	</timings>
+</xml>

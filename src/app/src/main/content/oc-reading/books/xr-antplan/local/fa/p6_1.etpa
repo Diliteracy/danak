@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ملکه غذا می‌خواهد. او می‌خواهد انبارِ غذای‌اش پر باشد.">
+		<timing id="0" start="0" end="0.523021" text="ملکه"/>
+		<timing id="1" start="0.761904" end="1.1798639455782314" text="غذا"/>
+		<timing id="2" start="1.1878458049886622" end="1.700181" text="می‌خواهد"/>
+		<timing id="3" start="2.24" end="2.372063492063492" text="او"/>
+		<timing id="4" start="2.431564" end="2.931564" text="می‌خواهد"/>
+		<timing id="5" start="3.18839" end="3.8980498866213154" text="انبار"/>
+		<timing id="6" start="3.925623" end="4.6033560090702945" text="غذایش"/>
+		<timing id="7" start="4.857324" end="5.149750566893424" text="پر"/>
+		<timing id="8" start="5.165714" end="5.761451247165533" text="باشد"/>
+	</timings>
+</xml>

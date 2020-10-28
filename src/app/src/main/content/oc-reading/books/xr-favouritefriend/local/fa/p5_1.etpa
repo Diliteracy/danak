@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من تمساح هستم. من احساس بدی دارم چون نمی‌توانم دندان‌های‌ام را مسواک بزنم.">
+		<timing id="0" start="0" end="0.25396825396825395" text="من" />
+		<timing id="1" start="0.2938775510204082" end="0.8620408163265306" text="تمساح" />
+		<timing id="2" start="0.881632" end="1.4098866213151928" text="هستم" />
+		<timing id="3" start="2.236989" end="2.5570975056689345" text="من" />
+		<timing id="4" start="2.571609" end="3.229750566893424" text="احساس" />
+		<timing id="5" start="3.258049" end="3.5519274376417234" text="بدی" />
+		<timing id="6" start="3.562811" end="4.017777777777778" text="دارم" />
+		<timing id="7" start="4.218049" end="4.460408163265306" text="چون" />
+		<timing id="8" start="4.469841" end="5.255691609977324" text="نمی‌توانم" />
+		<timing id="9" start="5.282539" end="6.038639455782313" text="دندان‌های‌ام" />
+		<timing id="10" start="6.060408" end="6.2686621315192745" text="را" />
+		<timing id="11" start="6.284625" end="6.77079365079365" text="مسواک" />
+		<timing id="12" start="6.794013" end="7.4071655328798185" text="بزنم" />
+	</timings>
+</xml>

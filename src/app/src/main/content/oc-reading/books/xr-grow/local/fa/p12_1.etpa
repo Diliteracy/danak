@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما گیاه دانا رشد کرد و رشد کرد و تبدیل به یک آفتابگردان زیبا شد. همه آمدند که به آن نگاه کنند.">
+		<timing id="0" start="0" end="0.43174603174603177" text="اما" />
+		<timing id="1" start="0.453514" end="0.953514" text="گیاه" />
+		<timing id="2" start="0.9723356009070295" end="1.3830385487528345" text="دانا" />
+		<timing id="3" start="1.403356" end="1.9918367346938775" text="رشد" />
+		<timing id="4" start="2.052789" end="2.427936507936508" text="کرد" />
+		<timing id="5" start="2.456961" end="2.686984126984127" text="و" />
+		<timing id="6" start="2.699453" end="3.255873015873016" text="رشد" />
+		<timing id="7" start="3.296507" end="3.707936507936508" text="کرد" />
+		<timing id="8" start="3.921269" end="4.112108843537415" text="و" />
+		<timing id="9" start="4.180316" end="4.718730158730159" text="تبدیل" />
+		<timing id="10" start="4.731791" end="4.865306122448979" text="به" />
+		<timing id="11" start="4.881828" end="5.151201814058957" text="یک" />
+		<timing id="12" start="5.217233" end="6.45297052154195" text="آفتابگردان" />
+		<timing id="13" start="6.495056" end="6.8723809523809525" text="زیبا" />
+		<timing id="14" start="6.901861" end="7.401861" text="شد" />
+		<timing id="15" start="7.672018" end="7.989115646258504" text="همه" />
+		<timing id="16" start="8.017242" end="8.721995464852608" text="آمدند" />
+		<timing id="17" start="8.844625" end="8.960725623582766" text="که" />
+		<timing id="18" start="8.993378" end="9.10875283446712" text="به" />
+		<timing id="19" start="9.131972" end="9.340226757369615" text="آن" />
+		<timing id="20" start="9.366283" end="9.764716553287982" text="نگاه" />
+		<timing id="21" start="9.816961" end="10.58031746031746" text="کنند" />
+	</timings>
+</xml>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در مهمانی خیلی به خرگوش خوش می‌گذرد. او غذا می‌خورد و نوشیدنی می‌نوشد.">
+		<timing id="0" start="0" end="0.23147392290249433" text="در" />
+		<timing id="1" start="0.243083" end="0.844625850340136" text="مهمانی" />
+		<timing id="2" start="0.902675" end="1.2872562358276645" text="خیلی" />
+		<timing id="3" start="1.298866" end="1.4011791383219954" text="به" />
+		<timing id="4" start="1.4098866213151928" end="1.974421768707483" text="خرگوش" />
+		<timing id="5" start="1.9838548752834466" end="2.2791836734693875" text="خوش" />
+		<timing id="6" start="2.305907" end="3.038185941043084" text="می‌گذرد" />
+		<timing id="7" start="4.087437" end="4.174512471655329" text="او" />
+		<timing id="8" start="4.220226757369614" end="4.612063492063492" text="غذا" />
+		<timing id="9" start="4.641088" end="5.047437641723356" text="می‌خورد" />
+		<timing id="10" start="5.059773" end="5.239002267573696" text="و" />
+		<timing id="11" start="5.256417" end="5.8920634920634924" text="نوشیدنی" />
+		<timing id="12" start="5.90585" end="6.662675736961451" text="می‌نوشد" />
+	</timings>
+</xml>

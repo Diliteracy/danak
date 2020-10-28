@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا داشت به خانه می‌رفت. او احساس خستگی می‌کرد. ">
+		<timing id="0" start="0" end="0.5093877551020408" text="دانا" />
+		<timing id="1" start="0.526802" end="0.827936507936508" text="داشت" />
+		<timing id="2" start="0.881632" end="0.9614512471655329" text="به" />
+		<timing id="3" start="0.991201" end="1.3489342403628117" text="خانه" />
+		<timing id="4" start="1.391746" end="1.891746" text="می‌رفت" />
+		<timing id="5" start="2.67102" end="2.817596371882086" text="او" />
+		<timing id="6" start="2.835736" end="3.29578231292517" text="احساس" />
+		<timing id="7" start="3.3726984126984125" end="4.035192743764172" text="خستگی" />
+		<timing id="8" start="4.08018" end="4.797097505668934" text="می‌کرد" />
+	</timings>
+</xml>

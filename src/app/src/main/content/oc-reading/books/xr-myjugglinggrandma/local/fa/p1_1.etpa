@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ می‌داند چه‌طور در آشپزخانه تردستی کند. «به من نگاه کن پدربزرگ!»">
+		<timing id="0" start="0" end="0.7880272108843538" text="مادربزرگ" />
+		<timing id="1" start="0.796408" end="1.4824489795918367" text="می‌داند" />
+		<timing id="2" start="1.586213" end="1.959909297052154" text="چه‌طور" />
+		<timing id="3" start="1.9889342403628119" end="2.18702947845805" text="در" />
+		<timing id="4" start="2.20734693877551" end="2.940952380952381" text="آشپزخانه" />
+		<timing id="5" start="2.966171" end="3.676734693877551" text="تردستی" />
+		<timing id="6" start="3.698319" end="4.198319" text="کند" />
+		<timing id="7" start="5.421859" end="5.497324263038549" text="به" />
+		<timing id="8" start="5.505306" end="5.704852607709751" text="من" />
+		<timing id="9" start="5.709206349206349" end="5.964625850340136" text="نگاه" />
+		<timing id="10" start="6.000907029478458" end="6.167800453514739" text="کن" />
+		<timing id="11" start="6.188117" end="7.116916099773243" text="پدربزرگ" />
+	</timings>
+</xml>

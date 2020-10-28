@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او به شیرین می‌گوید: »این مرغ‌ها را از خانه بیرون ببر! آن‌ها کثیف هستند.«">
+		<timing id="0" start="0" end="0.08852607709750566" text="او" />
+		<timing id="1" start="0.12117913832199546" end="0.2365532879818594" text="به" />
+		<timing id="2" start="0.283718820861678" end="0.6987755102040817" text="شیرین" />
+		<timing id="3" start="0.719092" end="1.3075736961451248" text="می‌گوید" />
+		<timing id="4" start="2.08907" end="2.261768707482993" text="این" />
+		<timing id="5" start="2.299501" end="2.5788662131519273" text="مرغ‌ها" />
+		<timing id="6" start="2.602811" end="2.6913378684807254" text="را" />
+		<timing id="7" start="2.726167" end="2.8974149659863944" text="از" />
+		<timing id="8" start="2.935147" end="3.2435374149659864" text="خانه" />
+		<timing id="9" start="3.296507" end="3.611428571428571" text="بیرون" />
+		<timing id="10" start="3.647709" end="4.147709" text="ببر" />
+		<timing id="11" start="4.49814" end="4.794920634920635" text="آن‌ها" />
+		<timing id="12" start="4.828299" end="5.310113378684807" text="کثیف" />
+		<timing id="13" start="5.363809523809524" end="6.182312925170068" text="هستند" />
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گنجشک پایین آمد و پشت سر حلزون، روی لاکِ لاک‌پشت نشست.">
+		<timing id="0" start="0" end="0.4745578231292517" text="گنجشک" />
+		<timing id="1" start="0.54712" end="0.8859863945578231" text="پایین" />
+		<timing id="2" start="0.912108" end="1.412108" text="آمد" />
+		<timing id="3" start="1.644988" end="1.7872108843537415" text="و" />
+		<timing id="4" start="1.8053514739229024" end="2.041904761904762" text="پشت" />
+		<timing id="5" start="2.093424036281179" end="2.3909297052154197" text="سر" />
+		<timing id="6" start="2.411972" end="3.033106575963719" text="حلزون" />
+		<timing id="7" start="3.24136" end="3.538140589569161" text="روی" />
+		<timing id="8" start="3.555555" end="3.90312925170068" text="لاک" />
+		<timing id="9" start="3.925623" end="4.675918367346939" text="لاک‌پشت" />
+		<timing id="10" start="4.79492" end="5.591655328798186" text="نشست" />
+	</timings>
+</xml>

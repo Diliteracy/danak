@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="همه جا ساکت شده است. دیگر صدای باد را نمی‌شنوم.">
+		<timing id="0" start="0" end="0.3613605442176871" text="همه" />
+		<timing id="1" start="0.385306" end="0.5514739229024943" text="جا" />
+		<timing id="2" start="0.5783219954648526" end="1.1602721088435375" text="ساکت" />
+		<timing id="3" start="1.206712" end="1.5484807256235829" text="شده" />
+		<timing id="4" start="1.570975" end="2.070975" text="است" />
+		<timing id="5" start="2.993922" end="3.3857596371882086" text="دیگر" />
+		<timing id="6" start="3.413333" end="4.085986394557823" text="صدای" />
+		<timing id="7" start="4.095419501133787" end="4.378412698412698" text="باد" />
+		<timing id="8" start="4.427755102040816" end="4.593922902494331" text="را" />
+		<timing id="9" start="4.623673" end="5.587301587301587" text="نمی‌شنوم" />
+	</timings>
+</xml>

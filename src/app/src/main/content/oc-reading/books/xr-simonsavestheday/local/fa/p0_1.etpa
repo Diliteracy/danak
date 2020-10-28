@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هومان یک روز جان انسان‌ها را نجات خواهد داد.">
+		<timing id="0" start="0" end="0.5086621315192744" text="هومان" />
+		<timing id="1" start="0.53043" end="0.6973242630385488" text="یک" />
+		<timing id="2" start="0.735782" end="0.9948299319727891" text="روز" />
+		<timing id="3" start="1.018775" end="1.3170068027210884" text="جان" />
+		<timing id="4" start="1.336287" end="1.9025850340136055" text="انسان‌ها" />
+		<timing id="5" start="1.935238" end="2.139138321995465" text="را" />
+		<timing id="6" start="2.169614" end="2.574512471655329" text="نجات" />
+		<timing id="7" start="2.595555" end="3.076643990929705" text="خواهد" />
+		<timing id="8" start="3.098412" end="3.645532879818594" text="داد" />
+	</timings>
+</xml>

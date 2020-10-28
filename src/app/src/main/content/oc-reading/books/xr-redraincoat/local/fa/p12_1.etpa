@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر گفت: «نه مانی! در آسمان ابرهای بزرگ و سیاهی هستند اما هنوز باران نمی‌بارد.»">
+		<timing id="0" start="0" end="0.40997732426303857" text="مادر" />
+		<timing id="1" start="0.43625" end="0.93625" text="گفت" />
+		<timing id="2" start="1.106575" end="1.4650340136054423" text="نه" />
+		<timing id="3" start="1.492607" end="2.119546485260771" text="مانی" />
+		<timing id="4" start="2.401088" end="2.6020861678004534" text="در" />
+		<timing id="5" start="2.619501133786848" end="3.1129251700680274" text="آسمان" />
+		<timing id="6" start="3.139773" end="3.800816326530612" text="ابرهای" />
+		<timing id="7" start="3.853786" end="4.271020408163265" text="بزرگ" />
+		<timing id="8" start="4.291337" end="4.346485260770975" text="و" />
+		<timing id="9" start="4.377687" end="4.9531065759637185" text="سیاهی" />
+		<timing id="10" start="4.974875" end="5.77015873015873" text="هستند" />
+		<timing id="11" start="6.019773242630386" end="6.286077097505669" text="اما" />
+		<timing id="12" start="6.312199" end="6.733061224489796" text="هنوز" />
+		<timing id="13" start="6.757732" end="7.161904761904762" text="باران" />
+		<timing id="14" start="7.210521541950113" end="8.368616780045352" text="نمی‌بارد" />
+	</timings>
+</xml>

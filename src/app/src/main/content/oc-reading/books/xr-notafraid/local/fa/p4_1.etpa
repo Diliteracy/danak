@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="الان یک چیز بزرگ و سیاه می‌بینم. آن چیست؟">
+		<timing id="0" start="0" end="0.3620861678004535" text="الان" />
+		<timing id="1" start="0.383854" end="0.5950113378684807" text="یک" />
+		<timing id="2" start="0.618956" end="0.8888888888888888" text="چیز" />
+		<timing id="3" start="0.919365" end="1.2778231292517006" text="بزرگ" />
+		<timing id="4" start="1.297414" end="1.3670748299319728" text="و" />
+		<timing id="5" start="1.400453514739229" end="1.830748299319728" text="سیاه" />
+		<timing id="6" start="1.863401" end="2.4424489795918367" text="می‌بینم" />
+		<timing id="7" start="2.891609" end="3.094784580498866" text="آن" />
+		<timing id="8" start="3.131791" end="3.944489795918367" text="چیست" />
+	</timings>
+</xml>

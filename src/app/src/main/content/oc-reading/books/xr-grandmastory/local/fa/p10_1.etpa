@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نوید ردپاها را دنبال کرد و به اعماق جنگل رفت. او صدای زیبایی را شنید. این صدای نغمه بود!">
+		<timing id="0" start="0" end="0.6182312925170068" text="نوید" />
+		<timing id="1" start="0.812698" end="1.6950566893424037" text="ردپاها" />
+		<timing id="2" start="1.713922" end="1.8706575963718821" text="را" />
+		<timing id="3" start="1.909841" end="2.5491156462585036" text="دنبال" />
+		<timing id="4" start="2.563628" end="3.063628" text="کرد" />
+		<timing id="5" start="3.229024" end="3.3756009070294786" text="و" />
+		<timing id="6" start="3.38618" end="3.5229024943310656" text="به" />
+		<timing id="7" start="3.535963" end="4.18249433106576" text="اعماق" />
+		<timing id="8" start="4.199909" end="4.748480725623582" text="جنگل" />
+		<timing id="9" start="4.764444" end="5.299229024943311" text="رفت" />
+		<timing id="10" start="6.2940589569161" end="6.4341043083900225" text="او" />
+		<timing id="11" start="6.447165" end="6.943492063492063" text="صدای" />
+		<timing id="12" start="6.95873" end="7.519637188208617" text="زیبایی" />
+		<timing id="13" start="7.530521" end="7.655328798185941" text="را" />
+		<timing id="14" start="7.714829" end="8.266303854875284" text="شنید" />
+		<timing id="15" start="8.929523" end="9.060861678004535" text="این" />
+		<timing id="16" start="9.086984" end="9.585487528344672" text="صدای" />
+		<timing id="17" start="9.603628" end="10.155827664399093" text="نغمه" />
+		<timing id="18" start="10.168888" end="10.799455782312926" text="بود" />
+	</timings>
+</xml>

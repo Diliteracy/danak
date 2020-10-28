@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کیمیا و سپهر برای پیدا کردن سرنخ به نقشه نگاه می‌کنند.">
+		<timing id="0" start="0" end="0.4382766439909297" text="کیمیا" />
+		<timing id="1" start="0.456417" end="0.5870294784580499" text="و" />
+		<timing id="2" start="0.613189" end="1.1181859410430839" text="سپهر" />
+		<timing id="3" start="1.145034" end="1.5840362811791384" text="برای" />
+		<timing id="4" start="1.613786" end="1.9838548752834466" text="پیدا" />
+		<timing id="5" start="2.008525" end="2.430113378684807" text="کردن" />
+		<timing id="6" start="2.462040816326531" end="3.163718820861678" text="سرنخ" />
+		<timing id="7" start="3.355283446712018" end="3.469931972789116" text="به" />
+		<timing id="8" start="3.487258" end="3.9082086167800454" text="نقشه" />
+		<timing id="9" start="3.923446" end="4.399455782312925" text="نگاه" />
+		<timing id="10" start="4.411295" end="5.106938775510204" text="می‌کنند" />
+	</timings>
+</xml>

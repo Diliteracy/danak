@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم پنج آهو را ببینم. همه‌ی آن‌ها تشنه هستند.">
+		<timing id="0" start="0" end="0.31564625850340133" text="من"/>
+		<timing id="1" start="0.335281" end="1.0492517006802722" text="می‌توانم"/>
+		<timing id="2" start="1.294512" end="1.8009977324263038" text="پنج"/>
+		<timing id="3" start="1.815696" end="2.2080725623582764" text="آهو"/>
+		<timing id="4" start="2.226751" end="2.4946938775510206" text="را"/>
+		<timing id="5" start="2.507962" end="3.1172789115646258" text="ببینم"/>
+		<timing id="6" start="3.613605" end="4.175963718820862" text="همه‌ی"/>
+		<timing id="7" start="4.207958" end="4.707958" text="آن‌ها"/>
+		<timing id="8" start="4.778956" end="5.249886621315193" text="تشنه"/>
+		<timing id="9" start="5.260045" end="6.094512471655329" text="هستند"/>
+	</timings>
+</xml>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="موش طمع‌کار">
+		<timing id="0" start="0" end="0.4506122448979592" text="موش" />
+		<timing id="1" start="0.492698" end="1.4730158730158731" text="طمع‌کار" />
+	</timings>
+</xml>

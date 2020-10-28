@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<letters>
+    <letter id="آ"></letter>
+    <letter id="ا"></letter>
+    <letter id="اَ"></letter>
+    <letter id="اِ"></letter>
+    <letter id="اُ"></letter>
+    <letter id="َ"></letter>
+    <letter id="ِ"></letter>
+    <letter id="ُ"></letter>
+    <letter id="ب"></letter>
+    <letter id="پ"></letter>
+    <letter id="ت"></letter>
+    <letter id="ث"></letter>
+    <letter id="ج"></letter>
+    <letter id="چ"></letter>
+    <letter id="ح"></letter>
+    <letter id="خ"></letter>
+    <letter id="د"></letter>
+    <letter id="ذ"></letter>
+    <letter id="ر"></letter>
+    <letter id="ز"></letter>
+    <letter id="ژ"></letter>
+    <letter id="س"></letter>
+    <letter id="ش"></letter>
+    <letter id="ص"></letter>
+    <letter id="ض"></letter>
+    <letter id="ط"></letter>
+    <letter id="ظ"></letter>
+    <letter id="ع"></letter>
+    <letter id="غ"></letter>
+    <letter id="ف"></letter>
+    <letter id="ق"></letter>
+    <letter id="ک"></letter>
+    <letter id="گ"></letter>
+    <letter id="ل"></letter>
+    <letter id="م"></letter>
+    <letter id="ن"></letter>
+    <letter id="و"></letter>
+    <letter id="ه"></letter>
+    <letter id="ی"></letter>
+    <letter id="او"></letter>
+    <letter id="ای"></letter>
+    <letter id="‫خوا‬"></letter>
+    
+    <letter id="a" tags="vowel"></letter>
+    <letter id="b"></letter>
+    <letter id="c"></letter>
+    <letter id="d"></letter>
+    <letter id="e" tags="vowel"></letter>
+    <letter id="f"></letter>
+    <letter id="g"></letter>
+    <letter id="h"></letter>
+    <letter id="i" tags="vowel"></letter>
+    <letter id="j"></letter>
+    <letter id="k"></letter>
+    <letter id="l"></letter>
+    <letter id="m"></letter>
+    <letter id="n"></letter>
+    <letter id="o" tags="vowel"></letter>
+    <letter id="p"></letter>
+    <letter id="q"></letter>
+    <letter id="r" tags="repel=l"></letter>
+    <letter id="s"></letter>
+    <letter id="t"></letter>
+    <letter id="u" tags="vowel"></letter>
+    <letter id="v"></letter>
+    <letter id="w"></letter>
+    <letter id="x"></letter>
+    <letter id="y"></letter>
+    <letter id="z"></letter>
+</letters>

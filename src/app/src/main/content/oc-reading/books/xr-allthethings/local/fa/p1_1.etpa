@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من می‌خواهم وقتی بزرگ شدم چه کاره بشوم؟ ">
+		<timing id="0" start="0" end="0.25614512471655326" text="من" />
+		<timing id="1" start="0.290975" end="0.7248979591836735" text="می‌خواهم" />
+		<timing id="2" start="0.75102" end="1.1341496598639456" text="وقتی" />
+		<timing id="3" start="1.171156" end="1.5789569160997732" text="بزرگ" />
+		<timing id="4" start="1.618866" end="2.0411791383219953" text="شدم" />
+		<timing id="5" start="2.291519" end="2.8691156462585035" text="چه" />
+		<timing id="6" start="2.885079" end="4.148390022675737" text="کاره" />
+	</timings>
+</xml>

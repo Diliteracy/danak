@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما باید برای مهمان‌هایی که به دیدار مادر می‌آیند، غذا درست کنیم.">
+		<timing id="0" start="0" end="0.19664399092970522" text="ما"/>
+		<timing id="1" start="0.213279" end="0.5841269841269842" text="باید"/>
+		<timing id="2" start="0.875827" end="1.3975510204081634" text="برای"/>
+		<timing id="3" start="1.4077097505668934" end="2.2799092970521544" text="مهمان‌هایی"/>
+		<timing id="4" start="2.512834" end="2.6332879818594104" text="که"/>
+		<timing id="5" start="2.634739229024943" end="2.7457596371882085" text="به"/>
+		<timing id="6" start="2.755918367346939" end="3.252624" text="دیدار"/>
+		<timing id="7" start="3.268208" end="3.768208" text="مادر"/>
+		<timing id="8" start="3.784438" end="4.552562358276644" text="می‌آیند"/>
+		<timing id="9" start="4.7194557823129255" end="5.10984126984127" text="غذا"/>
+		<timing id="10" start="5.114195" end="5.501678004535147" text="درست"/>
+		<timing id="11" start="5.5212698412698415" end="6.041698" text="کنیم"/>
+	</timings>
+</xml>

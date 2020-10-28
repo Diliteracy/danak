@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پنگوئن‌ها خانه نداشتند. آن‌ها به یک خانه‌ی جدید نیاز داشتند.">
+		<timing id="0" start="0" end="0.6501587301587302" text="پنگوئن‌ها" />
+		<timing id="1" start="0.6922448979591836" end="1.0405442176870747" text="خانه" />
+		<timing id="2" start="1.07102" end="1.9998185941043083" text="نداشتند" />
+		<timing id="3" start="2.507029" end="2.9917460317460316" text="آن‌ها" />
+		<timing id="4" start="3.0062585034013605" end="3.109297052154195" text="به" />
+		<timing id="5" start="3.125986" end="3.393015873015873" text="یک" />
+		<timing id="6" start="3.40519" end="3.8370975056689343" text="خانه‌ی" />
+		<timing id="7" start="3.867732" end="4.367732" text="جدید" />
+		<timing id="8" start="4.434285714285714" end="4.865306122448979" text="نیاز" />
+		<timing id="9" start="4.882721" end="5.753469387755102" text="داشتند" />
+	</timings>
+</xml>

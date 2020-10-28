@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید از آقای بهنام پرسید: «این مالِ شماست؟ »">
+		<timing id="0" start="0" end="0.4513378684807256" text="خورشید" />
+		<timing id="1" start="0.461296" end="0.6349206349206349" text="از" />
+		<timing id="2" start="0.656689" end="0.9882993197278912" text="آقای" />
+		<timing id="3" start="1.007891" end="1.413514739229025" text="بهنام" />
+		<timing id="4" start="1.440741" end="2.041904761904762" text="پرسید" />
+		<timing id="5" start="2.716734" end="2.8843537414965987" text="این" />
+		<timing id="6" start="2.907225" end="3.1375963718820863" text="مال" />
+		<timing id="7" start="3.153560090702948" end="4.238367346938776" text="شماست" />
+	</timings>
+</xml>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دیده‌ندیده یک موجود خیلی ویژه بود. هیچ‌کس نمی‌توانست او را ببیند. او نادیدنی بود.">
+		<timing id="0" start="0" end="0.8286621315192744" text="دیده‌ندیده"/>
+		<timing id="1" start="1.016597" end="1.3365986394557823" text="یک"/>
+		<timing id="2" start="1.464308" end="2.1507482993197278" text="موجود"/>
+		<timing id="3" start="2.168163" end="2.8190476190476192" text="خیلی"/>
+		<timing id="4" start="2.832108843537415" end="3.207981859410431" text="ویژه"/>
+		<timing id="5" start="3.237732" end="3.574421768707483" text="بود"/>
+		<timing id="6" start="3.922721" end="4.531519274376417" text="هیچ‌کس"/>
+		<timing id="7" start="4.685351" end="5.644625850340136" text="نمی‌توانست"/>
+		<timing id="8" start="5.717188" end="5.822403628117914" text="او"/>
+		<timing id="9" start="5.837641" end="5.999455782312925" text="را"/>
+		<timing id="10" start="6.057505" end="6.6118820861678005" text="ببیند"/>
+		<timing id="11" start="6.968163" end="7.202539682539682" text="او"/>
+		<timing id="12" start="7.225034" end="8.1081179138322" text="نادیدنی"/>
+		<timing id="13" start="8.114648" end="8.762630385487528" text="بود"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌گوید: «آفتاب گرم است. به‌زودی خشک خواهد شد.»">
+		<timing id="0" start="0" end="0.1291609977324263" text="او" />
+		<timing id="1" start="0.1523809523809524" end="0.7096598639455782" text="می‌گوید" />
+		<timing id="2" start="1.048526" end="1.519455782312925" text="آفتاب" />
+		<timing id="3" start="1.56517" end="1.96281179138322" text="گرم" />
+		<timing id="4" start="1.997641" end="2.351746031746032" text="است" />
+		<timing id="5" start="2.638367" end="3.215963718820862" text="به‌زودی" />
+		<timing id="6" start="3.443809" end="3.8639455782312924" text="خشک" />
+		<timing id="7" start="3.902403" end="4.256507936507936" text="خواهد" />
+		<timing id="8" start="4.27827664399093" end="4.819591836734694" text="شد" />
+	</timings>
+</xml>

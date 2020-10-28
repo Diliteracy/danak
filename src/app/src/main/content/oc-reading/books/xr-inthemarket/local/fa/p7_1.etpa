@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها چیزی برای مادر نمی‌خرند.">
+		<timing id="0" start="0" end="0.33160997732426306" text="آن‌ها"/>
+		<timing id="1" start="0.39328798185941044" end="0.7140136054421768" text="چیزی"/>
+		<timing id="2" start="0.745728" end="1.15156462585034" text="برای"/>
+		<timing id="3" start="1.168253" end="1.6718367346938776" text="مادر"/>
+		<timing id="4" start="1.675977" end="2.6543310657596373" text="نمی‌خرند"/>
+	</timings>
+</xml>

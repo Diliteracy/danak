@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک گربه‌ی کوچک بالای درخت گیر افتاده بود. بیچاره گربه کوچولو!">
+		<timing id="0" start="0" end="0.30113378684807257" text="یک" />
+		<timing id="1" start="0.322176" end="0.8852607709750567" text="گربه‌ی" />
+		<timing id="2" start="0.912108" end="1.412108" text="کوچک" />
+		<timing id="3" start="1.438911" end="1.9657142857142857" text="بالای" />
+		<timing id="4" start="1.985441" end="2.4286621315192742" text="درخت" />
+		<timing id="5" start="2.468571" end="2.718185941043084" text="گیر" />
+		<timing id="6" start="2.7421315192743765" end="3.234829931972789" text="افتاده" />
+		<timing id="7" start="3.299410430839002" end="3.647029" text="بود" />
+		<timing id="8" start="4.577959" end="5.053968253968254" text="بیچاره" />
+		<timing id="9" start="5.06848" end="5.5974603174603175" text="گربه" />
+		<timing id="10" start="5.640272" end="6.543673469387755" text="کوچولو" />
+	</timings>
+</xml>

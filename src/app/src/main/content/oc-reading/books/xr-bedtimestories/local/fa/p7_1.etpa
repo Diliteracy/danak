@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خاکستری دوست دارد پرواز کند! او به جاهای خیلی دور سفر می‌کند.">
+		<timing id="0" start="0" end="0.7713378684807256" text="خاکستری"/>
+		<timing id="1" start="0.807619" end="1.04562358276644" text="دوست"/>
+		<timing id="2" start="1.0710204081632653" end="1.3852154195011337" text="دارد"/>
+		<timing id="3" start="1.457052" end="2.193560090702948" text="پرواز"/>
+		<timing id="4" start="2.2175056689342405" end="2.729115" text="کند"/>
+		<timing id="5" start="3.079024" end="3.1840362811791385" text="او"/>
+		<timing id="6" start="3.215996" end="3.3480272108843536" text="به"/>
+		<timing id="7" start="3.3589115646258505" end="3.7434920634920634" text="جاهای"/>
+		<timing id="8" start="3.749724" end="4.2739229024943315" text="خیلی"/>
+		<timing id="9" start="4.322539" end="4.508299319727891" text="دور"/>
+		<timing id="10" start="4.542463" end="5.057596371882086" text="سفر"/>
+		<timing id="11" start="5.0757369614512475" end="5.794104308390023" text="می‌کند"/>
+	</timings>
+</xml>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او چترِ خود را همه‌جا می‌برد.">
+		<timing id="0" start="0" end="0.1182766439909297" text="او"/>
+		<timing id="1" start="0.134965" end="0.4252154195011338" text="چتر"/>
+		<timing id="2" start="0.6225850340136054" end="0.8344671201814059" text="خود"/>
+		<timing id="3" start="0.8780045351473923" end="1.0485260770975056" text="را"/>
+		<timing id="4" start="1.3082993197278912" end="1.8634013605442177" text="همه‌جا"/>
+		<timing id="5" start="1.914920634920635" end="2.628934240362812" text="می‌برد"/>
+	</timings>
+</xml>

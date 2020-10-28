@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در میان سر و صدای هواپیما، رویا فریاد می‌زند: «سلام!»  او با خود می‌گوید: «این هواپیما کجا می‌رود؟»">
+		<timing id="0" start="0" end="0.23800453514739228" text="در" />
+		<timing id="1" start="0.255419" end="0.5137414965986394" text="میان" />
+		<timing id="2" start="0.5964625850340136" end="0.796734693877551" text="سر" />
+		<timing id="3" start="0.804716" end="0.9193650793650794" text="و" />
+		<timing id="4" start="0.927346" end="1.2705668934240364" text="صدای" />
+		<timing id="5" start="1.282176" end="2.049160997732426" text="هواپیما" />
+		<timing id="6" start="2.218231" end="2.523718820861678" text="رویا" />
+		<timing id="7" start="2.5839455782312926" end="3.1484807256235827" text="فریاد" />
+		<timing id="8" start="3.178231" end="3.692698412698413" text="می‌زند" />
+		<timing id="9" start="4.152018" end="5.365986394557823" text="سلام" />
+		<timing id="10" start="6.415238" end="6.527709750566894" text="او" />
+		<timing id="11" start="6.535691" end="6.676462585034014" text="با" />
+		<timing id="12" start="6.693877" end="6.951473922902494" text="خود" />
+		<timing id="13" start="6.960907" end="7.717732426303855" text="می‌گوید" />
+		<timing id="14" start="8.272107" end="8.439002267573697" text="این" />
+		<timing id="15" start="8.44916" end="9.171156462585033" text="هواپیما" />
+		<timing id="16" start="9.185916" end="9.610884353741497" text="کجا" />
+		<timing id="17" start="9.618866" end="10.528072562358277" text="می‌رود" />
+	</timings>
+</xml>

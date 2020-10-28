@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیلا به مادرش گفت که نمی‌تواند پرواز کند. اما مادرش به او گفت که باید به تلاش‌اش ادامه بدهد.">
+		<timing id="0" start="0" end="0.37151927437641724" text="شیلا" />
+		<timing id="1" start="0.391836" end="0.5384126984126985" text="به" />
+		<timing id="2" start="0.560181" end="1.04562358276644" text="مادرش" />
+		<timing id="3" start="1.060136" end="1.4534240362811792" text="گفت" />
+		<timing id="4" start="1.581859" end="1.720453514739229" text="که" />
+		<timing id="5" start="1.747301" end="2.6318367346938776" text="نمی‌تواند" />
+		<timing id="6" start="2.647074" end="3.1644444444444444" text="پرواز" />
+		<timing id="7" start="3.184036" end="3.607074829931973" text="کند" />
+		<timing id="8" start="4.141133" end="4.484353741496599" text="اما" />
+		<timing id="9" start="4.504671" end="5.023492063492063" text="مادرش" />
+		<timing id="10" start="5.040907" end="5.157732426303855" text="به" />
+		<timing id="11" start="5.171519" end="5.2890702947845805" text="او" />
+		<timing id="12" start="5.297777" end="5.773061224489796" text="گفت" />
+		<timing id="13" start="5.849977" end="5.993650793650794" text="که" />
+		<timing id="14" start="6.021224" end="6.489251700680272" text="باید" />
+		<timing id="15" start="6.500861678004535" end="6.631473922902495" text="به" />
+		<timing id="16" start="6.659773" end="7.391927437641724" text="تلاش‌اش" />
+		<timing id="17" start="7.43619" end="7.970249433106576" text="ادامه" />
+		<timing id="18" start="7.983068" end="8.726349206349207" text="بدهد" />
+	</timings>
+</xml>

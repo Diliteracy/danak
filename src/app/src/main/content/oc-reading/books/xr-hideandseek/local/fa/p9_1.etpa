@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پونه فریاد می‌زند: «من این‌جا هستم پدر!». و پدر او را پیدا می‌کند.">
+		<timing id="0" start="0" end="0.367891156462585" text="پونه"/>
+		<timing id="1" start="0.380952" end="0.9498412698412698" text="فریاد"/>
+		<timing id="2" start="0.984671" end="1.7436734693877551" text="می‌زند"/>
+		<timing id="3" start="2.282086" end="2.475827664399093" text="من"/>
+		<timing id="4" start="2.496145" end="2.8197732426303856" text="این‌جا"/>
+		<timing id="5" start="2.906848" end="3.358185941043084" text="هستم"/>
+		<timing id="6" start="3.377052" end="4.030113378684807" text="پدر"/>
+		<timing id="7" start="4.384217" end="4.525714285714286" text="و"/>
+		<timing id="8" start="4.554314" end="5.1243537414965985" text="پدر"/>
+		<timing id="9" start="5.511111" end="5.607619047619048" text="او"/>
+		<timing id="10" start="5.618801" end="5.863038548752835" text="را"/>
+		<timing id="11" start="5.890612" end="6.363718820861678" text="پیدا"/>
+		<timing id="12" start="6.378231292517007" end="7.13578231292517" text="می‌کند"/>
+	</timings>
+</xml>

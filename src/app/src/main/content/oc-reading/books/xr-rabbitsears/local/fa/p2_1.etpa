@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خرگوش ناراحت است. او شاخ ندارد اما دوست دارد به آن مهمانی برود.">
+		<timing id="0" start="0" end="0.5209977324263039" text="خرگوش" />
+		<timing id="1" start="0.5456689342403628" end="1.1203628117913833" text="ناراحت" />
+		<timing id="2" start="1.136445" end="1.5085714285714287" text="است" />
+		<timing id="3" start="2.203718" end="2.312562358276644" text="او" />
+		<timing id="4" start="2.314013605442177" end="2.6478004535147392" text="شاخ" />
+		<timing id="5" start="2.667392" end="3.305215419501134" text="ندارد" />
+		<timing id="6" start="3.598367" end="3.9677097505668932" text="اما" />
+		<timing id="7" start="3.991655" end="4.334875283446712" text="دوست" />
+		<timing id="8" start="4.350113" end="4.739773242630386" text="دارد" />
+		<timing id="9" start="4.750657" end="4.829750566893424" text="به" />
+		<timing id="10" start="4.843537" end="5.057596371882086" text="آن" />
+		<timing id="11" start="5.073491" end="5.585124716553288" text="مهمانی" />
+		<timing id="12" start="5.611546" end="6.288979591836735" text="برود" />
+	</timings>
+</xml>

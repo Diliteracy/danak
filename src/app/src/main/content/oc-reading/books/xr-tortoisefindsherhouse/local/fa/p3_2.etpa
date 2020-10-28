@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها با هم به دنبال خانه‌ی لاک‌پشت گشتند اما هیچ‌جا خانه‌ی او را نیافتند.">
+		<timing id="0" start="0" end="0.4012698412698413" text="آن‌ها" />
+		<timing id="1" start="0.416507" end="0.5892063492063492" text="با" />
+		<timing id="2" start="0.616054" end="0.7902040816326531" text="هم" />
+		<timing id="3" start="0.808344" end="0.910657596371882" text="به" />
+		<timing id="4" start="0.923718" end="1.388843537414966" text="دنبال" />
+		<timing id="5" start="1.42077" end="1.9388662131519274" text="خانه‌ی" />
+		<timing id="6" start="1.954829" end="2.673922902494331" text="لاک‌پشت" />
+		<timing id="7" start="2.715283" end="3.3414965986394556" text="گشتند" />
+		<timing id="8" start="3.859591" end="4.2405442176870745" text="اما" />
+		<timing id="9" start="4.290612" end="4.813786848072563" text="هیچ‌جا" />
+		<timing id="10" start="4.83023" end="5.228843537414966" text="خانه‌ی" />
+		<timing id="11" start="5.246258" end="5.365260770975056" text="او" />
+		<timing id="12" start="5.382642" end="5.511836734693878" text="را" />
+		<timing id="13" start="5.532073" end="6.457324263038549" text="نیافتند" />
+	</timings>
+</xml>

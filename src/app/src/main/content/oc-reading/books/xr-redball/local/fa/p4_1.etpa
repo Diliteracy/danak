@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من شوت می‌کنم.">
+		<timing id="0" start="0" end="0.5950113378684807" text="من" />
+		<timing id="1" start="0.65814" end="1.200907029478458" text="شوت" />
+		<timing id="2" start="1.237188" end="2.4003628117913833" text="می‌کنم" />
+	</timings>
+</xml>

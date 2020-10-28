@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="رویا می‌خواهد پرواز کند">
+		<timing id="0" start="0" end="0.43537414965986393" text="رویا" />
+		<timing id="1" start="0.47297" end="1.0448979591836736" text="می‌خواهد" />
+		<timing id="2" start="1.098594" end="1.756734693877551" text="پرواز" />
+		<timing id="3" start="1.7770521541950113" end="2.353968" text="کند" />
+	</timings>
+</xml>

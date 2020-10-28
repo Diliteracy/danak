@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت دارد دنبال یک چیز می‌گردد.">
+		<timing id="0" start="0" end="0.8257596371882087" text="لاک‌پشت" />
+		<timing id="1" start="0.949841" end="1.3569160997732426" text="دارد" />
+		<timing id="2" start="1.369251" end="1.7850340136054421" text="دنبال" />
+		<timing id="3" start="1.8002721088435374" end="2.17687074829932" text="یک" />
+		<timing id="4" start="2.206621" end="2.5063038548752834" text="چیز" />
+		<timing id="5" start="2.532426303854875" end="3.378503401360544" text="می‌گردد" />
+	</timings>
+</xml>

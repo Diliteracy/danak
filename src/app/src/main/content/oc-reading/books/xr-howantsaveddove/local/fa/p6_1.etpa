@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="وقتی رسیدند، دوستِ من کبوتر از بالای درخت به پایین می‌آمد.">
+		<timing id="0" start="0" end="0.46730158730158733" text="وقتی"/>
+		<timing id="1" start="0.483265" end="1.2625850340136053" text="رسیدند"/>
+		<timing id="2" start="1.733514" end="2.0818140589569163" text="دوست"/>
+		<timing id="3" start="2.1877551020408164" end="2.4039909297052153" text="من"/>
+		<timing id="4" start="2.421405" end="2.9881179138321996" text="کبوتر"/>
+		<timing id="5" start="3.207981" end="3.5606349206349206" text="از"/>
+		<timing id="6" start="3.593287" end="4.1034013605442174" text="بالای"/>
+		<timing id="7" start="4.130975" end="4.639637188208617" text="درخت"/>
+		<timing id="8" start="4.710748299319728" end="4.935691609977324" text="به"/>
+		<timing id="9" start="4.95746" end="5.361632653061225" text="پایین"/>
+		<timing id="10" start="5.371791" end="6.1387755102040815" text="می‌آمد"/>
+	</timings>
+</xml>

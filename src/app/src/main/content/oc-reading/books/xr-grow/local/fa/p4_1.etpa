@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پونه، کنار درِ خانه، سوراخی درست کرد و دانه‌ی خود را در آن کاشت. او به دانه‌اش گفت: «من هر روز با تو حرف می‌زنم.»">
+		<timing id="0" start="0" end="0.5485714285714286" text="پونه" />
+		<timing id="1" start="0.947664" end="1.447664" text="کنار" />
+		<timing id="2" start="1.470113" end="1.7523809523809524" text="در" />
+		<timing id="3" start="1.76907" end="2.3771428571428572" text="خانه" />
+		<timing id="4" start="2.575238" end="3.244988662131519" text="سوراخی" />
+		<timing id="5" start="3.257324" end="3.6310204081632653" text="درست" />
+		<timing id="6" start="3.686893" end="4.1868929999999995" text="کرد" />
+		<timing id="7" start="4.363174" end="4.613514739229025" text="و" />
+		<timing id="8" start="4.664308" end="5.2070748299319725" text="دانه‌ی" />
+		<timing id="9" start="5.239727" end="5.4603174603174605" text="خود" />
+		<timing id="10" start="5.5147392290249435" end="5.71718820861678" text="را" />
+		<timing id="11" start="5.738231" end="5.984943310657596" text="در" />
+		<timing id="12" start="6.024852" end="6.23891156462585" text="آن" />
+		<timing id="13" start="6.283174" end="6.8244897959183675" text="کاشت" />
+		<timing id="14" start="7.463764" end="7.5921995464852605" text="او" />
+		<timing id="15" start="7.609614" end="7.721360544217687" text="به" />
+		<timing id="16" start="7.749659" end="8.249659000000001" text="دانه‌اش" />
+		<timing id="17" start="8.269206" end="8.769206" text="گفت" />
+		<timing id="18" start="9.40263" end="9.59201814058957" text="من" />
+		<timing id="19" start="9.656598" end="9.969342403628119" text="هر" />
+		<timing id="20" start="9.999092" end="10.283537414965986" text="روز" />
+		<timing id="21" start="10.310385" end="10.444625850340136" text="با" />
+		<timing id="22" start="10.46639455782313" end="10.601360544217687" text="تو" />
+		<timing id="23" start="10.629444" end="11.129444" text="حرف" />
+		<timing id="24" start="11.152834" end="11.940861678004536" text="می‌زنم" />
+	</timings>
+</xml>

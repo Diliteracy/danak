@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نوید، پاورچین پاورچین وارد غار شد. او نغمه را در قفس دید. دیو خوابیده بود.">
+		<timing id="0" start="0" end="0.7248979591836735" text="نوید" />
+		<timing id="1" start="0.907029" end="1.9722448979591836" text="پاورچین" />
+		<timing id="2" start="2.018684" end="3.213786848072562" text="پاورچین" />
+		<timing id="3" start="3.271111" end="3.8312925170068026" text="وارد" />
+		<timing id="4" start="3.877006" end="4.216598639455782" text="غار" />
+		<timing id="5" start="4.249977" end="4.749977" text="شد" />
+		<timing id="6" start="5.55102" end="5.7208163265306125" text="او" />
+		<timing id="7" start="5.74331" end="6.123537414965987" text="نغمه" />
+		<timing id="8" start="6.13297" end="6.292607709750567" text="را" />
+		<timing id="9" start="6.315102" end="6.5233560090702944" text="در" />
+		<timing id="10" start="6.545124" end="7.045124" text="قفس" />
+		<timing id="11" start="7.094421" end="7.594421" text="دید" />
+		<timing id="12" start="8.312018" end="8.838095238095239" text="دیو" />
+		<timing id="13" start="8.92517" end="9.709569160997733" text="خوابیده" />
+		<timing id="14" start="9.71908" end="10.310385487528345" text="بود" />
+	</timings>
+</xml>

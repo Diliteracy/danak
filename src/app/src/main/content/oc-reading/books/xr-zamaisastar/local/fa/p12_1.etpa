@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بنابراین، بله! من یک ستاره هستم.">
+		<timing id="0" start="0" end="0.8468027210884354" text="بنابراین" />
+		<timing id="1" start="0.97814" end="1.6703854875283446" text="بله" />
+		<timing id="2" start="1.888072" end="2.1500226757369614" text="من" />
+		<timing id="3" start="2.179773" end="2.4373696145124715" text="یک" />
+		<timing id="4" start="2.46712" end="3.120907029478458" text="ستاره" />
+		<timing id="5" start="3.133242" end="4.069297052154195" text="هستم" />
+	</timings>
+</xml>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا با خودش گفت: «من باید پیروز شوم. می‌دانم چه کسی می‌تواند به من کمک کند.»">
+		<timing id="0" start="0" end="0.3548299319727891" text="دانا" />
+		<timing id="1" start="0.366439" end="0.48036281179138324" text="با" />
+		<timing id="2" start="0.507936" end="0.8649433106575963" text="خودش" />
+		<timing id="3" start="0.89034" end="1.3903400000000001" text="گفت" />
+		<timing id="4" start="1.87356" end="2.0876190476190475" text="من" />
+		<timing id="5" start="2.144217" end="2.57015873015873" text="باید" />
+		<timing id="6" start="2.615132" end="3.0541496598639455" text="پیروز" />
+		<timing id="7" start="3.091156" end="3.591156" text="شوم" />
+		<timing id="8" start="4.040272" end="4.540272" text="می‌دانم" />
+		<timing id="9" start="4.561269" end="4.725260770975057" text="چه" />
+		<timing id="10" start="4.750657" end="5.071383219954648" text="کسی" />
+		<timing id="11" start="5.093151" end="5.649705215419501" text="می‌تواند" />
+		<timing id="12" start="5.691791383219955" end="5.842721088435374" text="به" />
+		<timing id="13" start="5.868843" end="6.086530612244898" text="من" />
+		<timing id="14" start="6.110476" end="6.4406349206349205" text="کمک" />
+		<timing id="15" start="6.474013" end="7.225759637188209" text="کند" />
+	</timings>
+</xml>

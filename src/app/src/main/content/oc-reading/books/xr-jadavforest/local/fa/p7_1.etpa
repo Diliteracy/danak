@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پس از پرندگان، جانوران زیادی به جنگل آمدند.">
+		<timing id="0" start="0" end="0.1182766439909297" text="پس"/>
+		<timing id="1" start="0.19229024943310657" end="0.34104308390022675" text="از"/>
+		<timing id="2" start="0.4186848072562358" end="1.0826303854875283" text="پرندگان"/>
+		<timing id="3" start="1.328616" end="2.115918367346939" text="جانوران"/>
+		<timing id="4" start="2.2000907029478456" end="2.7254421768707484" text="زیادی"/>
+		<timing id="5" start="2.7486621315192745" end="2.855328798185941" text="به"/>
+		<timing id="6" start="2.904671201814059" end="3.3291609977324264" text="جنگل"/>
+		<timing id="7" start="3.4292970521541952" end="4.391473922902494" text="آمدند"/>
+	</timings>
+</xml>

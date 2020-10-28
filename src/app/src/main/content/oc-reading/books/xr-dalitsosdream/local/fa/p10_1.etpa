@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این تصادف سبب شد دانا بیدار شود. او از خواب می‌پرد.">
+		<timing id="0" start="0" end="0.17705215419501133" text="این"/>
+		<timing id="1" start="0.197586" end="0.8620408163265306" text="تصادف"/>
+		<timing id="2" start="1.010068" end="1.4454421768707484" text="سبب"/>
+		<timing id="3" start="1.474467120181406" end="1.7835827664399093" text="شد"/>
+		<timing id="4" start="1.793741" end="2.216780045351474" text="دانا"/>
+		<timing id="5" start="2.271201" end="2.660136054421769" text="بیدار"/>
+		<timing id="6" start="2.684807" end="3.2899773242630386" text="شود"/>
+		<timing id="7" start="3.577324" end="3.7565532879818595" text="او"/>
+		<timing id="8" start="3.772517" end="4.00907029478458" text="از"/>
+		<timing id="9" start="4.0134240362811795" end="4.305124716553288" text="خواب"/>
+		<timing id="10" start="4.321814" end="5.23827664399093" text="می‌پرد"/>
+	</timings>
+</xml>

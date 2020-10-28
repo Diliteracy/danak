@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اسب آبی می‌خواهد برقصد. حواس او به گِل نیست.">
+		<timing id="0" start="0" end="0.28807256235827666" text="اسب"/>
+		<timing id="1" start="0.3838548752834467" end="0.6741043083900227" text="آبی"/>
+		<timing id="2" start="0.690068" end="1.2444444444444445" text="می‌خواهد"/>
+		<timing id="3" start="1.27903" end="2.182675736961451" text="برقصد"/>
+		<timing id="4" start="3.173151" end="3.8472562358276643" text="حواس"/>
+		<timing id="5" start="3.866848" end="4.056235827664399" text="او"/>
+		<timing id="6" start="4.070748" end="4.21297052154195" text="به"/>
+		<timing id="7" start="4.239092" end="4.562721088435374" text="گِل"/>
+		<timing id="8" start="4.590294" end="5.323900226757369" text="نیست"/>
+	</timings>
+</xml>

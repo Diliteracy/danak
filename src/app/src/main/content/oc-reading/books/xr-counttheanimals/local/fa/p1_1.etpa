@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من می‌توانم یک فیل را ببینم. او می‌خواهد آب بنوشد.">
+		<timing id="0" start="0" end="0.19882086167800453" text="من"/>
+		<timing id="1" start="0.22058956916099773" end="0.9317006802721088" text="می‌توانم"/>
+		<timing id="2" start="1.127619" end="1.4955102040816326" text="یک"/>
+		<timing id="3" start="1.500923" end="1.8039002267573696" text="فیل"/>
+		<timing id="4" start="1.821892" end="2.0194104308390024" text="را"/>
+		<timing id="5" start="2.045532" end="2.545532" text="ببینم"/>
+		<timing id="6" start="3.179682" end="3.3436734693877552" text="او"/>
+		<timing id="7" start="3.35238" end="4.005442176870749" text="می‌خواهد"/>
+		<timing id="8" start="4.287709" end="4.562721088435374" text="آب"/>
+		<timing id="9" start="4.581587" end="5.598185941043084" text="بنوشد"/>
+	</timings>
+</xml>

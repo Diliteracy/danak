@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او به عمو جمشید می‌گوید: «می‌توانم از شما یک چکش و یک میخ بزرگ بگیرم؟»">
+		<timing id="0" start="0" end="0.13351473922902493" text="او" />
+		<timing id="1" start="0.140045" end="0.24961451247165534" text="به" />
+		<timing id="2" start="0.265578" end="0.5028571428571429" text="عمو" />
+		<timing id="3" start="0.517368" end="0.9171882086167801" text="جمشید" />
+		<timing id="4" start="0.952743" end="1.5731519274376418" text="می‌گوید" />
+		<timing id="5" start="1.957006" end="2.535328798185941" text="می‌توانم" />
+		<timing id="6" start="2.588299" end="2.7537414965986393" text="از" />
+		<timing id="7" start="2.76172335600907" end="3.086077097505669" text="شما" />
+		<timing id="8" start="3.0969614512471657" end="3.3690702947845805" text="یک" />
+		<timing id="9" start="3.382857" end="4.0141496598639455" text="چکش" />
+		<timing id="10" start="4.122993197278912" end="4.230385487528345" text="و" />
+		<timing id="11" start="4.309478458049886" end="4.501768707482993" text="یک" />
+		<timing id="12" start="4.530793" end="4.879818594104308" text="میخ" />
+		<timing id="13" start="4.893605" end="5.404444444444445" text="بزرگ" />
+		<timing id="14" start="5.422585" end="6.188117913832199" text="بگیرم" />
+	</timings>
+</xml>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اما تو می‌توانستی بگویی او کجاست. وقتی قطره‌های باران روی سر او می‌بارید، می‌توانستی بفهمی که او کجاست.">
+		<timing id="0" start="0" end="0.367891156462585" text="اما"/>
+		<timing id="1" start="0.4360997732426304" end="0.573968253968254" text="تو"/>
+		<timing id="2" start="0.585578" end="1.327891156462585" text="می‌توانستی"/>
+		<timing id="3" start="1.335873" end="1.7959183673469388" text="بگویی"/>
+		<timing id="4" start="1.814058" end="1.954829931972789" text="او"/>
+		<timing id="5" start="1.975147" end="2.5396825396825395" text="کجاست"/>
+		<timing id="6" start="2.850249" end="3.5417687074829933" text="وقتی"/>
+		<timing id="7" start="3.556281" end="4.388571428571429" text="قطره‌های"/>
+		<timing id="8" start="4.408064" end="4.917551020408164" text="باران"/>
+		<timing id="9" start="5.101133" end="5.42766439909297" text="روی"/>
+		<timing id="10" start="5.4733786848072565" end="5.8303854875283445" text="سر"/>
+		<timing id="11" start="5.83619" end="5.966077097505669" text="او"/>
+		<timing id="12" start="5.988571" end="6.648163265306122" text="می‌بارید"/>
+		<timing id="13" start="6.881088" end="7.932517006802721" text="می‌توانستی"/>
+		<timing id="14" start="7.9354195011337865" end="8.656689342403627" text="بفهمی"/>
+		<timing id="15" start="8.8156" end="8.96" text="که"/>
+		<timing id="16" start="8.981185" end="9.13124716553288" text="او"/>
+		<timing id="17" start="9.16066" end="9.964263038548753" text="کجاست"/>
+	</timings>
+</xml>

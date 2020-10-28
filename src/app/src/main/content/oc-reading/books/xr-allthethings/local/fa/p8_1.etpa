@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا تو بگو که می‌خواهی در آینده چه‌کاره بشوی؟">
+		<timing id="0" start="0" end="0.30403628117913833" text="حالا" />
+		<timing id="1" start="0.330158" end="0.50140589569161" text="تو" />
+		<timing id="2" start="0.523174" end="0.7691609977324263" text="بگو" />
+		<timing id="3" start="0.798185" end="0.954920634920635" text="که" />
+		<timing id="4" start="0.9672562358276644" end="1.369251700680272" text="می‌خواهی" />
+		<timing id="5" start="1.405532" end="1.689251700680272" text="در" />
+		<timing id="6" start="1.743673" end="2.2436730000000003" text="آینده" />
+		<timing id="7" start="2.280634" end="2.8364625850340137" text="چه‌کاره" />
+		<timing id="8" start="2.8495238095238093" end="4.035918367346939" text="بشوی" />
+	</timings>
+</xml>

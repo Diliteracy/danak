@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شاهو و سگ‌اش پشمالو، دنبال سیب‌زمینی می‌گردند.">
+		<timing id="0" start="0" end="0.476734693877551" text="شاهو"/>
+		<timing id="1" start="0.5318820861678004" end="0.6414512471655329" text="و"/>
+		<timing id="2" start="0.6857142857142857" end="1.2219501133786848" text="سگ‌اش"/>
+		<timing id="3" start="1.320634" end="2.115918367346939" text="پشمالو"/>
+		<timing id="4" start="2.361179" end="2.759546485260771" text="دنبال"/>
+		<timing id="5" start="2.93297052154195" end="3.8044444444444445" text="سیب‌زمینی"/>
+		<timing id="6" start="3.811700680272109" end="4.831201814058957" text="می‌گردند"/>
+	</timings>
+</xml>

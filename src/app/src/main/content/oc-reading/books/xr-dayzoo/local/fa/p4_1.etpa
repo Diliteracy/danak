@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما در باغ‌وحش با هم قدم می‌زنیم.">
+		<timing id="0" start="0" end="0.15963718820861678" text="ما"/>
+		<timing id="1" start="0.21333333333333335" end="0.44625850340136053" text="در"/>
+		<timing id="2" start="0.493424" end="1.4062585034013606" text="باغ‌وحش"/>
+		<timing id="3" start="1.523809" end="1.6950566893424037" text="با"/>
+		<timing id="4" start="1.7908390022675738" end="2.0165079365079364" text="هم"/>
+		<timing id="5" start="2.136235827664399" end="2.557823129251701" text="قدم"/>
+		<timing id="6" start="2.575238" end="3.4068027210884355" text="می‌زنیم"/>
+	</timings>
+</xml>

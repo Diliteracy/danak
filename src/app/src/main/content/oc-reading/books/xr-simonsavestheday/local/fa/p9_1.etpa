@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدر از بیمارستان به خانه آمد. او از هومان تشکر کرد.">
+		<timing id="0" start="0" end="0.3359637188208617" text="پدر" />
+		<timing id="1" start="0.353378" end="0.5746938775510204" text="از" />
+		<timing id="2" start="0.597431" end="1.2908843537414967" text="بیمارستان" />
+		<timing id="3" start="1.30975" end="1.41859410430839" text="به" />
+		<timing id="4" start="1.456326" end="1.7843083900226757" text="خانه" />
+		<timing id="5" start="1.809544" end="2.309544" text="آمد" />
+		<timing id="6" start="3.459773" end="3.5649886621315194" text="او" />
+		<timing id="7" start="3.589659" end="3.818231292517007" text="از" />
+		<timing id="8" start="3.845079" end="4.122267573696145" text="هومان" />
+		<timing id="9" start="4.148609" end="4.84281179138322" text="تشکر" />
+		<timing id="10" start="4.863854" end="5.404444444444445" text="کرد" />
+	</timings>
+</xml>

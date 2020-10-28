@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="همه از صدای عطسه‌ی مرد می‌ترسیدند. حتی زمانی که ساکت بود.">
+		<timing id="0" start="0" end="0.313469387755102" text="همه"/>
+		<timing id="1" start="0.330158" end="0.5064852607709751" text="از"/>
+		<timing id="2" start="0.538136" end="0.9411337868480726" text="صدای"/>
+		<timing id="3" start="0.952743" end="1.4759183673469387" text="عطسه‌ی"/>
+		<timing id="4" start="1.492537" end="1.7922902494331066" text="مرد"/>
+		<timing id="5" start="1.8039" end="2.872018140589569" text="می‌ترسیدند"/>
+		<timing id="6" start="3.273287" end="3.527981859410431" text="حتی"/>
+		<timing id="7" start="3.594739229024943" end="4.003265306122449" text="زمانی"/>
+		<timing id="8" start="4.018503" end="4.13968253968254" text="که"/>
+		<timing id="9" start="4.152018" end="4.732517006802721" text="ساکت"/>
+		<timing id="10" start="4.749669" end="5.3340589569161" text="بود"/>
+	</timings>
+</xml>

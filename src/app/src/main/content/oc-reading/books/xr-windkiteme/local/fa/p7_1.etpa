@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سرانجام باد آرام‌تر می‌شود. من هنوز دارم می‌چرخم.">
+		<timing id="0" start="0" end="0.8322902494331066" text="سرانجام" />
+		<timing id="1" start="0.904852" end="1.243718820861678" text="باد" />
+		<timing id="2" start="1.504217" end="2.2603174603174603" text="آرام‌تر" />
+		<timing id="3" start="2.284988662131519" end="2.8647619047619046" text="می‌شود" />
+		<timing id="4" start="3.827664" end="4.037369614512472" text="من" />
+		<timing id="5" start="4.060589569160998" end="4.462585034013605" text="هنوز" />
+		<timing id="6" start="4.477823" end="4.814512471655329" text="دارم" />
+		<timing id="7" start="4.850793" end="5.809342403628118" text="می‌چرخم" />
+	</timings>
+</xml>

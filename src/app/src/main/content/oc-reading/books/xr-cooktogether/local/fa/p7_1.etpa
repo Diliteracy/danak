@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="همه این‌جا هستند و غذا آماده است.">
+		<timing id="0" start="0" end="0.3395918367346939" text="همه"/>
+		<timing id="1" start="0.359183" end="0.6929705215419502" text="این‌جا"/>
+		<timing id="2" start="0.71619" end="1.3024943310657597" text="هستند"/>
+		<timing id="3" start="1.5136507936507937" end="1.6907029478458049" text="و"/>
+		<timing id="4" start="1.71102" end="2.057868480725624" text="غذا"/>
+		<timing id="5" start="2.079644" end="2.462040816326531" text="آماده"/>
+		<timing id="6" start="2.5476643990929704" end="3.04108843537415" text="است"/>
+	</timings>
+</xml>

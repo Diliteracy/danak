@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من خیلی کوچک هستم، و آن بچه‌ها خیلی بزرگ بودند.">
+		<timing id="0" start="0" end="0.2198639455782313" text="من"/>
+		<timing id="1" start="0.264852" end="0.6813605442176871" text="خیلی"/>
+		<timing id="2" start="0.695873" end="1.1326984126984128" text="کوچک"/>
+		<timing id="3" start="1.163086" end="1.663086" text="هستم"/>
+		<timing id="4" start="1.933061" end="2.0854421768707483" text="و"/>
+		<timing id="5" start="2.10108" end="2.3212698412698414" text="آن"/>
+		<timing id="6" start="2.348117" end="2.7878458049886623" text="بچه‌ها"/>
+		<timing id="7" start="2.861133" end="3.3015873015873014" text="خیلی"/>
+		<timing id="8" start="3.404625850340136" end="3.951020408163265" text="بزرگ"/>
+		<timing id="9" start="3.965532" end="4.611337868480725" text="بودند"/>
+	</timings>
+</xml>

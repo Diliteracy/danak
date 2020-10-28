@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="وقتی بیدار می‌شود، هوا دارد تاریک می‌شود. او تنها است.">
+		<timing id="0" start="0" end="0.34467120181405897" text="وقتی"/>
+		<timing id="1" start="0.3947392290249433" end="0.9113832199546485" text="بیدار"/>
+		<timing id="2" start="0.933343" end="1.4730158730158731" text="می‌شود"/>
+		<timing id="3" start="1.8089795918367346" end="2.261768707482993" text="هوا"/>
+		<timing id="4" start="2.2922448979591836" end="2.681904761904762" text="دارد"/>
+		<timing id="5" start="2.713106" end="3.310294784580499" text="تاریک"/>
+		<timing id="6" start="3.343673" end="4.056961451247165" text="می‌شود"/>
+		<timing id="7" start="4.629478" end="4.725260770975057" text="او"/>
+		<timing id="8" start="4.746954" end="5.249160997732426" text="تنها"/>
+		<timing id="9" start="5.315192743764173" end="5.880453514739229" text="است"/>
+	</timings>
+</xml>

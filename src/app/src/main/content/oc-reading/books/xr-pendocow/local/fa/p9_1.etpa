@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مِهتر گاو خیلی خوبی است.">
+		<timing id="0" start="0" end="0.5463945578231293" text="مهتر" />
+		<timing id="1" start="0.705306" end="0.9447619047619048" text="گاو" />
+		<timing id="2" start="0.973786" end="1.380861678004535" text="خیلی" />
+		<timing id="3" start="1.397122" end="1.7342403628117913" text="خوبی" />
+		<timing id="4" start="1.789387" end="2.334331065759637" text="است" />
+	</timings>
+</xml>

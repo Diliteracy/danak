@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این‌جا جایی است که دست‌های‌مان را می‌شوییم.">
+		<timing id="0" start="0" end="0.3395918367346939" text="این‌جا"/>
+		<timing id="1" start="0.48253968253968255" end="0.8206802721088435" text="جایی"/>
+		<timing id="2" start="0.9215419501133787" end="1.3039455782312925" text="است"/>
+		<timing id="3" start="1.645782" end="1.7378684807256235" text="که"/>
+		<timing id="4" start="1.7719727891156463" end="2.5708843537414965" text="دست‌های‌مان"/>
+		<timing id="5" start="2.591927" end="2.7421315192743765" text="را"/>
+		<timing id="6" start="2.764625" end="3.4779138321995466" text="می‌شوییم"/>
+	</timings>
+</xml>

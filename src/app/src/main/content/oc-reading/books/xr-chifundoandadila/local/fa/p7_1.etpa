@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی خورشید به خانه می‌رسد، هنوز از ترس دارد می‌لرزد. او به مادرش می‌گوید که چه پیش آمده است.">
+		<timing id="0" start="0" end="0.2634013605442177" text="وقتی" />
+		<timing id="1" start="0.3403174603174603" end="0.753922902494331" text="خورشید" />
+		<timing id="2" start="0.764807" end="0.8671201814058956" text="به" />
+		<timing id="3" start="0.884535" end="1.1769614512471656" text="خانه" />
+		<timing id="4" start="1.192925" end="1.7356916099773243" text="می‌رسد" />
+		<timing id="5" start="1.912743" end="2.307482993197279" text="هنوز" />
+		<timing id="6" start="2.312562" end="2.4634920634920636" text="از" />
+		<timing id="7" start="2.49034" end="2.7254421768707484" text="ترس" />
+		<timing id="8" start="2.750113" end="3.0628571428571427" text="دارد" />
+		<timing id="9" start="3.0839" end="3.8871655328798185" text="می‌لرزد" />
+		<timing id="10" start="4.626575" end="4.720907029478458" text="او" />
+		<timing id="11" start="4.733968" end="4.843537414965986" text="به" />
+		<timing id="12" start="4.855873" end="5.3500226757369616" text="مادرش" />
+		<timing id="13" start="5.368888" end="5.882630385487528" text="می‌گوید" />
+		<timing id="14" start="6.046621" end="6.156190476190476" text="که" />
+		<timing id="15" start="6.164897" end="6.328163265306123" text="چه" />
+		<timing id="16" start="6.336145" end="6.5777777777777775" text="پیش" />
+		<timing id="17" start="6.602448979591837" end="6.917369614512472" text="آمده" />
+		<timing id="18" start="7.000090702947846" end="7.484807256235828" text="است" />
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اسبِ آبی می‌خواهد برقصد">
+		<timing id="0" start="0" end="0.26848072562358277" text="اسبِ"/>
+		<timing id="1" start="0.3969160997732426" end="0.774285" text="آبی"/>
+		<timing id="2" start="0.809795" end="1.459954648526077" text="می‌خواهد"/>
+		<timing id="3" start="1.4839" end="2.457687074829932" text="برقصد"/>
+	</timings>
+</xml>

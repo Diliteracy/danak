@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید دنبال کفش خود می‌گردد.">
+		<timing id="0" start="0" end="0.6029931972789115" text="خورشید"/>
+		<timing id="1" start="0.61678" end="0.9824943310657597" text="دنبال"/>
+		<timing id="2" start="1.1312471655328797" end="1.4149659863945578" text="کفش"/>
+		<timing id="3" start="1.5230839002267573" end="1.8249433106575963" text="خود"/>
+		<timing id="4" start="1.842033" end="2.790748299319728" text="می‌گردد"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او دانه‌ی جادویی خود را به عموی‌اش نشان داد.">
+		<timing id="0" start="0" end="0.523021" text="او" />
+		<timing id="1" start="0.541315" end="1.0753741496598639" text="دانه‌ی" />
+		<timing id="2" start="1.109478" end="1.609478" text="جادویی" />
+		<timing id="3" start="1.637732" end="1.8713832199546485" text="خود" />
+		<timing id="4" start="1.886621" end="2.0440816326530613" text="را" />
+		<timing id="5" start="2.064398" end="2.2022675736961452" text="به" />
+		<timing id="6" start="2.218915" end="2.8023582766439907" text="عموی‌اش" />
+		<timing id="7" start="2.821309" end="3.2812698412698413" text="نشان" />
+		<timing id="8" start="3.2959" end="3.849433106575964" text="داد" />
+	</timings>
+</xml>

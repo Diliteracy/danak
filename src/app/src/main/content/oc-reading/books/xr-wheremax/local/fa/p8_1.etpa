@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="تیزپا توپ‌های زیادی را پشت بوته‌ها پنهان کرده است.">
+		<timing id="0" start="0" end="0.6820861678004535" text="تیزپا" />
+		<timing id="1" start="0.86204" end="1.4178684807256237" text="توپ‌های" />
+		<timing id="2" start="1.4643083900226757" end="1.9403174603174602" text="زیادی" />
+		<timing id="3" start="1.971519" end="2.3531972789115647" text="را" />
+		<timing id="4" start="2.452607" end="2.8393650793650793" text="پشت" />
+		<timing id="5" start="2.871292" end="3.4336507936507936" text="بوته‌ها" />
+		<timing id="6" start="3.460498" end="3.8857142857142857" text="پنهان" />
+		<timing id="7" start="3.90458" end="4.29859410430839" text="کرده" />
+		<timing id="8" start="4.334149" end="4.858049886621315" text="است" />
+	</timings>
+</xml>

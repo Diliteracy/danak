@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="این رنگ‌ها، رنگ‌های رنگین‌کمان هستند.">
+		<timing id="0" start="0" end="0.17705215419501133" text="این"/>
+		<timing id="1" start="0.194662" end="0.9890249433106576" text="رنگ‌ها"/>
+		<timing id="2" start="1.179863" end="2.0448072562358277" text="رنگ‌های"/>
+		<timing id="3" start="2.055849" end="3.0839002267573696" text="رنگین‌کمان"/>
+		<timing id="4" start="3.10019" end="3.9604535147392292" text="هستند"/>
+	</timings>
+</xml>

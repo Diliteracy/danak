@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="1533111586000">
+    <level id="1">
+        <unit id="613.OC_Sharing_S1" target="OC_Sharing_S1" config="oc-sharing" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0613" ub_index="670" awardStar="-1"/>
+        <unit id="614.OC_Sharing_S2" target="OC_Sharing_S2" config="oc-sharing" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0614" ub_index="671" awardStar="-1"/>
+        <unit id="628.OC_Sharing_S3" target="OC_Sharing_S3" config="oc-sharing" params="event3" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0628" ub_index="686" awardStar="-1"/>
+    </level>
+</content>

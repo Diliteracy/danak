@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اول ببینیم باید از چه قابلمه‌ای استفاده کنیم؟">
+		<timing id="0" start="0" end="0.4622222222222222" text="اول"/>
+		<timing id="1" start="0.470204" end="0.9702040000000001" text="ببینیم"/>
+		<timing id="2" start="1.21034" end="1.6145124716553287" text="باید"/>
+		<timing id="3" start="1.632653" end="1.8191383219954649" text="از"/>
+		<timing id="4" start="1.827845" end="2.09124716553288" text="چه"/>
+		<timing id="5" start="2.099954" end="2.8226757369614512" text="قابلمه‌ای"/>
+		<timing id="6" start="2.838557" end="3.4946031746031747" text="استفاده"/>
+		<timing id="7" start="3.501823" end="4.186848072562358" text="کنیم"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="«پیش از این‌که داخل خانه بیایی، باید شسته شوی!&quot;">
+		<timing id="0" start="0" end="0.16834467120181407" text="پیش" />
+		<timing id="1" start="0.179954" end="0.3599092970521542" text="از" />
+		<timing id="2" start="0.35818" end="0.5645351473922903" text="این‌که" />
+		<timing id="3" start="0.582434" end="0.9991836734693877" text="داخل" />
+		<timing id="4" start="1.0136961451247166" end="1.3322448979591837" text="خانه" />
+		<timing id="5" start="1.34941" end="1.84941" text="بیایی" />
+		<timing id="6" start="1.923628" end="2.2196825396825397" text="باید" />
+		<timing id="7" start="2.247256" end="2.6608616780045353" text="شسته" />
+		<timing id="8" start="2.6993197278911563" end="3.3523809523809525" text="شوی&quot;" />
+	</timings>
+</xml>

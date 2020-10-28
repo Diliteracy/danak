@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌تواند بالای ابرها پرواز کند. او می‌تواند برای پرنده‌ها دست تکان دهد و برگردد.">
+		<timing id="0" start="0" end="0.07401360544217687" text="او" />
+		<timing id="1" start="0.10303854875283447" end="0.7169160997732427" text="می‌تواند" />
+		<timing id="2" start="0.920816" end="1.3997278911564626" text="بالای" />
+		<timing id="3" start="1.412063" end="2.040453514739229" text="ابرها" />
+		<timing id="4" start="2.089795" end="2.6543310657596373" text="پرواز" />
+		<timing id="5" start="2.671418" end="3.171418" text="کند" />
+		<timing id="6" start="3.50839" end="3.6317460317460317" text="او" />
+		<timing id="7" start="3.636825" end="4.272471655328798" text="می‌تواند" />
+		<timing id="8" start="4.456054421768708" end="4.853696145124717" text="برای" />
+		<timing id="9" start="4.86458" end="5.543764172335601" text="پرنده‌ها" />
+		<timing id="10" start="5.686712" end="6.215691609977324" text="دست" />
+		<timing id="11" start="6.265034" end="6.645260770975057" text="تکان" />
+		<timing id="12" start="6.663401" end="7.079183673469387" text="دهد" />
+		<timing id="13" start="7.311383" end="7.481179138321996" text="و" />
+		<timing id="14" start="7.508027" end="8.48326530612245" text="برگردد" />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مرغ دیگری پرواز می‌کند و روی خانم سیمین می‌نشیند.">
+		<timing id="0" start="0" end="0.38893424036281177" text="مرغ" />
+		<timing id="1" start="0.44553287981859413" end="0.8018140589569162" text="دیگری" />
+		<timing id="2" start="0.870022" end="1.342403628117914" text="پرواز" />
+		<timing id="3" start="1.380136" end="1.888798185941043" text="می‌کند" />
+		<timing id="4" start="1.9417687074829932" end="2.055691609977324" text="و" />
+		<timing id="5" start="2.1304308390022677" end="2.266122448979592" text="روی" />
+		<timing id="6" start="2.355374149659864" end="2.5941043083900226" text="خانم" />
+		<timing id="7" start="2.6840816326530614" end="3.1463038548752835" text="سیمین" />
+		<timing id="8" start="3.161541950113379" end="3.778321995464853" text="می‌نشیند" />
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من باران را دوست دارم. باران، به ما آب می‌دهد.">
+		<timing id="0" start="0" end="0.31492063492063493" text="من"/>
+		<timing id="1" start="0.32653" end="0.7336054421768707" text="باران"/>
+		<timing id="2" start="0.743038" end="1.0071655328798186" text="را"/>
+		<timing id="3" start="1.030852" end="1.406984126984127" text="دوست"/>
+		<timing id="4" start="1.429478" end="1.9475736961451247" text="دارم"/>
+		<timing id="5" start="2.497596" end="2.9598185941043083" text="باران"/>
+		<timing id="6" start="2.983038" end="3.1477551020408163" text="به"/>
+		<timing id="7" start="3.152108" end="3.3327891156462583" text="ما"/>
+		<timing id="8" start="3.376326" end="3.694875283446712" text="آب"/>
+		<timing id="9" start="3.73551" end="4.473469387755102" text="می‌دهد"/>
+	</timings>
+</xml>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گوش‌های خرگوش">
+		<timing id="0" start="0" end="0.5362358276643991" text="گوش‌های" />
+		<timing id="1" start="0.560907029478458" end="1.454875283446712" text="خرگوش" />
+	</timings>
+</xml>

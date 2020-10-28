@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او الیاس  است. همه، برنامه‌ی رادیویی او را دوست دارند.">
+		<timing id="0" start="0" end="0.11174603174603175" text="او" />
+		<timing id="1" start="0.126984" end="0.7132879818594104" text="الیاس" />
+		<timing id="2" start="0.7502947845804989" end="1.2430379999999999" text="است" />
+		<timing id="3" start="1.968843" end="2.28281179138322" text="همه" />
+		<timing id="4" start="2.300226" end="2.9569160997732427" text="برنامه‌ی" />
+		<timing id="5" start="2.989569" end="3.6252154195011337" text="رادیویی" />
+		<timing id="6" start="3.64263" end="3.763809523809524" text="او" />
+		<timing id="7" start="3.779773" end="3.9132879818594106" text="را" />
+		<timing id="8" start="3.924172" end="4.30875283446712" text="دوست" />
+		<timing id="9" start="4.336326" end="5.162086167800454" text="دارند" />
+	</timings>
+</xml>

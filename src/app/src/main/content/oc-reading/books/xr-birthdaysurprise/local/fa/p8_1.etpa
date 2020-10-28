@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در روز شنبه، میلاد امیدوار است که مادر به او یک جعبه پر از جواهر بدهد.">
+		<timing id="0" start="0" end="0.2147845804988662" text="در" />
+		<timing id="1" start="0.230022" end="0.5050340136054422" text="روز" />
+		<timing id="2" start="0.526802" end="1.1450340136054422" text="شنبه" />
+		<timing id="3" start="1.330068" end="1.852517006802721" text="میلاد" />
+		<timing id="4" start="1.888798" end="2.4322902494331067" text="امیدوار" />
+		<timing id="5" start="2.5026757369614514" end="2.684807256235828" text="است" />
+		<timing id="6" start="2.70077" end="2.817596371882086" text="که" />
+		<timing id="7" start="2.835011" end="3.2878004535147394" text="مادر" />
+		<timing id="8" start="3.305215" end="3.480090702947846" text="به" />
+		<timing id="9" start="3.490975" end="3.6005442176870748" text="او" />
+		<timing id="10" start="3.615782" end="3.8639455782312924" text="یک" />
+		<timing id="11" start="3.893696" end="4.3566439909297054" text="جعبه" />
+		<timing id="12" start="4.376235" end="4.5757823129251705" text="پر" />
+		<timing id="13" start="4.593197278911565" end="4.813061224489796" text="از" />
+		<timing id="14" start="4.844988" end="5.479909297052155" text="جواهر" />
+		<timing id="15" start="5.514013" end="6.177233560090703" text="بدهد" />
+	</timings>
+</xml>

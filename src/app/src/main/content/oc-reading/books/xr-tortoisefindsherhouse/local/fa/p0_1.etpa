@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لاک‌پشت خانه‌اش را پیدا می‌کند">
+		<timing id="0" start="0" end="0.8562358276643991" text="لاک‌پشت" />
+		<timing id="1" start="1.052879" end="1.5629931972789115" text="خانه‌اش" />
+		<timing id="2" start="1.5941950113378685" end="1.7668934240362812" text="را" />
+		<timing id="3" start="1.775502" end="2.1630839002267575" text="پیدا" />
+		<timing id="4" start="2.176145" end="2.8625850340136054" text="می‌کند" />
+	</timings>
+</xml>

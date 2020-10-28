@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مراسم عروسی، بسیار جذاب است. مردم می‌رقصند، آواز می‌خوانند و به‌هم هدیه می‌دهند.">
+		<timing id="0" start="0" end="0.658140589569161" text="مراسم" />
+		<timing id="1" start="0.677732" end="1.1435827664399092" text="عروسی" />
+		<timing id="2" start="1.182766" end="1.7385941043083901" text="بسیار" />
+		<timing id="3" start="1.756901" end="2.2066213151927436" text="جذاب" />
+		<timing id="4" start="2.2777324263038548" end="2.5346031746031747" text="است" />
+		<timing id="5" start="2.800907" end="3.1383219954648527" text="مردم" />
+		<timing id="6" start="3.163718" end="3.9314285714285715" text="می‌رقصند" />
+		<timing id="7" start="4.115736" end="4.799274376417234" text="آواز" />
+		<timing id="8" start="4.826122" end="5.551746031746032" text="می‌خوانند" />
+		<timing id="9" start="5.733151" end="5.831111111111111" text="و" />
+		<timing id="10" start="5.855782" end="6.123537414965987" text="به‌هم" />
+		<timing id="11" start="6.147482" end="6.656145124716553" text="هدیه" />
+		<timing id="12" start="6.678639455782313" end="7.29687074829932" text="می‌دهند" />
+	</timings>
+</xml>

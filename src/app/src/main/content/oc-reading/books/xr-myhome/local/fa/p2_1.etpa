@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من با خانواده‌ام این‌جا زندگی می‌کنم.">
+		<timing id="0" start="0" end="0.19156462585034015" text="من"/>
+		<timing id="1" start="0.21188208616780047" end="0.3054875283446712" text="با"/>
+		<timing id="2" start="0.4012698412698413" end="1.3598185941043084" text="خانواده‌ام"/>
+		<timing id="3" start="1.59996" end="1.9657142857142857" text="این‌جا"/>
+		<timing id="4" start="2.0825396825396827" end="2.632562358276644" text="زندگی"/>
+		<timing id="5" start="2.668843537414966" end="3.5882086167800455" text="می‌کنم"/>
+	</timings>
+</xml>

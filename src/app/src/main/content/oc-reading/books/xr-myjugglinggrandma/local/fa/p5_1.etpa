@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بعضی از مردم تردستی مادربزرگ را دوست نداشتند.">
+		<timing id="0" start="0" end="0.19954648526077098" text="بعضی" />
+		<timing id="1" start="0.24090702947845805" end="0.4622222222222222" text="از" />
+		<timing id="2" start="0.489319" end="1.0173242630385488" text="مردم" />
+		<timing id="3" start="1.11746" end="1.732063492063492" text="تردستی" />
+		<timing id="4" start="1.740903" end="2.409795918367347" text="مادربزرگ" />
+		<timing id="5" start="2.417777" end="2.6267573696145123" text="را" />
+		<timing id="6" start="2.643446" end="2.9670748299319727" text="دوست" />
+		<timing id="7" start="2.986666" end="3.948843537414966" text="نداشتند" />
+	</timings>
+</xml>

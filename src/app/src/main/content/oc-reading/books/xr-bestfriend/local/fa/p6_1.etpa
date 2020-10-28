@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کتاب‌ها هم دوستانِ من هستند.">
+		<timing id="0" start="0.0036281179138321997" end="0.5892063492063492" text="کتاب‌ها"/>
+		<timing id="1" start="0.7314285714285714" end="0.9621768707482993" text="هم"/>
+		<timing id="2" start="1.205986394557823" end="1.745124716553288" text="دوستان"/>
+		<timing id="3" start="1.9635374149659863" end="2.147120181405896" text="من"/>
+		<timing id="4" start="2.1746938775510203" end="2.899591836734694" text="هستند"/>
+	</timings>
+</xml>

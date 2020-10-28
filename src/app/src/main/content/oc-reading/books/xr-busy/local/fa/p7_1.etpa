@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مرغ دارد به لانه‌اش می‌رود. او می‌خواهد روی تخم‌های‌اش بخوابد.">
+		<timing id="0" start="0" end="0.3657142857142857" text="مرغ"/>
+		<timing id="1" start="0.381678" end="0.881678" text="دارد"/>
+		<timing id="2" start="0.999909" end="1.1268934240362811" text="به"/>
+		<timing id="3" start="1.137052" end="1.782857142857143" text="لانه‌اش"/>
+		<timing id="4" start="1.816235" end="2.530249433106576" text="می‌رود"/>
+		<timing id="5" start="2.93297" end="3.067936507936508" text="او"/>
+		<timing id="6" start="3.092192" end="3.511292517006803" text="می‌خواهد"/>
+		<timing id="7" start="3.703582" end="3.994557823129252" text="روی"/>
+		<timing id="8" start="4.017609" end="4.75718820861678" text="تخم‌هایش"/>
+		<timing id="9" start="4.779572" end="5.678730158730159" text="بخوابد"/>
+	</timings>
+</xml>

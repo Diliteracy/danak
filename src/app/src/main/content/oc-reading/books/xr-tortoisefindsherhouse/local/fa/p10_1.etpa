@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="باد وزید و گنجشک و موش را در هوا چرخاند.">
+		<timing id="0" start="0" end="0.34321995464852606" text="باد" />
+		<timing id="1" start="0.348299" end="0.887437641723356" text="وزید" />
+		<timing id="2" start="1.034739" end="1.2596825396825397" text="و" />
+		<timing id="3" start="1.27492" end="1.830748299319728" text="گنجشک" />
+		<timing id="4" start="1.881541" end="2.0861678004535147" text="و" />
+		<timing id="5" start="2.123174" end="2.3466666666666667" text="موش" />
+		<timing id="6" start="2.360441" end="2.488888888888889" text="را" />
+		<timing id="7" start="2.499047" end="2.673922902494331" text="در" />
+		<timing id="8" start="2.694965" end="3.0048072562358277" text="هوا" />
+		<timing id="9" start="3.028752" end="3.8922448979591837" text="چرخاند" />
+	</timings>
+</xml>

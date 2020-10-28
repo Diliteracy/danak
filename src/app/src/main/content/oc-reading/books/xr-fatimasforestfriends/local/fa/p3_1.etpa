@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فاطمه به بالای سرش نگاه کرد. او یک سنجاب درختی خیلی کوچک را دید.">
+		<timing id="0" start="0" end="0.7444897959183674" text="فاطمه"/>
+		<timing id="1" start="0.984671" end="1.1573696145124717" text="به"/>
+		<timing id="2" start="1.175759" end="1.675759" text="بالای"/>
+		<timing id="3" start="1.694331" end="2.1754195011337867" text="سرش"/>
+		<timing id="4" start="2.203051" end="2.64562358276644" text="نگاه"/>
+		<timing id="5" start="2.683356" end="3.183356" text="کرد"/>
+		<timing id="6" start="3.641904" end="3.7137414965986393" text="او"/>
+		<timing id="7" start="3.7369614512471654" end="3.9299773242630387" text="یک"/>
+		<timing id="8" start="4.027936507936508" end="4.617868480725623" text="سنجاب"/>
+		<timing id="9" start="4.745578231292517" end="5.310113378684807" text="درختی"/>
+		<timing id="10" start="5.339138321995465" end="5.797732426303855" text="خیلی"/>
+		<timing id="11" start="5.82458" end="6.349206349206349" text="کوچک"/>
+		<timing id="12" start="6.421043083900226" end="6.593015873015873" text="را"/>
+		<timing id="13" start="6.612607" end="7.1873015873015875" text="دید"/>
+	</timings>
+</xml>

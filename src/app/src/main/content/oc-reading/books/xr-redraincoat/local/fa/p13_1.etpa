@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="در روز شنبه، باران بارید.">
+		<timing id="0" start="0" end="0.3069387755102041" text="در" />
+		<timing id="1" start="0.341043" end="0.6777324263038549" text="روز" />
+		<timing id="2" start="0.720544" end="1.3336961451247165" text="شنبه" />
+		<timing id="3" start="1.505668" end="2.1086621315192744" text="باران" />
+		<timing id="4" start="2.126802" end="3.1586394557823128" text="بارید" />
+	</timings>
+</xml>

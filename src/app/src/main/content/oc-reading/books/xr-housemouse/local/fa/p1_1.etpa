@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="موش دنبال یک خانه‌ می‌گردد. او همه جا را جست‌وجو می‌کند.">
+		<timing id="0" start="0" end="0.42376417233560093" text="موش"/>
+		<timing id="1" start="0.444807" end="0.9672562358276644" text="دنبال"/>
+		<timing id="2" start="1.017323" end="1.22702947845805" text="یک"/>
+		<timing id="3" start="1.28" end="1.6986848072562357" text="خانه"/>
+		<timing id="4" start="1.703764172335601" end="2.4439002267573695" text="می‌گردد"/>
+		<timing id="5" start="3.268934" end="3.440907029478458" text="او"/>
+		<timing id="6" start="3.6048979591836736" end="3.9212698412698415" text="همه"/>
+		<timing id="7" start="3.9996371882086166" end="4.2260317460317465" text="جا"/>
+		<timing id="8" start="4.241995" end="4.4662131519274375" text="را"/>
+		<timing id="9" start="4.500749" end="5.120725623582766" text="جست‌وجو"/>
+		<timing id="10" start="5.146848" end="5.977687074829932" text="می‌کند"/>
+	</timings>
+</xml>

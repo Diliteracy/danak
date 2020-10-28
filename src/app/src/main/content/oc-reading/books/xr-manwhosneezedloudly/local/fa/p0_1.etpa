@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مردی که با صدای بلند عطسه می‌کرد">
+		<timing id="0" start="0" end="0.40199546485260773" text="مردی"/>
+		<timing id="1" start="0.412154" end="0.5819501133786849" text="که"/>
+		<timing id="2" start="0.597188" end="0.7096598639455782" text="با"/>
+		<timing id="3" start="0.7481179138321995" end="1.2720181405895692" text="صدای"/>
+		<timing id="4" start="1.310476" end="1.8597732426303855" text="بلند"/>
+		<timing id="5" start="1.873027" end="2.30312925170068" text="عطسه"/>
+		<timing id="6" start="2.311836" end="3.013514739229025" text="می‌کرد"/>
+	</timings>
+</xml>

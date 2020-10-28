@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="در بازار">
+		<timing id="0" start="0" end="0.2960544217687075" text="در"/>
+		<timing id="1" start="0.374421768707483" end="1.1965532879818594" text="بازار"/>
+	</timings>
+</xml>

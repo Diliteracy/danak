@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بچه‌ها دارند قایم‌باشک بازی می‌کنند. حالا نوبت پونه است تا قایم شود.">
+		<timing id="0" start="0" end="0.4252154195011338" text="بچه‌ها"/>
+		<timing id="1" start="0.4622222222222222" end="0.947709" text="دارند"/>
+		<timing id="2" start="0.9752380952380952" end="1.7908390022675738" text="قایم‌باشک"/>
+		<timing id="3" start="1.823492" end="2.1202721088435372" text="بازی"/>
+		<timing id="4" start="2.134784" end="2.7936507936507935" text="می‌کنند"/>
+		<timing id="5" start="3.579501" end="3.863219954648526" text="حالا"/>
+		<timing id="6" start="3.877732" end="4.362448979591837" text="نوبت"/>
+		<timing id="7" start="4.399455" end="4.728888888888889" text="پونه"/>
+		<timing id="8" start="4.834104308390023" end="5.322448979591837" text="است"/>
+		<timing id="9" start="5.362358276643991" end="5.524172335600907" text="تا"/>
+		<timing id="10" start="5.579319" end="5.890612244897959" text="قایم"/>
+		<timing id="11" start="5.91553" end="6.580680272108843" text="شود"/>
+	</timings>
+</xml>

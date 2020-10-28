@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید می‌گوید: «او عصبانی است. بیایید فرار کنیم.»">
+		<timing id="0" start="0" end="0.5021315192743764" text="خورشید" />
+		<timing id="1" start="0.518819" end="1.172607709750567" text="می‌گوید" />
+		<timing id="2" start="1.612335" end="1.7480272108843538" text="او" />
+		<timing id="3" start="1.765442" end="2.3365079365079366" text="عصبانی" />
+		<timing id="4" start="2.3756916099773244" end="2.6216780045351475" text="است" />
+		<timing id="5" start="2.8030839002267576" end="3.1586394557823128" text="بیایید" />
+		<timing id="6" start="3.239183673469388" end="3.673832199546485" text="فرار" />
+		<timing id="7" start="3.712909" end="4.35156462585034" text="کنیم" />
+	</timings>
+</xml>

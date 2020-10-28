@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روز سه‌شنبه، آسمان آبی بود.">
+		<timing id="0" start="0" end="0.43029478458049886" text="روز" />
+		<timing id="1" start="0.462222" end="1.3170068027210884" text="سه‌شنبه" />
+		<timing id="2" start="1.406258" end="2.078185941043084" text="آسمان" />
+		<timing id="3" start="2.110113" end="2.5193650793650795" text="آبی" />
+		<timing id="4" start="2.546938" end="3.1796825396825397" text="بود" />
+	</timings>
+</xml>

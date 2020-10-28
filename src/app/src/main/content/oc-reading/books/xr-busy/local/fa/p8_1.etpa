@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="سگ هیچ‌جا نمی‌رود. او خواب است.">
+		<timing id="0" start="0" end="0.4999546485260771" text="سگ"/>
+		<timing id="1" start="0.728526" end="1.211065759637188" text="هیچ‌جا"/>
+		<timing id="2" start="1.2263038548752834" end="2.068027210884354" text="نمی‌رود"/>
+		<timing id="3" start="3.164444" end="3.3560090702947845" text="او"/>
+		<timing id="4" start="3.384287" end="3.982222222222222" text="خواب"/>
+		<timing id="5" start="4.003105" end="4.599002267573696" text="است"/>
+	</timings>
+</xml>

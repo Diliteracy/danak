@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوراب کوچولو الان در خانه است و خیلی خوش‌حال است.">
+		<timing id="0" start="0" end="0.2503401360544218" text="جوراب"/>
+		<timing id="1" start="0.265358" end="0.7510204081632653" text="کوچولو"/>
+		<timing id="2" start="1.05578231292517" end="1.5564625850340137" text="الان"/>
+		<timing id="3" start="1.559057" end="1.7741496598639457" text="در"/>
+		<timing id="4" start="1.7980952380952382" end="2.1231746031746033" text="خانه"/>
+		<timing id="5" start="2.127361" end="2.4235827664399094" text="است"/>
+		<timing id="6" start="2.553469387755102" end="2.652154195011338" text="و"/>
+		<timing id="7" start="2.68044" end="3.2587755102040816" text="خیلی"/>
+		<timing id="8" start="3.3226303854875283" end="3.7877551020408164" text="خوش‌حال"/>
+		<timing id="9" start="3.8537868480725623" end="4.366802721088435" text="است"/>
+	</timings>
+</xml>

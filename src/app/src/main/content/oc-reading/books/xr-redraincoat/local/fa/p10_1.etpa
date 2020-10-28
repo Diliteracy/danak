@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر گفت: « نه مانی! تو نمی‌توانی امروز بارانی قرمزت را بپوشی چون باران نمی‌بارد.»">
+		<timing id="0" start="0" end="0.46947845804988664" text="مادر" />
+		<timing id="1" start="0.497777" end="0.997777" text="گفت" />
+		<timing id="2" start="1.367074" end="1.6805442176870748" text="نه" />
+		<timing id="3" start="1.702312" end="2.253061224489796" text="مانی" />
+		<timing id="4" start="2.436643" end="2.620952380952381" text="تو" />
+		<timing id="5" start="2.641596" end="3.313922902494331" text="نمی‌توانی" />
+		<timing id="6" start="3.366893" end="3.8849886621315193" text="امروز" />
+		<timing id="7" start="3.929251" end="4.511201814058957" text="بارانی" />
+		<timing id="8" start="4.53297" end="5.079365079365079" text="قرمزت" />
+		<timing id="9" start="5.116371" end="5.2477097505668935" text="را" />
+		<timing id="10" start="5.268752" end="5.774512471655329" text="بپوشی" />
+		<timing id="11" start="5.939229" end="6.183038548752834" text="چون" />
+		<timing id="12" start="6.20263" end="6.712743764172336" text="باران" />
+		<timing id="13" start="6.746848" end="7.929614512471655" text="نمی‌بارد" />
+	</timings>
+</xml>

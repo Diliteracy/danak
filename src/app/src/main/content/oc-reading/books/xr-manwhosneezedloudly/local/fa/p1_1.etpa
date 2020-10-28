@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="روزی روزگاری مردی بود که با صدای بلند عطسه می‌کرد.">
+		<timing id="0" start="0" end="0.37151927437641724" text="روزی"/>
+		<timing id="1" start="0.374421768707483" end="0.9512925170068027" text="روزگاری"/>
+		<timing id="2" start="0.970158" end="1.3975510204081634" text="مردی"/>
+		<timing id="3" start="1.401904761904762" end="1.6580498866213151" text="بود"/>
+		<timing id="4" start="1.665306" end="1.7792290249433107" text="که"/>
+		<timing id="5" start="1.8488888888888888" end="1.9729705215419502" text="با"/>
+		<timing id="6" start="2.0295691609977324" end="2.5142857142857142" text="صدای"/>
+		<timing id="7" start="2.522267573696145" end="3.0360090702947846" text="بلند"/>
+		<timing id="8" start="3.051247" end="3.4873469387755103" text="عطسه"/>
+		<timing id="9" start="3.492426" end="4.175963718820862" text="می‌کرد"/>
+	</timings>
+</xml>

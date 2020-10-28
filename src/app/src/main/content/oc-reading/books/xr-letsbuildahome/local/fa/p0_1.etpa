@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بیا با هم یک خانه درست کنیم">
+		<timing id="0" start="0" end="0.2692063492063492" text="بیا"/>
+		<timing id="1" start="0.2742857142857143" end="0.4665759637188209" text="با"/>
+		<timing id="2" start="0.505034" end="0.8344671201814059" text="هم"/>
+		<timing id="3" start="0.86204" end="1.1421315192743764" text="یک"/>
+		<timing id="4" start="1.153015873015873" end="1.5862131519274376" text="خانه"/>
+		<timing id="5" start="1.608707" end="2.036825396825397" text="درست"/>
+		<timing id="6" start="2.128253968253968" end="2.6920634920634923" text="کنیم"/>
+	</timings>
+</xml>

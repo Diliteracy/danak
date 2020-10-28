@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سپهر یک توپ برای تیزپا پرتاب می‌کند.">
+		<timing id="0" start="0" end="0.6835374149659864" text="سپهر" />
+		<timing id="1" start="0.888163" end="1.2016326530612245" text="یک" />
+		<timing id="2" start="1.230657" end="1.5876643990929704" text="توپ" />
+		<timing id="3" start="1.602176" end="2.0839909297052155" text="برای" />
+		<timing id="4" start="2.107936" end="2.7210884353741496" text="تیزپا" />
+		<timing id="5" start="2.774058" end="3.3922902494331066" text="پرتاب" />
+		<timing id="6" start="3.41043" end="4.101224489795919" text="می‌کند" />
+	</timings>
+</xml>

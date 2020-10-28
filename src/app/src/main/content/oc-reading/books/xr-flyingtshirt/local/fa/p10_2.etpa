@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادر می‌گوید: «نه!»">
+		<timing id="0" start="0" end="0.4310204081632653" text="مادر" />
+		<timing id="1" start="0.446258" end="1.0565079365079366" text="می‌گوید" />
+		<timing id="2" start="1.49043" end="2.7022222222222223" text="نه" />
+	</timings>
+</xml>

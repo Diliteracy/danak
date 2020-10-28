@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این آوا است. او یک کشاورز است.">
+		<timing id="0" start="0" end="0.27718820861678006" text="این" />
+		<timing id="1" start="0.290975" end="0.7677097505668934" text="آوا" />
+		<timing id="2" start="0.788027" end="1.288027" text="است" />
+		<timing id="3" start="2.013605" end="2.0774603174603175" text="او" />
+		<timing id="4" start="2.089795" end="2.3626303854875284" text="یک" />
+		<timing id="5" start="2.370612" end="3.0817233560090704" text="کشاورز" />
+		<timing id="6" start="3.12526" end="3.698503401360544" text="است" />
+	</timings>
+</xml>

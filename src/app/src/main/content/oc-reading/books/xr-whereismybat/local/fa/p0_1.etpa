@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چوب بازیِ من کجاست؟">
+		<timing id="0" start="0" end="0.3512018140589569" text="چوب" />
+		<timing id="1" start="0.3599092970521542" end="0.7909297052154195" text="بازی" />
+		<timing id="2" start="0.8054421768707483" end="1.0122448979591836" text="من" />
+		<timing id="3" start="1.028934" end="1.9011337868480727" text="کجاست" />
+	</timings>
+</xml>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس یک روز، شیلا به آسمان پرواز کرد. حتی خیلی بالاتر از سقف لانه‌ی خودشان. شگفت‌انگیز بود!">
+		<timing id="0" start="0" end="0.2815419501133787" text="پس" />
+		<timing id="1" start="0.295328" end="0.560907029478458" text="یک" />
+		<timing id="2" start="0.571065" end="0.9273469387755102" text="روز" />
+		<timing id="3" start="1.023129" end="1.4657596371882087" text="شیلا" />
+		<timing id="4" start="1.47882" end="1.5796825396825396" text="به" />
+		<timing id="5" start="1.597731" end="2.1420408163265305" text="آسمان" />
+		<timing id="6" start="2.166596" end="2.8480725623582765" text="پرواز" />
+		<timing id="7" start="2.874195" end="3.2370068027210883" text="کرد" />
+		<timing id="8" start="3.477188" end="3.7957369614512473" text="حتی" />
+		<timing id="9" start="3.81678" end="4.517006802721088" text="خیلی" />
+		<timing id="10" start="4.524988" end="4.948027210884354" text="بالاتر" />
+		<timing id="11" start="4.974875283446712" end="5.135238095238095" text="از" />
+		<timing id="12" start="5.145396" end="5.536507936507936" text="سقف" />
+		<timing id="13" start="5.548117" end="5.98204081632653" text="لانه‌ی" />
+		<timing id="14" start="6.013968" end="6.723628117913832" text="خودشان" />
+		<timing id="15" start="7.01678" end="8.219863945578231" text="شگفت‌انگیز" />
+		<timing id="16" start="8.231473922902495" end="8.869297052154195" text="بود" />
+	</timings>
+</xml>

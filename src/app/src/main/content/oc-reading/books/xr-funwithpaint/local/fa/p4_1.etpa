@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مینا و سینا تصمیم گرفتند تا دروازه را رنگ کنند.">
+		<timing id="0" start="0" end="0.27356009070294784" text="مینا"/>
+		<timing id="1" start="0.35337868480725626" end="0.44843537414965984" text="و"/>
+		<timing id="2" start="0.5064852607709751" end="0.9447619047619048" text="سینا"/>
+		<timing id="3" start="1.205816" end="1.7081179138321996" text="تصمیم"/>
+		<timing id="4" start="1.7356916099773243" end="2.3814965986394556" text="گرفتند"/>
+		<timing id="5" start="2.715283446712018" end="2.940952380952381" text="تا"/>
+		<timing id="6" start="2.949857" end="3.668027210884354" text="دروازه"/>
+		<timing id="7" start="3.6709297052154195" end="3.8980498866213154" text="را"/>
+		<timing id="8" start="3.908934" end="4.445895691609977" text="رنگ"/>
+		<timing id="9" start="4.536598639455782" end="5.212154195011338" text="کنند"/>
+	</timings>
+</xml>

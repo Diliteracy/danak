@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دانا ناراحت است. ماشینِ اسباب‌بازی او شکسته است.">
+		<timing id="0" start="0" end="0.440453514739229" text="دانا"/>
+		<timing id="1" start="0.5043083900226757" end="1.1784126984126984" text="ناراحت"/>
+		<timing id="2" start="1.2067120181405895" end="1.6159637188208618" text="است"/>
+		<timing id="3" start="2.026666" end="2.636916099773243" text="ماشین"/>
+		<timing id="4" start="2.6913378684807254" end="3.6796371882086167" text="اسباب‌بازی"/>
+		<timing id="5" start="3.7746938775510204" end="4.145487528344671" text="او"/>
+		<timing id="6" start="4.234013" end="4.940770975056689" text="شکسته"/>
+		<timing id="7" start="4.9458503401360545" end="5.461276" text="است"/>
+	</timings>
+</xml>

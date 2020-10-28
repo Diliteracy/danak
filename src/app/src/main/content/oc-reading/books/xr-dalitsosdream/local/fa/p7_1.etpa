@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او دوست‌اش سام را می‌بیند. دانا برای سام نگه می‌دارد و او را سوار می‌کند.">
+		<timing id="0" start="0" end="0.19229024943310657" text="او"/>
+		<timing id="1" start="0.219863" end="0.6995011337868481" text="دوست‌اش"/>
+		<timing id="2" start="0.7234467120181406" end="1.1312471655328797" text="سام"/>
+		<timing id="3" start="1.13805" end="1.4106122448979592" text="را"/>
+		<timing id="4" start="1.4294784580498867" end="2.1434920634920633" text="می‌بیند"/>
+		<timing id="5" start="2.544036" end="3.1731519274376416" text="دانا"/>
+		<timing id="6" start="3.296507" end="3.7565532879818595" text="برای"/>
+		<timing id="7" start="3.782733" end="4.271746031746032" text="سام"/>
+		<timing id="8" start="4.281179" end="4.686077097505669" text="نگه"/>
+		<timing id="9" start="4.734693" end="5.360181405895692" text="می‌دارد"/>
+		<timing id="10" start="5.57424" end="5.7817687074829935" text="و"/>
+		<timing id="11" start="5.78923" end="5.945759637188209" text="او"/>
+		<timing id="12" start="5.962527" end="6.108299319727891" text="را"/>
+		<timing id="13" start="6.2280272108843535" end="6.797641723356009" text="سوار"/>
+		<timing id="14" start="6.82565" end="7.573333333333333" text="می‌کند"/>
+	</timings>
+</xml>

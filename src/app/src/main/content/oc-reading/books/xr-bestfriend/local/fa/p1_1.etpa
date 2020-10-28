@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من دوستانِ زیادی دارم.">
+		<timing id="0" start="0.0014512471655328798" end="0.2234920634920635" text="من"/>
+		<timing id="1" start="0.30984126984126986" end="0.73885" text="دوستان"/>
+		<timing id="2" start="0.9919274376417233" end="1.5296145124716554" text="زیادی"/>
+		<timing id="3" start="1.6036281179138323" end="2.1884807256235828" text="دارم"/>
+	</timings>
+</xml>

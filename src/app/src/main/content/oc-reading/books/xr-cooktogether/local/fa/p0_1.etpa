@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بیا با هم غذا درست کنیم">
+		<timing id="0" start="0" end="0.301859410430839" text="بیا"/>
+		<timing id="1" start="0.309115" end="0.45859410430839004" text="با"/>
+		<timing id="2" start="0.4614965986394558" end="0.8076190476190476" text="هم"/>
+		<timing id="3" start="0.8598639455782313" end="1.256780045351474" text="غذا"/>
+		<timing id="4" start="1.272018" end="1.6210430839002268" text="درست"/>
+		<timing id="5" start="1.660226" end="2.1602259999999998" text="کنیم"/>
+	</timings>
+</xml>

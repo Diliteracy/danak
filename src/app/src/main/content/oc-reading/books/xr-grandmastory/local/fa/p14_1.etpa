@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادرِ آن‌ها جلوی در خانه منتظرشان بود. آن‌ها به‌سوی مادر دویدند.">
+		<timing id="0" start="0" end="0.5405895691609978" text="مادر" />
+		<timing id="1" start="0.556553" end="1.0826303854875283" text="آن‌ها" />
+		<timing id="2" start="1.276371" end="1.7385941043083901" text="جلوی" />
+		<timing id="3" start="1.753832" end="1.9889342403628119" text="در" />
+		<timing id="4" start="2.010702" end="2.5643537414965984" text="خانه" />
+		<timing id="5" start="2.713832" end="3.65859410430839" text="منتظرشان" />
+		<timing id="6" start="3.678185" end="4.1984580498866215" text="بود" />
+		<timing id="7" start="5.06848" end="5.496598639455782" text="آن‌ها" />
+		<timing id="8" start="5.511836" end="5.997278911564626" text="به‌سوی" />
+		<timing id="9" start="6.015161" end="6.544399092970521" text="مادر" />
+		<timing id="10" start="6.578503" end="7.741678004535148" text="دویدند" />
+	</timings>
+</xml>
