@@ -72,7 +72,7 @@ public class OBSettingsContentObserver extends ContentObserver
         int maxVolume = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
         currentVolume = am.getStreamVolume(AudioManager.STREAM_MUSIC);
         //
-        return "%" + Math.round((currentVolume / (float) maxVolume) * 100.0f);
+        return Math.round((currentVolume / (float) maxVolume) * 100.0f) + "%";
     }
 
 

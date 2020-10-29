@@ -101,113 +101,113 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
     {
         MainActivity.log("OBSQLiteHelper running consistency checks");
         //
-//        DBSQL db = null;
-//        boolean isConsistent = true;
-//        try
-//        {
-//            db = new DBSQL(true);
-//            Cursor checkResult = runVacuum(db);
-//            if (checkResult != null)
-//            {
-//                MainActivity.log("OBSQLiteHelper Vacuum FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
-//                checkResult.close();
-//                isConsistent =  false;
-//            }
-//            else
-//            {
-//                MainActivity.log("OBSQLiteHelper Vacuum PASSED");
-//            }
-//            //
-//            if(isConsistent)
-//            {
-//                checkResult = integrityCheck(db);
-//                if (checkResult != null)
-//                {
-//                    MainActivity.log("OBSQLiteHelper Integrity check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
-//                    checkResult.close();
-//                    isConsistent = false;
-//                } else
-//                {
-//                    MainActivity.log("OBSQLiteHelper Integrity check PASSED");
-//                }
-//            }
-//            //
-//            if(isConsistent)
-//            {
-//                checkResult = quickCheck(db);
-//                if (checkResult != null)
-//                {
-//                    MainActivity.log("OBSQLiteHelper Quick check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
-//                    checkResult.close();
-//                    isConsistent = false;
-//                } else
-//                {
-//                    MainActivity.log("OBSQLiteHelper Quick check PASSED");
-//                }
-//            }
-//            //
-//            if(isConsistent)
-//            {
-//                checkResult = foreignKeyCheck(db);
-//                if (checkResult != null)
-//                {
-//                    MainActivity.mainActivity.log("OBSQLiteHelper Foreign key check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
-//                    checkResult.close();
-//                    isConsistent = false;
-//                } else
-//                {
-//                    MainActivity.log("OBSQLiteHelper Foreign key check PASSED");
-//                }
-//            }
-//            //
-//
-//        }
-//        catch (Exception e)
-//        {
-//            e.printStackTrace();
-//            isConsistent =  false;
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
-        return  false;
+        DBSQL db = null;
+        boolean isConsistent = true;
+        try
+        {
+            db = new DBSQL(true);
+            Cursor checkResult = runVacuum(db);
+            if (checkResult != null)
+            {
+                MainActivity.log("OBSQLiteHelper Vacuum FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                checkResult.close();
+                isConsistent =  false;
+            }
+            else
+            {
+                MainActivity.log("OBSQLiteHelper Vacuum PASSED");
+            }
+            //
+            if(isConsistent)
+            {
+                checkResult = integrityCheck(db);
+                if (checkResult != null)
+                {
+                    MainActivity.log("OBSQLiteHelper Integrity check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    checkResult.close();
+                    isConsistent = false;
+                } else
+                {
+                    MainActivity.log("OBSQLiteHelper Integrity check PASSED");
+                }
+            }
+            //
+            if(isConsistent)
+            {
+                checkResult = quickCheck(db);
+                if (checkResult != null)
+                {
+                    MainActivity.log("OBSQLiteHelper Quick check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    checkResult.close();
+                    isConsistent = false;
+                } else
+                {
+                    MainActivity.log("OBSQLiteHelper Quick check PASSED");
+                }
+            }
+            //
+            if(isConsistent)
+            {
+                checkResult = foreignKeyCheck(db);
+                if (checkResult != null)
+                {
+                    MainActivity.mainActivity.log("OBSQLiteHelper Foreign key check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    checkResult.close();
+                    isConsistent = false;
+                } else
+                {
+                    MainActivity.log("OBSQLiteHelper Foreign key check PASSED");
+                }
+            }
+            //
+
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+            isConsistent =  false;
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+        return  isConsistent;
     }
 
-//    public Cursor runVacuum (DBSQL db)
-//    {
-//        Cursor cursor = integrityCheck(db.prepareRawQuery("VACUUM", null));
-//        if (!cursor.moveToNext())
-//        {
-//            cursor.close();
-//            cursor = null;
-//        }
-//        return cursor;
-//    }
+    public Cursor runVacuum (DBSQL db)
+    {
+        Cursor cursor = integrityCheck(db.prepareRawQuery("VACUUM", null));
+        if (!cursor.moveToNext())
+        {
+            cursor.close();
+            cursor = null;
+        }
+        return cursor;
+    }
 
-//    public Cursor foreignKeyCheck (DBSQL db)
-//    {
-//        Cursor cursor = db.prepareRawQuery("PRAGMA foreign_key_check", null);
-//        if (!cursor.moveToNext())
-//        {
-//            cursor.close();
-//            cursor = null;
-//        }
-//        return cursor;
-//    }
+    public Cursor foreignKeyCheck (DBSQL db)
+    {
+        Cursor cursor = db.prepareRawQuery("PRAGMA foreign_key_check", null);
+        if (!cursor.moveToNext())
+        {
+            cursor.close();
+            cursor = null;
+        }
+        return cursor;
+    }
 
 
-//    public Cursor integrityCheck (DBSQL db)
-//    {
-//        return integrityCheck(db.prepareRawQuery("PRAGMA integrity_check", null));
-//    }
-//
-//
-//    public Cursor quickCheck (DBSQL db)
-//    {
-//        return integrityCheck(db.prepareRawQuery("PRAGMA quick_check", null));
-//    }
+    public Cursor integrityCheck (DBSQL db)
+    {
+        return integrityCheck(db.prepareRawQuery("PRAGMA integrity_check", null));
+    }
+
+
+    public Cursor quickCheck (DBSQL db)
+    {
+        return integrityCheck(db.prepareRawQuery("PRAGMA quick_check", null));
+    }
 
 
     private Cursor integrityCheck (Cursor cursor)

@@ -123,7 +123,7 @@ public class OBBrightnessManager
     {
         WindowManager.LayoutParams layoutpars = MainActivity.mainActivity.getWindow().getAttributes();
         float brightness = Math.abs(layoutpars.screenBrightness);
-        String result = String.format("%%%.1f", brightness * 100);
+        String result = String.format("%.1f%%", brightness * 100);
         return result;
     }
 

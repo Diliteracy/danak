@@ -15,7 +15,6 @@ import android.graphics.RectF;
 import android.text.InputType;
 import android.text.format.DateFormat;
 import android.util.ArrayMap;
-import android.util.DisplayMetrics;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
@@ -36,8 +35,8 @@ import org.onebillion.onecourse.controls.OBPath;
 import org.onebillion.onecourse.controls.OBPresenter;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
+import org.onebillion.onecourse.mainui.OBSetupMenu;
 import org.onebillion.onecourse.mainui.OC_Menu;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 import org.onebillion.onecourse.utils.OBAnalytics;
 import org.onebillion.onecourse.utils.OBAnalyticsManager;
 import org.onebillion.onecourse.utils.OBAnim;
@@ -59,31 +58,31 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Created by michal on 03/08/2017.
  */
 
 public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePickerDialog.OnTimeSetListener, DatePickerDialog.OnDateSetListener {
-    public final static int TARGET_BUTTON = 1,
+    final static int TARGET_BUTTON = 1,
             TARGET_STUDY = 2,
             TARGET_COMMUNITY = 3;
 
-    public int lastCommand, lastUnitOrder;
+    int lastCommand, lastUnitOrder;
     int currentDay;
-    public OBImage currentBigIcon, previousBigIcon;
+    OBImage currentBigIcon, previousBigIcon;
     OCM_FatController fatController;
-    public OCM_MlUnitInstance lastUnitInstance;
+    OCM_MlUnitInstance lastUnitInstance;
     OBLabel currentLevelLabel;
     OBPresenter presenter;
     OBGroup weekBar;
-    public int currentTarget;
-    public Map<String, Integer> coloursDict;
+    int currentTarget;
+    Map<String, Integer> coloursDict;
     OBControl emitter, screenOverlay;
-    public boolean communityModeActive, playZoneOpened;
+    boolean communityModeActive, playZoneOpened;
     List<OBGroup> communityModeIcons;
 
     RectF secretBoxLeft, secretBoxRight;
@@ -120,21 +119,6 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
                 if (lastCommand == OCM_FatController.OFC_UNIT_FAILED && lastUnitInstance.starColour > 0)
                     colourStarNum(lastUnitInstance.mlUnit.starOrder, lastUnitInstance.starColour);
             }
-
-            // mohammad
-            if (lastCommand == OCM_FatController.KCIS_UPDATE_GRID) {
-                if (communityModeActive) {
-                    detachControls(communityModeIcons);
-                    loadIconsGridForUnits(fatController.getUnitsForGrid(), true);
-                }
-            }
-            if (lastCommand == OCM_FatController.KCIS_UPDATE_STARS) {
-                if (!communityModeActive) {
-                    detachControls(KCIS_FatController.stars);
-                    loadStarBar();
-                }
-            }
-            // end
         } else {
             lastCommand = -1;
         }
@@ -182,17 +166,10 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         //
         playZoneOpened = false;
         initScreen();
-
+        for (OBControl star : filterControls("top_bar_star_.*"))
+            star.setProperty("start_loc", OBMisc.copyPoint(star.position()));
         previousBigIcon = null;
         OBGroup box = (OBGroup) objectDict.get("box");
-
-        // mohammad
-        MainViewController().nextGridButton.setLeft(
-                MainViewController().bounds().width() / 2.0f + box.width() / 2);
-        MainViewController().previousGridButton.setRight(
-                MainViewController().bounds().width() / 2.0f - box.width() / 2);
-        // end
-
         box.setScale(applyGraphicScale(0.9f));
         OBControl lidOverlay = box.objectDict.get("lid_glow_overlay");
         lidOverlay.setProperty("start_height", lidOverlay.height());
@@ -205,15 +182,12 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         secretBoxTouchIndex = 0;
         //
         OBSystemsManager.sharedManager.setCurrentWeek(String.valueOf(fatController.getCurrentWeek()));
-        OBSystemsManager.sharedManager.setCurrentDay(String.valueOf(KCIS_FatController.getCurrentDay()));
+        OBSystemsManager.sharedManager.setCurrentDay(String.valueOf(currentDay));
     }
 
     public void refreshCurrentDayAndAudio() {
-        // mohammad
-//        currentDay = fatController.getCurrentDay();
-//        loadAudioForDay(currentDay);
-        loadAudioForDay(KCIS_FatController.getCurrentDay());
-        // end
+        currentDay = fatController.getCurrentDay();
+        loadAudioForDay(currentDay);
     }
 
     public void initScreen() {
@@ -226,7 +200,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
             OBAnalyticsManager.sharedManager.enteredScreen(OBAnalytics.Screen.NEW_DAY);
             //
             showNewDayScreen();
-//            loadEmptyStarBar(false);
+            loadEmptyStarBar(false);
             currentTarget = TARGET_BUTTON;
 
         } else if (communityModeActive) {
@@ -243,14 +217,10 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
             } else {
                 OBAnalyticsManager.sharedManager.enteredScreen(OBAnalytics.Screen.COMMUNITY_MODE);
                 currentTarget = TARGET_COMMUNITY;
-                // mohammad
-                KCIS_FatController.setNextGridButtonVisibility(true);
-                KCIS_FatController.setPreviousGridButtonVisibility(true);
-                // end
             }
         } else {
             OBAnalyticsManager.sharedManager.enteredScreen(OBAnalytics.Screen.STUDY_ZONE);
-//            loadStarBar();
+            loadStarBar();
             currentTarget = TARGET_STUDY;
         }
 
@@ -304,7 +274,6 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
                     });
 
                 }
-
             } else if (currentTarget == TARGET_STUDY &&
                     currentBigIcon != null && currentBigIcon.frame.contains(pt.x, pt.y)) {
                 setStatus(STATUS_BUSY);
@@ -336,10 +305,6 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
                         //
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                             public void run() throws Exception {
-                                // mohammad
-                                KCIS_FatController.setNextGridButtonVisibility(false);
-                                KCIS_FatController.setPreviousGridButtonVisibility(false);
-                                // end
                                 playAudio(null);
                                 stopBoxGlowAnimate();
                                 demo_playzone();
@@ -471,7 +436,65 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
     public void startNextEvent() {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
             public void run() throws Exception {
-                KCIS_FatController.startNewEvent(OCM_ChildMenu.this);
+                if (lastCommand == OCM_FatController.OFC_UNIT_TIMED_OUT && currentBigIcon != null) {
+                    waitForSecs(0.3f);
+                    playUnitButtonAudio(null);
+                } else if (lastCommand == OCM_FatController.OFC_SESSION_NEW && currentTarget == TARGET_BUTTON) {
+                    demo_button();
+                } else if (lastCommand == OCM_FatController.OFC_SESSION_LOCKED) {
+                    // demo_presenter_timeout();
+                } else {
+                    if (lastCommand >= 0 && lastCommand != OCM_FatController.OFC_UNIT_FAILED &&
+                            lastUnitInstance != null && lastUnitInstance.starColour > 0) {
+                        if (communityModeActive) {
+                            demo_community_star_award();
+                        } else {
+                            demo_study_star_award();
+                        }
+                        lastCommand = -1;
+                    }
+                    if (!communityModeActive) {
+                        Map<String, Object> unitData = fatController.getNextUnitData();
+                        if (unitData.get("community") != null && (boolean) unitData.get("community")) {
+                            OBAnalyticsManager.sharedManager.enteredScreen(OBAnalytics.Screen.COMMUNITY_MODE);
+                            communityModeActive = true;
+                            loadIconsGridForUnits(fatController.getUnitsForGrid(), false);
+                            setUpWeekBar(false, currentDay % 7 != 0);
+
+//                            joker
+                            loadPlayZoneBox(true);
+//                            loadPlayZoneBox(false);
+
+                            currentTarget = TARGET_COMMUNITY;
+                            demo_grid();
+                            return;
+                        } else if (unitData.get("unit") != null) {
+                            loadBigIconForUnit((OCM_MlUnit) unitData.get("unit"));
+                        }
+                        if (unitData.get("unitOrder") != null) {
+                            lastUnitOrder = (int) unitData.get("unitOrder");
+                            String eventName = String.format("unit_%d", lastUnitOrder);
+                            String demoPrefix = currentDay > 4 ? "demo_default_" : "demo_start_";
+                            if (!(audioAvailable(eventName) && performSel(demoPrefix, eventName))) {
+                                animateBigIconSlide();
+                                playUnitButtonAudio("unit_default");
+                            }
+                        } else {
+                            animateBigIconSlide();
+                            playUnitButtonAudio("unit_default");
+                        }
+
+                    } else {
+                        long time = setStatus(STATUS_AWAITING_CLICK);
+                        checkPlayZoneBoxStatus();
+                        if (playZoneOpened) {
+                            playZoneOpened = false;
+                            demo_playzone_back(time);
+                        } else {
+                            animateNextGridIconShake(time);
+                        }
+                    }
+                }
             }
         });
     }
@@ -543,19 +566,14 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
     public void refreshCurrentLabel(OCM_MlUnit unit) {
         if (unit == null)
             return;
-        if (unit.isRemedial) {
-            currentLevelLabel.setString(String.format("تمرین %d از %d", unit.unitIndex, KCIS_FatController.remedialUnits.size()));
-        } else {
-            currentLevelLabel.setString(String.format("%d از %d", unit.unitIndex, KCIS_FatController.getUnitCount()));
-        }
+        currentLevelLabel.setString(String.format("%d - %d", currentDay, unit.unitIndex));
     }
 
     public void refreshCurrentLabelArray(List<OCM_MlUnit> units) {
         if (units != null && units.size() > 0) {
             OCM_MlUnit unit1 = units.get(0);
             OCM_MlUnit unit2 = units.get(units.size() - 1);
-            currentLevelLabel.setString(String.format("%d - %d", unit1.unitIndex, unit2.unitIndex));
-            currentLevelLabel.setString("");
+            currentLevelLabel.setString(String.format("%d - %d - %d", currentDay, unit1.unitIndex, unit2.unitIndex));
         }
     }
 
@@ -599,9 +617,37 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
 
     public void loadIconsGridForUnits(List<OCM_MlUnit> unitsList, boolean show) {
         List<OBGroup> list = new ArrayList<>();
+        OBControl workrect = objectDict.get("work_rect");
+        OBGroup smallStar = (OBGroup) objectDict.get("icon_small_star");
+        PointF relativeStarLoc = OB_Maths.relativePointInRectForLocation(smallStar.position(), objectDict.get("icon_small").frame());
+        int index = 0;
+        for (OCM_MlUnit unit : unitsList) {
+            OBImage unitIcon = loadIconForUnit(unit, true);
+            unitIcon.setPosition(OB_Maths.locationForRect(1 / 4.0f * (index % 5), 1 / 2.0f * (float) Math.floor(index / 5), workrect.frame()));
+            OBGroup star = (OBGroup) smallStar.copy();
 
-        KCIS_FatController.loadUnitsGrid(this, list, unitsList, show);
+            unitIcon.setZPosition(1);
+            star.setZPosition(2);
 
+            star.setPosition(OB_Maths.locationForRect(relativeStarLoc, unitIcon.frame()));
+            if (show)
+                star.show();
+            colourStar(star, -1);
+            OBGroup groupUnit = new OBGroup(Arrays.asList((OBControl) unitIcon));
+            OBGroup buttonGroup = new OBGroup(Arrays.asList((OBControl) groupUnit, star));
+            buttonGroup.objectDict.put("star", star);
+            buttonGroup.objectDict.put("icon", unitIcon);
+            setObjectShadow(groupUnit, unitIcon);
+            unitIcon.setShadowOpacity(0);
+            groupUnit.sizeBoundsToShadow();
+            buttonGroup.setProperty("completed", false);
+            if (!show)
+                buttonGroup.hide();
+            buttonGroup.setProperty("unit", unit);
+            attachControl(buttonGroup);
+            list.add(buttonGroup);
+            index++;
+        }
         communityModeIcons = list;
         refreshCurrentLabelArray(unitsList);
     }
@@ -657,18 +703,48 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
     }
 
     public void loadWeekBar() {
-        weekBar = KCIS_FatController.loadWeekBar(this, weekBar);
+        OBControl workRect = this.objectDict.get("week_bar_work_rect");
+        OBControl weekBlock = this.objectDict.get("week_bar_block");
+        int maxWeek = fatController.getMaxStudyWeek();
+        float startX = OB_Maths.relativePointInRectForLocation(weekBlock.position(), workRect.frame()).x;
+        float blockDist = (1 - startX * 2) / (maxWeek - 1.0f);
+        Map<String, OBControl> blocks = new ArrayMap<>();
+        for (int i = 1; i <= maxWeek; i++) {
+            OBControl blockCopy = weekBlock.copy();
+            blockCopy.show();
+            blockCopy.setPosition(OB_Maths.locationForRect(startX + (i - 1) * blockDist, 0.5f, workRect.frame()));
+            blocks.put(String.format("week_%d", i), blockCopy);
+        }
 
+        weekBar = new OBGroup(new ArrayList<OBControl>(blocks.values()));
+        weekBar.objectDict = blocks;
         attachControl(weekBar);
         weekBar.hide();
+
     }
 
     public void setUpWeekBar(boolean show, boolean fill) {
-        KCIS_FatController.setUpWeekBar(show, fill, weekBar, coloursDict);
+        int week = fatController.getCurrentWeek();
+        if (!fill && week > fatController.getMaxStudyWeek())
+            fill = true;
+        if (currentDay % 7 == 0)
+            week++;
+        for (int i = 1; i < week; i++) {
+            OBControl weekSquare = weekBar.objectDict.get(String.format("week_%d", i));
+            if (weekSquare != null) {
+                int fillCol = coloursDict.get(String.format("week_%d", (i % 4) + 1));
+                weekSquare.setProperty("fill", fillCol);
+                if (fill)
+                    weekSquare.setFillColor(fillCol);
+            }
+        }
+        weekBar.setNeedsRetexture();
+        if (show)
+            weekBar.show();
     }
 
     public void loadEmptyStarBar(boolean show) {
-        for (int i = 0; i < KCIS_FatController.getUnitCount(); i++) {
+        for (int i = 0; i < OCM_FatController.SESSION_UNIT_COUNT; i++) {
             colourStarNum(i + 1, -1);
 
         }
@@ -677,29 +753,25 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
     }
 
     public void loadStarBar() {
-        List<Integer> starList = KCIS_FatController.getStarsForSession();
-        KCIS_FatController.stars.clear();
-        for (int i = 0; i < KCIS_FatController.getUnitCount() + KCIS_FatController.remedialUnits.size(); i++) {
+        List<Integer> starList = fatController.getStarsForSession();
+        for (int i = 0; i < OCM_FatController.SESSION_UNIT_COUNT; i++) {
             colourStarNum(i + 1, starList.size() > i ? starList.get(i) : -1);
         }
-        // mohammad
-//        if (starList.size() == 0)
-//            hideControls("top_bar_star_.*");
-//        else
-//            showControls("top_bar_star_.*");
+        if (starList.size() == 0)
+            hideControls("top_bar_star_.*");
+        else
+            showControls("top_bar_star_.*");
     }
 
     public void hideStarBar() {
-//        hideControls("top_bar_star_.*");
-        for (OBGroup star : KCIS_FatController.stars) {
-            star.hide();
-            detachControl(star);
-        }
+        hideControls("top_bar_star_.*");
     }
 
-    // mohammad: i rewrote the whole method
     public void colourStarNum(int starNum, int colourNum) {
-        KCIS_FatController.addStarsWithProperColour(this, starNum, colourNum);
+        OBGroup star = (OBGroup) objectDict.get(String.format("top_bar_star_%d", starNum));
+        if (star == null)
+            return;
+        colourStar(star, colourNum);
     }
 
     public void colourStar(OBGroup star, int colourNum) {
@@ -717,8 +789,6 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
 
     public OBLabel loadDayOfTheWeekLabel(int dayNum) {
         OBControl box = objectDict.get("text_box");
-        OBGroup star = (OBGroup) objectDict.get("top_bar_star_1").copy();
-        box.setFrame(box.left(), star.height(), box.right(), box.bottom() + star.height());
         String dayName = this.localisations.get(String.format("day_%d", dayNum));
         OBLabel label = new OBLabel(dayName, OBUtils.standardTypeFace(), box.height() / 82.0f * 80);
         label.setColour(Color.BLACK);
@@ -815,9 +885,9 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
     }
 
     public void animateAwardStar(int starNum, int colourNum) throws Exception {
-        OBGroup target = KCIS_FatController.stars.get(starNum-1);
-//        if (target.hidden)
-//            showControls("top_bar_star_.*");
+        OBGroup target = (OBGroup) objectDict.get(String.format("top_bar_star_%d", starNum));
+        if (target.hidden)
+            showControls("top_bar_star_.*");
         OBGroup star = (OBGroup) target.copy();
         star.setShadowOpacity(0);
         star.setZPosition(50);
@@ -1069,16 +1139,13 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
 
     public void animateCommunityGrid() throws Exception {
         final int moveDist = this.bounds().width();
-        int numOfRows = KCIS_FatController.numberOfRows;
-        int numOfUnitsInARow = KCIS_FatController.numberOfUnitsInARow;
-        for (int a = 0; a < numOfRows; a++) {
+        for (int a = 0; a < 3; a++) {
 
             //            joker
 //            final List<OBGroup> objs = communityModeIcons.subList(i * 5, (i * 5) + 5);
             List<OBGroup> list = new ArrayList<>();
             try {
-                list = communityModeIcons.subList(a * numOfUnitsInARow,
-                        Math.min((a * numOfUnitsInARow) + numOfUnitsInARow, communityModeIcons.size()));
+                list = communityModeIcons.subList(a * 5, Math.min((a * 5) + 5, communityModeIcons.size()));
             } catch (Exception ex) {
                 break;
             }
@@ -1116,9 +1183,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         final List<OBAnim> moveAnims = new ArrayList<>();
         final List<OBAnim> rotateAnims = new ArrayList<>();
         for (int i = 0; i < communityModeIcons.size(); i++) {
-            // mohammad
-//            OBControl star = objectDict.get(String.format("top_bar_star_%d", i + 1));
-            OBControl star = KCIS_FatController.stars.get(i);
+            OBControl star = objectDict.get(String.format("top_bar_star_%d", i + 1));
             OBGroup targetButton = communityModeIcons.get(i);
             OBControl targetStar = targetButton.objectDict.get("star");
 
@@ -1131,7 +1196,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
             rotateAnims.add(rotateAnim);
         }
 
-        for (int i = 0; i < numOfRows; i++) {
+        for (int i = 0; i < 3; i++) {
             final int currentInt = i;
             OBAnim anim = new OBAnimBlock() {
                 @Override
@@ -1148,13 +1213,11 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
 //                        }
 //                    }
                     try {
-                        for (int j = 0; j < numOfUnitsInARow; j++) {
-                            int currentNum = (currentInt * numOfUnitsInARow) + j;
-                            // mohammad
-//                            OBControl star = objectDict.get(String.format("top_bar_star_%d", currentNum + 1));
-                            OBControl star = KCIS_FatController.stars.get(currentNum);
+                        for (int j = 0; j < 5; j++) {
+                            int currentNum = (currentInt * 5) + j;
+                            OBControl star = objectDict.get(String.format("top_bar_star_%d", currentNum + 1));
                             if (star != null) {
-                                float partFrac = OB_Maths.bezef((float) OB_Maths.clamp01((frac - ((0.5 / numOfUnitsInARow) * j)) / 0.5));
+                                float partFrac = OB_Maths.bezef((float) OB_Maths.clamp01((frac - ((0.5 / 4) * j)) / 0.5));
 
                                 star.setPosition((PointF) moveAnims.get(currentNum).valueForT(partFrac));
                                 star.setRotation((float) rotateAnims.get(currentNum).valueForT(partFrac));
@@ -1172,10 +1235,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         waitSFX();
         waitForSecs(0.5f);
         lockScreen();
-        // mohammad
-//        hideControls("top_bar_star_.*");
-        hideStarBar();
-        // end
+        hideControls("top_bar_star_.*");
         for (OBGroup iconGroup : communityModeIcons)
             iconGroup.objectDict.get("star").show();
         playSfxAudio("starblank", false);
@@ -1265,8 +1325,8 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         waitSFX();
         walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
         waitForSecs(0.3f);
-        if (KCIS_FatController.getCurrentDay() % 7 == 0) {
-            int week = KCIS_FatController.getCurrentDay() / 7;
+        if (currentDay % 7 == 0) {
+            int week = currentDay / 7;
             if (week <= fatController.getMaxStudyWeek()) {
                 List<String> weekAudio1 = null;
                 List<String> weekAudio2 = null;
@@ -1283,7 +1343,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
                         scene = "week_default3";
                     weekAudio1 = getAudioForScene(scene, "DEMO");
                     List<String> audioArr = getAudioForScene(scene, "DEMO2");
-                    weekAudio2 = Arrays.asList(audioArr.get(KCIS_FatController.getCurrentDay() % audioArr.size()));
+                    weekAudio2 = Arrays.asList(audioArr.get(currentDay % audioArr.size()));
                 }
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(0, 6, 0.5);
@@ -1334,7 +1394,6 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
 
         }
         boolean playDemo = getAudioForScene(eventName, "FINAL") != null;
-        KCIS_FatController.stars.get(lastUnitInstance.mlUnit.starOrder - 1).setProperty("starColor", lastUnitInstance.starColour);
         animateAwardStar(lastUnitInstance.mlUnit.starOrder, lastUnitInstance.starColour);
         if (playDemo) {
             walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
@@ -1389,7 +1448,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         waitForSecs(0.3f);
 
         lockScreen();
-        loadStarBar();
+        showControls("top_bar_star_.*");
         playSfxAudio("allstar", false);
         unlockScreen();
 
@@ -1488,7 +1547,7 @@ public class OCM_ChildMenu extends OC_Menu implements OCM_FatReceiver, TimePicke
         waitSFX();
         waitForSecs(0.3f);
         lockScreen();
-        loadStarBar();
+        showControls("top_bar_star_.*");
         playSfxAudio("allstar", false);
         unlockScreen();
         waitSFX();

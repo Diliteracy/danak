@@ -501,7 +501,7 @@ public class OC_Library extends OC_Menu
     {
         if(!_aborting)
         {
-//            fatController.closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_UNIT_TIMEOUT,this);
+            fatController.closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_UNIT_TIMEOUT,this);
             exitEvent();
         }
     }

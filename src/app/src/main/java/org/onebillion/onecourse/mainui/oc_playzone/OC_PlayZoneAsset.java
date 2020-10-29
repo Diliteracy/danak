@@ -4,10 +4,14 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.opengl.GLSurfaceView;
+import android.os.SystemClock;
 import android.util.ArrayMap;
 
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.utils.DBObject;
+import org.onebillion.onecourse.utils.DBSQL;
+import org.onebillion.onecourse.utils.MlUnit;
+import org.onebillion.onecourse.utils.OBUtils;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -32,25 +36,9 @@ public class OC_PlayZoneAsset extends DBObject
     public String params, thumbnail;
     public long createTime;
 
-    // mohammad
-    public boolean isNew = true;
-
     private static final String[] stringFields = {"params", "thumbnail"};
     private static final String[] intFields = {"assetid","typeid","userid","deleted"};
     private static final String[] longFields = {"createTime"};
-
-    public OC_PlayZoneAsset() {
-    }
-
-    public OC_PlayZoneAsset(int assetid, int typeid, int userid, int deleted, String params, String thumbnail, long createTime) {
-        this.assetid = assetid;
-        this.typeid = typeid;
-        this.userid = userid;
-        this.deleted = deleted;
-        this.params = params;
-        this.thumbnail = thumbnail;
-        this.createTime = createTime;
-    }
 
     public static List<String> assetsNamesForNewFile(int type)
     {
@@ -85,26 +73,26 @@ public class OC_PlayZoneAsset extends DBObject
         return dir.getAbsolutePath() + "/" +fileName;
     }
 
-//    public static long saveAssetInDBForUserId(DBSQL db, int userid, int type, String thumbnail, Map<String, String> params)
-//    {
-//        StringBuffer mutableString = new StringBuffer();
-//        for(String key : params.keySet())
-//        {
-//            if(mutableString.length() > 0)
-//                mutableString.append(";");
-//            mutableString.append(String.format("%s=%s",key, params.get(key)));
-//        }
-//        ContentValues contentValues = new ContentValues();
-//        contentValues.put("typeid",type);
-//        contentValues.put("params",mutableString.toString());
-//        if(thumbnail != null)
-//            contentValues.put("thumbnail",thumbnail);
-//        contentValues.put("userid",userid);
-//        contentValues.put("deleted",0);
-//        contentValues.put("createTime", (long)(System.currentTimeMillis()/1000));
-//
-//        return db.doInsertOnTable(DBSQL.TABLE_PLAYZONE_ASSETS,contentValues);
-//    }
+    public static long saveAssetInDBForUserId(DBSQL db, int userid, int type, String thumbnail, Map<String, String> params)
+    {
+        StringBuffer mutableString = new StringBuffer();
+        for(String key : params.keySet())
+        {
+            if(mutableString.length() > 0)
+                mutableString.append(";");
+            mutableString.append(String.format("%s=%s",key, params.get(key)));
+        }
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("typeid",type);
+        contentValues.put("params",mutableString.toString());
+        if(thumbnail != null)
+            contentValues.put("thumbnail",thumbnail);
+        contentValues.put("userid",userid);
+        contentValues.put("deleted",0);
+        contentValues.put("createTime", (long)(System.currentTimeMillis()/1000));
+
+        return db.doInsertOnTable(DBSQL.TABLE_PLAYZONE_ASSETS,contentValues);
+    }
 
     public static OC_PlayZoneAsset assetFromCursor(Cursor cursor)
     {
@@ -117,64 +105,64 @@ public class OC_PlayZoneAsset extends DBObject
     public static List<OC_PlayZoneAsset> assetsFromDBForUserId(int userid)
     {
         List<OC_PlayZoneAsset> assetList = new ArrayList<>();
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(false);
-//            Map<String,String> whereMap = new ArrayMap<>();
-//            whereMap.put("userid",String.valueOf(userid));
-//            whereMap.put("deleted","0");
-//            Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_PLAYZONE_ASSETS,allFieldNames(stringFields,intFields,longFields,null),whereMap, "assetid DESC");
-//
-//            if(cursor.moveToFirst())
-//            {
-//                while (cursor.isAfterLast() == false)
-//                {
-//                    assetList.add(assetFromCursor(cursor));
-//                    cursor.moveToNext();
-//                }
-//            }
-//            cursor.close();
-//        }
-//        catch(Exception e)
-//        {
-//            e.printStackTrace();
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            Map<String,String> whereMap = new ArrayMap<>();
+            whereMap.put("userid",String.valueOf(userid));
+            whereMap.put("deleted","0");
+            Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_PLAYZONE_ASSETS,allFieldNames(stringFields,intFields,longFields,null),whereMap, "assetid DESC");
+
+            if(cursor.moveToFirst())
+            {
+                while (cursor.isAfterLast() == false)
+                {
+                    assetList.add(assetFromCursor(cursor));
+                    cursor.moveToNext();
+                }
+            }
+            cursor.close();
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
         return assetList;
     }
 
     public boolean isLatestAsset()
     {
         int result = 0;
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(false);
-//
-//            Cursor cursor = db.prepareRawQuery(String.format("SELECT COUNT(*) as count FROM %s WHERE userid = ? AND assetid > ? AND deleted = 0", TABLE_PLAY_ZONE_ASSETS),
-//                    Arrays.asList(String.valueOf(userid),String.valueOf(assetid)));
-//
-//            int columnIndex = cursor.getColumnIndex("count");
-//            if(cursor.moveToFirst()  && !cursor.isNull(columnIndex))
-//            {
-//                result = cursor.getInt(columnIndex);
-//            }
-//            cursor.close();
-//        }
-//        catch(Exception e)
-//        {
-//
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT COUNT(*) as count FROM %s WHERE userid = ? AND assetid > ? AND deleted = 0", TABLE_PLAY_ZONE_ASSETS),
+                    Arrays.asList(String.valueOf(userid),String.valueOf(assetid)));
+
+            int columnIndex = cursor.getColumnIndex("count");
+            if(cursor.moveToFirst()  && !cursor.isNull(columnIndex))
+            {
+                result = cursor.getInt(columnIndex);
+            }
+            cursor.close();
+        }
+        catch(Exception e)
+        {
+
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
         return result == 0;
     }
 
@@ -211,23 +199,23 @@ public class OC_PlayZoneAsset extends DBObject
             file.delete();
         }
 
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(true);
-//            Map<String, String> whereMap = new ArrayMap<>();
-//            whereMap.put("assetid", String.valueOf(assetid));
-//            ContentValues contentValues = new ContentValues();
-//            contentValues.put("deleted",1);
-//            db.doUpdateOnTable(DBSQL.TABLE_PLAYZONE_ASSETS, whereMap, contentValues);
-//        } catch (Exception e)
-//        {
-//
-//        } finally
-//        {
-//            if (db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            Map<String, String> whereMap = new ArrayMap<>();
+            whereMap.put("assetid", String.valueOf(assetid));
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("deleted",1);
+            db.doUpdateOnTable(DBSQL.TABLE_PLAYZONE_ASSETS, whereMap, contentValues);
+        } catch (Exception e)
+        {
+
+        } finally
+        {
+            if (db != null)
+                db.close();
+        }
     }
 
     public static int[] thumbnailSize()

@@ -1,18 +1,24 @@
 package org.onebillion.onecourse.mainui.oc_diagnostics;
 
 
+import android.database.Cursor;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 
+import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.mainui.MainActivity;
+import org.onebillion.onecourse.mainui.OBMainViewController;
 import org.onebillion.onecourse.mainui.OBSectionController;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
+import org.onebillion.onecourse.mainui.generic.OC_Generic;
+import org.onebillion.onecourse.utils.DBSQL;
 import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OBXMLManager;
 import org.onebillion.onecourse.utils.OBXMLNode;
 import org.onebillion.onecourse.utils.OCM_FatController;
 import org.onebillion.onecourse.utils.OCM_MlUnit;
+import org.onebillion.onecourse.utils.OCM_MlUnitInstance;
+import org.onebillion.onecourse.utils.OCM_User;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -30,7 +36,8 @@ import static org.onebillion.onecourse.utils.OBUtils.LoadWordComponentsXML;
  * Created by pedroloureiro on 03/05/2018.
  */
 
-public class OC_DiagnosticsManager {
+public class OC_DiagnosticsManager
+{
     private static OC_DiagnosticsManager sharedDiagnosticsManager;
     //
     static String kTarget = "target";                                       // Class that will create the exercise
@@ -84,58 +91,71 @@ public class OC_DiagnosticsManager {
     Map<String, List> unitsByTarget; // units sorted by Target to make it easier to access the units
     Map<String, Map> unitsByUUID;    // units sorted by UUID to make it easier to access directly the unit
 
-    public static OC_DiagnosticsManager sharedManager() {
-        if (sharedDiagnosticsManager == null) {
+    public static OC_DiagnosticsManager sharedManager()
+    {
+        if (sharedDiagnosticsManager == null)
+        {
             sharedDiagnosticsManager = new OC_DiagnosticsManager();
         }
         return sharedDiagnosticsManager;
     }
 
 
-    public OC_DiagnosticsManager() {
+    public OC_DiagnosticsManager()
+    {
         wordComponents = LoadWordComponentsXML(true);
-        try {
+        try
+        {
             populateEvents();
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             MainActivity.log("OC_DiagnosticsManager. Exception caught " + e.toString());
             e.printStackTrace();
         }
     }
 
 
-    public void populateEvents() throws Exception {
+    public void populateEvents() throws Exception
+    {
         allEvents = new ArrayMap();
         OBXMLManager xmlManager = new OBXMLManager();
         String path = OBUtils.getConfigFile("exercises.xml");
         InputStream is = OBUtils.getInputStreamForPath(path);
         List<OBXMLNode> nodeList = xmlManager.parseFile(is);
         OBXMLNode rootNode = nodeList.get(0);
-        for (OBXMLNode exerciseNode : rootNode.children) {
+        for (OBXMLNode exerciseNode : rootNode.children)
+        {
             Map<String, Object> attributes = new ArrayMap<>();
             attributes.putAll(exerciseNode.attributes);
 
             String exerciseUUID = (String) attributes.get("id");
             String classFilterString = (String) attributes.get(kClassFilter);
-            if (classFilterString != null) {
+            if (classFilterString != null)
+            {
                 attributes.put(kClassFilter, classFilterString.split(","));
             }
             String parameterFilterString = (String) attributes.get(kParameterFilter);
-            if (parameterFilterString != null) {
+            if (parameterFilterString != null)
+            {
                 attributes.put(kParameterFilter, parameterFilterString.split(","));
             }
             List<List<Object>> remedialUnits = new ArrayList<>();
             OBXMLNode remedialUnitsNode = exerciseNode.childrenOfType("remedialUnits").get(0);
-            for (OBXMLNode remedialUnitNode : remedialUnitsNode.children) {
+            for (OBXMLNode remedialUnitNode : remedialUnitsNode.children)
+            {
                 String target = remedialUnitNode.attributeStringValue("target");
                 String parameterString = remedialUnitNode.attributeStringValue("parameters");
                 List<String> parameters = new ArrayList<>();
-                if (parameterString.length() > 0) {
+                if (parameterString.length() > 0)
+                {
                     parameters.addAll(Arrays.asList(parameterString.split(",")));
                 }
                 String prefix = remedialUnitNode.attributeStringValue("prefix");
                 String filterString = remedialUnitNode.attributeStringValue("filter");
                 List<String> filter = new ArrayList<>();
-                if (filterString.length() > 0) {
+                if (filterString.length() > 0)
+                {
                     filter.addAll(Arrays.asList(filterString.split("/")));
                 }
                 List<Object> remedialUnitFilter = new ArrayList<>();
@@ -147,10 +167,12 @@ public class OC_DiagnosticsManager {
             }
             attributes.put(kRemedialUnits, remedialUnits);
             List scenariosNodeArray = exerciseNode.childrenOfType("scenarios");
-            if (scenariosNodeArray != null && scenariosNodeArray.size() > 0) {
+            if (scenariosNodeArray != null && scenariosNodeArray.size() > 0)
+            {
                 Map<String, List<String>> scenarios = new ArrayMap<>();
                 OBXMLNode scenariosNode = (OBXMLNode) scenariosNodeArray.get(0);
-                for (OBXMLNode scenarioNode : scenariosNode.children) {
+                for (OBXMLNode scenarioNode : scenariosNode.children)
+                {
                     String scenarioUUID = scenarioNode.attributeStringValue("id");
                     String answerString = scenarioNode.attributeStringValue("answer");
                     scenarios.put(scenarioUUID, Arrays.asList(answerString.split(",")));
@@ -162,7 +184,8 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public void resetDiagnostics(int totalQuestions, int week, String parameters, List events, boolean debugValue) {
+    public void resetDiagnostics(int totalQuestions, int week, String parameters, List events, boolean debugValue)
+    {
         remedialUnits_day1 = new ArrayList<>();
         remedialUnits_day2 = new ArrayList<>();
         progress = new ArrayList<>();
@@ -175,16 +198,22 @@ public class OC_DiagnosticsManager {
         unitsFromMasterlist = loadMasterlistFromDB(thresholdWeek);
         fixedEvents = events;
         //
-        if (fixedEvents != null) {
+        if (fixedEvents != null)
+        {
             questionEvents = fixedEvents;
-        } else {
+        }
+        else
+        {
             questionEvents = generateRandomEvents(totalQuestions);
         }
     }
 
 
-    public List loadMasterlistFromDB(int lastWeek) {
-        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null) {
+
+    public List loadMasterlistFromDB(int lastWeek)
+    {
+        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null)
+        {
             return unitsFromMasterlist;
         }
         //
@@ -192,16 +221,19 @@ public class OC_DiagnosticsManager {
         //
         unitsByTarget = new HashMap<>();
         unitsByUUID = new HashMap<>();
+        OCM_FatController fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
         //
         List<Map> result = new ArrayList<>();
         //
-        List<OCM_MlUnit> units = KCIS_FatController.studyUnits;
+        List<OCM_MlUnit> units = fatController.getUnitsForWeek(1, lastWeek);
         //
-        for (OCM_MlUnit unit : units) {
+        for (OCM_MlUnit unit : units)
+        {
             String unitUUID = String.valueOf(unit.unitid);
             String unitIndex = String.valueOf(unit.unitIndex);
             //
-            if (unitUUID.contains(".repeat")) {
+            if (unitUUID.contains(".repeat"))
+            {
                 continue; // skip the repeat units to prevent duplication;
             }
             //
@@ -217,7 +249,8 @@ public class OC_DiagnosticsManager {
             result.add(unitAttributes);
             //
             List unitsList = unitsByTarget.get(target);
-            if (unitsList == null) {
+            if (unitsList == null)
+            {
                 unitsList = new ArrayList();
             }
             unitsList.add(unitAttributes);
@@ -230,8 +263,11 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List loadMasterlist(int lastWeek) {
-        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null) {
+
+    public List loadMasterlist(int lastWeek)
+    {
+        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null)
+        {
             return unitsFromMasterlist;
         }
         //
@@ -242,28 +278,35 @@ public class OC_DiagnosticsManager {
         //
         String masterListFolder = OBConfigManager.sharedManager.getMasterlist();
         //
-        if (masterListFolder == null || masterListFolder.length() == 0) {
+        if (masterListFolder == null || masterListFolder.length() == 0)
+        {
             return new ArrayList<>();
         }
         String masterList = String.format("masterlists/%s/units.xml", masterListFolder);
         InputStream xmlPath = OBUtils.getInputStreamForPath(masterList);
         //
-        try {
+        try
+        {
             List<Map> result = new ArrayList<>();
-            if (xmlPath != null) {
+            if (xmlPath != null)
+            {
                 OBXMLManager xmlManager = new OBXMLManager();
                 OBXMLNode rootNode = xmlManager.parseFile(xmlPath).get(0);
-                if (rootNode != null) {
-                    for (OBXMLNode levelNode : rootNode.childrenOfType("level")) {
+                if (rootNode != null)
+                {
+                    for (OBXMLNode levelNode : rootNode.childrenOfType("level"))
+                    {
                         int level = levelNode.attributeIntValue("id");
                         //
                         if (lastWeek > 0 && level >= lastWeek) continue;
                         //
                         List<OBXMLNode> nodes = levelNode.childrenOfType("unit");
-                        for (OBXMLNode unitNode : nodes) {
+                        for (OBXMLNode unitNode : nodes)
+                        {
                             String unitUUID = unitNode.attributeStringValue("id");
                             //
-                            if (unitUUID.contains(".repeat")) {
+                            if (unitUUID.contains(".repeat"))
+                            {
                                 continue; // skip the repeat units to prevent duplication;
                             }
                             //
@@ -278,7 +321,8 @@ public class OC_DiagnosticsManager {
                             result.add(unitAttributes);
                             //
                             List unitsList = unitsByTarget.get(target);
-                            if (unitsList == null) {
+                            if (unitsList == null)
+                            {
                                 unitsList = new ArrayList();
                             }
                             unitsList.add(unitAttributes);
@@ -287,14 +331,20 @@ public class OC_DiagnosticsManager {
                             unitsByUUID.put(unitUUID, unitAttributes);
                         }
                     }
-                } else {
+                }
+                else
+                {
                     MainActivity.log("OC_Diagnostics: loadMasterlist: [%s]  root node not found", masterListFolder);
                 }
-            } else {
+            }
+            else
+            {
                 MainActivity.log("OC_Diagnostics: loadMasterlist: [%s] file not found", masterListFolder);
             }
             return result;
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             MainActivity.log("OC_DiagnosticsManager. Exception caught " + e.toString());
             e.printStackTrace();
         }
@@ -302,28 +352,30 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List generateRandomEvents(int totalQuestions) {
-//        List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
-//        List secondBlock = Arrays.asList("f");
-//        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
-//        //
-//        List mergeBlock = new ArrayList();
-//        mergeBlock.addAll(secondBlock);
-//        mergeBlock.addAll(thirdBlock);
-//        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
-//        //
-//        List selectedEvents = new ArrayList();
-//        selectedEvents.addAll(firstBlock);
-//        selectedEvents.addAll(mergeBlock);
-//        //
-//        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
-//        return selectedEvents;
-        return Arrays.asList("c", "b");
+    public List generateRandomEvents(int totalQuestions)
+    {
+        List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
+        List secondBlock = Arrays.asList("f");
+        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
+        //
+        List mergeBlock = new ArrayList();
+        mergeBlock.addAll(secondBlock);
+        mergeBlock.addAll(thirdBlock);
+        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
+        //
+        List selectedEvents = new ArrayList();
+        selectedEvents.addAll(firstBlock);
+        selectedEvents.addAll(mergeBlock);
+        //
+        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
+        return selectedEvents;
     }
 
-    public List<String> getParameterPairsFromUnit(Map unit) {
+    public List<String> getParameterPairsFromUnit(Map unit)
+    {
         List<String> pairs = (List<String>) unit.get("parameterPairs");
-        if (pairs == null) {
+        if (pairs == null)
+        {
             String parameterString = (String) unit.get("params");
             pairs = Arrays.asList(parameterString.split("/"));
             unit.put("parameterPairs", pairs);
@@ -332,17 +384,23 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public Map<String, List> getParametersFromUnit(Map unit) {
+    public Map<String, List> getParametersFromUnit(Map unit)
+    {
         Map<String, List> parameters = (Map<String, List>) unit.get("parameters");
-        if (parameters == null) {
+        if (parameters == null)
+        {
             parameters = new HashMap<>();
             //
             List<String> pairs = getParameterPairsFromUnit(unit);
-            for (String pair : pairs) {
+            for (String pair : pairs)
+            {
                 List<String> split = Arrays.asList(pair.split("="));
-                if (split.size() == 1) {
+                if (split.size() == 1)
+                {
                     parameters.put(split.get(0), new ArrayList());
-                } else if (split.size() == 2) {
+                }
+                else if (split.size() == 2)
+                {
                     String key = split.get(0);
                     String valueString = split.get(1);
                     //
@@ -357,17 +415,21 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List<String> extractValuesFromParameters(List<String> parameterNames, Map unit, String valuePrefix) {
+    public List<String> extractValuesFromParameters(List<String> parameterNames, Map unit, String valuePrefix)
+    {
         List result = new ArrayList<>();
         //
         Map<String, List> parameters = getParametersFromUnit(unit);
         //
-        for (String parameterName : parameterNames) {
+        for (String parameterName : parameterNames)
+        {
             List<String> values = parameters.get(parameterName);
             if (values == null) continue;
             //
-            for (String value : values) {
-                if (valuePrefix != null && valuePrefix.length() > 0 && !value.startsWith(valuePrefix)) {
+            for (String value : values)
+            {
+                if (valuePrefix != null && valuePrefix.length() > 0 && !value.startsWith(valuePrefix))
+                {
                     continue;
                 }
                 result.add(value);
@@ -377,27 +439,37 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public void markQuestion(String eventUUID, boolean value, List parameters) {
+    public void markQuestion(String eventUUID, boolean value, List parameters)
+    {
         if (eventUUID == null) return;
         //
         MainActivity.log("OC_DiagnosticsManager --> markQuestionWithValueAndRelevantParameters --> [%s]", value ? "CORRECT" : "WRONG");
         progress.add(value);
         currentQuestionIndex++;
-        if (!value) {
+        if (!value)
+        {
             List<String> units = retrieveRemedialUnitsForEvent(eventUUID, parameters);
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 5; i++)
+            {
                 String unit = units.get(i);
-                if (unit.equals("")) {
+                if (unit.equals(""))
+                {
                     MainActivity.log("ERROR --> unable find a remedial unit for " + eventUUID + " " + i);
-                } else {
+                }
+                else
+                {
                     remedialUnits_day1.add(unit);
                 }
             }
-            for (int i = 5; i < 10; i++) {
+            for (int i = 5; i < 10; i++)
+            {
                 String unit = units.get(i);
-                if (unit.equals("")) {
+                if (unit.equals(""))
+                {
                     MainActivity.log("ERROR --> unable find a remedial unit for " + eventUUID + " " + i);
-                } else {
+                }
+                else
+                {
                     remedialUnits_day2.add(unit);
                 }
             }
@@ -406,53 +478,72 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public void loadCurrentQuestion() {
+    public void loadCurrentQuestion()
+    {
         final String appCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
         OBSectionController currentController = MainViewController().viewControllers.get(MainViewController().viewControllers.size() - 1);
         currentController._aborting = true;
         MainActivity.log("OC_DiagnosticsManager --> marking currentController as aborting");
         //
-        if (questionEvents.size() <= currentQuestionIndex || WrongAnswers() >= maxWrongAnswers) {
+        if (questionEvents.size() <= currentQuestionIndex || WrongAnswers() >= maxWrongAnswers)
+        {
             final String finalParameters = String.format("%s/end=true", startingParameters);
-            if (fixedEvents != null) {
+            if (fixedEvents != null)
+            {
                 finalParameters.concat(String.format("/events=%s", TextUtils.join(",", fixedEvents)));
             }
             MainActivity.log("OC_DiagnosticsManager --> loadCurrentQuestion --> Reached the end of the questions");
             //
             OCM_FatController fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
             List<Integer> unitUUIDs = new ArrayList();
-            for (String uuid : remedialUnits_day1) {
+            for (String uuid : remedialUnits_day1)
+            {
                 unitUUIDs.add(Integer.parseInt(uuid));
             }
-            for (String uuid : remedialUnits_day2) {
+            for (String uuid : remedialUnits_day2)
+            {
                 unitUUIDs.add(Integer.parseInt(uuid));
             }
             fatController.saveExtraUnitsForCurrentUser(unitUUIDs);
             //
-            OBUtils.runOnOtherThreadDelayed(0.1f, new OBUtils.RunLambda() {
-                public void run() throws Exception {
-                    OBUtils.runOnMainThread(new OBUtils.RunLambda() {
+            OBUtils.runOnOtherThreadDelayed(0.1f, new OBUtils.RunLambda()
+            {
+                public void run() throws Exception
+                {
+                    OBUtils.runOnMainThread(new OBUtils.RunLambda()
+                    {
                         @Override
-                        public void run() throws Exception {
-                            if (debugEnabled) {
-                                if (WrongAnswers() > 0) {
+                        public void run() throws Exception
+                        {
+                            if (debugEnabled)
+                            {
+                                if (WrongAnswers() > 0)
+                                {
                                     MainViewController().pushViewControllerWithNameConfig("OC_DiagnosticsDebug", appCode, false, false, finalParameters, true);
-                                } else {
+                                }
+                                else
+                                {
                                     MainViewController().popViewController();
                                 }
-                            } else {
+                            }
+                            else
+                            {
                                 MainViewController().pushViewControllerWithNameConfig("OC_DiagnosticsIntro", appCode, false, false, finalParameters, true);
                             }
                         }
                     });
                 }
             });
-        } else {
+        }
+        else
+        {
             Map eventParameters = parametersForEvent(CurrentEvent());
             final String eventTarget = (String) eventParameters.get(kTarget);
-            OBUtils.runOnMainThread(new OBUtils.RunLambda() {
+            OBUtils.runOnMainThread(new OBUtils.RunLambda()
+            {
                 @Override
-                public void run() throws Exception {
+                public void run() throws Exception
+                {
                     MainViewController().pushViewControllerWithNameConfig(eventTarget, appCode, false, false, startingParameters, true);
                 }
             });
@@ -460,7 +551,8 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List RemedialUnits() {
+    public List RemedialUnits()
+    {
         List result = new ArrayList();
         result.add(remedialUnits_day1);
         result.add(remedialUnits_day2);
@@ -469,39 +561,48 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List Progress() {
+    public List Progress()
+    {
         return progress;
     }
 
 
-    public List AvailableUnits() {
+    public List AvailableUnits()
+    {
         return unitsFromMasterlist;
     }
 
-    public Map<String, Object> getUnitAttributes(String unitUUID) {
+    public Map<String, Object> getUnitAttributes(String unitUUID)
+    {
         return unitsByUUID.get(unitUUID);
     }
 
 
-    public Map WordComponents() {
+    public Map WordComponents()
+    {
         return wordComponents;
     }
 
 
-    public int TotalQuestions() {
+    public int TotalQuestions()
+    {
         return questionEvents.size();
     }
 
 
-    public List QuestionEvents() {
+    public List QuestionEvents()
+    {
         return questionEvents;
     }
 
 
-    public int WrongAnswers() {
+    public int WrongAnswers()
+    {
         int result = 0;
-        for (Boolean value : progress) {
-            if (!value) {
+        for (Boolean value : progress)
+        {
+            if (!value)
+            {
                 result++;
             }
         }
@@ -509,17 +610,20 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public int IdleTimeout() {
+    public int IdleTimeout()
+    {
         return idleTimeout;
     }
 
 
-    public int CurrentQuestion() {
+    public int CurrentQuestion()
+    {
         return currentQuestionIndex;
     }
 
 
-    public String CurrentEvent() {
+    public String CurrentEvent()
+    {
         if (questionEvents == null || questionEvents.size() <= currentQuestionIndex) return null;
         //
         String eventUUID = (String) questionEvents.get(currentQuestionIndex);
@@ -527,25 +631,29 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public Map parametersForEvent(String eventUUID) {
+    public Map parametersForEvent(String eventUUID)
+    {
         Map parameters = allEvents.get(eventUUID);
         return parameters;
     }
 
 
-    public String backgroundForEvent(String eventUUID) {
+    public String backgroundForEvent(String eventUUID)
+    {
         Map parameters = parametersForEvent(eventUUID);
         return (String) parameters.get(kBackground);
     }
 
 
-    public String layoutForEvent(String eventUUID) {
+    public String layoutForEvent(String eventUUID)
+    {
         Map parameters = parametersForEvent(eventUUID);
         return (String) parameters.get(kLayout);
     }
 
 
-    public List availableUnitsForEvent(String eventUUID) {
+    public List availableUnitsForEvent(String eventUUID)
+    {
         Map parameters = parametersForEvent(eventUUID);
         List classFilter = Arrays.asList((String[]) parameters.get(kClassFilter));
         //
@@ -553,9 +661,11 @@ public class OC_DiagnosticsManager {
             return null;               // no filter required, the parameters are generated by the unit.;
         //
         List filteredUnits = new ArrayList();
-        for (Map unitAttributes : unitsFromMasterlist) {
+        for (Map unitAttributes : unitsFromMasterlist)
+        {
             String target = ((String) unitAttributes.get(kTarget)).toLowerCase();
-            if (classFilter.contains(target)) {
+            if (classFilter.contains(target))
+            {
                 filteredUnits.add(unitAttributes);
             }
         }
@@ -564,19 +674,24 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public Map unitsPerParameterForEvent(String eventUUID) {
+    public Map unitsPerParameterForEvent(String eventUUID)
+    {
         List<Map> availableUnits = availableUnitsForEvent(eventUUID);
         Map eventParameters = parametersForEvent(eventUUID);
         List unitParameters = Arrays.asList((String[]) eventParameters.get(kParameterFilter));
         String parameterPrefix = (String) eventParameters.get(kParameterPrefix);
         Map<String, List> unitsUsedForParameter = new ArrayMap<>();
         //
-        for (Map unit : availableUnits) {
+        for (Map unit : availableUnits)
+        {
             List<String> values = extractValuesFromParameters(unitParameters, unit, parameterPrefix);
-            if (values != null && values.size() > 0) {
-                for (String value : values) {
+            if (values != null && values.size() > 0)
+            {
+                for (String value : values)
+                {
                     List units = unitsUsedForParameter.get(value);
-                    if (units == null) {
+                    if (units == null)
+                    {
                         units = new ArrayList<>();
                     }
                     //
@@ -591,31 +706,39 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List unitsWithTarget(String target, List parameterNames, String parameterPrefix, List<String> parameterConditions) {
+    public List unitsWithTarget(String target, List parameterNames, String parameterPrefix, List<String> parameterConditions)
+    {
         List filteredUnits = new ArrayList();
         //
-        for (Map unitAttributes : unitsFromMasterlist) {
+        for (Map unitAttributes : unitsFromMasterlist)
+        {
             String unitTarget = ((String) unitAttributes.get(kTarget)).toLowerCase();
-            if (!unitTarget.equalsIgnoreCase(target.toLowerCase())) {
+            if (!unitTarget.equalsIgnoreCase(target.toLowerCase()))
+            {
                 continue;
             }
             //
-            if (parameterConditions.size() > 0) {
+            if (parameterConditions.size() > 0)
+            {
                 int conditionsMet = 0;
                 List<String> pairs = getParameterPairsFromUnit(unitAttributes);
                 //
-                for (String condition : parameterConditions) {
-                    if (pairs.contains(condition)) {
+                for (String condition : parameterConditions)
+                {
+                    if (pairs.contains(condition))
+                    {
                         conditionsMet++;
                     }
                 }
                 //
-                if (conditionsMet != parameterConditions.size()) {
+                if (conditionsMet != parameterConditions.size())
+                {
                     continue;      // this unit didnt match the necessary conditions for the filter;
                 }
             }
             //
-            if (parameterNames.size() > 0) {
+            if (parameterNames.size() > 0)
+            {
                 List values = extractValuesFromParameters(parameterNames, unitAttributes, parameterPrefix);
                 //
                 if (values == null || values.size() == 0) continue;
@@ -628,14 +751,16 @@ public class OC_DiagnosticsManager {
     }
 
 
-    public List retrieveRemedialUnitsForEvent(String eventUUID, List<String> relevantParameters) {
+    public List retrieveRemedialUnitsForEvent(String eventUUID, List<String> relevantParameters)
+    {
         //unitsFromMasterlist = loadMasterlistFromDB(-1);
         //
         Map exerciseData = parametersForEvent(eventUUID);
         List<List> remedialUnitsTemplate = (List) exerciseData.get(kRemedialUnits);
         List<List> remedialUnitsCollection = new ArrayList<>();
         //
-        for (List remedialUnitsData : remedialUnitsTemplate) {
+        for (List remedialUnitsData : remedialUnitsTemplate)
+        {
             String target = (String) remedialUnitsData.get(0);
             List parameters = (List) remedialUnitsData.get(1);
             String parameterFilter = (String) remedialUnitsData.get(2);
@@ -645,17 +770,22 @@ public class OC_DiagnosticsManager {
             //
             List<Map> result = unitsWithTarget(target, parameters, parameterFilter, parameterConditions);
             //
-            for (Map unit : result) {
-                if (relevantParameters != null) {
+            for (Map unit : result)
+            {
+                if (relevantParameters != null)
+                {
                     boolean unitWasRelevant = false;
                     //
                     List extractedValues = extractValuesFromParameters(parameters, unit, parameterFilter);
                     //
-                    for (String value : relevantParameters) {
+                    for (String value : relevantParameters)
+                    {
                         List<String> possibleValues = Arrays.asList(value, String.format("is_%s", value), String.format("isyl_%s", value), String.format("fc_%s", value), String.format("nw_%s", value));
                         //
-                        for (String possibleValue : possibleValues) {
-                            if (extractedValues.contains(possibleValue)) {
+                        for (String possibleValue : possibleValues)
+                        {
+                            if (extractedValues.contains(possibleValue))
+                            {
                                 unitWasRelevant = true;
                                 relevantUnits.add(unit.get("id"));
                                 break;
@@ -663,53 +793,69 @@ public class OC_DiagnosticsManager {
                         }
                         if (unitWasRelevant) break;     // no more work to be done here;
                     }
-                    if (!unitWasRelevant) {
+                    if (!unitWasRelevant)
+                    {
                         possibleUnits.add(unit.get("id"));
                     }
-                } else {
+                }
+                else
+                {
                     possibleUnits.add(unit.get("id"));
                 }
             }
-            if (relevantUnits.size() == 0) {
+            if (relevantUnits.size() == 0)
+            {
                 remedialUnitsCollection.add(OBUtils.randomlySortedArray(possibleUnits));
-            } else {
+            }
+            else
+            {
                 remedialUnitsCollection.add(OBUtils.randomlySortedArray(relevantUnits));
             }
         }
         //
         List<String> remedialUnits = new ArrayList<>();
-        for (int i = 0; i < remedialUnitsTemplate.size(); i++) {
+        for (int i = 0; i < remedialUnitsTemplate.size(); i++)
+        {
             remedialUnits.add("");
         }
         //
         List<List> sortedRemedialUnitCollection = new ArrayList();
         sortedRemedialUnitCollection.addAll(remedialUnitsCollection);
         //
-        Arrays.sort(remedialUnitsCollection.toArray(), new Comparator<Object>() {
+        Arrays.sort(remedialUnitsCollection.toArray(), new Comparator<Object>()
+        {
             @Override
-            public int compare(Object lhs, Object rhs) {
+            public int compare(Object lhs, Object rhs)
+            {
                 return ((List) lhs).size() - ((List) rhs).size();
             }
         });
         //
         List usedUnits = new ArrayList<>();
-        for (List<String> unitCollection : sortedRemedialUnitCollection) {
-            if (unitCollection.size() == 0) {
+        for (List<String> unitCollection : sortedRemedialUnitCollection)
+        {
+            if (unitCollection.size() == 0)
+            {
                 //MainActivity.log("OC_DiagnosticsManager.retrieveRemedialUnitsForEvent:withRelevantParameters --> unit collection is empty!");
                 continue;
             }
             //
             List<Integer> possibleIndexes = new ArrayList<>();
-            for (int i = 0; i < remedialUnitsCollection.size(); i++) {
+            for (int i = 0; i < remedialUnitsCollection.size(); i++)
+            {
                 List units = remedialUnitsCollection.get(i);
-                if (units.equals(unitCollection)) {
+                if (units.equals(unitCollection))
+                {
                     possibleIndexes.add(i);
                 }
             }
             //
-            for (int index : possibleIndexes) {
-                for (String unit : unitCollection) {
-                    if (!usedUnits.contains(unit) && remedialUnits.get(index).equals("")) {
+            for (int index : possibleIndexes)
+            {
+                for (String unit : unitCollection)
+                {
+                    if (!usedUnits.contains(unit) && remedialUnits.get(index).equals(""))
+                    {
                         remedialUnits.set(index, unit);
                         usedUnits.add(unit);
                         break;
@@ -717,8 +863,10 @@ public class OC_DiagnosticsManager {
                 }
             }
             //
-            for (int index : possibleIndexes) {
-                if (remedialUnits.get(index).equals("")) {
+            for (int index : possibleIndexes)
+            {
+                if (remedialUnits.get(index).equals(""))
+                {
                     MainActivity.log("WARNING --> added remedial unit as a fail safe --> " + unitCollection.get(0));
                     remedialUnits.set(index, unitCollection.get(0));
                 }

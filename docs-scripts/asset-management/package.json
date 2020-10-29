@@ -6,7 +6,7 @@
   "scripts": {
     "start": "tsc && node dist/index.js",
     "start:all": "tsc && node dist/index.js --root-path \"A:/aa\" --diff all --batch all",
-    "start:version": "tsc && node dist/index.js --root-path \"A:/aa\" --diff 15 --batch 15"
+    "start:version": "tsc && node dist/index.js --root-path \"A:/aa\" --diff 16 --batch 16"
   },
   "keywords": [],
   "author": "",
