@@ -8,8 +8,6 @@ import org.onebillion.onecourse.controls.*;
 import org.onebillion.onecourse.utils.*;
 
 import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Created by alan on 13/12/17.
@@ -44,7 +42,6 @@ public class OC_Spell1 extends OC_Spell
         waitForSecs(0.4f);
         nextScene();
     }
-
     public void demob() throws Exception
     {
         setStatus(STATUS_DOING_DEMO);
@@ -57,8 +54,15 @@ public class OC_Spell1 extends OC_Spell
         playAudioQueuedScene("DEMO",true);
         waitForSecs(0.4f);
 
-        for(OBLabel sl : staticLabels)
-        {
+        //shaheen: need index
+        //        for(OBLabel sl : staticLabels)
+
+        //shaheen: needed for initial letter handling
+        int offset = 0;
+        //end
+        for (int i = 0; i < staticLabels.size(); i++) {
+            OBLabel sl = staticLabels.get(i);
+        //end
             String tx = sl.text();
             OBLabel targetlab = candidateLabelWithText(tx);
             movePointerToPoint(OB_Maths.locationForRect(0.5f, 0.7f, targetlab.frame()),-1,true);
@@ -72,7 +76,18 @@ public class OC_Spell1 extends OC_Spell
             {
                 int col = targetlab.colour();
                 targetlab.setColour(Color.RED);
-                playLetterAudio(sl.text() );
+                //shaheen: we have to use normal text for playing audio
+                //                playLetterAudio(sl.text() );
+                String soundToPlay = String.valueOf(normalText.charAt(i+offset));
+                if (i==0) {
+                    for (String compoundLetter : compoundLetters)
+                        if (normalText.startsWith(compoundLetter)) {
+                            soundToPlay = compoundLetter;
+                            offset = compoundLetter.length() - 1;
+                        }
+                }
+                playLetterAudio(soundToPlay);
+                //end
                 waitForSecs(0.2f);
                 waitAudio();
                 targetlab.setColour(col);
@@ -94,6 +109,11 @@ public class OC_Spell1 extends OC_Spell
         playAudioQueuedScene("DEMO2",true);
         nextScene();
     }
+
+    //shaheen: initial letter problem
+    String[] compoundLetters = new String[]{"خوا","اُ","اِ","اَ"};
+    //end
+
 
     public void blendWord()
     {
