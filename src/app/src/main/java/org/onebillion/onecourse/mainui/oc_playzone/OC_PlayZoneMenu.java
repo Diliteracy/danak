@@ -22,7 +22,6 @@ import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OC_Menu;
 import org.onebillion.onecourse.mainui.OC_SectionController;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 import org.onebillion.onecourse.utils.MlUnit;
 import org.onebillion.onecourse.utils.OBAnalytics;
 import org.onebillion.onecourse.utils.OBAnalyticsManager;
@@ -489,10 +488,6 @@ public class OC_PlayZoneMenu extends OC_Menu
             backButton.lowlight();
             if(finger(0,1,Arrays.asList(backButton),pt) != null)
             {
-                // mohammad
-                KCIS_FatController.setNextGridButtonVisibility(true);
-                KCIS_FatController.setPreviousGridButtonVisibility(true);
-                // end
                 playAudio(null);
                 OBAnalyticsManager.sharedManager.enteredScreen(OBAnalytics.Screen.COMMUNITY_MODE);
                 goBack();
@@ -815,15 +810,12 @@ public class OC_PlayZoneMenu extends OC_Menu
     public void refreshButtonsStatus()
     {
         lockScreen();
-        String unitid = fatController.getPlayzoneLockUnitId();
+        int unitid = fatController.getPlayzoneLockUnitId();
 
         for (OBControl button : menuButtons)
         {
             OCM_MlUnit unit = (OCM_MlUnit) button.propertyValue("unit");
-            // mohammad
-//            setButtonEnabled(button, unitid < 0 || unit.unitid == unitid);
-            setButtonEnabled(button, unitid.equals("-1") || unit.unitid.equals(unitid));
-            // end
+            setButtonEnabled(button, unitid < 0 || unit.unitid == unitid);
             if(unit.unitid == unitid)
                 button.setProperty("locked", true);
         }
@@ -1535,7 +1527,7 @@ public class OC_PlayZoneMenu extends OC_Menu
 
     public void checkForNewMedia()
     {
-        if(mediaAssets.size() ==0 || mediaAssets.get(0).isNew)
+        if(mediaAssets.size() ==0 || !mediaAssets.get(0).isLatestAsset())
         {
             List<OC_PlayZoneAsset> newMediaAssets = (fatController != null) ? fatController.getPlayZoneAssetForCurrentUser() : new ArrayList<OC_PlayZoneAsset>();
             if(newMediaAssets.size() > 0)
@@ -1544,7 +1536,6 @@ public class OC_PlayZoneMenu extends OC_Menu
                 mediaIcons.get(0).hide();
                 newMediaAdded = true;
                 mediaAssets = newMediaAssets;
-                mediaAssets.get(0).isNew = false;
             }
         }
     }

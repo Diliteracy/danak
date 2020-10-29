@@ -10,7 +10,6 @@ import org.onebillion.onecourse.controls.OBPresenter;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OC_Menu;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 import org.onebillion.onecourse.utils.OBAnalytics;
 import org.onebillion.onecourse.utils.OBAnalyticsManager;
 import org.onebillion.onecourse.utils.OBAnim;
@@ -66,11 +65,6 @@ public class OCM_LockScreen extends OC_Menu implements OCM_FatReceiver
 
     public void prepare()
     {
-        // mohammad
-        KCIS_FatController.setNextGridButtonVisibility(false);
-        KCIS_FatController.setPreviousGridButtonVisibility(false);
-        // end
-
         fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
         fatController.menu = this;
 

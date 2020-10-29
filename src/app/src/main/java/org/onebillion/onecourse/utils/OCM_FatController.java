@@ -3,7 +3,9 @@
 package org.onebillion.onecourse.utils;
 
 import android.app.AlarmManager;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.PointF;
 import android.os.Handler;
 import android.util.ArrayMap;
@@ -17,14 +19,16 @@ import org.onebillion.onecourse.mainui.OBMainViewController;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OC_SectionController;
 import org.onebillion.onecourse.mainui.oc_playzone.OC_PlayZoneAsset;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 
+import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.sql.Array;
 import java.sql.Date;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -69,7 +73,8 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
     private boolean testMenuMode;
 
-    public static final int SESSION_VALID_COUNT = 10,
+    public static final int SESSION_UNIT_COUNT = 15,
+            SESSION_VALID_COUNT = 10,
             COLOUR_COUNT = 20,
             MAX_PZ_ASSETS = 30;
 
@@ -78,21 +83,12 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
             OFC_UNIT_TIMED_OUT = 3,
             OFC_SESSION_NEW = 4,
             OFC_SESSION_LOCKED = 5,
-            OFC_BATTERY_LOW = 6,
-            KCIS_UPDATE_GRID = 7,
-            KCIS_UPDATE_STARS = 8;
+            OFC_BATTERY_LOW = 6;
 
     private static final int ALARM_DAY_LOCK = 1,
             ALARM_DAY_UNLOCK = 2,
             ALARM_PLAYZONE_UNLOCK = 3;
 
-    public void goToNextDay() {
-        KCIS_FatController.onNextGridButtonClicked(menu);
-    }
-
-    public void goToPreviousDay() {
-        KCIS_FatController.onPreviousGridButtonClicked(menu);
-    }
 
     public void userActivityOccurred(long systime)
     {
@@ -126,6 +122,167 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     public interface SectionOpeningCallback
     {
         public void run (OCM_MlUnitInstance unitInstance, boolean success);
+    }
+
+    /**
+     * Loads masterlist from xml into database
+     * @param masterlistid int number the masterlist should have in db
+     * @param mlname name of the masterlist(and folder in masterlist folder that contains the xml)
+     */
+    public void loadMasterListIntoDB(int masterlistid, String mlname)
+    {
+
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            long token = -1;
+            Map<String,String> whereMap = new ArrayMap<>();
+            whereMap.put("masterlistid",String.valueOf(masterlistid));
+            whereMap.put("name",mlname);
+            Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_MASTERLISTS, Arrays.asList("token"),whereMap);
+            if(cursor.moveToFirst())
+            {
+                int columnIndex = cursor.getColumnIndex("token");
+                if(!cursor.isNull(columnIndex))
+                    token = cursor.getLong(columnIndex);
+            }
+            cursor.close();
+            OBXMLManager xmlManager = new OBXMLManager();
+            InputStream is = OBUtils.getInputStreamForPath(String.format("masterlists/%s/units.xml", mlname));
+            List<OBXMLNode> xml = xmlManager.parseFile(is);
+            OBXMLNode rootNode = xml.get(0);
+            List<OBXMLNode> masterList = new ArrayList<>();
+            long masterListToken = rootNode.attributeLongValue("token");
+            if(token < 0 || token != masterListToken)
+            {
+                db.beginTransaction();
+                try
+                {
+                    ContentValues contentValues = new ContentValues();
+                    contentValues.put("masterlistid", masterlistid);
+                    contentValues.put("name", mlname);
+                    contentValues.put("folder", mlname);
+                    contentValues.put("token", masterListToken);
+                    db.doReplaceOnTable(DBSQL.TABLE_MASTERLISTS,contentValues);
+                    whereMap = new ArrayMap<>();
+                    whereMap.put("masterlistid",String.valueOf(masterlistid));
+                    db.doDeleteOnTable(DBSQL.TABLE_UNITS, whereMap);
+                    int unitIndex = 0;
+
+                    for (OBXMLNode levelNode : rootNode.childrenOfType("level"))
+                    {
+                        int level = levelNode.attributeIntValue("id");
+
+                        List<OBXMLNode> nodes = levelNode.childrenOfType("unit");
+                        masterList.addAll(nodes);
+
+                        for (int i = 0; i < nodes.size(); i++)
+                        {
+                            OBXMLNode node = nodes.get(i);
+                            OCM_MlUnit.insertUnitFromXMLNodeintoDB(db, node, masterlistid, unitIndex, level);
+
+                            unitIndex++;
+                        }
+                    }
+
+                    db.setTransactionSuccessful();
+                }
+                finally
+                {
+                    db.commitTransaction();
+                }
+            }
+
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+    }
+
+    private boolean showTestMenu()
+    {
+        // Needs to return false, because OC_TestMenu cant work with OCM_FatController
+        return false;
+    }
+    /* Functions that manage user
+     */
+    public void loadUser()
+    {
+        OCM_User u = null;
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            u = lastUserActiveFromDB(db);
+            if (u == null)
+            {
+                u = OCM_User.initAndSaveUserInDB(db,"Student",STUDY_LISTID,PLAYZONE_LISTID,LIBRARY_LISTID);
+            }
+            setCurrentUserDB(db,u);
+        }
+        catch (Exception e)
+        {}
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
+        checkAndPrepareNewSession();
+        fixMissingStars(currentSessionId);
+    }
+
+    private int maxLevelForListDB(DBSQL db, int masterlistid)
+    {
+        Map<String,String> map = new ArrayMap<>();
+        map.put("masterlistid", String.valueOf(masterlistid));
+        int maxLevel = 1;
+        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS, Arrays.asList("MAX(level) as level"),map);
+        if(cursor.moveToFirst())
+        {
+            int columnIndex = cursor.getColumnIndex("level");
+            if(!cursor.isNull(columnIndex))
+                maxLevel = cursor.getInt(columnIndex);
+        }
+        cursor.close();
+        return maxLevel;
+    }
+
+    public static OCM_User lastUserActiveFromDB(DBSQL db)
+    {
+        Cursor cursor = db.prepareRawQuery(String.format("SELECT U.userid AS userid FROM %s AS U LEFT JOIN %s AS S ON S.userid = U.userid ORDER BY S.startTime DESC LIMIT 1",
+                DBSQL.TABLE_USERS,DBSQL.TABLE_SESSIONS), null);
+        int userId = -1;
+        int columnIndex = cursor.getColumnIndex("userid");
+        if(cursor.moveToFirst() && !cursor.isNull(columnIndex))
+        {
+            userId = cursor.getInt(columnIndex);
+        }
+        cursor.close();
+        OCM_User user = null;
+
+        if(userId > -1)
+            user = OCM_User.UserFromDBForID(db, userId);
+
+        return user;
+    }
+
+    public void setCurrentUserDB(DBSQL db, OCM_User user)
+    {
+        loadLastSessionFromDB(db, user.userid);
+        currentUser = user;
+        currentStudyListMaxWeek = maxLevelForListDB(db, user.studylistid);
+        currentPlayzoneListMaxDay = maxLevelForListDB(db, user.playzonelistid);
+        if(currentSessionId == -1)
+            prepareNewSessionInDB(db, user.userid);
+
     }
 
     /* Date/Time functions
@@ -187,7 +344,17 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
     public int getCurrentDay()
     {
-        return KCIS_FatController.getCurrentDay();
+        if(startDate == null)
+            return 1;
+
+        if(!currentTimeIsDirty())
+        {
+            return getDaysSinceStartDate();
+        }
+        else
+        {
+            return currentSessionDay;
+        }
     }
 
     /**
@@ -225,7 +392,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public int getCurrentWeek()
     {
-        return KCIS_FatController.getCurrentWeek();
+        return (int)Math.ceil(getCurrentDay() / 7.0f);
     }
 
     /**
@@ -320,8 +487,8 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
                 currentSessionLocked() ||
                 checkAndPrepareNewSession())
         {
-//            closeCurrentUnitInstance(batteryStatusLow ? OCM_MlUnitInstance.STATUS_BATTERY_LOW
-//                    : OCM_MlUnitInstance.STATUS_SESSION_LOCKED,MainViewController().topController());
+            closeCurrentUnitInstance(batteryStatusLow ? OCM_MlUnitInstance.STATUS_BATTERY_LOW
+                    : OCM_MlUnitInstance.STATUS_SESSION_LOCKED,MainViewController().topController());
 
             if(currentSessionLocked())
                 signalSessionLocked();
@@ -377,7 +544,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public boolean checkTimeout(OCM_MlUnitInstance unitInstance)
     {
-        if (!KCIS_FatController.allowsTimeOuts)
+        if (!allowsTimeOuts)
             return false;
 
         if(unitInstance == null)
@@ -414,13 +581,25 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         {
             boolean skipUnit = ((unitInstance.typeid == OCM_MlUnitInstance.INSTANCE_TYPE_STUDY ||
                     unitInstance.typeid == OCM_MlUnitInstance.INSTANCE_TYPE_EXTRA) &&
-                    unitInstance.seqNo >= KCIS_FatController.maxUnitAttemptsCount - 1);
+                    unitInstance.seqNo >= unitAttemptsCount - 1);
+            DBSQL db = null;
+            try
+            {
+                db = new DBSQL(true);
+                if(skipUnit && unitInstance.mlUnit.starOrder > 0)
+                    unitInstance.starColour = nextStarColourFromDB(db,unitInstance.typeid);
 
-//                if(skipUnit && unitInstance.mlUnit.starOrder > 0)
-//                    unitInstance.starColour = nextStarColourFromDB(db,unitInstance.typeid);
-
-            setUnitInstanceStatus(unitInstance, OCM_MlUnitInstance.STATUS_UNIT_TIMEOUT);
-//                unitInstance.updateDataInDB(db);
+                setUnitInstanceStatus(unitInstance, OCM_MlUnitInstance.STATUS_UNIT_TIMEOUT);
+                unitInstance.updateDataInDB(db);
+            }catch(Exception e)
+            {
+                MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+            }
+            finally
+            {
+                if(db != null)
+                    db.close();
+            }
 
             if(skipUnit)
                 signalUnitFailed();
@@ -433,7 +612,6 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
             unitInstance.sectionController.exitEvent();
         unitInstance.sectionController = null;
     }
-
 
     /**
      * Sets all the fields for unit instance such us score, end time, elapsed time
@@ -453,6 +631,51 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         if(unitInstance.mlUnit.targetDuration > 0 &&
                 unitInstance.elapsedTime > unitInstance.mlUnit.targetDuration)
             unitInstance.elapsedTime = unitInstance.mlUnit.targetDuration;
+    }
+
+    /**
+     * Completes current unit instance if valid
+     * @param statusid explained above
+     * @param sectionController current event screen that it is triggered from
+     */
+    public void closeCurrentUnitInstance(int statusid, OBSectionController sectionController)
+    {
+        OCM_MlUnitInstance unitInstance = currentUnitInstance;
+        if(currentUnitInstance == null && sectionController != null)
+        {
+            for(OCM_MlUnitInstance instance : unitInstancesList)
+            {
+                if (instance.sectionController == sectionController)
+                {
+                    unitInstance = instance;
+                    break;
+                }
+            }
+        }
+        if(unitInstance != null)
+        {
+            DBSQL db = null;
+            try
+            {
+                db = new DBSQL(true);
+                setUnitInstanceStatus(unitInstance,statusid);
+                unitInstance.updateDataInDB(db);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+            finally
+            {
+                if(db != null)
+                    db.close();
+            }
+
+            unitInstancesList.remove(unitInstance);
+            unitInstance.sectionController = null;
+        }
+
+        currentUnitInstance = null;
     }
 
     /*
@@ -479,15 +702,8 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     @Override
     public void onExitSection(OBSectionController cont)
     {
-        // mohammad
-        if (currentUnitInstance != null &&
-                currentUnitInstance.typeid == OCM_MlUnitInstance.INSTANCE_TYPE_COMMUNITY) {
-            KCIS_FatController.setNextGridButtonVisibility(true);
-            KCIS_FatController.setPreviousGridButtonVisibility(true);
-        }
-        // end
         cancelTimeout();
-//        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_USER_CLOSED, cont);
+        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_USER_CLOSED, cont);
     }
 
     @Override
@@ -508,8 +724,224 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         }
     }
 
+    /**
+     * Gets next unit that user should do. This calculation is based on amount of day it has passed since the start
+     * and units done during current week. Each week is a "fresh" start of next level in masterlist,
+     * however following days within the week will have units based on progress/diagnostic results.
+     *
+     * @param db object
+     * @return unit
+     */
+    public OCM_MlUnit getNextUnitFromDB(DBSQL db)
+    {
+        OCM_MlUnit mlUnit = null;
+        int currentWeek = getCurrentWeek();
+        int materlistWeek = getMasterlistWeek();
+        int firstDay = ((currentWeek-1)*7)+1;
+        int lastDay = currentWeek*7;
+        Cursor cursor = null;
+
+        //test if there are any extra units in the table
+        int totalExtraUnitCount = 0;
+        Map<String,String> whereMap = new ArrayMap<>();
+        whereMap.put("userid", String.valueOf(currentUser.userid));
+        whereMap.put("level", String.valueOf(currentWeek));
+        cursor = db.doSelectOnTable(DBSQL.TABLE_EXTRA_UNITS, Arrays.asList("COUNT(*) as count"),whereMap);
+        if(cursor.moveToFirst())
+        {
+            int index = cursor.getColumnIndex("count");
+            if(!cursor.isNull(index))
+                totalExtraUnitCount = cursor.getInt(index);
+        }
+        cursor.close();
+
+        if(totalExtraUnitCount > 0)
+        {
+            //if extra units are found check how many of them have been completed this week
+            cursor = db.prepareRawQuery(String.format("SELECT MAX(orderIndex) as orderIndex,  COUNT(*) as count, " +
+                            "SUM(CASE WHEN sessionid = %d THEN 1 ELSE 0 END) as sessionCount " +
+                            "FROM (SELECT EU.unitid AS unitid,  EU.orderIndex AS orderIndex, MAX(S.sessionid) as sessionid " +
+                            "FROM %s AS EU " +
+                            "JOIN %s AS UI ON UI.unitid = EU.unitid AND EU.userid = UI.userid AND EU.extraunitid = UI.extraunitid " +
+                            "AND EU.userid = ? AND EU.level = ? AND UI.typeid = ? " +
+                            "JOIN %s AS S ON S.sessionid = UI.sessionid AND S.userid = UI.userid " +
+                            "AND S.day >= ? AND S.day <= ? " +
+                            "WHERE (UI.seqNo >= ? OR UI.statusid IN (?,?)) " +
+                            "GROUP BY EU.userid, EU.level, EU.extraunitid ) TAB",currentSessionId,
+                    DBSQL.TABLE_EXTRA_UNITS,DBSQL.TABLE_UNIT_INSTANCES,DBSQL.TABLE_SESSIONS),
+                    Arrays.asList(String.valueOf(currentUser.userid),
+                            String.valueOf(currentWeek),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_EXTRA),
+                            String.valueOf(firstDay),String.valueOf(lastDay),String.valueOf(unitAttemptsCount-1),
+                            String.valueOf(OCM_MlUnitInstance.STATUS_COMPLETED),
+                            String.valueOf(OCM_MlUnitInstance.STATUS_FAILURE)));
+
+
+            int lastOrderIndex = -1;
+            int completedExtraCount = 0;
+            int currentSessionExtraCount = 0;
+
+            if(cursor.moveToFirst())
+            {
+                int orderIndexIndex = cursor.getColumnIndex("orderIndex");
+                int countIndex = cursor.getColumnIndex("count");
+                int sessionCountIndex = cursor.getColumnIndex("sessionCount");
+
+                if(!cursor.isNull(orderIndexIndex))
+                    lastOrderIndex = cursor.getInt(orderIndexIndex);
+
+                if(!cursor.isNull(countIndex))
+                    completedExtraCount = cursor.getInt(countIndex);
+
+                if(!cursor.isNull(sessionCountIndex))
+                    currentSessionExtraCount = cursor.getInt(sessionCountIndex);
+
+            }
+            cursor.close();
+
+            int totalExtraDayCount = (int)Math.ceil(totalExtraUnitCount/2.0f);
+
+            //if half of count of them have already been completed we can move on to normal schedule
+            //otherwise pick the next of extra list
+            if(currentSessionExtraCount < totalExtraDayCount && completedExtraCount < totalExtraUnitCount)
+            {
+                cursor = db.prepareRawQuery(String.format("SELECT EU.unitid as unitid, extraunitid " +
+                                "FROM %s EU " +
+                                "JOIN %s U ON U.unitid = EU.unitid " +
+                                "WHERE EU.userid = ? AND EU.level = ? AND EU.orderIndex > ? " +
+                                "ORDER BY EU.orderIndex LIMIT 1",
+                        DBSQL.TABLE_EXTRA_UNITS, DBSQL.TABLE_UNITS),
+                        Arrays.asList(String.valueOf(currentUser.userid), String.valueOf(currentWeek),
+                                String.valueOf(lastOrderIndex)));
+                if(cursor.moveToFirst())
+                {
+                    int columnIndex1 = cursor.getColumnIndex("unitid");
+                    int columnIndex2 = cursor.getColumnIndex("extraunitid");
+                    if(!cursor.isNull(columnIndex1) && !cursor.isNull(columnIndex2))
+                    {
+                        long unitid = cursor.getLong(columnIndex1);
+                        int extraunitid = cursor.getInt(columnIndex2);
+                        if(unitid > 0)
+                        {
+                            mlUnit = OCM_MlUnit.mlUnitforUnitIDFromDB(db, unitid);
+                            mlUnit.extraunitid = extraunitid;
+                        }
+                    }
+                }
+                cursor.close();
+
+
+            }
+
+            //normally the unit has to be the same week as current week, but in this case we skip this check as it's unit from the past
+            if(mlUnit != null)
+                return mlUnit;
+        }
+
+
+
+        //if no unit found search the masterlist for the next study one
+        if(mlUnit == null)
+        {
+            //search for a next study unit for current days of the week
+            cursor = db.prepareRawQuery(String.format("SELECT MAX(unitIndex) AS unitIndex FROM %s AS U " +
+                            "JOIN %s AS UI ON UI.unitid = U.unitid AND U.masterlistid = ? AND UI.typeid = ? " +
+                            "JOIN %s AS S ON S.sessionid = UI.sessionid AND S.userid = UI.userid " +
+                            "WHERE UI.userid = ? AND UI.extraunitid = 0 AND U.level = ?  AND S.day >= ? AND S.day <= ? " +
+                            "AND (UI.seqNo >= ? OR UI.statusid IN (?,?))", DBSQL.TABLE_UNITS, DBSQL.TABLE_UNIT_INSTANCES, DBSQL.TABLE_SESSIONS),
+                    Arrays.asList(String.valueOf(currentUser.studylistid), String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_STUDY),
+                            String.valueOf(currentUser.userid), String.valueOf(materlistWeek), String.valueOf(firstDay),
+                            String.valueOf(lastDay), String.valueOf(unitAttemptsCount - 1), String.valueOf(OCM_MlUnitInstance.STATUS_COMPLETED),
+                            String.valueOf(OCM_MlUnitInstance.STATUS_FAILURE)));
+
+            if (cursor.moveToFirst()) {
+                int columnIndex = cursor.getColumnIndex("unitIndex");
+                if (!cursor.isNull(columnIndex))
+                    mlUnit = OCM_MlUnit.nextMlUnitFromDB(db, currentUser.studylistid, cursor.getInt(columnIndex));
+            }
+            cursor.close();
+        }
+
+        //if no unit found, this means it's a new week
+        if(mlUnit == null)
+        {
+            //pick first units for that period
+            cursor = db.prepareRawQuery(String.format("SELECT MIN(unitIndex) AS unitIndex FROM %s AS U WHERE U.level = ? AND U.masterlistid = ?", DBSQL.TABLE_UNITS),
+                    Arrays.asList(String.valueOf(materlistWeek),String.valueOf(currentUser.studylistid)));
+
+            if(cursor.moveToFirst())
+            {
+                int columnIndex = cursor.getColumnIndex("unitIndex");
+                if(!cursor.isNull(columnIndex))
+                    mlUnit = OCM_MlUnit.mlUnitforMasterlistIDFromDB(db,currentUser.studylistid, cursor.getInt(columnIndex));
+            }
+            cursor.close();
+        }
+        if(mlUnit.level != materlistWeek)
+            return null;
+        return mlUnit;
+    }
+
     /* Database functions
      */
+
+    public void initDB()
+    {
+        String mlname = OBConfigManager.sharedManager.getMasterlist();
+        if (mlname.length() > 0)
+        {
+            loadMasterListIntoDB(STUDY_LISTID,mlname);
+        }
+        else
+        {
+            MainActivity.log("OCM_FatController:loadMasterListIntoDB:no study masterlist in the settings file. skipping");
+        }
+
+        mlname = OBConfigManager.sharedManager.getMasterlistForPlayzone();
+        if (mlname.length() > 0)
+        {
+            loadMasterListIntoDB(PLAYZONE_LISTID,mlname);
+        }
+        else
+        {
+            MainActivity.log("OCM_FatController:loadMasterListIntoDB:no playzone masterlist in the settings file. skipping");
+        }
+
+        mlname = OBConfigManager.sharedManager.getMasterlistForLibrary();
+        if (mlname.length() > 0)
+        {
+            loadMasterListIntoDB(LIBRARY_LISTID,mlname);
+        }
+        else
+        {
+            MainActivity.log("OCM_FatController:loadMasterListIntoDB:no library masterlist in the settings file. skipping");
+        }
+
+        //        joker-comment: I commented out these lines
+
+//        String mac = OBPreferenceManager.getStringPreference(OBPreferenceManager.PREFERENCES_MAC_NUM);
+//        if(mac == null)
+//        {
+//            mac = OBSystemsManager.sharedManager.device_getMac();
+//            if(mac != null)
+//                OBPreferenceManager.setPreference(OBPreferenceManager.PREFERENCES_MAC_NUM, mac);
+//        }
+//        String serial = OBPreferenceManager.getStringPreference(OBPreferenceManager.PREFERENCES_SERIAL_NUM);
+//        if(serial == null)
+//        {
+//            serial = OBSystemsManager.sharedManager.device_getSerial();
+//            if(serial != null)
+//                OBPreferenceManager.setPreference(OBPreferenceManager.PREFERENCES_SERIAL_NUM, serial);
+//        }
+
+        loadStartDate();
+        loadUser();
+    }
+
+    public void resetDatabase()
+    {
+        DBSQL.deleteDB();
+        initDB();
+    }
 
     @Override
     public void startUp()
@@ -519,11 +951,13 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         unitInstancesList = new ArrayList<>();
         try
         {
+            unitAttemptsCount = OBConfigManager.sharedManager.getFatControllerMaxUnitAttempts();
             String disallowHours = OBConfigManager.sharedManager.getFatControllerNightModeHours();
             String[] disallowArray = disallowHours.split(",");
             disallowStartHour = Integer.valueOf(disallowArray[0]);
             disallowEndHour = Integer.valueOf(disallowArray[1]);
             showUserName = OBConfigManager.sharedManager.shouldFatControllerShowUserName();
+            allowsTimeOuts = OBConfigManager.sharedManager.isFatControllerSessionTimeoutEnabled();
             playzoneActiveHour = OBConfigManager.sharedManager.getFatControllerPlayzoneActiveHour();
             lockBatteryLevel = OBConfigManager.sharedManager.getBatteryMaxValueForLevel(OBConfigManager.BATTERY_LEVEL_CRITICAL);
             playzoneLockTimeout = OBConfigManager.sharedManager.getFatControllerPlayzoneLockTimeout();
@@ -533,16 +967,17 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         }
         catch (Exception e)
         {
-            KCIS_FatController.maxUnitAttemptsCount = 1;
+            unitAttemptsCount = 3;
             disallowStartHour = 22;
             disallowEndHour = 5;
             showUserName = false;
-            KCIS_FatController.allowsTimeOuts = false;
+            allowsTimeOuts = true;
             playzoneActiveHour = 12;
             lockBatteryLevel = 10;
             playzoneLockTimeout = 10;
             studyListLoopWeek = 1;
         }
+        initDB();
         //
         timeoutHandler = new Handler();
         // Setup screen
@@ -567,32 +1002,41 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         }
         else
         {
-            testMenuMode = false;
-            // setup is now complete: continue as usual
-            prepareAlarm();
             //
-            resetTempData();
-            // restore app_code is it's coming from setup
-            if (menuAppCode != null)
+            if (showTestMenu())
             {
-                OBConfigManager.sharedManager.updateConfigPaths(menuAppCode, true);
+                MainViewController().pushViewControllerWithName("OC_TestMenu", false, false, "menu");
             }
-            //
-            String menuClassName = OBConfigManager.sharedManager.getMenuClassName();
-            String appCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
-            //
-            MainActivity.log("OC_FatController:startUp: pushing view controller [%s] [%s]", menuClassName, appCode);
-            //
-            if (menuClassName != null && appCode != null)
+            else
             {
-                OBBrightnessManager.sharedManager.onContinue();
-
-
-                if (!MainViewController().pushViewControllerWithNameConfig(menuClassName, appCode, false, true, null, true))
+                testMenuMode = false;
+                // setup is now complete: continue as usual
+                prepareAlarm();
+                //
+                resetTempData();
+                // restore app_code is it's coming from setup
+                if (menuAppCode != null)
                 {
-                    MainActivity.log("OC_FatController:startUp:unable to load view controller [%s] [%s]", menuClassName, appCode);
+                    OBConfigManager.sharedManager.updateConfigPaths(menuAppCode, true);
+                }
+                //
+                String menuClassName = OBConfigManager.sharedManager.getMenuClassName();
+                String appCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
+                //
+                MainActivity.log("OC_FatController:startUp: pushing view controller [%s] [%s]", menuClassName, appCode);
+                //
+                if (menuClassName != null && appCode != null)
+                {
+                    OBBrightnessManager.sharedManager.onContinue();
+
+
+                    if (!MainViewController().pushViewControllerWithNameConfig(menuClassName, appCode, false, true, null, true))
+                    {
+                        MainActivity.log("OC_FatController:startUp:unable to load view controller [%s] [%s]", menuClassName, appCode);
+                    }
                 }
             }
+
         }
     }
 
@@ -662,6 +1106,9 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
                 signalUnitSucceeded();
 
             starColour = currentUnitInstance.starColour;
+            unitInstancesList.remove(currentUnitInstance);
+            currentUnitInstance.sectionController = null;
+            currentUnitInstance = null;
         }
         if(stars)
         {
@@ -676,17 +1123,6 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         }
         if(!cont._aborting)
             cont.exitEvent();
-
-        // mohammad
-        if (currentUnitInstance != null &&
-                currentUnitInstance.typeid == OCM_MlUnitInstance.INSTANCE_TYPE_COMMUNITY) {
-            KCIS_FatController.setNextGridButtonVisibility(true);
-            KCIS_FatController.setPreviousGridButtonVisibility(true);
-            unitInstancesList.remove(currentUnitInstance);
-            currentUnitInstance.sectionController = null;
-            currentUnitInstance = null;
-        }
-        // end
     }
 
     public void triggerTimeoutUnit()
@@ -695,40 +1131,40 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     }
 
     @Override
-    public void updateScores() // TODO: this needs new body
+    public void updateScores()
     {
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(true);
-//            int tot = scoreCorrect + scoreWrong;
-//            finalScore = 1;
-//            if (tot > 0)
-//                finalScore = scoreCorrect * 1.0f / tot;
-//
-//            setUnitInstanceStatus(currentUnitInstance,OCM_MlUnitInstance.STATUS_COMPLETED);
-//            if(currentUnitInstance.mlUnit.masterlistid == currentUser.studylistid
-//                    && currentUnitInstance.mlUnit.typeid != OCM_MlUnit.TYPE_DIAGNOSTIC)
-//                currentUnitInstance.starColour = nextStarColourFromDB(db, currentUnitInstance.typeid);
-//
-//            currentUnitInstance.updateDataInDB(db);
-//        }
-//        catch(Exception e)
-//        {
-//            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            int tot = scoreCorrect + scoreWrong;
+            finalScore = 1;
+            if (tot > 0)
+                finalScore = scoreCorrect * 1.0f / tot;
+
+            setUnitInstanceStatus(currentUnitInstance,OCM_MlUnitInstance.STATUS_COMPLETED);
+            if(currentUnitInstance.mlUnit.masterlistid == currentUser.studylistid
+                    && currentUnitInstance.mlUnit.typeid != OCM_MlUnit.TYPE_DIAGNOSTIC)
+                currentUnitInstance.starColour = nextStarColourFromDB(db, currentUnitInstance.typeid);
+
+            currentUnitInstance.updateDataInDB(db);
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
     }
 
     /*
     Menu signals
      */
 
-    public static Map<String,Object> commandWith(int code, OCM_MlUnitInstance unitInstance)
+    public Map<String,Object> commandWith(int code, OCM_MlUnitInstance unitInstance)
     {
         Map<String,Object> command = new ArrayMap<>();
         command.put("code", code);
@@ -783,7 +1219,52 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public Map<String,Object> getNextUnitData()
     {
-        return KCIS_FatController.getNextUnitData();
+        Map<String,Object> dict = new ArrayMap<>();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            Map<Integer, Integer> countMap = sessionUnitCountDB(db,currentSessionId,currentUser.userid,
+                    currentUser.studylistid);
+            if(countMap.get(OCM_MlUnit.TYPE_STANDARD) >= SESSION_UNIT_COUNT)
+            {
+                dict.put("community",true);
+            }
+            else
+            {
+                int fullCount = 1;
+                for(int val : countMap.values())
+                    fullCount += val;
+
+                dict.put("unitOrder",fullCount);
+                OCM_MlUnit currentUnit = getNextUnitFromDB(db);
+                if(currentUnit != null)
+                {
+                    dict.put("community",false);
+                    dict.put("unit", currentUnit);
+                    if(currentUnit.typeid == OCM_MlUnit.TYPE_DIAGNOSTIC)
+                        currentUnit.starOrder = -1;
+                    else
+                        currentUnit.starOrder = countMap.get(OCM_MlUnit.TYPE_STANDARD)+1;
+                }
+                else
+                {
+                    dict.put("community",true);
+                }
+
+            }
+
+        }catch (Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
+        return dict;
     }
 
     public void jumpToCommunity()
@@ -810,7 +1291,64 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public List<OCM_MlUnit> getUnitsForGrid()
     {
-        return KCIS_FatController.getUnitsForGrid();
+        List<OCM_MlUnit> unitsList = new ArrayList<>();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT U.unitid as unitid, UI.extraunitid as extraunitid FROM %s U "+
+                            "JOIN %s UI ON U.unitid = UI.unitid AND U.masterlistid = ? AND U.typeid = ? AND UI.typeid IN (?,?) "+
+                            "WHERE UI.userid = ? AND UI.sessionid = ? " +
+                            "GROUP BY UI.unitid, UI.extraunitid "+
+                            "ORDER BY UI.rowid ASC",DBSQL.TABLE_UNITS,DBSQL.TABLE_UNIT_INSTANCES),
+                    Arrays.asList(String.valueOf(currentUser.studylistid),String.valueOf(OCM_MlUnit.TYPE_STANDARD),
+                            String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_STUDY),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_EXTRA),
+                            String.valueOf(currentUser.userid),String.valueOf(currentSessionId)
+                    ));
+
+            if(cursor.getCount() != SESSION_UNIT_COUNT)
+            {
+                cursor.close();
+                cursor = db.prepareRawQuery(String.format("SELECT unitid, unitIndex, 0 as extraunitid FROM %s "+
+                                "WHERE unitid IN (SELECT unitid FROM %s "+
+                                "WHERE level = ? AND masterlistid = ? AND typeid = ? ORDER BY unitIndex DESC LIMIT %d) AND masterlistid = ? "+
+                                "GROUP BY unitid ORDER BY unitIndex ASC",DBSQL.TABLE_UNITS,DBSQL.TABLE_UNITS,SESSION_UNIT_COUNT),
+                        Arrays.asList(String.valueOf(getMasterlistWeek()),String.valueOf(currentUser.studylistid),
+                                String.valueOf(OCM_MlUnit.TYPE_STANDARD),String.valueOf(currentUser.studylistid)));
+            }
+
+            if(cursor.moveToFirst())
+            {
+                int columnIndex1 = cursor.getColumnIndex("unitid");
+                int columnIndex2 = cursor.getColumnIndex("extraunitid");
+                while (cursor.isAfterLast() == false)
+                {
+                    if(!cursor.isNull(columnIndex1) && !cursor.isNull(columnIndex2)) {
+                        OCM_MlUnit unit = OCM_MlUnit.mlUnitforUnitIDFromDB(db, cursor.getLong(columnIndex1));
+                        if(unit != null)
+                        {
+                            unit.extraunitid = cursor.getInt(columnIndex2);
+                            unitsList.add(unit);
+                        }
+                    }
+                    cursor.moveToNext();
+                }
+            }
+            cursor.close();
+
+        }catch (Exception e)
+        {
+            MainActivity.log("OCM_FatController.getUnitsForGrid. exception caught: " + e.getMessage());
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
+        return unitsList;
+
     }
 
     /**
@@ -869,26 +1407,234 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
     public boolean communityModeActive()
     {
-        return currentSessionStandardUnitCount() >= KCIS_FatController.getUnitCount();
+        if(currentSessionStandardUnitCount() >= SESSION_UNIT_COUNT)
+        {
+            return true;
+        }
+        else
+        {
+
+            //Check if last unit for the week was already reached, if so show community mode
+            boolean listWeekEndReached = false;
+            DBSQL db = new DBSQL(false);
+            try
+            {
+                int unitIndex = -1;
+                Cursor cursor = db.prepareRawQuery(String.format("SELECT MAX(unitIndex) as unitIndex FROM %s " +
+                                "WHERE level = ? AND masterlistid = ?",DBSQL.TABLE_UNITS)
+                        ,Arrays.asList(String.valueOf(getMasterlistWeek()),String.valueOf(currentUser.studylistid)));
+
+                if(cursor.moveToFirst())
+                {
+                    int index = cursor.getColumnIndex("unitIndex");
+                    if(!cursor.isNull(index))
+                        unitIndex = cursor.getInt(index);
+                }
+                cursor.close();
+
+                if(unitIndex >= 0)
+                    listWeekEndReached = unitCompletedByUser(db, currentUser.userid, currentUser.studylistid,
+                            unitIndex, 0, OCM_MlUnitInstance.INSTANCE_TYPE_STUDY);
+
+            }
+            catch (Exception e)
+            {}
+            finally
+            {
+                if(db!=null)
+                    db.close();
+            }
+
+            return listWeekEndReached;
+        }
     }
 
     /*
     Stars functions
      */
 
+    /**
+     * List of stars to display on the top of child menu screen in study mode
+     * @param db
+     * @param sessionid
+     * @return list of stars colours(as integers)
+     */
+    public List<Integer> getStudyStarsForSessionFromDB(DBSQL db,int sessionid)
+    {
+        List<Integer> coloursList = new ArrayList<>();
+        Cursor cursor = db.prepareRawQuery(String.format("SELECT UI.starColour as starColour FROM %s AS UI " +
+                        "JOIN %s AS U ON U.unitid = UI.unitid " +
+                        "WHERE UI.userid = ? AND UI.sessionid = ? AND U.masterlistid = ? " +
+                        "AND UI.starColour > 0 AND UI.typeid IN (?,?) " +
+                        "GROUP BY UI.unitid,UI.extraunitid ORDER BY UI.rowid ASC", DBSQL.TABLE_UNIT_INSTANCES, DBSQL.TABLE_UNITS),
+                Arrays.asList(String.valueOf(currentUser.userid),String.valueOf(sessionid),
+                        String.valueOf(currentUser.studylistid),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_STUDY),
+                        String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_EXTRA)));
+
+        if(cursor.moveToFirst())
+        {
+            while (cursor.isAfterLast() == false)
+            {
+                int columnIndex = cursor.getColumnIndex("starColour");
+                if(!cursor.isNull(columnIndex))
+                    coloursList.add(cursor.getInt(columnIndex));
+                cursor.moveToNext();
+            }
+        }
+        cursor.close();
+        return coloursList;
+    }
+
+    /**
+     * Stars to display on units in community(grid) mode
+     * @param db
+     * @param sessionid
+     * @return list of stars colours(as integers)
+     */
+    public List<Integer> getGridStarsForSessionFromDB(DBSQL db, int sessionid)
+    {
+        List<Integer> coloursList = new ArrayList<>();
+        Cursor cursor = db.prepareRawQuery(String.format("SELECT UI.starColour as starColour FROM %s AS UI "+
+                        "JOIN (SELECT UI.unitid as unitid, UI.extraunitid as extraunitid, MAX(UI.seqNo) as seqNo FROM %s AS UI " +
+                        "JOIN %s AS U on U.unitid = UI.unitid AND U.masterlistid = ? "+
+                        "WHERE UI.userid = ? AND UI.sessionid = ? AND UI.starColour > 0 AND UI.typeid = ? "+
+                        "GROUP BY UI.unitid, UI.extraunitid) AS TAB ON UI.unitid = TAB.unitid AND UI.seqNo = TAB.seqNo AND UI.extraunitid = TAB.extraunitid "+
+                        "WHERE UI.userid = ? AND UI.sessionid = ? AND UI.typeid = ?",DBSQL.TABLE_UNIT_INSTANCES,DBSQL.TABLE_UNIT_INSTANCES,DBSQL.TABLE_UNITS),
+                Arrays.asList(String.valueOf(currentUser.studylistid),String.valueOf(currentUser.userid),String.valueOf(sessionid),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_COMMUNITY),
+                        String.valueOf(currentUser.userid),String.valueOf(sessionid),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_COMMUNITY)));
+        if(cursor.moveToFirst())
+        {
+            while (cursor.isAfterLast() == false)
+            {
+                int columnIndex = cursor.getColumnIndex("starColour");
+                if(!cursor.isNull(columnIndex))
+                    coloursList.add(cursor.getInt(columnIndex));
+                cursor.moveToNext();
+            }
+        }
+        cursor.close();
+        return coloursList;
+    }
+
     public List<Integer> getStarsForSession()
     {
         List<Integer> coloursList = new ArrayList<>();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            coloursList = getStudyStarsForSessionFromDB(db,currentSessionId);
+        }catch (Exception e)
+        {}
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
         return coloursList;
     }
+
+    /**
+     * Get next possible star colour for current mode(either study or community). There are 20(COLOUR_COUNT) possible
+     * colours and no 2 stars should have the same colour on one screen
+     * @param db
+     * @param typeid of the completed unit
+     * @return int star colour
+     */
+    public int nextStarColourFromDB(DBSQL db, int typeid)
+    {
+        List<Integer> starColours = null;
+        if(typeid == OCM_MlUnitInstance.INSTANCE_TYPE_COMMUNITY)
+            starColours = getGridStarsForSessionFromDB(db,currentSessionId);
+        else
+            starColours = getStudyStarsForSessionFromDB(db,currentSessionId);
+
+        List<Integer> nums = OBUtils.randomlySortedArray(OBMisc.integerList(1,COLOUR_COUNT));
+        nums.removeAll(starColours);
+        int starColour = -1;
+        if(nums.size() > 0)
+            starColour = nums.get(0);
+        return starColour;
+    }
+
 
     /**
      * Check and fix any missing starts in case of failure when it was not awarded(etc when battery low was triggered)
      * @param sessionId
      */
-    public void fixMissingStars(int sessionId) // TODO: this needs new body
+    public void fixMissingStars(int sessionId)
     {
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT UI.unitid as unitid, UI.extraunitid as extraunitid, UI.typeid as typeid, MAX(UI.seqNo) as seqNo " +
+                            "FROM %s AS UI " +
+                            "JOIN %s AS U ON U.unitid = UI.unitid "+
+                            "WHERE UI.userid = ? AND UI.sessionid = ? AND UI.typeid IN (?,?)"+
+                            "AND (UI.seqNo >= ? OR UI.statusid IN(?,?)) AND UI.starColour < 0 AND U.typeid <> ? "+
+                            "GROUP BY UI.unitid, UI.extraunitid, UI.typeid", DBSQL.TABLE_UNIT_INSTANCES, DBSQL.TABLE_UNITS),
+                    Arrays.asList(String.valueOf(currentUser.userid),String.valueOf(sessionId),
+                            String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_STUDY),String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_EXTRA)
+                            ,String.valueOf(unitAttemptsCount-1),
+                            String.valueOf(OCM_MlUnitInstance.STATUS_COMPLETED),String.valueOf(OCM_MlUnitInstance.STATUS_FAILURE),
+                            String.valueOf(OCM_MlUnit.TYPE_DIAGNOSTIC)));
 
+            List<Map<String,Integer>> fixUnits = new ArrayList<>();
+            if(cursor.moveToFirst())
+            {
+                while (cursor.isAfterLast() == false)
+                {
+                    int columnIndex = cursor.getColumnIndex("unitid");
+                    int columnIndex2 = cursor.getColumnIndex("seqNo");
+                    int columnIndex3 = cursor.getColumnIndex("typeid");
+                    int columnIndex4 = cursor.getColumnIndex("extraunitid");
+                    if(!cursor.isNull(columnIndex) && !cursor.isNull(columnIndex2) )
+                    {
+                        Map<String,Integer> unitData = new ArrayMap<>();
+                        unitData.put("unitid", cursor.getInt(columnIndex));
+                        unitData.put("seqNo", cursor.getInt(columnIndex2));
+                        unitData.put("typeid", cursor.getInt(columnIndex3));
+                        unitData.put("extraunitid", cursor.getInt(columnIndex4));
+                        fixUnits.add(unitData);
+                    }
+                    cursor.moveToNext();
+                }
+            }
+            cursor.close();
+
+            if(fixUnits.size() > 0)
+            {
+                List<Integer> starColours = getStudyStarsForSessionFromDB(db, sessionId);
+                List<Integer> availableColours = OBUtils.randomlySortedArray(OBMisc.integerList(1,COLOUR_COUNT));
+                availableColours.removeAll(starColours);
+
+                int index = 0;
+                for(Map<String,Integer> unitData: fixUnits)
+                {
+                    Map<String,String> whereMap = new ArrayMap<>();
+                    whereMap.put("userid",String.valueOf(currentUser.userid));
+                    whereMap.put("sessionid",String.valueOf(sessionId));
+                    whereMap.put("typeid",String.valueOf(unitData.get("typeid")));
+                    whereMap.put("unitid",String.valueOf(unitData.get("unitid")));
+                    whereMap.put("seqNo",String.valueOf(unitData.get("seqNo")));
+                    whereMap.put("extraunitid",String.valueOf(unitData.get("extraunitid")));
+                    ContentValues contentValues = new ContentValues();
+                    int starColour = availableColours.size() > index ? availableColours.get(index) : OB_Maths.randomInt(1, COLOUR_COUNT);
+                    contentValues.put("starColour",starColour);
+                    db.doUpdateOnTable(DBSQL.TABLE_UNIT_INSTANCES,whereMap,contentValues);
+                    index++;
+                }
+            }
+
+
+        }catch (Exception e)
+        {}
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
     }
 
 
@@ -898,7 +1644,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
     public void sectionStartedWithUnit(OCM_MlUnit unit,int type)
     {
-        currentUnitInstance =  OCM_MlUnitInstance.initWithMlUnit(unit,new OCM_User().userid ,currentSessionId,getCurrentTime(),getCurrentWeek(),type);
+        currentUnitInstance =  OCM_MlUnitInstance.initWithMlUnit(unit,currentUser.userid ,currentSessionId,getCurrentTime(),getCurrentWeek(),type);
         initScores();
     }
 
@@ -958,10 +1704,6 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public void startUnit(final OCM_MlUnit unit, final int instanceType, final SectionOpeningCallback openingCallback)
     {
-        // mohammad
-        KCIS_FatController.setNextGridButtonVisibility(false);
-        KCIS_FatController.setPreviousGridButtonVisibility(false);
-        // end
         sectionStartedWithUnit(unit, instanceType);
         final String lastAppCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
         new OBRunnableSyncUI()
@@ -1001,7 +1743,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
                         openingCallback.run(currentUnitInstance, false);
                         signalUnitSucceeded();
-//                        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
+                        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
                     }
                 }
                 catch (Exception ex)
@@ -1021,7 +1763,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
                     OBConfigManager.sharedManager.updateConfigPaths(lastAppCode, false, lang);
                     openingCallback.run(currentUnitInstance, false);
                     signalUnitSucceeded();
-//                    closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
+                    closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
 
                 }
             }
@@ -1089,7 +1831,34 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public List<OCM_MlUnit> getUnitsForPlayzone()
     {
-        return KCIS_FatController.getUnitsForPlayzone();
+        List<OCM_MlUnit> unitsList = new ArrayList<>();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT * FROM %s WHERE masterlistid = ? AND level = ?",DBSQL.TABLE_UNITS),
+                    Arrays.asList(String.valueOf(currentUser.playzonelistid),String.valueOf(getPlayzoneDay())));
+
+
+            if(cursor.moveToFirst())
+            {
+                while (cursor.isAfterLast() == false)
+                {
+                    unitsList.add(OCM_MlUnit.mlUnitFromCursor(cursor));
+                    cursor.moveToNext();
+                }
+            }
+            cursor.close();
+        }catch (Exception e)
+        {}
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
+        return unitsList;
     }
 
     /**
@@ -1097,10 +1866,67 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      * Picks unit that haven't been done in a while. Play Zone menu will lock to it.
      * @return unit id of the unit to lock to.
      */
-    public String getPlayzoneLockUnitId()
+    public int getPlayzoneLockUnitId()
     {
         int playZoneFunTime = playzoneLockTimeout * 60;
-        String returnUnitId = "-1";
+        int returnUnitId = -1;
+
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+
+            Cursor cursor = db.prepareRawQuery(String.format(
+                    "SELECT SUM(elapsedTime) as elapsed FROM %s AS UI " +
+                            "JOIN %s AS U ON U.unitid = UI.unitid AND U.masterlistid = ? " +
+                            "WHERE UI.sessionid = ? AND U.typeid = ? " +
+                            "AND UI.startTime > (SELECT IFNULL(MAX(startTime),0) " +
+                            "FROM %s WHERE sessionid = UI.sessionid AND typeid = ?)",
+                    DBSQL.TABLE_UNIT_INSTANCES, DBSQL.TABLE_UNITS,DBSQL.TABLE_UNIT_INSTANCES),
+                    Arrays.asList(String.valueOf(currentUser.playzonelistid),String.valueOf(currentSessionId)
+                            ,String.valueOf(OCM_MlUnit.TYPE_PLAYZONE_FUN),
+                            String.valueOf(OCM_MlUnitInstance.INSTANCE_TYPE_PZ_LOCKED))
+
+            );
+
+            long elapsed = -1;
+            if(cursor.moveToFirst())
+            {
+                int index = cursor.getColumnIndex("elapsed");
+                if(!cursor.isNull(index))
+                    elapsed = cursor.getLong(index);
+            }
+            cursor.close();
+
+
+            if(elapsed >= playZoneFunTime)
+            {
+                cursor = db.prepareRawQuery(String.format("SELECT U.unitid as unitid, COUNT(UI.unitid) as count " +
+                                "FROM %s AS U LEFT JOIN %s AS UI ON U.unitid = UI.unitid " +
+                                "AND UI.sessionid = ? WHERE U.typeid = ? AND U.masterlistid = ? " +
+                                "AND U.level = ? GROUP BY U.unitid ORDER BY count, U.unitIndex LIMIT 1",
+                        DBSQL.TABLE_UNITS, DBSQL.TABLE_UNIT_INSTANCES),
+                        Arrays.asList(String.valueOf(currentSessionId),String.valueOf(OCM_MlUnit.TYPE_PLAYZONE_STUDY),
+                                String.valueOf(currentUser.playzonelistid),String.valueOf(getPlayzoneDay())));
+                if(cursor.moveToFirst())
+                {
+                    int index = cursor.getColumnIndex("unitid");
+                    if(!cursor.isNull(index))
+                        returnUnitId = cursor.getInt(index);
+                }
+                cursor.close();
+            }
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
 
         return returnUnitId;
     }
@@ -1111,12 +1937,73 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public Map<Integer,List<OCM_MlUnit>> getUnitsForLibrary()
     {
-        return KCIS_FatController.getUnitsForLibrary();
+        Map<Integer,List<OCM_MlUnit>> unitsMap = new ArrayMap();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT * FROM %s WHERE masterlistid = ? ORDER BY level, unitIndex",DBSQL.TABLE_UNITS),
+                    Arrays.asList(String.valueOf(currentUser.librarylistid)));
+
+
+            if(cursor.moveToFirst())
+            {
+                while (cursor.isAfterLast() == false)
+                {
+                    OCM_MlUnit mlUnit = OCM_MlUnit.mlUnitFromCursor(cursor);
+                    if(!unitsMap.containsKey(mlUnit.level))
+                        unitsMap.put(mlUnit.level, new ArrayList<OCM_MlUnit>());
+
+                    unitsMap.get(mlUnit.level).add(mlUnit);
+                    cursor.moveToNext();
+                }
+            }
+            cursor.close();
+        }catch (Exception e)
+        {}
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+
+        return unitsMap;
     }
-
-
     /*
         unit check stuff
+     */
+
+
+    /**
+     * Check is certain units was completed by user before.
+     * @param db
+     * @param userid
+     * @param masterlistid
+     * @param unitIndex
+     * @param extraunitid
+     * @param instancetypeid
+     * @return true if completed
+     */
+    public boolean unitCompletedByUser(DBSQL db, int userid, int masterlistid, int unitIndex, int extraunitid, int instancetypeid)
+    {
+        Cursor cursor = db.prepareRawQuery(String.format("SELECT U.unitid FROM %s AS U JOIN %s AS UI ON UI.unitid = U.unitid " +
+                        "WHERE UI.userid = ? AND U.masterlistid = ? AND U.unitIndex = ? AND UI.extraunitid = ? AND UI.typeid = ? AND (UI.seqNo >= ? OR UI.statusid IN(?,?))",
+                DBSQL.TABLE_UNITS,  DBSQL.TABLE_UNIT_INSTANCES),
+                Arrays.asList(String.valueOf(userid),String.valueOf(masterlistid),
+                        String.valueOf(unitIndex),String.valueOf(extraunitid),String.valueOf(instancetypeid),String.valueOf(unitAttemptsCount-1),
+                        String.valueOf(OCM_MlUnitInstance.STATUS_COMPLETED),String.valueOf(OCM_MlUnitInstance.STATUS_FAILURE)));
+
+        boolean rowExists = cursor.moveToFirst();
+        cursor.close();
+        if(rowExists)
+            return true;
+
+        return false;
+    }
+
+    /*
+     Sessions functions
      */
 
     /**
@@ -1150,6 +2037,21 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
                 if(count < SESSION_VALID_COUNT && !communityModeActive())
                 {
                     currentSessionWorkTime = getCurrentTime();
+                    DBSQL db = null;
+                    try
+                    {
+                        db = new DBSQL(true);
+                        updateCurrentSessionTimeInDB(db, "workTime", currentSessionWorkTime);
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+                    finally
+                    {
+                        if(db != null)
+                            db.close();
+                    }
                     return false;
                 }
             }
@@ -1195,17 +2097,155 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     }
 
     /**
+     * Load latest session from the database and setup values for it.
+     * @param db
+     * @param userid
+     */
+    private void loadLastSessionFromDB(DBSQL db, int userid)
+    {
+        currentSessionId = -1;
+        currentSessionEndTime = currentSessionStartTime = currentSessionWorkTime = 0;
+        currentSessionDay = 1;
+        try
+        {
+            Cursor cursor = db.prepareRawQuery(String.format("SELECT sessionid, startTime, endTime, workTime, day FROM %s WHERE userid = ? ORDER BY sessionid DESC LIMIT 1",DBSQL.TABLE_SESSIONS)
+                    , Collections.singletonList(String.valueOf(userid)));
+            if (cursor.moveToFirst())
+            {
+                currentSessionDay = cursor.getInt(cursor.getColumnIndex("day"));
+                currentSessionStartTime = cursor.getLong(cursor.getColumnIndex("startTime"));
+                currentSessionEndTime = cursor.getLong(cursor.getColumnIndex("endTime"));
+                currentSessionWorkTime = cursor.getLong(cursor.getColumnIndex("workTime"));
+                currentSessionId = cursor.getInt(cursor.getColumnIndex("sessionid"));
+            }
+            cursor.close();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      *
      * @return amount of study units completed for current session
      */
     public int currentSessionStandardUnitCount()
     {
-        return KCIS_FatController.currentSessionStandardUnitCount(currentSessionId);
+        if(currentSessionId < 0)
+            return 0;
+
+        int result = 0;
+
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            Map<Integer,Integer> countMap =  sessionUnitCountDB(db, currentSessionId, currentUser.userid, currentUser.studylistid);
+            result = countMap.get(OCM_MlUnit.TYPE_STANDARD);
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+        return result;
+    }
+
+    private Map<Integer,Integer> sessionUnitCountDB(DBSQL db, int sessionid, int userid, int masterlistid)
+    {
+        Map<Integer,Integer> countMap = new ArrayMap<>();
+        countMap.put(OCM_MlUnit.TYPE_STANDARD, 0);
+        if(sessionid < 0)
+            return countMap;
+
+
+        Cursor cursor = db.prepareRawQuery(String.format("SELECT typeid, COUNT(*) as count FROM " +
+                        "(SELECT U.typeid as typeid, UI.unitid AS unitid " +
+                        "FROM %s AS U "+
+                        "JOIN %s AS UI ON UI.unitid = U.unitid AND U.masterlistid = ? "+
+                        "WHERE UI.userid = ? AND UI.sessionid = ?  "+
+                        "AND (UI.seqNo >= ? OR UI.statusid IN (?,?)) GROUP BY UI.typeid, UI.unitid, UI.extraunitid) TAB " +
+                        "GROUP BY typeid",
+                DBSQL.TABLE_UNITS,DBSQL.TABLE_UNIT_INSTANCES),
+                Arrays.asList(String.valueOf(masterlistid), String.valueOf(userid),String.valueOf(sessionid),
+                        String.valueOf(unitAttemptsCount-1),String.valueOf(OCM_MlUnitInstance.STATUS_COMPLETED),
+                        String.valueOf(OCM_MlUnitInstance.STATUS_FAILURE)));
+
+        int columnIndex1 = cursor.getColumnIndex("typeid");
+        int columnIndex2 = cursor.getColumnIndex("count");
+        if(cursor.moveToFirst())
+        {
+            while(cursor.isAfterLast() == false)
+            {
+                if(!cursor.isNull(columnIndex1))
+                {
+                    countMap.put(cursor.getInt(columnIndex1), cursor.getInt(columnIndex2));
+                }
+                cursor.moveToNext();
+            }
+        }
+        cursor.close();
+        return countMap;
     }
 
     public void prepareNewSessionUser(int userid)
     {
-        // useless
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            prepareNewSessionInDB(db, userid);
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+    }
+
+    public void prepareNewSessionInDB(DBSQL db, int userid)
+    {
+        if(!currentSessionFinished())
+            finishCurrentSessionInDB(db);
+
+        currentSessionStartTime = 0;
+        currentSessionEndTime = 0;
+        currentSessionWorkTime = 0;
+
+        int sessionid = currentSessionId;
+        if(sessionid<0)
+            sessionid = 1;
+        else
+            sessionid++;
+
+        if(currentTimeIsDirty())
+        {
+            currentSessionDay++;
+        }
+        else
+        {
+            currentSessionDay = getDaysSinceStartDate();
+        }
+
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("userid", userid);
+        contentValues.put("sessionid", sessionid);
+        contentValues.put("startTime",currentSessionStartTime);
+        contentValues.put("workTime",currentSessionStartTime);
+        contentValues.put("day",currentSessionDay);
+        db.doInsertOnTable(DBSQL.TABLE_SESSIONS,contentValues);
+        currentSessionId = sessionid;
+
+        resetTempData();
     }
 
     public void prepareNewSession()
@@ -1228,7 +2268,56 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
         boolean needRefresh = checkAndSetupStartDay();
         currentSessionStartTime = currentSessionWorkTime = getCurrentTime();
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            Map <String,String> whereMap = new ArrayMap<>();
+            whereMap.put("userid",String.valueOf(currentUser.userid));
+            whereMap.put("sessionid",String.valueOf(currentSessionId));
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("startTime",currentSessionStartTime);
+            contentValues.put("workTime",currentSessionWorkTime);
+            if(!currentTimeIsDirty() && currentSessionDay != getCurrentDay())
+            {
+                currentSessionDay = getCurrentDay();
+                contentValues.put("day", currentSessionDay);
+                needRefresh = true;
+            }
+            boolean updated = db.doUpdateOnTable(DBSQL.TABLE_SESSIONS,whereMap, contentValues) > 0;
+        }
+        catch (Exception e)
+        {
+            MainActivity.log(e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
         return needRefresh;
+    }
+
+    public void finishCurrentSessionInDB(DBSQL db)
+    {
+
+        if(currentSessionId < 0)
+            return;
+
+        currentSessionEndTime = getCurrentTime();
+
+        updateCurrentSessionTimeInDB(db,"endTime", currentSessionEndTime);
+    }
+
+    private boolean updateCurrentSessionTimeInDB(DBSQL db, String fieldName, long value)
+    {
+        Map<String,String> whereMap  = new ArrayMap<>();
+
+        whereMap.put("userid",String.valueOf(currentUser.userid));
+        whereMap.put("sessionid",String.valueOf(currentSessionId));
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(fieldName,value);
+        return  db.doUpdateOnTable(DBSQL.TABLE_SESSIONS,whereMap, contentValues) > 0;
     }
 
     /**
@@ -1301,12 +2390,48 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
      */
     public List<OC_PlayZoneAsset> getPlayZoneAssetForCurrentUser()
     {
-        return KCIS_FatController.getPlayZoneAssetForCurrentUser();
+        if (currentUser == null)
+        {
+            return new ArrayList<>();
+        }
+        //
+        List<OC_PlayZoneAsset> assets = OC_PlayZoneAsset.assetsFromDBForUserId(currentUser.userid);
+        if(assets.size() > MAX_PZ_ASSETS)
+        {
+            for(int i=MAX_PZ_ASSETS; i<assets.size(); i++)
+            {
+                OC_PlayZoneAsset asset = assets.get(i);
+                asset.deleteAssetData();
+            }
+            assets = assets.subList(0,MAX_PZ_ASSETS);
+        }
+
+        return assets;
     }
 
     public boolean savePlayZoneAssetForCurrentUserType(int type,String thumbnail,Map<String,String> params)
     {
-        return KCIS_FatController.savePlayZoneAssetForCurrentUserType(type, thumbnail, params);
+        OBAnalyticsManager.sharedManager.playZoneAssetCreated(type, params);
+        //
+        boolean result = false;
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            long assetId = OC_PlayZoneAsset.saveAssetInDBForUserId(db,currentUser.userid,type,thumbnail,params);
+            if(currentUnitInstance != null)
+                currentUnitInstance.assetid = assetId;
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
+        return result;
     }
 
 
@@ -1375,7 +2500,7 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
 
     public void deleteDBProgressAndReboot()
     {
-//        DBSQL.deleteDB();
+        DBSQL.deleteDB();
         MainActivity.mainActivity.restartApplication();
     }
 
@@ -1398,9 +2523,60 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     extra units handling
      */
 
+    private void saveExtraUnitsIntoDb(DBSQL db, int userid, int level, List<Integer> unitList)
+    {
+        db.beginTransaction();
+        try {
+            Map<String,String> whereMap = new ArrayMap<>();
+            whereMap.put("userid", String.valueOf(userid));
+            whereMap.put("level", String.valueOf(level));
+            Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_EXTRA_UNITS,Arrays.asList("COUNT(*) as count"),whereMap);
+            int count = 0;
+            if(cursor.moveToFirst())
+            {
+                int index = cursor.getColumnIndex("count");
+                if(!cursor.isNull(index))
+                    count = cursor.getInt(index);
+
+            }
+
+            if(count == 0) {
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("userid", userid);
+                contentValues.put("level", level);
+                for (int i = 0; i < unitList.size(); i++) {
+                    contentValues.put("orderIndex", i);
+                    contentValues.put("unitid", unitList.get(i));
+                    db.doInsertOnTable(DBSQL.TABLE_EXTRA_UNITS, contentValues);
+                }
+                db.setTransactionSuccessful();
+            }
+        }
+        catch (Exception e) {
+
+        }
+        finally {
+            db.commitTransaction();
+        }
+    }
+
     public void saveExtraUnitsForCurrentUser( List<Integer> unitList)
     {
-        KCIS_FatController.saveExtraUnits(menu, unitList);
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            saveExtraUnitsIntoDb(db, currentUser.userid, getCurrentWeek(), unitList);
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OCM_FatController: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
     }
 
     public void testExtraUnits()
@@ -1419,6 +2595,48 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
     public List<OCM_MlUnit> getUnitsForWeek(int start, int end)
     {
         List<OCM_MlUnit> result = new ArrayList<>();
+        //
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            Cursor cursor = null;
+            if (start == -1 || end ==  -1)
+            {
+                cursor = db.prepareRawQuery(String.format("SELECT unitIndex AS unitIndex FROM %s AS U WHERE U.masterlistid = ?", DBSQL.TABLE_UNITS),
+                        Arrays.asList(String.valueOf(currentUser.studylistid)));
+            }
+            else
+            {
+                cursor = db.prepareRawQuery(String.format("SELECT unitIndex AS unitIndex FROM %s AS U WHERE U.level >= ? AND U.level <= ? AND U.masterlistid = ?", DBSQL.TABLE_UNITS),
+                        Arrays.asList(String.valueOf(start), String.valueOf(end), String.valueOf(currentUser.studylistid)));
+            }
+            //
+            if (cursor.moveToFirst())
+            {
+                do
+                {
+                    int columnIndex = cursor.getColumnIndex("unitIndex");
+                    if (!cursor.isNull(columnIndex))
+                    {
+                        result.add(OCM_MlUnit.mlUnitforMasterlistIDFromDB(db, currentUser.studylistid, cursor.getInt(columnIndex)));
+                    }
+                }
+                while(cursor.moveToNext());
+            }
+            cursor.close();
+            //
+            return result;
+        }
+        catch (Exception e)
+        {
+            MainActivity.log("OC_DiagnosticsManager: database access error: " + e.getMessage());
+        }
+        finally
+        {
+            if (db != null)
+                db.close();
+        }
         return null;
     }
 

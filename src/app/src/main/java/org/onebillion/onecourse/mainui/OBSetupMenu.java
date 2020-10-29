@@ -1,7 +1,9 @@
 package org.onebillion.onecourse.mainui;
 
+import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.DatePickerDialog;
+import android.app.Dialog;
 import android.app.TimePickerDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -12,26 +14,36 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.AsyncTask;
+import android.os.PowerManager;
+import android.os.RemoteException;
 import android.os.SystemClock;
 import android.text.format.DateFormat;
+import android.text.format.DateUtils;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.AdapterView;
+import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.SeekBar;
 import android.widget.TimePicker;
 
+import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBLabel;
 import org.onebillion.onecourse.controls.OBPath;
 import org.onebillion.onecourse.controls.OBVideoPlayer;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
+import org.onebillion.onecourse.utils.DBSQL;
 import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBUnZip;
 import org.onebillion.onecourse.utils.OCM_MlUnit;
 import org.onebillion.onecourse.utils.OBBrightnessManager;
 import org.onebillion.onecourse.utils.OBConnectionManager;
+import org.onebillion.onecourse.utils.OBImageManager;
 import org.onebillion.onecourse.utils.OBPreferenceManager;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 import org.onebillion.onecourse.utils.OBUtils;
@@ -41,15 +53,18 @@ import java.net.SocketException;
 import java.net.SocketTimeoutException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Date;
+import java.util.Random;
 
 import org.apache.commons.net.ntp.NTPUDPClient;
 import org.apache.commons.net.ntp.TimeInfo;
 import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.OCM_FatController;
+import org.onebillion.onecourse.utils.OCM_User;
 
 
 /**
@@ -769,37 +784,37 @@ public class OBSetupMenu extends OC_SectionController implements TimePickerDialo
 
     public void loadRandomUnit()
     {
-//        DBSQL db = null;
-//        //
-//        try
-//        {
-//            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
-//            //
-//            db = new DBSQL(false);
-//            //
-//            int unitCount = OCM_MlUnit.unitCountForMasterlist(db, OCM_FatController.STUDY_LISTID);
-//            int randomUnitIndex = OB_Maths.randomInt(0, unitCount);
-//            //
-//            MainActivity.log("OBSetupMenu:loadRandomUnit:unit count [%d]", unitCount);
-//            MainActivity.log("OBSetupMenu:loadRandomUnit:random unit [%d]", randomUnitIndex);
-//            //
-//            OCM_MlUnit randomUnit = OCM_MlUnit.mlUnitforMasterlistIDFromDB(db, 1, randomUnitIndex);
-//            //
-////            MainActivity.mainActivity.addToPreferences(MainActivity.PREFERENCES_RUNNING_EXAMPLE_UNIT, "true");
-//            fatController.startSectionByUnitNoUser(randomUnit);
-//        }
-//        catch(Exception e)
-//        {
-//            MainActivity.log("OBSetupMenu:loadRandomUnit:exception caught");
-//            e.printStackTrace();
-//        }
-//        finally
-//        {
-//            if(db != null)
-//            {
-//                db.close();
-//            }
-//        }
+        DBSQL db = null;
+        //
+        try
+        {
+            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
+            //
+            db = new DBSQL(false);
+            //
+            int unitCount = OCM_MlUnit.unitCountForMasterlist(db, OCM_FatController.STUDY_LISTID);
+            int randomUnitIndex = OB_Maths.randomInt(0, unitCount);
+            //
+            MainActivity.log("OBSetupMenu:loadRandomUnit:unit count [%d]", unitCount);
+            MainActivity.log("OBSetupMenu:loadRandomUnit:random unit [%d]", randomUnitIndex);
+            //
+            OCM_MlUnit randomUnit = OCM_MlUnit.mlUnitforMasterlistIDFromDB(db, 1, randomUnitIndex);
+            //
+//            MainActivity.mainActivity.addToPreferences(MainActivity.PREFERENCES_RUNNING_EXAMPLE_UNIT, "true");
+            fatController.startSectionByUnitNoUser(randomUnit);
+        }
+        catch(Exception e)
+        {
+            MainActivity.log("OBSetupMenu:loadRandomUnit:exception caught");
+            e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+            {
+                db.close();
+            }
+        }
     }
 
 

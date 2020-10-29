@@ -41,16 +41,16 @@ public class MlUnit extends DBObject
         return unit;
     }
 
-//    public static boolean insertUnitFromXMLNodeintoDB(DBSQL db, OBXMLNode node, int masterlistid, int unitIndex, int level, int startAudio)
-//    {
-//        ContentValues contentValues = contentValuesForNode(node,stringFields,intFields,null,floatFields,dbToXmlConvert);
-//        contentValues.put("masterlistid", masterlistid);
-//        contentValues.put("unitIndex", unitIndex);
-//        contentValues.put("level", level);
-//        contentValues.put("startAudio", startAudio);
-//        boolean result = db.doInsertOnTable(DBSQL.TABLE_UNITS,contentValues) > -1;
-//        return result;
-//    }
+    public static boolean insertUnitFromXMLNodeintoDB(DBSQL db, OBXMLNode node, int masterlistid, int unitIndex, int level, int startAudio)
+    {
+        ContentValues contentValues = contentValuesForNode(node,stringFields,intFields,null,floatFields,dbToXmlConvert);
+        contentValues.put("masterlistid", masterlistid);
+        contentValues.put("unitIndex", unitIndex);
+        contentValues.put("level", level);
+        contentValues.put("startAudio", startAudio);
+        boolean result = db.doInsertOnTable(DBSQL.TABLE_UNITS,contentValues) > -1;
+        return result;
+    }
 /*
     public static ContentValues XMLNodeToContentValues(OBXMLNode node, long unitid, int level)
     {
@@ -64,21 +64,21 @@ public class MlUnit extends DBObject
     {
 
         MlUnit unit = null;
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(false);
-//            unit = mlUnitforUnitIDFromDB(db,unitid);
-//        }
-//        catch(Exception e)
-//        {
-//
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            unit = mlUnitforUnitIDFromDB(db,unitid);
+        }
+        catch(Exception e)
+        {
+
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
 
         return unit;
     }
@@ -87,68 +87,68 @@ public class MlUnit extends DBObject
     {
 
         MlUnit unit = null;
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(false);
-//            unit = mlUnitforMasterlistIDFromDB(db,masterlistid, unitIndex);
-//        }
-//        catch(Exception e)
-//        {
-//
-//        }
-//        finally
-//        {
-//            if(db != null)
-//                db.close();
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(false);
+            unit = mlUnitforMasterlistIDFromDB(db,masterlistid, unitIndex);
+        }
+        catch(Exception e)
+        {
+
+        }
+        finally
+        {
+            if(db != null)
+                db.close();
+        }
 
         return unit;
     }
 
-//    public static  MlUnit mlUnitforUnitIDFromDB(DBSQL db, long unitid)
-//    {
-//        MlUnit unit = null;
-//        Map<String,String> whereMap = new ArrayMap<>();
-//        whereMap.put("unitid",String.valueOf(unitid));
-//        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS,allFieldNames(stringFields,intFields,null,floatFields),whereMap);
-//        if(cursor.moveToFirst())
-//        {
-//            unit = mlUnitFromCursor(cursor);
-//        }
-//        cursor.close();
-//        return unit;
-//    }
+    public static  MlUnit mlUnitforUnitIDFromDB(DBSQL db, long unitid)
+    {
+        MlUnit unit = null;
+        Map<String,String> whereMap = new ArrayMap<>();
+        whereMap.put("unitid",String.valueOf(unitid));
+        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS,allFieldNames(stringFields,intFields,null,floatFields),whereMap);
+        if(cursor.moveToFirst())
+        {
+            unit = mlUnitFromCursor(cursor);
+        }
+        cursor.close();
+        return unit;
+    }
 
-//    public static  MlUnit mlUnitforMasterlistIDFromDB(DBSQL db, int masterlistid, int unitIndex)
-//    {
-//        MlUnit unit = null;
-//        Map<String,String> whereMap = new ArrayMap<>();
-//        whereMap.put("masterlistid",String.valueOf(masterlistid));
-//        whereMap.put("unitIndex",String.valueOf(unitIndex));
-//        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS,allFieldNames(stringFields,intFields,null,floatFields),whereMap);
-//        if(cursor.moveToFirst())
-//        {
-//            unit = mlUnitFromCursor(cursor);
-//        }
-//        cursor.close();
-//        return unit;
-//    }
+    public static  MlUnit mlUnitforMasterlistIDFromDB(DBSQL db, int masterlistid, int unitIndex)
+    {
+        MlUnit unit = null;
+        Map<String,String> whereMap = new ArrayMap<>();
+        whereMap.put("masterlistid",String.valueOf(masterlistid));
+        whereMap.put("unitIndex",String.valueOf(unitIndex));
+        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS,allFieldNames(stringFields,intFields,null,floatFields),whereMap);
+        if(cursor.moveToFirst())
+        {
+            unit = mlUnitFromCursor(cursor);
+        }
+        cursor.close();
+        return unit;
+    }
 
 
-//    public static int unitCountForMasterlist(DBSQL db, int masterlistid)
-//    {
-//        int result = 0;
-//        Map<String,String> whereMap = new ArrayMap<>();
-//        whereMap.put("masterlistid",String.valueOf(masterlistid));
-//        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS, Arrays.asList("MAX(unitindex) as unitindex"),whereMap);
-//        if(cursor.moveToFirst())
-//        {
-//            result = cursor.getInt(cursor.getColumnIndex("unitindex"));
-//        }
-//        cursor.close();
-//        //
-//        return result;
-//    }
+    public static int unitCountForMasterlist(DBSQL db, int masterlistid)
+    {
+        int result = 0;
+        Map<String,String> whereMap = new ArrayMap<>();
+        whereMap.put("masterlistid",String.valueOf(masterlistid));
+        Cursor cursor = db.doSelectOnTable(DBSQL.TABLE_UNITS, Arrays.asList("MAX(unitindex) as unitindex"),whereMap);
+        if(cursor.moveToFirst())
+        {
+            result = cursor.getInt(cursor.getColumnIndex("unitindex"));
+        }
+        cursor.close();
+        //
+        return result;
+    }
 
 }

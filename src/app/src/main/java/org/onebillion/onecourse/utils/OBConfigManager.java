@@ -1,10 +1,13 @@
 package org.onebillion.onecourse.utils;
 
+import android.renderscript.ScriptGroup;
+
 import org.onebillion.onecourse.BuildConfig;
+import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.MainActivity;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 
 import java.io.File;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -25,12 +28,12 @@ public class OBConfigManager {
     private static String EXTENSIONS_VIDEO = "extensions_video";
     private static String EXTENSIONS_VECTOR = "extensions_vector";
     //
-    public static String SKIN_COLOURS = "skin_colours";
+    private static String SKIN_COLOURS = "skin_colours";
     //
     private static String SFX_STAR = "sfx_star";
     //
     private static String LOCALISATION_SKIN_COLOUR = "localisation_skin_colour_index";
-    public static String LOCALISATION_CLOTH_COLOUR = "localisation_cloth_colour";
+    private static String LOCALISATION_CLOTH_COLOUR = "localisation_cloth_colour";
     private static String LOCALISATION_LANGUAGE_ID = "localisation_language_id";
     private static String LOCALISATION_FALLBACK_LANGUAGE_ID = "localisation_fallback_language_id";
     //
@@ -155,21 +158,38 @@ public class OBConfigManager {
     }
 
 
-    public Map<String, Object> getInternalConfig() {
-        return internalConfig;
-    }
-
-    public void setInternalConfig(Map<String, Object> internalConfig) {
-        this.internalConfig = internalConfig;
-    }
-
     void loadSFXVolumesPLIST() throws Exception {
-
+        InputStream pis = MainActivity.mainActivity.getAssets().open("sfxvols.plist");
+        OBXMLManager xmlManager = new OBXMLManager();
+        Map<String, String> smap = (Map<String, String>) xmlManager.parsePlist(pis);
+        for (String k : smap.keySet()) {
+            internalSfxVolumes.put(k, Float.parseFloat(smap.get(k)));
+        }
     }
 
     public void loadConfigPLIST() throws Exception {
-        internalConfig = KCIS_FatController.loadDefaultConfigPLIST(this);
-        internalSfxVolumes = KCIS_FatController.loadDefaultSFXVolumesPLIST(this);
+        String configPath = BuildConfig.SETTINGS_FILE;
+        InputStream fileInputStream = MainActivity.mainActivity.getAssets().open(configPath);
+        OBXMLManager xmlManager = new OBXMLManager();
+        //
+        internalConfig = (Map<String, Object>) xmlManager.parsePlist(fileInputStream);
+        loadSFXVolumesPLIST();
+        //
+        // Convert string colours into integer colours
+        List<String> cols = (List<String>) internalConfig.get(SKIN_COLOURS);
+        List<Integer> newSkinColours = new ArrayList<Integer>();
+        for (String s : cols) {
+            int col = OBUtils.colorFromRGBString(s);
+            newSkinColours.add(Integer.valueOf(col));
+        }
+        internalConfig.put(SKIN_COLOURS, newSkinColours);
+        //
+        // Convert cloth colour string into colour
+        String clothColourString = (String) internalConfig.get(LOCALISATION_CLOTH_COLOUR);
+        if (clothColourString != null && clothColourString instanceof String) {
+            int clothColour = OBUtils.colorFromRGBString(clothColourString);
+            internalConfig.put(LOCALISATION_CLOTH_COLOUR, Integer.valueOf(clothColour));
+        }
         //
         // Store current Activity and Language
         currentActivityFolder = getMainFolder();

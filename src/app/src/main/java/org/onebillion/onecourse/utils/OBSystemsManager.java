@@ -585,7 +585,7 @@ public class OBSystemsManager implements TimePickerDialog.OnTimeSetListener, Dat
 
     public void onDestroy() {
         MainActivity.log("OBSystemsManager.onDestroy detected");
-//        DBSQL.finalise();
+        DBSQL.finalise();
     }
 
 
@@ -628,12 +628,14 @@ public class OBSystemsManager implements TimePickerDialog.OnTimeSetListener, Dat
 
     public void refreshStatus() {
         if (statusLabel != null) {
-            String info = String.format("نسخه:%s    باتری:%s    روشنایی:%s    صدا:%s    %s",
+            String info = String.format("Build:%s    Bat:%s    Br:%s    Vol:%s    %s%s%s",
                     OBConfigManager.sharedManager.getBuildNumber(),
                     batteryReceiver.printStatus(),
                     brightnessManager.printStatus(),
                     settingsContentObserver.printVolumeStatus(),
-                    currentUnit != null ? String.format("یونیت:%s   ", currentUnit) : "");
+                    currentUnit != null ? String.format("Unit:%s   ", currentUnit) : "",
+                    currentWeek != null ? String.format("Week:%s   ", currentWeek) : "",
+                    currentDay != null ? String.format("Day:%s   ", currentDay) : "");
             //
             statusLabel.setString(info);
         }

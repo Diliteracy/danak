@@ -4,6 +4,7 @@ import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.StringTokenizer;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -19,13 +20,11 @@ import org.onebillion.onecourse.controls.OBTextLayer;
 import org.onebillion.onecourse.glstuff.OBGLView;
 import org.onebillion.onecourse.glstuff.OBRenderer;
 import org.onebillion.onecourse.glstuff.TextureShaderProgram;
-import org.onebillion.onecourse.savadd.KCIS_FatController;
 import org.onebillion.onecourse.utils.OBBrightnessManager;
 import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.OBUtils;
-import org.onebillion.onecourse.utils.OCM_FatController;
 
 public class OBMainViewController extends OBViewController
 {
@@ -35,10 +34,6 @@ public class OBMainViewController extends OBViewController
             SHOW_BOTTOM_RIGHT_BUTTON = 8;
     public List<OBSectionController> viewControllers;
     public OBControl topLeftButton, topRightButton, bottomLeftButton, bottomRightButton;
-    // mohammad: buttons for manipulate current grid in community mode
-    public OBControl nextGridButton, previousGridButton;
-    private OCM_FatController fatController = ((OCM_FatController) (MainActivity.mainActivity.fatController));
-    // end
     public OBLabel topLabel;
     public boolean navigating;
     protected Rect _buttonBoxRect = null;
@@ -73,19 +68,10 @@ public class OBMainViewController extends OBViewController
         topRightButton = OBUtils.buttonFromSVGName("repeataudio");
         topRightButton.setRight(bounds.width());
         topRightButton.setTop(0);
-        // mohammad: buttons for manipulate current grid in community mode
-        nextGridButton = OBUtils.buttonFromSVGName("next");
-        nextGridButton.setBottom(bounds.bottom);
-        previousGridButton = OBUtils.buttonFromSVGName("prev");
-        previousGridButton.setBottom(bounds.bottom);
-        KCIS_FatController.setNextGridButtonVisibility(false);
-        KCIS_FatController.setPreviousGridButtonVisibility(false);
-        // end
         setBottomRightButton("std");
 
         float amt = applyGraphicScale(2f);
-        // mohammad: add shadow to buttons
-        for (OBControl c : Arrays.asList(topLeftButton,topRightButton,bottomLeftButton,bottomRightButton, nextGridButton, previousGridButton))
+        for (OBControl c : Arrays.asList(topLeftButton,topRightButton,bottomLeftButton,bottomRightButton))
         {
             c.setShadow(0,0.3f,amt,amt,Color.BLACK);
         }
@@ -184,8 +170,7 @@ public class OBMainViewController extends OBViewController
 
     OBControl buttonForPoint (float x, float y)
     {
-        for (OBControl but : Arrays.asList(topLeftButton, topRightButton, bottomLeftButton, bottomRightButton,
-                nextGridButton, previousGridButton)) // mohammad
+        for (OBControl but : Arrays.asList(topLeftButton, topRightButton, bottomLeftButton, bottomRightButton))
         {
             if ((!but.hidden) && but.frame().contains(x, y))
                 return but;
@@ -247,10 +232,8 @@ public class OBMainViewController extends OBViewController
         else
         {
             downButton = null;
-            if (but == topLeftButton) {
+            if (but == topLeftButton)
                 topController().goBack();
-                KCIS_FatController.isOnBackButtonClicked = true;
-            }
             else if (but == topRightButton)
             {
                 MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
@@ -260,12 +243,6 @@ public class OBMainViewController extends OBViewController
                 topController().prevPage();
             else if (but == bottomRightButton)
                 topController().nextPage();
-            // mohammad: what should app do if buttons pressed
-            else if (but == nextGridButton)
-                fatController.goToNextDay();
-            else if (but == previousGridButton)
-                fatController.goToPreviousDay();
-            // end
         }
     }
 
@@ -620,10 +597,6 @@ public class OBMainViewController extends OBViewController
         topRightButton.render(renderer, this, renderer.projectionMatrix);
         bottomRightButton.render(renderer, this, renderer.projectionMatrix);
         bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
-        // mohammad
-        nextGridButton.render(renderer, this, renderer.projectionMatrix);
-        previousGridButton.render(renderer, this, renderer.projectionMatrix);
-        // end
         //
         if (topLabel != null)
         {

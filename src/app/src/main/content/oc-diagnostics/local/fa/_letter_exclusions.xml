@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<exclusions>
-    <exclusion>m,n</exclusion>
-    <exclusion>p,b</exclusion>
-    <exclusion>s,f,v</exclusion>
-    <exclusion>j,y</exclusion>
-</exclusions>

@@ -21,6 +21,7 @@ import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.ULine;
 import org.onebillion.onecourse.utils.UPath;
 import org.onebillion.onecourse.utils.USubPath;
+import org.onebillion.onecourse.utils.OC_FatController;
 import org.onebillion.onecourse.utils.OC_FatReceiver;
 
 import java.util.Arrays;
@@ -35,7 +36,7 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
     OBEmitter emitter;
     int lastCommand, currentLevel;
     OBImage bigIcon;
-//    OC_FatController fatController;
+    OC_FatController fatController;
     long startIndex;
     MlUnit lastUnit;
     String currentAudio;
@@ -69,11 +70,11 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
             lastCommand = -1;
         }
 
-//        if((lastCommand == OC_FatController.OFC_SUCCEEDED || lastCommand == OC_FatController.OFC_FINISHED_LOW_SCORE) && bigIcon != null)
-//        {
-//            detachControl(bigIcon);
-//            bigIcon = null;
-//        }
+        if((lastCommand == OC_FatController.OFC_SUCCEEDED || lastCommand == OC_FatController.OFC_FINISHED_LOW_SCORE) && bigIcon != null)
+        {
+            detachControl(bigIcon);
+            bigIcon = null;
+        }
 
     }
 
@@ -118,9 +119,9 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
 
         lastCommand = 0;
         currentLevel = 1;
-//        fatController = (OC_FatController)MainActivity.mainActivity.fatController;
-//        fatController.menu = this ;
-//        startIndex = fatController.getLastUnitIndex()-1;
+        fatController = (OC_FatController)MainActivity.mainActivity.fatController;
+        fatController.menu = this ;
+        startIndex = fatController.getLastUnitIndex()-1;
         currentAudio="1";
 
         OBGroup star = (OBGroup)objectDict.get("complete_star");
@@ -151,29 +152,29 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
                     setCurrentLevel(unit);
                     demoPresenter();
                 }
-//                else if(lastCommand == OC_FatController.OFC_SUCCEEDED || lastCommand == OC_FatController.OFC_FINISHED_LOW_SCORE)
-//                {
-//                    lastCommand = -1;
-//                    if(prepareNextEvent())
-//                    {
-//                        MlUnit unit = (MlUnit)bigIcon.settings.get("unit");
-//                        setCurrentLevel(unit);
-//                        if(previousLevel == currentLevel)
-//                        {
-//                            demoNextIcon();
-//                        }
-//                        else
-//                        {
-//                            currentAudio="level";
-//                            demoStar();
-//                        }
-//                    }
-//                    else
-//                    {
-//                        demoStar2();
-//                    }
-//
-//                }
+                else if(lastCommand == OC_FatController.OFC_SUCCEEDED || lastCommand == OC_FatController.OFC_FINISHED_LOW_SCORE)
+                {
+                    lastCommand = -1;
+                    if(prepareNextEvent())
+                    {
+                        MlUnit unit = (MlUnit)bigIcon.settings.get("unit");
+                        setCurrentLevel(unit);
+                        if(previousLevel == currentLevel)
+                        {
+                            demoNextIcon();
+                        }
+                        else
+                        {
+                            currentAudio="level";
+                            demoStar();
+                        }
+                    }
+                    else
+                    {
+                        demoStar2();
+                    }
+
+                }
                 else
                 {
                     setStatus(STATUS_AWAITING_CLICK);
@@ -185,7 +186,7 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
 
     public boolean isFirstEvent()
     {
-        return false;
+        return fatController.getLastUnitIndex() == -1;
     }
 
     public void waitAndRemind(long time) throws Exception
@@ -239,7 +240,7 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
     {
         OBSystemsManager.sharedManager.printMemoryStatus("Starting Unit " + unit.unitid);
         //
-//        fatController.startSectionByUnit(unit);
+        fatController.startSectionByUnit(unit);
     }
 
     public List<String> getSceneAudio(String audio)
@@ -340,12 +341,12 @@ public class OC_miniapp5_menu extends OC_Menu implements OC_FatReceiver
 
     public boolean prepareNextEvent()
     {
-//        MlUnit unit = (MlUnit)fatController.requestNextUnit();
-//        if(unit != null)
-//        {
-//            loadBigIconForUnit(unit);
-//            return true;
-//        }
+        MlUnit unit = (MlUnit)fatController.requestNextUnit();
+        if(unit != null)
+        {
+            loadBigIconForUnit(unit);
+            return true;
+        }
         return false;
     }
 

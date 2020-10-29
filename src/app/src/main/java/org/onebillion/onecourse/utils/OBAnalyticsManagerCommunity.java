@@ -93,32 +93,32 @@ public class OBAnalyticsManagerCommunity extends OBAnalyticsManager
         long currentTime = System.currentTimeMillis();
         JSONObject parameters = new JSONObject(properties);
         //
-//        DBSQL db = null;
-//        try
-//        {
-//            db = new DBSQL(true);
-//            //
-//            ContentValues contentValues = new ContentValues();
-//            contentValues.put("timestamp", currentTime);
-//            contentValues.put("event", eventName);
-//            contentValues.put("parameters", parameters.toString());
-//            db.doInsertOnTable(DBSQL.TABLE_ANALYTICS, contentValues);
-//            //
-//            /// IMPORTANT: This is spamming the log --> needs to be improved
-//            //MainActivity.log("OBAnalyticsManagerCommunity.logEvent: " + currentTime + " " + eventName + " " + parameters.toString());
-//        }
-//        catch (Exception e)
-//        {
-//            MainActivity.log("OBAnalyticsManagerCommunity.exception caught: " + e.getMessage());
-//            //e.printStackTrace();
-//        }
-//        finally
-//        {
-//            if(db != null)
-//            {
-//                db.close();
-//            }
-//        }
+        DBSQL db = null;
+        try
+        {
+            db = new DBSQL(true);
+            //
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("timestamp", currentTime);
+            contentValues.put("event", eventName);
+            contentValues.put("parameters", parameters.toString());
+            db.doInsertOnTable(DBSQL.TABLE_ANALYTICS, contentValues);
+            //
+            /// IMPORTANT: This is spamming the log --> needs to be improved
+            //MainActivity.log("OBAnalyticsManagerCommunity.logEvent: " + currentTime + " " + eventName + " " + parameters.toString());
+        }
+        catch (Exception e)
+        {
+            MainActivity.log("OBAnalyticsManagerCommunity.exception caught: " + e.getMessage());
+            //e.printStackTrace();
+        }
+        finally
+        {
+            if(db != null)
+            {
+                db.close();
+            }
+        }
         //
     }
 

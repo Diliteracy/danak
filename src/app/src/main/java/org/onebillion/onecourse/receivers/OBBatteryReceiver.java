@@ -129,8 +129,8 @@ public class OBBatteryReceiver extends BroadcastReceiver
 
     public String printStatus()
     {
-        String batteryLevel = String.format("%%%.1f", getBatteryLevel());
-        return batteryLevel + " " + ((isCharging) ? "در حال شارژ" : "");
+        String batteryLevel = String.format("%.1f%%", getBatteryLevel());
+        return batteryLevel + " " + ((isCharging) ? "charging" : "") + " " + ((usbCharge) ? "USB" : "") + ((acCharge) ? "AC" : "");
     }
 
     public float getBatteryLevel()
