@@ -7,6 +7,7 @@ import android.view.View;
 
 import org.onebillion.onecourse.controls.*;
 import org.onebillion.onecourse.mainui.oc_lettersandsounds.OC_Wordcontroller;
+import org.onebillion.onecourse.savadd.util.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
 import org.onebillion.onecourse.utils.OBConditionLock;
@@ -55,6 +56,9 @@ public class OC_Spell extends OC_Wordcontroller
     //shaheen mainlabel is a field now because we need it to show later
     OBLabel mainLabel;
     //end
+
+
+    String normalText;
 
     public void miscSetUp()
     {
@@ -332,6 +336,10 @@ public class OC_Spell extends OC_Wordcontroller
         return 1;
     }
 
+    //shaheen:check for initial letter fix
+    String[] compoundLetters = new String[]{"خوا","اُ","اِ","اَ"};
+    //end
+
     List<String>arrayFromText(String text)
     {
         int maxlen = maxLetterLen();
@@ -339,9 +347,29 @@ public class OC_Spell extends OC_Wordcontroller
         int i = 0;
         while(i < text.length() )
         {
-            int l = lengthOfNextLetterFromString(text,i,maxlen);
-            strarr.add(text.substring(i,i + l));
-            i += l;
+            //shaheen:initial letter problem fix
+            //            int l = lengthOfNextLetterFromString(text,i,maxlen);
+            //            strarr.add(text.substring(i,i + l));
+            //            i += l;
+            if (i==0) {
+                boolean isCompoundFound = false;
+                for (String compoundLetter : compoundLetters)
+                    if (normalText.startsWith(compoundLetter)) {
+                        strarr.add(compoundLetter);
+                        i += compoundLetter.length();
+                        isCompoundFound=true;
+                    }
+                if (!isCompoundFound){
+                    int l = lengthOfNextLetterFromString(text, i, maxlen);
+                    strarr.add(text.substring(i, i + l));
+                    i += l;
+                }
+            }else {
+                int l = lengthOfNextLetterFromString(text, i, maxlen);
+                strarr.add(text.substring(i, i + l));
+                i += l;
+            }
+            //end
         }
         return strarr;
     }
@@ -365,6 +393,11 @@ public class OC_Spell extends OC_Wordcontroller
         //  but word will starts from last letter.
         //
 //        for(String s : arrayFromText(text))
+        //shaheen: make use of library
+        PersianEngineWrapper wrapper = new PersianEngineWrapper();
+        normalText = text;
+        text = wrapper.reshape(text,true);
+        //end
         List<String> temp = arrayFromText(text);
         Collections.reverse(temp);
             //shaheen: we need to use indexed loop now
@@ -476,6 +509,10 @@ public class OC_Spell extends OC_Wordcontroller
         if(wordId != null)
         {
             speakWord(wordId);
+
+            //shaheen
+            offset = 0;
+            //end
             //shaheen: after the word has been spoken we need to hide the label
             mainLabel.hide();
             for(OBLabel l : labels){
@@ -835,7 +872,9 @@ public class OC_Spell extends OC_Wordcontroller
         else if(letterAudio == OCSP_LETTER_AUDIO_NAME)
             playLetterName(tx);
     }
-
+    //shaheen:added for initial letter problem fix
+    int offset = 0;
+    //end
     public void checkDragAtPoint(PointF pt)
     {
         try
@@ -866,7 +905,18 @@ public class OC_Spell extends OC_Wordcontroller
                 if(letterAudio != OCSP_LETTER_AUDIO_NONE)
                 {
                     lab.setColour(Color.RED);
-                    playLetterAudio(lab.text() );
+                    //shaheen
+//                    playLetterAudio(lab.text() );
+                    String soundToPlay = String.valueOf(normalText.charAt(letterIdx+offset));
+                    if (letterIdx==0) {
+                        for (String compoundLetter : compoundLetters)
+                            if (normalText.startsWith(compoundLetter)) {
+                                soundToPlay = compoundLetter;
+                                offset = compoundLetter.length() - 1;
+                            }
+                    }
+                    playLetterAudio(String.valueOf(soundToPlay));
+                    //end
                 }
                 nextLetter(lab);
                 return;
