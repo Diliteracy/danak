@@ -59,7 +59,7 @@ public class OC_ClozePhrase extends OC_Cloze
             componentList = Arrays.asList(parameters.get("phrases").split(";"));
             loadEvent("phrase");
         }
-    else
+        else
         {
             componentDict = loadComponent("sentence",getLocalPath("sentences.xml"));
             componentList = Arrays.asList(parameters.get("sentences").split(";"));
@@ -160,8 +160,8 @@ public class OC_ClozePhrase extends OC_Cloze
         {
             if(rw.settings.get("missing")  == null)
                 ms += (rw.text);
-        else
-            nodashes++;
+            else
+                nodashes++;
         }
         w = WidthOfText(ms,attrs,0);
         return w + nodashes * dashWidth;
@@ -205,8 +205,8 @@ public class OC_ClozePhrase extends OC_Cloze
                     rw.settings.put("width",(dashWidth));
                     offset += (dashWidth - coalesce((Float)rw.settings.get("wordwidth"),0f));
                 }
-            else
-                rw.settings.put("width",coalesce(rw.settings.get("wordwidth"),new Float(0)));
+                else
+                    rw.settings.put("width",coalesce(rw.settings.get("wordwidth"),new Float(0)));
                 idx++;
             }
         }
@@ -258,7 +258,10 @@ public class OC_ClozePhrase extends OC_Cloze
                 textBox.insertMember(rw.label,0,"");
             }
             PointF pos = new PointF(0,y);
-            pos.x = ((Float)rw.settings.get("startx") + lineStart + rw.label.width()  / 2);
+            //shaheen: needed this adjustment to make the text rtl
+//            pos.x = ((Float)rw.settings.get("startx") + lineStart + rw.label.width()  / 2);
+            pos.x = rightEdge - (((Float)rw.settings.get("startx") + lineStart + rw.label.width()  / 2));
+            //end
             rw.label.setProperty("pos",new PointF(pos.x,pos.y));
             if(coalesce((Boolean)rw.settings.get("missing"),false))
             {
@@ -273,7 +276,10 @@ public class OC_ClozePhrase extends OC_Cloze
                     dash.show();
                 }
                 pos.y += 0.35 * rw.label.height();
-                pos.x +=(dash.width()  - rw.label.width() ) / 2;
+                //shaheen: needed this adjustment to make the text rtl
+//                pos.x +=(dash.width()  - rw.label.width() ) / 2;
+                pos.x -=(dash.width()  - rw.label.width() ) / 2;
+                //end
                 dash.setProperty("pos",pos);
                 if(!phraseMode && rw.settings.get("firstword") != null  && !rw.text.equals(rw.text.toLowerCase() ) )
                 {
@@ -644,7 +650,7 @@ public class OC_ClozePhrase extends OC_Cloze
             waitForSecs(1.3f);
             nextScene();
         }
-    else
+        else
         {
             switchStatus(currentEvent());
             considerReprompt();
@@ -748,11 +754,11 @@ public class OC_ClozePhrase extends OC_Cloze
     public OBControl findTarget(PointF pt)
     {
         if(objectDict.get("bottomrect").frame().contains(pt.x,pt.y))
-        for(OBLabel l : bottomLabels)
-        {
-            if(l.frame().contains(pt.x, pt.y))
-                return l;
-        }
+            for(OBLabel l : bottomLabels)
+            {
+                if(l.frame().contains(pt.x, pt.y))
+                    return l;
+            }
         return null;
     }
 
