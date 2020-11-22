@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "properties": [],
-      "versionCode": 16,
-      "versionName": "0.16",
+      "versionCode": 50,
+      "versionName": "0.50",
       "enabled": true,
       "outputFile": "app-Instructor-release.apk"
     }
