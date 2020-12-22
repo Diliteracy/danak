@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="16">
+    <level id="1">
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ا" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ا/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺑ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺑ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﭘ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﭘ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺗ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺗ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺛ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺛ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺟ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺟ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﭼ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﭼ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺣ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺣ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺧ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺧ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺳ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺳ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺷ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺷ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺻ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺻ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﺿ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﺿ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻋ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻋ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻌ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻌ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻊ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻊ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻏ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻏ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻐ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻐ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻎ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻎ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻓ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻓ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻗ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻗ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﮐ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﮐ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﮔ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﮔ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻟ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻟ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻣ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻣ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻧ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻧ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻫ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻫ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻬ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻬ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻪ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻪ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﻳ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﻳ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_اﻳ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=اﻳ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+    </level>
+</content>
