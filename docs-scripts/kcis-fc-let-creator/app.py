@@ -7,7 +7,7 @@ import argparse
 import re
 
 
-silence_lenght = 500
+silence_lenght = 1000
 
 def create_audio_file(phonemes, target_filename, target_phonemes):
     infiles = [phonemes[f] for f in target_phonemes]
