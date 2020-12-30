@@ -88,6 +88,8 @@ This is a native Android project written in Java (Android Studio IDE) using OPEN
 
         - ### [asset-server.ps1](#asset-server.ps1)
 
+        - ### [kcis-fc-let-creator](#kcis-fc-let-creator)
+
 ---
 
 ## Folder Structure
@@ -1157,3 +1159,78 @@ This script creates a main and patch for application version code, based on the 
 
 Copy this file to the folder of assets and call it.
 It will run a http server on port 8000 to server assets
+
+## kcis-fc-let-creator
+
+Use this to create fc_let files from phonemes.
+
+Usage:
+
+```
+$ python app.py --makewords # for make words.txt from wordcomponents.xml
+
+$ python app.py # for make audio and etpa files 
+```
+
+after using `--makewords`, make sure all words in `words.txt` are correct. The correct pattern is (for word بام for example): fc_بام -  - 
+now you must add two type of phonemes string in above pattern. the result for word بام is: fc_بام - b A m - ب آ م
+The script makes audio and etpa files from the middle phonemes string. Each character of the middle phonemes string maps to an audio file in `phonemes` directory.
+The persian phonemes string will used only in etpa files.
+
+A -> آ.عا like آب.عابر
+
+a -> اَ.عَ like اَسب.عَروسک
+
+b -> ب like بام
+
+C -> چ like چتر
+
+d -> د like دام
+
+e -> اِ.عِ like اِسم.عِید
+
+f -> ف like فیل
+
+G -> ق.غ like قارچ.غار
+
+g -> گ like گربه
+
+h -> ه.ح like حرف.هدیه
+
+I -> ای.عی like عیسی.ایمیل
+
+j -> ج like جوجه
+
+K -> خ like خرید
+
+k -> ک like کفش
+
+L -> ل like لباس
+
+m -> م like مادر
+
+n -> ن like نان
+
+o -> اُ.عُ like اُردک.عُصیان
+
+p -> پ like پدر
+
+r -> ر like راه
+
+S -> ش like شیشه
+
+s -> س.ص.ث like سبز.صبر.ثانیه
+
+t -> ت.ط like توت.طاق
+
+u -> او.عو.و like بازو.عود
+
+v -> و like واحد
+
+X -> خوا like خواهر
+
+y -> ی like یاسوج
+
+Z -> ژ like ژله
+
+z -> ز.ظ.ض.ذ like زانو.ذلیل.ضبط.ظاهر
