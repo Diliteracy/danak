@@ -1,0 +1,1182 @@
+fc_آب - A b - آ ب
+fc_آب_میوه - A b m I v e - آ ب م ای و اِ
+fc_آب‌پاش - A b p A S - آ ب پ آ ش
+fc_آبگیر - A b g I r - آ ب گ ای ر
+fc_آبی - A b I - آ ب ای
+fc_آتش - A t a S - آ ت اَ ش
+fc_آتش‌نشان - A t a S n e S A n - آ ت اَ ش ن اِ ش آ ن
+fc_آجر - A j o r - آ ج اُ ر
+fc_آجیل - A j I L - آ ج ای ل
+fc_آچار - A C A r - آ چ آ ر
+fc_آرد - A r d - آ ر د
+fc_آرزو - A r e z u - آ ر اِ ز او
+fc_آرنج - A r e n j - آ ر اِ ن ج
+fc_آزاد - A z A d - آ ز آ د
+fc_آزادی - A z A d I - آ ز آ د ای
+fc_آژیر - A Z I r - آ ژ ای ر
+fc_آستین - A s t I n - آ س ت ای ن
+fc_آسمان - A s m A n - آ س م آ ن
+fc_آسِمان - A s e m A n - آ س اِ م آ ن
+fc_آش - A S - آ ش
+fc_آشپزخانه - A S p a z K A n e - آ ش پ اَ ز خ آ ن اِ
+fc_آشپزی - A S p a z I - آ ش پ اَ ز ای
+fc_آشنایی - A S n A y I - آ ش ن آ ی ای
+fc_آشِنایی - A S e n A y I - آ ش اِ ن آ ی ای
+fc_آشیانه - A S I y A n e - آ ش ای ی آ ن اِ
+fc_آغاز - A G A z - آ غ آ ز
+fc_آغوش - A G u S - آ غ او ش
+fc_آفتاب - A f t A b - آ ف ت آ ب
+fc_آفتاب‌گردان - A f t A b g a r d A n - آ ف ت آ ب گ اَ ر د آ ن
+fc_آلبالو - A L b A L u - آ ل ب آ ل او
+fc_آلونک - A L u n a k - آ ل او ن اَ ک
+fc_آمد - A m a d - آ م اَ د
+fc_آموزگار - A m u z e g A r - آ م او ز اِ گ آ ر
+fc_آن - A n - آ ن
+fc_آناناس - A n A n A s - آ ن آ ن آ س
+fc_آن‌ها - A n h A - آ ن ه آ
+fc_آواز - A v A z - آ و آ ز
+fc_آورد - A v a r d - آ و اَ ر د
+fc_آویزان_کردن - A v I z A n k a r d a n - آ و ای ز آ ن ک اَ ر د اَ ن
+fc_آهو - A h u - آ ه او
+fc_آینه - A y e n e - آ ی اِ ن اِ
+fc_اَبر - A b r - اَ ب ر
+fc_اَبرو - A b r u - اَ ب ر او
+fc_ابری - A b r I - اَ ب ر ای
+fc_اُتاق - o t A G - اُ ت آ ق
+fc_اُتو - o t u - اُ ت او
+fc_اجاق - o j A G - اُ ج آ ق
+fc_اداره - e d A r e - اِ د آ ر اِ
+fc_ارتش - a r t e S - اَ ر ت اِ ش
+fc_اُردک - o r d a k - اُ ر د اَ ک
+fc_ارزان - a r z A n - اَ ر ز آ ن
+fc_از - a z - اَ ز
+fc_اِزدواج - e z d e v A j - اِ ز د اِ و آ ج
+fc_اِژدها - e Z d e h A - اِ ژ د اِ ه آ
+fc_اَثاث - a s A s - اَ ث آ ث
+fc_اَساس - a s A s - اَ س آ س
+fc_اَسب - a s b - اَ س ب
+fc_اَسب_آبی - a s b e A b I - اَ س ب اِ آ ب ای
+fc_اسباب‌بازی - a s b A b b A z I - اَ س ب آ ب ب آ ز ای
+fc_است - a s t - اَ س ت
+fc_اَست - a s t - اَ س ت
+fc_استخوان - o s t o X n - اُ س ت اُ خوا ن
+fc_اِستکان - e s t e k A n - اِ س ت اِ ک آ ن
+fc_اِسم - e s m - اِ س م
+fc_اشاره - e S A r e - اِ ش آ ر اِ
+fc_اَشک - a S k - اَ ش ک
+fc_اِضافه - e z A f e - اِ ض آ ف اِ
+fc_افتاد - o f t A d - اُ ف ت آ د
+fc_اَفزار - a f z A r - اَ ف ز آ ر
+fc_اقاقیا - a G A G I y A - اَ ق آ ق ای ی آ
+fc_اگر - a g a r - اَ گ اَ ر
+fc_اُلاغ - o L A G - اُ ل آ غ
+fc_اما - a m m A - اَ م م آ
+fc_اِمضا - e m z A - اِ م ض آ
+fc_اُملت - o m L e t - اُ م ل اِ ت
+fc_اَنار - a n A r - اَ ن آ ر
+fc_اَنبار - a n b A r - اَ ن ب آ ر
+fc_اَنبه - a n b e - اَ ن ب اِ
+fc_انداخت - a n d A K t - اَ ن د آ خ ت
+fc_اندازه - a n d A z e - اَ ن د آ ز اِ
+fc_اندام - a n d A m - اَ ن د آ م
+fc_اِنرژی - e n e r Z I - اِ ن اِ ر ژ ای
+fc_انگشت - a n g o S t - اَ ن گ اُ ش ت
+fc_انگشتان - a n g o S t A n - اَ ن گ اُ ش ت آ ن
+fc_اَنگور - a n g u r - اَ ن گ او ر
+fc_او - u - او
+fc_ایران - I r A n - ای ر آ ن
+fc_ایستادن - I s t A d a n - ای س ت آ د اَ ن
+fc_ایستگاه - I s t g A h - ای س ت گ آ ه
+fc_ایشان - I S A n - ای ش آ ن
+fc_این - I n - ای ن
+fc_این‌ها - I n h A - ای ن ه آ
+fc_اِیوان - e y v A n - اِ ی و آ ن
+fc_با - b A - ب آ
+fc_بابا - b A b A - ب آ ب آ
+fc_باد - b A d - ب آ د
+fc_بادام‌زمینی - b A d A m z a m I n I - ب آ د آ م ز اَ م ای ن ای
+fc_بادبادک - b A d b A d a k - ب آ د ب آ د اَ ک
+fc_بادبان - b A d b A n - ب آ د ب آ ن
+fc_بادبزن - b A d b e z A n - ب آ د ب اِ ز اَ ن
+fc_بادکنک - b A d k o n a k - ب آ د ک اُ ن اَ ک
+fc_بادمجان - b A d e m j A n - ب آ د اِ م ج آ ن
+fc_بار - b A r - ب آ ر
+fc_باران - b A r A n - ب آ ر آ ن
+fc_بارانی - b A r A n I - ب آ ر آ ن ای
+fc_باریک - b A r I k - ب آ ر ای ک
+fc_باز - b A z - ب آ ز
+fc_بازار - b A z A r - ب آ ز آ ر
+fc_بازو - b A z u - ب آ ز او
+fc_بازی - b A z I - ب آ ز ای
+fc_باغچه - b A G C e - ب آ غ چ اِ
+fc_باغ‌وحش - b A G e v a h S - ب آ غ اِ و اَ ح ش
+fc_بافته_شده - y A f t e S o d e - ی آ ف ت اِ ش اُ د اِ
+fc_بال - b A L - ب آ ل
+fc_بالا - b A L A - ب آ ل آ
+fc_بالاکشیدن - b A L A k e S I d a n - ب آ ل آ ک اِ ش ای د اَ ن
+fc_بالش - b A L e S - ب آ ل اِ ش
+fc_بام - b A m - ب آ م
+fc_باید - b A y a d - ب آ ی اَ د
+fc_ببر - b a b r - ب اَ ب ر
+fc_بچه - b a C e - ب اَ چ اِ
+fc_بحث - b a h s - ب اَ ح ث
+fc_بَد - b a d - ب اَ د
+fc_بدن - b a d a n - ب اَ د اَ ن
+fc_بَر - b a r - ب اَ ر
+fc_برادر - b a r A d a r - ب اَ ر آ د اَ ر
+fc_برای - b a r A y e - ب اَ ر آ ی اِ
+fc_برچسب - b a r C a s b - ب اَ ر چ اَ س ب
+fc_بُرد - b o r d - ب اُ ر د
+fc_برداشت - b a r d A S t - ب اَ ر د آ ش ت
+fc_برف - b a r f - ب اَ ر ف
+fc_برق - b a r G - ب اَ ر ق
+fc_برگ - b a r g - ب اَ ر گ
+fc_برنج - b e r e n j - ب اِ ر اِ ن ج
+fc_بَرنده - b a r a n d e - ب اَ ر اَ ن د اِ
+fc_بُرنده - b o r a n d e - ب اُ ر اَ ن د اِ
+fc_بز - b o z - ب اُ ز
+fc_بست - b a s t - ب اَ س ت
+fc_بَستر - b a s t a r - ب اَ س ت اَ ر
+fc_بِستر - b e s t a r - ب اِ س ت اَ ر
+fc_بستنی - b a s t a n I - ب اَ س ت اَ ن ای
+fc_بسته - b a s t e - ب اَ س ت اِ
+fc_بشقاب - b o S G A b - ب اُ ش ق آ ب
+fc_بغل - b a G a L - ب اَ غ اَ ل
+fc_بلال - b a L a L - ب اَ ل آ ل
+fc_بلبل - b o L b o L - ب اُ ل ب اُ ل
+fc_بَلَم - b a L a m - ب اَ ل اَ م
+fc_بلوز - b o L u z - ب اُ ل او ز
+fc_بَم - b a m - ب اَ م
+fc_بند - b a n d - ب اَ ن د
+fc_بندآمدن - b a n d A m a d a n - ب اَ ن د آ م اَ د اَ ن
+fc_بنفش - b a n a f S - ب اَ ن اَ ف ش
+fc_بو - b u - ب او
+fc_بود - b u d - ب او د
+fc_بوزینه - b u z I n e - ب او ز ای ن اِ
+fc_بوسه - b u s e - ب او س اِ
+fc_بوسیدن - b u s I d a n - ب او س ای د اَ ن
+fc_بوفالو - b u f A L o - ب او ف آ ل اُ
+fc_بوق - b u G - ب او ق
+fc_بوقلمون - b u G a L a m u n - ب او ق اَ ل اَ م او ن
+fc_بوییدن - b u I d a n - ب او ای د اَ ن
+fc_به - b e - ب اِ
+fc_بهار - b a h a r - ب اَ ه آ ر
+fc_بی - b I - ب ای
+fc_بیابان - b I y A b A n - ب ای ی آ ب آ ن
+fc_بید - b I d - ب ای د
+fc_بیست - b I s t - ب ای س ت
+fc_بیشه - b I S e - ب ای ش اِ
+fc_بیل - b I L - ب ای ل
+fc_بیمار - b I m A r - ب ای م آ ر
+fc_بی‌نظم - b I n a z m - ب ای ن اَ ظ م
+fc_بینی - b I n I - ب ای ن ای
+fc_پا - p A - پ آ
+fc_پادری - p A d a r I - پ آ د اَ ر ای
+fc_پادشاه - p A d e S A h - پ آ د اِ ش آ ه
+fc_پارچ - p A r C - پ آ ر چ
+fc_پارچه - p A r C e - پ آ ر چ اِ
+fc_پارو - p A r u - پ آ ر او
+fc_پاره - p A r e - پ آ ر اِ
+fc_پاسخ - p A s o K - پ آ س اُ خ
+fc_پاشنه - p A S n e - پ آ ش ن اِ
+fc_پاک - p A k - پ آ ک
+fc_پاکت_نامه - p A k a t e n A m e - پ آ ک اَ ت اِ ن آ م اِ
+fc_پاک‌کن - p A k k o n - پ آ ک ک اُ ن
+fc_پالتو - p A L t o - پ آ ل ت اُ
+fc_پانزده - p A n z d a h - پ آ ن ز د اَ ه
+fc_پایین - p A I n - پ آ ای ن
+fc_پتو - p A t u - پ اَ ت او
+fc_پخت - p o K t - پ اُ خ ت
+fc_پدر - p e d a r - پ اِ د اَ ر
+fc_پر - p a r - پ اَ ر
+fc_پَر - p a r - پ اَ ر
+fc_پُر - p o r - پ اُ ر
+fc_پرتقال - p o r t e G A L - پ اُ ر ت اِ ق آ ل
+fc_پرچم - p a r C a m - پ اَ ر چ اَ م
+fc_پرچین - p a r C I n - پ اَ ر چ ای ن
+fc_پرحرف - p o r h a r f - پ اُ ر ح اَ ر ف
+fc_پرده - p a r d e - پ اَ ر د اِ
+fc_پرستار - p a r a s t A r - پ اَ ر اَ س ت آ ر
+fc_پرستو - p a r a s t u - پ اَ ر اَ س ت او
+fc_پرسش - p o r s e S - پ اُ ر س اِ ش
+fc_پرش - p a r e S - پ اَ ر اِ ش
+fc_پَرش - p a r e S - پ اَ ر اِ ش
+fc_پرنده - p a r a n d e - پ اَ ر اَ ن د اِ
+fc_پُرنور - p o r n u r - پ اُ ر ن او ر
+fc_پرواز - p a r v A z - پ اَ ر و آ ز
+fc_پروانه - p a r v A n e - پ اَ ر و آ ن اِ
+fc_پرید - p a r I d - پ اَ ر ای د
+fc_پری‌دریایی - p a r I d a r y A y I - پ اَ ر ای د اَ ر ی آ ی ای
+fc_پری‌ِدریایی - p a r I y d a r y a y I - پ اَ ر ای ی د اَ ر ی آ ی ای
+fc_پریدن - p a r I d a n - پ اَ ر ای د اَ ن
+fc_پزشک - p e z e S k - پ اِ ز اِ ش ک
+fc_پژمرده - p a Z m o r d e - پ اَ ژ م اُ ر د اِ
+fc_پس - p a s - پ اَ س
+fc_پسته - p e s t e - پ اِ س ت اِ
+fc_پسر - p e s a r - پ اِ س اَ ر
+fc_پشت - p o S t - پ اُ ش ت
+fc_پشتی - p o S t I - پ اُ ش ت ای
+fc_پشم - p a S m - پ اَ ش م
+fc_پشه - p a S e - پ اَ ش اِ
+fc_پُل - p o L - پ اُ ل
+fc_پلنگ - p a L a n g - پ اَ ل اَ ن گ
+fc_پنبه - p a n b e - پ اَ ن ب اِ
+fc_پنج - p a n j - پ اَ ن ج
+fc_پنجاه - p a n j A h - پ اَ ن ج آ ه
+fc_پنجره - p a n j a r e - پ اَ ن ج اَ ر اِ
+fc_پنجه - p a n j e - پ اَ ن ج اِ
+fc_پنهان - p e n h A n - پ اِ ن ه آ ن
+fc_پنهان_شدن - p e n h A n S o d a n - پ اِ ن ه آ ن ش اُ د اَ ن
+fc_پنیر - p a n I r - پ اَ ن ای ر
+fc_پوزخند - p u z K a n d - پ او ز خ اَ ن د
+fc_پوزه - p u z e - پ او ز اِ
+fc_پوست - p u s t - پ او س ت
+fc_پوشال - p u S A L - پ او ش آ ل
+fc_پوشش - p u S e S - پ او ش اِ ش
+fc_پول - p u L - پ او ل
+fc_پیاده‌روی - p I y A d e r a v I - پ ای ی آ د اِ ر اَ و ای
+fc_پیاز - p I y a z - پ ای ی آ ز
+fc_پیچ - p I C - پ ای چ
+fc_پیدا - p e y d A - پ اِ ی د آ
+fc_پیر - p I r - پ ای ر
+fc_پیرزن - p I r e z a n - پ ای ر اِ ز اَ ن
+fc_پیش - p I S - پ ای ش
+fc_تا - t A - ت آ
+fc_تاب - t A b - ت آ ب
+fc_تابستان - t A b e s t A n - ت آ ب اِ س ت آ ن
+fc_تابلو - t A b L o - ت آ ب ل اُ
+fc_تار - t A r - ت آ ر
+fc_تاریک - t A r I k I - ت آ ر ای ک ای
+fc_تاس - t A s - ت آ س
+fc_تاکسی - t A k s I - ت آ ک س ای
+fc_تَب - t a b - ت اَ ب
+fc_تبر - t a b a r - ت اَ ب اَ ر
+fc_تپه - t a p e - ت اَ پ اِ
+fc_تخت - t a K t - ت اَ خ ت
+fc_تخت‌خواب - t a K t e X b - ت اَ خ ت اِ خوا ب
+fc_تخته - t a K t e - ت اَ خ ت اِ
+fc_تخته_سیاه - t a K t e s I y A h - ت اَ خ ت اِ س ای ی آ ه
+fc_تخته‌سنگ - t a K t e s a n g - ت اَ خ ت اِ س اَ ن گ
+fc_تخم‌مرغ - t o K m e m o r G - ت اُ خ م اِ م اُ ر غ
+fc_تَر - t a r - ت اَ ر
+fc_تراش - t a r A S - ت اَ ر آ ش
+fc_ترب - t o r o b - ت اُ ر اُ ب
+fc_تربچه - t o r o b C e - ت اُ ر اُ ب چ اِ
+fc_ترس - t a r s - ت اَ ر س
+fc_ترسو - t a r s u - ت اَ ر س او
+fc_ترشی - t o r S I - ت اُ ر ش ای
+fc_ترک - t a r a k - ت اَ ر اَ ک
+fc_تسبیح - t a s b I h - ت اَ س ب ای ح
+fc_تشک - t o S a k - ت اُ ش اَ ک
+fc_تصادف - t a s A d o f - ت اَ س آ د اُ ف
+fc_تصویر - t a s v I r - ت اَ س و ای ر
+fc_تعقیب - t a G I b - ت اَ‌ ق ای ب
+fc_تکان - t e k A n - ت اِ ک آ ن
+fc_تلفن_همراه - t e L e f o n e h a m r A h - ت اِ ل اِ ف اُ ن اِ ه اَ م ر آ ه
+fc_تلویزیون - t e L e v I z I y o n - ت اِ ل اِ و ای ز ای ی اُ ن
+fc_تمبر - t a m b r - ت اَ م ب ر
+fc_تمساح - t e m s A h - ت اِ م س آ ح
+fc_تمیز - t a m I z - ت اَ م ای ز
+fc_تَن - t a n - ت اَ ن
+fc_تنبل - t a n b a L - ت اَ ن ب اَ ل
+fc_تنور - t a n u r - ت اَ ن او ر
+fc_تنها - t a n h a - ت اَ ن ه آ
+fc_تو - t u - ت او
+fc_تو_داخل - t u - ت او
+fc_توپ - t u p - ت او پ
+fc_توت - t u t - ت او ت
+fc_توت_فرنگی - t u t f a r a n g I - ت او ت ف اَ ر اَ ن گ ای
+fc_تور - t u r - ت او ر
+fc_توری - t u r I - ت او ر ای
+fc_توفان - t u f A n - ت او ف آ ن
+fc_تیر - t I r - ت ای ر
+fc_تیرکمان - t I r k a m A n - ت ای ر ک اَ م آ ن
+fc_تیز - t I z - ت ای ز
+fc_تیشه - t I S e - ت ای ش اِ
+fc_تیغ - t I G - ت ای غ
+fc_تیک - t I k - ت ای ک
+fc_تیله - t I L e - ت ای ل اِ
+fc_تیم - t I m - ت ای م
+fc_ثابت - s A b e t - ث آ ب اِ ت
+fc_ثانیه - s A n I y e - ث آ ن ای ی اِ
+fc_ثبت - s a b t - ث اَ ب ت
+fc_ثروت - s e r v a t - ث اِ ر و اَ ت
+fc_ثروت‌مند - s e r v a t m a n d - ث اِ ر و اَ ت م اَ ن د
+fc_جارو - j A r u - ج آ ر او
+fc_جاری - j A r I - ج آ ر ای
+fc_جانور - j A n e v a r - ج آ ن اِ و اَ ر
+fc_جانوران - j A n e v a r A n - ج آ ن اِ و اَ ر آ ن
+fc_جانوران_وحشی - j A n e v a r A n e v a h S I - ج آ ن اِ و اَ ر آ ن اِ و اَ ح ش ای
+fc_جایزه - j A y e z e - ج آ ی اِ ز اِ
+fc_جدول - j a d v a L - ج اَ د و اَ ل
+fc_جرعه - j o r e - ج اُ ر اِ
+fc_جریان - j a r y A n - ج اَ ر ی آ ن
+fc_جریب - j a r I b - ج اَ ر ای ب
+fc_جعبه - j a b e - ج اَ ب اِ
+fc_جغد - j o G d - ج اُ غ د
+fc_جمع - j a m - ج اَ م
+fc_جمله - j o m L e - ج اُ م ل اِ
+fc_جنگ - j a n g - ج اَ ن گ
+fc_جنگ‌جو - j a n g j u - ج اَ ن گ ج او
+fc_جنگل - j a n g a L - ج اَ ن گ اَ ل
+fc_جو - j o - ج اُ
+fc_جَو - j a v - ج اَ و
+fc_جوجه - j u j e - ج او ج اِ
+fc_جوراب - j u r A b - ج او ر آ ب
+fc_جوهر - j o h a r - ج اُ ه اَ ر
+fc_جوی - j o y - ج اُ ی
+fc_جویدن - j a v I d a n - ج اَ و ای د اَ ن
+fc_جهان - j a h A n - ج اَ ه آ ن
+fc_جیب - j I b - ج ای ب
+fc_چادر - C A d o r - چ آ د اُ ر
+fc_چادر_مسافرتی - C A d o r e m o s A f e r a t I - چ آ د اُ ر اِ م اُ س آ ف اِ ر اَ ت ای
+fc_چاق - C A G - چ آ ق
+fc_چاقو - C A G u - چ آ ق او
+fc_چاله - C A L e - چ آ ل اِ
+fc_چانه - C A n e - چ ا ن اِ
+fc_چاه - C A h - چ آ ه
+fc_چای - C A y - چ آ ی
+fc_چپ - C a p - چ اَ پ
+fc_چتر - C a t r - چ اَ ت ر
+fc_چراغ - C e r A G - چ اِ ر آ غ
+fc_چراغ‌قوه - C e r A G G o v v e - چ اِ ر آ غ ق اُ و و اِ
+fc_چراگاه - C e r A g A h - چ اِ ر آ گ آ ه
+fc_چِرت - C e r t - چ اِ ر ت
+fc_چُرت - C o r t - چ اُ ر ت
+fc_چرخ - C a r K - چ اَ ر خ
+fc_چرخ‌خیاطی - C a r K K a y y A t I - چ اَ ر خ خ اَ ی ی آ ط ای
+fc_چسب - C a s b - چ اَ س ب
+fc_چشم - C a S m - چ اَ ش م
+fc_چشمه - C e S m e - چ اِ ش م اِ
+fc_چشید - C e S I d - چ اِ ش ای د
+fc_چشیدن - C e S I d a n - چ اِ ش ای د اَ ن
+fc_چک‌چک - C e k C e k - چ اِ ک چ اِ ک
+fc_چکش - C a k o S - چ اَ ک اُ ش
+fc_چکمه - C a k m e - چ اَ ک م اِ
+fc_چکه - C e k e - چ اِ ک ه
+fc_چلچله - C e L C e L e - چ اِ ل چ اِ ل اِ
+fc_چماق - C o m A G - چ اُ م آ ق
+fc_چمدان - C a m e d A n - چ اَ م اِ د آ ن
+fc_چمن - C a m a n - چ اَ م اَ ن
+fc_چند - C a n d - چ اَ ن د
+fc_چنگال - C a n g A L - چ اَ ن گ آ ل
+fc_چوب - C u b - چ او ب
+fc_چون - C o n - چ اُ ن
+fc_چه - C e - چ اِ
+fc_چهار - C a h A r - چ اَ ه آ ر
+fc_چهارپایه - C a h A r p A y e - چ اَ ه آ ر پ آ ی اِ
+fc_چهارده - C a h A r d a h - چ اَ ه آ ر د اَ ه
+fc_چهارگوش - C a h A r g u S - چ اَ ه آ ر گ او ش
+fc_چهره - C e h r e - چ اِ ه ر اِ
+fc_چهل - C e h e L - چ اِ ه اِ ل
+fc_چیست - C I s t - چ ای س ت
+fc_حاشیه - h A S I y e - ح آ ش ای ی اِ
+fc_حال - h A L - ح آ ل
+fc_حرارت - h a r A r a t - ح اَ ر آ ر اَ ت
+fc_حرف - h a r f - ح اَ ر ف
+fc_حرکت - h a r e k a t - ح اَ ر اِ ک اَ ت
+fc_حساب - h e s A b - ح اِ س آ ب
+fc_حشره - h a S a r e - ح اَ ش اَ ر اِ
+fc_حصار - h e s A r - ح اِ ص آ ر
+fc_حصیر - h a s I r - ح اَ ص ای ر
+fc_حفر - h a f r - ح اَ ف ر
+fc_حفظ - h e f z - ح اِ ف ظ
+fc_حلبی - h a L a b I - ح اَ ل اَ ب ای
+fc_حلزون - h a L a z u n - ح اَ ل اَ ز او ن
+fc_حلقه - h a L G e - ح اَ ل ق اِ
+fc_حمام - h a m m A m - ح اَ م م آ م
+fc_حواصیل - h a v A s I L - ح اَ و آ ص ای ل
+fc_حوض - h o z - ح اُ ض
+fc_حوله - h o L e - ح اُ ل اِ
+fc_حیاط - h a y A t - ح اَ ی آ ط
+fc_خار - K A r - خ آ ر
+fc_خاراندن - K A r A n d a n - خ آ ر آ ن د اَ ن
+fc_خارپشت - K A r p o S t - خ آ ر پ اُ ش ت
+fc_خارش - K A r e S - خ آ ر اِ ش
+fc_خاک - K A k - خ آ ک
+fc_خالص - K A L e s - خ آ ل اِ ص
+fc_خاله - K A L e - خ آ ل اِ
+fc_خام - K A m - خ آ م
+fc_خامه - K A m e - خ آ م اِ
+fc_خانواده - K A n e v A d e - خ ا ن اِ و آ د اِ
+fc_خانه - K A n e - خ آ ن اِ
+fc_خداحافظ - K o d A h A f e z - خ اُ د آ ح آ ف اِ ظ
+fc_خر - K a r - خ اَ ر
+fc_خراش - K a r A S - خ اَ ر آ ش
+fc_خرچنگ - K a r C a n g - خ اَ ر چ اَ ن گ
+fc_خرس - K e r s - خ اِ ر س
+fc_خرس_عروسکی - K e r s e a r u s a k I - خ اِ ر س اِ اَ ر او س اَ ک ای
+fc_خرطوم - K o r t u m - خ اُ ر ط او م
+fc_خرگوش - K a r g u S - خ اَ ر گ او ش
+fc_خُرما - K o r m A - خ اُ ر م آ
+fc_خروج - K o r u j - خ اُ ر او ج
+fc_خروس - K o r u s - خ اُ ر او س
+fc_خرید - K a r I d - خ اَ ر ای د
+fc_خستگی - K a s t e g I - خ اَ س ت اِ گ ای
+fc_خسته - K a s t e - خ اَ س ت اِ
+fc_خشم - K a S m - خ اَ ش م
+fc_خشمگین - K a S m g I n - خ اَ ش م گ ای ن
+fc_خشنود - K o S n u d - خ اُ ش ن او د
+fc_خط - K a t - خ اَ ط
+fc_خط‌کش - K a t k e S - خ اَ ط ک اِ ش
+fc_خفاش - K o f f A S - خ اُ ف ف آ ش
+fc_خم - K a m - خ اَ م
+fc_خَم - K a m - خ اَ م
+fc_خمیردندان - K a m I r d a n d A n - خ اَ م ای ر د اَ ن د آ ن
+fc_خنجر - K a n j a r - خ اَ ن ج اَ ر
+fc_خندان - K a n d A n - خ اَ ن د آ ن
+fc_خنده - K a n d e - خ اَ ن د اِ
+fc_خندید - K a n d I d - خ اَ ن د ای د
+fc_خنک - K o n a k - خ اُ ن اَ ک
+fc_خواب - X b - خوا ب
+fc_خواست - X s t - خوا س ت
+fc_خواستن - X s t a n - خوا س ت اَ ن
+fc_خوانا - X n A - خوا ن آ
+fc_خواند - X n d - خوا ن د
+fc_خواندن - X n d a n - خوا ن د اَ ن
+fc_خواننده - X n a n d e - خوا ن اَ ن د اِ
+fc_خواهر - X h a r - خوا ه اَ ر
+fc_خواهش - X h e S - خوا ه اِ ش
+fc_خوب - K u b - خ او ب
+fc_خود - K o d - خ اُ د
+fc_خودکار - K o d k A r - خ اُ د ک آ ر
+fc_خوراکی - K o r A k I - خ اُ ر آ ک ای
+fc_خورد - K o r d - خ اُ ر د
+fc_خورش - K o r e S - خ اُ ر اِ ش
+fc_خورشید - K o r S I d - خ اُ ر ش ای د
+fc_خوش‌حال - K o S h A L - خ اُ ش ح آ ل
+fc_خوشه - K u S e - خ او ش اِ
+fc_خون - K u n - خ او ن
+fc_خویش - K I S - خ ای ش
+fc_خیابان - K I y A b A n - خ ای ی آ ب آ ن
+fc_خیار - K I y A r - خ ای ی آ ر
+fc_خیاط - K a y y A t - خ اَ ی ی آ ط
+fc_خیاطی - K a y y A t I - خ اَ ی ی آ ط ای
+fc_خیال - K I y A L - خ ای ی آ ل
+fc_خیس - K I s - خ ای س
+fc_داد - d A d - د آ د
+fc_دارکوب - d A r K u b - د آ ر ک او ب
+fc_دارو - d A r u - د آ ر او
+fc_داس - d A s - د آ س
+fc_داستان - d A s t A n - د آ س ت آ ن
+fc_داغ - d A G - د آ غ
+fc_دام - d A m - د آ م
+fc_دامن - d A m a n - د آ م اَ ن
+fc_دانه - d A n e - د آ ن اِ
+fc_دایره - d A y e r e - د آ ی اِ ر اِ
+fc_دایناسور - d A y n A s o r - د آ ی ن آ س اُ ر
+fc_دایی - d A y I - د آ ی ای
+fc_دختر - d o K t a r - د اُ خ ت اَ ر
+fc_دَر - d a r - د اَ ر
+fc_درازا - d e r A z A - د اِ ر آ ز آ
+fc_درخت - d e r a K t - د اِ ر اَ خ ت
+fc_درخت_موز - d e r a K t e m o z - د اِ ر اَ خ ت اِ م اُ ز
+fc_درختان - d e r a K t A n - د اِ ر اَ خ ت آ ن
+fc_درد - d a r d - د اَ ر د
+fc_درس - d a r s - د اَ ر س
+fc_دروازه - d a r v A z e - د اَ ر و آ ز اِ
+fc_دروغ - d o r u G - د اُ ر او غ
+fc_دره - d a r e - د اَ ر اِ
+fc_دریا - d a r y A - د اَ ر ی آ
+fc_دریاچه - d a r y a C e - د اَ ر ی ا چ اِ
+fc_دزدی - d o z d I - د اُ ز د ای
+fc_دژ - d e Z - د اِ ژ
+fc_دست - d a s t - د اَ س ت
+fc_دست‌بند - d a s t b a n d - د اَ س ت ب اَ ن د
+fc_دست‌کش - d a s t k e S - د اَ س ت ک اِ ش
+fc_دشت - d a S t - د اَ ش ت
+fc_دعوا - d a v A - د اَ و آ
+fc_دعواکردن - d a v a k a r d a n - د اَ و آ ک اَ ر د اَ ن
+fc_دعوت - d a v a t - د اَ و اَ ت
+fc_دعوت_کردن - d a v a t k a r d a n - د اَ و اَ ت ک اَ ر د اَ ن
+fc_دف - d a f - د اَ ف
+fc_دفتر - d a f t a r - د اَ ف ت اَ ر
+fc_دکمه - d o k m e - د اُ ک م اِ
+fc_دکه - d a k k e - د اَ ک ک اِ
+fc_دلفین - d o L f I n - د اُ ل ف ای ن
+fc_دُم - d o m - د اُ م
+fc_دماسنج - d a m A s a n j - د اَ م آ س اَ ن ج
+fc_دمپایی - d a m p A y I - د اَ م پ آ ی ای
+fc_دنبال - d o n b A L - د اُ ن ب آ ل
+fc_دندان - d a n d A n - د اَ ن د آ ن
+fc_دنده - d a n d e - د اَ ن د اِ
+fc_دنیا - d o n y A - د اُ ن ی آ
+fc_دو - d o - د اُ
+fc_دوازده - d a v A z d a h - د اَ و آ ز د اَ ه
+fc_دوچرخه - d o C a r K e - د اُ چ اَ ر خ اِ
+fc_دوخت - d u K t - د او خ ت
+fc_دود - d u d - د او د
+fc_دودکش - d u d k e S - د او د ک اِ ش
+fc_دور - d u r - د او ر
+fc_دوست - d u s t - د او س ت
+fc_دوستان - d u s t A n - د او س ت آ ن
+fc_دوغ - d u G - د او غ
+fc_دونده - d a v a n d e - د اَ و اَ ن د اِ
+fc_دوید - d a v I d - د اَ و ای د
+fc_دویدن - d a v I d a n - د اَ و ای د اَ ن
+fc_دِه - d e h - د اِ ه
+fc_دهان - d a h A n - د اَ ه آ ن
+fc_دهد - d a h a d - د اَ ه اَ د
+fc_دهکده - d e h k a d e - د اِ ه ک اَ د اِ
+fc_دید - d I d - د ای د
+fc_دیدار - d I d A r - د ای د آ ر
+fc_دیر - d I r - د ای ر
+fc_دیگ - d I g - د ای گ
+fc_دیو - d I v - د ای و
+fc_دیوار - d I v A r - د ای و آ ر
+fc_دیوانه - d I v A n e - د ای و آ ن اِ
+fc_ذخیره - z a K I r e - ذ اَ خ ای ر اِ
+fc_ذرت - z o r a t - ذ اُ ر اَ ت
+fc_ذره - z a r r e - ذ اَ ر ر اِ
+fc_ذره‌بین - z a r r e b I n - ذ اَ ر ر اِ ب ای ن
+fc_ذوزنقه - z u z a n a G e - ذ او ز اَ ن اَ ق اِ
+fc_را - r A - ر آ
+fc_رادیو - r A d I y o - ر آ د ای ی اُ
+fc_راز - r A z - ر آ ز
+fc_راست - r A s t - ر آ س ت
+fc_راضی - r A z I - ر آ ض ای
+fc_رام - r A m - ر آ م
+fc_راننده - r A n a n d e - ر آ ن اَ ن د اِ
+fc_راه - r A h - ر آ ه
+fc_رخت - r a K t - ر اَ خ ت
+fc_ردپا - r a d e p A - ر اَ د اِ پ آ
+fc_رَدکردن - r a d k a r d a n - ر اَ د ک اَ ر د اَ ن
+fc_رژه - r e Z e - ر اِ ژ اِ
+fc_رسید - r e s I d - ر اِ س ای د
+fc_رشد - r o S d - ر اُ ش د
+fc_رشد_کردن - r o S d k a r d a n - ر اُ ش د ک اَ ر د اَ ن
+fc_رفت - r a f t - ر اَ ف ت
+fc_رقص - r a G s - ر اَ ق ص
+fc_رمز - r a m z - ر اَ م ز
+fc_رنگ - r a n g - ر اَ ن گ
+fc_رنگین‌کمان - r a n g I n k a m A n - ر اَ ن گ ای ن ک اَ م آ ن
+fc_رو - r u - ر او
+fc_روبالشی - r u b A L e S I - ر او ب آ ل اِ ش ای
+fc_روباه - r u b A h - ر او ب آ ه
+fc_رود - r u d - ر او د
+fc_رودخانه - r u d K a n e - ر او د خ آ ن اِ
+fc_روز - r u z - ر او ز
+fc_روزنامه - r u z n A m e - ر او ز ن آ م اِ
+fc_روستا - r u s t A - ر او س ت آ
+fc_روسری - r u s a r I - ر او س اَ ر ای
+fc_روشن - r o S a n - ر اُ ش اَ ن
+fc_روشن_کردن - r o S a n k a r d a n - ر اُ ش اَ ن ک اَ ر د اَ ن
+fc_روغن - r o G a n - ر اُ غ اَ ن
+fc_رهبر - r a h b a r - ر اَ ه ب اَ ر
+fc_ریختن - r I K t a n - ر ای خ ت اَ ن
+fc_ریز - r I z - ر ای ز
+fc_ریسمان - r I s m A n - ر ای س م آ ن
+fc_ریش - r I S - ر ای ش
+fc_ریش‌تراش - r I S t a r A S - ر ای ش ت اَ ر آ ش
+fc_ریشه - r I S e - ر ای ش اِ
+fc_زار - r A z - ر آ ز
+fc_زانو - z A n u - ز آ ن او
+fc_زبان - z a b A n - ز اَ ب آ ن
+fc_زخم - z a K m - ز اَ خ م
+fc_زد - z a d - ز اَ د
+fc_زرافه - z a r A f e - ز اَ ر آ ف اِ
+fc_زرد - z a r d - ز اَ ر د
+fc_زشت - z e S t - ز اِ ش ت
+fc_زغال - z o G A L - ز اُ غ آ ل
+fc_زمستان - z e m e s t A n - ز اِ م اِ س ت آ ن
+fc_زن - z a n - ز اَ ن
+fc_زنبور - z a n b u r - ز اَ ن ب او ر
+fc_زنبورقرمز - z a n b u r e G e r m e z - ز اَ ن ب او ر اِ ق اِ ر م اِ ز
+fc_زنجره - z a n j e r e - ز اَ ن ج اِ ر اِ
+fc_زندگی - z e n d e g I - ز اِ ن د اِ گ ای
+fc_زنده - z e n d e - ز اِ ن د اِ
+fc_زنگ - z a n g - ز اَ ن گ
+fc_زود - z u d - ز او د
+fc_زور - z u r - ز او ر
+fc_زوزه - z u z e - ز او ز اِ
+fc_زیبا - z I b A - ز ای ب آ
+fc_زیپ - z I p - ز ای پ
+fc_زیر - z I r - ز ای ر
+fc_زیرانداز - z I r a n d A z - ز ای ر اَ ن د آ ز
+fc_ژاکت - Z A k a t - ژ آ ک اَ ت
+fc_ژاله - Z A L e - ژ آ ل اِ
+fc_ژله - Z e L e - ژ اِ ل اِ
+fc_ژولیده - Z u L I d e - ژ او ل ای د اِ
+fc_ساحل - s A h e L - س آ ح اِ ل
+fc_سار - s A r - س آ ر
+fc_ساز - s A z - س آ ز
+fc_ساعت - s A a t - س آ اَ ت
+fc_ساق - s A g - س آ ق
+fc_سالخورده - s A L K o r d e - س آ ل خ اُ ر د اِ
+fc_سالمند - s A L m a n d - س آ ل م اَ ن د
+fc_ساندویچ - s A n d e v I C - س آ ن د اَ و ای چ
+fc_سایه - s A y e - س آ ی اِ
+fc_سبد - s a b a d - س اَ ب اَ د
+fc_سبد_حصیری - s a b a d e h a s I r I - س اَ ب اَ د اِ ح اَ ص ای ر ای
+fc_سبد_فروشگاه - s a b a d e f o r u S g a h - س اَ ب اَ د اِ ف اُ ر او ش گ آ ه
+fc_سبز - s a b z - س اَ ب ز
+fc_سبزه - s a b z e - س اَ ب ز اِ
+fc_سبک - s a b o k - س اَ ب اُ ک
+fc_سپیده - s e p I d e - س اِ پ ای د اِ
+fc_ستاره - s e t A r e - س اِ ت آ ر اِ
+fc_ستون - s o t u n - س اُ ت او ن
+fc_سخت - s a K t - س اَ خ ت
+fc_سخنران - s o K a n r A n - س اُ خ اَ ن ر آ ن
+fc_سر - s a r - س اَ ر
+fc_سرباز - s a r b A z - س اَ ر ب آ ز
+fc_سربند - s a r b o L a n d - س اَ ر ب اُ ل اَ ن د
+fc_سرد - s a r d - س اَ ر د
+fc_سرزنش - s a r z a n e S - س اَ ر ز اَ ن اِ ش
+fc_سرزنش_کردن - s a r z a n e S k a r d a n - س اَ ر ز اَ ن اِ ش ک اَ ر د اَ ن
+fc_سرسره - s o r s o r e - س اُ ر س اُ ر اِ
+fc_سَرشیر - s a r S I r - س اَ ر ش ای ر
+fc_سرما - s a r m A - س اَ ر م آ
+fc_سفال - s o f A L - س اُ ف آ ل
+fc_سفال‌گر - s o f A L g a r - س اُ ف آ ل گ اَ ر
+fc_سفید - s e f I d - س اِ ف ای د
+fc_سقوط - s o G u t - س اُ ق او ط
+fc_سکسکه - s e k s e k e - س اِ ک س اِ ک اِ
+fc_سکوت - s o k u t - س اُ ک او ت
+fc_سکه - s e k k e - س اِ ک ک اِ
+fc_سگ - s a g - س اَ گ
+fc_سلام - s a L A m - س اَ ل آ م
+fc_سنبوسه - s a n b u s e - س اَ ن ب او س اِ
+fc_سنجاب - s a n j A b - س اَ ن ج آ ب
+fc_سنجاق - s a n j a G - س اَ ن ج آ ق
+fc_سنگ - s a n g - س اَ ن گ
+fc_سنگین - s a n g I n - س اَ ن گ ای ن
+fc_سو - s u - س او
+fc_سوپ - s u p - س او پ
+fc_سوت - s u t - س او ت
+fc_سوخت - s u K t - س او خ ت
+fc_سود - s u t - س او د
+fc_سوراخ - s u r A K - س او ر آ خ
+fc_سوراخ_کردن - s u r A K k a r d a n - س او ر آ خ ک اَ ر د اَ ن
+fc_سوزن - s u z a n - س او ز اَ ن
+fc_سوسک - s u s k - س او س ک
+fc_سه - s e - س اِ
+fc_سه‌گوش - s e g u S - س اِ گ او ش
+fc_سی - s I - س ای
+fc_سیاه - s I y a h - س ای ی آ ه
+fc_سیب - s I b - س ای ب
+fc_سیب‌زمینی - s I b z a m I n I - س ای ب ز اَ م ای ن ای
+fc_سیر - s I r - س ای ر
+fc_سیر_شدن - s I r S o d a n - س ای ر ش اُ د اَ ن
+fc_سیر_کردن - s I r k a r d a n - س ای ر ک اَ ر د اَ ن
+fc_سیرک - s I r k - س ای ر ک
+fc_سیری - s I r I - س ای ر ای
+fc_سیزده - s I z d a h - س ای ز د اَ ه
+fc_سیل - s e y L - س اِ ی ل
+fc_سیلاب - s e y L A b - س اِ ی ل آ ب
+fc_سینه - s I n e - س ای ن اِ
+fc_سینی - s I n I - س ای ن ای
+fc_شاخ - S a K - ش آ خ
+fc_شاخه - S a K e - ش آ خ اِ
+fc_شاد - S A d - ش آ د
+fc_شال - S A L - ش آ ل
+fc_شام - S A m - ش آ م
+fc_شانزده - S A n z d a h - ش آ ن ز د اَ ه
+fc_شانه - S A n e - ش آ ن اِ
+fc_شاه - S A h - ش آ ه
+fc_شاهین - S A h I n - ش آ ه ای ن
+fc_شب - S a b - ش اَ ب
+fc_شتر - S o t o r - ش اُ ت اُ ر
+fc_شترمرغ - S o t o r m o r G - ش اُ ت اُ ر م اُ ر غ
+fc_شد - S o d - ش اُ د
+fc_شربت - S a r b a t - ش اَ ر ب اَ ت
+fc_شرور - S a r u r - ش اَ ر او ر
+fc_شَست - S a s t - ش اَ س ت
+fc_شُست - S o s t - ش اُ س ت
+fc_شستن - S o s t a n - ش اُ س ت اَ ن
+fc_شِش - S e S - ش اِ ش
+fc_شُش - S o S - ش اُ ش
+fc_شش_ضلعی - S e S z e L I - ش اِ ش ض اِ ل ای
+fc_شصت - S a s t - ش اَ ص ت
+fc_شغل - S o G L - ش اُ غ ل
+fc_شکار - S e k A r - ش اِ ک آ ر
+fc_شکاف - S e k A f - ش اِ ک آ ف
+fc_شکر - S e k a r - ش اِ ک اَ ر
+fc_شکست - S e k a s t - ش اِ ک اَ س ت
+fc_شکم - S e k a m - ش اِ ک اَ م
+fc_شلوار - S a L v A r - ش اَ ل و آ ر
+fc_شلوغ - S o L u G - ش اُ ل او غ
+fc_شما - S o m A - ش اُ م آ
+fc_شمع - S a m - ش اَ م
+fc_شن - S e n - ش اِ ن
+fc_شنا - S e n A - ش اِ ن آ
+fc_شنید - S e n I d - ش اِ ن ای د
+fc_شوت - S u t - ش او ت
+fc_شور - S u t - ش او ر
+fc_شورت - S o r t - ش اُ ر ت
+fc_شوهر - S o h a r - ش اُ ه اَ ر
+fc_شهر - S a h r - ش اَ ه ر
+fc_شیب - S I b - ش ای ب
+fc_شیر - S I r - ش ای ر
+fc_شیرآب - S I r e A b - ش ای ر اِ آ ب
+fc_شیر_حیوان - S I r h e y v A n - ش ای ر ح اِ ی و آ ن
+fc_شیرخوار - S I r X r - ش ای ر خوا ر
+fc_شیرین - S I r I n - ش ای ر ای ن
+fc_شیرینی - S I r I n I - ش ای ر ای ن ای
+fc_شیشه - S I S e - ش ای ش اِ
+fc_صابون - s A b u n - ص آ ب او ن
+fc_صبح - s o b h - ص اُ ب ح
+fc_صبر - s a b r - ص اَ ب ر
+fc_صحرا - s a h r A - ص اَ ح ر آ
+fc_صد - s a d - ص اَ د
+fc_صدا - s e d A - ص اِ د آ
+fc_صدف - s a d a f - ص اَ د اَ ف
+fc_صدمه - s a d a m e - ص اَ د اَ م اِ
+fc_صخره - s a K r e - ص اَ خ ر اِ
+fc_صفحه - s a f h e - ص اَ ف ح اِ
+fc_صفر - s e f r - ص اِ ف ر
+fc_صمغ - s a m G - ص اَ م غ
+fc_صندل - s a n d a L - ص اَ ن د اَ ل
+fc_صندلی - s a n d a L I - ص اَ ن د اَ ل ای
+fc_صندوق - s a n d o G - ص اَ ن د اُ ق
+fc_صورت - s u r a t - ص او ر اَ ت
+fc_صورتی - s u r a t I - ص او ر اَ ت ای
+fc_ضبط_صوت - z a b t e s o t - ض اَ ب ط اِ ص اُ ت
+fc_ضخیم - z a K I m - ض اَ خ ای م
+fc_ضربان - z a r a b a n - ض اَ ر اَ ب آ ن
+fc_ضربه - z a r b e - ض اَ ر ب اِ
+fc_ضرر - z a r a r - ض اَ ر اَ ر
+fc_ضعیف - z a I f - ض اَ ای ف
+fc_طاق - t A G - ط آ ق
+fc_طاقچه - t A G C e - ط آ ق چ اِ
+fc_طاق‌ها - t A G h A - ط آ ق ه آ
+fc_طالبی - t A L e b I - ط آ ل اِ ب ای
+fc_طاووس - t a v u s - ط آ و او س
+fc_طبقه - t a b a G e - ط اَ ب اَ ق اِ
+fc_طبل - t a b L - ط اَ ب ل
+fc_طرح - t a r h - ط اَ ر ح
+fc_طرف - t a r a f - ط اَ ر اَ ف
+fc_طلا - t a L A - ط اَ ل آ
+fc_طلایی - t a L a y I - ط اَ ل آ ی ای
+fc_طلوع - t o L u - ط اُ ل او
+fc_طناب - t a n A b - ط اَ ن آ ب
+fc_طوطی - t u t I - ط او ط ای
+fc_طول - t u L - ط او ل
+fc_ظاهر - z A h e r - ظ آ ه اِ ر
+fc_ظرف - z a r f - ظ اَ ر ف
+fc_ظرف‌شویی - z a r f S u y I - ظ اَ ر ف ش او ی ای
+fc_ظریف - z a r I f - ظ اَ ر ای ف
+fc_ظلم - z o L m - ظ اُ ل م
+fc_ظلمت - z o L m a t - ظ اُ ل م اَ ت
+fc_ظهر - z o h r - ظ اُ ه ر
+fc_عابر - A b e r - آ ب اِ ر
+fc_عاج - A j - آ ج
+fc_عدس - a d a s - اَ د اَ س
+fc_عرعر - a r a r - اَ ر اَ ر
+fc_عروس - a r u s - اَ ر او س
+fc_عروس_دریایی - a r u s d a r y a y I - اَ ر او س د اَ ر ی آ ی ای
+fc_عروسک - a r u s a k - اَ ر او س اَ ک
+fc_عروسی - a r u s I - اَ ر او س ای
+fc_عسل - a s a L - اَ س اَ ل
+fc_عشق - e S G - اِ ش ق
+fc_عصبانی - a s a b A n I - اَ ص اَ ب آ ن ای
+fc_عطر - a t r - اَ ط ر
+fc_عقاب - o G A b - اُ ق آ ب
+fc_عقرب - a G r a b - اَ ق ر اَ ب
+fc_عکس - a k s - اَ ک س
+fc_علف - a L a f - اَ ل اَ ف
+fc_عمو - a m u - اَ م او
+fc_عمه - a m m e - اَ م م اِ
+fc_عنکبوت - a n k a b u t - اَ ن ک اَ ب او ت
+fc_عوض - a v a z - اَ و اَ ض
+fc_عینک - e y n a k - اِ ی ن اَ ک
+fc_غار - G a r - غ آ ر
+fc_غاز - G A z - غ آ ز
+fc_غبار - G o b A r - غ اُ ب آ ر
+fc_غذا - G a z A - غ اَ ذ آ
+fc_غرش - G o r r e S - غ اُ ر ر اِ ش
+fc_غرق - G a r G - غ اَ ر ق
+fc_غروب - G o r u b - غ اُ ر او ب
+fc_غم - G a m - غ اَ م
+fc_غمگین - G a m g I n - غ اَ م گ ای ن
+fc_غواص - G a v v A s - غ اَ و و آ ص
+fc_غوطه - G u t e - غ او ط اِ
+fc_فارس - f A r s - ف آ ر س
+fc_فاصله - f a s e L e - ف آ ص اِ ل اِ
+fc_فانوس - f A n u s - ف آ ن او س
+fc_فانوس_دریایی - f A n u s e d a r y A y I - ف آ ن او س اِ د اَ ر ی آ ی ای
+fc_فرش - f a r S - ف اَ ر ش
+fc_فرفره - f e r f e r e - ف اِ ر ف اِ ر اِ
+fc_فروش - f o r u S - ف اُ ر او ش
+fc_فروشنده - f o r u S a n d e - ف اُ ر او ش اَ ن د اِ
+fc_فریاد - f a r y A d - ف اَ ر ی آ د
+fc_فضانورد - f a z a n a v a r d - ف اَ ض آ ن اَ و اَ ر د
+fc_فکر - f e k r - ف اِ ک ر
+fc_فلفل - f e L f e L - ف اِ ل ف اِ ل
+fc_فنجان - f e n j A n - ف اِ ن ج آ ن
+fc_فوت - f u t - ف او ت
+fc_فوت_کردن - f u t k a r d a n - ف او ت ک اَ ر د اَ ن
+fc_فوتبال - f u t b A L - ف او ت ب آ ل
+fc_فولاد - f u L A d - ف او ل آ د
+fc_فهمید - f a h m I d - ف اَ ه م ای د
+fc_فیل - f I L - ف ای ل
+fc_قاب - G a b - ق آ ب
+fc_قابلمه - G A b L a m e - ق آ ب ل اَ م اِ
+fc_قاپیدن - G a p I d a n - ق آ پ ای د اَ ن
+fc_قارچ - G A r C - ق آ ر چ
+fc_قاشق - G a S o G - ق آ ش اُ ق
+fc_قایق - G A y e G - ق آ ی اِ ق
+fc_قَد - G a d - ق اَ د
+fc_قدقد - G o d G o d - ق اُ د ق اُ د
+fc_قدم - G a d a m - ق اَ د اَ م
+fc_قرص - G o r s - ق اُ ر ص
+fc_قرقره - G e r G e r e - ق اِ ر ق اِ ر اِ
+fc_قرمز - G e r m e z - ق اِ ر م اِ ز
+fc_قشنگ - G a S a n g - ق اَ ش اَ ن گ
+fc_قصه - G e s s e - ق اِ ص ص اِ
+fc_قطار - G a t A r - ق اَ ط آ ر
+fc_قطب‌نما - G o t b n a m A - ق اُ ط ب ن اَ م آ
+fc_قفس - G a f a s - ق اَ ف اَ س
+fc_قفل - G o f L - ق اُ ف ل
+fc_قلاب - G o L L A b - ق اُ ل ل آ ب
+fc_قلب - G a L b - ق اَ ل ب
+fc_قلعه - G a L e - ق اَ ل اِ
+fc_قله - G o L L e - ق اُ ل ل اِ
+fc_قُمری - G o m r I - ق اُ م ر ای
+fc_قند - G a n d - ق اَ ن د
+fc_قندان - G a n d A n - ق اَ ن د آ ن
+fc_قو - G u - ق او
+fc_قوچ - G u C - ق او چ
+fc_قورباغه - G u r b A G e - ق او ر ب آ ق اِ
+fc_قوری - G u r I - ق او ر ای
+fc_قوزک - G u z a k - ق او ز اَ ک
+fc_قهوه - G a h v e - ق اَ ه و اِ
+fc_قهوه‌ای - G a h v e I - ق اَ ه و اِ ای
+fc_قیچی - G e y C I - ق اِ ی چ ای
+fc_کاپشن - k a p S a n - ک آ پ ش اَ ن
+fc_کار - k A r - ک آ ر
+fc_کارت - k A r t - ک آ ر ت
+fc_کارشناس - k A r S e n A s - ک آ ر ش اِ ن آ س
+fc_کاسه - k A s e - ک آ س اِ
+fc_کاشف - k A S e f - ک آ ش اِ ف
+fc_کالا - k A L A - ک آ ل آ
+fc_کاموا - k A m v A - ک آ م و آ
+fc_کامیون - k A m I y u n - ک آ م ای ی او ن
+fc_کاه - k A h - ک آ ه
+fc_کباب - k a b A b - ک اَ ب آ ب
+fc_کبریت - k e b r I t - ک اِ ب ر ای ت
+fc_کبوتر - k a b u t a r - ک اَ ب او ت اَ ر
+fc_کتاب - k e t A b - ک اِ ت آ ب
+fc_کتری - k e t r I - ک اِ ت ر ای
+fc_کثیف - k a s I f - ک اَ ث ای ف
+fc_کَج‌بیل - k a j b I L - ک اَ چ ب ای ل
+fc_کچل - k a C a L - ک اَ چ اَ ل
+fc_کرد - k o r d - ک اُ ر د
+fc_کرکس - k a r k a s - ک اَ ر ک اَ س
+fc_کرگدن - k a r g a d a n - ک اَ ر گ اَ د اَ ن
+fc_کِرم - k e r m - ک اِ ر م
+fc_کژدم - k a Z d o m - ک اَ ژ د اُ م
+fc_کسل - k e s e L - ک اِ س اِ ل
+fc_کشاورز - k e S a v a r z - ک اِ ش آ و اَ ر ز
+fc_کَشتی - k a S t I - ک اَ ش ت ای
+fc_کِشتی - k e S t I - ک اِ ش ت ای
+fc_کُشتی - k o S t I - ک اُ ش ت ای
+fc_کشک - k a S k - ک اَ ش ک
+fc_کشو - k e S u - ک اِ ش او
+fc_کشور - k e S v a r - ک اِ ش و اَ ر
+fc_کشید - k e S I d - ک اِ ش ای د
+fc_کف - k a f - ک اَ ف
+fc_کفتار - k a f t A r - ک اَ ف ت آ ر
+fc_کفش - k a f S - ک اَ ف ش
+fc_کلاس - k e L A s - ک اِ ل آ س
+fc_کلاغ - k a L a G - ک اَ ل آ غ
+fc_کلاه - k o L A h - ک اُ ل آ ه
+fc_کلبه - k o L b e - ک اُ ل ب اِ
+fc_کلم - k a L a m - ک اَ ل اَ م
+fc_کلید - k e L I d - ک اِ ل ای د
+fc_کم - k a m - ک اَ م
+fc_کمان - k a m A n - ک اَ م آ ن
+fc_کمر - k a m a r - ک اَ م اَ ر
+fc_کم‌نور - k a m n u r - ک اَ م ن او ر
+fc_کُنَد - k o n a d - ک اُ ن اَ د
+fc_کندو - k a n d u - ک اَ ن د او
+fc_کُنده - k o n d e - ک اُ ن د اِ
+fc_کوبیدن - k u b I d a n - ک او ب ای د اَ ن
+fc_کوچه - k u C e - ک او چ اِ
+fc_کودک - k u d a k - ک او د اَ ک
+fc_کودکان - k u d a k A n - ک او د اَ ک آ ن
+fc_کوره - k u r e - ک او ر اِ
+fc_کوزه - k u z e - ک او ز اِ
+fc_کوسه - k u s e - ک او س اِ
+fc_کوش - k u S - ک او ش
+fc_کوه - k u S - ک او ه
+fc_کوهستان - k u h e s t A n - ک او ه اِ س ت آ ن
+fc_کوهنوردی - k u h n a v a r d I - ک او ه ن اَ و اَ ر د ای
+fc_که - k e - ک اِ
+fc_کهنه - k o h n e - ک اُ ه ن اِ
+fc_کیسه - k I s e - ک ای س اِ
+fc_کیف - k I f - ک ای ف
+fc_کیفِ_پول - k I f e p u L - ک ای ف اِ پ او ل
+fc_کیف_دستی - k I f d a s t I - ک ای ف د اَ س ت ای
+fc_کیفِ_مدرسه - k I f e m a d r e s e - ک ای ف اِ م اَ د ر اِ س اِ
+fc_کیک - k e y k - ک اِ ی ک
+fc_گاز - g A z - گ آ ز
+fc_گام - g A m - گ آ م
+fc_گاو - g A v - گ آ م
+fc_گچ - g a C - گ اَ چ
+fc_گذاشت - g o z A S t - گ اُ ذ آ ش ت
+fc_گذاشتن - g o z A S t a n - گ اُ ذ آ ش ت اَ ن
+fc_گذرواژه - g o z a r v a Z e - گ اُ ذ اَ ر و ا ژ اِ
+fc_گذشت - g o z a S t - گ اُ ذ اَ ش ت
+fc_گراز - g o r A z - گ اُ ر آ ز
+fc_گران - g e r A n - گ اِ ر آ ن
+fc_گربه - g o r b e - گ اُ ر ب اِ
+fc_گردن - g a r d a n - گ اَ ر د اَ ن
+fc_گردو - g e r d u - گ اِ ر د او
+fc_گرسنگی - g o r o s n e g I - گ اُ ر اُ س ن اِ گ ای
+fc_گرسنه - g o r o s n e - گ اُ ر اُ س ن اِ
+fc_گرفت - g e r e f t - گ اِ ر اِ ف ت
+fc_گرگ - g o r g - گ اُ ر گ
+fc_گرما - g a r m A - گ اَ ر م آ
+fc_گروه - g o r u h - گ اُ ر او ه
+fc_گِره - g e r e - گ اِ ر اِ
+fc_گریان - g e r y a n - گ اِ ر ی آ ن
+fc_گریه - g e r y e - گ اِ ر ی اِ
+fc_گفت - g o f t - گ اُ ف ت
+fc_گفتن - g o f t a n - گ اُ ف ت اَ ن
+fc_گُل - g o L - گ اُ ل
+fc_گل_زدن - g o L z a d a n - گ اُ ل ز اَ د اَ ن
+fc_گلو - g a L u - گ اَ ل او
+fc_گِل‌ولای - g e L o L A y - گ اِ ل اُ ل آ ی
+fc_گلیم - g e L I m - گ اِ ل ای م
+fc_گوجه - g u j e - گ اُ ج اِ
+fc_گوجه‌فرنگی - g u j e f a r a n g I - گ اُ ج اِ ف اَ ر اَ ن گ ای
+fc_گودال - g u d A L - گ او د آ ل
+fc_گورخر - g o r e K a r - گ او ر اِ خ اَ ر
+fc_گوریل - g u r I L - گ او ر ای ل
+fc_گوزن - g a v a z n - گ اَ و اَ ز ن
+fc_گوش - g u S - گ او ش
+fc_گوشت - g u S t - گ او ش ت
+fc_گوشه - g u S e - گ او ش اِ
+fc_گونه - g u n e - گ او ن اِ
+fc_گونی - g u n I - گ او ن ای
+fc_گهواره - g a h v A r e - گ اَ ه و آ ر اِ
+fc_گیاه - g I y a h - گ ای ی آ ه
+fc_گیتار - g I t A r - گ ای ت آ ر
+fc_گیره - g I r e - گ ای ر اِ
+fc_گیلاس - g I L A s - گ ای ل آ س
+fc_لاغر - L A G a r - ل آ غ اَ ر
+fc_لاک‌پشت - L A k p o S t - ل آ ک پ اُ ش ت
+fc_لامپ - L A m p - ل آ م پ
+fc_لانه - L A n e - ل آ ن اِ
+fc_لب - L a b - ل اَ ب
+fc_لباس - L e b A s - ل اِ ب آ س
+fc_لبه - L a b e - ل اَ ب اِ
+fc_لپه - L a p p e - ل اَ پ پ اِ
+fc_لثه - L a s e - ل اَ ث اِ
+fc_لذیذ - L a z I z - ل اَ ذ ای ذ
+fc_لک‌لک - L a k L a k - ل اَ ک ل اَ ک
+fc_لکه - L a k k e - ل اَ ک ک اِ
+fc_لنگر - L a n g a r - ل اَ ن گ اَ ر
+fc_لیز - L I z - ل ای ز
+fc_لیس - L I s - ل ای س
+fc_لیسید - L I s I d - ل ای س ای د
+fc_لیمو - L I m u - ل ای م او
+fc_لیوان - L I v A n - ل ای و آ ن
+fc_ما - m A - م آ
+fc_مادر - m A d a r - م آ د اَ ر
+fc_مار - m A r - م آ ر
+fc_مربا - m o r a b b A - م اُ ر اَ ب ب آ
+fc_مارماهی - m A r m A h I - م آ ر م آ ه ای
+fc_مارمولک - m a r m u L a k - م آ ر م او ل اَ ک
+fc_ماژیک - m a Z I k - م آ ژ ای ک
+fc_ماست - m A s t - م آ س ت
+fc_ماسه - m A s e - م آ س اِ
+fc_ماه - m A h - م آ ه
+fc_ماهواره - m A h v A r e - م آ ه و آ ر اِ
+fc_ماهی - m A h I - م آ ه ای
+fc_ماهی‌خشک - m A h I K o S k - م آ ه ای خ اُ ش ک
+fc_ماهی‌فروش - m A h I f o r o S - م آ ه ای ف اُ ر او ش
+fc_ماهیگیر - m A h I g I r - م آ ه ای گ ای ر
+fc_مبل - m o b L - م اُ ب ل
+fc_مثلث - m o s a L L a s - م اُ ث اَ ل ل اَ ث
+fc_مچ‌پا - m o C e p A - م اُ چ اِ پ ا
+fc_مداد - m e d A d - م اِ د آ د
+fc_مدادشمعی - m e d A d S a m I - م اِ د آ د ش اَ م ای
+fc_مدرسه - m a d r e s e - م اَ د ر اِ س اِ
+fc_مدیر - m o d I r - م اُ د ای ر
+fc_مربع - m o r a b b a - م اُ ر اَ ب ب اَ
+fc_مرتب - m o r a t t a b - م اُ ر اَ ت ت اَ ب
+fc_مرتع - m a r t a - م اَ ر ت اَ
+fc_مرد - m a r d - م اَ ر د
+fc_مردم - m a r d o m - م اَ ر د اُ م
+fc_مرغ - m o r G - م اُ ر غ
+fc_مرغ_ماهی_خوار - m o r G e m A h I X r - م اُ ر غ اِ م آ ه ای خوا ر
+fc_مُرَکب - m o r a k k a b - م اُ ر اَ ک ک اَ ب
+fc_مروارید - m o r v a r I d - م اُ ر و آ ر ای د
+fc_مریض - m a r I z - م اَ ر ای ض
+fc_مزرعه - m a z r a e - م اَ ز ر اَ اِ
+fc_مژده - m o Z d e - م اُ ژ د اِ
+fc_مژه - m o Z e - م اُ ژ اِ
+fc_مسافران - m o s A f e r A n - م اُ س آ ف اِ ر آ ن
+fc_مسخره - m a s K a r e - م اَ س خ اَ ر اِ
+fc_مسواک - m e s v A k - م اِ س و آ ک
+fc_مشت - m o S t - م اُ ش ت
+fc_مشعل - m a S a L - م اَ ش اَ ل
+fc_مَشک - m a S k - م اَ ش ک
+fc_معلم - m o a L L e m - م اُ اَ ل ل اِ م
+fc_مغز - m a G z - م اَ غ ز
+fc_مکث - m a k s - م اَ ک ث
+fc_مکیدن - m a k I d a n - م اَ ک ای د اَ ن
+fc_مگر - m a g a r - م اَ گ اَ ر
+fc_مگس - m a g a s - م اَ گ اَ س
+fc_ملاقات - m o L A G a t - م اُ ل آ ق آ ت
+fc_ملخ - m a L a K - م اَ ل اَ خ
+fc_ممنوع - m a m n u - م اَ م ن او
+fc_من - m a n - م اَ ن
+fc_منظره - m a n z a r e - م اَ ن ظ اَ ر اِ
+fc_مو - m u - م او
+fc_موتورسیکلت - m o t o r s I k L e t - م اُ ت اُ ر س ی ک ل اِ ت
+fc_مور - m u r - م او ر
+fc_مورچه - m u r C e - م او ر چ اِ
+fc_موریانه - m u r I y a n e - م او ر ای ی آ ن اِ
+fc_موز - m o z - م اُ ز
+fc_موسیقی - m u s I G I - م او س ای ق ای
+fc_موش - m u S - م او ش
+fc_موکت - m u k e t - م اُ ک اِ ت
+fc_موم - m u m - م او م
+fc_مه - m e h - م اِ ه
+fc_مَه - m a h - م اَ ه
+fc_مِهر - m e h r - م اِ ه ر
+fc_مُهر - m o h r - م اُ ه ر
+fc_مهمان - m e h m A n - م اِ ه م آ ن
+fc_مهندس - m o h a n d e s - م اُ ه اَ ن د اِ س
+fc_می - m e y - م اِ ی
+fc_میخ - m I K - م ای خ
+fc_میز - m I z - م ای ز
+fc_میله - m I L e - م ای ل اِ
+fc_میمون - m e y m u n - م اِ ی م او ن
+fc_مینی‌بوس - m I n I b u s - م ای ن ای ب او س
+fc_میوه - m I v e - م ای و اِ
+fc_ناب - n A b - ن آ ب
+fc_ناخن - n A K o n - ن آ خ اُ ن
+fc_ناراحت - n A r A h a t - ن آ ر آ ح اَ ت
+fc_ناراضی - n a r a z I - ن آ ر آ ض ای
+fc_نارگیل - n A r g I L - ن آ ر گ ای ل
+fc_نارنج - n a r e n j - ن آ ر اِ ن ج
+fc_نارنجی - n A r e n j I - ن آ ر اِ ن ج ای
+fc_نارنگی - n a r e n g I - ن آ ر اِ ن گ ای
+fc_ناز - n A z - ن آ ز
+fc_نام - n A m - ن آ م
+fc_نامرتب - n A m o r a t t a b - ن آ م اُ ر اَ ت ت اَ ب
+fc_نامه - n A m e - ن آ م ه
+fc_نان - n A n - ن آ ن
+fc_نانوا - n A n v A - ن آ ن و آ
+fc_ناهار - n A h A r - ن آ ه آ ر
+fc_نبرد - n a b a r d - ن اَ ب اَ ر د
+fc_نبُرد - n a b o r d - ن اَ ب اُ ر د
+fc_نبود - n a b u d - ن اَ ب او د
+fc_نپخت - n a p o K t - ن اَ پ اُ خ ت
+fc_نجار - n a j j A r - ن اَ ج ج آ ر
+fc_نخ - n a K - ن اَ خ
+fc_نخرید - n a K a r I d - ن اَ خ اَ ر ای د
+fc_نخندید - n a K a n d I d - ن اَ خ اَ ن د ای د
+fc_نخواند - n a X n d - ن اَ خوا ن د
+fc_نخود - n o K o d - ن اُ خ اُ د
+fc_نخود_سبز - n o K o d s a b z - ن اُ خ اُ د س اَ ب ز
+fc_نخورد - n a K o r d - ن اَ خ اُ ر د
+fc_نداد - n a d A d - ن اَ د آ د
+fc_نداشت - n a d A S t - ن اَ د آ ش ت
+fc_ندید - n a d I d - ن اَ د ای د
+fc_نردبان - n a r d e b A n - ن اَ ر د اِ ب آ ن
+fc_نرده - n a r d e - ن اَ ر د اِ
+fc_نرسید - n a r e s I d - ن اَ ر اِ س ای د
+fc_نرفت - n a r a f t - ن اَ ر اَ ف ت
+fc_نزد - n a z d - ن اَ ز د
+fc_نشانه - n e S A n e - ن اِ ش آ ن اِ
+fc_نشد - n a S o d - ن اَ ش اُ د
+fc_نشست - n e S a s t - ن اِ ش اَ س ت
+fc_نَشُست - n a S o s t - ن اَ ش اُ س ت
+fc_نشنید - n a S n I d - ن اَ ش ن ای د
+fc_نظم - n a z m - ن اَ ظ م
+fc_نعلبکی - n a L b e k I - ن اَ ل ب اِ ک ای
+fc_نفس - n a f a s - ن اَ ف اَ س
+fc_نفهمید - n a f a h m I d - ن اَ ف اَ ه م ای د
+fc_نقره - n o G r e - ن اُ ق ر اِ
+fc_نقشه - n a G S e - ن اَ ق ش اِ
+fc_نقطه - n o G t e - ن اُ ق ط اِ
+fc_نکرد - n a k a r d - ن اَ ک اَ ر د
+fc_نکشید - n a k e S I d - ن اَ ک اِ ش ای د
+fc_نکند - n a k o n a d - ن اَ ک اُ ن اَ د
+fc_نگرفت - n a g e r e f t - ن اَ گ اِ ر اِ ف ت
+fc_نگفت - n a g o f t - ن اَ گ اُ ف ت
+fc_نگین - n e g I n - ن اِ گ ای ن
+fc_نَم - n a m - ن اَ م
+fc_نمک - n a m a k - ن اَ م اَ ک
+fc_ننوشت - n a n e v e S t - ن اَ ن اِ و اِ ش ت
+fc_نوا - n a v A - ن اَ و آ
+fc_نوازش - n a v A z e S - ن اَ و آ ز اِ ش
+fc_نود - n a v a d - ن اَ و اَ د
+fc_نور - n u r - ن او ر
+fc_نورافکن - n u r a f k a n - ن او ر اَ ف ک اَ ن
+fc_نوزاد - n u z A d - ن او ز آ د
+fc_نوزده - n u z d a h - ن او ز د اَ ه
+fc_نوش - n u S - ن او ش
+fc_نوشت - n e v e S t - ن اِ و اِ ش ت
+fc_نوشید - n u S I d - ن او ش ای د
+fc_نوشیدن - n u S I d a n - ن او ش ای د اَ ن
+fc_نوک - n u k - ن او ک
+fc_نویسه - n e v I s e - ن اِ و ای س اِ
+fc_نی - n e y - ن اِ ی
+fc_نیافت - n a y A f t - ن اَ ی آ ف ت
+fc_نیافتاد - n a y o f t A d - ن اَ ی اُ ف ت آ د
+fc_نیامد - n a y A m a d - ن اَ ی آ م اَ د
+fc_نیانداخت - n a y a n d A K t - ن اَ ی اَ ن د آ خ ت
+fc_نیاورد - n a y a v a r d - ن اَ ی آ و اَ ر د
+fc_نیزار - n e y z A r - ن اِ ی ز آ ر
+fc_نیست - n I s t - ن ای س ت
+fc_نیش - n I S - ن ای ش
+fc_نیشگون - n I S g u n - ن ای ش گ او ن
+fc_نیم - n I m - ن ای م
+fc_نیمکت - n I m k a t - ن ای م ک اَ ت
+fc_نیمه - n I m e - ن ای م اِ
+fc_واژگون - v A Z g u n - و آ ژ گ او ن
+fc_واژه - v A Z e - و آ ژ اِ
+fc_واک - v A k - و آ ک
+fc_واکسن - v A k s a n - و آ ک س اَ ن
+fc_وانت - v A n e t - و آ ن اِ ت
+fc_وحشت - v a h S a t - و اَ ح ش اَ ت
+fc_وحشی - v a h S I - و اَ ح ش ای
+fc_ورزش - v a r z e S - و اَ ر ز اِ ش
+fc_ورق - v a r a G - و اَ ر اَ ق
+fc_ورم - v a r a m - و اَ ر اَ م
+fc_وزغ - v a z a G - و اَ ز اَ غ
+fc_وزن - v a z n - و اَ ز ن
+fc_وسایل - v a s A y e L - و اَ س آ ی اِ ل
+fc_وسط - v a s a t - و اَ س اَ ط
+fc_وقت - v a G t - و اَ ق ت
+fc_ون - v a n - و اَ ن
+fc_ویران - v I r A n - و ای ر آ ن
+fc_ها - h A - ه آ
+fc_هاون - h A v a n - ه آ و اَ ن
+fc_هدیه - h a d I y e - ه اَ د ای ی اِ
+fc_هر - h a r - ه اَ ر
+fc_هزارپا - h e z A r p A - ه اِ ز آ ر پ آ
+fc_هژده - h e Z d a h - ه اِ ژ د اَ ه
+fc_هست - h a s t - ه اَ س ت
+fc_هسته - h a s t e - ه اَ س ت اِ
+fc_هشت - h a S t - ه اَ ش ت
+fc_هشتاد - h a S t A d - ه اَ ش ت آ د
+fc_هشت‌پا - h A S t p A - ه اَ ش ت پ آ
+fc_هشدار - h o S d A r - ه اُ ش د آ ر
+fc_هفت - h a f t - ه اَ ف ت
+fc_هفتاد - h a f t A d - ه اَ ف ت آ د
+fc_هفده - h e f d a h - ه اِ ف د اَ ه
+fc_هلو - h o L u - ه اُ ل او
+fc_هم - h a m - ه اَ م
+fc_همراهی - h a m r A h I - ه اَ م ر آ ه ای
+fc_همسر - h a m s a r - ه اَ م س اَ ر
+fc_همه - h a m e - ه اَ م اِ
+fc_هوهو - h o h o - ه اُ ه اُ
+fc_هویج - h a v I j - ه اَ و ی ج
+fc_هیاهو - h a y A h u - ه اَ ی آ ه او
+fc_هیزم - h I z o m - ه ای ز اُ م
+fc_هیس - h I s - ه ای س
+fc_یاد - y A d - ی آ د
+fc_یادداشت - y A d d A S t - ی آ د د آ ش ت
+fc_یار - y A r - ی آ ر
+fc_یازده - y A z d a h - ی آ ز د اَ ه
+fc_یاس - y A s - ی آ س
+fc_یافت - y A f t - ی آ ف ت
+fc_یخ - y a K - ی اَ خ
+fc_یک - y e k - ی اِ ک
+fc_یوزپلنگ - y u z p a L a n g - ی او ز پ اَ ل اَ ن گ
