@@ -75,9 +75,15 @@ def make_files():
             targets_phonemes.append(a[1].split(" "))
             targets_persian_phonemes.append(a[2].strip().split(" "))
 
+    print("Checking words...")
     for i in range(len(targets_phonemes)):
+        assert len(targets_phonemes[i]) == len(targets_persian_phonemes[i]), "{} != {}".format(targets_phonemes[i], targets_persian_phonemes[i])
+
+    for i in range(len(targets_phonemes)):
+        print("Working on {}...".format(targets_filename[i]))
         durations = create_audio_file(phonemes, targets_filename[i], targets_phonemes[i])
         create_etpa_file(durations, targets_filename[i], targets_persian_phonemes[i])
+        print("{} finished!".format(targets_filename[i]))
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='')
