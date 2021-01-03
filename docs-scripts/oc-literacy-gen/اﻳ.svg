@@ -67,41 +67,41 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:328px;line-height:1.25;font-family:sans-serif;fill:#000000;fill-opacity:0.5;stroke:none"
-       x="170.78938"
+       x="158.78938"
        y="283.99619"
        id="text838"><tspan
          sodipodi:role="line"
          id="tspan836"
-         x="170.78938"
+         x="158.78938"
          y="283.99619"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:328px;font-family:Amoozak92;-inkscape-font-specification:Amoozak92;fill:#000000;fill-opacity:0.5">ﻳ</tspan></text>
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-       d="m 269.88783,204.82728 v 32.57142 c 0,0 0.12272,29.82999 -26.55132,29.82999 h -66.04139"
+       d="m 257.88783,204.82728 v 32.57142 c 0,0 0.12272,29.82999 -26.55132,29.82999 h -66.04139"
        id="path837"
        sodipodi:nodetypes="ccsc" />
     <path
        id="path838"
-       d="m 237.18863,318.59208 v 2"
+       d="m 225.18863,318.59208 v 2"
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1" />
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-       d="m 180.13969,319.55911 v 2"
+       d="m 168.13969,319.55911 v 2"
        id="path838-3" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:328px;line-height:1.25;font-family:sans-serif;fill:#000000;fill-opacity:0.5;stroke:none"
-       x="280.72089"
+       x="286.72089"
        y="283.72433"
        id="text838-3"><tspan
          sodipodi:role="line"
          id="tspan836-6"
-         x="280.72089"
+         x="286.72089"
          y="283.72433"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:328px;font-family:Amoozak92;-inkscape-font-specification:Amoozak92;fill:#000000;fill-opacity:0.5">ا</tspan></text>
     <path
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:#000000;stroke-width:2.00695;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-       d="M 316.11272,83.80101 V 273.72547"
+       d="M 322.11272,83.80101 V 273.72547"
        id="path840" />
   </g>
 </svg>
