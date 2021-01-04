@@ -93,5 +93,20 @@
 
         <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_اﻳ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
         <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=اﻳ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_یی" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=یی/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_وو" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=وو/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﹹ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﹹ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﹻ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﹻ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
+
+        <unit id="1.1.1.OC_Hw1" target="OC_Hw1" config="oc-handwriting,oc-literacy-gen" params="hw/demo=true/presenter=true/target=is_ﹷ" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11005" ub_index="28" awardStar="-1" />
+        <unit id="1.1.1.OC_LetterTrace" target="OC_LetterTrace" config="oc-lettersandsounds,oc-literacy-gen" params="lt/letter=ﹷ/notraces=4/intro=true" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_11000" ub_index="25" awardStar="-1" />
     </level>
 </content>

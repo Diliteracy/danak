@@ -9,6 +9,9 @@
         <phoneme id="is_َ">َ</phoneme>
         <phoneme id="is_ِ">ِ</phoneme>
         <phoneme id="is_ُ">ُ</phoneme>
+        <phoneme id="is_ﹹ">ﹹ</phoneme>
+        <phoneme id="is_ﹻ">ﹻ</phoneme>
+        <phoneme id="is_ﹷ">ﹷ</phoneme>
         <phoneme id="is_ﺑ">ﺑ</phoneme>
         <phoneme id="is_ب">ب</phoneme>
         <phoneme id="is_ﭘ">ﭘ</phoneme>
@@ -63,12 +66,14 @@
         <phoneme id="is_ﻧ">ﻧ</phoneme>
         <phoneme id="is_ن">ن</phoneme>
         <phoneme id="is_و">و</phoneme>
+        <phoneme id="is_وو">و</phoneme>
         <phoneme id="is_ﻫ">ﻫ</phoneme>
         <phoneme id="is_ﻬ">ﻬ</phoneme>
         <phoneme id="is_ﻪ">ﻪ</phoneme>
         <phoneme id="is_ه">ه</phoneme>
         <phoneme id="is_ﻳ">ﻳ</phoneme>
         <phoneme id="is_ی">ی</phoneme>
+        <phoneme id="is_یی">ی</phoneme>
         <phoneme id="is_او">او</phoneme>
         <phoneme id="is_اﻳ">اﻳ</phoneme>
         <phoneme id="is_ای">ای</phoneme>
