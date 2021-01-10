@@ -1,18 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="س اَ ب اَ د اِ ح اَ ص ای ر ای">
-		<timing id="0" start="0.023021" end="0.4506122448979592" text="س"/>
-		<timing id="1" start="0.589931" end="1.0354648526077097" text="اَ"/>
-		<timing id="2" start="1.278548" end="1.46140589569161" text="ب"/>
-		<timing id="3" start="1.60653" end="2.1065300000000002" text="اَ"/>
-		<timing id="4" start="2.19356" end="2.6086167800453515" text="د"/>
-		<timing id="5" start="2.809614" end="3.309614" text="اِ"/>
-		<timing id="6" start="3.552653" end="3.815328798185941" text="ح"/>
-		<timing id="7" start="3.970612" end="4.436462585034014" text="اَ"/>
-		<timing id="8" start="4.503945" end="4.845714285714286" text="ص"/>
-		<timing id="9" start="4.954557" end="5.405170068027211" text="ای"/>
-		<timing id="10" start="5.55102" end="5.861587301587302" text="ر"/>
-		<timing id="11" start="5.978412" end="6.5298866213151925" text="ای"/>
-	</timings>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="س - اَ - ب - اَ - د - اِ - ح - اَ - ص - ای - ر - ای">
+    <timing id="0" start="0" end="1.98125" text="س"/>
+    <timing id="1" start="2.98125" end="4.090145833333334" text="اَ"/>
+    <timing id="2" start="5.090145833333334" end="6.231041666666667" text="ب"/>
+    <timing id="3" start="7.231041666666667" end="8.3399375" text="اَ"/>
+    <timing id="4" start="9.3399375" end="10.436833333333333" text="د"/>
+    <timing id="5" start="11.436833333333333" end="12.3505625" text="اِ"/>
+    <timing id="6" start="13.3505625" end="14.443458333333334" text="ح"/>
+    <timing id="7" start="15.443458333333334" end="16.552354166666667" text="اَ"/>
+    <timing id="8" start="17.552354166666667" end="18.533604166666667" text="ص"/>
+    <timing id="9" start="19.533604166666667" end="20.6065" text="ای"/>
+    <timing id="10" start="21.6065" end="22.687395833333333" text="ر"/>
+    <timing id="11" start="23.687395833333333" end="24.760291666666667" text="ای"/>
+  </timings>
 </xml>
