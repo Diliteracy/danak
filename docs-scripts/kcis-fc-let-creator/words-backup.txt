@@ -344,7 +344,7 @@ fc_چراگاه - C e r A g A h - چ اِ ر آ گ آ ه
 fc_چِرت - C e r t - چ اِ ر ت
 fc_چُرت - C o r t - چ اُ ر ت
 fc_چرخ - C a r K - چ اَ ر خ
-fc_چرخ‌خیاطی - C a r K K a y y A t I - چ اَ ر خ خ اَ ی ی آ ط ای
+fc_چرخ‌خیاطی - C a r K e K a y y A t I - چ اَ ر خ اِ خ اَ ی ی آ ط ای
 fc_چسب - C a s b - چ اَ س ب
 fc_چشم - C a S m - چ اَ ش م
 fc_چشمه - C e S m e - چ اِ ش م اِ
@@ -601,7 +601,7 @@ fc_ساحل - s A h e L - س آ ح اِ ل
 fc_سار - s A r - س آ ر
 fc_ساز - s A z - س آ ز
 fc_ساعت - s A a t - س آ اَ ت
-fc_ساق - s A g - س آ ق
+fc_ساق - s A G - س آ ق
 fc_سالخورده - s A L K o r d e - س آ ل خ اُ ر د اِ
 fc_سالمند - s A L m a n d - س آ ل م اَ ن د
 fc_ساندویچ - s A n d e v I C - س آ ن د اَ و ای چ
@@ -708,7 +708,7 @@ fc_شهر - S a h r - ش اَ ه ر
 fc_شیب - S I b - ش ای ب
 fc_شیر - S I r - ش ای ر
 fc_شیرآب - S I r e A b - ش ای ر اِ آ ب
-fc_شیر_حیوان - S I r h e y v A n - ش ای ر ح اِ ی و آ ن
+fc_شیر_حیوان - S I r - ش ای ر
 fc_شیرخوار - S I r X r - ش ای ر خوا ر
 fc_شیرین - S I r I n - ش ای ر ای ن
 fc_شیرینی - S I r I n I - ش ای ر ای ن ای
@@ -740,7 +740,7 @@ fc_طاق - t A G - ط آ ق
 fc_طاقچه - t A G C e - ط آ ق چ اِ
 fc_طاق‌ها - t A G h A - ط آ ق ه آ
 fc_طالبی - t A L e b I - ط آ ل اِ ب ای
-fc_طاووس - t a v u s - ط آ و او س
+fc_طاووس - t A v u s - ط آ و او س
 fc_طبقه - t a b a G e - ط اَ ب اَ ق اِ
 fc_طبل - t a b L - ط اَ ب ل
 fc_طرح - t a r h - ط اَ ر ح
@@ -799,7 +799,7 @@ fc_فرفره - f e r f e r e - ف اِ ر ف اِ ر اِ
 fc_فروش - f o r u S - ف اُ ر او ش
 fc_فروشنده - f o r u S a n d e - ف اُ ر او ش اَ ن د اِ
 fc_فریاد - f a r y A d - ف اَ ر ی آ د
-fc_فضانورد - f a z a n a v a r d - ف اَ ض آ ن اَ و اَ ر د
+fc_فضانورد - f a z A n a v a r d - ف اَ ض آ ن اَ و اَ ر د
 fc_فکر - f e k r - ف اِ ک ر
 fc_فلفل - f e L f e L - ف اِ ل ف اِ ل
 fc_فنجان - f e n j A n - ف اِ ن ج آ ن
@@ -950,7 +950,7 @@ fc_گوشه - g u S e - گ او ش اِ
 fc_گونه - g u n e - گ او ن اِ
 fc_گونی - g u n I - گ او ن ای
 fc_گهواره - g a h v A r e - گ اَ ه و آ ر اِ
-fc_گیاه - g I y a h - گ ای ی آ ه
+fc_گیاه - g I y A h - گ ای ی آ ه
 fc_گیتار - g I t A r - گ ای ت آ ر
 fc_گیره - g I r e - گ ای ر اِ
 fc_گیلاس - g I L A s - گ ای ل آ س
@@ -1114,7 +1114,7 @@ fc_نوش - n u S - ن او ش
 fc_نوشت - n e v e S t - ن اِ و اِ ش ت
 fc_نوشید - n u S I d - ن او ش ای د
 fc_نوشیدن - n u S I d a n - ن او ش ای د اَ ن
-fc_نوک - n u k - ن او ک
+fc_نوک - n o k - ن اُ ک
 fc_نویسه - n e v I s e - ن اِ و ای س اِ
 fc_نی - n e y - ن اِ ی
 fc_نیافت - n a y A f t - ن اَ ی آ ف ت

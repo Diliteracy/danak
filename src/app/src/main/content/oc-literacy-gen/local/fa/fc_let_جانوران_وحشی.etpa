@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="ج آ ن اِ و ر آ ن اِ و اَ ح ش ای">
-		<timing id="0" start="0" end="0.259047619047619" text="ج"/>
-		<timing id="1" start="0.380226" end="0.880226" text="آ"/>
-		<timing id="2" start="0.950566" end="1.2458956916099773" text="ن"/>
-		<timing id="3" start="1.430929" end="1.842358276643991" text="اِ"/>
-		<timing id="4" start="2.036099" end="2.4881632653061225" text="و"/>
-		<timing id="5" start="2.621678" end="3.0106122448979593" text="ر"/>
-		<timing id="6" start="3.223219" end="3.723219" text="آ"/>
-		<timing id="7" start="3.779047" end="4.070022675736961" text="ن"/>
-		<timing id="8" start="4.281904" end="4.737596371882086" text="اِ"/>
-		<timing id="9" start="4.78331" end="5.264399092970521" text="و"/>
-		<timing id="10" start="5.362358" end="5.812244897959184" text="اَ"/>
-		<timing id="11" start="5.892789" end="6.2207709750566895" text="ح"/>
-		<timing id="12" start="6.355736" end="6.830294784580499" text="ش"/>
-		<timing id="13" start="6.940589" end="7.479727891156463" text="ای"/>
-	</timings>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="ج - آ - ن - اِ - و - اَ - ر - آ - ن - اِ - و - اَ - ح - ش - ای">
+    <timing id="0" start="0" end="2.0608958333333334" text="ج"/>
+    <timing id="1" start="3.0608958333333334" end="4.426145833333333" text="آ"/>
+    <timing id="2" start="5.426145833333333" end="7.131958333333333" text="ن"/>
+    <timing id="3" start="8.131958333333333" end="9.0456875" text="اِ"/>
+    <timing id="4" start="10.0456875" end="11.142583333333333" text="و"/>
+    <timing id="5" start="12.142583333333333" end="13.251479166666666" text="اَ"/>
+    <timing id="6" start="14.251479166666666" end="15.332375" text="ر"/>
+    <timing id="7" start="16.332375" end="17.697625" text="آ"/>
+    <timing id="8" start="18.697625" end="20.4034375" text="ن"/>
+    <timing id="9" start="21.4034375" end="22.317166666666665" text="اِ"/>
+    <timing id="10" start="23.317166666666665" end="24.4140625" text="و"/>
+    <timing id="11" start="25.4140625" end="26.52295833333333" text="اَ"/>
+    <timing id="12" start="27.52295833333333" end="28.615854166666665" text="ح"/>
+    <timing id="13" start="29.615854166666665" end="30.69675" text="ش"/>
+    <timing id="14" start="31.69675" end="32.769645833333335" text="ای"/>
+  </timings>
 </xml>
