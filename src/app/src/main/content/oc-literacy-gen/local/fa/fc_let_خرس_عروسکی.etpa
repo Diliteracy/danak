@@ -1,18 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="خ اِ ر س اِ اَ ر او س اَ ک ای">
-		<timing id="0" start="0.023021" end="0.4048979591836735" text="خ"/>
-		<timing id="1" start="0.513015" end="0.8925170068027211" text="اِ"/>
-		<timing id="2" start="1.028208" end="1.431655328798186" text="ر"/>
-		<timing id="3" start="1.574603" end="2.014331065759637" text="س"/>
-		<timing id="4" start="2.155827" end="2.5585487528344673" text="اِ"/>
-		<timing id="5" start="2.780589" end="3.2645804988662133" text="اَ"/>
-		<timing id="6" start="3.312471" end="3.7834013605442176" text="ر"/>
-		<timing id="7" start="3.877732" end="4.319637188208617" text="او"/>
-		<timing id="8" start="4.362448" end="4.75936507936508" text="س"/>
-		<timing id="9" start="4.855873" end="5.279637188208617" text="اَ"/>
-		<timing id="10" start="5.344217" end="5.593832199546485" text="ک"/>
-		<timing id="11" start="5.730249" end="6.4812698412698415" text="ای"/>
-	</timings>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="خ - اِ - ر - س - اِ - اَ - ر - او - س - اَ - ک - ای">
+    <timing id="0" start="0" end="2.0288958333333333" text="خ"/>
+    <timing id="1" start="3.0288958333333333" end="3.942625" text="اِ"/>
+    <timing id="2" start="4.942625" end="6.023520833333333" text="ر"/>
+    <timing id="3" start="7.023520833333333" end="8.004770833333334" text="س"/>
+    <timing id="4" start="9.004770833333334" end="9.9185" text="اِ"/>
+    <timing id="5" start="10.9185" end="12.027395833333333" text="اَ"/>
+    <timing id="6" start="13.027395833333333" end="14.108291666666666" text="ر"/>
+    <timing id="7" start="15.108291666666666" end="16.388208333333335" text="او"/>
+    <timing id="8" start="17.388208333333335" end="18.369458333333334" text="س"/>
+    <timing id="9" start="19.369458333333334" end="20.478354166666666" text="اَ"/>
+    <timing id="10" start="21.478354166666666" end="22.54725" text="ک"/>
+    <timing id="11" start="23.54725" end="24.620145833333332" text="ای"/>
+  </timings>
 </xml>

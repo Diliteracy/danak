@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="د اُ م">
-		<timing id="0" start="0" end="0.2917006802721088" text="د"/>
-		<timing id="1" start="0.46077" end="0.8105215419501134" text="اُ"/>
-		<timing id="2" start="0.933877" end="1.4338769999999998" text="م"/>
-	</timings>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="د - اُ - م">
+    <timing id="0" start="0" end="2.0968958333333334" text="د"/>
+    <timing id="1" start="3.0968958333333334" end="4.1208125" text="اُ"/>
+    <timing id="2" start="5.1208125" end="6.272729166666666" text="م"/>
+  </timings>
 </xml>
