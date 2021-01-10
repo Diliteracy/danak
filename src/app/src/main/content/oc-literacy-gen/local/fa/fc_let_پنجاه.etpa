@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="پ اَ ن ج آ ه">
-		<timing id="0" start="0.025057" end="0.17342403628117914" text="پ"/>
-		<timing id="1" start="0.304761" end="0.676281179138322" text="اَ"/>
-		<timing id="2" start="0.813424" end="1.19437641723356" text="ن"/>
-		<timing id="3" start="1.586213" end="1.7603628117913832" text="ج"/>
-		<timing id="4" start="1.925079" end="2.425079" text="آ"/>
-		<timing id="5" start="2.557097" end="3.057097" text="ه"/>
-	</timings>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="پ - اَ - ن - ج - آ - ه">
+    <timing id="0" start="0" end="2.0808958333333334" text="پ"/>
+    <timing id="1" start="3.0808958333333334" end="4.189791666666666" text="اَ"/>
+    <timing id="2" start="5.189791666666666" end="6.895604166666667" text="ن"/>
+    <timing id="3" start="7.895604166666667" end="8.9565" text="ج"/>
+    <timing id="4" start="9.9565" end="11.32175" text="آ"/>
+    <timing id="5" start="12.32175" end="13.414645833333333" text="ه"/>
+  </timings>
 </xml>
