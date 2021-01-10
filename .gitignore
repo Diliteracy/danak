@@ -65,4 +65,8 @@ fastlane/screenshots
 fastlane/test_output
 fastlane/readme.md
 **/node_modules/
+
+# linux .directory file
+*.directory
+
 /docs-scripts/word-copier/.idea/
