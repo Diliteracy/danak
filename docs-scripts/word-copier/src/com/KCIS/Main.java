@@ -25,17 +25,18 @@ public class Main {
             if (pathToMain == null) throw new NullPointerException();
             checkPathAndRetrieveFiles(pathToMain);
             unitName = checkAndRetrieveUnitName();
-            String pathToText = openFileDialog("Please select text", false,
-                    new FileNameExtensionFilter("TEXT FILES", "txt", "text"));
+            String pathToText = openFileDialog("Please select csv", false,
+                    new FileNameExtensionFilter("CSV FILES", "csv", "csv"));
             if (pathToText == null) throw new NullPointerException();
             Files.lines(Paths.get(pathToText)).forEach(line -> {
                 try {
-                    String[] split = line.split(" ");
-                    copyImageIfExist(split);
-                    copyRegSound(split);
-                    copyLetSound(split);
-                    copyLetETPA(split);
-                    appendToWordComponents(split,unitName);
+                    String[] lineSeparated = line.split(",");
+                    String wordId = lineSeparated[0], wordText = lineSeparated[3];
+                    copyImageIfExist(wordId, wordText);
+                    copyRegSound(wordId, wordText);
+                    copyLetSound(wordId, wordText);
+                    copyLetETPA(wordId, wordText);
+                    appendToWordComponents(wordText, unitName);
                     System.out.print(Color.GREEN_BOLD);
                     System.out.println("FINISHED");
                     System.out.print(Color.RESET);
@@ -48,15 +49,15 @@ public class Main {
         }
     }
 
-    private static void appendToWordComponents(String[] split, String unitName) throws IOException {
-        String textToWrite = String.format("<word id=\"fc_%s_%s\">%s</word>\n", unitName, split[1], split[1]);
+    private static void appendToWordComponents(String wordText, String unitName) throws IOException {
+        String textToWrite = String.format("<word id=\"fc_%s_%s\">%s</word>\n", unitName, wordText, wordText);
         Files.write(Paths.get(wordComponents.getPath()), textToWrite.getBytes(), StandardOpenOption.APPEND);
     }
 
-    private static void copyLetETPA(String[] params) throws IOException {
-        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.etpa", params[0].replace("fc_", "fc_let_")));
+    private static void copyLetETPA(String wordId, String wordText) throws IOException {
+        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.etpa", wordId.replace("fc_", "fc_let_")));
         File desFile = new File(literacyGenFolder.getPath(),
-                "fc_let_" + unitName + "_" + params[1] + ".etpa");
+                "fc_let_" + unitName + "_" + wordText + ".etpa");
         if (sourceFile.exists())
             Files.copy(Paths.get(sourceFile.getPath()), Paths.get(desFile.getPath()), StandardCopyOption.REPLACE_EXISTING);
         else
@@ -71,30 +72,30 @@ public class Main {
         System.out.print("' not found... skipping...\n");
     }
 
-    private static void copyLetSound(String[] params) throws IOException {
-        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.m4a", params[0].replace("fc_", "fc_let_")));
+    private static void copyLetSound(String wordId, String wordText) throws IOException {
+        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.m4a", wordId.replace("fc_", "fc_let_")));
         File desFile = new File(literacyGenFolder.getPath(),
-                "fc_let_" + unitName + "_" + params[1] + ".m4a");
+                "fc_let_" + unitName + "_" + wordText + ".m4a");
         if (sourceFile.exists())
             Files.copy(Paths.get(sourceFile.getPath()), Paths.get(desFile.getPath()), StandardCopyOption.REPLACE_EXISTING);
         else
             printFileNotFound(sourceFile.getName());
     }
 
-    private static void copyRegSound(String[] params) throws IOException {
-        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.m4a", params[0]));
+    private static void copyRegSound(String wordId, String wordText) throws IOException {
+        File sourceFile = new File(literacyGenFolder.getPath(), String.format("%s.m4a", wordId));
         File desFile = new File(literacyGenFolder.getPath(),
-                "fc_" + unitName + "_" + params[1] + ".m4a");
+                "fc_" + unitName + "_" + wordText + ".m4a");
         if (sourceFile.exists())
             Files.copy(Paths.get(sourceFile.getPath()), Paths.get(desFile.getPath()), StandardCopyOption.REPLACE_EXISTING);
         else
             printFileNotFound(sourceFile.getName());
     }
 
-    private static void copyImageIfExist(String[] params) throws IOException {
-        File sourceFile = new File(imageFolder.getPath(), String.format("%s.png", params[0]));
+    private static void copyImageIfExist(String wordId, String wordText) throws IOException {
+        File sourceFile = new File(imageFolder.getPath(), String.format("%s.png", wordId));
         File desFile = new File(imageFolder.getPath(),
-                "fc_" + unitName + "_" + params[1] + ".png");
+                "fc_" + unitName + "_" + wordText + ".png");
         if (sourceFile.exists())
             Files.copy(Paths.get(sourceFile.getPath()), Paths.get(desFile.getPath()), StandardCopyOption.REPLACE_EXISTING);
         else
@@ -143,7 +144,7 @@ public class Main {
         throw new FileNotFoundException();
     }
 
-    private static String openFileDialog(final String title, boolean isDirectory, FileNameExtensionFilter filter) throws FileNotFoundException {
+    private static String openFileDialog(final String title, boolean isDirectory, FileNameExtensionFilter filter) {
         JFileChooser chooser = new JFileChooser();
         chooser.setCurrentDirectory(new java.io.File("."));
         chooser.setDialogTitle(title);
