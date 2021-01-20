@@ -5,6 +5,8 @@ from lxml import etree as ET
 from pathlib import Path
 import argparse
 import re
+import os
+import errno
 
 
 silence_lenght = 1000
@@ -66,12 +68,21 @@ def make_files():
     targets_phonemes = []
     targets_persian_phonemes = []
     targets_filename = []
-    with open("words.txt", 'r') as f:
+
+    output_dir = "outputs"
+    if not os.path.exists(output_dir):
+        try:
+            os.makedirs(output_dir)
+        except OSError as exc: # Guard against race condition
+            if exc.errno != errno.EEXIST:
+                raise
+
+    with open("words.csv", 'r') as f:
         lines = f.readlines()
         for line in lines:
-            a = line.split(" - ")
-            filename = a[0]
-            targets_filename.append(filename[:3] + "let_" + filename[3:])
+            a = line.split(",")
+            file_name = a[3].replace(" ", "_").replace(u"\u200C", "_")
+            targets_filename.append("fc_let_n_" + file_name)
             targets_phonemes.append(a[1].split(" "))
             targets_persian_phonemes.append(a[2].strip().split(" "))
 
