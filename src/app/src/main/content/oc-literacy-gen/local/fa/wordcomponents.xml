@@ -147,7 +147,6 @@
         <word id="fc_n_اَسبِ_آبی">اَسبِ آبی</word>
         <word id="fc_n_اَسباب_بازی">اَسباب‌بازی</word>
         <word id="fc_n_اَست">اَست</word>
-        <word id="fc_n_اَست">اَست</word>
         <word id="fc_n_اُستُخوان">اُستُخوان</word>
         <word id="fc_n_اِستِکان">اِستِکان</word>
         <word id="fc_n_اِسم">اِسم</word>
@@ -278,7 +277,6 @@
         <word id="fc_n_پُخت">پُخت</word>
         <word id="fc_n_پِدَر">پِدَر</word>
         <word id="fc_n_پَر">پَر</word>
-        <word id="fc_n_پَر">پَر</word>
         <word id="fc_n_پُر">پُر</word>
         <word id="fc_n_پُرتِقال">پُرتِقال</word>
         <word id="fc_n_پَرچَم">پَرچَم</word>
@@ -288,7 +286,6 @@
         <word id="fc_n_پَرَستار">پَرَستار</word>
         <word id="fc_n_پَرَستو">پَرَستو</word>
         <word id="fc_n_پُرسِش">پُرسِش</word>
-        <word id="fc_n_پَرِش">پَرِش</word>
         <word id="fc_n_پَرِش">پَرِش</word>
         <word id="fc_n_پَرَنده">پَرَنده</word>
         <word id="fc_n_پُرنور">پُرنور</word>
@@ -371,7 +368,7 @@
         <word id="fc_n_تَنور">تَنور</word>
         <word id="fc_n_تَنها">تَنها</word>
         <word id="fc_n_تو">تو</word>
-        <word id="fc_n_تو">تو</word>
+        <word id="fc_n_تو_داخل">تو</word>
         <word id="fc_n_توپ">توپ</word>
         <word id="fc_n_توت">توت</word>
         <word id="fc_n_توت_فَرَنگی">توت فَرَنگی</word>
@@ -509,7 +506,6 @@
         <word id="fc_n_خَط">خَط</word>
         <word id="fc_n_خَط_کِش">خَط‌کِش</word>
         <word id="fc_n_خُفاش">خُفاش</word>
-        <word id="fc_n_خَم">خَم</word>
         <word id="fc_n_خَم">خَم</word>
         <word id="fc_n_خَمیردَندان">خَمیردَندان</word>
         <word id="fc_n_خَنجَر">خَنجَر</word>
@@ -796,8 +792,8 @@
         <word id="fc_n_شَهر">شَهر</word>
         <word id="fc_n_شیب">شیب</word>
         <word id="fc_n_شیر">شیر</word>
+        <word id="fc_n_شیر_حیوان">شیر</word>
         <word id="fc_n_شیرِآب">شیرِآب</word>
-        <word id="fc_n_شیر">شیر</word>
         <word id="fc_n_شیرخوار">شیرخوار</word>
         <word id="fc_n_شیرین">شیرین</word>
         <word id="fc_n_شیرینی">شیرینی</word>
