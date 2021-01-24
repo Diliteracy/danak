@@ -197,7 +197,7 @@ public class OC_Segblend extends OC_Wordcontroller
         }
         else
         {
-            sounds = currReadingWord.phonemes();
+            sounds = currReadingWord.phonemesPersian();
         }
         setUpImage(currReadingWord.imageName);
         setUpMainLabel(currWord);

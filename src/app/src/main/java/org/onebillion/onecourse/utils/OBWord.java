@@ -179,7 +179,7 @@ public class OBWord extends OBSyllable
         return phonemes;
     }
 
-    String[] compoundLetters = new String[]{"خوا","اُ","اِ","اَ"};
+    String[] compoundLetters = new String[]{"اُ","اِ","اَ"};
 
     /**
      * shaheen wrote this function
