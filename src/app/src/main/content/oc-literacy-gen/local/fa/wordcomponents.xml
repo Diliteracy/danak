@@ -3,6 +3,7 @@
     <phonemes>
         <phoneme id="is_آ">آ</phoneme>
         <phoneme id="is_ا">ا</phoneme>
+        <phoneme id="is_ﺎ">ﺎ</phoneme>
         <phoneme id="is_اَ">اَ</phoneme>
         <phoneme id="is_اِ">اِ</phoneme>
         <phoneme id="is_اُ">اُ</phoneme>
@@ -13,35 +14,70 @@
         <phoneme id="is_ﹻ">ﹻ</phoneme>
         <phoneme id="is_ﹷ">ﹷ</phoneme>
         <phoneme id="is_ﺑ">ﺑ</phoneme>
+        <phoneme id="is_ﺒ">ﺒ</phoneme>
+        <phoneme id="is_ﺐ">ﺐ</phoneme>
         <phoneme id="is_ب">ب</phoneme>
         <phoneme id="is_ﭘ">ﭘ</phoneme>
+        <phoneme id="is_ﭙ">ﭙ</phoneme>
+        <phoneme id="is_ﭗ">ﭗ</phoneme>
         <phoneme id="is_پ">پ</phoneme>
         <phoneme id="is_ﺗ">ﺗ</phoneme>
+        <phoneme id="is_ﺘ">ﺘ</phoneme>
+        <phoneme id="is_ﺖ">ﺖ</phoneme>
         <phoneme id="is_ت">ت</phoneme>
         <phoneme id="is_ﺛ">ﺛ</phoneme>
+        <phoneme id="is_ﺜ">ﺜ</phoneme>
+        <phoneme id="is_ﺚ">ﺚ</phoneme>
         <phoneme id="is_ث">ث</phoneme>
         <phoneme id="is_ﺟ">ﺟ</phoneme>
+        <phoneme id="is_ﺠ">ﺠ</phoneme>
+        <phoneme id="is_ﺞ">ﺞ</phoneme>
         <phoneme id="is_ج">ج</phoneme>
         <phoneme id="is_ﭼ">ﭼ</phoneme>
+        <phoneme id="is_ﭽ">ﭽ</phoneme>
+        <phoneme id="is_ﭻ">ﭻ</phoneme>
         <phoneme id="is_چ">چ</phoneme>
         <phoneme id="is_ﺣ">ﺣ</phoneme>
+        <phoneme id="is_ﺤ">ﺤ</phoneme>
+        <phoneme id="is_ﺢ">ﺢ</phoneme>
         <phoneme id="is_ح">ح</phoneme>
         <phoneme id="is_ﺧ">ﺧ</phoneme>
+        <phoneme id="is_ﺨ">ﺨ</phoneme>
+        <phoneme id="is_ﺦ">ﺦ</phoneme>
         <phoneme id="is_خ">خ</phoneme>
         <phoneme id="is_د">د</phoneme>
+        <phoneme id="is_ﺪ">ﺪ</phoneme>
         <phoneme id="is_ذ">ذ</phoneme>
+        <phoneme id="is_ﺬ">ﺬ</phoneme>
         <phoneme id="is_ر">ر</phoneme>
+        <phoneme id="is_ﺮ">ﺮ</phoneme>
         <phoneme id="is_ز">ز</phoneme>
+        <phoneme id="is_ﺰ">ﺰ</phoneme>
         <phoneme id="is_ژ">ژ</phoneme>
+        <phoneme id="is_ﮋ">ﮋ</phoneme>
         <phoneme id="is_ﺳ">ﺳ</phoneme>
+        <phoneme id="is_ﺴ">ﺴ</phoneme>
+        <phoneme id="is_ﺲ">ﺲ</phoneme>
         <phoneme id="is_س">س</phoneme>
         <phoneme id="is_ﺷ">ﺷ</phoneme>
+        <phoneme id="is_ﺸ">ﺸ</phoneme>
+        <phoneme id="is_ﺶ">ﺶ</phoneme>
         <phoneme id="is_ش">ش</phoneme>
         <phoneme id="is_ﺻ">ﺻ</phoneme>
+        <phoneme id="is_ﺼ">ﺼ</phoneme>
+        <phoneme id="is_ﺺ">ﺺ</phoneme>
         <phoneme id="is_ص">ص</phoneme>
         <phoneme id="is_ﺿ">ﺿ</phoneme>
+        <phoneme id="is_ﻀ">ﻀ</phoneme>
+        <phoneme id="is_ﺾ">ﺾ</phoneme>
         <phoneme id="is_ض">ض</phoneme>
+        <phoneme id="is_ﻃ">ﻃ</phoneme>
+        <phoneme id="is_ﻄ">ﻄ</phoneme>
+        <phoneme id="is_ﻂ">ﻂ</phoneme>
         <phoneme id="is_ط">ط</phoneme>
+        <phoneme id="is_ﻇ">ﻇ</phoneme>
+        <phoneme id="is_ﻈ">ﻈ</phoneme>
+        <phoneme id="is_ﻆ">ﻆ</phoneme>
         <phoneme id="is_ظ">ظ</phoneme>
         <phoneme id="is_ﻋ">ﻋ</phoneme>
         <phoneme id="is_ﻌ">ﻌ</phoneme>
@@ -52,34 +88,65 @@
         <phoneme id="is_ﻎ">ﻎ</phoneme>
         <phoneme id="is_غ">غ</phoneme>
         <phoneme id="is_ﻓ">ﻓ</phoneme>
+        <phoneme id="is_ﻔ">ﻔ</phoneme>
+        <phoneme id="is_ﻒ">ﻒ</phoneme>
         <phoneme id="is_ف">ف</phoneme>
         <phoneme id="is_ﻗ">ﻗ</phoneme>
+        <phoneme id="is_ﻘ">ﻘ</phoneme>
+        <phoneme id="is_ﻖ">ﻖ</phoneme>
         <phoneme id="is_ق">ق</phoneme>
         <phoneme id="is_ﮐ">ﮐ</phoneme>
+        <phoneme id="is_ﮑ">ﮑ</phoneme>
+        <phoneme id="is_ﮏ">ﮏ</phoneme>
         <phoneme id="is_ک">ک</phoneme>
         <phoneme id="is_ﮔ">ﮔ</phoneme>
+        <phoneme id="is_ﮕ">ﮕ</phoneme>
+        <phoneme id="is_ﮓ">ﮓ</phoneme>
         <phoneme id="is_گ">گ</phoneme>
         <phoneme id="is_ﻟ">ﻟ</phoneme>
+        <phoneme id="is_ﻠ">ﻠ</phoneme>
+        <phoneme id="is_ﻞ">ﻞ</phoneme>
         <phoneme id="is_ل">ل</phoneme>
         <phoneme id="is_ﻣ">ﻣ</phoneme>
+        <phoneme id="is_ﻤ">ﻤ</phoneme>
+        <phoneme id="is_ﻢ">ﻢ</phoneme>
         <phoneme id="is_م">م</phoneme>
         <phoneme id="is_ﻧ">ﻧ</phoneme>
+        <phoneme id="is_ﻨ">ﻨ</phoneme>
+        <phoneme id="is_ﻦ">ﻦ</phoneme>
         <phoneme id="is_ن">ن</phoneme>
         <phoneme id="is_و">و</phoneme>
+        <phoneme id="is_ﻮ">ﻮ</phoneme>
         <phoneme id="is_وو">و</phoneme>
         <phoneme id="is_ﻫ">ﻫ</phoneme>
         <phoneme id="is_ﻬ">ﻬ</phoneme>
         <phoneme id="is_ﻪ">ﻪ</phoneme>
         <phoneme id="is_ه">ه</phoneme>
         <phoneme id="is_ﻳ">ﻳ</phoneme>
+        <phoneme id="is_ﯿ">ﯿ</phoneme>
+        <phoneme id="is_ﻳﯿ">ﻳﯿ</phoneme>
+        <phoneme id="is_ﯽ">ﯽ</phoneme>
         <phoneme id="is_ی">ی</phoneme>
         <phoneme id="is_یی">ی</phoneme>
         <phoneme id="is_او">او</phoneme>
         <phoneme id="is_اﻳ">اﻳ</phoneme>
         <phoneme id="is_ای">ای</phoneme>
         <phoneme id="is_خوا">خوا</phoneme>
+        <phoneme id="is_ﻮا">ﻮا</phoneme>
+        <phoneme id="is_ﻋﻪ">ﻋﻪ</phoneme>
+        <phoneme id="is_ﻋﺎ">ﻋﺎ</phoneme>
+        <phoneme id="is_َﻌ">َﻌ</phoneme>
+        <phoneme id="is_ﻋَ">ﻋَ</phoneme>
+        <phoneme id="is_ﻌَ">ﻌَ</phoneme>
+        <phoneme id="is_ﻊَ">ﻊَ</phoneme>
         <phoneme id="is_عَ">عَ</phoneme>
+        <phoneme id="is_ﻋِ">ﻋِ</phoneme>
+        <phoneme id="is_ﻌِ">ﻌِ</phoneme>
+        <phoneme id="is_ﻊِ">ﻊِ</phoneme>
         <phoneme id="is_عِ">عِ</phoneme>
+        <phoneme id="is_ﻋُ">ﻋُ</phoneme>
+        <phoneme id="is_ﻌُ">ﻌُ</phoneme>
+        <phoneme id="is_ﻊُ">ﻊُ</phoneme>
         <phoneme id="is_عُ">عُ</phoneme>
     </phonemes>
     <syllables>
@@ -147,7 +214,7 @@
         <word id="fc_n_اَسبِ_آبی">اَسبِ آبی</word>
         <word id="fc_n_اَسباب_بازی">اَسباب‌بازی</word>
         <word id="fc_n_اَست">اَست</word>
-        <word id="fc_n_اُستُخوان">اُستُخوان</word>
+        <word id="fc_n_اُستُخوان" phonemes="is_اُ/is_ﺳ/is_ﺘ/is_ﹹ/is_ﺨ/is_وا/is_ن">اُستُخوان</word>
         <word id="fc_n_اِستِکان">اِستِکان</word>
         <word id="fc_n_اِسم">اِسم</word>
         <word id="fc_n_اِشاره">اِشاره</word>
@@ -171,13 +238,13 @@
         <word id="fc_n_اَنگُشت">اَنگُشت</word>
         <word id="fc_n_اَنگُشتان">اَنگُشتان</word>
         <word id="fc_n_اَنگور">اَنگور</word>
-        <word id="fc_n_او">او</word>
-        <word id="fc_n_ایران">ایران</word>
-        <word id="fc_n_ایستادَن">ایستادَن</word>
-        <word id="fc_n_ایستگاه">ایستگاه</word>
-        <word id="fc_n_ایشان">ایشان</word>
-        <word id="fc_n_این">این</word>
-        <word id="fc_n_این_ها">این‌ها</word>
+        <word id="fc_n_او" phonemes="is_او">او</word>
+        <word id="fc_n_ایران" phonemes="is_اﻳ/is_ﺮ/is_ا/is_ن">ایران</word>
+        <word id="fc_n_ایستادَن" phonemes="is_اﻳ/is_ﺴ/is_ﺘ/is_ﺎ/is_د/is_ﹷ/is_ن">ایستادَن</word>
+        <word id="fc_n_ایستگاه" phonemes="is_اﻳ/is_ﺴ/is_ﺘ/is_ﮕ/is_ﺎ/is_ه">ایستگاه</word>
+        <word id="fc_n_ایشان" phonemes="is_اﻳ/is_ﺸ/is_ﺎ/is_ن">ایشان</word>
+        <word id="fc_n_این" phonemes="is_اﻳ/is_ﻦ">این</word>
+        <word id="fc_n_این_ها" phonemes="is_اﻳ/is_ﻦ/is_ﻫ/is_ﺎ">این‌ها</word>
         <word id="fc_n_اِیوان">اِیوان</word>
         <word id="fc_n_با">با</word>
         <word id="fc_n_بابا">بابا</word>
@@ -246,7 +313,7 @@
         <word id="fc_n_بوفالو">بوفالو</word>
         <word id="fc_n_بوق">بوق</word>
         <word id="fc_n_بوقَلَمون">بوقَلَمون</word>
-        <word id="fc_n_بوییدَن">بوییدَن</word>
+        <word id="fc_n_بوییدَن" phonemes="is_ﺑ/is_ﻮ/is_ﻳﯿ/is_ﺪ/is_ﹷ/is_ن">بوییدَن</word>
         <word id="fc_n_به">به</word>
         <word id="fc_n_بَهار">بَهار</word>
         <word id="fc_n_بی">بی</word>
@@ -339,7 +406,7 @@
         <word id="fc_n_تَبَر">تَبَر</word>
         <word id="fc_n_تَپه">تَپه</word>
         <word id="fc_n_تَخت">تَخت</word>
-        <word id="fc_n_تَختِ_خواب">تَختِ‌خواب</word>
+        <word id="fc_n_تَختِ_خواب" phonemes="is_ﺗ/is_ﹷ/is_ﺨ/is_ﺖ/is_ﹻ/is_ﺧ/is_ﻮا/is_ب">تَختِ‌خواب</word>
         <word id="fc_n_تَخته">تَخته</word>
         <word id="fc_n_تَخته_سیاه">تَخته سیاه</word>
         <word id="fc_n_تَخته_سَنگ">تَخته‌سَنگ</word>
@@ -356,7 +423,7 @@
         <word id="fc_n_تُشَک">تُشَک</word>
         <word id="fc_n_تَصادُف">تَصادُف</word>
         <word id="fc_n_تَصویر">تَصویر</word>
-        <word id="fc_n_تَعقیب">تَعقیب</word>
+        <word id="fc_n_تَعقیب" phonemes="is_ﺗ/is_َﻌ/is_ﻘ/is_ﯿ/is_ﺐ">تَعقیب</word>
         <word id="fc_n_تِکان">تِکان</word>
         <word id="fc_n_تِلِفُنِ_هَمراه">تِلِفُنِ هَمراه</word>
         <word id="fc_n_تِلِویزیون">تِلِویزیون</word>
@@ -395,10 +462,10 @@
         <word id="fc_n_جانِوَرانِ_وَحشی">جانِوَرانِ وَحشی</word>
         <word id="fc_n_جایِزه">جایِزه</word>
         <word id="fc_n_جَدوَل">جَدوَل</word>
-        <word id="fc_n_جُرعه">جُرعه</word>
+        <word id="fc_n_جُرعه" phonemes="is_ﺟ/is_ﹹ/is_ﺮ/is_ﻋﻪ">جُرعه</word>
         <word id="fc_n_جَریان">جَریان</word>
         <word id="fc_n_جَریب">جَریب</word>
-        <word id="fc_n_جَعبه">جَعبه</word>
+        <word id="fc_n_جَعبه" phonemes="is_ﺟ/is_َﻌ/is_ﺒ/is_ﻪ">جَعبه</word>
         <word id="fc_n_جُغد">جُغد</word>
         <word id="fc_n_جَمع">جَمع</word>
         <word id="fc_n_جُمله">جُمله</word>

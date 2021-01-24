@@ -7,9 +7,8 @@
     <timing id="3" start="7.1986875" end="8.259583333333333" text="ت"/>
     <timing id="4" start="9.259583333333333" end="10.1733125" text="اِ"/>
     <timing id="5" start="11.1733125" end="12.1545625" text="س"/>
-    <timing id="6" start="13.1545625" end="14.227458333333333" text="ای"/>
-    <timing id="7" start="15.227458333333333" end="16.252354166666667" text="ی"/>
-    <timing id="8" start="17.252354166666667" end="18.617604166666666" text="آ"/>
-    <timing id="9" start="19.617604166666666" end="20.7105" text="ه"/>
+    <timing id="6" start="13.1545625" end="16.252354166666667" text="ای"/>
+    <timing id="7" start="17.252354166666667" end="18.617604166666666" text="آ"/>
+    <timing id="8" start="19.617604166666666" end="20.7105" text="ه"/>
   </timings>
 </xml>
