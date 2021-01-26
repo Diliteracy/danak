@@ -3,8 +3,7 @@
   <timings text="ل - اَ - پ - پ - اِ">
     <timing id="0" start="0" end="2.2159583333333335" text="ل"/>
     <timing id="1" start="3.2159583333333335" end="4.324854166666666" text="اَ"/>
-    <timing id="2" start="5.324854166666666" end="6.40575" text="پ"/>
-    <timing id="3" start="7.40575" end="8.486645833333334" text="پ"/>
-    <timing id="4" start="9.486645833333334" end="10.400375" text="اِ"/>
+    <timing id="2" start="5.324854166666666" end="8.486645833333334" text="پ"/>
+    <timing id="3" start="9.486645833333334" end="10.400375" text="اِ"/>
   </timings>
 </xml>

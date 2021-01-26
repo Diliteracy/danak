@@ -3,10 +3,9 @@
   <timings text="ر - اَ - د - د - اِ - پ - آ">
     <timing id="0" start="0" end="2.0808958333333334" text="ر"/>
     <timing id="1" start="3.0808958333333334" end="4.189791666666666" text="اَ"/>
-    <timing id="2" start="5.189791666666666" end="6.2866875" text="د"/>
-    <timing id="3" start="7.2866875" end="8.383583333333334" text="د"/>
-    <timing id="4" start="9.383583333333334" end="10.2973125" text="اِ"/>
-    <timing id="5" start="11.2973125" end="12.378208333333333" text="پ"/>
-    <timing id="6" start="13.378208333333333" end="14.743458333333333" text="آ"/>
+    <timing id="2" start="5.189791666666666" end="8.383583333333334" text="د"/>
+    <timing id="3" start="9.383583333333334" end="10.2973125" text="اِ"/>
+    <timing id="4" start="11.2973125" end="12.378208333333333" text="پ"/>
+    <timing id="5" start="13.378208333333333" end="14.743458333333333" text="آ"/>
   </timings>
 </xml>

@@ -218,7 +218,7 @@
         <word id="fc_n_اَسبِ_آبی">اَسبِ آبی</word>
         <word id="fc_n_اَسباب_بازی">اَسباب‌بازی</word>
         <word id="fc_n_اَست">اَست</word>
-        <word id="fc_n_اُستُخوان" phonemes="is_اُ/is_ﺳ/is_ﺘ/is_ﹹ/is_ﺨ/is_وا/is_ن">اُستُخوان</word>
+        <word id="fc_n_اُستُخوان" phonemes="is_اُ/is_ﺳ/is_ﺘ/is_ﹹ/is_ﺨ/is_ﻮا/is_ن">اُستُخوان</word>
         <word id="fc_n_اِستِکان">اِستِکان</word>
         <word id="fc_n_اِسم">اِسم</word>
         <word id="fc_n_اِشاره">اِشاره</word>
@@ -364,7 +364,7 @@
         <word id="fc_n_پَروانه">پَروانه</word>
         <word id="fc_n_پَرید">پَرید</word>
         <word id="fc_n_پَری_دَریایی">پَری‌دَریایی</word>
-        <word id="fc_n_پری_ِدَریایی">پری‌ِدَریایی</word>
+        <word id="fc_n_پَریِ_ِدَریایی">پَریِ‌ِدَریایی</word>
         <word id="fc_n_پَریدَن">پَریدَن</word>
         <word id="fc_n_پِزِشک">پِزِشک</word>
         <word id="fc_n_پَژمُرده">پَژمُرده</word>
@@ -427,7 +427,7 @@
         <word id="fc_n_تُشَک">تُشَک</word>
         <word id="fc_n_تَصادُف">تَصادُف</word>
         <word id="fc_n_تَصویر">تَصویر</word>
-        <word id="fc_n_تَعقیب" phonemes="is_ﺗ/is_ﹷﻌ/is_ﻘ/is_ﯿ/is_ﺐ">تَعقیب</word>
+        <word id="fc_n_تَعقیب">تَعقیب</word>
         <word id="fc_n_تِکان">تِکان</word>
         <word id="fc_n_تِلِفُنِ_هَمراه">تِلِفُنِ هَمراه</word>
         <word id="fc_n_تِلِویزیون">تِلِویزیون</word>
@@ -466,10 +466,10 @@
         <word id="fc_n_جانِوَرانِ_وَحشی">جانِوَرانِ وَحشی</word>
         <word id="fc_n_جایِزه">جایِزه</word>
         <word id="fc_n_جَدوَل">جَدوَل</word>
-        <word id="fc_n_جُرعه" phonemes="is_ﺟ/is_ﹹ/is_ﺮ/is_ﻋﻪ">جُرعه</word>
+        <word id="fc_n_جُرعه">جُرعه</word>
         <word id="fc_n_جَریان">جَریان</word>
         <word id="fc_n_جَریب">جَریب</word>
-        <word id="fc_n_جَعبه" phonemes="is_ﺟ/is_ﹷﻌ/is_ﺒ/is_ﻪ">جَعبه</word>
+        <word id="fc_n_جَعبه">جَعبه</word>
         <word id="fc_n_جُغد">جُغد</word>
         <word id="fc_n_جَمع">جَمع</word>
         <word id="fc_n_جُمله">جُمله</word>
@@ -584,15 +584,15 @@
         <word id="fc_n_خَنده">خَنده</word>
         <word id="fc_n_خَندید">خَندید</word>
         <word id="fc_n_خُنَک">خُنَک</word>
-        <word id="fc_n_خواب">خواب</word>
-        <word id="fc_n_خواست">خواست</word>
-        <word id="fc_n_خواستَن">خواستَن</word>
-        <word id="fc_n_خوانا">خوانا</word>
-        <word id="fc_n_خواند">خواند</word>
-        <word id="fc_n_خواندَن">خواندَن</word>
-        <word id="fc_n_خوانَنده">خوانَنده</word>
-        <word id="fc_n_خواهَر">خواهَر</word>
-        <word id="fc_n_خواهِش">خواهِش</word>
+        <word id="fc_n_خواب" phonemes="is_ﺧ/is_ﻮا/is_ب">خواب</word>
+        <word id="fc_n_خواست" phonemes="is_ﺧ/is_ﻮا/is_ﺳ/is_ﺖ">خواست</word>
+        <word id="fc_n_خواستَن" phonemes="is_ﺧ/is_ﻮا/is_ﺳ/is_ﺘ/is_ﹷ/is_ﻦ">خواستَن</word>
+        <word id="fc_n_خوانا" phonemes="is_ﺧ/is_ﻮا/is_ﻧ/is_ﺎ">خوانا</word>
+        <word id="fc_n_خواند" phonemes="is_ﺧ/is_ﻮا/is_ﻧ/is_ﺪ">خواند</word>
+        <word id="fc_n_خواندَن" phonemes="is_ﺧ/is_ﻮا/is_ﻧ/is_ﺪ/is_ﹷ/is_ن">خواندَن</word>
+        <word id="fc_n_خوانَنده" phonemes="is_ﺧ/is_ﻮا/is_ﻧ/is_ﹷ/is_ﻨ/is_ﺪ/is_ه">خوانَنده</word>
+        <word id="fc_n_خواهَر" phonemes="is_ﺧ/is_ﻮا/is_ﻫ/is_ﹷ/is_ﺮ">خواهَر</word>
+        <word id="fc_n_خواهِش" phonemes="is_ﺧ/is_ﻮا/is_ﻫ/is_ﹻ/is_ﺶ">خواهِش</word>
         <word id="fc_n_خوب">خوب</word>
         <word id="fc_n_خود">خود</word>
         <word id="fc_n_خودکار">خودکار</word>
@@ -783,12 +783,12 @@
         <word id="fc_n_سَرشیر">سَرشیر</word>
         <word id="fc_n_سَرما">سَرما</word>
         <word id="fc_n_سُفال">سُفال</word>
-        <word id="fc_n_سُفال_گر">سُفال‌گر</word>
+        <word id="fc_n_سُفال_گَر">سُفال‌گَر</word>
         <word id="fc_n_سِفید">سِفید</word>
         <word id="fc_n_سُقوط">سُقوط</word>
         <word id="fc_n_سِکسِکه">سِکسِکه</word>
         <word id="fc_n_سُکوت">سُکوت</word>
-        <word id="fc_n_سِکِه">سِکِه</word>
+        <word id="fc_n_سِکه">سِکه</word>
         <word id="fc_n_سَگ">سَگ</word>
         <word id="fc_n_سَلام">سَلام</word>
         <word id="fc_n_سَنبوسه">سَنبوسه</word>
@@ -841,7 +841,7 @@
         <word id="fc_n_شُستَن">شُستَن</word>
         <word id="fc_n_شِش">شِش</word>
         <word id="fc_n_شُش">شُش</word>
-        <word id="fc_n_شِش_ضِلعی" phonemes="is_ﺷ/is_ﹻ/is_ﺶ/is_ﺿ/is_ﹻ/is_ﻠ/is_ﻌﯽ">شِش ضِلعی</word>
+        <word id="fc_n_شِش_ضِلعی">شِش ضِلعی</word>
         <word id="fc_n_شَصت">شَصت</word>
         <word id="fc_n_شُغل">شُغل</word>
         <word id="fc_n_شِکار">شِکار</word>
@@ -865,7 +865,7 @@
         <word id="fc_n_شیر">شیر</word>
         <word id="fc_n_شیر_حیوان">شیر</word>
         <word id="fc_n_شیرِآب">شیرِآب</word>
-        <word id="fc_n_شیرخوار">شیرخوار</word>
+        <word id="fc_n_شیرخوار" phonemes="is_ﺷ/is_ﯿ/is_ﺮ/is_ﺧ/is_ﻮا/is_ر">شیرخوار</word>
         <word id="fc_n_شیرین">شیرین</word>
         <word id="fc_n_شیرینی">شیرینی</word>
         <word id="fc_n_شیشه">شیشه</word>
@@ -891,7 +891,7 @@
         <word id="fc_n_ضَرَبان">ضَرَبان</word>
         <word id="fc_n_ضَربه">ضَربه</word>
         <word id="fc_n_ضَرَر">ضَرَر</word>
-        <word id="fc_n_ضَعیف" phonemes="is_ﺿ/is_ﹷ/is_ﻌﯿ/is_ﻒ">ضَعیف</word>
+        <word id="fc_n_ضَعیف">ضَعیف</word>
         <word id="fc_n_طاق">طاق</word>
         <word id="fc_n_طاقچه">طاقچه</word>
         <word id="fc_n_طاق_ها">طاق‌ها</word>
@@ -985,7 +985,7 @@
         <word id="fc_n_قُفل">قُفل</word>
         <word id="fc_n_قُلاب">قُلاب</word>
         <word id="fc_n_قَلب">قَلب</word>
-        <word id="fc_n_قَلعه" phonemes="is_ﻗ/is_ﹷ/is_ﻠ/is_ﻌﻪ">قَلعه</word>
+        <word id="fc_n_قَلعه">قَلعه</word>
         <word id="fc_n_قُله">قُله</word>
         <word id="fc_n_قُمری">قُمری</word>
         <word id="fc_n_قَند">قَند</word>
@@ -996,7 +996,7 @@
         <word id="fc_n_قوری">قوری</word>
         <word id="fc_n_قوزَک">قوزَک</word>
         <word id="fc_n_قَهوه">قَهوه</word>
-        <word id="fc_n_قَهوه_ای">قَهوه‌ای</word>
+        <word id="fc_n_قَهوه_ای" phonemes="is_ﻗ/is_ﹷ/is_ﻬ/is_ﻮ/is_ه/is_ای">قَهوه‌ای</word>
         <word id="fc_n_قِیچی">قِیچی</word>
         <word id="fc_n_کاپشَن">کاپشَن</word>
         <word id="fc_n_کار">کار</word>
@@ -1147,7 +1147,7 @@
         <word id="fc_n_مُثَلَث">مُثَلَث</word>
         <word id="fc_n_مُچ_ِپا">مُچ‌ِپا</word>
         <word id="fc_n_مِداد">مِداد</word>
-        <word id="fc_n_مِدادشَمعی" phonemes="is_ﻣ/is_ﹻ/is_ﺪ/is_ا/is_د/is_ﺷ/is_ﹷ/is_ﻤ/is_ﻌﯽ">مِدادشَمعی</word>
+        <word id="fc_n_مِدادشَمعی">مِدادشَمعی</word>
         <word id="fc_n_مَدرِسه">مَدرِسه</word>
         <word id="fc_n_مُدیر">مُدیر</word>
         <word id="fc_n_مُرَبَع">مُرَبَع</word>
@@ -1156,11 +1156,11 @@
         <word id="fc_n_مَرد">مَرد</word>
         <word id="fc_n_مَردُم">مَردُم</word>
         <word id="fc_n_مُرغ">مُرغ</word>
-        <word id="fc_n_مُرغِ_ماهی_خوار">مُرغِ ماهی خوار</word>
+        <word id="fc_n_مُرغِ_ماهی_خوار" phonemes="is_ﻣ/is_ﹹ/is_ﺮ/is_غ/is_ﹻ/is_ﻣ/is_ﺎ/is_ﻫ/is_ﯽ/is_ﺧ/is_ﻮا/is_ر">مُرغِ ماهی خوار</word>
         <word id="fc_n_مُرَکَب">مُرَکَب</word>
         <word id="fc_n_مُروارید">مُروارید</word>
         <word id="fc_n_مَریض">مَریض</word>
-        <word id="fc_n_مَزرَعه" phonemes="is_ﻣ/is_ﹷ/is_ﺰ/is_ر/is_ﹷ/is_ﻋﻪ">مَزرَعه</word>
+        <word id="fc_n_مَزرَعه">مَزرَعه</word>
         <word id="fc_n_مُژده">مُژده</word>
         <word id="fc_n_مُژه">مُژه</word>
         <word id="fc_n_مُسافِران">مُسافِران</word>
@@ -1226,7 +1226,7 @@
         <word id="fc_n_نَخ">نَخ</word>
         <word id="fc_n_نَخَرید">نَخَرید</word>
         <word id="fc_n_نَخَندید">نَخَندید</word>
-        <word id="fc_n_نَخواند">نَخواند</word>
+        <word id="fc_n_نَخواند" phonemes="is_ﻧ/is_ﹷ/is_ﺨ/is_ﻮا/is_ﻧ/is_ﺪ">نَخواند</word>
         <word id="fc_n_نُخود">نُخود</word>
         <word id="fc_n_نُخود_سَبز">نُخود سَبز</word>
         <word id="fc_n_نَخورد">نَخورد</word>
@@ -1244,7 +1244,7 @@
         <word id="fc_n_نَشُست">نَشُست</word>
         <word id="fc_n_نَشِنید">نَشِنید</word>
         <word id="fc_n_نَظم">نَظم</word>
-        <word id="fc_n_نَعلبِکی" phonemes="is_ﻧ/is_ﹷﻌ/is_ﻠ/is_ﺒ/is_ﹻ/is_ﮑ/is_ﯽ">نَعلبِکی</word>
+        <word id="fc_n_نَعلبِکی">نَعلبِکی</word>
         <word id="fc_n_نَفَس">نَفَس</word>
         <word id="fc_n_نَفَهمید">نَفَهمید</word>
         <word id="fc_n_نُقره">نُقره</word>
@@ -1263,7 +1263,7 @@
         <word id="fc_n_نَوازِش">نَوازِش</word>
         <word id="fc_n_نَوَد">نَوَد</word>
         <word id="fc_n_نور">نور</word>
-        <word id="fc_n_نوراَفکَن">نوراَفکَن</word>
+        <word id="fc_n_نوراَفکَن" phonemes="is_ﻧ/is_ﻮ/is_ر/is_اَ/is_ﻓ/is_ﮑ/is_ﹷ/is_ﻦ">نوراَفکَن</word>
         <word id="fc_n_نوزاد">نوزاد</word>
         <word id="fc_n_نوزدَه">نوزدَه</word>
         <word id="fc_n_نوش">نوش</word>
