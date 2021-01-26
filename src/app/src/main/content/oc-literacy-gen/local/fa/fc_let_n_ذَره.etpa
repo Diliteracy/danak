@@ -3,8 +3,7 @@
   <timings text="ذ - اَ - ر - ر - اِ">
     <timing id="0" start="0" end="2.0768958333333334" text="ذ"/>
     <timing id="1" start="3.0768958333333334" end="4.185791666666667" text="اَ"/>
-    <timing id="2" start="5.185791666666667" end="6.2666875" text="ر"/>
-    <timing id="3" start="7.2666875" end="8.347583333333333" text="ر"/>
-    <timing id="4" start="9.347583333333333" end="10.2613125" text="اِ"/>
+    <timing id="2" start="5.185791666666667" end="8.347583333333333" text="ر"/>
+    <timing id="3" start="9.347583333333333" end="10.2613125" text="اِ"/>
   </timings>
 </xml>

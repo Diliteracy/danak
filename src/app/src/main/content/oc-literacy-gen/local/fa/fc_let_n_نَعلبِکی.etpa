@@ -1,12 +1,13 @@
 <xml>
   <creator name="program">KCIS-fc-let-creator</creator>
-  <timings text="ن - اَ - ل - ب - اِ - ک - ای">
+  <timings text="ن - اَ - اِ - ل - ب - اِ - ک - ای">
     <timing id="0" start="0" end="2.7058503401360543" text="ن"/>
     <timing id="1" start="3.7058503401360543" end="4.81475" text="اَ"/>
-    <timing id="2" start="5.81475" end="7.030708333333333" text="ل"/>
-    <timing id="3" start="8.030708333333333" end="9.171604166666667" text="ب"/>
-    <timing id="4" start="10.171604166666667" end="11.085333333333333" text="اِ"/>
-    <timing id="5" start="12.085333333333333" end="13.154229166666667" text="ک"/>
-    <timing id="6" start="14.154229166666667" end="15.227125" text="ای"/>
+    <timing id="2" start="5.81475" end="6.728479166666666" text="اِ"/>
+    <timing id="3" start="7.728479166666666" end="8.9444375" text="ل"/>
+    <timing id="4" start="9.9444375" end="11.085333333333333" text="ب"/>
+    <timing id="5" start="12.085333333333333" end="12.9990625" text="اِ"/>
+    <timing id="6" start="13.9990625" end="15.067958333333333" text="ک"/>
+    <timing id="7" start="16.067958333333333" end="17.140854166666667" text="ای"/>
   </timings>
 </xml>
