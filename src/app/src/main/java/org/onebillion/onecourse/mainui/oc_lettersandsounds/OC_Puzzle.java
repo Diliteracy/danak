@@ -222,7 +222,7 @@ public class OC_Puzzle extends OC_Wordcontroller
             if(showText == SHOW_TEXT_INITIAL)
             {
                 //word = rw.firstSound();
-                word = rw.phonemes().get(0).text;
+                word = rw.phonemesPersian().get(0).text;
 //                if (rw.syllables() == null || rw.syllables().size() == 0)
 //                {
 //                    word = rw.phonemes().get(0).text;

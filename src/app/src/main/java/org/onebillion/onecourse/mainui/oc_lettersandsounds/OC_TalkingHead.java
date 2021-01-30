@@ -464,7 +464,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         OBWord correctAnswer = (OBWord) answers.get(currNo);
         OBLabel label = action_getCorrectLabel();
         //
-        List<OBPhoneme> breakdown = correctAnswer.phonemes();
+        List<OBPhoneme> breakdown = correctAnswer.phonemesPersian();
         //
         String filename = new String(correctAnswer.audio()).replace("fc_", "fc_let_");
         AssetFileDescriptor fd = OBAudioManager.audioManager.getAudioPathFD(filename);
