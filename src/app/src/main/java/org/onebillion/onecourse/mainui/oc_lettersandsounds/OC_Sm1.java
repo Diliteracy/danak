@@ -101,7 +101,7 @@ public class OC_Sm1 extends OC_Wordcontroller
         for(String wid : wids)
         {
             OBWord rw =(OBWord )wordDict.get(wid);
-            if(!rw.phonemes().get(0).text.equals(sound))
+            if(!rw.phonemesPersian().get(0).text.equals(sound))
             {
                 result.add(wid);
                 if(result.size()  == nowords)
@@ -124,7 +124,7 @@ public class OC_Sm1 extends OC_Wordcontroller
         Log.i("%",currWordID);
         pics.add(im);
 
-        String firstsound = rw.phonemes().get(0).text;
+        String firstsound = rw.phonemesPersian().get(0).text;
         List<String> wds = wordsNotStartingWith(2,firstsound);
         for(String s : wds)
         {
