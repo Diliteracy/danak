@@ -216,6 +216,47 @@ public class OBWord extends OBSyllable
         return phonemes;
     }
 
+    /**
+     * mohammad: with phonemes = new ArrayList<>() we ignore phonemes parameter in wordcomponents.xml
+     * which is necessary for sm3a and puzzle units.
+     * @return correct phonemes ignoring wordcomponents.xml
+     */
+    public List<OBPhoneme> phonemesIgnoreWordComponents()
+    {
+        if (!phonemesChecked)
+        {
+            phonemes = new ArrayList<>();
+            for (OBSyllable syllable : syllables())
+            {
+                phonemes.addAll(syllable.phonemes);
+            }
+            String partPhoWordAudio = new String(soundid).replace("fc_", "fc_let_");
+            String fullpath = locationInSameDirectory(soundid, partPhoWordAudio);
+            if (fullpath != null)
+            {
+                fullpath = String.format("%s%s.%s", fullpath, partPhoWordAudio, "etpa");
+                List<List<Double>> phoTiming = OBUtils.ComponentTimingsForWord(fullpath);
+                //
+                if (phoTiming.size() > 0 && phoTiming.size() >= phonemes.size())
+                {
+                    List timingPhonemes = new ArrayList();
+                    int index = 0;
+                    for (OBPhoneme phoneme : phonemes)
+                    {
+                        OBPhoneme phoCopy = phoneme.copy();
+                        phoCopy.timings = (List<Object>) (Object) phoTiming.get(index);
+                        phoCopy.soundid = partPhoWordAudio;
+                        timingPhonemes.add(phoCopy);
+                        index++;
+                    }
+                    phonemes = timingPhonemes;
+                }
+                phonemesChecked = true;
+            }
+        }
+        return phonemes;
+    }
+
     public OBWord copy()
     {
         List<OBSyllable> syllablesClone = new ArrayList<OBSyllable>();
