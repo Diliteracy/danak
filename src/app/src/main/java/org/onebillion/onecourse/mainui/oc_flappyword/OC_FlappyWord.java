@@ -798,17 +798,18 @@ public class OC_FlappyWord extends OC_SectionController
             }
         });
     }
+    //Shaheen
     List<String> compounds = Arrays.asList("اُ","اَ","اِ");
     Map<Character, Character> erabEquiv = new HashMap<Character, Character>() {{
         put('\u064f', '\uFE79');//damma
         put('\u0650', '\uFE7B');//kasra
         put('\u064e', '\uFE77');//fatha
-
     }};
+    //end shaheen
     public void loadTarget(int targetIndex, boolean letterMode)
     {
-//        if(targetIndex == 0)
-//            eventTargets = OBUtils.randomlySortedArray(eventTargets);
+        if(targetIndex == 0)
+            eventTargets = OBUtils.randomlySortedArray(eventTargets);
         OBPhoneme target = eventTargets.get(targetIndex);
         for(OBControl letter : lettersSelection)
         {
@@ -868,6 +869,7 @@ public class OC_FlappyWord extends OC_SectionController
             parts = new ArrayList<>();
             for(int i=0; i<target.text.length(); i++)
             {
+            //shaheen: I had to rewrite this for handling the revolution made in words
                 String textPart="";
                 if (i == 0) {
                     for (String w : compounds) {
@@ -882,6 +884,7 @@ public class OC_FlappyWord extends OC_SectionController
                     Character equiv = erabEquiv.get(target.text.charAt(i));
                     if (equiv != null) textPart = equiv.toString();
                 }
+             //end shaheen
                 parts.add(new OBPhoneme(textPart,String.format("alph_%s",textPart)));
             }
         }
