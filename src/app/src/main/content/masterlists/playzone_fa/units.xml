@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<content token="16">
+<content token="52">
   <level id="1">
     <unit id="1.OC_BedtimeStory" target="OC_BedtimeStory" config="oc-reading/books/xr-choopandrooghgoo,oc-playzone" params="bedtimestories" targetDuration="2400" passThreshold="0.5" lang="fa" icon="icon_story" type="2" showBack="1"/>
     <unit id="1.OC_PlayZoneTypewrite" target="OC_PlayZoneTypewrite" config="oc-playzone" params="typewrite/keyboard=ث,ق,ف,غ,ع,ه,خ,ح,ج,چ,گ,s_back;ش,س,ی,ب,ل,ا,آ,ت,ن,ک,s_enter;ظ,ط,ژ,ز,ر,ذ,د,پ,و,م,ص,ض;#1614,#1616,#1615,#1548,s_space,#46,#1567,#33" targetDuration="-1" passThreshold="0.5" lang="fa" icon="icon_type" type="2" showBack="1"/>

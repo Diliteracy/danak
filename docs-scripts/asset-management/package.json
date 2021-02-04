@@ -5,8 +5,8 @@
   "main": "index.ts",
   "scripts": {
     "start": "tsc && node dist/index.js",
-    "start:all": "tsc && node dist/index.js --root-path \"A:/aa\" --diff all --batch all",
-    "start:version": "tsc && node dist/index.js --root-path \"A:/aa\" --diff 50 --batch 50"
+    "start:all": "tsc && node dist/index.js --root-path \"/home/mohammad/KCIS/SavadD/contents\" --diff all --batch all",
+    "start:version": "tsc && node dist/index.js --root-path \"/home/mohammad/KCIS/SavadD/contents\" --diff 51 --batch 52"
   },
   "keywords": [],
   "author": "",
