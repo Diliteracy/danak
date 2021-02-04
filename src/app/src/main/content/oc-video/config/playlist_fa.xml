@@ -12,6 +12,9 @@
     <video id="7.finger_counting_4plus7" frame="7.finger_counting_4plus7" file="7.finger_counting_4plus7.mp4" subtitles="7.finger_counting_4plus7.srt" title="4+7"/>
     <video id="32.kaka_kalaaghe-3" frame="32.kaka_kalaaghe-3" file="32.kaka_kalaaghe-3.mp4" subtitles="32.kaka_kalaaghe-3.srt" title="الف‌باورزی با کاکاکلاغه ۳"/>
     <video id="33.che-che-che" frame="33.che-che-che" file="33.che-che-che.mp4" subtitles="33.che-che-che.srt" title="چه و چه و چه یک بچه"/>
+    <video id="34.kaka_kalaaghe-4" frame="34.kaka_kalaaghe-4" file="34.kaka_kalaaghe-4.mp4" subtitles="34.kaka_kalaaghe-4.srt" title="الف‌باورزی با کاکاکلاغه ۴"/>
+    <video id="35.kaka_kalaaghe-5" frame="35.kaka_kalaaghe-5" file="35.kaka_kalaaghe-5.mp4" subtitles="35.kaka_kalaaghe-5.srt" title="الف‌باورزی با کاکاکلاغه ۵"/>
+    <video id="36.kaka_kalaaghe-6" frame="36.kaka_kalaaghe-6" file="36.kaka_kalaaghe-6.mp4" subtitles="36.kaka_kalaaghe-6.srt" title="الف‌باورزی با کاکاکلاغه ۶"/>
     <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>
     <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>
     <video id="10.finger_counting_9plus6" frame="10.finger_counting_9plus6" file="10.finger_counting_9plus6.mp4" subtitles="10.finger_counting_9plus6.srt" title="9+6"/>
@@ -29,11 +32,11 @@
     <video id="22.finger_counting_33minus7" frame="22.finger_counting_33minus7" file="22.finger_counting_33minus7.mp4" subtitles="22.finger_counting_33minus7.srt" title="33-7"/>
     <video id="23.finger_counting_37plus5" frame="23.finger_counting_37plus5" file="23.finger_counting_37plus5.mp4" subtitles="23.finger_counting_37plus5.srt" title="37+5"/>
     <video id="24.finger_counting_39minus4" frame="24.finger_counting_39minus4" file="24.finger_counting_39minus4.mp4" subtitles="24.finger_counting_39minus4.srt" title="39-4"/>
-    <video id="25.count_crocodile" frame="25.count_crocodile" file="25.count_crocodile.mp4" subtitles="25.count_crocodile.srt" title="شمارش با تمساح"/>
+    <!-- <video id="25.count_crocodile" frame="25.count_crocodile" file="25.count_crocodile.mp4" subtitles="25.count_crocodile.srt" title="شمارش با تمساح"/> -->
     <video id="26.count_bird" frame="26.count_bird" file="26.count_bird.mp4" subtitles="26.count_bird.srt" title="جمع زدن تا ده"/>
     <video id="27.minus_birds" frame="27.minus_birds" file="27.minus_birds.mp4" subtitles="27.minus_birds.srt" title="کم کردن از ده"/>
     <video id="28.count_sheep" frame="28.count_sheep" file="28.count_sheep.mp4" subtitles="28.count_sheep.srt" title="شمارش در خواب"/>
-    <video id="29.count_train" frame="29.count_train" file="29.count_train.mp4" subtitles="29.count_train.srt" title="قطار اعداد"/>
+    <!-- <video id="29.count_train" frame="29.count_train" file="29.count_train.mp4" subtitles="29.count_train.srt" title="قطار اعداد"/> -->
 
     <!-- Tablet Care -->
     <video id="tablet_care_fa" frame="tablet_care_fa" file="tablet_care_fa.mp4" subtitles="tablet_care_fa.srt" title="نگهداری از تبلت"/>

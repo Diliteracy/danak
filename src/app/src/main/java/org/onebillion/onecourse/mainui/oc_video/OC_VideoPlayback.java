@@ -250,8 +250,12 @@ public class OC_VideoPlayback extends OC_SectionController
             if (text.length() > 60) fontSize *= 0.9;
             //
             final OBLabel label = new OBLabel(text, plainFont(), fontSize);
-            label.setMaxWidth(textbox.width());
-            label.setJustification(OBTextLayer.JUST_LEFT);
+            // mohammad
+//            label.setMaxWidth(textbox.width());
+//            label.setJustification(OBTextLayer.JUST_LEFT);
+
+            label.setJustification(OBTextLayer.JUST_CENTRE);
+            // end
             label.setLineSpaceMultiplier(1.2f);
             label.sizeToBoundingBox();
             label.setPosition(new PointF(textbox.position().x, textbox.position().y));
