@@ -23,11 +23,7 @@ import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OBWord;
 import org.onebillion.onecourse.utils.OB_Maths;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Created by michal on 10/04/2017.
@@ -802,7 +798,14 @@ public class OC_FlappyWord extends OC_SectionController
             }
         });
     }
-
+    //Shaheen
+    List<String> compounds = Arrays.asList("اُ","اَ","اِ");
+    Map<Character, Character> erabEquiv = new HashMap<Character, Character>() {{
+        put('\u064f', '\uFE79');//damma
+        put('\u0650', '\uFE7B');//kasra
+        put('\u064e', '\uFE77');//fatha
+    }};
+    //end shaheen
     public void loadTarget(int targetIndex, boolean letterMode)
     {
         if(targetIndex == 0)
@@ -866,7 +869,22 @@ public class OC_FlappyWord extends OC_SectionController
             parts = new ArrayList<>();
             for(int i=0; i<target.text.length(); i++)
             {
-                String textPart = target.text.substring(i,i+1);
+            //shaheen: I had to rewrite this for handling the revolution made in words
+                String textPart="";
+                if (i == 0) {
+                    for (String w : compounds) {
+                        if (target.text.startsWith(w)) {
+                            textPart = w;
+                            i++;
+                        }
+                    }
+                    if (textPart.isEmpty()) textPart = target.text.substring(i, i + 1);
+                } else {
+                    textPart = target.text.substring(i, i + 1);
+                    Character equiv = erabEquiv.get(target.text.charAt(i));
+                    if (equiv != null) textPart = equiv.toString();
+                }
+             //end shaheen
                 parts.add(new OBPhoneme(textPart,String.format("alph_%s",textPart)));
             }
         }

@@ -12,8 +12,6 @@ import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBImage;
 import org.onebillion.onecourse.controls.OBLabel;
 import org.onebillion.onecourse.controls.OBPath;
-import org.onebillion.onecourse.glstuff.OBRenderer;
-import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
@@ -222,7 +220,8 @@ public class OC_Puzzle extends OC_Wordcontroller
             if(showText == SHOW_TEXT_INITIAL)
             {
                 //word = rw.firstSound();
-                word = rw.phonemes().get(0).text;
+                String properPrefix= startsWithSpecialCharacters(rw.text);
+                word = properPrefix == null ? rw.phonemesIgnoreWordComponents().get(0).text : properPrefix;
 //                if (rw.syllables() == null || rw.syllables().size() == 0)
 //                {
 //                    word = rw.phonemes().get(0).text;
@@ -248,6 +247,16 @@ public class OC_Puzzle extends OC_Wordcontroller
             puzzle.setOpacity(0);
             //animDone = true;
         }
+    }
+
+    private String startsWithSpecialCharacters(String text) {
+        String[] specials = new String[]{"عا", "اُ", "اِ", "اَ", "ای", "او", "عَ", "عُ", "عِ"};
+
+        for (String item : specials){
+            if (text.startsWith(item))
+                return item;
+        }
+        return null;
     }
 
     public void setSceneb1()
