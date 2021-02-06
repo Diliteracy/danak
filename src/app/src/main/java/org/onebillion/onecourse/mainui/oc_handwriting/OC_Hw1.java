@@ -46,7 +46,7 @@ public class OC_Hw1 extends OC_Hw
         if(exampleGroup.width() > 0.35f*board.width())
             exampleGroup.setScale(0.35f*board.width()/exampleGroup.width());
 
-        exampleGroup.setPosition(OB_Maths.locationForRect(0.25f,0.5f,board.frame()));
+        exampleGroup.setPosition(OB_Maths.locationForRect(0.75f,0.5f,board.frame()));
         alighGroupAroundXbox(exampleGroup);
         exampleGroup.setZPosition(4);
 
@@ -56,7 +56,7 @@ public class OC_Hw1 extends OC_Hw
         attachControl(guideGroup);
         showAllStrokes(guideGroup);
         guideGroup.setOpacity(0.3f);
-        guideGroup.setPosition(OB_Maths.locationForRect(0.75f,0.5f,objectDict.get("board").frame()));
+        guideGroup.setPosition(OB_Maths.locationForRect(0.25f,0.5f,objectDict.get("board").frame()));
         guideGroup.setBottom(exampleGroup.bottom());
         guideGroup.hide();
 
@@ -232,14 +232,14 @@ public class OC_Hw1 extends OC_Hw
         {
             loadPointer(POINTER_LEFT);
             moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO2",0,0.3f);
-            moveScenePointer(OB_Maths.locationForRect(0.5f,0.9f,objectDict.get("board").frame()),-30,0.5f,"DEMO2",1,0.3f);
+            moveScenePointer(OB_Maths.locationForRect(0.8f,0.8f,objectDict.get("board").frame()),-30,0.5f,"DEMO2",1,0.3f);
             demoLetterPaths();
 
             waitForSecs(0.3f);
 
             showLinesAndGuide(guideGroup);
             waitForSecs(0.3f);
-            moveScenePointer(OB_Maths.locationForRect(0.8f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO3",0,0.3f);
+            moveScenePointer(OB_Maths.locationForRect(0.4f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO3",0,0.3f);
             demoPointerTracePath();
 
             arrowButton.show();
@@ -256,7 +256,7 @@ public class OC_Hw1 extends OC_Hw
         else
         {
             loadPointer(POINTER_LEFT);
-            moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO4",0,0.3f);
+            moveScenePointer(OB_Maths.locationForRect(0.4f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO4",0,0.3f);
         }
 
         demoLetterPaths();
@@ -264,7 +264,7 @@ public class OC_Hw1 extends OC_Hw
         showLinesAndGuide(guideGroup);
         waitForSecs(0.3f);
 
-        moveScenePointer(OB_Maths.locationForRect(0.75f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO5",0,0.3f);
+        moveScenePointer(OB_Maths.locationForRect(0.4f,0.8f,objectDict.get("board").frame()),-40,0.5f,"DEMO5",0,0.3f);
         waitSFX();
         waitForSecs(0.3f);
         moveScenePointer(OB_Maths.locationForRect(0.6f,1f,objectDict.get("eraser").frame()),-30,0.5f,"DEMO6",0,0.3f);
