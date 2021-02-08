@@ -254,6 +254,7 @@
         <word id="fc_n_با">با</word>
         <word id="fc_n_بابا">بابا</word>
         <word id="fc_n_باد">باد</word>
+        <word id="fc_n_بادام">بادام</word>
         <word id="fc_n_بادام_زَمینی">بادام‌زَمینی</word>
         <word id="fc_n_بادبادَک">بادبادَک</word>
         <word id="fc_n_بادبان">بادبان</word>
@@ -405,6 +406,7 @@
         <word id="fc_n_تابلو">تابلو</word>
         <word id="fc_n_تار">تار</word>
         <word id="fc_n_تاریک">تاریک</word>
+        <word id="fc_n_تاریکی">تاریکی</word>
         <word id="fc_n_تاس">تاس</word>
         <word id="fc_n_تاکسی">تاکسی</word>
         <word id="fc_n_تَب">تَب</word>
@@ -552,6 +554,7 @@
         <word id="fc_n_خارپُشت">خارپُشت</word>
         <word id="fc_n_خارِش">خارِش</word>
         <word id="fc_n_خاک">خاک</word>
+        <word id="fc_n_خاکِستَری">خاکِستَری</word>
         <word id="fc_n_خالِص">خالِص</word>
         <word id="fc_n_خاله">خاله</word>
         <word id="fc_n_خام">خام</word>
@@ -996,6 +999,7 @@
         <word id="fc_n_قورباغه">قورباغه</word>
         <word id="fc_n_قوری">قوری</word>
         <word id="fc_n_قوزَک">قوزَک</word>
+        <word id="fc_n_قوطی">قوطی</word>
         <word id="fc_n_قَهوه">قَهوه</word>
         <word id="fc_n_قَهوه_ای" phonemes="is_ﻗ/is_ﹷ/is_ﻬ/is_ﻮ/is_ه/is_ای">قَهوه‌ای</word>
         <word id="fc_n_قِیچی">قِیچی</word>
@@ -1005,6 +1009,7 @@
         <word id="fc_n_کارشِناس">کارشِناس</word>
         <word id="fc_n_کاسه">کاسه</word>
         <word id="fc_n_کاشِف">کاشِف</word>
+        <word id="fc_n_کاغَذ">کاغَذ</word>
         <word id="fc_n_کالا">کالا</word>
         <word id="fc_n_کاموا">کاموا</word>
         <word id="fc_n_کامیون">کامیون</word>
@@ -1048,6 +1053,7 @@
         <word id="fc_n_کَندو">کَندو</word>
         <word id="fc_n_کُنده">کُنده</word>
         <word id="fc_n_کوبیدَن">کوبیدَن</word>
+        <word id="fc_n_کوچَک">کوچَک</word>
         <word id="fc_n_کوچه">کوچه</word>
         <word id="fc_n_کودَک">کودَک</word>
         <word id="fc_n_کودَکان">کودَکان</word>
@@ -1138,6 +1144,7 @@
         <word id="fc_n_ماژیک">ماژیک</word>
         <word id="fc_n_ماست">ماست</word>
         <word id="fc_n_ماسه">ماسه</word>
+        <word id="fc_n_مامان">مامان</word>
         <word id="fc_n_ماه">ماه</word>
         <word id="fc_n_ماهواره">ماهواره</word>
         <word id="fc_n_ماهی">ماهی</word>
@@ -1323,6 +1330,7 @@
         <word id="fc_n_هَمراهی">هَمراهی</word>
         <word id="fc_n_هَمسَر">هَمسَر</word>
         <word id="fc_n_هَمه">هَمه</word>
+        <word id="fc_n_هَواپِیما">هَواپِیما</word>
         <word id="fc_n_هوهو">هوهو</word>
         <word id="fc_n_هَویج">هَویج</word>
         <word id="fc_n_هَیاهو">هَیاهو</word>
