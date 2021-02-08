@@ -324,7 +324,7 @@ public class OC_Hw1 extends OC_Hw
 
         animateLinesOn();
         loadPointer(POINTER_LEFT);
-        moveScenePointer(OB_Maths.locationForRect(0.75f,0.7f,objectDict.get("board").frame()),-40,0.5f,"DEMO",0,0.5f);
+        moveScenePointer(OB_Maths.locationForRect(0.4f,0.7f,objectDict.get("board").frame()),-40,0.5f,"DEMO",0,0.5f);
         thePointer.hide();
         arrowButton.hide();
         startScene();
