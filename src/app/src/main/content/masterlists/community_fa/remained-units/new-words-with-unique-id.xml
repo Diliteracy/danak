@@ -434,7 +434,7 @@
     </level>
     <level id="11">
         <unit id="hKP.OC_Spell2" target="OC_Spell2" config="oc-spelling,oc-literacy-gen" params="spelling;spl2/letteraudio=none/demo=false/showpic=true/rademo=false/words=fc_n_باد;fc_n_بام;fc_n_آب;fc_n_بابا;fc_n_مِداد;fc_n_مامان" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0453" ub_index="494" awardStar="-1" />
-        <unit id="U6M.OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=fc_n_هَدیه,fc_n_هُلو,fc_n_هَواپیما" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0160" ub_index="174" awardStar="-1" />
+        <unit id="U6M.OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=fc_n_هَدیه,fc_n_هُلو,fc_n_هَواپِیما" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0160" ub_index="174" awardStar="-1" />
         <unit id="pOY.OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=fc_n_ماه,fc_n_تِمساح,fc_n_بادام" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0160" ub_index="174" awardStar="-1" />
         <unit id="OEO.OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=fc_n_توت,fc_n_خاکِستَری,fc_n_تاریکی" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0160" ub_index="174" awardStar="-1" />
         <unit id="vQV.OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=fc_n_کِلید,fc_n_کودَک,fc_n_کوچَک" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0160" ub_index="174" awardStar="-1" />
