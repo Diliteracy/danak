@@ -348,14 +348,27 @@ public class OC_Spell extends OC_Wordcontroller
     String[] compoundLetters = new String[]{"او","خوا","ای","اُ","اِ","اَ"};
     //end
 
+    // mohammad: most words with ein letter in wordcomponents.xml have phonemes.
+    // but in this unit there is no need for these words' phonemes, so we will ignore them.
+    protected List<String> ein = new ArrayList<>(Arrays.asList("ﻋَ","ﻌَ","ﻊَ","عَ","ﻋِ","ﻌِ","ﻊِ","عِ","ﻋُ","ﻌُ","ﻊُ","عُ","ﻋﺎ"));
+
+    protected boolean doPhonemesHaveEin(List<OBPhoneme> phonemes) {
+        for (OBPhoneme item : phonemes) {
+            if (ein.contains(item.text)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // end
+
     List<String>arrayFromText(String text)
     {
         List<String>strarr = new ArrayList<>();
         //shaheen: if word phonemes isn't empty we have to work on that only
-        if (!wordPhonemes.isEmpty()){
+        if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
             int offset = 0;
-            for (OBPhoneme item :
-                    wordPhonemes) {
+            for (OBPhoneme item : wordPhonemes) {
                 int length = item.text.length();
                 String partToAdd = text.substring(offset, offset + length);
                 char firstLetter = partToAdd.charAt(0);
@@ -363,9 +376,8 @@ public class OC_Spell extends OC_Wordcontroller
                     offset++;
                     partToAdd = text.substring(offset, offset + length);
                 }
-                    strarr.add(partToAdd);
-                    offset += length;
-
+                strarr.add(partToAdd);
+                offset += length;
             }
             return strarr;
         }
@@ -942,7 +954,9 @@ public class OC_Spell extends OC_Wordcontroller
                     lab.setColour(Color.RED);
                     //shaheen
 //                    playLetterAudio(lab.text() );
-                    if (wordPhonemes.isEmpty()){
+                    if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
+                        playLetterAudio(wordPhonemes.get(letterIdx).text);
+                    } else {
                         char c = normalText.charAt(letterIdx + offset);
                         if (c == '\u200c' || c == ' ') {
                             offset++;
@@ -957,8 +971,6 @@ public class OC_Spell extends OC_Wordcontroller
                                 }
                         }
                         playLetterAudio(String.valueOf(soundToPlay));
-                    }else{
-                        playLetterAudio(wordPhonemes.get(letterIdx).text);
                     }
                     //end
                 }

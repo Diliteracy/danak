@@ -84,7 +84,7 @@ public class OC_Spell1 extends OC_Spell
                     c = normalText.charAt(i + offset);
                 }
                 String soundToPlay = String.valueOf(c);
-                if (!wordPhonemes.isEmpty()){
+                if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
                     soundToPlay=wordPhonemes.get(i).text;
 //                    offset++;
                 }else
