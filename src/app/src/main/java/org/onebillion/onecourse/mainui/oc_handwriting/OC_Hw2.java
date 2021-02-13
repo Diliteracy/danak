@@ -110,6 +110,7 @@ public class OC_Hw2 extends OC_Hw
         });
     }
 
+    // mohammad
     public void setSceneXX(String scene)
     {
         initScene();
@@ -118,8 +119,7 @@ public class OC_Hw2 extends OC_Hw
         if(guideGroup != null)
             detachControl(guideGroup);
 
-        // joker: changed font width from 20 to 15
-        guideGroup = loadPaths(currentWord.text, Color.WHITE, applyGraphicScale(15), false);
+        guideGroup = loadPaths_persian(currentWord.text, Color.WHITE, applyGraphicScale(165));
 
         if(guideGroup.height() > 0.72f*board.height())
             guideGroup.setScale(0.72f*board.height()/guideGroup.height());
@@ -132,11 +132,12 @@ public class OC_Hw2 extends OC_Hw
         guideGroup.setZPosition(4);
 
 
-        setupLinesForGroup(guideGroup);
+        setupLineForPersianWord(guideGroup);
 
         guideGroup.setOpacity(0.3F);
 
-        setGroupPaths(guideGroup,applyGraphicScale(15));
+        guideGroup.show();
+        attachControl(guideGroup);
 
         picture = loadImageWithName(currentWord.ImageFileName(), new PointF(0,0), picturebg.bounds());
         picture.setScale(picturebg.bounds.width()/(picture.width()+applyGraphicScale(4)));
@@ -145,7 +146,7 @@ public class OC_Hw2 extends OC_Hw
         picture.setZPosition(39);
         picture.hide();
 
-        guideGroup.setScreenMaskControl(boardMask);
+//        guideGroup.setScreenMaskControl(boardMask);
 
         guideGroup.hide();
 
@@ -222,7 +223,7 @@ public class OC_Hw2 extends OC_Hw
 
         loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(0.8f,1f,board.frame()),-30,0.5f,"DEMO2",0,0.3f);
-        moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,board.frame()),-25,0.5f,"DEMO2",1,0.3f);
+        moveScenePointer(OB_Maths.locationForRect(0.6f,0.9f,board.frame()),-25,0.5f,"DEMO2",1,0.3f);
 
         showPicture();
         waitForSecs(0.3f);
@@ -232,10 +233,10 @@ public class OC_Hw2 extends OC_Hw
         showLettersAndPlay();
         animateLinesOn();
 
-        moveScenePointer(OB_Maths.locationForRect(0.6f,1.05f,convertRectFromControl(guideGroup.objectDict.get("Path1_1").frame(),guideGroup)),-40,0.5f,"DEMO3",0,0.3f);
+        moveScenePointer(OB_Maths.locationForRect(1f,1.05f,convertRectFromControl(guideGroup.bounds(),guideGroup)),-20,0.5f,"DEMO3",0,0.3f);
         playAudioScene("DEMO3",1,false);
         PointF loc = OC_Generic.copyPoint(thePointer.position());
-        loc.x = OB_Maths.locationForRect(1f,1f,guideGroup.frame()).x;
+        loc.x = OB_Maths.locationForRect(0f,1f,guideGroup.frame()).x;
         movePointerToPoint(loc,-25,1f,true);
         waitAudio();
         waitForSecs(0.3f);
