@@ -439,6 +439,7 @@ public class OC_Spell extends OC_Wordcontroller
         //end
         List<String> temp = arrayFromText(text);
         //shaheen: we need to remove half-space and space
+        offset = 0;
         List<String> temp2 = new ArrayList<>();
         for(String phoneme: temp){
             if (!(phoneme.charAt(0) == '\u200c' || phoneme.charAt(0) == ' '))
