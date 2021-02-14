@@ -513,6 +513,14 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 if (_aborting) return;
                 //
                 Integer endRange = startRange + sound.text.length();
+
+                // mohammad: skip space and half-space
+                String text = correctAnswer.text.substring(startRange, endRange);
+                if (text.equals("\u200c") || text.equals(" ")) {
+                    startRange++;
+                    endRange++;
+                }
+
                 action_highlightWord(correctAnswer, label, startRange, endRange, true);
                 //
                 avatarShowMouthFrameForText(sound.text, false);
