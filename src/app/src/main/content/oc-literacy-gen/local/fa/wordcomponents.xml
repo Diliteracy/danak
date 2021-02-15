@@ -4,6 +4,9 @@
         <phoneme id="is_آ">آ</phoneme>
         <phoneme id="is_ا">ا</phoneme>
         <phoneme id="is_ﺎ">ﺎ</phoneme>
+        <phoneme id="is_ﺎَ">ﺎَ</phoneme>
+        <phoneme id="is_ﺎِ">ﺎِ</phoneme>
+        <phoneme id="is_ﺎُ">ﺎُ</phoneme>
         <phoneme id="is_اَ">اَ</phoneme>
         <phoneme id="is_اِ">اِ</phoneme>
         <phoneme id="is_اُ">اُ</phoneme>
@@ -1284,7 +1287,7 @@
         <word id="fc_n_نَیافت">نَیافت</word>
         <word id="fc_n_نَیاُفتاد">نَیاُفتاد</word>
         <word id="fc_n_نَیامَد">نَیامَد</word>
-        <word id="fc_n_نَیاَنداخت">نَیاَنداخت</word>
+        <word id="fc_n_نَیاَنداخت" phonemes="is_ﻧ/is_ﹷ/is_ﯿ/is_ﺎَ/is_ﻧ/is_ﺪ/is_ا/is_ﺧ/is_ﺖ">نَیاَنداخت</word>
         <word id="fc_n_نَیاوَرد">نَیاوَرد</word>
         <word id="fc_n_نِیزار">نِیزار</word>
         <word id="fc_n_نیست">نیست</word>
