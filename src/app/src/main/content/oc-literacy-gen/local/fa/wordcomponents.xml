@@ -128,6 +128,7 @@
         <phoneme id="is_ﻳ">ﻳ</phoneme>
         <phoneme id="is_ﯿ">ﯿ</phoneme>
         <phoneme id="is_ﻳﯿ">ﻳﯿ</phoneme>
+        <phoneme id="is_ﻮﻳ">ﻮﻳ</phoneme>
         <phoneme id="is_ﯽ">ﯽ</phoneme>
         <phoneme id="is_ی">ی</phoneme>
         <phoneme id="is_یی">ی</phoneme>
@@ -200,6 +201,7 @@
         <word id="fc_n_آن_ها">آن‌ها</word>
         <word id="fc_n_آواز">آواز</word>
         <word id="fc_n_آوَرد">آوَرد</word>
+        <word id="fc_n_آویزان">آویزان</word>
         <word id="fc_n_آویزان_کَردَن">آویزان کَردَن</word>
         <word id="fc_n_آهو">آهو</word>
         <word id="fc_n_آیِنه">آیِنه</word>
@@ -333,6 +335,7 @@
         <word id="fc_n_بیل">بیل</word>
         <word id="fc_n_بیمار">بیمار</word>
         <word id="fc_n_بی_نَظم">بی‌نَظم</word>
+        <word id="fc_n_بی_نَظمی">بی‌نَظمی</word>
         <word id="fc_n_بینی">بینی</word>
         <word id="fc_n_پا">پا</word>
         <word id="fc_n_پادَری">پادَری</word>
@@ -611,6 +614,7 @@
         <word id="fc_n_خوشه">خوشه</word>
         <word id="fc_n_خون">خون</word>
         <word id="fc_n_خویش">خویش</word>
+        <word id="fc_n_خویشاوَند" phonemes="is_ﺧ/is_ﻮﻳ/is_ﺸ/is_ﺎ/is_و/is_ﹷ/is_ﻧ/is_ﺪ">خویشاوَند</word>
         <word id="fc_n_خیابان">خیابان</word>
         <word id="fc_n_خیار">خیار</word>
         <word id="fc_n_خَیاط">خَیاط</word>
