@@ -494,3 +494,5 @@ C1z.OC_TalkingHead|th/breakdown=phoneme/demo=true/words=fc_n_دَمپایی,fc_n
 DEb.OC_TalkingHead|th/breakdown=phoneme/demo=true/words=fc_n_سایه,fc_n_گِریه,fc_n_چِلچِله;fc_n_ثانیه,fc_n_هَدیه,fc_n_چَهارپایه/answers=fc_n_گِریه,fc_n_هَدیه|oc-lettersandsounds,oc-literacy-gen
 GxC.OC_TalkingHead|th/breakdown=phoneme/demo=true/words=fc_n_ژِله,fc_n_میله,fc_n_تیله;fc_n_خاله,fc_n_چاله,fc_n_قُله/answers=fc_n_میله,fc_n_چاله|oc-lettersandsounds,oc-literacy-gen
 Wc0.OC_TalkingHead|th/breakdown=phoneme/demo=true/words=fc_n_بَسته,fc_n_بوسه,fc_n_نَقشه;fc_n_مَنظَره,fc_n_کوسه,fc_n_زَنجِره/answers=fc_n_بوسه,fc_n_کوسه|oc-lettersandsounds,oc-literacy-gen
+Mel.OC_Lg1|lg/type=small/presenter=false/mode1b=fc_n_نَزدیک,fc_n_دور,fc_n_کوچَک,fc_n_بُزُرگ,fc_n_بالا,fc_n_پایین,fc_n_کَم,fc_n_زیاد/size=3/trials=12/distractors=fc_n_حَرف|oc-listeninggame,oc-literacy-gen
+WwO.OC_Sm3c|sm3;sm3c/demo=false/words=fc_n_نَزدیک,fc_n_دور,fc_n_کوچَک;fc_n_بُزُرگ,fc_n_دِرَخت,fc_n_دُختَر|oc-lettersandsounds,oc-literacy-gen
