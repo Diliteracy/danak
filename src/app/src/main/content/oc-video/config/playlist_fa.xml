@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<playlist>
+        <playlist>
     <!-- Our Animations -->
     <video id="4.final" frame="4.final" file="4.final.mp4" subtitles="4.final.srt" title="شعر یک تا پنج"/>
     <video id="1.count_ducks" frame="1.count_ducks" file="1.count_ducks.mp4" subtitles="1.count_ducks.srt" title="شمارش اردک"/>
+    <video id="surfing" frame="surfing" file="surfing.mp4" subtitles="surfing.srt" title="Transport: Cruise ship"/>
+    <video id="beetle" frame="beetle" file="beetle.mp4" subtitles="beetle.srt" title="Transport: Cruise ship"/>
     <video id="2.duck" frame="2.duck" file="2.duck.mp4" subtitles="2.duck.srt" title="نقاشی اردک"/>
     <video id="3.elephant" frame="3.elephant" file="3.elephant.mp4" subtitles="3.elephant.srt" title="نقاشی فیل"/>
     <video id="30.kaka_kalaaghe" frame="30.kaka_kalaaghe" file="30.kaka_kalaaghe.mp4" subtitles="30.kaka_kalaaghe.srt" title="الف‌باورزی با کاکاکلاغه"/>
@@ -36,6 +38,7 @@
     <video id="26.count_bird" frame="26.count_bird" file="26.count_bird.mp4" subtitles="26.count_bird.srt" title="جمع زدن تا ده"/>
     <video id="27.minus_birds" frame="27.minus_birds" file="27.minus_birds.mp4" subtitles="27.minus_birds.srt" title="کم کردن از ده"/>
     <video id="28.count_sheep" frame="28.count_sheep" file="28.count_sheep.mp4" subtitles="28.count_sheep.srt" title="شمارش در خواب"/>
+    <video id="sports_skateboarding" frame="sports_skateboarding" file="sports_skateboarding.mp4" subtitles="sports_skateboarding.srt" title="Transport: Cruise ship"/>
     <!-- <video id="29.count_train" frame="29.count_train" file="29.count_train.mp4" subtitles="29.count_train.srt" title="قطار اعداد"/> -->
 
     <!-- Tablet Care -->
@@ -50,56 +53,80 @@
 
     <!-- Cities Aerial -->
     <video id="cities_aerial_london" frame="cities_aerial_london" file="cities_aerial_london.mp4" subtitles="cities_aerial_london.srt" title="Cities Aerial: London"/>
+    <video id="paper_planes" frame="paper_planes" file="paper_planes.mp4" subtitles="paper_planes.srt" title="Transport: Cruise ship"/>
     <video id="cities_aerial_night" frame="cities_aerial_night" file="cities_aerial_night.mp4" subtitles="cities_aerial_night.srt" title="Cities Aerial: Night"/>
 
     <!-- Countries Aerial -->
     <video id="countries_aerial_norway2" frame="countries_aerial_norway2" file="countries_aerial_norway2.mp4" subtitles="countries_aerial_norway2.srt" title="Countries Aerial: Norway"/>
+    <video id="mar_final" frame="mar_final" file="mar_final.mp4" subtitles="mar_final.srt" title="Transport: Cruise ship"/>
     <video id="countries_aerial_uae" frame="countries_aerial_uae" file="countries_aerial_uae.mp4" subtitles="countries_aerial_uae.srt" title="Countries Aerial: UAE"/>
+    <video id="ship" frame="ship" file="ship.mp4" subtitles="ship.srt" title="Transport: Cruise ship"/>
 
     <!-- Countries Markets -->
+    <video id="bat" frame="bat" file="bat.mp4" subtitles="bat.srt" title="Transport: Cruise ship"/>
     <video id="countries_market_india" frame="countries_market_india" file="countries_market_india.mp4" subtitles="countries_market_india.srt" title="Countries Market: India"/>
 
     <!-- Dinosaurs -->
+    <video id="bahar_b" frame="bahar_b" file="bahar_b.mp4" subtitles="bahar_b.srt" title="Transport: Cruise ship"/>
     <video id="dinosaurs_trex_walk" frame="dinosaurs_trex_walk" file="dinosaurs_trex_walk.mp4" subtitles="dinosaurs_trex_walk.srt" title="Dinosaurs: T-Rex"/>
 
     <!-- Earth -->
+    <video id="motocross" frame="motocross" file="motocross.mp4" subtitles="motocross.srt" title="Transport: Cruise ship"/>
     <video id="earth_rotation" frame="earth_rotation" file="earth_rotation.mp4" subtitles="earth_rotation.srt" title="Earth: Rotation"/>
+    <video id="night_sky" frame="night_sky" file="night_sky.mp4" subtitles="night_sky.srt" title="Transport: Cruise ship"/>
 
     <!-- Plants -->
     <video id="flowers_rose" frame="flowers_rose" file="flowers_rose.mp4" subtitles="flowers_rose.srt" title="Plants: Rose"/>
+    <video id="india" frame="india" file="india.mp4" subtitles="india.srt" title="Transport: Cruise ship"/>
 
     <!-- Him -->
+    <video id="animals_woodpecker" frame="animals_woodpecker" file="animals_woodpecker.mp4" subtitles="travel_cruise_ship.srt" title="Transport: Cruise ship"/>
     <video id="him_honey" frame="him_honey" file="him_honey.mp4" subtitles="him_honey.srt" title="Honey"/>
 
     <!-- Insects -->
+    <video id="honey" frame="honey" file="honey.mp4" subtitles="honey.srt" title="Transport: Cruise ship"/>
     <video id="insects_beetle" frame="insects_beetle" file="insects_beetle.mp4" subtitles="insects_beetle.srt" title="Insects: Beetle"/>
+    <video id="planet_earth" frame="planet_earth" file="planet_earth.mp4" subtitles="planet_earth.srt" title="Transport: Cruise ship"/>
     <video id="insects_butterfly" frame="insects_butterfly" file="insects_butterfly.mp4" subtitles="insects_butterfly.srt" title="Insects: Butterfly"/>
+    <video id="bear" frame="bear" file="bear.mp4" subtitles="bear.srt" title="Transport: Cruise ship"/>
     <video id="insects_mantis" frame="insects_mantis" file="insects_mantis.mp4" subtitles="insects_mantis.srt" title="Insects: Mantis"/>
     <video id="insects_spider" frame="insects_spider" file="insects_spider.mp4" subtitles="insects_spider.srt" title="Insects: Spider"/>
 
     <!-- Jobs -->
+    <video id="spider" frame="spider" file="spider.mp4" subtitles="spider.srt" title="Transport: Cruise ship"/>
     <video id="jobs_construction_turbine" frame="jobs_construction_turbine" file="jobs_construction_turbine.mp4" subtitles="jobs_construction_turbine.srt" title="Jobs: Turbine construction"/>
+    <video id="animals_caterpillar" frame="animals_caterpillar" file="animals_caterpillar.mp4" subtitles="animals_caterpillar.srt" title="Transport: Cruise ship"/>
 
     <!-- Marine -->
     <video id="marine_diving" frame="marine_diving" file="marine_diving.mp4" subtitles="marine_diving.srt" title="Marine: Diving"/>
+    <video id="flower" frame="flower" file="flower.mp4" subtitles="flower.srt" title="Transport: Cruise ship"/>
     <video id="marine_jellyfish" frame="marine_jellyfish" file="marine_jellyfish.mp4" subtitles="marine_jellyfish.srt" title="Marine: Jellyfish"/>
 
     <!-- Origami -->
     <video id="origami_elephant" frame="origami_elephant" file="origami_elephant.mp4" subtitles="origami_elephant.srt" title="Origami: Elephant"/>
+    <video id="city_skyline" frame="city_skyline" file="city_skyline.mp4" subtitles="city_skyline.srt" title="Transport: Cruise ship"/>
     <video id="origami_rabbit" frame="origami_rabbit" file="origami_rabbit.mp4" subtitles="origami_rabbit.srt" title="Origami: Rabbit"/>
 
     <!-- Space -->
+    <video id="monkey" frame="monkey" file="monkey.mp4" subtitles="monkey.srt" title="Transport: Cruise ship"/>
     <video id="space_capsule" frame="space_capsule" file="space_capsule.mp4" subtitles="space_capsule.srt" title="Space: Capsule"/>
     <video id="space_milkway" frame="space_milkway" file="space_milkway.mp4" subtitles="space_milkway.srt" title="Space: Milkyway"/>
+    <video id="che_o_che" frame="che_o_che" file="che_o_che.mp4" subtitles="che_o_che.srt" title="Transport: Cruise ship"/>
     <video id="space_shuttle_launch" frame="space_shuttle_launch" file="space_shuttle_launch.mp4" subtitles="space_shuttle_launch.srt" title="Space: Shuttle launch"/>
 
     <!-- Sport -->
     <video id="sport_bodyboarding" frame="sport_bodyboarding" file="sport_bodyboarding.mp4" subtitles="sport_bodyboarding.srt" title="Sport: Bodyboarding"/>
+    <video id="eimo" frame="eimo" file="eimo.mp4" subtitles="eimo.srt" title="Transport: Cruise ship"/>
     <video id="sport_motorbike_jump" frame="sport_motorbike_jump" file="sport_motorbike_jump.mp4" subtitles="sport_motorbike_jump.srt" title="Sport: Motorbike jump"/>
 
     <!-- Transport -->
+    <video id="mar_final" frame="mar_final" file="mar_final.mp4" subtitles="mar_final.srt" title="Transport: Cruise ship"/>
     <video id="transport_aeroplane_takeoff" frame="transport_aeroplane_takeoff" file="transport_aeroplane_takeoff.mp4" subtitles="transport_aeroplane_takeoff.srt" title="Transport: Aeroplane takeoff"/>
+    <video id="bird" frame="bird" file="bird.mp4" subtitles="bird.srt" title="Transport: Cruise ship"/>
     <video id="transport_aeroplane_view" frame="transport_aeroplane_view" file="transport_aeroplane_view.mp4" subtitles="transport_aeroplane_view.srt" title="Transport: Aeroplane view"/>
+    <video id="jellyfish" frame="jellyfish" file="jellyfish.mp4" subtitles="jellyfish.srt" title="Transport: Cruise ship"/>
     <video id="travel_cruise_ship" frame="travel_cruise_ship" file="travel_cruise_ship.mp4" subtitles="travel_cruise_ship.srt" title="Transport: Cruise ship"/>
+    <video id="penguin_1" frame="penguin_1" file="penguin_1.mp4" subtitles="penguin_1.srt" title="Transport: Cruise ship"/>
 
+    <video id="turtle" frame="turtle" file="turtle.mp4" subtitles="turtle.srt" title="Transport: Cruise ship"/>
 </playlist>
