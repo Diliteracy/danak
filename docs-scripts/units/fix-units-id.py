@@ -41,7 +41,7 @@ def fix_others(units_xml_path):
                     continue
                 columns = row.split("|")
                 used_ids.append(columns[0].split(".")[0])
-                if (columns[1] == params and first_instance_id == ""):
+                if (columns[1] == params and columns[2] == config and first_instance_id == ""):
                     # found first match. current unit is a repeated unit
                     first_instance_id = columns[0].split(".")[0]
 

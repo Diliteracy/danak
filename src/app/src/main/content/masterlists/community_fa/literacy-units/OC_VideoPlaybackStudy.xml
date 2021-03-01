@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="1533111586000">
+    <level id="1">
+	    <unit id="B3q.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=tablet_care_fa" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0001" ub_index="3" awardStar="-1" />
+        <unit id="8zi.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/video=tablet_care_fa" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0016" ub_index="19" awardStar="-1" />
+        <unit id="BAl.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=1.count_ducks" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="QOu.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=7.finger_counting_4plus7" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9000" ub_index="3" awardStar="-1" />
+        <unit id="Xxe.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=25.count_crocodile" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="bze.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=26.count_bird" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="sCF.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=27.minus_birds" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="sRh.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=28.count_sheep" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="CUc.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=29.count_train" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="Mz9.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=4.final" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9002" ub_index="3" awardStar="-1" />
+        <unit id="NTo.OC_VideoPlaybackStudy" target="OC_VideoPlaybackStudy" config="oc-video,oc-videos-gen" params="vps/(null)/video=17.finger_counting_19minus6" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_9000" ub_index="3" awardStar="-1" />
+    </level>
+</content>

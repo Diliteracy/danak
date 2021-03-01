@@ -1,0 +1,5 @@
+<content token="1533111586000">
+    <level id="1">
+        <unit id="Ar1.OC_Hw3" target="OC_Hw3" config="oc-handwriting,oc-numeracy-gen" params="hw/mode=numbers/demo=false/targets=7;9;13;18" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0719" ub_index="784" awardStar="-1" />
+    </level>
+</content>
