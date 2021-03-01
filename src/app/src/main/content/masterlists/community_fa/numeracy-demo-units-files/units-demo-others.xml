@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<content token="1533111586000">
-    <level id="1">
-        <unit id="449.OC_Lg3" target="OC_Lg3" config="oc-listeninggame,oc-numeracy-gen" params="lg/type=small/presenter=false/mode1b=0,1,2,3,4,5,6,7,8,9,10/size=4/trials=10" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0449" ub_index="489" awardStar="-1"/>
-        <unit id="719.OC_Hw3" target="OC_Hw3" config="oc-handwriting,oc-numeracy-gen" params="hw/mode=numbers/demo=false/targets=7;9;13;18" targetDuration="900" passThreshold="0.5" catAudio="" lang="en_GB" icon="icon_0719" ub_index="784" awardStar="-1"/>
-        <unit id="464.OC_Cwys1" target="OC_Cwys1" config="oc-countwhatyousee,oc-numeracy-gen" params="cwys/mode=a/phase1=9,7,8;10,9,8;6,5,7;4,6,5;2,3,1;8,9,7" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0464" ub_index="505" awardStar="-1"/>
-        <unit id="509.OC_CountingPractice" target="OC_CountingPractice" config="oc-countingpractice,oc-numeracy-gen" params="countingpractice/mode=1/clump=1/demo=false/begin=0/total=20/maxclumps=20" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0509" ub_index="554" awardStar="-1"/>
-    </level>
-</content>

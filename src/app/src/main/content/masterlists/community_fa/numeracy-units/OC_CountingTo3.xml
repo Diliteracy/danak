@@ -1,0 +1,11 @@
+<content token="1533111586000">
+    <level id="1">
+        <unit id="wir.OC_CountingTo3_S1" target="OC_CountingTo3_S1" config="oc-countingto3" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0044" ub_index="48" awardStar="-1" />
+        <unit id="XYG.OC_CountingTo3_S2" target="OC_CountingTo3_S2" config="oc-countingto3" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0045" ub_index="49" awardStar="2" />
+        <unit id="aE9.OC_CountingTo3_S3" target="OC_CountingTo3_S3" config="oc-countingto3" params="event3" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0059" ub_index="64" awardStar="-1" />
+        <unit id="l4J.OC_CountingTo3_S4" target="OC_CountingTo3_S4" config="oc-countingto3" params="event4" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0060" ub_index="1" awardStar="3" />
+        <unit id="Hfy.OC_CountingTo3_S5" target="OC_CountingTo3_S5" config="oc-countingto3" params="event5" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0075" ub_index="82" awardStar="-1" />
+        <unit id="9KZ.OC_CountingTo3_S6" target="OC_CountingTo3_S6" config="oc-countingto3" params="event6" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0089" ub_index="97" awardStar="-1" />
+        <unit id="MOu.OC_CountingTo3_S7" target="OC_CountingTo3_S7" config="oc-countingto3" params="event7" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0090" ub_index="98" awardStar="-1" />
+    </level>
+</content>

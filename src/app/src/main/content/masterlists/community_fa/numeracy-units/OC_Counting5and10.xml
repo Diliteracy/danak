@@ -1,0 +1,10 @@
+<content token="1533111586000">
+    <level id="1">
+        <unit id="wTB.OC_Counting5and10_S1" target="OC_Counting5and10_S1" config="oc-counting5and10" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0733" ub_index="801" awardStar="-1" />
+        <unit id="R9J.OC_Counting5and10_S2" target="OC_Counting5and10_S2" config="oc-counting5and10" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0749" ub_index="818" awardStar="-1" />
+        <unit id="Afx.OC_Counting5and10_S3" target="OC_Counting5and10_S3" config="oc-counting5and10" params="event3" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0777" ub_index="848" awardStar="-1" />
+        <unit id="AAQ.OC_Counting5and10_S4" target="OC_Counting5and10_S4" config="oc-counting5and10" params="event4" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0821" ub_index="896" awardStar="-1" />
+        <unit id="F5o.OC_Counting5and10_S5" target="OC_Counting5and10_S5" config="oc-counting5and10" params="event5" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0854" ub_index="932" awardStar="-1" />
+        <unit id="4Sx.OC_Counting5and10_S6" target="OC_Counting5and10_S6" config="oc-counting5and10" params="event6" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0897" ub_index="978" awardStar="-1" />
+    </level>
+</content>

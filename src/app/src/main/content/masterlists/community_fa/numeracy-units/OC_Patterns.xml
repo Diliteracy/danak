@@ -1,0 +1,11 @@
+<content token="1533111586000">
+    <level id="1">
+        <unit id="h2A.OC_Patterns_S1" target="OC_Patterns_S1" config="oc-patterns" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0103" ub_index="112" awardStar="-1" />
+        <unit id="yNm.OC_Patterns_S2" target="OC_Patterns_S2" config="oc-patterns" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0104" ub_index="113" awardStar="-1" />
+        <unit id="gon.OC_Patterns_S3" target="OC_Patterns_S3" config="oc-patterns" params="event3" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0105" ub_index="114" awardStar="-1" />
+        <unit id="dCl.OC_Patterns_S4" target="OC_Patterns_S4" config="oc-patterns" params="event4" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0119" ub_index="129" awardStar="-1" />
+        <unit id="qMp.OC_Patterns_S5" target="OC_Patterns_S5" config="oc-patterns" params="event5" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0120" ub_index="130" awardStar="1" />
+        <unit id="OuW.OC_Patterns_S6" target="OC_Patterns_S6" config="oc-patterns" params="event6" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0134" ub_index="146" awardStar="-1" />
+        <unit id="GrE.OC_Patterns_S7" target="OC_Patterns_S7" config="oc-patterns" params="event7" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0135" ub_index="147" awardStar="1" />
+    </level>
+</content>
