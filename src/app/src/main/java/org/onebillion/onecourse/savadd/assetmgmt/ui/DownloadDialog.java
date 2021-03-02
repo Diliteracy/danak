@@ -41,6 +41,9 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
     private AppCompatTextView progressView;
     private ProgressBar progressBar;
     private AppCompatButton retryView;
+    private AppCompatButton firstDanakButton;
+    private AppCompatButton secondDanakButton;
+    private AppCompatButton thirdDanakButton;
     private AppCompatTextView titleView;
     private boolean closed;
 
@@ -114,6 +117,15 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
         return this;
     }
 
+    @Override
+    public IDownloadUI setDanakButtonsVisibility(boolean shouldShow) {
+        int visibility = shouldShow ? View.VISIBLE : View.GONE;
+        firstDanakButton.setVisibility(visibility);
+        secondDanakButton.setVisibility(visibility);
+        thirdDanakButton.setVisibility(visibility);
+        return this;
+    }
+
     public IDownloadUI setIndeterminateProgress(boolean indeterminate) {
         progressBar.setIndeterminate(indeterminate);
         return this;
@@ -179,6 +191,15 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
             if (onRetryClickListener != null) {
                 onRetryClickListener.run();
             }
+        });
+        firstDanakButton.setOnClickListener(button->{
+
+        });
+        secondDanakButton.setOnClickListener(button->{
+
+        });
+        thirdDanakButton.setOnClickListener(button->{
+
         });
 
         // initial view
