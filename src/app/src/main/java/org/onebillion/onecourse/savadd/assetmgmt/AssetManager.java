@@ -303,6 +303,9 @@ public class AssetManager implements IAssetManager {
     private void assetsChecked(boolean success) {
         if (success) {
             ui.setDanakButtonsVisibility(true);
+            ui.setFirstDanakOnClickListener(() -> {
+                runner.downloadList(assetsRoot, "danak1.xml");
+            });
             // close dialog
             asyncer.onThread(() -> {
                 try {
