@@ -9,6 +9,8 @@ public interface IDownloadUI {
 
     IDownloadUI setProgress(int progressPercentage, String progressText);
 
+    IDownloadUI setDanakButtonsVisibility(boolean shouldShow);
+
     IDownloadUI setIndeterminateProgress(boolean indeterminate);
 
     IDownloadUI setMessage(String message, int color);
