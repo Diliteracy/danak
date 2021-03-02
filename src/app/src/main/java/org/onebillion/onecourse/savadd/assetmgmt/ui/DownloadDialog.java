@@ -126,6 +126,26 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
         return this;
     }
 
+
+    @Override
+    public IDownloadUI setFirstDanakOnClickListener(Runnable callback) {
+        firstDanakButton.setOnClickListener(button -> callback.run());
+        return this;
+    }
+
+    @Override
+    public IDownloadUI setSecondDanakOnClickListener(Runnable callback) {
+        secondDanakButton.setOnClickListener(button -> callback.run());
+        return this;
+    }
+
+    @Override
+    public IDownloadUI setThirdDanakOnClickListener(Runnable callback) {
+        thirdDanakButton.setOnClickListener(button -> callback.run());
+        return this;
+    }
+
+
     public IDownloadUI setIndeterminateProgress(boolean indeterminate) {
         progressBar.setIndeterminate(indeterminate);
         return this;
@@ -192,15 +212,7 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
                 onRetryClickListener.run();
             }
         });
-        firstDanakButton.setOnClickListener(button->{
 
-        });
-        secondDanakButton.setOnClickListener(button->{
-
-        });
-        thirdDanakButton.setOnClickListener(button->{
-
-        });
 
         // initial view
         hideRetryButton()
