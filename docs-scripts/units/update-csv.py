@@ -13,7 +13,7 @@ import shutil
 def update(xml_path):
     tempfile = NamedTemporaryFile(mode='w', delete=False)
 
-    with open(xml_path, 'r') as xml_file, open("units.csv", "a+") as csv_file, tempfile:
+    with open(xml_path, 'r') as xml_file, open("units.csv", "r") as csv_file, tempfile:
         parser = ET.XMLParser(encoding="utf-8")
         tree = ET.parse(xml_file, parser=parser)
         root = tree.getroot()
@@ -22,6 +22,9 @@ def update(xml_path):
         rows = csv_file.read().splitlines()
         for row in rows:
             columns = row.split("|")
+
+            params_to_write = columns[1]
+            config_to_write = columns[2]
 
             unit = root.find(".//*[@id='{}']".format(columns[0]))
             if not unit is None:
@@ -33,20 +36,17 @@ def update(xml_path):
                     print("Ids mismatch! XMLs.{} != CSVs.{}".format(unit_id, columns[0]))
                     continue
 
-                params_to_write = columns[1]
-                config_to_write = columns[2]
-
                 # change csv fields if they were changed in xml
                 if columns[1] != params:
                     params_to_write = params
                 if columns[2] != config:
                     config_to_write = config
 
-                # write row to the temp file
-                csv_writer = csv.writer(tempfile, delimiter="|")
-                csv_fields = [unit_id, params_to_write, config_to_write]
-                csv_writer.writerow(csv_fields)
-                tempfile.flush()
+            # write row to the temp file
+            csv_writer = csv.writer(tempfile, delimiter="|")
+            csv_fields = [columns[0], params_to_write, config_to_write]
+            csv_writer.writerow(csv_fields)
+            tempfile.flush()
 
         # replace csv with temp file
         shutil.move(tempfile.name, "units.csv")
