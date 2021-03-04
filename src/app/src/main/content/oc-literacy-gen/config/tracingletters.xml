@@ -28,18 +28,15 @@
     <rectangle id="xbox" pos="0.500091,0.452513" parent="letterrect" src="xbox" fill="255,38,0" fillopacity="0.192224" stroke="4,51,255" strokewidth="2" zpos="2" x="0.0479027" y="0.159" width="0.904376" height="0.788557"/>
   </event>
   <event id="_ﹹ">
-    <path id="Path0" pos="0.472412,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="30" linecap="round" linejoin="round" zpos="2.002" d="M0.57460652 0.61979365H0.4252302"/>
-    <path id="Path1" pos="0.810174,0.449136" parent="letterrect" src="Path1" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.001" d="M0.49707954 0.385973189c-0.00086402 0.00015387-0.01161766-0.005680402-0.01743648-0.018793553-0.00345228-0.00777998-0.00393456-0.02056361-0.00203584-0.029144611 0.002063-0.009323418 0.00762212-0.017721661 0.01224738-0.02091137 0.0081712-0.005635069 0.0161785-0.006171866 0.0161785-0.006171866 0 0 0.0139528-0.001450127 0.02759736 0.015341713 0.01364456 0.01679184 0.00767576 0.053294243 0.00767576 0.053294243 0 0-0.01709546 0.079256436-0.08451218 0.061742373"/>
+    <path id="Path0" pos="0.810174,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.001" d="M0.49707954 0.385973189c-0.00086402 0.00015387-0.01161766-0.005680402-0.01743648-0.018793553-0.00345228-0.00777998-0.00393456-0.02056361-0.00203584-0.029144611 0.002063-0.009323418 0.00762212-0.017721661 0.01224738-0.02091137 0.0081712-0.005635069 0.0161785-0.006171866 0.0161785-0.006171866 0 0 0.0139528-0.001450127 0.02759736 0.015341713 0.01364456 0.01679184 0.00767576 0.053294243 0.00767576 0.053294243 0 0-0.01709546 0.079256436-0.08451218 0.061742373"/>
     <rectangle id="xbox" pos="0.500091,0.452513" parent="letterrect" src="xbox" fill="255,38,0" fillopacity="0.192224" stroke="4,51,255" strokewidth="2" zpos="2" x="0.0479027" y="0.159" width="0.904376" height="0.788557"/>
   </event>
   <event id="_ﹻ">
-    <path id="Path0" pos="0.810174,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="30" linecap="round" linejoin="round" zpos="2.001" d="M0.57460652 0.61979365H0.4252302"/>
-    <path id="Path1" pos="0.472412,0.449136" parent="letterrect" src="Path1" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.002" d="M0.56231336 0.738850965l-0.11596046 0.060761147"/>
+    <path id="Path0" pos="0.472412,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.002" d="M0.56231336 0.738850965l-0.11596046 0.060761147"/>
     <rectangle id="xbox" pos="0.500091,0.452513" parent="letterrect" src="xbox" fill="255,38,0" fillopacity="0.192224" stroke="4,51,255" strokewidth="2" zpos="2" x="0.0479027" y="0.159" width="0.904376" height="0.788557"/>
   </event>
   <event id="_ﹷ">
-    <path id="Path0" pos="0.810174,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="30" linecap="round" linejoin="round" zpos="2.001" d="M0.57460652 0.61979365H0.4252302"/>
-    <path id="Path1" pos="0.472412,0.449136" parent="letterrect" src="Path1" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.002" d="M0.55031336 0.375450965l-0.11596046 0.060761147"/>
+    <path id="Path0" pos="0.472412,0.449136" parent="letterrect" src="Path0" stroke="1,1,1" strokewidth="15" linecap="round" linejoin="round" zpos="2.002" d="M0.55031336 0.375450965l-0.11596046 0.060761147"/>
     <rectangle id="xbox" pos="0.500091,0.452513" parent="letterrect" src="xbox" fill="255,38,0" fillopacity="0.192224" stroke="4,51,255" strokewidth="2" zpos="2" x="0.0479027" y="0.159" width="0.904376" height="0.788557"/>
   </event>
   <event id="_اﻳ">
