@@ -256,9 +256,9 @@ public class OC_VideoPlayback extends OC_SectionController
 
             label.setJustification(OBTextLayer.JUST_CENTRE);
             // end
-            label.setLineSpaceMultiplier(1.2f);
+//            label.setLineSpaceMultiplier(1.2f);
             label.sizeToBoundingBox();
-            label.setPosition(new PointF(textbox.position().x, textbox.position().y+90));
+            label.setPosition(new PointF(textbox.position().x, textbox.position().y+30));
             label.setZPosition(videoPreviewGroup.zPosition());
             label.setColour(Color.BLACK);
 
@@ -726,7 +726,7 @@ public class OC_VideoPlayback extends OC_SectionController
             r.left = (int) r.left;
             r.top = (int) r.top;
             r.right = (float) Math.ceil(r.right);
-            r.bottom = (float) Math.ceil(r.bottom)+50;
+            r.bottom = (float) Math.ceil(r.bottom)+60;
             placeHolder.setFrame(r);
             videoPlayer = new OBVideoPlayer(r, this, false, false);
             videoPlayer.stopOnCompletion = true;
