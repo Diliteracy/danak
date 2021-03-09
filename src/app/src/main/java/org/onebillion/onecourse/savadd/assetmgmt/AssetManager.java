@@ -280,14 +280,8 @@ public class AssetManager implements IAssetManager {
             assetsChecked(true);
             return;
         }
-        for (int i = 0; i < items.size(); i++) {
-            if (i != 0) {
-                items.remove(items.get(i));
-            }
 
-        }
         runner.run(items, this::assetItemDone, this::assetsChecked);
-        System.out.println("done");
     }
 
     private void assetItemDone(AssetItem item) {
@@ -302,10 +296,6 @@ public class AssetManager implements IAssetManager {
 
     private void assetsChecked(boolean success) {
         if (success) {
-            ui.setDanakButtonsVisibility(true);
-            ui.setFirstDanakOnClickListener(() -> {
-                runner.downloadList(assetsRoot, "danak1.xml");
-            });
             // close dialog
             asyncer.onThread(() -> {
                 try {

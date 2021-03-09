@@ -12,7 +12,7 @@
             android:layout_height="wrap_content"
             android:layout_alignEnd="@id/download_progressbar"
             android:layout_marginTop="16dp"
-            tools:text="@string/app_name"/>
+            tools:text="تست"/>
 
     <ProgressBar
             android:id="@+id/download_progressbar"
@@ -55,36 +55,6 @@
             android:text="تلاش مجدد"
             android:visibility="invisible"
             tools:visibility="visible"/>
-    <LinearLayout android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_centerHorizontal="true"
-                  android:layout_below="@id/message_textview"
-                  android:orientation="horizontal"
-    >
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/danak1_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="داناک ۱"
-                android:visibility="invisible"
-                tools:visibility="visible"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/danak2_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="داناک ۲"
-                android:visibility="invisible"
-                tools:visibility="visible"/>
-
-        <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/danak3_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="داناک ۳"
-                android:visibility="invisible"
-                tools:visibility="visible"/>
-    </LinearLayout>
 
     <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/message_textview"
@@ -107,5 +77,4 @@
             android:layout_centerHorizontal="true"
             android:layout_margin="8dp"
             android:foregroundGravity="center"/>
-
 </RelativeLayout>

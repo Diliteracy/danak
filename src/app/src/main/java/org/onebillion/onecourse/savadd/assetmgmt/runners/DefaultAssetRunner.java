@@ -48,40 +48,6 @@ public class DefaultAssetRunner implements IAssetRunner {
         asyncer.execute(this::runNext);
     }
 
-    public void downloadList(File root, String listFileName) {
-        // connect to file on server
-        String fileUrl = "/" + listFileName;
-        AssetConnectionResult connectionResult = connection.connect(fileUrl);
-        if (connectionResult == null || connectionResult.error != null) {
-
-            // there was a problem connecting to server, so add the file again to the queue
-//            q.add(x);
-
-        } else {
-
-            // save the file
-            try {
-                File listFile = new File(root, listFileName);
-                FileUtils.copyInputStreamToFile(connectionResult.stream, listFile);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-//            if (result.IsOk() == false) {
-//
-//                // there was a problem saving the file, so add the file again to the queue
-////                q.add(x);
-//
-//            } else {
-//
-//                // raise event
-////                asyncer.execute(() -> {
-////                    itemDone.run(x.item);
-////                });
-//
-//            }
-        }
-    }
-
     private void runNext() {
 
         // if there are no more items in the queue then all is done
