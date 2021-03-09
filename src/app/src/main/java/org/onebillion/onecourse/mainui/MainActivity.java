@@ -37,7 +37,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
+import androidx.fragment.app.DialogFragment;
 
+import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.controls.OBControl;
@@ -46,6 +48,8 @@ import org.onebillion.onecourse.glstuff.OBGLView;
 import org.onebillion.onecourse.glstuff.OBRenderer;
 import org.onebillion.onecourse.savadd.assetmgmt.AssetManager;
 import org.onebillion.onecourse.savadd.assetmgmt.IAssetManager;
+import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;
+import org.onebillion.onecourse.savadd.assetmgmt.ui.ChooseListDialog;
 import org.onebillion.onecourse.utils.OBAnalyticsManager;
 import org.onebillion.onecourse.utils.OBAudioManager;
 import org.onebillion.onecourse.utils.OBConfigManager;
@@ -56,12 +60,15 @@ import org.onebillion.onecourse.utils.OBPreferenceManager;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OB_Maths;
+import org.onebillion.onecourse.utils.OCM_FatController;
 
+import java.io.File;
 import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -441,8 +448,21 @@ public class MainActivity extends AppCompatActivity {
 
                     // callback
                     OBUtils.RunLambda completion = () -> {
-                        OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
-                        runChecksAndLoadMainViewController();
+                        // mohammad: show choose list dialog
+                        ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
+                        chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
+
+                        boolean isAppUpdated =
+                                new AssetService(MainActivity.this)
+                                        .getLastBundle().getVersion() < BuildConfig.VERSION_CODE;
+
+                        if (isAppUpdated) {
+                            chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
+                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                        } else {
+                            chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
+                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                        }
                     };
 
                     // check assets and download missing assets
@@ -455,6 +475,34 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // mohammad
+    private void startList(int listNumber) {
+        // copy list to units.xml
+        String fileName = "danak" + listNumber + ".xml";
+        try {
+            File root = getFilesDir();
+            File assetsRoot = new File(root, "assets");
+            File list = new File(assetsRoot, "masterlists/community_fa/lists/" + fileName);
+            File dest = new File(assetsRoot, "masterlists/community_fa/units.xml");
+            FileUtils.copyFile(list, dest);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // reset database with new list
+        ((OCM_FatController) fatController).initDB();
+
+        // close dialog
+        finishChooseListDialog();
+    }
+
+    // mohammad
+    private void finishChooseListDialog() {
+        ChooseListDialog.getInstance().dismiss();
+
+        OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
+        runChecksAndLoadMainViewController();
+    }
 
     public void runChecksAndLoadMainViewController() {
         OBUtils.runOnMainThread(new OBUtils.RunLambda() {

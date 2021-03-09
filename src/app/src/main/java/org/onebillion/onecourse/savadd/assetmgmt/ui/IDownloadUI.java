@@ -11,14 +11,6 @@ public interface IDownloadUI {
 
     IDownloadUI setProgress(int progressPercentage, String progressText);
 
-    IDownloadUI setDanakButtonsVisibility(boolean shouldShow);
-
-    IDownloadUI setFirstDanakOnClickListener(Runnable callback);
-
-    IDownloadUI setSecondDanakOnClickListener(Runnable callback);
-
-    IDownloadUI setThirdDanakOnClickListener(Runnable callback);
-
     IDownloadUI setIndeterminateProgress(boolean indeterminate);
 
     IDownloadUI setMessage(String message, int color);
