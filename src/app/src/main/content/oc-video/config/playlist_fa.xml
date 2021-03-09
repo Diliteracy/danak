@@ -20,6 +20,7 @@
     <video id="penguin_p" frame="penguin_p" file="penguin_p.mp4" subtitles="penguin_p.srt" title="پ"/>
     <video id="eimo_e" frame="eimo_e" file="eimo_e.mp4" subtitles="eimo_e.srt" title="ای"/>
     <video id="u" frame="u" file="u.mp4" subtitles="u.srt" title="او"/>
+    <video id="F" frame="F" file="F.mp4" subtitles="F.srt" title="ف"/>
     <video id="mar_m" frame="mar_m" file="mar_m.mp4" subtitles="mar_m.srt" title="م"/>
 <!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
 <!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->
