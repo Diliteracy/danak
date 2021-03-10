@@ -228,7 +228,7 @@
 	<integer>1000</integer>
 	<!--  -->
 	<key>fat_controller_night_mode_hours</key>
-	<string>5,6</string>
+	<string>22,6</string>
 	<!--  -->
 	<key>fat_controller_show_user_name</key>
 	<string>true</string>

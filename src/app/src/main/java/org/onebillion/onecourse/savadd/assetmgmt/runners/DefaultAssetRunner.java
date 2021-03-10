@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.savadd.assetmgmt.runners;
 
+import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.AssetConnectionResult;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.IAssetConnection;
 import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.entities.AssetItem;
@@ -8,6 +9,8 @@ import org.onebillion.onecourse.savadd.types.FluentResult;
 import org.onebillion.onecourse.savadd.types.Runnable2;
 import org.onebillion.onecourse.savadd.util.concurrency.Asyncer;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;

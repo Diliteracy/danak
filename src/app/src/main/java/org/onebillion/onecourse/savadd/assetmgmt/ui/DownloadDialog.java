@@ -181,6 +181,7 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
             }
         });
 
+
         // initial view
         hideRetryButton()
                 .setMessage("در حال بررسی فایل های مورد نیاز...", Color.BLACK)

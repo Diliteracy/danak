@@ -3,6 +3,7 @@ package org.onebillion.onecourse.savadd.assetmgmt.runners;
 import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.entities.AssetItem;
 import org.onebillion.onecourse.savadd.types.Runnable2;
 
+import java.io.File;
 import java.util.List;
 
 public interface IAssetRunner {

@@ -318,6 +318,21 @@ public class OC_Hw extends OC_SectionController {
         lineBottom.show();
     }
 
+    // mohammad
+    public void setupLineForPersianWord(OBGroup group) {
+        RectF rect = group.getWorldFrame();
+        PointF loc = OBMisc.copyPoint(lineBottom.position());
+
+//        joker: move the bottom line to the center (horizontally)
+//        loc.y = rect.bottom;
+        final float persianBaseLineToTop = 0.6468F;
+        loc.y = rect.bottom - rect.height() * (1 - persianBaseLineToTop);
+        lineBottom.setPosition(loc);
+
+        lineBottom.setStrokeEnd(0);
+        lineBottom.show();
+    }
+
     public void highlightPathsForGroup(OBGroup group, boolean on) {
         lockScreen();
         for (OBControl p : group.filterMembers("Path.*", true))
@@ -599,6 +614,14 @@ public class OC_Hw extends OC_SectionController {
             index++;
         }
         return letterGrp;
+    }
+
+    // mohammad: use OBLabel for hw2
+    protected OBGroup loadPaths_persian(String text, int color, float size) {
+        OBLabel label = new OBLabel(text, OBUtils.standardTypeFace(), size);
+        label.setColour(color);
+        label.show();
+        return new OBGroup(new ArrayList<>(Collections.singletonList(label)));
     }
 
     /*

@@ -64,7 +64,7 @@ public class AssetManager implements IAssetManager {
      * @param assetsType:   none, download, bundled
      */
     public AssetManager(Context context, Handler threadHandler, ExecutorService executor, String server,
-            int versionCode, String assetsType, FragmentManager fragmentManager) throws Exception {
+                        int versionCode, String assetsType, FragmentManager fragmentManager) throws Exception {
         this.context = context;
         this.fragmentManager = fragmentManager;
         this.versionCode = versionCode;
@@ -134,7 +134,7 @@ public class AssetManager implements IAssetManager {
     }
 
     private void updateDialog(String message, int messageColor, int progressPercentage, String progress,
-            Runnable retryCallback, boolean showGif) {
+                              Runnable retryCallback, boolean showGif) {
         asyncer.onThread(() -> {
             if (message == null) {
                 ui.setMessage("", Color.BLACK).hideMessage();
@@ -281,7 +281,6 @@ public class AssetManager implements IAssetManager {
             return;
         }
 
-        // start downloading
         runner.run(items, this::assetItemDone, this::assetsChecked);
     }
 
@@ -305,7 +304,6 @@ public class AssetManager implements IAssetManager {
 
                 }
             });
-
             // end manager
             done.run();
         } else {

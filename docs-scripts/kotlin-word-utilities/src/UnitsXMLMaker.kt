@@ -2,9 +2,6 @@ import java.io.File
 import java.io.FileNotFoundException
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.time.Duration
-import kotlin.time.DurationUnit
-import kotlin.time.days
 
 fun main() {
     val pathToUnitsXML = openFileDialog("Please select Units.xml", isDir = false,
