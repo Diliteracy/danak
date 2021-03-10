@@ -299,9 +299,9 @@ public class MainActivity extends AppCompatActivity {
         //        setContentView(glSurfaceView);
 
 
-        if (!firstTime) {
-            setToLTRAndRestart();
-        }
+//        if (!firstTime) {
+//            setToLTRAndRestart();
+//        }
 
         try {
             new OBAudioManager();
@@ -520,9 +520,7 @@ public class MainActivity extends AppCompatActivity {
         OBUtils.runOnMainThread(new OBUtils.RunLambda() {
             @Override
             public void run() throws Exception {
-                if (firstTime) {
-                    setToLTRAndRestart();
-                }
+                setToLTRAndRestart();
             }
         });
         MainActivity.log("MainActivity.startup block. memory dump");
