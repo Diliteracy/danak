@@ -92,7 +92,7 @@ android {
     productFlavors {
         Child {
             applicationId 'org.kcis.savadd.child_fa'
-            resValue "string", "app_name", "سواد دی"
+            resValue "string", "app_name", "داناک"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"download"'
 //            buildConfigField 'String', 'ASSETS_SERVER', '"http|http://192.168.43.85:11555"'
@@ -103,7 +103,7 @@ android {
         }
         ChildDev {
             applicationId 'org.kcis.savadd.child_dev_fa'
-            resValue "string", "app_name", "بچه-dev"
+            resValue "string", "app_name", "کودک-dev"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"none"'
             buildConfigField 'String', 'ASSETS_SERVER', '""'
@@ -123,7 +123,7 @@ android {
 //        }
         Instructor {
             applicationId 'org.kcis.savadd.instructor_fa'
-            resValue "string", "app_name", "سواد مربی"
+            resValue "string", "app_name", "داناک تسهیلگر"
             buildConfigField 'String', 'SETTINGS_FILE', '"instructor_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"download"'
 //            buildConfigField 'String', 'ASSETS_SERVER', '"http|http://192.168.43.85:11555"'
@@ -134,7 +134,7 @@ android {
         }
         InstructorDev {
             applicationId 'org.kcis.savadd.instructor_dev_fa'
-            resValue "string", "app_name", "مربی-dev"
+            resValue "string", "app_name", "تسهیلگر-dev"
             buildConfigField 'String', 'SETTINGS_FILE', '"instructor_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"none"'
             buildConfigField 'String', 'ASSETS_SERVER', '""'
