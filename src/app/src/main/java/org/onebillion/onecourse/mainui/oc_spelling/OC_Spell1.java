@@ -62,7 +62,7 @@ public class OC_Spell1 extends OC_Spell
         //end
         for (int i = 0; i < staticLabels.size(); i++) {
             OBLabel sl = staticLabels.get(i);
-        //end
+            //end
             String tx = sl.text();
             OBLabel targetlab = candidateLabelWithText(tx);
             movePointerToPoint(OB_Maths.locationForRect(0.5f, 0.7f, targetlab.frame()),-1,true);
@@ -78,7 +78,16 @@ public class OC_Spell1 extends OC_Spell
                 targetlab.setColour(Color.RED);
                 //shaheen: we have to use normal text for playing audio
                 //                playLetterAudio(sl.text() );
-                String soundToPlay = String.valueOf(normalText.charAt(i+offset));
+                char c = normalText.charAt(i + offset);
+                if (c == '\u200c' || c == ' ') {
+                    offset++;
+                    c = normalText.charAt(i + offset);
+                }
+                String soundToPlay = String.valueOf(c);
+                if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
+                    soundToPlay=wordPhonemes.get(i).text;
+//                    offset++;
+                }else
                 if (i==0) {
                     for (String compoundLetter : compoundLetters)
                         if (normalText.startsWith(compoundLetter)) {
@@ -111,7 +120,7 @@ public class OC_Spell1 extends OC_Spell
     }
 
     //shaheen: initial letter problem
-    String[] compoundLetters = new String[]{"خوا","اُ","اِ","اَ"};
+    String[] compoundLetters = new String[]{"او","خوا","ای","اُ","اِ","اَ"};
     //end
 
 

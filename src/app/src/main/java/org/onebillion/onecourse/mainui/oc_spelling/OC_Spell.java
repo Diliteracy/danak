@@ -60,6 +60,9 @@ public class OC_Spell extends OC_Wordcontroller
 
     String normalText;
 
+    //shaheen: we need this to have word phonemes
+    protected List<OBPhoneme> wordPhonemes;
+    //end
     public void miscSetUp()
     {
         wordDict = OBUtils.LoadWordComponentsXML(true);
@@ -71,15 +74,16 @@ public class OC_Spell extends OC_Wordcontroller
         RADemo = OBUtils.coalesce(parameters.get("rademo"),"false").equals("true");
 
         letterAudio = OCSP_LETTER_AUDIO_NAME;
-        String laud = parameters.get("letteraudio");
-        if(laud != null)
-        {
-            if(laud.equals("none"))
-                letterAudio = OCSP_LETTER_AUDIO_NONE;
-            else if(laud.equals("lettersound"))
-                letterAudio = OCSP_LETTER_AUDIO_SOUND;
-        }
-
+        //shaheen: bcz we only want to pronounce alph_* letters
+//        String laud = parameters.get("letteraudio");
+//        if(laud != null)
+//        {
+//            if(laud.equals("none"))
+//                letterAudio = OCSP_LETTER_AUDIO_NONE;
+//            else if(laud.equals("lettersound"))
+//                letterAudio = OCSP_LETTER_AUDIO_SOUND;
+//        }
+//end
         textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"),"112"));
         font = StandardReadingFontOfSize(textSize);
 
@@ -258,6 +262,10 @@ public class OC_Spell extends OC_Wordcontroller
         letterIdx = 0;
         OBWord orw = (OBWord) wordDict.get(currWordID);
         setUpImageWithName(orw.imageName);
+        //shaheen: we need to have word phonemes
+        wordPhonemes = orw.phonemes;
+        //end
+
         //shaheen: we instantiate field member in a field style
         /*mainLabel = setUpMainLabel(orw.text);*/
         mainLabel = setUpMainLabel(orw.text);
@@ -337,13 +345,44 @@ public class OC_Spell extends OC_Wordcontroller
     }
 
     //shaheen:check for initial letter fix
-    String[] compoundLetters = new String[]{"خوا","اُ","اِ","اَ"};
+    String[] compoundLetters = new String[]{"او","خوا","ای","اُ","اِ","اَ"};
     //end
+
+    // mohammad: most words with ein letter in wordcomponents.xml have phonemes.
+    // but in this unit there is no need for these words' phonemes, so we will ignore them.
+    protected List<String> ein = new ArrayList<>(Arrays.asList("ﻋَ","ﻌَ","ﻊَ","عَ","ﻋِ","ﻌِ","ﻊِ","عِ","ﻋُ","ﻌُ","ﻊُ","عُ","ﻋﺎ"));
+
+    protected boolean doPhonemesHaveEin(List<OBPhoneme> phonemes) {
+        for (OBPhoneme item : phonemes) {
+            if (ein.contains(item.text)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // end
 
     List<String>arrayFromText(String text)
     {
-        int maxlen = maxLetterLen();
         List<String>strarr = new ArrayList<>();
+        //shaheen: if word phonemes isn't empty we have to work on that only
+        if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
+            int offset = 0;
+            for (OBPhoneme item : wordPhonemes) {
+                int length = item.text.length();
+                String partToAdd = text.substring(offset, offset + length);
+                char firstLetter = partToAdd.charAt(0);
+                if (firstLetter == '\u200c' || firstLetter == ' ') {
+                    offset++;
+                    partToAdd = text.substring(offset, offset + length);
+                }
+                strarr.add(partToAdd);
+                offset += length;
+            }
+            return strarr;
+        }
+        //end
+        int maxlen = maxLetterLen();
         int i = 0;
         while(i < text.length() )
         {
@@ -399,6 +438,15 @@ public class OC_Spell extends OC_Wordcontroller
         text = wrapper.reshape(text,true);
         //end
         List<String> temp = arrayFromText(text);
+        //shaheen: we need to remove half-space and space
+        offset = 0;
+        List<String> temp2 = new ArrayList<>();
+        for(String phoneme: temp){
+            if (!(phoneme.charAt(0) == '\u200c' || phoneme.charAt(0) == ' '))
+                temp2.add(phoneme);
+        }
+        temp = temp2;
+        //end
         Collections.reverse(temp);
             //shaheen: we need to use indexed loop now
 //        for(String s : temp)
@@ -907,15 +955,24 @@ public class OC_Spell extends OC_Wordcontroller
                     lab.setColour(Color.RED);
                     //shaheen
 //                    playLetterAudio(lab.text() );
-                    String soundToPlay = String.valueOf(normalText.charAt(letterIdx+offset));
-                    if (letterIdx==0) {
-                        for (String compoundLetter : compoundLetters)
-                            if (normalText.startsWith(compoundLetter)) {
-                                soundToPlay = compoundLetter;
-                                offset = compoundLetter.length() - 1;
-                            }
+                    if (!wordPhonemes.isEmpty() && !doPhonemesHaveEin(wordPhonemes)){
+                        playLetterAudio(wordPhonemes.get(letterIdx).text);
+                    } else {
+                        char c = normalText.charAt(letterIdx + offset);
+                        if (c == '\u200c' || c == ' ') {
+                            offset++;
+                            c = normalText.charAt(letterIdx + offset);
+                        }
+                        String soundToPlay = String.valueOf(c);
+                        if (letterIdx==0) {
+                            for (String compoundLetter : compoundLetters)
+                                if (normalText.startsWith(compoundLetter)) {
+                                    soundToPlay = compoundLetter;
+                                    offset = compoundLetter.length() - 1;
+                                }
+                        }
+                        playLetterAudio(String.valueOf(soundToPlay));
                     }
-                    playLetterAudio(String.valueOf(soundToPlay));
                     //end
                 }
                 nextLetter(lab);

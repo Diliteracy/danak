@@ -249,16 +249,16 @@ public class OC_VideoPlayback extends OC_SectionController
             if (text.length() > 50) fontSize *= 0.9;
             if (text.length() > 60) fontSize *= 0.9;
             //
-            final OBLabel label = new OBLabel(text, plainFont(), fontSize);
+            final OBLabel label = new OBLabel(text, plainFont(), fontSize*0.7f);
             // mohammad
 //            label.setMaxWidth(textbox.width());
 //            label.setJustification(OBTextLayer.JUST_LEFT);
 
             label.setJustification(OBTextLayer.JUST_CENTRE);
             // end
-            label.setLineSpaceMultiplier(1.2f);
+//            label.setLineSpaceMultiplier(1.2f);
             label.sizeToBoundingBox();
-            label.setPosition(new PointF(textbox.position().x, textbox.position().y));
+            label.setPosition(new PointF(textbox.position().x, textbox.position().y+45));
             label.setZPosition(videoPreviewGroup.zPosition());
             label.setColour(Color.BLACK);
 
@@ -726,7 +726,7 @@ public class OC_VideoPlayback extends OC_SectionController
             r.left = (int) r.left;
             r.top = (int) r.top;
             r.right = (float) Math.ceil(r.right);
-            r.bottom = (float) Math.ceil(r.bottom);
+            r.bottom = (float) Math.ceil(r.bottom)+75;
             placeHolder.setFrame(r);
             videoPlayer = new OBVideoPlayer(r, this, false, false);
             videoPlayer.stopOnCompletion = true;

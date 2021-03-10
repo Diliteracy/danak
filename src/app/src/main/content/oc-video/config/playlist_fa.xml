@@ -9,29 +9,36 @@
     <video id="5.ship" frame="5.ship" file="5.ship.mp4" subtitles="5.ship.srt" title="نقاشی کشتی"/>
     <video id="31.kaka_kalaaghe-2" frame="31.kaka_kalaaghe-2" file="31.kaka_kalaaghe-2.mp4" subtitles="31.kaka_kalaaghe-2.srt" title="الف‌باورزی با کاکاکلاغه ۲"/>
     <video id="6.turtle" frame="6.turtle" file="6.turtle.mp4" subtitles="6.turtle.srt" title="نقاشی لاک پشت"/>
-    <video id="7.finger_counting_4plus7" frame="7.finger_counting_4plus7" file="7.finger_counting_4plus7.mp4" subtitles="7.finger_counting_4plus7.srt" title="4+7"/>
+<!--    <video id="7.finger_counting_4plus7" frame="7.finger_counting_4plus7" file="7.finger_counting_4plus7.mp4" subtitles="7.finger_counting_4plus7.srt" title="4+7"/>-->
     <video id="32.kaka_kalaaghe-3" frame="32.kaka_kalaaghe-3" file="32.kaka_kalaaghe-3.mp4" subtitles="32.kaka_kalaaghe-3.srt" title="الف‌باورزی با کاکاکلاغه ۳"/>
     <video id="33.che-che-che" frame="33.che-che-che" file="33.che-che-che.mp4" subtitles="33.che-che-che.srt" title="چه و چه و چه یک بچه"/>
-    <video id="34.kaka_kalaaghe-4" frame="34.kaka_kalaaghe-4" file="34.kaka_kalaaghe-4.mp4" subtitles="34.kaka_kalaaghe-4.srt" title="الف‌باورزی با کاکاکلاغه ۴"/>
-    <video id="35.kaka_kalaaghe-5" frame="35.kaka_kalaaghe-5" file="35.kaka_kalaaghe-5.mp4" subtitles="35.kaka_kalaaghe-5.srt" title="الف‌باورزی با کاکاکلاغه ۵"/>
-    <video id="36.kaka_kalaaghe-6" frame="36.kaka_kalaaghe-6" file="36.kaka_kalaaghe-6.mp4" subtitles="36.kaka_kalaaghe-6.srt" title="الف‌باورزی با کاکاکلاغه ۶"/>
-    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>
-    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>
-    <video id="10.finger_counting_9plus6" frame="10.finger_counting_9plus6" file="10.finger_counting_9plus6.mp4" subtitles="10.finger_counting_9plus6.srt" title="9+6"/>
-    <video id="11.finger_counting_11plus4" frame="11.finger_counting_11plus4" file="11.finger_counting_11plus4.mp4" subtitles="11.finger_counting_11plus4.srt" title="11+4"/>
-    <video id="12.finger_counting_14minus5" frame="12.finger_counting_14minus5" file="12.finger_counting_14minus5.mp4" subtitles="12.finger_counting_14minus5.srt" title="14-5"/>
-    <video id="13.finger_counting_14plus12" frame="13.finger_counting_14plus12" file="13.finger_counting_14plus12.mp4" subtitles="13.finger_counting_14plus12.srt" title="14-12"/>
-    <video id="14.finger_counting_15minus7" frame="14.finger_counting_15minus7" file="14.finger_counting_15minus7.mp4" subtitles="14.finger_counting_15minus7.srt" title="15-7"/>
-    <video id="15.finger_counting_16plus3" frame="15.finger_counting_16plus3" file="15.finger_counting_16plus3.mp4" subtitles="15.finger_counting_16plus3.srt" title="16+3"/>
-    <video id="16.finger_counting_18plus7" frame="16.finger_counting_18plus7" file="16.finger_counting_18plus7.mp4" subtitles="16.finger_counting_18plus7.srt" title="18+7"/>
-    <video id="17.finger_counting_19minus6" frame="17.finger_counting_19minus6" file="17.finger_counting_19minus6.mp4" subtitles="17.finger_counting_19minus6.srt" title="19-6"/>
-    <video id="18.finger_counting_21minus3" frame="18.finger_counting_21minus3" file="18.finger_counting_21minus3.mp4" subtitles="18.finger_counting_21minus3.srt" title="21-3"/>
-    <video id="19.finger_counting_25plus14" frame="19.finger_counting_25plus14" file="19.finger_counting_25plus14.mp4" subtitles="19.finger_counting_25plus14.srt" title="25+14"/>
-    <video id="20.finger_counting_26plus5" frame="20.finger_counting_26plus5" file="20.finger_counting_26plus5.mp4" subtitles="20.finger_counting_26plus5.srt" title="26+5"/>
-    <video id="21.finger_counting_28minus14" frame="21.finger_counting_28minus14" file="21.finger_counting_28minus14.mp4" subtitles="21.finger_counting_28minus14.srt" title="28-14"/>
-    <video id="22.finger_counting_33minus7" frame="22.finger_counting_33minus7" file="22.finger_counting_33minus7.mp4" subtitles="22.finger_counting_33minus7.srt" title="33-7"/>
-    <video id="23.finger_counting_37plus5" frame="23.finger_counting_37plus5" file="23.finger_counting_37plus5.mp4" subtitles="23.finger_counting_37plus5.srt" title="37+5"/>
-    <video id="24.finger_counting_39minus4" frame="24.finger_counting_39minus4" file="24.finger_counting_39minus4.mp4" subtitles="24.finger_counting_39minus4.srt" title="39-4"/>
+    <video id="34.kaka_kalaaghe-4" frame="34.kaka_kalaaghe-4" file="34.kaka_kalaaghe-4.mp4" subtitles="34.kaka_kalaaghe-4.srt" title="آ"/>
+    <video id="35.kaka_kalaaghe-5" frame="35.kaka_kalaaghe-5" file="35.kaka_kalaaghe-5.mp4" subtitles="35.kaka_kalaaghe-5.srt" title="اَ"/>
+    <video id="36.kaka_kalaaghe-6" frame="36.kaka_kalaaghe-6" file="36.kaka_kalaaghe-6.mp4" subtitles="36.kaka_kalaaghe-6.srt" title="اِ"/>
+    <video id="o" frame="o" file="o.mp4" subtitles="o.srt" title="اُ"/>
+    <video id="bahar_b" frame="bahar_b" file="bahar_b.mp4" subtitles="bahar_b.srt" title="ب"/>
+    <video id="penguin_p" frame="penguin_p" file="penguin_p.mp4" subtitles="penguin_p.srt" title="پ"/>
+    <video id="eimo_e" frame="eimo_e" file="eimo_e.mp4" subtitles="eimo_e.srt" title="ای"/>
+    <video id="u" frame="u" file="u.mp4" subtitles="u.srt" title="او"/>
+    <video id="F" frame="F" file="F.mp4" subtitles="F.srt" title="ف"/>
+    <video id="mar_m" frame="mar_m" file="mar_m.mp4" subtitles="mar_m.srt" title="م"/>
+<!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
+<!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->
+<!--    <video id="10.finger_counting_9plus6" frame="10.finger_counting_9plus6" file="10.finger_counting_9plus6.mp4" subtitles="10.finger_counting_9plus6.srt" title="9+6"/>-->
+<!--    <video id="11.finger_counting_11plus4" frame="11.finger_counting_11plus4" file="11.finger_counting_11plus4.mp4" subtitles="11.finger_counting_11plus4.srt" title="11+4"/>-->
+<!--    <video id="12.finger_counting_14minus5" frame="12.finger_counting_14minus5" file="12.finger_counting_14minus5.mp4" subtitles="12.finger_counting_14minus5.srt" title="14-5"/>-->
+<!--    <video id="13.finger_counting_14plus12" frame="13.finger_counting_14plus12" file="13.finger_counting_14plus12.mp4" subtitles="13.finger_counting_14plus12.srt" title="14-12"/>-->
+<!--    <video id="14.finger_counting_15minus7" frame="14.finger_counting_15minus7" file="14.finger_counting_15minus7.mp4" subtitles="14.finger_counting_15minus7.srt" title="15-7"/>-->
+<!--    <video id="15.finger_counting_16plus3" frame="15.finger_counting_16plus3" file="15.finger_counting_16plus3.mp4" subtitles="15.finger_counting_16plus3.srt" title="16+3"/>-->
+<!--    <video id="16.finger_counting_18plus7" frame="16.finger_counting_18plus7" file="16.finger_counting_18plus7.mp4" subtitles="16.finger_counting_18plus7.srt" title="18+7"/>-->
+<!--    <video id="17.finger_counting_19minus6" frame="17.finger_counting_19minus6" file="17.finger_counting_19minus6.mp4" subtitles="17.finger_counting_19minus6.srt" title="19-6"/>-->
+<!--    <video id="18.finger_counting_21minus3" frame="18.finger_counting_21minus3" file="18.finger_counting_21minus3.mp4" subtitles="18.finger_counting_21minus3.srt" title="21-3"/>-->
+<!--    <video id="19.finger_counting_25plus14" frame="19.finger_counting_25plus14" file="19.finger_counting_25plus14.mp4" subtitles="19.finger_counting_25plus14.srt" title="25+14"/>-->
+<!--    <video id="20.finger_counting_26plus5" frame="20.finger_counting_26plus5" file="20.finger_counting_26plus5.mp4" subtitles="20.finger_counting_26plus5.srt" title="26+5"/>-->
+<!--    <video id="21.finger_counting_28minus14" frame="21.finger_counting_28minus14" file="21.finger_counting_28minus14.mp4" subtitles="21.finger_counting_28minus14.srt" title="28-14"/>-->
+<!--    <video id="22.finger_counting_33minus7" frame="22.finger_counting_33minus7" file="22.finger_counting_33minus7.mp4" subtitles="22.finger_counting_33minus7.srt" title="33-7"/>-->
+<!--    <video id="23.finger_counting_37plus5" frame="23.finger_counting_37plus5" file="23.finger_counting_37plus5.mp4" subtitles="23.finger_counting_37plus5.srt" title="37+5"/>-->
+<!--    <video id="24.finger_counting_39minus4" frame="24.finger_counting_39minus4" file="24.finger_counting_39minus4.mp4" subtitles="24.finger_counting_39minus4.srt" title="39-4"/>-->
     <!-- <video id="25.count_crocodile" frame="25.count_crocodile" file="25.count_crocodile.mp4" subtitles="25.count_crocodile.srt" title="شمارش با تمساح"/> -->
     <video id="26.count_bird" frame="26.count_bird" file="26.count_bird.mp4" subtitles="26.count_bird.srt" title="جمع زدن تا ده"/>
     <video id="27.minus_birds" frame="27.minus_birds" file="27.minus_birds.mp4" subtitles="27.minus_birds.srt" title="کم کردن از ده"/>
@@ -44,6 +51,11 @@
     <!-- Animals -->
     <video id="animals_barbary_macaque" frame="animals_barbary_macaque" file="animals_barbary_macaque.mp4" subtitles="animals_barbary_macaque.srt" title="Animals: Barbary macaque"/>
     <video id="animals_black_bear" frame="animals_black_bear" file="animals_black_bear.mp4" subtitles="animals_black_bear.srt" title="Animals: Black bear"/>
+    <video id="animals_bats" frame="animals_bats" file="animals_bats.mp4" subtitles="animals_bats.srt" title="Animals: Bats"/>
+    <video id="animals_caterpillar" frame="animals_caterpillar" file="animals_caterpillar.mp4" subtitles="animals_caterpillar.srt" title="Animals: caterpillar"/>
+    <video id="animals_woodpecker" frame="animals_woodpecker" file="animals_woodpecker.mp4" subtitles="animals_woodpecker.srt" title="Animals: woodpecker"/>
+    <video id="animals_sea_turtle" frame="animals_sea_turtle" file="animals_sea_turtle.mp4" subtitles="animals_sea_turtle.srt" title="Animals: sea_turtle"/>
+    <video id="animals_weaver_bird_nest" frame="animals_weaver_bird_nest" file="animals_weaver_bird_nest.mp4" subtitles="animals_weaver_bird_nest.srt" title="Animals: weaver_bird_nest"/>
 
     <!-- Birds -->
     <video id="birds_swan" frame="birds_swan" file="birds_swan.mp4" subtitles="birds_swan.srt" title="Birds: Swan"/>
@@ -87,6 +99,7 @@
     <!-- Origami -->
     <video id="origami_elephant" frame="origami_elephant" file="origami_elephant.mp4" subtitles="origami_elephant.srt" title="Origami: Elephant"/>
     <video id="origami_rabbit" frame="origami_rabbit" file="origami_rabbit.mp4" subtitles="origami_rabbit.srt" title="Origami: Rabbit"/>
+    <video id="paper_planes" frame="paper_planes" file="paper_planes.mp4" subtitles="paper_planes.srt" title="paper_planes"/>
 
     <!-- Space -->
     <video id="space_capsule" frame="space_capsule" file="space_capsule.mp4" subtitles="space_capsule.srt" title="Space: Capsule"/>
@@ -95,11 +108,12 @@
 
     <!-- Sport -->
     <video id="sport_bodyboarding" frame="sport_bodyboarding" file="sport_bodyboarding.mp4" subtitles="sport_bodyboarding.srt" title="Sport: Bodyboarding"/>
+    <video id="sports_skateboarding" frame="sports_skateboarding" file="sports_skateboarding.mp4" subtitles="sports_skateboarding.srt" title="Sport: skateboarding"/>
     <video id="sport_motorbike_jump" frame="sport_motorbike_jump" file="sport_motorbike_jump.mp4" subtitles="sport_motorbike_jump.srt" title="Sport: Motorbike jump"/>
 
     <!-- Transport -->
     <video id="transport_aeroplane_takeoff" frame="transport_aeroplane_takeoff" file="transport_aeroplane_takeoff.mp4" subtitles="transport_aeroplane_takeoff.srt" title="Transport: Aeroplane takeoff"/>
     <video id="transport_aeroplane_view" frame="transport_aeroplane_view" file="transport_aeroplane_view.mp4" subtitles="transport_aeroplane_view.srt" title="Transport: Aeroplane view"/>
     <video id="travel_cruise_ship" frame="travel_cruise_ship" file="travel_cruise_ship.mp4" subtitles="travel_cruise_ship.srt" title="Transport: Cruise ship"/>
-
+    <video id="transport_train" frame="transport_train" file="transport_train.mp4" subtitles="transport_train.srt" title="Transport: train"/>
 </playlist>

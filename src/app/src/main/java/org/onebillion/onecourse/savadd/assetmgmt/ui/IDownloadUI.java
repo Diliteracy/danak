@@ -4,7 +4,9 @@ public interface IDownloadUI {
     IDownloadUI setTitle(String title);
 
     IDownloadUI setRetryListener(Runnable callback);
+
     IDownloadUI hideRetryButton();
+
     IDownloadUI showRetryButton();
 
     IDownloadUI setProgress(int progressPercentage, String progressText);
@@ -12,10 +14,14 @@ public interface IDownloadUI {
     IDownloadUI setIndeterminateProgress(boolean indeterminate);
 
     IDownloadUI setMessage(String message, int color);
+
     IDownloadUI hideMessage();
+
     IDownloadUI showMessage();
 
     IDownloadUI hideGif();
+
     IDownloadUI showGif();
+
     void close();
 }
