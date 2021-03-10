@@ -437,6 +437,12 @@ public class MainActivity extends AppCompatActivity {
                         OBSystemsManager.sharedManager.requestDeviceOwner();
                     }
                 }
+
+                // mohammad
+                SharedPreferences sharedPreferences = getSharedPreferences("isFirstRun", MODE_PRIVATE);
+                boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
+                // end
+
                 //
                 log("First Setup complete. Loading Main View Controller");
                 //
@@ -448,20 +454,26 @@ public class MainActivity extends AppCompatActivity {
 
                     // callback
                     OBUtils.RunLambda completion = () -> {
-                        // mohammad: show choose list dialog
-                        ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
-                        chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
+                        if (isFirstRun) {
+                            sharedPreferences.edit().putBoolean("isFirstRun", false).apply();
+                            // mohammad: show choose list dialog
+                            ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
+                            chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
 
-                        boolean isAppUpdated =
-                                new AssetService(MainActivity.this)
-                                        .getLastBundle().getVersion() < BuildConfig.VERSION_CODE;
+                            boolean isAppUpdated =
+                                    new AssetService(MainActivity.this)
+                                            .getLastBundle().getVersion() < BuildConfig.VERSION_CODE;
 
-                        if (isAppUpdated) {
-                            chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
-                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                            if (isAppUpdated) {
+                                chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
+                                chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                            } else {
+                                chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
+                                chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                            }
                         } else {
-                            chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
-                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+                            OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
+                            runChecksAndLoadMainViewController();
                         }
                     };
 
