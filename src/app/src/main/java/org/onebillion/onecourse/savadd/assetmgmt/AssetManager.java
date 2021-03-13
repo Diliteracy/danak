@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.savadd.assetmgmt;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.net.Uri;
@@ -9,6 +10,7 @@ import android.text.TextUtils;
 
 import androidx.fragment.app.FragmentManager;
 
+import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.AssetConnectionFactory;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.IAssetConnection;
 import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;
@@ -34,6 +36,8 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
+
+import static android.content.Context.MODE_PRIVATE;
 
 public class AssetManager implements IAssetManager {
     private static final int DOWNLOAD_RETRY = 2;
@@ -240,6 +244,11 @@ public class AssetManager implements IAssetManager {
 
             // upgrade
             if (last.getVersion() < versionCode) {
+                // mohamamd
+                SharedPreferences sharedPreferences =
+                        MainActivity.mainActivity.getSharedPreferences("chooseList", MODE_PRIVATE);
+                sharedPreferences.edit().putBoolean("isAppUpdated", true).apply();
+                // end
 
                 // download manifest
                 String manifestFilePath = "batch-" + last.getVersion() + "-" + versionCode + "/" + "manifest.json";
@@ -266,6 +275,10 @@ public class AssetManager implements IAssetManager {
     }
 
     private void checkAssets() {
+        // mohamamd
+        SharedPreferences sharedPreferences =
+                MainActivity.mainActivity.getSharedPreferences("chooseList", MODE_PRIVATE);
+        // end
 
         // get items
         totalItems = service.getItemsCount(versionCode);
@@ -277,8 +290,15 @@ public class AssetManager implements IAssetManager {
 
         // if there are no operations to be done, then end this
         if (items.size() == 0) {
+            // mohammad
+            sharedPreferences.edit().putBoolean("newItemsDownloaded", false).apply();
+            // end
             assetsChecked(true);
             return;
+        } else {
+            // mohammad
+            sharedPreferences.edit().putBoolean("newItemsDownloaded", true).apply();
+            // end
         }
 
         runner.run(items, this::assetItemDone, this::assetsChecked);

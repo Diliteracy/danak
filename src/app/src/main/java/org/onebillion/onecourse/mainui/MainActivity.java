@@ -439,8 +439,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 // mohammad
-                SharedPreferences sharedPreferences = getSharedPreferences("isFirstRun", MODE_PRIVATE);
-                boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
+                SharedPreferences sharedPreferences = getSharedPreferences("chooseList", MODE_PRIVATE);
                 // end
 
                 //
@@ -454,15 +453,13 @@ public class MainActivity extends AppCompatActivity {
 
                     // callback
                     OBUtils.RunLambda completion = () -> {
-                        if (isFirstRun) {
-                            sharedPreferences.edit().putBoolean("isFirstRun", false).apply();
+                        if (sharedPreferences.getBoolean("newItemsDownloaded", false)) {
                             // mohammad: show choose list dialog
                             ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
                             chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
 
                             boolean isAppUpdated =
-                                    new AssetService(MainActivity.this)
-                                            .getLastBundle().getVersion() < BuildConfig.VERSION_CODE;
+                                    sharedPreferences.getBoolean("isAppUpdated", false);
 
                             if (isAppUpdated) {
                                 chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
@@ -502,7 +499,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // reset database with new list
-        ((OCM_FatController) fatController).initDB();
+        try {
+            ((OCM_FatController) fatController).resetDatabase();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
 
         // close dialog
         finishChooseListDialog();

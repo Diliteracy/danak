@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.savadd.assetmgmt.ui;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +19,8 @@ import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;
+
+import static android.content.Context.MODE_PRIVATE;
 
 public class ChooseListDialog extends DialogFragment {
     AppCompatButton danakYek;
@@ -51,9 +54,9 @@ public class ChooseListDialog extends DialogFragment {
         danakYek.setOnClickListener(onDanakYekClickListener);
         danakDo.setOnClickListener(onDanakDoClickListener);
 
+        SharedPreferences sharedPreferences = getContext().getSharedPreferences("chooseList", MODE_PRIVATE);
         boolean isAppUpdated =
-                new AssetService(getContext())
-                        .getLastBundle().getVersion() < BuildConfig.VERSION_CODE;
+                sharedPreferences.getBoolean("isAppUpdated", false);
 
         if (isAppUpdated) {
             danakYek.setText("ادامه داناک ۱");
