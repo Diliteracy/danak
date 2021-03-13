@@ -500,10 +500,11 @@ public class MainActivity extends AppCompatActivity {
 
         // reset database with new list
         try {
-            ((OCM_FatController) fatController).resetDatabase();
+            ((OCM_FatController) fatController).deleteDatabase();
         } catch (Exception e){
             e.printStackTrace();
         }
+        ((OCM_FatController) fatController).initDB();
 
         // close dialog
         finishChooseListDialog();
