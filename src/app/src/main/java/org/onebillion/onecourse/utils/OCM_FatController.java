@@ -943,6 +943,11 @@ public class OCM_FatController extends OBFatController implements OBSystemsManag
         initDB();
     }
 
+    public void deleteDatabase()
+    {
+        DBSQL.deleteDB();
+    }
+
     @Override
     public void startUp()
     {
