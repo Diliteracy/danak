@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.savadd.assetmgmt.storage;
 
 import org.onebillion.onecourse.savadd.types.FluentResult;
+import org.onebillion.onecourse.savadd.types.Runnable2;
 
 import java.io.InputStream;
 
@@ -20,5 +21,6 @@ public interface IAssetStorage {
      *                         this does not mean that the stream is downloaded
      * @return
      */
-    FluentResult<Boolean> save(String fileTag, InputStream stream, Runnable streamDone);
+    FluentResult<Boolean> save(String fileTag, InputStream stream, Runnable streamDone,
+                               Runnable2<Integer> updateDownloadProgress, long fileSize);
 }

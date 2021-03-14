@@ -1,12 +1,18 @@
 package org.onebillion.onecourse.savadd.assetmgmt.storage;
 
+import android.util.Log;
+
 import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.savadd.types.FluentResult;
+import org.onebillion.onecourse.savadd.types.Runnable2;
 import org.onebillion.onecourse.savadd.util.ZipUtil;
 
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.UUID;
 
 public class AssetStorage implements IAssetStorage {
@@ -41,9 +47,48 @@ public class AssetStorage implements IAssetStorage {
         }
     }
 
-    private static boolean download(InputStream stream, File file, Runnable streamDownloaded) {
+    private static boolean download(InputStream stream, File outputFile, Runnable streamDownloaded,
+                                    Runnable2<Integer> updateDownloadProgress, long fileSize) {
         try {
-            FileUtils.copyInputStreamToFile(stream, file);
+            // mohammad
+            BufferedInputStream inputStream = null;
+            OutputStream outputStream = null;
+
+            try {
+                byte[] fileReader = new byte[4096];
+
+                long fileSizeDownloaded = 0;
+
+                outputStream = new FileOutputStream(outputFile);
+                inputStream = new BufferedInputStream(stream);
+
+                while (true) {
+                    int read = inputStream.read(fileReader);
+
+                    if (read == -1) {
+                        updateDownloadProgress.run(0);
+                        break;
+                    }
+
+                    outputStream.write(fileReader, 0, read);
+
+                    fileSizeDownloaded += read;
+
+                    updateDownloadProgress.run((int) (fileSizeDownloaded * 100L / fileSize));
+                }
+
+                outputStream.flush();
+            } catch (IOException e) {
+                e.printStackTrace();
+            } finally {
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+                if (outputStream != null) {
+                    outputStream.close();
+                }
+            }
+            // end
             return true;
         } catch (IOException e) {
             e.printStackTrace();
@@ -63,7 +108,8 @@ public class AssetStorage implements IAssetStorage {
     }
 
     @Override
-    public FluentResult<Boolean> save(String fileTag, InputStream stream, Runnable streamDone) {
+    public FluentResult<Boolean> save(String fileTag, InputStream stream, Runnable streamDone,
+                                      Runnable2<Integer> updateDownloadProgress, long fileSize) {
         FluentResult<Boolean> res = new FluentResult<>();
 
         // generate random zip file name
@@ -74,7 +120,7 @@ public class AssetStorage implements IAssetStorage {
         removeFile(zipFile);
 
         // download zip file
-        boolean downloaded = download(stream, zipFile, streamDone);
+        boolean downloaded = download(stream, zipFile, streamDone, updateDownloadProgress, fileSize);
         if (!downloaded || !zipFile.exists()) {
             return res.addError("خطا در دانلود فایل: " + fileTag);
         }
