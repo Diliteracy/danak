@@ -13,5 +13,6 @@ public interface IAssetRunner {
      * @param assetItemDone this is called when an asset is done
      * @param completed this is called when all asset items are tried out
      */
-    void run(List<AssetItem> items, Runnable2<AssetItem> assetItemDone, Runnable2<Boolean> completed);
+    void run(List<AssetItem> items, Runnable2<AssetItem> assetItemDone, Runnable2<Boolean> completed,
+             Runnable2<Integer> updateDownloadProgress);
 }

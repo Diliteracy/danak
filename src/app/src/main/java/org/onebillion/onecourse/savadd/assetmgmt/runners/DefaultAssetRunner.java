@@ -23,6 +23,7 @@ public class DefaultAssetRunner implements IAssetRunner {
     private final Queue<Asset> q;
     private Runnable2<AssetItem> itemDone;
     private Runnable2<Boolean> completed;
+    private Runnable2<Integer> updateDownloadProgress;
 
     public DefaultAssetRunner(int retryCount, IAssetConnection connection, IAssetStorage storage, Asyncer asyncer) {
         this.retryCount = retryCount;
@@ -33,7 +34,9 @@ public class DefaultAssetRunner implements IAssetRunner {
     }
 
     @Override
-    public void run(List<AssetItem> items, Runnable2<AssetItem> assetItemDone, Runnable2<Boolean> completed) {
+    public void run(List<AssetItem> items, Runnable2<AssetItem> assetItemDone,
+                    Runnable2<Boolean> completed,
+                    Runnable2<Integer> updateDownloadProgress) {
         // add items to queue
         q.clear();
         for (AssetItem item : items) {
@@ -43,6 +46,7 @@ public class DefaultAssetRunner implements IAssetRunner {
         // set callbacks
         itemDone = assetItemDone;
         this.completed = completed;
+        this.updateDownloadProgress = updateDownloadProgress;
 
         // run each item one by one
         asyncer.execute(this::runNext);
@@ -106,7 +110,7 @@ public class DefaultAssetRunner implements IAssetRunner {
 
                 // save the file
                 FluentResult<Boolean> result = storage.save(x.item.getFile(), connectionResult.stream,
-                        connectionResult::disconnect);
+                        connectionResult::disconnect, updateDownloadProgress, connectionResult.fileSizeBytes);
                 if (result.IsOk() == false) {
 
                     // there was a problem saving the file, so add the file again to the queue
