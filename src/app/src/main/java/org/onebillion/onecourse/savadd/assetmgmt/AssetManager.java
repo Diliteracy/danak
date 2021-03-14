@@ -163,18 +163,14 @@ public class AssetManager implements IAssetManager {
         });
     }
 
-    private void updateDialogProgress() {
-        asyncer.onThread(() -> {
-            double y = (double) doneItems / (double) totalItems;
-            int percent = (int) (100 * y);
-            ui.setRetryListener(null)
-                    .hideRetryButton()
-                    .setIndeterminateProgress(false)
-                    .setProgress(percent, doneItems + "/" + totalItems)
-                    .setMessage("در حال دانلود فایل ها...", Color.BLACK)
-                    .showMessage()
-                    .showGif();
-        });
+    private void updateDialogProgress(int percentage) {
+        asyncer.onThread(() -> ui.setRetryListener(null)
+                .hideRetryButton()
+                .setIndeterminateProgress(false)
+                .setProgress(percentage, doneItems + "/" + totalItems)
+                .setMessage("در حال دانلود فایل ها...", Color.BLACK)
+                .showMessage()
+                .showGif());
     }
 
     @Override
@@ -286,7 +282,7 @@ public class AssetManager implements IAssetManager {
         doneItems = totalItems - items.size();
 
         // update dialog
-        updateDialogProgress();
+        updateDialogProgress(0);
 
         // if there are no operations to be done, then end this
         if (items.size() == 0) {
@@ -301,7 +297,7 @@ public class AssetManager implements IAssetManager {
             // end
         }
 
-        runner.run(items, this::assetItemDone, this::assetsChecked);
+        runner.run(items, this::assetItemDone, this::assetsChecked, this::updateDialogProgress);
     }
 
     private void assetItemDone(AssetItem item) {
@@ -311,7 +307,7 @@ public class AssetManager implements IAssetManager {
         doneItems++;
 
         // update dialog
-        updateDialogProgress();
+        updateDialogProgress(0);
     }
 
     private void assetsChecked(boolean success) {
