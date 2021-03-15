@@ -15,10 +15,17 @@
    viewBox="0 0 300 400"
    version="1.1"
    id="svg8"
-   inkscape:version="1.0 (4035a4fb49, 2020-05-01)"
+   inkscape:version="1.0.2 (e86c870879, 2021-01-15)"
    sodipodi:docname="tracing_dash5.svg">
   <defs
-     id="defs2" />
+     id="defs2">
+    <rect
+       x="310.92664"
+       y="29.164091"
+       width="307.59665"
+       height="462.97458"
+       id="rect14" />
+  </defs>
   <sodipodi:namedview
      inkscape:guide-bbox="true"
      showguides="true"
@@ -28,18 +35,18 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="3.959798"
-     inkscape:cx="171.10719"
-     inkscape:cy="136.79146"
+     inkscape:zoom="1.1039267"
+     inkscape:cx="-26.653308"
+     inkscape:cy="193.46685"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      inkscape:document-rotation="0"
      showgrid="false"
      units="px"
-     inkscape:window-width="1600"
-     inkscape:window-height="847"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
+     inkscape:window-width="1366"
+     inkscape:window-height="705"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
      inkscape:window-maximized="1"
      inkscape:snap-global="false">
     <sodipodi:guide
@@ -58,6 +65,10 @@
        id="guide14"
        orientation="0,-1"
        position="-56.428571,199.28571" />
+    <sodipodi:guide
+       position="199.2886,60.303522"
+       orientation="0,-1"
+       id="guide846" />
   </sodipodi:namedview>
   <metadata
      id="metadata5">
@@ -76,9 +87,13 @@
      inkscape:groupmode="layer"
      id="layer1">
     <path
-       sodipodi:nodetypes="cccscc"
+       sodipodi:nodetypes="ccscscc"
        id="p1"
-       d="M 143.54755,70.373898 246.52263,248.73199 c 0,0 42.17672,114.42673 -93.67049,67.28341 0,0 -17.6698,14.17693 -48.38415,14.89021 C 80.383381,331.46493 41.545389,317.32395 49.260889,270.1127 L 124.31804,138.60765"
+       d="M 143.54755,70.373898 255.93621,259.09005 c 0,0 5.57369,67.14205 -51.91993,73.0129 -14.77249,1.50846 -30.96589,-2.43966 -52.33743,-25.55029 0,0 -16.69088,20.83002 -47.21086,24.35295 C 74.772198,334.3334 44.64797,303.89598 53.931881,253.7195 L 143.49106,106.75166"
        style="mix-blend-mode:normal;fill:none;fill-opacity:1;stroke:#7e7e7e;stroke-width:17.6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:17.6, 17.6;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers stroke fill" />
   </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2" />
 </svg>
