@@ -15,7 +15,7 @@
    viewBox="0 0 300 400"
    version="1.1"
    id="svg8"
-   inkscape:version="1.0 (4035a4fb49, 2020-05-01)"
+   inkscape:version="1.0.2 (e86c870879, 2021-01-15)"
    sodipodi:docname="tracing_dash9.svg">
   <defs
      id="defs2" />
@@ -29,17 +29,17 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1.4"
-     inkscape:cx="76.688431"
-     inkscape:cy="220.95972"
+     inkscape:cx="117.17244"
+     inkscape:cy="165.53812"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      inkscape:document-rotation="0"
      showgrid="false"
      units="px"
-     inkscape:window-width="1600"
-     inkscape:window-height="847"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
+     inkscape:window-width="1366"
+     inkscape:window-height="705"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
      inkscape:window-maximized="1"
      inkscape:snap-global="false">
     <sodipodi:guide
@@ -78,7 +78,7 @@
     <path
        sodipodi:nodetypes="cccsc"
        id="p1"
-       d="m 156.65607,182.52616 c 0.0766,0.15317 -70.940017,-1.34623 -60.897977,-69.79846 0,0 8.900467,-46.844654 56.213517,-45.907763 -0.22979,-0.689385 54.33972,-0.844858 54.33972,44.033983 V 334.7711"
+       d="m 187.28081,184.17968 c 0,0 -106.649702,9.89363 -91.522717,-71.45198 0,0 8.900467,-46.844654 56.213517,-45.907763 -0.22979,-0.689385 54.33972,-0.844858 54.33972,44.033983 V 334.7711"
        style="mix-blend-mode:normal;fill:none;fill-opacity:1;stroke:#7e7e7e;stroke-width:17.6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:17.6, 17.6;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers stroke fill" />
   </g>
 </svg>
