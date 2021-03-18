@@ -60,11 +60,11 @@ public class ChooseListDialog extends DialogFragment {
 
         if (isAppUpdated) {
             danakYek.setText("ادامه داناک ۱");
-            danakDo.setText("شروع داناک ۲");
+            danakDo.setText("آغاز داناک ۲");
             message.setVisibility(View.VISIBLE);
         } else {
-            danakYek.setText("شروع داناک ۱");
-            danakDo.setText("شروع داناک ۲");
+            danakYek.setText("آغاز داناک ۱");
+            danakDo.setText("آغاز داناک ۲");
             message.setVisibility(View.INVISIBLE);
         }
 
