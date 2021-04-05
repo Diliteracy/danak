@@ -194,7 +194,7 @@
 //        lockScreen();
 //
 //        String imgName = String.format("%s", unit.icon);
-//        String mlname = OBConfigManager.sharedManager.getMasterlist();
+//        String mlname = KCIS_ConfigManager.getInstance().getMasterlist();
 //        //
 //        if (OBImageManager.sharedImageManager().getImgPath(imgName) != null)
 //            bigIcon = loadImageWithName(imgName, new PointF(0, 0), new RectF(bounds()));

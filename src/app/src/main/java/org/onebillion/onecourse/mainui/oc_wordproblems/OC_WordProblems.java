@@ -325,17 +325,18 @@ public class OC_WordProblems extends OC_SectionController
             playCurrentAudio("INCORRECT",1,true);
             waitForSecs(0.5f);
             performSel("demoFeedback",String.format("%d",currentQuestionType));
-            if(shouldCollectMiscData())
-            {
-                List<Integer> ans = new ArrayList<>();
-                ans.add(currentQuestionType);
-                ans.add(currentQuestionNum);
-                ans.add(eqPart1);
-                ans.add(eqPart2);
-                ans.add((int)targ.propertyValue("val"));
-                wrongAnsList.add(ans);
-                collectMiscData("wrong", wrongAnsList);
-            }
+            //todo
+//            if(shouldCollectMiscData())
+//            {
+//                List<Integer> ans = new ArrayList<>();
+//                ans.add(currentQuestionType);
+//                ans.add(currentQuestionNum);
+//                ans.add(eqPart1);
+//                ans.add(eqPart2);
+//                ans.add((int)targ.propertyValue("val"));
+//                wrongAnsList.add(ans);
+//                collectMiscData("wrong", wrongAnsList);
+//            }
             nextScene();
         }
     }

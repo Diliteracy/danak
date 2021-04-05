@@ -5,16 +5,15 @@ import android.graphics.PointF;
 
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
 import org.onebillion.onecourse.utils.OBAudioManager;
-import org.onebillion.onecourse.utils.OBConfigManager;
-import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.utils.OB_Maths;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
 
 /**
  * Created by alan on 07/06/16.
@@ -288,7 +287,7 @@ public class OBPresenter extends OBCharacter
             faceLeft();
 
         dist = Math.abs(dist);
-        Path path = PathForWalk(startPt, endPt, BouncesForWalk(dist), OBConfigManager.sharedManager.applyGraphicScale(-20));
+        Path path = PathForWalk(startPt, endPt, BouncesForWalk(dist), KCIS_ConfigManager.getInstance().applyGraphicScale(-20));
         OBAnim pAnim = OBAnim.pathMoveAnim(control, path, false, 0);
         OBAnimationGroup.runAnims(Collections.singletonList(pAnim), DurationForWalk(dist), true, OBAnim.ANIM_EASE_OUT, (OBSectionController) control.controller);
     }

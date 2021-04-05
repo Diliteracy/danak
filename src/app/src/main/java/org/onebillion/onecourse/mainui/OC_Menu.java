@@ -2,52 +2,42 @@ package org.onebillion.onecourse.mainui;
 
 import android.graphics.Color;
 import android.graphics.PointF;
-import android.graphics.RectF;
 import android.view.View;
 
 import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBLabel;
-import org.onebillion.onecourse.controls.OBPath;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
-import org.onebillion.onecourse.utils.OBConfigManager;
-import org.onebillion.onecourse.utils.OBFatController;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
-import org.onebillion.onecourse.utils.OCM_FatController;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Created by alan on 06/12/15.
  */
-public class OC_Menu extends OC_SectionController
-{
+public class OC_Menu extends OC_SectionController {
     String saveConfig;
     String saveLanguage;
 
-    public void prepare()
-    {
-        if(params == null)
+    public void prepare() {
+        if (params == null)
             params = "menu";
         //
         super.prepare();
         //
-        saveConfig = OBConfigManager.sharedManager.getCurrentActivityFolder();
-        saveLanguage = OBConfigManager.sharedManager.getCurrentLanguage();
+        saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
         //
         loadEvent("main");
-        for (OBControl but : filterControls("but.*"))
-        {
-            if (but instanceof OBGroup)
-            {
+        for (OBControl but : filterControls("but.*")) {
+            if (but instanceof OBGroup) {
                 ((OBGroup) but).outdent(applyGraphicScale(8));
             }
             //
             String labelValue = (String) but.attributes().get("label");
-            if (labelValue != null)
-            {
+            if (labelValue != null) {
                 OBControl background = new OBControl();
                 background.setFrame(but.frame());
                 background.setPosition(OC_Generic.copyPoint(but.position()));
@@ -67,66 +57,39 @@ public class OC_Menu extends OC_SectionController
             }
         }
         for (OBControl c : attachedControls)
-            c.texturise(false,this);
+            c.texturise(false, this);
 
         boolean permission1 = MainActivity.mainActivity.isAllPermissionGranted();
-        //
-        // Should you need to use the OCM_FatController for a normal build, this is how to prevent the constant session invalidation
-        /*
-        OBFatController fatcontroller = MainActivity.mainActivity.fatController;
-        if (fatcontroller instanceof OCM_FatController)
-        {
-            MainActivity.log("OC_Menu. Session starting");
-            OCM_FatController ocmfatcontroller = (OCM_FatController) fatcontroller;
-            ocmfatcontroller.startCurrentSession();
-        }
-        */
     }
 
-    public int buttonFlags()
-    {
+    public int buttonFlags() {
         List<OBSectionController> arr = MainActivity.mainViewController.viewControllers;
         if (arr.indexOf(this) > 0)
             return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
         return 0;
     }
 
-    public void setSceneXX()
-    {
+    public void setSceneXX() {
 
     }
 
-    /*public void setButtons()
-    {
-        Drawable d = OBImageManager.sharedImageManager().imageNamed("backNormal");
-        MainActivity.mainViewController.topLeftButton.setImageDrawable(d);
-        d = OBImageManager.sharedImageManager().imageNamed("replayAudioNormal");
-        MainActivity.mainViewController.topRightButton.setImageDrawable(d);
-    }*/
-
     @Override
-    public void viewWillAppear (Boolean animated)
-    {
+    public void viewWillAppear(Boolean animated) {
         super.viewWillAppear(animated);
         for (OBControl c : filterControls("button.*"))
             c.lowlight();
-        if (saveConfig != null)
-        {
-            OBConfigManager.sharedManager.updateConfigPaths(saveConfig, false, saveLanguage);
+        if (saveConfig != null) {
+            KCIS_ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
         }
-        //setButtons();
     }
 
-    public void start()
-    {
+    public void start() {
         super.start();
         setStatus(STATUS_IDLE);
     }
 
-    OBControl findTarget(PointF pt)
-    {
-        for (OBControl c : sortedFilteredControls("button.*"))
-        {
+    OBControl findTarget(PointF pt) {
+        for (OBControl c : sortedFilteredControls("button.*")) {
             if (c.containsPoint(pt))
                 return c;
         }
@@ -134,37 +97,30 @@ public class OC_Menu extends OC_SectionController
     }
 
     @Override
-    public void touchDownAtPoint(PointF pt,View v)
-    {
+    public void touchDownAtPoint(PointF pt, View v) {
         if (status() != STATUS_IDLE)
             return;
         OBControl c = findTarget(pt);
-        if (c != null)
-        {
-            Map<String,Object> attrs = (Map<String,Object>)c.propertyValue("attrs");
-            final String target = (String)attrs.get("target");
-            if (target != null)
-            {
-                final String parm = (String)attrs.get("parm");
-                final String lang = (String)attrs.get("lang");
+        if (c != null) {
+            Map<String, Object> attrs = (Map<String, Object>) c.propertyValue("attrs");
+            final String target = (String) attrs.get("target");
+            if (target != null) {
+                final String parm = (String) attrs.get("parm");
+                final String lang = (String) attrs.get("lang");
                 setStatus(STATUS_BUSY);
                 c.highlight();
-                String configName = (String)attrs.get("config");
-                if (configName == null)
-                {
-                    String appDir = OBConfigManager.sharedManager.getCurrentActivityFolder();
+                String configName = (String) attrs.get("config");
+                if (configName == null) {
+                    String appDir = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
                     String[] comps = appDir.split("/");
                     configName = comps[0];
+                } else {
+                    KCIS_ConfigManager.getInstance().updateConfigPaths(configName, false, lang);
                 }
-                else
-                {
-                    OBConfigManager.sharedManager.updateConfigPaths(configName, false,lang);
-                }
-                if (!MainActivity.mainViewController.pushViewControllerWithNameConfig(target,configName,true,true,parm))
+                if (!MainActivity.mainViewController.pushViewControllerWithNameConfig(target, configName, true, true, parm))
                     setStatus(STATUS_IDLE);
                 c.lowlight();
             }
         }
     }
-
 }

@@ -1,24 +1,16 @@
 package org.onebillion.onecourse.mainui;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-import java.util.*;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import android.app.Activity;
-import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
-import android.graphics.*;
-import android.media.AudioManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.os.Handler;
 import android.os.Looper;
@@ -30,17 +22,61 @@ import android.text.TextPaint;
 import android.util.ArrayMap;
 import android.util.Log;
 
-import org.onebillion.onecourse.controls.*;
-import org.onebillion.onecourse.glstuff.*;
-import org.onebillion.onecourse.utils.*;
+import org.onebillion.onecourse.controls.OBControl;
+import org.onebillion.onecourse.controls.OBGradientPath;
+import org.onebillion.onecourse.controls.OBGroup;
+import org.onebillion.onecourse.controls.OBImage;
+import org.onebillion.onecourse.controls.OBLabel;
+import org.onebillion.onecourse.controls.OBPath;
+import org.onebillion.onecourse.controls.OBRadialGradientPath;
+import org.onebillion.onecourse.controls.OBStroke;
+import org.onebillion.onecourse.glstuff.ColorShaderProgram;
+import org.onebillion.onecourse.glstuff.GradientRect;
+import org.onebillion.onecourse.glstuff.OBGLView;
+import org.onebillion.onecourse.glstuff.OBRenderer;
+import org.onebillion.onecourse.glstuff.TextureShaderProgram;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.utils.OBAnim;
+import org.onebillion.onecourse.utils.OBAnimationGroup;
+import org.onebillion.onecourse.utils.OBAudioBufferPlayer;
+import org.onebillion.onecourse.utils.OBAudioManager;
+import org.onebillion.onecourse.utils.OBConditionLock;
+import org.onebillion.onecourse.utils.OBGeneralAudioPlayer;
+import org.onebillion.onecourse.utils.OBImageManager;
+import org.onebillion.onecourse.utils.OBRunnableSyncUI;
+import org.onebillion.onecourse.utils.OBRunnableUI;
+import org.onebillion.onecourse.utils.OBUserPressedBackException;
+import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.utils.OBXMLManager;
+import org.onebillion.onecourse.utils.OBXMLNode;
+import org.onebillion.onecourse.utils.OB_Maths;
+import org.onebillion.onecourse.utils.OB_MutBoolean;
+import org.onebillion.onecourse.utils.UGradient;
+import org.onebillion.onecourse.utils.URadialGradient;
 
-import static android.opengl.GLES20.GL_FLOAT;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import static android.opengl.GLES20.GL_TEXTURE_2D;
-import static android.opengl.GLES20.GL_TRIANGLE_STRIP;
 import static android.opengl.GLES20.glBindTexture;
-import static android.opengl.GLES20.glDrawArrays;
-import static android.opengl.GLES20.glEnableVertexAttribArray;
-import static android.opengl.GLES20.glVertexAttribPointer;
 import static android.opengl.GLUtils.texImage2D;
 
 public class OBSectionController extends OBViewController {
@@ -107,15 +143,15 @@ public class OBSectionController extends OBViewController {
 
     public OBSectionController(Activity a, Boolean requiresOpenGL) {
         super(a);
-        objects = new ArrayList<OBControl>();
-        buttons = new ArrayList<OBControl>();
-        nonobjects = new ArrayList<OBControl>();
-        attachedControls = new ArrayList<OBControl>();
-        sortedAttachedControls = Collections.synchronizedList(new ArrayList<OBControl>());
-        events = new ArrayList<String>();
-        eventAttributes = new HashMap<String, String>();
-        objectDict = new HashMap<String, OBControl>();
-        miscObjects = new HashMap<String, OBControl>();
+        objects = new ArrayList<>();
+        buttons = new ArrayList<>();
+        nonobjects = new ArrayList<>();
+        attachedControls = new ArrayList<>();
+        sortedAttachedControls = Collections.synchronizedList(new ArrayList<>());
+        events = new ArrayList<>();
+        eventAttributes = new HashMap<>();
+        objectDict = new HashMap<>();
+        miscObjects = new HashMap<>();
         _aborting = false;
         sequenceLock = new ReentrantLock();
         sortedAttachedControlsValid = true;
@@ -125,7 +161,7 @@ public class OBSectionController extends OBViewController {
 
 
     public static Map<String, Object> dictForObject(OBXMLNode e) {
-        Map<String, Object> objectDict = new HashMap<String, Object>();
+        Map<String, Object> objectDict = new HashMap<>();
         Map<String, String> attrs = e.attributes;
         if (attrs != null) {
             objectDict.put("attrs", attrs);
@@ -135,7 +171,7 @@ public class OBSectionController extends OBViewController {
         }
         List<OBXMLNode> chs = e.children;
         if (chs.size() > 0) {
-            List<Map<String, Object>> children = new ArrayList<Map<String, Object>>();
+            List<Map<String, Object>> children = new ArrayList<>();
             for (OBXMLNode ch : chs)
                 children.add(dictForObject(ch));
             objectDict.put("children", children);
@@ -225,7 +261,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public static String getLocalPath(String fileName) {
-        for (String path : OBConfigManager.sharedManager.getAudioSearchPaths()) {
+        for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths()) {
             String fullPath = OBUtils.stringByAppendingPathComponent(path, fileName);
             if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
         }
@@ -300,12 +336,12 @@ public class OBSectionController extends OBViewController {
         _aborting = false;
         //
         if (saveConfig != null) {
-            OBConfigManager.sharedManager.updateConfigPaths(saveConfig, false, saveLanguage);
+            KCIS_ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
         }
     }
 
     public String getConfigPath(String cfgName) {
-        for (String path : OBConfigManager.sharedManager.getConfigSearchPaths()) {
+        for (String path : KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths()) {
             String fullPath = OBUtils.stringByAppendingPathComponent(path, cfgName);
             Boolean fileExists = OBUtils.fileExistsAtPath(fullPath);
             if (fileExists) {
@@ -318,8 +354,8 @@ public class OBSectionController extends OBViewController {
     public void prepare() {
         super.prepare();
         //
-        saveConfig = OBConfigManager.sharedManager.getCurrentActivityFolder();
-        saveLanguage = OBConfigManager.sharedManager.getCurrentLanguage();
+        saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
         //
         theMoveSpeed = bounds().width();
         inited = true;
@@ -364,7 +400,7 @@ public class OBSectionController extends OBViewController {
         OBPath im = null;
         String fillstr = (String) attrs.get("fill");
         if (fillstr != null && fillstr.startsWith("url(")) {
-            Map<String, Object> settings = new HashMap<String, Object>();
+            Map<String, Object> settings = new HashMap<>();
             settings.putAll(attrs);
             settings.put("defs", defs);
             //
@@ -457,7 +493,7 @@ public class OBSectionController extends OBViewController {
         String fit = (String) attrs.get("fit");
         if (fit != null) {
             String[] arr = fit.split(",");
-            Set<String> fitattrs = new HashSet<String>();
+            Set<String> fitattrs = new HashSet<>();
             fitattrs.addAll(Arrays.asList(arr));
             RectF vf = new RectF(bounds());
             if (fitattrs.contains("fitwidth")) {
@@ -537,7 +573,7 @@ public class OBSectionController extends OBViewController {
             int skinOffset = 0;
             if (attrs.get("skinoffset") != null)
                 skinOffset = Integer.parseInt((String) attrs.get("skinoffset"));
-            int skincol = OBConfigManager.sharedManager.getSkinColour(skinOffset);
+            int skincol = KCIS_ConfigManager.getInstance().getSkinColour(skinOffset);
             if (im == null) {
                 MainActivity.log("ERROR --> null object with name " + srcname);
             } else {
@@ -551,12 +587,12 @@ public class OBSectionController extends OBViewController {
             scalable = false;
             im = loadPath(attrs, r, graphicScale, defs);
         } else if (nodeType.equals("linearGradient")) {
-            Map<String, Object> d = new HashMap<String, Object>();
+            Map<String, Object> d = new HashMap<>();
             d.putAll(attrs);
             d.putAll(image);
             return gradientFromAttributes(d);
         } else if (nodeType.equals("radialGradient")) {
-            Map<String, Object> d = new HashMap<String, Object>();
+            Map<String, Object> d = new HashMap<>();
             d.putAll(attrs);
             d.putAll(image);
             return radialGradientFromAttributes(d);
@@ -564,7 +600,7 @@ public class OBSectionController extends OBViewController {
             scalable = false;
             List<Map<String, Object>> chs = (List<Map<String, Object>>) image.get("children");
             if (chs != null && chs.size() > 0) {
-                List<OBControl> objs = new ArrayList<OBControl>();
+                List<OBControl> objs = new ArrayList<>();
                 for (Map<String, Object> d : chs) {
                     Object o = loadImageFromDictionary(d, graphicScale, defs);
                     Map<String, Object> chattrs = (Map<String, Object>) d.get("attrs");
@@ -761,7 +797,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public float graphicScale() {
-        return OBConfigManager.sharedManager.getGraphicScale();
+        return KCIS_ConfigManager.getInstance().getInternalGraphicScale();
     }
 
     public List<OBControl> loadEvent(String eventID) {
@@ -784,7 +820,7 @@ public class OBSectionController extends OBViewController {
             OBUtils.getFloatColour(col1, topColour);
             OBUtils.getFloatColour(col2, bottomColour);
         }
-        Map<String, Object> defs = new HashMap<String, Object>();
+        Map<String, Object> defs = new HashMap<>();
         List<Map<String, Object>> imageList = (List<Map<String, Object>>) event.get("objects");
         if (imageList != null) {
             for (Map<String, Object> image : imageList) {
@@ -859,6 +895,23 @@ public class OBSectionController extends OBViewController {
         return false;
     }
 
+    // mohammad
+    public boolean performSel(String str) {
+        try {
+            Method m = this.getClass().getMethod(str);
+            m.invoke(this);
+            return true;
+        } catch (NoSuchMethodException e) {
+        } catch (InvocationTargetException e) {
+        } catch (IllegalAccessException e) {
+        } catch (Exception e) {
+            System.out.println("OBSectionController.exception caught:" + e.toString());
+            e.printStackTrace();
+        }
+        return false;
+    }
+    // end
+
     public void doVisual(String scene) {
         lockScreen();
         if (!performSel("setScene", scene))
@@ -920,6 +973,10 @@ public class OBSectionController extends OBViewController {
 
     }
 
+    public void displayAward2(int colour) throws Exception {
+
+    }
+
     public void hideControls(String pattern) {
         for (OBControl c : filterControls(pattern)) {
             if (c != null) {
@@ -975,7 +1032,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public List<String> filterControlsIDs(String pattern) {
-        List<String> arr = new ArrayList<String>();
+        List<String> arr = new ArrayList<>();
         Pattern p = Pattern.compile(pattern);
         for (String k : objectDict.keySet()) {
             Matcher matcher = p.matcher(k);
@@ -987,7 +1044,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public List<OBControl> filterControls(String pattern) {
-        List<OBControl> arr = new ArrayList<OBControl>();
+        List<OBControl> arr = new ArrayList<>();
         for (String name : filterControlsIDs(pattern))
             arr.add(objectDict.get(name));
         return arr;
@@ -1008,7 +1065,7 @@ public class OBSectionController extends OBViewController {
             }
         });
         //
-        List<OBControl> arr3 = new ArrayList<OBControl>();
+        List<OBControl> arr3 = new ArrayList<>();
         for (String k : arr)
             arr3.add(objectDict.get(k));
         return arr3;
@@ -1043,7 +1100,7 @@ public class OBSectionController extends OBViewController {
 //                return 0;
             }
         });
-        List<OBControl> carr = new ArrayList<OBControl>();
+        List<OBControl> carr = new ArrayList<>();
         for (String s : arr)
             carr.add(objectDict.get(s));
         return carr;
@@ -1215,6 +1272,10 @@ public class OBSectionController extends OBViewController {
         return theStatus;
     }
 
+    public long getStatusTime() {
+        return statusTime;
+    }
+
     public void movePointerToPoint(PointF pt, float secs, boolean wait) {
         if (secs < 0) {
             float dist = OB_Maths.PointDistance(pt, thePointer.position());
@@ -1232,7 +1293,7 @@ public class OBSectionController extends OBViewController {
         }
         if (Math.abs(pt.x) < 2.0 && Math.abs(pt.y) < 2.0)
             pt = OB_Maths.locationForRect(pt, bounds());
-        List<OBAnim> anims = new ArrayList<OBAnim>();
+        List<OBAnim> anims = new ArrayList<>();
         anims.add(OBAnim.moveAnim(pt, thePointer));
         anims.add(OBAnim.rotationAnim((float) Math.toRadians((double) angle), thePointer));
         OBAnimationGroup.runAnims(anims, secs, wait, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
@@ -1281,7 +1342,7 @@ public class OBSectionController extends OBViewController {
         if (thePointer == null) {
             OBGroup arm = MainActivity.mainActivity.armPointer();
             arm.setZPosition(POINTER_ZPOS);
-            float graphicScale = OBConfigManager.sharedManager.getGraphicScale();
+            float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
             arm.scaleX = arm.scaleY = graphicScale;
             arm.texturise(false, vc);
             thePointer = arm;
@@ -1332,7 +1393,7 @@ public class OBSectionController extends OBViewController {
             OBAudioManager.audioManager.startPlaying(fileName);
         } else {
             if (fileName != null)
-                fileName = new String(fileName);
+                fileName = fileName;
             final String fn = fileName;
             new OBRunnableSyncUI() {
                 public void ex() {
@@ -1530,7 +1591,7 @@ public class OBSectionController extends OBViewController {
     public float volumeForSfx(String sfxName) {
         if (sectionSfxVolumes == null) {
             Map<String, Float> sfxVolumes = MainActivity.mainActivity.sfxVolumes;
-            sectionSfxVolumes = new HashMap<>(OBConfigManager.sharedManager.getSfxVolumes());
+            sectionSfxVolumes = new HashMap<>(KCIS_ConfigManager.getInstance().getInternalSfxVolumes());
             Map<String, Float> d = (Map<String, Float>) audioScenes.get("__sfxvols");
             if (d != null)
                 sectionSfxVolumes.putAll(d);
@@ -1762,7 +1823,9 @@ public class OBSectionController extends OBViewController {
             return;
 
         if (_replayAudio != null) {
-            MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
+            // todo-rewrite
+//            MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
+
             //
             setStatus(status());
             new AsyncTask<Void, Void, Void>() {
@@ -1845,12 +1908,10 @@ public class OBSectionController extends OBViewController {
     public void waitAudioChannel(String ch) throws Exception {
         if (_aborting) {
             throw new OBUserPressedBackException();
-//            throw new Exception("BackException");
         }
         OBAudioManager.audioManager.waitAudioChannel(ch);
         if (_aborting) {
             throw new OBUserPressedBackException();
-//            throw new Exception("BackException");
         }
         checkSuspendLock();
     }
@@ -1946,7 +2007,11 @@ public class OBSectionController extends OBViewController {
     }
 
     public int buttonFlagsWithFatController() {
-        return this.buttonFlags() & MainActivity.mainActivity.fatController.buttonFlags();
+        // todo-rewrite
+        return this.buttonFlags();
+//        return this.buttonFlags() &
+//                MainActivity.mainActivity.fatController
+//                .controller.getButtonFlags();
     }
 
     public Path convertPathFromControl(Path p, OBControl c) {
@@ -2024,7 +2089,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public void goToCard(Class nextSection, String param, boolean withAnimation, String configName) {
-        OBConfigManager.sharedManager.updateConfigPaths(configName, false);
+        KCIS_ConfigManager.getInstance().updateConfigPaths(configName, false);
         goToCard(nextSection, param, withAnimation);
     }
 
@@ -2120,14 +2185,6 @@ public class OBSectionController extends OBViewController {
         float ratio = wratio > hratio ? wratio : hratio;
         pic.setScale(1 / ratio);
         pic.setPosition(picbox.position());
-    }
-
-    public void onAlarmReceived(Intent intent) {
-
-    }
-
-    public void onBatteryStatusReceived(float level, boolean charging) {
-
     }
 
     public boolean aborting() {

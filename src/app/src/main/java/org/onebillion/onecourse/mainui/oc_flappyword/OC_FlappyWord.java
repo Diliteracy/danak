@@ -1030,11 +1030,12 @@ public class OC_FlappyWord extends OC_SectionController
 
     public void collectScores()
     {
-        if(shouldCollectMiscData())
-        {
-            scoresList.add(currentScore);
-            collectMiscData("scores", scoresList);
-        }
+        //todo
+//        if(shouldCollectMiscData())
+//        {
+//            scoresList.add(currentScore);
+//            collectMiscData("scores", scoresList);
+//        }
     }
 
     public void gameLost()

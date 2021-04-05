@@ -1,26 +1,34 @@
 package org.onebillion.onecourse.controls;
 
 
-import java.io.InputStream;
-import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import android.graphics.*;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.PointF;
+import android.graphics.RectF;
 import android.opengl.GLES20;
 
 import org.onebillion.onecourse.glstuff.OBRenderer;
-import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OBViewController;
-import org.onebillion.onecourse.utils.OBConfigManager;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBRunnableSyncUI;
+import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OBXMLManager;
 import org.onebillion.onecourse.utils.OBXMLNode;
 import org.onebillion.onecourse.utils.OB_Maths;
-import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.UGradient;
 import org.onebillion.onecourse.utils.URadialGradient;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.onebillion.onecourse.utils.OB_Maths.relativePointInRectForLocation;
 
@@ -604,9 +612,11 @@ public class OBGroup extends OBControl
                     {
                         int col = (Integer) of;
                         if (idstr.startsWith("skin"))
-                            col = OBConfigManager.sharedManager.getSkinColour(0);
+                            col = KCIS_ConfigManager.getInstance().getSkinColour(0);
                         else if (idstr.startsWith("cloth"))
-                            col = OBConfigManager.sharedManager.getClothColour();
+                            col = OBUtils.colorFromRGBString(
+                                    KCIS_ConfigManager.getInstance().getLocalisationClothColour()
+                            );
                         ((OBShapeLayer) (p.layer)).fillColour = col;
                     }
                 }

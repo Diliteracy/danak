@@ -186,7 +186,8 @@ public class OC_Hw3 extends OC_Hw
             waitForSecs(0.3f);
             playAudioQueuedScene("finale", "DEMO", true);
 
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
             //displayAward();
             //exitEvent();
         }
