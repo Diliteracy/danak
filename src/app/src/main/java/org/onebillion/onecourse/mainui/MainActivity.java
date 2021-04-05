@@ -1,34 +1,27 @@
 package org.onebillion.onecourse.mainui;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.AlertDialog;
-import android.app.admin.DevicePolicyManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.media.AudioManager;
-import android.net.Uri;
 import android.opengl.GLSurfaceView;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.LayoutDirection;
 import android.util.Log;
-import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -37,7 +30,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
-import androidx.fragment.app.DialogFragment;
 
 import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.BuildConfig;
@@ -46,29 +38,22 @@ import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.glstuff.OBGLView;
 import org.onebillion.onecourse.glstuff.OBRenderer;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.savadd.assetmgmt.AssetManager;
 import org.onebillion.onecourse.savadd.assetmgmt.IAssetManager;
-import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;
 import org.onebillion.onecourse.savadd.assetmgmt.ui.ChooseListDialog;
-import org.onebillion.onecourse.utils.OBAnalyticsManager;
 import org.onebillion.onecourse.utils.OBAudioManager;
-import org.onebillion.onecourse.utils.OBConfigManager;
-import org.onebillion.onecourse.utils.OBFatController;
 import org.onebillion.onecourse.utils.OBImageManager;
 import org.onebillion.onecourse.utils.OBLocationManager;
-import org.onebillion.onecourse.utils.OBPreferenceManager;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OB_Maths;
-import org.onebillion.onecourse.utils.OCM_FatController;
 
 import java.io.File;
-import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -120,9 +105,7 @@ public class MainActivity extends AppCompatActivity {
     //
     public static String TAG = "onecourse";
     //
-    public static OBConfigManager configManager;
     public static OBSystemsManager systemsManager;
-    public static OBAnalyticsManager analyticsManager;
     public static OBLocationManager locationManager;
     public static MainActivity mainActivity;
     public static OBMainViewController mainViewController;
@@ -159,7 +142,6 @@ public class MainActivity extends AppCompatActivity {
     };
 
     //public List<OBUser> users;
-    public OBFatController fatController;
     public OBGLView glSurfaceView;
     public OBRenderer renderer;
     public ReentrantLock suspendLock = new ReentrantLock();
@@ -177,9 +159,9 @@ public class MainActivity extends AppCompatActivity {
         } else
             arm.anchorPoint = new PointF(0.64f, 0);
         //
-        int skincol = OBConfigManager.sharedManager.getSkinColour(0);
+        int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
         arm.substituteFillForAllMembers("skin.*", skincol);
-        arm.setRasterScale(OBConfigManager.sharedManager.getGraphicScale());
+        arm.setRasterScale(KCIS_ConfigManager.getInstance().getInternalGraphicScale());
         //arm.borderColour = 0xff000000;
         //arm.borderWidth = 1;
         return arm;
@@ -231,15 +213,11 @@ public class MainActivity extends AppCompatActivity {
         // joker moved this to here to prevent nullpointer exception in OBSQLiteHelper.java constructor
         mainActivity = this;
 
-//        joker
-        firstTime = !OBSystemsManager.isFirstSetupComplete();
-
-
         MainActivity.log("MainActivity.onCreate");
         //
         this.requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(savedInstanceState);
-        systemsManager = new OBSystemsManager(this);
+        OBSystemsManager.init(this);
         //
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
@@ -248,12 +226,12 @@ public class MainActivity extends AppCompatActivity {
                 //
                 paramThrowable.printStackTrace();
                 //
-                if (OBConfigManager.sharedManager.shouldAppRestartAfterCrash()) {
-                    MainActivity.log("Caught unhandled exception. Restarting App");
-                    // TODO: restart?
-                } else {
-                    Toast.makeText(MainActivity.mainActivity, "Application has crashed due to uncaught exception", Toast.LENGTH_LONG).show();
-                }
+//                if (KCIS_ConfigManager.getInstance().shouldAppRestartAfterCrash()) {
+//                    MainActivity.log("Caught unhandled exception. Restarting App");
+//                    // TODO: restart?
+//                } else {
+//                    Toast.makeText(MainActivity.mainActivity, "Application has crashed due to uncaught exception", Toast.LENGTH_LONG).show();
+//                }
                 OBSystemsManager.sharedManager.shutdownProcedures();
                 System.exit(0);
             }
@@ -271,19 +249,17 @@ public class MainActivity extends AppCompatActivity {
         }
         //getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         //
-        configManager = new OBConfigManager();
         //
-        analyticsManager = new OBAnalyticsManager(this);
         locationManager = new OBLocationManager(this);
         //
         // this flag disables screenshots
-        if (!OBConfigManager.sharedManager.isDebugEnabled()) {
+        if (!KCIS_ConfigManager.getInstance().isDebugEnabled()) {
             getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         }
         //
-        if (OBConfigManager.sharedManager.shouldPinApplication()) {
-            OBSystemsManager.disableStatusBar();
-        }
+//        if (KCIS_ConfigManager.getInstance().shouldPinApplication()) {
+//            OBSystemsManager.disableStatusBar();
+//        }
         //
         OBSystemsManager.printBuildVersion();
         //
@@ -315,46 +291,6 @@ public class MainActivity extends AppCompatActivity {
             e.printStackTrace();
         }
     }
-
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        // mohammad: this super call is needed when using AppCompatActivity
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == REQUEST_FIRST_SETUP_DATE_TIME) {
-            OBPreferenceManager.setPreference("dateTimeSetupComplete", true);
-            checkForFirstSetupAndRun();
-        } else if (requestCode == REQUEST_FIRST_SETUP_PERMISSIONS) {
-            checkForFirstSetupAndRun();
-        } else if (requestCode == REQUEST_FIRST_SETUP_ADMINISTRATOR_PRIVILEGES) {
-            if (resultCode == Activity.RESULT_OK) {
-                checkForFirstSetupAndRun();
-            } else {
-                MainActivity.log("Requesting Administrator privileges cancelled or failed");
-                OBSystemsManager.sharedManager.killAllServices();
-                OBSystemsManager.sharedManager.shutdownProcedures();
-                finish();
-            }
-        } else if (requestCode == REQUEST_FIRST_SETUP_PROVISION_MANAGED_PROFILE) {
-            if (resultCode == Activity.RESULT_OK) {
-                checkForFirstSetupAndRun();
-            } else {
-                MainActivity.log("Requesting Provision Manager profile cancelled or failed");
-                OBSystemsManager.sharedManager.killAllServices();
-                OBSystemsManager.sharedManager.shutdownProcedures();
-                finish();
-            }
-        } else if (requestCode == REQUEST_FIRST_SETUP_WIFI_BT_SCANNING) {
-            if (resultCode == Activity.RESULT_OK) {
-                checkForFirstSetupAndRun();
-            } else {
-                MainActivity.log("Requesting Wifi and Bluetooth scanning to be disabled cancelled or failed");
-                OBSystemsManager.sharedManager.killAllServices();
-                OBSystemsManager.sharedManager.shutdownProcedures();
-                finish();
-            }
-        }
-    }
-
 
     public void setupWindowVisibilityFlags() {
         final int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -392,51 +328,51 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
                 //
-                boolean writeSettingsPermission = OBSystemsManager.sharedManager.hasWriteSettingsPermission();
-                if (OBConfigManager.sharedManager.isBrightnessManagerEnabled() && !writeSettingsPermission) {
-                    /* joker: Ensure brightness_manager_enabled is set to false in plist settings.
-                    because we have commented out WRITE_SETTINGS permission in manifest*/
-                    Toast.makeText(MainActivity.mainActivity, "Please allow this app to write settings before going back.", Toast.LENGTH_LONG).show();
-                    Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                    intent.setData(Uri.parse("package:" + getPackageName()));
-                    startActivityForResult(intent, REQUEST_FIRST_SETUP_PERMISSIONS);
-                    return;
-                }
+//                boolean writeSettingsPermission = OBSystemsManager.sharedManager.hasWriteSettingsPermission();
+//                if (KCIS_ConfigManager.getInstance().isBrightnessManagerEnabled() && !writeSettingsPermission) {
+//                    /* joker: Ensure brightness_manager_enabled is set to false in plist settings.
+//                    because we have commented out WRITE_SETTINGS permission in manifest*/
+//                    Toast.makeText(MainActivity.mainActivity, "Please allow this app to write settings before going back.", Toast.LENGTH_LONG).show();
+//                    Intent intent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
+//                    intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+//                    intent.setData(Uri.parse("package:" + getPackageName()));
+//                    startActivityForResult(intent, REQUEST_FIRST_SETUP_PERMISSIONS);
+//                    return;
+//                }
+//                //
+//                MainActivity.log("MainActivity.checkForFirstSetupAndRun. will NOT show date and time settings");
+//                OBPreferenceManager.setPreference("dateTimeSetupComplete", true);
                 //
-                MainActivity.log("MainActivity.checkForFirstSetupAndRun. will NOT show date and time settings");
-                OBPreferenceManager.setPreference("dateTimeSetupComplete", true);
-                //
-                if (OBConfigManager.sharedManager.isEnablingAdministratorServicesRequired()) {
-                    boolean hasAdministratorPrivileges = OBSystemsManager.sharedManager.hasAdministratorPrivileges();
-                    if (!hasAdministratorPrivileges) {
-                        MainActivity.log("MainActivity.App does not have administrator privileges. Requesting");
-                        //
-                        Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
-                        final PackageManager packageManager = MainActivity.mainActivity.getPackageManager();
-                        final List<ResolveInfo> resolveInfos = packageManager.queryIntentActivities(intent, 0);
-                        if (resolveInfos != null && !resolveInfos.isEmpty()) {
-                            try {
-                                final ResolveInfo resolveInfo = resolveInfos.get(0);
-                                intent = new Intent();
-                                intent.setComponent(new ComponentName(resolveInfo.activityInfo.packageName, resolveInfo.activityInfo.name));
-                                intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, OBSystemsManager.sharedManager.AdministratorReceiver());
-                                startActivityForResult(intent, MainActivity.REQUEST_FIRST_SETUP_ADMINISTRATOR_PRIVILEGES);
-                                return;
-                            } catch (final Exception e) {
-                                e.printStackTrace();
-                            }
-                        }
-                        return;
-                    }
-                }
-                if (OBConfigManager.sharedManager.isRequestingDeviceOwnerRequired()) {
-                    //
-                    boolean isDeviceOwner = OBSystemsManager.sharedManager.isDeviceOwner();
-                    if (!isDeviceOwner) {
-                        OBSystemsManager.sharedManager.requestDeviceOwner();
-                    }
-                }
+//                if (KCIS_ConfigManager.getInstance().isEnablingAdministratorServicesRequired()) {
+//                    boolean hasAdministratorPrivileges = OBSystemsManager.sharedManager.hasAdministratorPrivileges();
+//                    if (!hasAdministratorPrivileges) {
+//                        MainActivity.log("MainActivity.App does not have administrator privileges. Requesting");
+//                        //
+//                        Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+//                        final PackageManager packageManager = MainActivity.mainActivity.getPackageManager();
+//                        final List<ResolveInfo> resolveInfos = packageManager.queryIntentActivities(intent, 0);
+//                        if (resolveInfos != null && !resolveInfos.isEmpty()) {
+//                            try {
+//                                final ResolveInfo resolveInfo = resolveInfos.get(0);
+//                                intent = new Intent();
+//                                intent.setComponent(new ComponentName(resolveInfo.activityInfo.packageName, resolveInfo.activityInfo.name));
+//                                intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, OBSystemsManager.sharedManager.AdministratorReceiver());
+//                                startActivityForResult(intent, MainActivity.REQUEST_FIRST_SETUP_ADMINISTRATOR_PRIVILEGES);
+//                                return;
+//                            } catch (final Exception e) {
+//                                e.printStackTrace();
+//                            }
+//                        }
+//                        return;
+//                    }
+//                }
+//                if (KCIS_ConfigManager.getInstance().isRequestingDeviceOwnerRequired()) {
+//                    //
+//                    boolean isDeviceOwner = OBSystemsManager.sharedManager.isDeviceOwner();
+//                    if (!isDeviceOwner) {
+//                        OBSystemsManager.sharedManager.requestDeviceOwner();
+//                    }
+//                }
 
                 // mohammad
                 SharedPreferences sharedPreferences = getSharedPreferences("chooseList", MODE_PRIVATE);
@@ -445,7 +381,7 @@ public class MainActivity extends AppCompatActivity {
                 //
                 log("First Setup complete. Loading Main View Controller");
                 //
-                OBPreferenceManager.setPreference("firstSetupComplete", true);
+//                OBPreferenceManager.setPreference("firstSetupComplete", true);
                 //
                 OBSystemsManager.sharedManager.unzipAssetsIfFound(() -> {
 
@@ -469,7 +405,7 @@ public class MainActivity extends AppCompatActivity {
                                 chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
                             }
                         } else {
-                            OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
+                            KCIS_ConfigManager.getInstance().updateConfigPaths(KCIS_ConfigManager.getInstance().getAppMainFolder(), true);
                             runChecksAndLoadMainViewController();
                         }
                     };
@@ -514,7 +450,7 @@ public class MainActivity extends AppCompatActivity {
     private void finishChooseListDialog() {
         ChooseListDialog.getInstance().dismiss();
 
-        OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
+        KCIS_ConfigManager.getInstance().updateConfigPaths(KCIS_ConfigManager.getInstance().getAppMainFolder(), true);
         runChecksAndLoadMainViewController();
     }
 
@@ -525,8 +461,8 @@ public class MainActivity extends AppCompatActivity {
                 setToLTRAndRestart();
             }
         });
-        MainActivity.log("MainActivity.startup block. memory dump");
-        OBSystemsManager.sharedManager.printMemoryStatus("Before mainViewController");
+//        MainActivity.log("MainActivity.startup block. memory dump");
+//        OBSystemsManager.sharedManager.printMemoryStatus("Before mainViewController");
         //
         MainActivity.log("MainActivity.startup block. creating mainViewControlller");
         mainViewController = new OBMainViewController(MainActivity.mainActivity);
@@ -601,20 +537,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void setUpConfig() throws Exception {
-        OBSystemsManager.sharedManager.printMemoryStatus("setupconfig");
+//        OBSystemsManager.sharedManager.printMemoryStatus("setupconfig");
         //
         DisplayMetrics metrics = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getRealMetrics(metrics);
         int w = metrics.widthPixels;
         int h = metrics.heightPixels;
-        OBConfigManager.sharedManager.updateGraphicScale(w, h);
+        KCIS_ConfigManager.getInstance().updateGraphicScale(w, h);
         //
-        OBConfigManager.sharedManager.updateConfigPaths(OBConfigManager.sharedManager.getMainFolder(), true);
-        //
-        String fatControllerClassName = OBConfigManager.sharedManager.getFatControllerClassName();
-        Class aClass = Class.forName("org.onebillion.onecourse.utils." + fatControllerClassName);
-        Constructor<?> cons = aClass.getConstructor();
-        fatController = (OBFatController) cons.newInstance();
+        KCIS_ConfigManager.getInstance().updateConfigPaths(KCIS_ConfigManager.getInstance().getAppMainFolder(), true);
     }
 
     @Override
@@ -627,7 +558,6 @@ public class MainActivity extends AppCompatActivity {
             glSurfaceView.onPause();
         }
         //
-        OBAnalyticsManager.sharedManager.deviceScreenTurnedOff();
         //
         suspendLock.lock();
         OBSystemsManager.sharedManager.onPause();
@@ -655,7 +585,6 @@ public class MainActivity extends AppCompatActivity {
         //
         setupWindowVisibilityFlags();
         //
-        OBAnalyticsManager.sharedManager.deviceScreenTurnedOn();
         //
         try {
             suspendLock.unlock();
@@ -668,7 +597,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        analyticsManager.onStart();
         //
         OBSystemsManager.sharedManager.onStart();
         //
@@ -679,20 +607,19 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         systemsManager.sharedManager.onStop();
-        analyticsManager.onStop();
         super.onStop();
     }
 
-    public void onAlarmReceived(Intent intent) {
-        if (mainViewController != null)
-            mainViewController.onAlarmReceived(intent);
-    }
+//    public void onAlarmReceived(Intent intent) {
+//        if (mainViewController != null)
+//            mainViewController.onAlarmReceived(intent);
+//    }
 
     public void onBatteryStatusReceived(float level, boolean charging) {
-        if (mainViewController != null)
-            mainViewController.onBatteryStatusReceived(level, charging);
+        if (mainViewController != null) {
+            mainViewController.onBatteryStatusReceived();
+        }
     }
-
 
     public boolean isStoragePermissionGranted() {
         Boolean writePermission = selfPermissionGranted(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
@@ -787,16 +714,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            if (!OBSystemsManager.sharedManager.settingsContentObserver.allowsLowerVolume())
-                return true;
-        }
-        return super.onKeyDown(keyCode, event);
-    }
-
-
     public int selfPermissionGranted(String permission) {
         // For Android < Android M, self permissions are always granted.
         int result = PackageManager.PERMISSION_GRANTED;
@@ -814,16 +731,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void restartApplication() {
-        OBSystemsManager.sharedManager.unpinApplication();
+//        OBSystemsManager.sharedManager.unpinApplication();
         //
-        OBUtils.runOnMainThread(new OBUtils.RunLambda() {
-            @Override
-            public void run() throws Exception {
-                Intent i = getBaseContext().getPackageManager().getLaunchIntentForPackage(getBaseContext().getPackageName());
-                i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                finish();
-                startActivity(i);
-            }
+        OBUtils.runOnMainThread(() -> {
+            Intent i = getBaseContext().getPackageManager().getLaunchIntentForPackage(getBaseContext().getPackageName());
+            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            finish();
+            startActivity(i);
         });
 
     }

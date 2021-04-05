@@ -5,30 +5,22 @@ import android.graphics.Color;
 import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
-
-import android.media.PlaybackParams;
 import android.opengl.GLES20;
 import android.util.Log;
 import android.util.Size;
 import android.view.Surface;
 
-
 import org.onebillion.onecourse.glstuff.ColorShaderProgram;
 import org.onebillion.onecourse.glstuff.GradientRect;
 import org.onebillion.onecourse.glstuff.OBRenderer;
 import org.onebillion.onecourse.glstuff.SurfaceShaderProgram;
-
 import org.onebillion.onecourse.glstuff.TextureRect;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBViewController;
 import org.onebillion.onecourse.mainui.OC_SectionController;
-import org.onebillion.onecourse.utils.OBConfigManager;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -93,14 +85,14 @@ public class OBVideoPlayer extends OBControl
 
     public static String getVideoPath(String videoName)
     {
-        for (String videoSuffix : OBConfigManager.sharedManager.getVideoExtensions())
+        for (String videoSuffix : KCIS_ConfigManager.getInstance().getVideoExtensions())
         {
             String fullPath = videoName + "." + videoSuffix;
             if (OBUtils.fileExistsAtPath(fullPath))
             {
                 return fullPath;
             }
-            for (String path : OBConfigManager.sharedManager.getVideoSearchPaths())
+            for (String path : KCIS_ConfigManager.getInstance().getInternalVideoSearchPaths())
             {
                 fullPath = path + "/" + videoName + "." + videoSuffix;
                 if (OBUtils.fileExistsAtPath(fullPath))

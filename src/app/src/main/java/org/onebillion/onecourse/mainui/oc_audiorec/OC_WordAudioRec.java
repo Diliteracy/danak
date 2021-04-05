@@ -196,7 +196,8 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         {
             waitForSecs(0.3f);
             playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
         }
         catch(Exception exception)
         {

@@ -1,0 +1,465 @@
+package org.onebillion.onecourse.savadd.clean.application;
+
+import android.graphics.Color;
+import android.util.ArrayMap;
+
+import org.onebillion.onecourse.mainui.OBSectionController;
+import org.onebillion.onecourse.mainui.oc_community.GridMenu;
+import org.onebillion.onecourse.mainui.oc_community.IDisallowHourMenu;
+import org.onebillion.onecourse.mainui.oc_community.IGridMenu;
+import org.onebillion.onecourse.mainui.oc_community.ILibraryMenu;
+import org.onebillion.onecourse.mainui.oc_community.ILowBatteryMenu;
+import org.onebillion.onecourse.mainui.oc_community.IPlayZoneMenu;
+import org.onebillion.onecourse.mainui.oc_community.ISplashScreenMenu;
+import org.onebillion.onecourse.mainui.oc_community.IStudyMenu;
+import org.onebillion.onecourse.mainui.oc_community.LibraryMenu;
+import org.onebillion.onecourse.mainui.oc_community.LowBatteryMenu;
+import org.onebillion.onecourse.mainui.oc_community.PlayZoneMenu;
+import org.onebillion.onecourse.mainui.oc_community.SplashScreenMenu;
+import org.onebillion.onecourse.mainui.oc_community.StudyMenu;
+import org.onebillion.onecourse.mainui.oc_playzone.PlayZoneMediaUtils;
+import org.onebillion.onecourse.utils.OBSystemsManager;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import static org.onebillion.onecourse.mainui.OBViewController.MainViewController;
+
+public class AppController {
+
+    private static final AppController instance = new AppController();
+
+    public static AppController getInstance() {
+        return instance;
+    }
+
+    private final AtomicBoolean initialized;
+    private final float lowBatteryLevel;
+    private final AppPlayZoneController appPlayZoneController;
+
+    private ISplashScreenMenu splashScreenMenu;
+    private IStudyMenu studyMenu;
+    private IGridMenu gridMenu;
+    private IDisallowHourMenu disallowHourMenu;
+    private ILowBatteryMenu lowBatteryMenu;
+    private IPlayZoneMenu playZoneMenu;
+    private ILibraryMenu libraryMenu;
+    private OBSectionController currentSection;
+
+    private AppController() {
+        appPlayZoneController = new AppPlayZoneController();
+        lowBatteryLevel = 10;
+        initialized = new AtomicBoolean(false);
+    }
+
+    /**
+     * اولین متد بعد از ساخته شدن AppController
+     * این متد اولین منو رو اجرا میکند
+     */
+    public void initialize() {
+        appPlayZoneController.initialize();
+
+        // now we are initialized
+        initialized.set(true);
+
+        // show splash screen if battery is ok
+        if (!onBatteryStatusReceived()) {
+            // create splash screen
+            new SplashScreenMenu().open();
+        }
+    }
+
+    /**
+     * با اجرای هر منو و یا یونیت بلافاصله این متد کال میشود.
+     * در این متد میتوانیم مطمعن باشیم که منو و یا یونیت ما در حال اجرا است.
+     * @param section منو یا یونیتی که اجرا شده است
+     */
+    public void onSectionStarted(OBSectionController section) {
+        if (section instanceof IStudyMenu) {
+            studyMenu = (IStudyMenu) section;
+            studyMenu.setOnBigIconClickListener(this::studyMenuOnBigIconClick);
+            studyMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            onStudyMenuOpened();
+        } else if (section instanceof ISplashScreenMenu) {
+            splashScreenMenu = (ISplashScreenMenu) section;
+            splashScreenMenu.setOnClickListener(this::onSplashScreenClick);
+            splashScreenMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            onSplashScreenMenuOpened();
+        } else if (section instanceof IGridMenu) {
+            gridMenu = (IGridMenu) section;
+            gridMenu.setOnSmallIconClickListener(this::gridMenuOnSmallIconClick);
+            gridMenu.setPlayZoneBoxClickListener(this::gridMenuOnPlayZoneBoxClick);
+            gridMenu.setOnNextGridButtonClickListener(this::gridMenuOnNextButtonClicked);
+            gridMenu.setOnPreviousGridButtonClickListener(this::gridMenuOnPrevButtonClicked);
+            onGridMenuOpened();
+        } else if (section instanceof IPlayZoneMenu) {
+            playZoneMenu = (IPlayZoneMenu) section;
+            playZoneMenu.setOnCircleButtonClickEventListener(this::playZoneMenuOnCircleButtonClick);
+            playZoneMenu.setOnMediaThumbnailClickEventListener(this::playZoneMenuOnMediaThumbnailClick);
+            playZoneMenu.setOnMediaDeleteButtonClickEventListener(this::playZoneMenuOnMediaDeleteButtonClick);
+            onPlayZoneMenuOpened();
+        } else if (section instanceof ILibraryMenu) {
+            libraryMenu = (ILibraryMenu) section;
+            libraryMenu.setOnBookIconClickEventListener(this::libraryOnBookIconClick);
+            onLibraryMenuOpened();
+        } else if (section instanceof IDisallowHourMenu) {
+            disallowHourMenu = (IDisallowHourMenu) section;
+            onDisallowHourMenuOpened();
+        } else if (section instanceof ILowBatteryMenu) {
+            lowBatteryMenu = (ILowBatteryMenu) section;
+            onLowBatteryMenuOpened();
+        }
+    }
+
+    /**
+     * به محض خارج شدن از یک منو یا یونیت این متد کال میشود
+     * @param section منو یا یونیتی که از آن خارج شده ایم
+     */
+    public void onSectionExited(OBSectionController section) {
+        if (studyMenu != null && studyMenu.equals(section)) {
+            onStudyMenuClosed(true);
+            studyMenu = null;
+        } else if (splashScreenMenu != null && splashScreenMenu.equals(section)) {
+            onSplashScreenMenuClosed(true);
+            splashScreenMenu = null;
+        } else if (gridMenu != null && gridMenu.equals(section)) {
+            onGridMenuClosed(true);
+            gridMenu = null;
+        } else if (playZoneMenu != null && playZoneMenu.equals(section)) {
+            onPlayZoneMenuClosed(true);
+            playZoneMenu = null;
+        } else if (libraryMenu != null && libraryMenu.equals(section)) {
+            onLibraryMenuClosed(true);
+            libraryMenu = null;
+        } else if (disallowHourMenu != null && disallowHourMenu.equals(section)) {
+            onDisallowHourMenuClosed(true);
+            disallowHourMenu = null;
+        } else if (lowBatteryMenu != null && lowBatteryMenu.equals(section)) {
+            onLowBatteryMenuClosed(true);
+            lowBatteryMenu = null;
+        } else if (currentSection != null) {
+            if (currentSection.equals(section)) {
+                currentSection = null;
+            } else {
+                try {
+                    throw new Exception(String.format("given section: %s is not equal to currentSection: %s",
+                            section.getClass().getName(),
+                            currentSection.getClass().getName()));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /**
+     * با تغییر وضعیت باتری این متد کال میشود
+     * @return true به معنی این است که باتری از حد مجاز کمتر است
+     */
+    public boolean onBatteryStatusReceived() {
+        // don't do anything if we are not initialized
+        if (!initialized.get()) return false;
+
+        float level = OBSystemsManager.sharedManager.getBatteryLevel();
+        // battery is good enough
+        if (level >= lowBatteryLevel) {
+            if (lowBatteryMenu != null) {
+                lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
+            }
+            return false;
+        }
+
+        // low battery
+        if (lowBatteryMenu == null) {
+            // تمام لایه های زیرین باید حذف بشن
+            MainViewController().cleanUpAll();
+
+            // نمایش منو
+            new LowBatteryMenu().open();
+            return true;
+        }
+        lowBatteryMenu.refresh();
+        return true;
+    }
+
+    /**
+     * وقتی بر روی دکمه back زده میشود این متد کال میشود
+     * @param previousSection منو یا یونیتی که با استفاده از دکمه بازگشت از آن خارج شدیم
+     * @param currentSection منو یا یونیتی فعلی
+     */
+    public void onBackButtonClicked(OBSectionController previousSection,
+                                    OBSectionController currentSection) {
+        if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
+            onBackToGridMenuFromPlayZoneMenu();
+        } else if (currentSection instanceof IPlayZoneMenu) {
+            onBackToPlayZoneMenu();
+        }
+    }
+
+    ////////////////////// SPLASH SCREEN MENU //////////////////////
+
+    /**
+     * زمانی که SplashScreenMenu باز میشود این متد کال میشود
+     */
+    private void onSplashScreenMenuOpened() {
+
+    }
+
+    private void onSplashScreenClick() {
+        splashScreenMenu.close(() -> onSplashScreenMenuClosed(false));
+    }
+
+    /**
+     * زمانی که SplashScreenMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onSplashScreenMenuClosed(boolean sectionExited) {
+        if (!sectionExited) {
+            new StudyMenu().open();
+        }
+    }
+
+    ////////////////////// LOW BATTERY MENU //////////////////////
+
+    /**
+     * زمانی که LowBatteryMenu باز میشود این متد کال میشود
+     */
+    private void onLowBatteryMenuOpened() {
+
+    }
+
+    /**
+     * زمانی که LowBatteryMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onLowBatteryMenuClosed(boolean sectionExited) {
+
+    }
+
+    ////////////////////// DISALLOW HOUR MENU //////////////////////
+
+    /**
+     * زمانی که DisallowHourMenu باز میشود این متد کال میشود
+     */
+    private void onDisallowHourMenuOpened() {
+
+    }
+
+    /**
+     * زمانی که DisallowHourMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onDisallowHourMenuClosed(boolean sectionExited) {
+
+    }
+
+
+    ////////////////////// STUDY MENU ///////////////////////////
+
+    /**
+     * زمانی که StudyMenu باز میشود این متد کال میشود
+     */
+    private void onStudyMenuOpened() {
+        studyMenu.setBottomRightLabel("Test");
+        studyMenu.resetStarBar(3);
+        studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png");
+        studyMenu.showStarBar();
+    }
+
+    /**
+     * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
+     */
+    private void studyMenuOnBigIconClick() {
+        studyMenu.animateStarToPosition("255,0,0", 2);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        studyMenu.close(() -> onStudyMenuClosed(false));
+    }
+
+    /**
+     * زمانی که StudyMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onStudyMenuClosed(boolean sectionExited) {
+        if (!sectionExited) {
+            new GridMenu().open();
+        }
+    }
+
+    ////////////////////// GRID MENU //////////////////////////////
+
+    /**
+     * زمانی که GridMenu باز میشود این متد کال میشود
+     */
+    private void onGridMenuOpened() {
+        if (gridOpenedByRemus) {
+            onGridMenuOpenedByRemus();
+        } else {
+            onGridMenuOpenedNormally();
+        }
+        gridOpenedByRemus = false;
+    }
+
+    /**
+     * زمانی که GridMenu به صورت عادی و بدون استفاده از remus باز میشود این متد کال میشود
+     */
+    private void onGridMenuOpenedNormally() {
+        gridMenu.resetStarBar(16);
+        gridMenu.showStarBar();
+        gridMenu.showPlayZoneBox();
+        gridMenu.enablePlayZoneBox();
+        gridMenu.resetGrid(Collections.nCopies(16, "masterlists/community_fa/icons/icon_0000.png"));
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(false, true);
+    }
+
+    /**
+     * زمانی که GridMenu با استفاده از remus باز میشود این متد کال میشود
+     */
+    private void onGridMenuOpenedByRemus() {
+        gridMenu.resetGrid(Collections.nCopies(14, "masterlists/community_fa/icons/icon_0000.png"));
+        gridMenu.showGrid();
+        gridMenu.showPlayZoneBox();
+    }
+
+    /**
+     * وقتی بر روی آیکن کوچک در gridMenu کلیک میشود، این متد کال میشود
+     */
+    private void gridMenuOnSmallIconClick() {
+        gridMenu.animateStarToSmallIcon(0, "255,255,0");
+        gridMenu.showNextGridButton();
+        gridMenu.enableNextGridButton();
+        gridMenu.showPreviousGridButton();
+        gridMenu.disablePreviousGridButton();
+    }
+
+    /**
+     * وقتی بر روی جعبه بخش بازی ها در gridMenu کلیک میشود، این متد کال میشود
+     */
+    private void gridMenuOnPlayZoneBoxClick() {
+        new PlayZoneMenu().open();
+    }
+
+    /**
+     * وقتی بر روی دکمه گرید بعدی در gridMenu کلیک میشود، این متد کال میشود
+     */
+    private void gridMenuOnNextButtonClicked() {
+        int x = 12;
+    }
+
+    /**
+     * وقتی بر روی دکمه گرید قبلی در gridMenu کلیک میشود، این متد کال میشود
+     */
+    private void gridMenuOnPrevButtonClicked() {
+        int x = 12;
+    }
+
+    /**
+     * وقتی از بخش بازی ها با استفاده از دکمه ی بازگشت به گرید منو برمیگردیم، این متد کال میشود
+     */
+    private void onBackToGridMenuFromPlayZoneMenu() {
+        gridMenu.returnedFromPlayZoneMenu();
+    }
+
+    /**
+     * زمانی که GridMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onGridMenuClosed(boolean sectionExited) {
+
+    }
+
+    ////////////////////// PLAYZONE ///////////////////////////
+
+    /**
+     * زمانی که PlayZoneMenu باز میشود این متد کال میشود
+     */
+    private void onPlayZoneMenuOpened() {
+        playZoneMenu.createCircleButtons(Collections.nCopies(5, null));
+//        Multimap<String, Integer> temp = ArrayListMultimap.create();
+//        temp.put("thumbnail_beach.png", Color.MAGENTA);
+//        temp.put("thumbnail_beach.png", Color.GREEN);
+//        temp.put("thumbnail_beach.png", Color.YELLOW);
+//        temp.put("thumbnail_beach.png", Color.BLUE);
+//        temp.put("thumbnail_beach.png", Color.BLACK);
+//        temp.put("thumbnail_beach.png", Color.CYAN);
+//        playZoneMenu.loadMediaIcons(temp);
+        playZoneMenu.intro();
+    }
+
+    /**
+     * وقتی بر روی دکمه دایره شکل در playZoneMenu کلیک میشود، این متد کال میشود
+     */
+    private void playZoneMenuOnCircleButtonClick() {
+        new LibraryMenu().open();
+    }
+
+    /**
+     * وقتی بر روی تصویر کوچکِ مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
+     */
+    private void playZoneMenuOnMediaThumbnailClick() {
+        Map<String, String> parameters = new ArrayMap<>();
+        parameters.put("theme", "animals");
+        parameters.put("doodle", "thumbnail_beach.png");
+        playZoneMenu.playMedia(PlayZoneMediaUtils.MEDIA_DOODLE, parameters, 0);
+    }
+
+    /**
+     *  وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
+     */
+    private void playZoneMenuOnMediaDeleteButtonClick() {
+        playZoneMenu.deleteMediaThumbnail(0);
+//        PlayZoneMediaUtils.deleteMediaFile(PlayZoneMediaUtils.MEDIA_TEXT, null,
+//                "thumbnail_beach.png");
+    }
+
+    /**
+     * وقتی از هر جایی با استفاده از دکمه ی بازگشت به بخش بازی ها بر میگردیم این متد کال میشود
+     */
+    private void onBackToPlayZoneMenu() {
+//        playZoneMenu.animateMediaThumbnailOn("thumbnail_beach.png", Color.RED);
+    }
+
+    /**
+     * زمانی که PlayZoneMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onPlayZoneMenuClosed(boolean sectionExited) {}
+
+    ////////////////////// LIBRARY ////////////////////////////
+
+    /**
+     * زمانی که LibraryMenu باز میشود این متد کال میشود
+     */
+    private void onLibraryMenuOpened() {
+        libraryMenu.createBookIcons(Collections.nCopies(23, null));
+    }
+
+    private void libraryOnBookIconClick() {
+        int x = 0;
+    }
+
+    /**
+     * زمانی که LibraryMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onLibraryMenuClosed(boolean sectionExited) {}
+
+    ////////////////////// REMUS //////////////////////////////
+
+    private boolean gridOpenedByRemus;
+
+    /**
+     * زمانی که کاربر پسوردی را در remus وارد میکند این متد کال میشود
+     * @param password پسوردی که کاربر وارد کرده است
+     */
+    private void onRemusEnter(String password) {
+        if (password.equals("remus")) {
+            gridOpenedByRemus = true;
+            new GridMenu().open();
+        }
+    }
+}

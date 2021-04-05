@@ -4,11 +4,10 @@ import android.graphics.Bitmap;
 import android.graphics.RectF;
 import android.opengl.GLES11Ext;
 import android.opengl.GLSurfaceView;
-import android.util.Log;
 
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
-import org.onebillion.onecourse.utils.OBConfigManager;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -121,7 +120,7 @@ public class OBRenderer implements GLSurfaceView.Renderer
         glViewport(0, 0, width, height);
         w = width;
         h = height;
-        OBConfigManager.sharedManager.updateGraphicScale(w, h);
+        KCIS_ConfigManager.getInstance().updateGraphicScale(w, h);
     }
 
     /**

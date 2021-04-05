@@ -7,6 +7,7 @@ import android.graphics.drawable.Drawable;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBImage;
 import org.onebillion.onecourse.mainui.MainActivity;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -43,10 +44,10 @@ public class OBImageManager
     {
         // check if it's icon for masterlist
         // TODO: it's missing the playzone and library masterlists here
-        String mlname = OBConfigManager.sharedManager.getMasterlist();
+        String mlname = KCIS_ConfigManager.getInstance().getAppMasterlist();
         if (mlname != null)
         {
-            for (String imageSuffix : OBConfigManager.sharedManager.getImageExtensions())
+            for (String imageSuffix : KCIS_ConfigManager.getInstance().getImageExtensions())
             {
                 String fullPath = String.format("masterlists/%s/icons/%s.%s", mlname, imageName, imageSuffix);
                 if (OBUtils.fileExistsAtPath(fullPath))
@@ -57,9 +58,9 @@ public class OBImageManager
             }
         }
         //
-        for (String imageSuffix : OBConfigManager.sharedManager.getImageExtensions())
+        for (String imageSuffix : KCIS_ConfigManager.getInstance().getImageExtensions())
         {
-            for (String path : OBConfigManager.sharedManager.getImageSearchPaths())
+            for (String path : KCIS_ConfigManager.getInstance().getInternalImageSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + imageSuffix;
                 if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
@@ -71,9 +72,9 @@ public class OBImageManager
 
     public String getVectorPath (String imageName)
     {
-        for (String suffix : OBConfigManager.sharedManager.getVectorExtensions())
+        for (String suffix : KCIS_ConfigManager.getInstance().getVectorExtensions())
         {
-            for (String path : OBConfigManager.sharedManager.getVectorSearchPaths())
+            for (String path : KCIS_ConfigManager.getInstance().getInternalVectorSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + suffix;
                 if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;

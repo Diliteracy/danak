@@ -968,10 +968,11 @@ public class OC_Reading extends OC_SectionController
 
     public void collectData()
     {
-        if (shouldCollectMiscData())
-        {
-            collectMiscData(String.format("page_%d",pageNo), (int)collectNextButtonPressDuration);
-        }
+        //todo
+//        if (shouldCollectMiscData())
+//        {
+//            collectMiscData(String.format("page_%d",pageNo), (int)collectNextButtonPressDuration);
+//        }
 
     }
     public void doNextStuff(final Class cls)

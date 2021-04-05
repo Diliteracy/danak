@@ -744,10 +744,11 @@ public class OC_PrepR3 extends OC_Reading
 
     public void collectData()
     {
-        if (shouldCollectMiscData())
-        {
-            collectMiscData("incorrect",Arrays.asList(collectionPassageID,collectionQuestionNo,collectionAnswerNo));
-        }
+        //todo
+//        if (shouldCollectMiscData())
+//        {
+//            collectMiscData("incorrect",Arrays.asList(collectionPassageID,collectionQuestionNo,collectionAnswerNo));
+//        }
     }
 
     public void checkButton(OBControl targ)

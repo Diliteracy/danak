@@ -10,9 +10,9 @@ import org.onebillion.onecourse.controls.OBLabel;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
 import org.onebillion.onecourse.mainui.generic.OC_Generic_Event;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
-import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OB_Maths;
 
@@ -124,7 +124,7 @@ public class OC_Sharing_S2 extends OC_Generic_Event
             containers.put((String) container.attributes().get("id"), new ArrayList(maxCapacity));
             container.objectDict.get("smile_normal").show();
             container.objectDict.get("smile_happy").hide();
-            int childColour = OBConfigManager.sharedManager.getSkinColour(skinColourOffset++);
+            int childColour = KCIS_ConfigManager.getInstance().getSkinColour(skinColourOffset++);
             container.substituteFillForAllMembers("colour.*", childColour);
             //
             for (OBControl placement : container.filterMembers("place.*"))

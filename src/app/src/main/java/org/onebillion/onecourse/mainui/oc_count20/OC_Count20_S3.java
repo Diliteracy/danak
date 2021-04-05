@@ -12,11 +12,10 @@ import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBLabel;
 import org.onebillion.onecourse.controls.OBPath;
-import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OC_SectionController;
-import org.onebillion.onecourse.utils.OBConfigManager;
-import org.onebillion.onecourse.utils.OB_Maths;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.utils.OB_Maths;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,7 +39,7 @@ public class OC_Count20_S3 extends OC_SectionController
         OBControl numberBox = objectDict.get("numberbox");
         highCol = OBUtils.colorFromRGBString(eventAttributes.get("highcol"));
         float textSize = Float.parseFloat(eventAttributes.get("smalltextsize"));
-        textSize = OBConfigManager.sharedManager.applyGraphicScale(textSize);
+        textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(textSize);
         Typeface tf = OBUtils.standardTypeFace();
         RectF frame = numberBox.frame();
         float minX = frame.left;
@@ -101,7 +100,7 @@ public class OC_Count20_S3 extends OC_SectionController
         events = Arrays.asList(eva);
         createBoxAndNumbers();
         float textSize = Float.parseFloat(eventAttributes.get("largetextsize"));
-        textSize = OBConfigManager.sharedManager.applyGraphicScale(textSize);
+        textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(textSize);
         Typeface tf = OBUtils.standardTypeFace();
         OBLabel txt = new OBLabel("20",tf,textSize);
         txt.setColour(Color.BLACK);

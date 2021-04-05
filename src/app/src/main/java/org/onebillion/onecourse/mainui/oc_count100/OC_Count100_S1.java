@@ -6,16 +6,18 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.controls.*;
-import org.onebillion.onecourse.mainui.MainActivity;
+import org.onebillion.onecourse.controls.OBControl;
+import org.onebillion.onecourse.controls.OBGroup;
+import org.onebillion.onecourse.controls.OBLabel;
+import org.onebillion.onecourse.controls.OBPath;
 import org.onebillion.onecourse.mainui.OC_SectionController;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
-import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBMisc;
-import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.ULine;
 import org.onebillion.onecourse.utils.UPath;
 import org.onebillion.onecourse.utils.USubPath;
@@ -47,7 +49,7 @@ public class OC_Count100_S1 extends OC_SectionController
 
         line = objectDict.get("line");
         Typeface tf = OBUtils.standardTypeFace();
-        float textSize = OBConfigManager.sharedManager.applyGraphicScale(80);
+        float textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(80);
         counter = new OBLabel("000",tf,textSize);
         counter.setColour(Color.BLACK);
         counter.setPosition(objectDict.get("numbox").position());

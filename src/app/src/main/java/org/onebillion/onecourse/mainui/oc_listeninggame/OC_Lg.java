@@ -190,11 +190,12 @@ public class OC_Lg extends OC_SectionController
     @Override
     public void fin()
     {
-        if (shouldCollectMiscData())
-        {
-            if(wrongMap.size() > 0)
-                collectMiscData("wrong", wrongMap);
-        }
+        //todo
+//        if (shouldCollectMiscData())
+//        {
+//            if(wrongMap.size() > 0)
+//                collectMiscData("wrong", wrongMap);
+//        }
         super.fin();
     }
 
@@ -351,16 +352,17 @@ public class OC_Lg extends OC_SectionController
         }
         else
         {
-            if(shouldCollectMiscData() && targetPhoneme.text != null)
-            {
-                if(!wrongMap.containsKey(targetPhoneme.text))
-                    wrongMap.put(targetPhoneme.text, new ArrayList<String>());
-                if(targ.propertyValue("phoneme") != null)
-                {
-                    OBPhoneme pho = (OBPhoneme) targ.propertyValue("phoneme");
-                    wrongMap.get(targetPhoneme.text).add(pho.text);
-                }
-            }
+            //todo
+//            if(shouldCollectMiscData() && targetPhoneme.text != null)
+//            {
+//                if(!wrongMap.containsKey(targetPhoneme.text))
+//                    wrongMap.put(targetPhoneme.text, new ArrayList<String>());
+//                if(targ.propertyValue("phoneme") != null)
+//                {
+//                    OBPhoneme pho = (OBPhoneme) targ.propertyValue("phoneme");
+//                    wrongMap.get(targetPhoneme.text).add(pho.text);
+//                }
+//            }
             gotItWrongWithSfx();
             waitSFX();
             lowlightTarget(targ);
