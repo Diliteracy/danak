@@ -97,6 +97,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         OBControl lidOverlay = box.objectDict.get("lid_glow_overlay");
         lidOverlay.setProperty("start_height", lidOverlay.height());
         lidOverlay.setProperty("start_top", lidOverlay.top());
+        stopBoxGlowAnimate();
 
         // grid buttons
         nextGridButton = OBUtils.buttonFromSVGName("next");
@@ -142,7 +143,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (status() == STATUS_AWAITING_CLICK) {
+        if (status() == STATUS_AWAITING_CLICK || status() == STATUS_IDLE) {
             final OBControl smallButton = finger(0, 1,
                     (List<OBControl>) (Object) smallIcons, pt);
             if (smallButton != null) {
@@ -684,6 +685,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     if (week <= maxStudyWeek) {
                         List<String> weekAudio1;
                         List<String> weekAudio2;
+                        // todo: #DAN-29
                         if (week < 3 || week == 35 || week == 68) {
                             weekAudio1 = getAudioForScene(String.format("week_%d", week), "DEMO");
                             weekAudio2 = getAudioForScene(String.format("week_%d", week), "DEMO2");
@@ -699,6 +701,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                             List<String> audioArr = getAudioForScene(scene, "DEMO2");
                             weekAudio2 = Collections.singletonList(audioArr.get(currentDay % audioArr.size()));
                         }
+                        // end
                         waitForSecs(0.3f);
                         presenter.moveHandfromIndex(0, 6, 0.5);
                         waitForSecs(0.3f);
@@ -728,7 +731,11 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 waitSFX();
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(4, 2, 0.2);
-                presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO2"), this);
+                if (currentDay == 1) {
+                    presenter.speak((List<Object>) (Object) getAudioForScene("grid_for_first_time", "DEMO2"), this);
+                } else {
+                    presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO2"), this);
+                }
                 waitForSecs(0.3f);
                 if (!isPlayZoneActive) {
                     disablePlayZoneBox();

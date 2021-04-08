@@ -103,6 +103,13 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
     @Override
     public void close(Runnable success) {
+        try {
+            animateBigIconOut();
+            waitSFX();
+            waitForSecsNoThrow(2f);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         setStatus(STATUS_EXITING);
         killAnimations();
         playAudio(null);
@@ -175,39 +182,6 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
     //////////////////////  STAR BAR  ////////////////////////////////
     private final ArrayList<OBGroup> stars = new ArrayList<>();
-
-    private void createStarBar(int count) {
-        for (int i = 0; i < count; i++) {
-            addStar();
-        }
-        lockScreen();
-        for (int index = 0; index < stars.size(); index++) {
-            OBGroup star = stars.get(index);
-
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            int width = displayMetrics.widthPixels;
-            int height = Math.round(objectDict.get("icon_big").copy().frame.top);
-
-            RectF rect = new RectF(star.width(), star.height(), width - star.width(), height - star.height());
-
-            int starsInARow = Math.round(rect.width() / (star.width() + star.width() / 4));
-            int i = index % starsInARow;
-            int j = index / starsInARow;
-            float w = rect.width() / (starsInARow - 1);
-            int numOfRows = stars.size() / starsInARow;
-            numOfRows = numOfRows <= 0 ? 1 : numOfRows;
-            float h = rect.height() / (
-                    stars.size() % starsInARow == 0 && numOfRows != 1 ?
-                            numOfRows - 1 : numOfRows
-            );
-            float x = rect.left + (i * w);
-            float y = rect.top + (j * h);
-
-            star.setPosition(x, y);
-        }
-        unlockScreen();
-    }
 
     @Override
     public void resetStarBar(int count) {
@@ -300,6 +274,70 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         }
     }
 
+    private void createStarBar(int count) {
+        for (int i = 0; i < count; i++) {
+            addStar();
+        }
+        lockScreen();
+        if (count == 15) {
+            createFifteenStars();
+        } else {
+            for (int index = 0; index < stars.size(); index++) {
+                OBGroup star = stars.get(index);
+
+                DisplayMetrics displayMetrics = new DisplayMetrics();
+                MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                int width = displayMetrics.widthPixels;
+                int height = Math.round(objectDict.get("icon_big").copy().frame.top);
+
+                RectF rect = new RectF(star.width(), star.height(), width - star.width(), height - star.height());
+
+                int starsInARow = Math.round(rect.width() / (star.width() + star.width() / 4));
+                int i = index % starsInARow;
+                int j = index / starsInARow;
+                float w = rect.width() / (starsInARow - 1);
+                int numOfRows = stars.size() / starsInARow;
+                numOfRows = numOfRows <= 0 ? 1 : numOfRows;
+                float h = rect.height() / (
+                        stars.size() % starsInARow == 0 && numOfRows != 1 ?
+                                numOfRows - 1 : numOfRows
+                );
+                float x = rect.left + (i * w);
+                float y = rect.top + (j * h);
+
+                star.setPosition(x, y);
+            }
+        }
+        unlockScreen();
+    }
+
+    private void createFifteenStars() {
+        for (int index = 0; index < stars.size(); index++) {
+            OBGroup star = stars.get(index);
+            OBGroup firstTempStar = (OBGroup) objectDict.get("top_bar_star_1").copy();
+            OBGroup lastTempStar = (OBGroup) objectDict.get("top_bar_star_15").copy();
+
+            int width = Math.round((lastTempStar.frame.left - star.width() / 2)
+                    - (firstTempStar.frame.left - star.width() / 2));
+            int height = Math.round(objectDict.get("icon_big").copy().frame.top);
+            int marginFromLeft = Math.round(firstTempStar.frame.right - star.width() / 2);
+
+            RectF rect = new RectF(
+                    marginFromLeft,
+                    star.height(),
+                    width + marginFromLeft,
+                    height - star.height());
+
+            int i = index % 15;
+            float w = rect.width() / 14;
+            float h = rect.height() - (star.height() / 2);
+            float x = rect.left + (i * w);
+            float y = rect.top;
+
+            star.setPosition(x, y);
+        }
+    }
+
     private void addStar() {
         OBGroup star = (OBGroup) objectDict.get("top_bar_star_1").copy();
         colorStar(star, null); // new star doesn't have color
@@ -344,7 +382,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 setStatus(STATUS_BUSY);
 
                 walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
-                animateBigIcon(iconPath);
+                animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
                 long time = setStatus(STATUS_AWAITING_CLICK);
@@ -418,11 +456,11 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 unlockScreen();
                 waitSFX();
                 waitForSecs(0.3f);
-                animateBigIcon(iconPath);
+                animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2);
                 waitForSecs(0.3f);
-                long time = setStatus(STATUS_AWAITING_CLICK);
                 presenter.speak((List<Object>) (Object) getAudioForScene("introduction", "DEMO2"), this);
+                long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     waitForSecs(0.3f);
                 if (!statusChanged(time))
@@ -480,18 +518,15 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 unlockScreen();
                 waitSFX();
                 waitForSecs(0.3f);
-                animateBigIcon(iconPath);
+                animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
+                presenter.speak((List<Object>) (Object) getAudioForScene("greeting", "DEMO4"), this);
+                waitForSecs(0.3f);
+                presenter.moveHandfromIndex(3, 0, 0.2f);
+                walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
-                if (!statusChanged(time))
-                    presenter.speak((List<Object>) (Object) getAudioForScene("greeting", "DEMO4"), this);
-                if (!statusChanged(time))
-                    waitForSecs(0.3f);
-                if (!statusChanged(time))
-                    presenter.moveHandfromIndex(3, 0, 0.2f);
-                if (!statusChanged(time))
-                    walkPresenterOut();
+                waitForSecs(5f);
                 if (!statusChanged(time))
                     playButtonAudio("greeting", time);
 
@@ -542,9 +577,11 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     }
 
     @Override
-    public void animateBigIcon(String iconPath) {
+    public void animateBigIcon(String iconPath, boolean shouldBeReadyForClick) {
         try {
             OBUtils.runOnOtherThread(() -> {
+                setStatus(STATUS_BUSY);
+
                 createBigIcon(iconPath);
                 nextBigIcon.show();
                 attachControl(nextBigIcon);
@@ -562,7 +599,28 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 currentBigIcon = nextBigIcon;
                 nextBigIcon = null;
 
-                setStatus(STATUS_AWAITING_CLICK);
+                if (shouldBeReadyForClick)
+                    setStatus(STATUS_AWAITING_CLICK);
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void animateBigIconOut() {
+        try {
+            OBUtils.runOnOtherThread(() -> {
+                setStatus(STATUS_BUSY);
+
+                playSfxAudio("bigbutton", false);
+                List<OBAnim> anims = new ArrayList<>();
+
+                if (currentBigIcon != null)
+                    anims.add(OBAnim.propertyAnim("left", currentBigIcon.left() - this.bounds().width(), currentBigIcon));
+                OBAnimationGroup.runAnims(anims, 0.6, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+                if (currentBigIcon != null)
+                    detachControl(currentBigIcon);
             });
         } catch (Exception e) {
             e.printStackTrace();

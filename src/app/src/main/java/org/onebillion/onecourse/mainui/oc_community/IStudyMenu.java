@@ -91,8 +91,14 @@ public interface IStudyMenu extends IMenu {
     /**
      * آیکن بزرگی جدید از سمت راست وارد صفحه و جایگزین آیکن بزرگ قبلی (اگر وجود داشته باشد) میکند
      * @param iconPath آدرس آیکن جدیدی که قرار هست وارد صفحه شود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
+     * @param shouldBeReadyForClick اگر true باشد کاربر میتواند بر روی آیکن کلیک کند
      */
-    void animateBigIcon(String iconPath);
+    void animateBigIcon(String iconPath, boolean shouldBeReadyForClick);
+
+    /**
+     * آیکن بزرگ را از سمت چپ به بیرون از صفحه میبرد
+     */
+    void animateBigIconOut();
 
     /**
      * آیکن بزرگ فعلی را نمایش میدهد
