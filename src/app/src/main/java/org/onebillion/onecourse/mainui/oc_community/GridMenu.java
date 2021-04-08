@@ -142,39 +142,41 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        final OBControl smallButton = finger(0, 1,
-                (List<OBControl>) (Object) smallIcons, pt);
-        if (smallButton != null) {
-            setStatus(STATUS_BUSY);
-            OBUtils.runOnOtherThread(() -> {
-                playAudio(null);
-                stopBoxGlowAnimate();
-                checkSmallButton((OBGroup) smallButton);
-            });
-        } else if (finger(0, 1, Arrays.asList(objectDict.get("box")), pt) != null &&
-                objectDict.get("box").state != LCC_DISABLED) {
-            setStatus(STATUS_BUSY);
-            OBUtils.runOnOtherThread(() -> {
-                playAudio(null);
-                stopBoxGlowAnimate();
-                onPlayZoneBoxClickEvent.onPlayZoneBoxClick();
-            });
-        } else if (finger(0, 1, Arrays.asList(nextGridButton), pt) != null &&
-                nextGridButton.state != LCC_DISABLED) {
-            setStatus(STATUS_BUSY);
-            OBUtils.runOnOtherThread(() -> {
-                playAudio(null);
-                stopBoxGlowAnimate();
-                onNextGridButtonClickEvent.onNextGridButtonClick();
-            });
-        } else if (finger(0, 1, Arrays.asList(previousGridButton), pt) != null &&
-                previousGridButton.state != LCC_DISABLED) {
-            setStatus(STATUS_BUSY);
-            OBUtils.runOnOtherThread(() -> {
-                playAudio(null);
-                stopBoxGlowAnimate();
-                onPreviousGridButtonClickEvent.onPreviousGridButtonClick();
-            });
+        if (status() == STATUS_AWAITING_CLICK) {
+            final OBControl smallButton = finger(0, 1,
+                    (List<OBControl>) (Object) smallIcons, pt);
+            if (smallButton != null) {
+                setStatus(STATUS_BUSY);
+                OBUtils.runOnOtherThread(() -> {
+                    playAudio(null);
+                    stopBoxGlowAnimate();
+                    checkSmallButton((OBGroup) smallButton);
+                });
+            } else if (finger(0, 1, Arrays.asList(objectDict.get("box")), pt) != null &&
+                    objectDict.get("box").state != LCC_DISABLED) {
+                setStatus(STATUS_BUSY);
+                OBUtils.runOnOtherThread(() -> {
+                    playAudio(null);
+                    stopBoxGlowAnimate();
+                    onPlayZoneBoxClickEvent.onPlayZoneBoxClick();
+                });
+            } else if (finger(0, 1, Arrays.asList(nextGridButton), pt) != null &&
+                    nextGridButton.state != LCC_DISABLED) {
+                setStatus(STATUS_BUSY);
+                OBUtils.runOnOtherThread(() -> {
+                    playAudio(null);
+                    stopBoxGlowAnimate();
+                    onNextGridButtonClickEvent.onNextGridButtonClick();
+                });
+            } else if (finger(0, 1, Arrays.asList(previousGridButton), pt) != null &&
+                    previousGridButton.state != LCC_DISABLED) {
+                setStatus(STATUS_BUSY);
+                OBUtils.runOnOtherThread(() -> {
+                    playAudio(null);
+                    stopBoxGlowAnimate();
+                    onPreviousGridButtonClickEvent.onPreviousGridButtonClick();
+                });
+            }
         }
     }
 
@@ -262,32 +264,63 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             addStar();
         }
         lockScreen();
+        if (count == 15) {
+            createFifteenStars();
+        } else {
+            for (int index = 0; index < stars.size(); index++) {
+                OBGroup star = stars.get(index);
+
+                DisplayMetrics displayMetrics = new DisplayMetrics();
+                MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                int width = displayMetrics.widthPixels;
+                int height = Math.round(objectDict.get("icon_big").copy().frame.top);
+
+                RectF rect = new RectF(star.width(), star.height(), width - star.width(), height - star.height());
+
+                int starsInARow = Math.round(rect.width() / (star.width() + star.width() / 4));
+                int i = index % starsInARow;
+                int j = index / starsInARow;
+                float w = rect.width() / (starsInARow - 1);
+                int numOfRows = stars.size() / starsInARow;
+                numOfRows = numOfRows <= 0 ? 1 : numOfRows;
+                float h = rect.height() / (
+                        stars.size() % starsInARow == 0 && numOfRows != 1 ?
+                                numOfRows - 1 : numOfRows
+                );
+                float x = rect.left + (i * w);
+                float y = rect.top + (j * h);
+
+                star.setPosition(x, y);
+            }
+        }
+        unlockScreen();
+    }
+
+    private void createFifteenStars() {
         for (int index = 0; index < stars.size(); index++) {
             OBGroup star = stars.get(index);
+            OBGroup firstTempStar = (OBGroup) objectDict.get("top_bar_star_1").copy();
+            OBGroup lastTempStar = (OBGroup) objectDict.get("top_bar_star_15").copy();
 
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            int width = displayMetrics.widthPixels;
+            int width = Math.round((lastTempStar.frame.left - star.width() / 2)
+                    - (firstTempStar.frame.left - star.width() / 2));
             int height = Math.round(objectDict.get("icon_big").copy().frame.top);
+            int marginFromLeft = Math.round(firstTempStar.frame.right - star.width() / 2);
 
-            RectF rect = new RectF(star.width(), star.height(), width - star.width(), height - star.height());
+            RectF rect = new RectF(
+                    marginFromLeft,
+                    star.height(),
+                    width + marginFromLeft,
+                    height - star.height());
 
-            int starsInARow = Math.round(rect.width() / (star.width() + star.width() / 4));
-            int i = index % starsInARow;
-            int j = index / starsInARow;
-            float w = rect.width() / (starsInARow - 1);
-            int numOfRows = stars.size() / starsInARow;
-            numOfRows = numOfRows <= 0 ? 1 : numOfRows;
-            float h = rect.height() / (
-                    stars.size() % starsInARow == 0 && numOfRows != 1 ?
-                            numOfRows - 1 : numOfRows
-            );
+            int i = index % 15;
+            float w = rect.width() / 14;
+            float h = rect.height() - (star.height() / 2);
             float x = rect.left + (i * w);
-            float y = rect.top + (j * h);
+            float y = rect.top;
 
             star.setPosition(x, y);
         }
-        unlockScreen();
     }
 
     private void animateStarBar() {
@@ -321,7 +354,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         }
     }
 
-    private void animateStarBarToSmallIcons() {
+    private void animateStarBarToSmallIcons(int gridRowCount, int gridColumnCount) {
         try {
             final List<OBAnim> moveAnims = new ArrayList<>();
             final List<OBAnim> rotateAnims = new ArrayList<>();
@@ -565,12 +598,75 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         }
     }
 
+    private void animateRectBarFill(List<Integer> colors) {
+        try {
+            final List<OBControl> animSquares = new ArrayList<>();
+            for (int i = 0; i < colors.size(); i++) {
+                OBControl square = rectBar.objectDict.get(String.format("rect_%d", i));
+                OBControl squareCopy = new OBControl();
+                squareCopy.setFrame(square.getWorldFrame());
+                squareCopy.setScale(2);
+                squareCopy.setOpacity(0);
+                squareCopy.setBackgroundColor(colors.get(i));
+                squareCopy.setZPosition(rectBar.zPosition() + 1);
+                attachControl(squareCopy);
+                squareCopy.setProperty("square", square);
+                animSquares.add(squareCopy);
+            }
+            float singleAnimTime = 0.5f;
+            float animDelay = 0.1f;
+            float animTime = singleAnimTime + animSquares.size() * animDelay;
+            final float animDelayFrac = animDelay / animTime;
+            final float singleAnimFrac = singleAnimTime / animTime;
+            OBAnim blockAnim = new OBAnimBlock() {
+                @Override
+                public void runAnimBlock(float frac) {
+                    for (int i = 0; i < animSquares.size(); i++) {
+                        float partFrac = OB_Maths.easeout(OB_Maths.clamp01((frac - animDelayFrac * i) / singleAnimFrac));
+                        OBControl con = animSquares.get(i);
+                        con.setOpacity(partFrac);
+                        con.setScale(2 - partFrac);
+
+                    }
+                }
+            };
+
+            if (animSquares.size() == 1) {
+                playSfxAudio("progress_note_1", false);
+            } else {
+                OBUtils.runOnOtherThread(() -> {
+                    playSfxAudio("progress", false);
+                    waitForSecs(0.1 * animSquares.size());
+                    playSFX(null);
+
+                });
+                OBAnimationGroup.runAnims(Arrays.asList(blockAnim), animTime
+                        , true, OBAnim.ANIM_LINEAR, this);
+                lockScreen();
+                for (OBControl con : animSquares) {
+                    OBControl square = (OBControl) con.propertyValue("square");
+                    square.setFillColor(con.backgroundColor);
+                    detachControl(con);
+
+                }
+                rectBar.setNeedsRetexture();
+                unlockScreen();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     //////////////////////  PRESENTER  /////////////////////////////////
 
     // TODO: rename method
     public void movedToGridMenuForFirstTimeWithoutRemus(boolean shouldShowRectBar,
-                                                        boolean isPlayZoneActive) {
+                                                        boolean isPlayZoneActive,
+                                                        int currentDay,
+                                                        int maxStudyWeek,
+                                                        List<Integer> rectBarColors) {
         try {
+            setStatus(STATUS_BUSY);
             OBUtils.runOnOtherThread(() -> {
                 presenterLock.lock();
                 animateStarBar();
@@ -583,6 +679,39 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 waitSFX();
                 walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
                 waitForSecs(0.3f);
+                if (shouldShowRectBar && currentDay % 7 == 0) {
+                    int week = currentDay / 7;
+                    if (week <= maxStudyWeek) {
+                        List<String> weekAudio1;
+                        List<String> weekAudio2;
+                        if (week < 3 || week == 35 || week == 68) {
+                            weekAudio1 = getAudioForScene(String.format("week_%d", week), "DEMO");
+                            weekAudio2 = getAudioForScene(String.format("week_%d", week), "DEMO2");
+                        } else {
+                            String scene;
+                            if (week < 35)
+                                scene = "week_default";
+                            else if (week < 64)
+                                scene = "week_default2";
+                            else
+                                scene = "week_default3";
+                            weekAudio1 = getAudioForScene(scene, "DEMO");
+                            List<String> audioArr = getAudioForScene(scene, "DEMO2");
+                            weekAudio2 = Collections.singletonList(audioArr.get(currentDay % audioArr.size()));
+                        }
+                        waitForSecs(0.3f);
+                        presenter.moveHandfromIndex(0, 6, 0.5);
+                        waitForSecs(0.3f);
+                        presenter.speak((List<Object>) (Object) weekAudio1, this);
+                        waitForSecs(0.3f);
+                        animateRectBarFill(rectBarColors);
+                        waitForSecs(0.3f);
+                        presenter.moveHandfromIndex(6, 0, 0.5);
+                        waitForSecs(0.3f);
+                        presenter.speak((List<Object>) (Object) weekAudio2, this);
+                        waitForSecs(1f);
+                    }
+                }
                 presenter.moveHandfromIndex(0, 4, 0.4);
                 presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO"), this);
                 waitForSecs(0.3f);
@@ -602,6 +731,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO2"), this);
                 waitForSecs(0.3f);
                 if (!isPlayZoneActive) {
+                    disablePlayZoneBox();
                     presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO3"), this);
                 }
                 presenter.moveHandfromIndex(2, 0, 0.3);
@@ -748,22 +878,56 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     private void createGrid(List<String> iconPaths) {
         lockScreen();
-        OBControl workrect = objectDict.get("work_rect");
-        workrect.setScale(1.2f);
-        DisplayMetrics displayMetrics = new DisplayMetrics();
-        MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-        int width = displayMetrics.widthPixels;
-        OBControl templateControl = objectDict.get("icon_small");
-        workrect.setWidth(width - (templateControl.width() + templateControl.width() / 1.5f));
+        if (iconPaths.size() == 15) {
+            addFifteenSmallIcons(iconPaths);
+        } else {
+            OBControl workrect = objectDict.get("work_rect");
+            workrect.setScale(1.2f);
+            DisplayMetrics displayMetrics = new DisplayMetrics();
+            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+            int width = displayMetrics.widthPixels;
+            OBControl templateControl = objectDict.get("icon_small");
+            workrect.setWidth(width - (templateControl.width() + templateControl.width() / 1.5f));
 
-        gridColumnCount = Math.round(workrect.width() / objectDict.get("icon_small").width());
-        gridRowCount = iconPaths.size() / gridColumnCount;
-        gridRowCount = iconPaths.size() % gridColumnCount == 0 ? gridRowCount : ++gridRowCount;
+            gridColumnCount = Math.round(workrect.width() / objectDict.get("icon_small").width());
+            gridRowCount = iconPaths.size() / gridColumnCount;
+            gridRowCount = iconPaths.size() % gridColumnCount == 0 ? gridRowCount : ++gridRowCount;
 
-        for (int i = 0; i < iconPaths.size(); i++) {
-            addSmallIcon(i, iconPaths.get(i), iconPaths.size());
+            for (int i = 0; i < iconPaths.size(); i++) {
+                addSmallIcon(i, iconPaths.get(i), iconPaths.size());
+            }
         }
         unlockScreen();
+    }
+
+    private void addFifteenSmallIcons(List<String> iconPaths) {
+        OBControl workrect = objectDict.get("work_rect");
+        OBGroup smallStar = (OBGroup) objectDict.get("icon_small_star");
+        PointF relativeStarLoc = OB_Maths.relativePointInRectForLocation(smallStar.position(), objectDict.get("icon_small").frame());
+        int index = 0;
+        for (String iconPath : iconPaths) {
+            OBImage icon = getSmallIconImage(iconPath);
+            icon.setPosition(OB_Maths.locationForRect(1 / 4.0f * (index % 5), 1 / 2.0f * (float) Math.floor(index / 5), workrect.frame()));
+            OBGroup star = (OBGroup) smallStar.copy();
+
+            icon.setZPosition(1);
+            star.setZPosition(2);
+
+            star.setPosition(OB_Maths.locationForRect(relativeStarLoc, icon.frame()));
+            star.show();
+            colorStar(star, null);
+            OBGroup groupUnit = new OBGroup(Collections.singletonList(icon));
+            OBGroup buttonGroup = new OBGroup(Arrays.asList(groupUnit, star));
+            buttonGroup.objectDict.put("star", star);
+            buttonGroup.objectDict.put("icon", icon);
+            setObjectShadow(groupUnit, icon);
+            icon.setShadowOpacity(0);
+            groupUnit.sizeBoundsToShadow();
+            buttonGroup.hide();
+            detachControl(buttonGroup);
+            smallIcons.add(buttonGroup);
+            index++;
+        }
     }
 
     private void addSmallIcon(int index, String iconPath, int totalIconCount) {
@@ -816,16 +980,77 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     private void animateGridIconsIn() {
         try {
-            for (int i = 0 ; i < smallIcons.size() ; i++) {
+            if (smallIcons.size() == 15) {
+                animateFifteenGridIconsIn();
+            } else {
+                for (int i = 0; i < smallIcons.size(); i++) {
+                    playSfxAudio("starblank", false);
+                    smallIcons.get(i).objectDict.get("star").hide();
+                    smallIcons.get(i).show();
+                    attachControl(smallIcons.get(i));
+                    shakeSmallIcon(i, 500);
+                    waitForSecs(0.3f);
+                }
+                waitForSecs(1f);
+                animateStarBarToSmallIcons(gridRowCount, gridColumnCount);
+                waitSFX();
+                waitForSecs(0.5f);
+                lockScreen();
+                hideStarBar();
+                for (OBGroup iconGroup : smallIcons)
+                    iconGroup.objectDict.get("star").show();
                 playSfxAudio("starblank", false);
-                smallIcons.get(i).objectDict.get("star").hide();
-                smallIcons.get(i).show();
-                attachControl(smallIcons.get(i));
-                shakeSmallIcon(i, 500);
-                waitForSecs(0.3f);
+                unlockScreen();
+                waitSFX();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void animateFifteenGridIconsIn() {
+        try {
+            final int moveDist = this.bounds().width();
+            for (int a = 0; a < 3; a++) {
+                List<OBGroup> list;
+                try {
+                    list = smallIcons.subList(a * 5, Math.min((a * 5) + 5, smallIcons.size()));
+                } catch (Exception ex) {
+                    break;
+                }
+                if (list.size() == 0) {
+                    break;
+                }
+                final List<OBGroup> objs = new ArrayList<>(list);
+
+                final List<Float> startLefts = new ArrayList<>();
+                for (int j = 0; j < objs.size(); j++) {
+                    objs.get(j).objectDict.get("star").hide();
+                    OBControl obj = objs.get(j);
+                    startLefts.add(obj.left());
+                    obj.setLeft(obj.left() + moveDist);
+                    obj.show();
+                    attachControl(obj);
+                }
+
+                OBAnim blockAnim = new OBAnimBlock() {
+                    @Override
+                    public void runAnimBlock(float frac) {
+                        for (int j = 0; j < objs.size(); j++) {
+                            OBControl obj = objs.get(j);
+                            float startLeft = startLefts.get(j);
+                            float partFrac = OB_Maths.bezef((float) OB_Maths.clamp01((frac - ((0.5 / objs.size()) * j)) / 0.5));
+                            obj.setLeft(startLeft + moveDist * (1 - partFrac));
+                        }
+                    }
+                };
+
+                playSfxAudio("rowin", false);
+                OBAnimationGroup.runAnims(Collections.singletonList(blockAnim), 1, true, OBAnim.ANIM_LINEAR, this);
+
             }
             waitForSecs(1f);
-            animateStarBarToSmallIcons();
+            animateStarBarToSmallIcons(3, 5);
             waitSFX();
             waitForSecs(0.5f);
             lockScreen();

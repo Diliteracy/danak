@@ -99,8 +99,15 @@ public interface IGridMenu extends IMenu {
      * تعداد ستاره ها با تعداد آیکن ها برابر باشد.
      * @param shouldShowRectBar
      * @param isPlayZoneActive
+     * @param currentDay
+     * @param maxStudyWeek
+     * @param rectBarColors
      */
-    void movedToGridMenuForFirstTimeWithoutRemus(boolean shouldShowRectBar, boolean isPlayZoneActive);
+    void movedToGridMenuForFirstTimeWithoutRemus(boolean shouldShowRectBar,
+                                                 boolean isPlayZoneActive,
+                                                 int currentDay,
+                                                 int maxStudyWeek,
+                                                 List<Integer> rectBarColors);
 
     /**
      * مجموعه ای از انیمیشن ها و دستورات presenter ای است که با ترتیب مشخص اجرا میشوند.

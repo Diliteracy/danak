@@ -20,6 +20,7 @@ import org.onebillion.onecourse.mainui.oc_community.StudyMenu;
 import org.onebillion.onecourse.mainui.oc_playzone.PlayZoneMediaUtils;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -308,19 +309,19 @@ public class AppController {
      * زمانی که GridMenu به صورت عادی و بدون استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedNormally() {
-        gridMenu.resetStarBar(16);
+        gridMenu.resetStarBar(15);
         gridMenu.showStarBar();
-        gridMenu.showPlayZoneBox();
-        gridMenu.enablePlayZoneBox();
-        gridMenu.resetGrid(Collections.nCopies(16, "masterlists/community_fa/icons/icon_0000.png"));
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(false, true);
+        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
+        gridMenu.resetRectBar(50);
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(true, false,
+                14, 50, Arrays.asList(Color.GREEN, Color.MAGENTA));
     }
 
     /**
      * زمانی که GridMenu با استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedByRemus() {
-        gridMenu.resetGrid(Collections.nCopies(14, "masterlists/community_fa/icons/icon_0000.png"));
+        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
         gridMenu.showGrid();
         gridMenu.showPlayZoneBox();
     }
@@ -330,10 +331,6 @@ public class AppController {
      */
     private void gridMenuOnSmallIconClick() {
         gridMenu.animateStarToSmallIcon(0, "255,255,0");
-        gridMenu.showNextGridButton();
-        gridMenu.enableNextGridButton();
-        gridMenu.showPreviousGridButton();
-        gridMenu.disablePreviousGridButton();
     }
 
     /**
