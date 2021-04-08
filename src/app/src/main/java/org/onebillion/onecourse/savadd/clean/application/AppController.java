@@ -48,6 +48,9 @@ public class AppController {
     private ILibraryMenu libraryMenu;
     private OBSectionController currentSection;
 
+    // Just for test
+    private int currentUnitIndexTest = 0;
+
     private AppController() {
         appPlayZoneController = new AppPlayZoneController();
         lowBatteryLevel = 10;
@@ -263,22 +266,19 @@ public class AppController {
      */
     private void onStudyMenuOpened() {
         studyMenu.setBottomRightLabel("Test");
-        studyMenu.resetStarBar(3);
-        studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png");
-        studyMenu.showStarBar();
+        studyMenu.resetStarBar(15);
+        studyMenu.sayGreetingAndDay("masterlists/community_fa/icons/icon_0003.png");
     }
 
     /**
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-        studyMenu.animateStarToPosition("255,0,0", 2);
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        studyMenu.close(() -> onStudyMenuClosed(false));
+        studyMenu.animateStarToPosition("255,0,0", currentUnitIndexTest++);
+        if (currentUnitIndexTest > 14)
+            studyMenu.close(() -> onStudyMenuClosed(false));
+        else
+            studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png", true);
     }
 
     /**
@@ -311,10 +311,11 @@ public class AppController {
     private void onGridMenuOpenedNormally() {
         gridMenu.resetStarBar(15);
         gridMenu.showStarBar();
+        gridMenu.setStartBarColors(Collections.nCopies(15, "255,0,0"));
         gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
         gridMenu.resetRectBar(50);
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(true, false,
-                14, 50, Arrays.asList(Color.GREEN, Color.MAGENTA));
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(true, true,
+                1, 50, Arrays.asList(Color.GREEN, Color.MAGENTA));
     }
 
     /**
