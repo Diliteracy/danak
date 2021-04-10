@@ -5,12 +5,12 @@ import android.graphics.Path;
 import android.graphics.PathMeasure;
 import android.graphics.PointF;
 import android.graphics.RectF;
-import android.os.AsyncTask;
 
-import org.onebillion.onecourse.controls.OBControl;
-import org.onebillion.onecourse.controls.OBGroup;
-import org.onebillion.onecourse.controls.OBPath;
-import org.onebillion.onecourse.controls.OBStroke;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.onecourse.widget.OBStroke;
 
 import java.util.ArrayList;
 import java.util.List;

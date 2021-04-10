@@ -2,11 +2,11 @@ package org.onebillion.onecourse.savadd;
 
 import android.annotation.SuppressLint;
 
-import org.onebillion.onecourse.mainui.MainActivity;
-import org.onebillion.onecourse.utils.OBAudioManager;
-import org.onebillion.onecourse.utils.OBImageManager;
-import org.onebillion.onecourse.utils.OBSystemsManager;
-import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.core.media.OBAudioManager;
+import org.onebillion.onecourse.core.media.OBImageManager;
+import org.onebillion.onecourse.core.utils.OBSystemsManager;
+import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -216,7 +216,7 @@ public class KCIS_ConfigManager {
                 .setDebugCommunityModeOverrideEnabled(true)
                 .setDebugActivateCommunityModeOverridePassword("remus")
                 .setAppGenFolder("oc-gen")
-                .setAppMainFolder("oc-community")
+                .setAppMainFolder("menu")
                 .setAppMasterlist("community_fa")
                 .setAppMasterlistPlayzone("playzone_fa")
                 .setAppMasterlistLibrary("library_fa")
