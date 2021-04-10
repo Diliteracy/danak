@@ -55,6 +55,10 @@ public class AppController {
         appPlayZoneController = new AppPlayZoneController();
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
+
+        OBSystemsManager.sharedManager.setCurrentDay("1");
+        OBSystemsManager.sharedManager.setCurrentWeek("1");
+        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
     }
 
     /**

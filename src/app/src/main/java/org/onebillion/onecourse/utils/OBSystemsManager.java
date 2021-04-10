@@ -57,6 +57,10 @@ public class OBSystemsManager {
     private boolean suspended;
     private boolean needsToRunChecksAfterResume;
 
+    private String currentUnit;
+    private String currentWeek;
+    private String currentDay;
+
     private OBSystemsManager(Activity activity) {
         batteryReceiver = new OBBatteryReceiver();
         //
@@ -338,12 +342,29 @@ public class OBSystemsManager {
 
     public void refreshStatus() {
         if (statusLabel != null) {
-
-            // todo-rewrite
-//            PageTitleRefreshEvent event = new PageTitleRefreshEvent(batteryReceiver);
-//            Dependencies.getInstance().getEventEmitter().publish(event);
-
+            String info = String.format("نسخه: %s   میزان باتری: %s   %s%s%s",
+                    BuildConfig.VERSION_NAME,
+                    batteryReceiver.printStatus(),
+                    currentUnit != null ? String.format("یکانه: %s   ", currentUnit) : "",
+                    currentWeek != null ? String.format("هفته: %s   ", currentWeek) : "",
+                    currentDay != null ? String.format("روز: %s   ", currentDay) : "");
+            statusLabel.setString(info);
         }
+    }
+
+    public void setCurrentUnit(String currentUnit) {
+        this.currentUnit = currentUnit;
+        refreshStatus();
+    }
+
+    public void setCurrentWeek(String currentWeek) {
+        this.currentWeek = currentWeek;
+        refreshStatus();
+    }
+
+    public void setCurrentDay(String currentDay) {
+        this.currentDay = currentDay;
+        refreshStatus();
     }
 
     public void setStatusLabel(OBLabel label) {

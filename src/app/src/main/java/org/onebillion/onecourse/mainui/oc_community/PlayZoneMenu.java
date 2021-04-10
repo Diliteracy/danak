@@ -1166,7 +1166,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             }
 
             // TODO: اندازه ی دکمه باید بر طبق رزولیشن دستگاه باشد
-            icon.setScale(0.5f);
+//            icon.setScale(0.5f);
 
             circleButtons.add(icon);
             prepareForSpeedMeasure(icon);
