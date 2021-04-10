@@ -5,10 +5,9 @@ import android.graphics.PointF;
 import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBLabel;
-import org.onebillion.onecourse.controls.OBPresenter;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBConditionLock;
-import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBPhoneme;
 import org.onebillion.onecourse.utils.OBUtils;
 
@@ -75,7 +74,7 @@ public class OC_Th7 extends OC_TalkingHead
 
     public void setSceneXX (String scene)
     {
-        int presenterColour = OBConfigManager.sharedManager.getSkinColour(OBConfigManager.sharedManager.getPresenterColourIndex());
+        int presenterColour = KCIS_ConfigManager.getInstance().getSkinColour(KCIS_ConfigManager.getInstance().getLocalisationSkinColourIndex());
         avatar.substituteFillForAllMembers("colour.*", presenterColour);
         buttonShowState("inactive");
         avatarShowMouthFrame("mouth_0");

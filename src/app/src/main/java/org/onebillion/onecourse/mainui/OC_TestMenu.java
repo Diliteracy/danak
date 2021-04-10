@@ -52,7 +52,7 @@
 //    {
 //        if (originalAppCode == null)
 //        {
-//            originalAppCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
+//            originalAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
 //        }
 //        OBBrightnessManager.sharedManager.onSuspend();
 //        db = new DBSQL(false);
@@ -82,8 +82,8 @@
 //                    @Override
 //                    public void run () throws Exception
 //                    {
-//                        String menuClassName = OBConfigManager.sharedManager.getMenuClassName();
-//                        OBConfigManager.sharedManager.updateConfigPaths(originalAppCode, true);
+//                        String menuClassName = KCIS_ConfigManager.getInstance().getMenuClassName();
+//                        KCIS_ConfigManager.getInstance().updateConfigPaths(originalAppCode, true);
 //                        //
 //                        if (menuClassName != null)
 //                        {
@@ -264,8 +264,8 @@
 //                @Override
 //                public void onClick (View v)
 //                {
-//                    String menuClassName = OBConfigManager.sharedManager.getMenuClassName();
-//                    String appCode = OBConfigManager.sharedManager.getCurrentActivityFolder();
+//                    String menuClassName = KCIS_ConfigManager.getInstance().getMenuClassName();
+//                    String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
 //                    if (menuClassName != null && appCode != null)
 //                    {
 //                        OBBrightnessManager.sharedManager.onContinue();
@@ -292,8 +292,8 @@
 //                        {
 //                            OBBrightnessManager.sharedManager.onContinue();
 //                            //
-//                            String lang = OBConfigManager.sharedManager.getCurrentLanguage();
-//                            OBConfigManager.sharedManager.updateConfigPaths("oc-playzone", false, lang);
+//                            String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+//                            KCIS_ConfigManager.getInstance().updateConfigPaths("oc-playzone", false, lang);
 //                            MainViewController().pushViewControllerWithNameConfig("OC_PlayZoneMenu","oc-playzone",false,true, null);
 //                        }
 //                    });
@@ -304,7 +304,7 @@
 //        TextView buildNumber = (TextView) MainActivity.mainActivity.findViewById(R.id.buildNumber);
 //        if (buildNumber != null)
 //        {
-//            String buildNumberValue = OBConfigManager.sharedManager.getBuildNumber();
+//            String buildNumberValue = KCIS_ConfigManager.getInstance().getBuildNumber();
 //            if (buildNumberValue == null)
 //            {
 //                buildNumberValue = "Missing BuildNo";

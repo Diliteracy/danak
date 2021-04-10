@@ -1,8 +1,6 @@
 package org.onebillion.onecourse.mainui;
 
 import android.text.format.DateUtils;
-import android.text.style.QuoteSpan;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
@@ -15,12 +13,9 @@ import android.widget.TextView;
 
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.oc_diagnostics.OC_Diagnostics;
 import org.onebillion.onecourse.mainui.oc_diagnostics.OC_DiagnosticsManager;
-import org.onebillion.onecourse.utils.OBConfigManager;
-import org.onebillion.onecourse.utils.OBSystemsManager;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBUtils;
-
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,7 +52,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
 
     public void prepare()
     {
-        OBConfigManager.sharedManager.updateConfigPaths("oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true);
+        KCIS_ConfigManager.getInstance().updateConfigPaths("oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true);
         //
         setStatus(STATUS_IDLE);
         initScreen();

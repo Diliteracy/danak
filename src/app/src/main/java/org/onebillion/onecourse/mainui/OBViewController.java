@@ -1,88 +1,73 @@
 package org.onebillion.onecourse.mainui;
 
-/**
- * Created by alan on 11/10/15.
- */
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.opengl.GLSurfaceView;
+import android.view.View;
 
-        import android.app.Activity;
-        import android.graphics.Bitmap;
-        import android.graphics.Canvas;
-        import android.graphics.PointF;
-        import android.graphics.Rect;
-        import android.graphics.RectF;
-        import android.opengl.GLSurfaceView;
-        import android.view.View;
+import org.onebillion.onecourse.controls.OBControl;
+import org.onebillion.onecourse.glstuff.GraphicState;
+import org.onebillion.onecourse.glstuff.Texture;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 
-        import org.onebillion.onecourse.controls.OBControl;
-        import org.onebillion.onecourse.glstuff.GraphicState;
-        import org.onebillion.onecourse.glstuff.Texture;
-        import org.onebillion.onecourse.utils.OBConfigManager;
-
-        import java.util.ArrayList;
-        import java.util.HashMap;
-        import java.util.List;
-        import java.util.Map;
-        import java.util.concurrent.locks.ReentrantLock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
 
 
-public class OBViewController
-{
+public class OBViewController {
     public OBView view;
     public Activity activity;
     public boolean inited = false;
     public boolean requiresOpenGL = true;
-    public int viewPortLeft,viewPortRight,viewPortTop,viewPortBottom;
+    public int viewPortLeft, viewPortRight, viewPortTop, viewPortBottom;
     public int screenLock = 0; // public for now
     public ReentrantLock renderLock = new ReentrantLock();
     public float[] projectionMatrix;
     public float[] modelViewMatrix;
-    protected Map<String,List<Texture>> textureDictionary = new HashMap();
+    protected Map<String, List<Texture>> textureDictionary = new HashMap();
     RectF lockedInvalidRect;
     List<GraphicState> graphicStateStack = new ArrayList<>();
 
-    public OBViewController(Activity a)
-    {
+    public OBViewController(Activity a) {
         activity = a;
     }
 
-    public static OBMainViewController MainViewController()
-    {
+    public static OBMainViewController MainViewController() {
         return MainActivity.mainViewController;
     }
 
-    public void viewWasLaidOut(boolean changed, int l, int t, int r, int b)
-    {
+    public void viewWasLaidOut(boolean changed, int l, int t, int r, int b) {
     }
 
-    public void prepare()
-    {
+    public void prepare() {
     }
 
-    public void start()
-    {
+    public void start() {
 
     }
 
-    public void drawControls(Canvas canvas)
-    {
+    public void drawControls(Canvas canvas) {
 
     }
 
-    public void lockScreen()
-    {
-      //  if (screenLock == 0)
+    public void lockScreen() {
+        //  if (screenLock == 0)
         renderLock.lock();
         screenLock++;
     }
 
-    public void unlockScreen()
-    {
+    public void unlockScreen() {
         screenLock--;
-        if (screenLock == 0)
-        {
-            if (lockedInvalidRect != null)
-            {
-                invalidateView((int)lockedInvalidRect.left,(int)lockedInvalidRect.top,(int)lockedInvalidRect.right,(int)lockedInvalidRect.bottom);
+        if (screenLock == 0) {
+            if (lockedInvalidRect != null) {
+                invalidateView((int) lockedInvalidRect.left, (int) lockedInvalidRect.top, (int) lockedInvalidRect.right, (int) lockedInvalidRect.bottom);
                 lockedInvalidRect = null;
             }
 
@@ -91,26 +76,22 @@ public class OBViewController
 
     }
 
-    public Rect bounds()
-    {
+    public Rect bounds() {
         GLSurfaceView gls = MainActivity.mainViewController.glView();
-        return new Rect(0,0,gls.getRight(),gls.getBottom());
+        return new Rect(0, 0, gls.getRight(), gls.getBottom());
     }
 
-    public RectF boundsf()
-    {
+    public RectF boundsf() {
         GLSurfaceView gls = MainActivity.mainViewController.glView();
-        return new RectF(0,0,gls.getRight(),gls.getBottom());
+        return new RectF(0, 0, gls.getRight(), gls.getBottom());
     }
 
-    public void invalidateView(int left,int top,int right,int bottom)
-    {
-        if (screenLock > 0)
-        {
+    public void invalidateView(int left, int top, int right, int bottom) {
+        if (screenLock > 0) {
             if (lockedInvalidRect == null)
-                lockedInvalidRect = new RectF(left,top,right,bottom);
+                lockedInvalidRect = new RectF(left, top, right, bottom);
             else
-                lockedInvalidRect.union(left,top,right,bottom);
+                lockedInvalidRect.union(left, top, right, bottom);
             return;
         }
         GLSurfaceView glv = MainActivity.mainViewController.glView();
@@ -118,34 +99,28 @@ public class OBViewController
             glv.requestRender();
     }
 
-    public void touchUpAtPoint(PointF pt,View v)
-    {
+    public void touchUpAtPoint(PointF pt, View v) {
     }
 
-    public void touchMovedToPoint(PointF pt,View v)
-    {
-
-    }
-
-    public void touchDownAtPoint(PointF pt, View v)
-    {
+    public void touchMovedToPoint(PointF pt, View v) {
 
     }
 
-    public void saveGraphicState()
-    {
-        graphicStateStack.add(new GraphicState(projectionMatrix,modelViewMatrix));
+    public void touchDownAtPoint(PointF pt, View v) {
+
     }
 
-    public void restoreGraphicState()
-    {
-        GraphicState gs = graphicStateStack.remove(graphicStateStack.size()-1);
+    public void saveGraphicState() {
+        graphicStateStack.add(new GraphicState(projectionMatrix, modelViewMatrix));
+    }
+
+    public void restoreGraphicState() {
+        GraphicState gs = graphicStateStack.remove(graphicStateStack.size() - 1);
         projectionMatrix = gs.projectionMatrix;
         modelViewMatrix = gs.modelViewMatrix;
     }
 
-    Texture sharedTexture(String src,float scale)
-    {
+    Texture sharedTexture(String src, float scale) {
         List<Texture> lt = textureDictionary.get(src);
         if (lt == null)
             return null;
@@ -155,11 +130,9 @@ public class OBViewController
         return null;
     }
 
-    public Texture createTexture(OBControl c,String src,boolean shared)
-    {
-        if (shared)
-        {
-            Texture t = sharedTexture(src,c.scale());
+    public Texture createTexture(OBControl c, String src, boolean shared) {
+        if (shared) {
+            Texture t = sharedTexture(src, c.scale());
             if (t != null)
                 return t;
         }
@@ -167,27 +140,23 @@ public class OBViewController
         if (c.texture != null)
             b = c.texture.bitmap();
         b = c.drawn(b);
-        Texture t = new Texture(b,c.scale());
-        if (shared)
-        {
+        Texture t = new Texture(b, c.scale());
+        if (shared) {
             List<Texture> lt = textureDictionary.get(src);
-            if (lt == null)
-            {
+            if (lt == null) {
                 lt = new ArrayList<>();
-                textureDictionary.put(src,lt);
+                textureDictionary.put(src, lt);
             }
             lt.add(t);
         }
         return t;
     }
 
-    public float applyGraphicScale(float amt)
-    {
-        return OBConfigManager.sharedManager.applyGraphicScale(amt);
+    public float applyGraphicScale(float amt) {
+        return KCIS_ConfigManager.getInstance().applyGraphicScale(amt);
     }
 
-    public void setViewPort(int l,int t,int r,int b)
-    {
+    public void setViewPort(int l, int t, int r, int b) {
         viewPortLeft = l;
         viewPortRight = r;
         viewPortTop = t;

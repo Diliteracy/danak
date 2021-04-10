@@ -6,7 +6,6 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.media.MediaPlayer;
 import android.util.ArrayMap;
-import android.util.Log;
 import android.view.View;
 
 import org.onebillion.onecourse.controls.OBControl;
@@ -22,7 +21,6 @@ import org.onebillion.onecourse.mainui.OC_SectionController;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
-import org.onebillion.onecourse.utils.OBBrightnessManager;
 import org.onebillion.onecourse.utils.OBImageManager;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 import org.onebillion.onecourse.utils.OBUtils;
@@ -137,17 +135,15 @@ public class OC_VideoPlayback extends OC_SectionController
         //
         scrollPreviewToVisible(videoPreviewIdx, false);
         //
-        OBBrightnessManager.sharedManager.onSuspend();
     }
 
 
     @Override
     public void exitEvent()
     {
-        if(shouldCollectMiscData())
-            collectMiscData("watched", watchedVideos);
+//        if(shouldCollectMiscData())
+//            collectMiscData("watched", watchedVideos);
         //
-        OBBrightnessManager.sharedManager.onContinue();
         //
         super.exitEvent();
     }
@@ -700,8 +696,8 @@ public class OC_VideoPlayback extends OC_SectionController
         String movie = videoNode.attributeStringValue("file");
         //
         //OBAnalyticsManager.sharedManager.playZoneVideoWatched(videoID);
-        if(shouldCollectMiscData())
-            watchedVideos.put(System.currentTimeMillis()/1000,videoID);
+//        if(shouldCollectMiscData())
+//            watchedVideos.put(System.currentTimeMillis()/1000,videoID);
         //
         String movieName = OBUtils.stringByAppendingPathComponent(movieFolder, movie);
         OBControl placeHolder = objectDict.get("video_video");

@@ -224,7 +224,8 @@ public class OC_Mgp extends OC_SectionController
             playTargetLetter();
             waitForSecs(0.3f);
 
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
 
     }
 

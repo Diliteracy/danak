@@ -13,6 +13,7 @@ import android.content.res.AssetFileDescriptor;
 
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 
 
 /**
@@ -125,9 +126,9 @@ public class OBAudioManager
 
     public String getAudioPath(String fileName)
     {
-        for (String suffix : OBConfigManager.sharedManager.getAudioExtensions())
+        for (String suffix : KCIS_ConfigManager.getInstance().getAudioExtensions())
         {
-            for (String path : OBConfigManager.sharedManager.getAudioSearchPaths())
+            for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths())
             {
                 String fullPath = path + "/" + fileName + "." + suffix;
                 AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(fullPath);
@@ -146,9 +147,9 @@ public class OBAudioManager
         AssetFileDescriptor fd = pathCacheDict.get(fileName);
         if (fd == null)
         {
-            for (String suffix : OBConfigManager.sharedManager.getAudioExtensions())
+            for (String suffix : KCIS_ConfigManager.getInstance().getAudioExtensions())
             {
-                for (String path : OBConfigManager.sharedManager.getAudioSearchPaths())
+                for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths())
                 {
                     String fullPath = path + "/" + fileName + "." + suffix;
                     fd = OBUtils.getAssetFileDescriptorForPath(fullPath);
