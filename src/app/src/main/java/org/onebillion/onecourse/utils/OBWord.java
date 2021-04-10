@@ -2,6 +2,7 @@ package org.onebillion.onecourse.utils;
 
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.savadd.util.persian_letter_handler.PersianEngineWrapper;
 
 import java.util.ArrayList;
@@ -270,7 +271,7 @@ public class OBWord extends OBSyllable
 
     public static String locationInSameDirectory(String item1,String item2)
     {
-        List<String> audioExtensions = OBConfigManager.sharedManager.getAudioExtensions();
+        List<String> audioExtensions = KCIS_ConfigManager.getInstance().getAudioExtensions();
         String p1 = OBSectionController.getLocalPath(String.format("%s.%s", item1,  audioExtensions.get(0)));
         if (p1 == null)
         {

@@ -12,14 +12,13 @@ import org.onebillion.onecourse.controls.OBControl;
 import org.onebillion.onecourse.controls.OBGroup;
 import org.onebillion.onecourse.controls.OBLabel;
 import org.onebillion.onecourse.controls.OBPath;
-import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OC_Tracer;
-import org.onebillion.onecourse.utils.OBConfigManager;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBRunnableSyncUI;
+import org.onebillion.onecourse.utils.OBUtils;
 import org.onebillion.onecourse.utils.OB_Maths;
 import org.onebillion.onecourse.utils.OB_MutBoolean;
-import org.onebillion.onecourse.utils.OBUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,7 +53,7 @@ public class OC_Count20_S5 extends OC_Tracer {
         box.insertMember(parent, 2, "counter_parent");
         float graphicScale = graphicScale();
         float textSize = Float.parseFloat(eventAttributes.get("textsize")) / graphicScale;
-        textSize = OBConfigManager.sharedManager.applyGraphicScale(textSize);
+        textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(textSize);
         Typeface tf = OBUtils.standardTypeFace();
         float x = screenMask.position().x;
         counters = new ArrayList<>();

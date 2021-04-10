@@ -744,13 +744,14 @@ public class OC_PrepM1 extends OC_SectionController
 
     public void collectData()
     {
-        if (shouldCollectMiscData())
-        {
-            if (score == 10)
-                collectMiscData(String.format("score"),Arrays.asList(score));
-            else
-                collectMiscData(String.format("score"),Arrays.asList(score,nums[0],nums[1]));
-        }
+        //todo
+//        if (shouldCollectMiscData())
+//        {
+//            if (score == 10)
+//                collectMiscData(String.format("score"),Arrays.asList(score));
+//            else
+//                collectMiscData(String.format("score"),Arrays.asList(score,nums[0],nums[1]));
+//        }
     }
 
     public void doTheWrongThing() throws Exception

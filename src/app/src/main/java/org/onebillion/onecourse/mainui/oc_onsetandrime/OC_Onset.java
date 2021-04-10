@@ -496,7 +496,8 @@ public class OC_Onset extends OC_Reading
             playAudioQueued(Arrays.asList((Object)syllID),true);
 
             waitForSecs(0.8f);
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
         }
         catch(Exception exception)
         {

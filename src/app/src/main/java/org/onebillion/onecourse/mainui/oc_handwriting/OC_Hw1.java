@@ -88,7 +88,8 @@ public class OC_Hw1 extends OC_Hw
                 waitForSecs(0.3f);
             }
 
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
         }
         catch (Exception exception)
         {

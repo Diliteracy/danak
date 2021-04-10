@@ -3,7 +3,6 @@ package org.onebillion.onecourse.mainui.oc_lettersandsounds;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.PointF;
-import android.os.AsyncTask;
 import android.view.View;
 
 import org.onebillion.onecourse.controls.OBControl;
@@ -13,10 +12,10 @@ import org.onebillion.onecourse.controls.OBTextLayer;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
 import org.onebillion.onecourse.mainui.generic.OC_Generic_WordsEvent;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.utils.OBAnim;
 import org.onebillion.onecourse.utils.OBAnimationGroup;
 import org.onebillion.onecourse.utils.OBAudioManager;
-import org.onebillion.onecourse.utils.OBConfigManager;
 import org.onebillion.onecourse.utils.OBPhoneme;
 import org.onebillion.onecourse.utils.OBSyllable;
 import org.onebillion.onecourse.utils.OBUtils;
@@ -132,7 +131,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
     @Override
     public void setSceneXX(String scene)
     {
-        int presenterColour = OBConfigManager.sharedManager.getSkinColour(0);
+        int presenterColour = KCIS_ConfigManager.getInstance().getSkinColour(0);
         avatar.substituteFillForAllMembers("colour.*", presenterColour);
         //
         buttonShowState("inactive");

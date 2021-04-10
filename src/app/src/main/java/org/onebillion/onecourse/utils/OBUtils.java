@@ -28,6 +28,7 @@ import org.onebillion.onecourse.controls.OBTextLayer;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.OC_SectionController;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.savadd.assetmgmt.IAssetManager;
 
 import java.io.BufferedReader;
@@ -106,7 +107,7 @@ public class OBUtils {
         }
         //
         // check if it's in the external assets
-        for (File externalDir : OBConfigManager.sharedManager.getExternalAssetsSearchPaths()) {
+        for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
             try {
                 String externalDirPath = externalDir.getPath();
                 if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
@@ -136,7 +137,7 @@ public class OBUtils {
         }
         //
         // check in external assets
-        for (File externalDir : OBConfigManager.sharedManager.getExternalAssetsSearchPaths()) {
+        for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
             try {
                 String externalDirPath = externalDir.getPath();
                 if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
@@ -211,7 +212,7 @@ public class OBUtils {
             }
             //
             // check if path exists at external assets
-            for (File externalDir : OBConfigManager.sharedManager.getExternalAssetsSearchPaths()) {
+            for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
                 try {
                     String externalDirPath = externalDir.getPath();
                     if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
@@ -277,7 +278,7 @@ public class OBUtils {
             }
             //
             // check if path exists at external assets
-            for (File externalDir : OBConfigManager.sharedManager.getExternalAssetsSearchPaths()) {
+            for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
                 try {
                     String externalDirPath = externalDir.getPath();
                     if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
@@ -410,7 +411,7 @@ public class OBUtils {
 
 
     public static InputStream getConfigStream(String cfgName) {
-        List<String> searchPaths = OBConfigManager.sharedManager.getConfigSearchPaths();
+        List<String> searchPaths = KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths();
         //
         android.content.res.AssetManager am = MainActivity.mainActivity.getAssets();
         for (String path : searchPaths) {
@@ -427,14 +428,14 @@ public class OBUtils {
 
     public static OBImage buttonFromImageName(String imageName) {
         OBImage im = OBImageManager.sharedImageManager().imageForName(imageName);
-        float imageScale = OBConfigManager.sharedManager.getGraphicScale();
+        float imageScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
         return im;
     }
 
     public static OBControl buttonFromSVGName(String imageName) {
         OBGroup im = OBImageManager.sharedImageManager().vectorForName(imageName);
-        float imageScale = OBConfigManager.sharedManager.getGraphicScale();
+        float imageScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
         im.setRasterScale(imageScale);
         im.textureKey = imageName;
@@ -530,7 +531,7 @@ public class OBUtils {
     }
 
     public static OBFont StandardReadingFontOfSize(float size) {
-        float graphicScale = OBConfigManager.sharedManager.getGraphicScale();
+        float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
         OBFont font = new OBFont(standardTypeFace(), size * graphicScale);
         return font;
     }
@@ -780,7 +781,7 @@ public class OBUtils {
     }
 
     public static String getConfigFile(String fileName) {
-        for (String path : OBConfigManager.sharedManager.getConfigSearchPaths()) {
+        for (String path : KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
             if (fileExistsAtPath(fullPath)) {
                 return fullPath;
@@ -790,7 +791,7 @@ public class OBUtils {
     }
 
     static String getLocalFile(String fileName) {
-        for (String path : OBConfigManager.sharedManager.getAudioSearchPaths()) {
+        for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
             if (fileExistsAtPath(fullPath)) {
                 return fullPath;

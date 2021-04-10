@@ -179,7 +179,8 @@ public class OC_IdenticalOnset extends OC_Onset
                 waitForSecs(0.25f);
             }
             waitForSecs(0.8f);
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            //todo
+//            MainActivity.mainActivity.fatController.completeEvent(this);
         }
         catch(Exception exception)
         {

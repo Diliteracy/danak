@@ -8,7 +8,6 @@ import org.onebillion.onecourse.controls.OBPresenter;
 import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.generic.OC_Generic;
 import org.onebillion.onecourse.utils.OBUtils;
-import org.onebillion.onecourse.utils.OCM_FatController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,8 +41,8 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
             String totalQuestionsParameter = parameters.get("questions");
             if (totalQuestionsParameter != null) totalQuestions = Integer.parseInt(totalQuestionsParameter);
             //
-            OCM_FatController fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
-            int thresholdWeek = fatController.getCurrentWeek();
+//            OCM_FatController fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
+            int thresholdWeek =1; /*fatController.getCurrentWeek();*/
             String thresholdWeekParameter = parameters.get("week");
             if (thresholdWeekParameter != null) thresholdWeek = Integer.parseInt(thresholdWeekParameter);
             //
@@ -81,15 +80,15 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
     public void finishEvent()
     {
-        if(MainActivity.mainActivity.fatController.getClass() == OCM_FatController.class)
-        {
-            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
-            fatController.completeEventWithStar(this,false);
-        }
-        else
-        {
+//        if(MainActivity.mainActivity.fatController.getClass() == OCM_FatController.class)
+//        {
+//            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
+//            fatController.completeEventWithStar(this,false);
+//        }
+//        else
+//        {
             fin();
-        }
+//        }
     }
 
     public void start()

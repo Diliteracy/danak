@@ -77,12 +77,13 @@ public class OC_PrepR1 extends OC_Egrid
         }
         else
         {
-            if(shouldCollectMiscData() && targetPhoneme.text != null)
-            {
-                if(!wrongMap.containsKey(targetPhoneme.text))
-                    wrongMap.put(targetPhoneme.text, new ArrayList<String>());
-                wrongMap.get(targetPhoneme.text).add(pho.text);
-            }
+            //todo
+//            if(shouldCollectMiscData() && targetPhoneme.text != null)
+//            {
+//                if(!wrongMap.containsKey(targetPhoneme.text))
+//                    wrongMap.put(targetPhoneme.text, new ArrayList<String>());
+//                wrongMap.get(targetPhoneme.text).add(pho.text);
+//            }
             wrongCount++;
             gotItWrongWithSfx();
             waitSFX();
@@ -110,11 +111,12 @@ public class OC_PrepR1 extends OC_Egrid
 
     public void fin()
     {
-        if (shouldCollectMiscData())
-        {
-            if(wrongMap.size() > 0)
-                collectMiscData("wrong", wrongMap);
-        }
+        //todo
+//        if (shouldCollectMiscData())
+//        {
+//            if(wrongMap.size() > 0)
+//                collectMiscData("wrong", wrongMap);
+//        }
         showScoreHammerScore((int)((currentScore*1.0f/maxScore)*10),false);
     }
 

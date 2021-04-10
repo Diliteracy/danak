@@ -41,7 +41,8 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         {
             waitForSecs(0.3);
             playAudioQueuedScene("finale", "DEMO", true);
-            MainActivity.mainActivity.fatController.completeEvent(this);
+            // todo-rewrite
+//            MainActivity.mainActivity.fatController.completeEvent(this);
         }
         catch (Exception e)
         {
