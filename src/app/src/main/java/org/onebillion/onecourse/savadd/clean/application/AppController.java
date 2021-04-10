@@ -2,7 +2,9 @@ package org.onebillion.onecourse.savadd.clean.application;
 
 import android.graphics.Color;
 import android.util.ArrayMap;
+import android.widget.Toast;
 
+import org.onebillion.onecourse.mainui.MainActivity;
 import org.onebillion.onecourse.mainui.OBSectionController;
 import org.onebillion.onecourse.mainui.oc_community.GridMenu;
 import org.onebillion.onecourse.mainui.oc_community.IDisallowHourMenu;
@@ -18,12 +20,19 @@ import org.onebillion.onecourse.mainui.oc_community.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.oc_community.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.oc_community.StudyMenu;
 import org.onebillion.onecourse.mainui.oc_playzone.PlayZoneMediaUtils;
+import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.savadd.clean.infrastructure.entities.Unit;
+import org.onebillion.onecourse.utils.OBRunnableSyncUI;
 import org.onebillion.onecourse.utils.OBSystemsManager;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import static org.onebillion.onecourse.mainui.OBViewController.MainViewController;
 
@@ -278,11 +287,20 @@ public class AppController {
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-        studyMenu.animateStarToPosition("255,0,0", currentUnitIndexTest++);
-        if (currentUnitIndexTest > 14)
-            studyMenu.close(() -> onStudyMenuClosed(false));
-        else
-            studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png", true);
+//        studyMenu.animateStarToPosition("255,0,0", currentUnitIndexTest++);
+//        if (currentUnitIndexTest > 14)
+//            studyMenu.close(() -> onStudyMenuClosed(false));
+//        else
+//            studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png", true);
+
+        Unit unit = new Unit();
+        unit.setUniversalKey("cYl.OC_LetterTrace");
+        unit.setTarget("OC_LetterTrace");
+        unit.setConfig("oc-lettersandsounds,oc-literacy-gen");
+        unit.setParams("lt/letter=ا/notraces=4/intro=true");
+        unit.setIconId("lettertrace_1");
+
+        startUnit(unit);
     }
 
     /**
@@ -463,5 +481,65 @@ public class AppController {
             gridOpenedByRemus = true;
             new GridMenu().open();
         }
+    }
+
+    //////////////////// UNIT /////////////////////////////////
+
+    private void startUnit(final Unit unit) {
+        final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        new OBRunnableSyncUI()
+        {
+            @Override
+            public void ex ()
+            {
+                String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+
+                try {
+                    KCIS_ConfigManager.getInstance().updateConfigPaths(
+                            unit.getConfig(), false, "fa");
+                    if(MainViewController().pushViewControllerWithNameConfig(
+                            unit.getTarget(), unit.getConfig(),
+                            true,true,unit.getParams())) {
+                        if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
+                            OBSystemsManager.sharedManager.setCurrentUnit(unit.getUniversalKey());
+                        }
+                        // todo
+//                        startUnitInstanceTimeout(currentUnitInstance);
+//                        openingCallback.run(currentUnitInstance, true);
+                    }
+                    else
+                    {
+                        if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
+                            Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " hasn't been converted to Android yet.", Toast.LENGTH_LONG).show();
+                        }
+                        KCIS_ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
+
+                        // todo
+//                        openingCallback.run(currentUnitInstance, false);
+//                        signalUnitSucceeded();
+//                        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
+                        Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " failed to open.", Toast.LENGTH_LONG).show();
+                    }
+                    Logger logger = Logger.getAnonymousLogger();
+                    logger.log(Level.SEVERE, "Error in runOnMainThread", ex);
+
+                    StringWriter sw = new StringWriter();
+                    PrintWriter pw = new PrintWriter(sw);
+                    ex.printStackTrace(pw);
+
+                    KCIS_ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
+
+                    // todo
+//                    openingCallback.run(currentUnitInstance, false);
+//                    signalUnitSucceeded();
+//                    closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
+                }
+            }
+        }.run();
     }
 }
