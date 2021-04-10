@@ -4,26 +4,26 @@ import android.graphics.Color;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
-import org.onebillion.onecourse.mainui.MainActivity;
-import org.onebillion.onecourse.mainui.OBSectionController;
-import org.onebillion.onecourse.mainui.oc_community.GridMenu;
-import org.onebillion.onecourse.mainui.oc_community.IDisallowHourMenu;
-import org.onebillion.onecourse.mainui.oc_community.IGridMenu;
-import org.onebillion.onecourse.mainui.oc_community.ILibraryMenu;
-import org.onebillion.onecourse.mainui.oc_community.ILowBatteryMenu;
-import org.onebillion.onecourse.mainui.oc_community.IPlayZoneMenu;
-import org.onebillion.onecourse.mainui.oc_community.ISplashScreenMenu;
-import org.onebillion.onecourse.mainui.oc_community.IStudyMenu;
-import org.onebillion.onecourse.mainui.oc_community.LibraryMenu;
-import org.onebillion.onecourse.mainui.oc_community.LowBatteryMenu;
-import org.onebillion.onecourse.mainui.oc_community.PlayZoneMenu;
-import org.onebillion.onecourse.mainui.oc_community.SplashScreenMenu;
-import org.onebillion.onecourse.mainui.oc_community.StudyMenu;
-import org.onebillion.onecourse.mainui.oc_playzone.PlayZoneMediaUtils;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.onecourse.mainui.menu.GridMenu;
+import org.onebillion.onecourse.mainui.menu.IDisallowHourMenu;
+import org.onebillion.onecourse.mainui.menu.IGridMenu;
+import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
+import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
+import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
+import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
+import org.onebillion.onecourse.mainui.menu.IStudyMenu;
+import org.onebillion.onecourse.mainui.menu.LibraryMenu;
+import org.onebillion.onecourse.mainui.menu.LowBatteryMenu;
+import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
+import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
+import org.onebillion.onecourse.mainui.menu.StudyMenu;
+import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
 import org.onebillion.onecourse.savadd.clean.infrastructure.entities.Unit;
-import org.onebillion.onecourse.utils.OBRunnableSyncUI;
-import org.onebillion.onecourse.utils.OBSystemsManager;
+import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.onecourse.core.utils.OBSystemsManager;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import static org.onebillion.onecourse.mainui.OBViewController.MainViewController;
+import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
 
 public class AppController {
 
@@ -280,7 +280,8 @@ public class AppController {
     private void onStudyMenuOpened() {
         studyMenu.setBottomRightLabel("Test");
         studyMenu.resetStarBar(15);
-        studyMenu.sayIntroDialog("masterlists/community_fa/icons/icon_0003.png");
+//        studyMenu.sayIntroDialog("masterlists/community_fa/icons/icon_0003.png");
+        studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png",true);
     }
 
     /**

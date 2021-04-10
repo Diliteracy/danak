@@ -10,7 +10,7 @@ import android.text.TextUtils;
 
 import androidx.fragment.app.FragmentManager;
 
-import org.onebillion.onecourse.mainui.MainActivity;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.AssetConnectionFactory;
 import org.onebillion.onecourse.savadd.assetmgmt.connections.IAssetConnection;
 import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;

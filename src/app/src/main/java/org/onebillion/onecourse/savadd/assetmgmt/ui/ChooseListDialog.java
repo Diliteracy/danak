@@ -12,13 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.fragment.app.DialogFragment;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 
-import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.mainui.MainActivity;
-import org.onebillion.onecourse.savadd.assetmgmt.dbstorage.AssetService;
 
 import static android.content.Context.MODE_PRIVATE;
 

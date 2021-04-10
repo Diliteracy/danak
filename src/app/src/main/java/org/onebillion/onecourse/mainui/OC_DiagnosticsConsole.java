@@ -12,10 +12,12 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.mainui.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.oc_diagnostics.OC_DiagnosticsManager;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.onecourse.unit.generic.OC_Generic;
+import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager;
 import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
-import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
