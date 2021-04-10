@@ -267,7 +267,7 @@ public class AppController {
     private void onStudyMenuOpened() {
         studyMenu.setBottomRightLabel("Test");
         studyMenu.resetStarBar(15);
-        studyMenu.sayGreetingAndDay("masterlists/community_fa/icons/icon_0003.png");
+        studyMenu.sayIntroDialog("masterlists/community_fa/icons/icon_0003.png");
     }
 
     /**
