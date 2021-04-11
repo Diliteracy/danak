@@ -6,7 +6,7 @@ import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.thread.OBConditionLock;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.utils.OBUtils;

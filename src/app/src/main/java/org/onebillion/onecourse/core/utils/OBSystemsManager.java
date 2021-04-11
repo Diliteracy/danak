@@ -18,7 +18,7 @@ import org.onebillion.onecourse.core.file.OBUnZip;
 import org.onebillion.onecourse.core.receiver.OBBatteryReceiver;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 import java.io.BufferedReader;
 import java.io.DataOutputStream;

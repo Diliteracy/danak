@@ -18,7 +18,7 @@ import org.onebillion.onecourse.opengl.TextureRect;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.concurrent.locks.Condition;

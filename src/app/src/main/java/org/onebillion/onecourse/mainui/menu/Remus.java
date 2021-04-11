@@ -12,7 +12,7 @@ import android.widget.EditText;
 import androidx.appcompat.app.AlertDialog;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.Arrays;

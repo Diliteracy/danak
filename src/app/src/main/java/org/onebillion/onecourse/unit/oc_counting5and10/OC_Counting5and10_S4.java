@@ -9,7 +9,7 @@ import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;

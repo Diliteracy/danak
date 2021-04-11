@@ -5,7 +5,7 @@ import android.opengl.GLSurfaceView;
 import android.view.View;
 
 import org.onebillion.onecourse.mainui.controller.OBViewController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 /**
  * Created by alan on 02/05/16.

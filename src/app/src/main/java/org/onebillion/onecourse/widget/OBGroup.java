@@ -11,7 +11,7 @@ import android.opengl.GLES20;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OBViewController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
