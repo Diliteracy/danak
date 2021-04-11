@@ -2,8 +2,8 @@ package org.onebillion.onecourse.core.word;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
-import org.onebillion.onecourse.savadd.util.persian_letter_handler.PersianEngineWrapper;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.core.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;

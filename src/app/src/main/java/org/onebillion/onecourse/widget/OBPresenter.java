@@ -5,7 +5,7 @@ import android.graphics.PointF;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBAudioManager;

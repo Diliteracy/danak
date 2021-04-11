@@ -14,7 +14,7 @@ import android.content.res.AssetFileDescriptor;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 

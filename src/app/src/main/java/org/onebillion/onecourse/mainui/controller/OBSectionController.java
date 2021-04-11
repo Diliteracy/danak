@@ -36,7 +36,7 @@ import org.onebillion.onecourse.opengl.GradientRect;
 import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.opengl.TextureShaderProgram;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBAudioBufferPlayer;

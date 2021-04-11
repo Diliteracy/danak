@@ -7,7 +7,7 @@ import android.opengl.GLSurfaceView;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 import java.util.ArrayList;
 import java.util.List;

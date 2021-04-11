@@ -6,7 +6,7 @@ import android.util.ArrayMap;
 import android.util.MutableBoolean;
 
 import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 import java.util.Map;
 

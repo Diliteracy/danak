@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 
 /**

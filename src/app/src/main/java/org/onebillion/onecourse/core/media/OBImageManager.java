@@ -11,7 +11,7 @@ import org.onebillion.onecourse.core.model.OB_MutFloat;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 import java.io.InputStream;
 import java.util.ArrayList;

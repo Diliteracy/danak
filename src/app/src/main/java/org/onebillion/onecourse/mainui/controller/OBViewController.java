@@ -14,7 +14,7 @@ import org.onebillion.onecourse.mainui.OBView;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.opengl.GraphicState;
 import org.onebillion.onecourse.opengl.Texture;
-import org.onebillion.onecourse.savadd.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
