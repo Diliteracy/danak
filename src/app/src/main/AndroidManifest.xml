@@ -131,7 +131,7 @@
 
 
         <service
-            android:name="org.onebillion.onecourse.utils.OBAutoStartActivityService"
+            android:name=".core.utils.OBAutoStartActivityService"
             android:enabled="true"
             android:exported="true">
         </service>
@@ -147,7 +147,7 @@
 
 
         <activity
-            android:name="org.onebillion.onecourse.mainui.MainActivity"
+            android:name="org.onebillion.onecourse.mainui.activity.MainActivity"
             android:launchMode="singleTask"
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|keyboardHidden">
@@ -159,7 +159,7 @@
         </activity>
 
         <!--
-        <receiver android:name="org.onebillion.onecourse.receivers.OBBatteryReceiver">
+        <receiver android:name="org.onebillion.onecourse.core.receiver.OBBatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.ACTION_BATTERY_LOW"/>
                 <action android:name="android.intent.action.ACTION_BATTERY_OKAY"/>
