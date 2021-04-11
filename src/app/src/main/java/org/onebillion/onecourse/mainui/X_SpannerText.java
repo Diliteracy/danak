@@ -3,16 +3,13 @@ package org.onebillion.onecourse.mainui;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Typeface;
-import android.renderscript.Type;
 import android.view.View;
 
-import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.controls.OBControl;
-import org.onebillion.onecourse.controls.OBLabel;
-import org.onebillion.onecourse.controls.OBTextLayer;
-import org.onebillion.onecourse.glstuff.OBRenderer;
-import org.onebillion.onecourse.glstuff.PixelShaderProgram;
-import org.onebillion.onecourse.utils.OBUtils;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;
 import java.util.List;
