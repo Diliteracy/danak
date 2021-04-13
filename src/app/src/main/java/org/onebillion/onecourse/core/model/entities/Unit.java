@@ -1,8 +1,11 @@
 package org.onebillion.onecourse.core.model.entities;
 
-import java.util.UUID;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
+@Entity
 public class Unit {
+    @PrimaryKey
     public String id;
     public String target;
     public String config;
