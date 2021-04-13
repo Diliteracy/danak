@@ -76,7 +76,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             @Override
             public void ex() {
                 String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
-                KCIS_ConfigManager.getInstance().updateConfigPaths("oc-community",
+                KCIS_ConfigManager.getInstance().updateConfigPaths("menu",
                         false, lang);
 
                 StringBuffer stringBuffer = new StringBuffer("menu_playzone");
@@ -85,7 +85,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
 
                 MainViewController()
                         .pushViewControllerWithNameConfig(PlayZoneMenu.ClassName,
-                                "oc-community", false, true,
+                                "menu", false, true,
                                 stringBuffer.toString());
             }
         }.run();

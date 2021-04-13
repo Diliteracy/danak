@@ -50,7 +50,7 @@ public class OBBatteryReceiver extends BroadcastReceiver {
         MainActivity.log("OBBatteryReceiver.onReceive: " + printStatus());
         //
         if (MainActivity.mainActivity != null) {
-            MainActivity.mainActivity.onBatteryStatusReceived(getBatteryLevel(), cablePluggedIn());
+            MainActivity.mainActivity.onBatteryStatusReceived();
         }
         //
         if (OBSystemsManager.sharedManager != null) {
