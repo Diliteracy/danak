@@ -9,5 +9,5 @@ public class List {
     public Long id;
     public String name;
     public String token;
-    public String type;
+    public ListType type;
 }
