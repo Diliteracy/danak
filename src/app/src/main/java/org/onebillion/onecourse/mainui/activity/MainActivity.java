@@ -283,7 +283,7 @@ public class MainActivity extends AppCompatActivity {
 //                        loadMainViewController();
 //                    }
                     UnitManager manager = new UnitManager();
-                    manager.loadUnits();
+                    manager.loadUnits(getFilesDir());
                 };
 
                 // check assets and download missing assets
