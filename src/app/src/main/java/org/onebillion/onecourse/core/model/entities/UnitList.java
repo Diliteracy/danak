@@ -9,7 +9,7 @@ import androidx.room.PrimaryKey;
                 parentColumns = "id",
                 childColumns = "listId",
                 onDelete = ForeignKey.CASCADE),
-        @ForeignKey(entity = List.class,
+        @ForeignKey(entity = User.class,
                 parentColumns = "id",
                 childColumns = "unitId",
                 onDelete = ForeignKey.CASCADE)
