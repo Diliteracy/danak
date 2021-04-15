@@ -21,6 +21,7 @@ import org.onebillion.onecourse.mainui.menu.ListMenu;
 import org.onebillion.onecourse.mainui.menu.LowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
+import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
@@ -94,12 +95,12 @@ public class AppController {
         if (section instanceof IStudyMenu) {
             studyMenu = (IStudyMenu) section;
             studyMenu.setOnBigIconClickListener(this::studyMenuOnBigIconClick);
-            studyMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            studyMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onStudyMenuOpened();
         } else if (section instanceof ISplashScreenMenu) {
             splashScreenMenu = (ISplashScreenMenu) section;
             splashScreenMenu.setOnClickListener(this::onSplashScreenClick);
-            splashScreenMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            splashScreenMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onSplashScreenMenuOpened();
         } else if (section instanceof IGridMenu) {
             gridMenu = (IGridMenu) section;
@@ -107,6 +108,7 @@ public class AppController {
             gridMenu.setPlayZoneBoxClickListener(this::gridMenuOnPlayZoneBoxClick);
             gridMenu.setOnNextGridButtonClickListener(this::gridMenuOnNextButtonClicked);
             gridMenu.setOnPreviousGridButtonClickListener(this::gridMenuOnPrevButtonClicked);
+            gridMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onGridMenuOpened();
         } else if (section instanceof IPlayZoneMenu) {
             playZoneMenu = (IPlayZoneMenu) section;
@@ -238,7 +240,7 @@ public class AppController {
      */
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         if (!sectionExited) {
-            new ListMenu().open();
+            new StudyMenu().open();
         }
     }
 
@@ -506,18 +508,23 @@ public class AppController {
         }
     }
 
-    ////////////////////// REMUS //////////////////////////////
+    ////////////////////// SECRET DIALOG //////////////////////////////
 
     private boolean gridOpenedByRemus;
 
     /**
-     * زمانی که کاربر پسوردی را در remus وارد میکند این متد کال میشود
+     * زمانی که کاربر پسوردی را در secret dialog وارد میکند این متد کال میشود
      * @param password پسوردی که کاربر وارد کرده است
      */
-    private void onRemusEnter(String password) {
-        if (password.equals("remus")) {
-            gridOpenedByRemus = true;
-            new GridMenu().open();
+    private void onPasswordEnter(String password) {
+        switch (password) {
+            case "remus":
+                gridOpenedByRemus = true;
+                new GridMenu().open();
+                break;
+            case "sumer":
+                new ListMenu().open();
+                break;
         }
     }
 
