@@ -11,53 +11,43 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AlertDialog;
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.onebillion.onecourse.mainui.controller.OBSectionController.STATUS_AWAITING_CLICK;
 import static org.onebillion.onecourse.mainui.controller.OBSectionController.STATUS_BUSY;
 
-public class Remus {
-    private OnRemusEnterEvent onRemusEnterEvent;
-    private List<RectF> secretBoxUnlockList;
-    private int secretBoxTouchIndex;
-    private OC_Menu menu;
+public class SecretDialog {
+    private OnPasswordEnterEvent onPasswordEnterEvent;
+    private final List<RectF> secretBoxUnlockList = new ArrayList<>();
+    private int secretBoxTouchIndex = 0;
+    private final OC_Menu menu;
 
-    public Remus(OC_Menu menu) {
+    public SecretDialog(OC_Menu menu) {
         this.menu = menu;
 
         float boxSize = 0.1f * menu.bounds().height();
-        RectF secretBoxLeft = new RectF(0, menu.bounds().bottom - boxSize, boxSize, menu.bounds().bottom);
-        RectF secretBoxRight = new RectF(menu.bounds().right - boxSize, menu.bounds().bottom - boxSize, menu.bounds().right, menu.bounds().bottom);
-        secretBoxUnlockList = Arrays.asList(secretBoxLeft, secretBoxRight, secretBoxLeft, secretBoxLeft, secretBoxRight);
-        secretBoxTouchIndex = 0;
+        RectF secretBoxLeft = new RectF(0, menu.bounds().bottom - boxSize, boxSize,
+                menu.bounds().bottom);
+        secretBoxUnlockList.add(secretBoxLeft);
     }
 
-    public void setOnRemusEnterListener(OnRemusEnterEvent action) {
-        this.onRemusEnterEvent = action;
+    public void setOnPasswordEnterListener(OnPasswordEnterEvent action) {
+        this.onPasswordEnterEvent = action;
     }
 
     public void checkSecretTouchBox(PointF pt) {
         if (secretBoxUnlockList.size() > secretBoxTouchIndex) {
-
             if (secretBoxUnlockList.get(secretBoxTouchIndex).contains(pt.x, pt.y)) {
                 menu.setStatus(STATUS_BUSY);
                 secretBoxTouchIndex++;
-                // joker-comment
                 if (secretBoxTouchIndex >= secretBoxUnlockList.size()) {
-                    if (KCIS_ConfigManager.getInstance().isDebugCommunityModeOverrideEnabled()) {
-                        showPasswordCheckDialog();
-                    }
                     secretBoxTouchIndex = 0;
                 }
-                if (KCIS_ConfigManager.getInstance().isDebugCommunityModeOverrideEnabled()) {
-                    showPasswordCheckDialog();
-                }
-                secretBoxTouchIndex = 0;
+                showPasswordCheckDialog();
                 long time = menu.setStatus(STATUS_AWAITING_CLICK);
                 delayedSecretIndexReset(time);
             } else if (secretBoxUnlockList.get(0).contains(pt.x, pt.y)) {
@@ -68,7 +58,6 @@ public class Remus {
             } else {
                 secretBoxTouchIndex = 0;
             }
-
         }
     }
 
@@ -84,8 +73,8 @@ public class Remus {
         final EditText input = new EditText(MainActivity.mainActivity);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         alert.setView(input);
-        alert.setTitle("Password Required");
-        alert.setPositiveButton("OK", (dialog, which) -> {
+        alert.setTitle("کلمه عبور نیاز است");
+        alert.setPositiveButton("تایید", (dialog, which) -> {
             String pass = (input.getText()).toString();
             checkPasswordAndProceed(pass, input);
         });
@@ -97,7 +86,6 @@ public class Remus {
                 if (dialog != null && dialog.isShowing()) {
                     dialog.cancel();
                 }
-
             }
             return false;
         });
@@ -112,11 +100,11 @@ public class Remus {
     private void checkPasswordAndProceed(String pass, EditText alertPopup) {
         InputMethodManager imm = (InputMethodManager) MainActivity.mainActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.hideSoftInputFromWindow(alertPopup.getWindowToken(), 0);
-        //
-        onRemusEnterEvent.enter(pass);
+
+        onPasswordEnterEvent.enter(pass);
     }
 
-    public interface OnRemusEnterEvent {
+    public interface OnPasswordEnterEvent {
         void enter(String password);
     }
 }

@@ -33,7 +33,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class StudyMenu extends OC_Menu implements IStudyMenu {
     public static String ClassName = "StudyMenu";
-    private Remus remus;
+    private SecretDialog secretDialog;
     private OBImage currentBigIcon, nextBigIcon;
     private OBPresenter presenter;
     private final ReentrantLock presenterLock = new ReentrantLock();
@@ -61,8 +61,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         super.prepare();
         loadFingers();
 
-        // create a remus
-        remus = new Remus(this);
+        // create a PasswordVerifier
+        secretDialog = new SecretDialog(this);
 
         // load localizations
         localisations = loadLocalisations(getLocalPath("_localisations.xml"));
@@ -126,11 +126,11 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
             setStatus(STATUS_BUSY);
             OBUtils.runOnOtherThread(this::checkBigButton);
         }
-        remus.checkSecretTouchBox(pt);
+        secretDialog.checkSecretTouchBox(pt);
     }
 
-    public Remus getRemus() {
-        return remus;
+    public SecretDialog getSecretDialog() {
+        return secretDialog;
     }
 
     private void checkBigButton() {
