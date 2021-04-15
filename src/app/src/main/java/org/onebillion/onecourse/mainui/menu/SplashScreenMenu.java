@@ -19,7 +19,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     public static String ClassName = "SplashScreenMenu";
     private OBControl screenOverlay;
     private OnClickEvent action;
-    private Remus remus;
+    private SecretDialog secretDialog;
 
     @Override
     public void setOnClickListener(OnClickEvent action) {
@@ -63,8 +63,8 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
         }
         objectDict.get("button_start").setOpacity(0);
 
-        // create a remus
-        remus = new Remus(this);
+        // create a PasswordVerifier
+        secretDialog = new SecretDialog(this);
     }
 
     @Override
@@ -109,22 +109,17 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                 playAudio(null);
                 button.highlight();
                 if (this.action != null) {
-                    try {
-                        hide(button);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
                     this.action.onClick();
                 }
             });
             return;
         }
-        remus.checkSecretTouchBox(pt);
+        secretDialog.checkSecretTouchBox(pt);
     }
 
     @Override
-    public Remus getRemus() {
-        return remus;
+    public SecretDialog getSecretDialog() {
+        return secretDialog;
     }
 
     private void demo_button() throws Exception {

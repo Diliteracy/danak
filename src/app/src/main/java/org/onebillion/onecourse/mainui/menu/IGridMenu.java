@@ -204,6 +204,12 @@ public interface IGridMenu extends IMenu {
     void disablePreviousGridButton();
 
     /**
+     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
+     * @return
+     */
+    SecretDialog getSecretDialog();
+
+    /**
      * یک کال بک، برای کنترل کلیک بر روی دکمه گرید بعدی، ست میکند
      * @param action
      */
