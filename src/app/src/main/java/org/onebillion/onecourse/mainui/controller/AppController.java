@@ -4,25 +4,26 @@ import android.graphics.Color;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
+import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
 import org.onebillion.onecourse.mainui.menu.IDisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
+import org.onebillion.onecourse.mainui.menu.IListMenu;
 import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.IStudyMenu;
 import org.onebillion.onecourse.mainui.menu.LibraryMenu;
+import org.onebillion.onecourse.mainui.menu.ListMenu;
 import org.onebillion.onecourse.mainui.menu.LowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
-import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -53,6 +54,7 @@ public class AppController {
     private ILowBatteryMenu lowBatteryMenu;
     private IPlayZoneMenu playZoneMenu;
     private ILibraryMenu libraryMenu;
+    private IListMenu listMenu;
     private OBSectionController currentSection;
 
     // Just for test
@@ -62,9 +64,9 @@ public class AppController {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
 
-        OBSystemsManager.sharedManager.setCurrentDay("1");
-        OBSystemsManager.sharedManager.setCurrentWeek("1");
-        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
+//        OBSystemsManager.sharedManager.setCurrentDay("1");
+//        OBSystemsManager.sharedManager.setCurrentWeek("1");
+//        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
     }
 
     /**
@@ -116,6 +118,10 @@ public class AppController {
             libraryMenu = (ILibraryMenu) section;
             libraryMenu.setOnBookIconClickEventListener(this::libraryOnBookIconClick);
             onLibraryMenuOpened();
+        } else if (section instanceof IListMenu) {
+            listMenu = (IListMenu) section;
+            listMenu.setOnButtonClickListener(this::listOnButtonClick);
+            onListMenuOpened();
         } else if (section instanceof IDisallowHourMenu) {
             disallowHourMenu = (IDisallowHourMenu) section;
             onDisallowHourMenuOpened();
@@ -145,6 +151,9 @@ public class AppController {
         } else if (libraryMenu != null && libraryMenu.equals(section)) {
             onLibraryMenuClosed(true);
             libraryMenu = null;
+        } else if (listMenu != null && listMenu.equals(section)) {
+            onListMenuClosed(true);
+            listMenu = null;
         } else if (disallowHourMenu != null && disallowHourMenu.equals(section)) {
             onDisallowHourMenuClosed(true);
             disallowHourMenu = null;
@@ -229,7 +238,7 @@ public class AppController {
      */
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         if (!sectionExited) {
-            new StudyMenu().open();
+            new ListMenu().open();
         }
     }
 
@@ -464,6 +473,38 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onLibraryMenuClosed(boolean sectionExited) {}
+
+    ////////////////////// List ////////////////////////////
+
+    /**
+     * زمانی که ListMenu باز میشود این متد کال میشود
+     */
+    private void onListMenuOpened() {
+//        listMenu.createGroup("danak4", "داناک ۴");
+//        listMenu.createGroup("danak3", "داناک ۳");
+        listMenu.createGroup("danak2", "داناک ۲");
+        listMenu.createGroup("danak1", "داناک ۱");
+        listMenu.createButton("danak1", IListMenu.Command.START);
+        listMenu.createButton("danak2", IListMenu.Command.START_OVER);
+        listMenu.createButton("danak2", IListMenu.Command.CONTINUE);
+//        listMenu.createButton("danak3", IListMenu.Command.START);
+//        listMenu.createButton("danak4", IListMenu.Command.START);
+        listMenu.refreshGroups();
+    }
+
+    private void listOnButtonClick(String groupId, IListMenu.Command command) {
+        listMenu.close(() -> onListMenuClosed(false));
+    }
+
+     /**
+     * زمانی که ListMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onListMenuClosed(boolean sectionExited) {
+        if (!sectionExited) {
+            new SplashScreenMenu().open();
+        }
+    }
 
     ////////////////////// REMUS //////////////////////////////
 
