@@ -109,11 +109,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                 playAudio(null);
                 button.highlight();
                 if (this.action != null) {
-                    try {
-                        hide(button);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
                     this.action.onClick();
                 }
             });
