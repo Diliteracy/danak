@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.core.database.entities;
+package org.onebillion.onecourse.core.database.entity;
 
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -8,11 +8,16 @@ import androidx.room.PrimaryKey;
         @ForeignKey(entity = UserEntity.class,
                 parentColumns = "id",
                 childColumns = "userId",
+                onDelete = ForeignKey.CASCADE),
+        @ForeignKey(entity = UnitListEntity.class,
+                parentColumns = "id",
+                childColumns = "unitListId",
                 onDelete = ForeignKey.CASCADE)
 })
-public class UserPenaltyEntity {
+public class UserActivityEntity {
     @PrimaryKey
     public long id;
     public long userId;
-    public boolean penalized;
+    public long unitListId;
+    public long timeStamp;
 }

@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.core.database.entities;
+package org.onebillion.onecourse.core.database.entity;
 
 import androidx.room.Entity;
 import androidx.room.ForeignKey;

@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.core.database.entities;
+package org.onebillion.onecourse.core.database.entity;
 
 public enum ListTypeEntity {
     STUDY,
