@@ -578,7 +578,8 @@ public class OC_Doodle extends OC_SectionController {
             thumbnail(name).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            new PreferencesManager(activity).saveDoodle(thumbname, currentEvent(), name);
+            new PreferencesManager(activity).getPlayZoneMediaManager()
+                    .saveDoodle(thumbname, currentEvent(), name);
         } catch (Exception e) {
             e.printStackTrace();
         }

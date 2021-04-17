@@ -735,12 +735,13 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
             thumbnail(txt).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            new PreferencesManager(activity).saveTypeWrite(
-                    thumbname,
-                    currentTheme,
-                    (String) (themesData.get(currentTheme)).get("font"),
-                    txt
-            );
+            new PreferencesManager(activity).getPlayZoneMediaManager()
+                    .saveTypeWrite(
+                            thumbname,
+                            currentTheme,
+                            (String) (themesData.get(currentTheme)).get("font"),
+                            txt
+                    );
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -190,8 +190,12 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                 dst.compress(Bitmap.CompressFormat.JPEG, 90, out);
                 out.close();
 
-                new PreferencesManager(activity).saveVideo(
-                        thumbnalFileName, videoFileName, String.valueOf(videoOrientationFront));
+                new PreferencesManager(activity).getPlayZoneMediaManager()
+                        .saveVideo(
+                                thumbnalFileName,
+                                videoFileName,
+                                String.valueOf(videoOrientationFront)
+                        );
 
                 OBUtils.runOnOtherThread(this::animateRecordFinish);
             } catch (Exception e) {
