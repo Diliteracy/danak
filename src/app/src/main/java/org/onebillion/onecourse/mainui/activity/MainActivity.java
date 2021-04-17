@@ -50,6 +50,7 @@ import org.onebillion.onecourse.widget.OBGroup;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -282,8 +283,9 @@ public class MainActivity extends AppCompatActivity {
 //                    } else {
 //                        loadMainViewController();
 //                    }
-                    UnitManager manager = new UnitManager();
-                    manager.loadUnits(getFilesDir());
+                    List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
+                    UnitManager manager = new UnitManager(paths.get(0).exists() ? paths.get(0) : paths.get(1));
+                    manager.loadUnits();
                 };
 
                 // check assets and download missing assets
