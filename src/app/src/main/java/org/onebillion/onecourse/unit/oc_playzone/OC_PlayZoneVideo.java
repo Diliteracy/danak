@@ -6,31 +6,30 @@ import android.graphics.Matrix;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.media.MediaMetadataRetriever;
-import android.util.ArrayMap;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.onebillion.onecourse.core.media.OBCameraManager;
+import org.onebillion.onecourse.core.media.OBVideoRecorder;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBCameraManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.media.OBVideoRecorder;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.onecourse.widget.OBVideoPlayer;
 
 import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Created by michal on 13/04/2017.
@@ -191,13 +190,8 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                 dst.compress(Bitmap.CompressFormat.JPEG, 90, out);
                 out.close();
 
-                Map<String, String> map = new ArrayMap<>();
-                map.put("video", videoFileName);
-                map.put("mirrored", String.valueOf(videoOrientationFront));
-
-                // todo-rewrite
-//                fatController.savePlayZoneAsset(OC_PlayZoneAsset.ASSET_VIDEO, thumbnalFileName, map);
-
+                new PreferencesManager(activity).saveVideo(
+                        thumbnalFileName, videoFileName, String.valueOf(videoOrientationFront));
 
                 OBUtils.runOnOtherThread(this::animateRecordFinish);
             } catch (Exception e) {
