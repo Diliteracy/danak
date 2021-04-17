@@ -1178,7 +1178,7 @@ zme.OC_Wm1|wm1/demo=true/words=fc_n_توفان,fc_n_تُرشی,fc_n_تَبَر;f
 3zJ.OC_Wm1|wm1/demo=true/words=fc_n_دُلفین,fc_n_دام,fc_n_دودکِش;fc_n_دَروازه,fc_n_دانه,fc_n_دَعوا|oc-lettersandsounds,oc-literacy-gen
 vlx.OC_Wm1|wm1/demo=true/words=fc_n_رَنگین_کَمان,fc_n_رِژه,fc_n_رَدِپا;fc_n_رَخت,fc_n_روباه,fc_n_راه|oc-lettersandsounds,oc-literacy-gen
 Jzg.OC_Wm1|wm1/demo=true/words=fc_n_شَهر,fc_n_شاخ,fc_n_شِنا;fc_n_شِن,fc_n_شُلوغ,fc_n_شیشه|oc-lettersandsounds,oc-literacy-gen
-cel.OC_Wm1|wm1/demo=true/words=fc_n_جَدوَل,fc_n_جانِوَران,fc_n_جَعبه;fc_n_جیب,fc_n_جوجه,fc_n_جُمله;fc_جاده,fc_n_جَعبه,fc_n_جوجه|oc-lettersandsounds,oc-literacy-gen
+cel.OC_Wm1|wm1/demo=true/words=fc_n_جَدوَل,fc_n_جانِوَران,fc_n_جَعبه;fc_n_جیب,fc_n_جوجه,fc_n_جُمله;fc_n_جارو,fc_n_جَعبه,fc_n_جوجه|oc-lettersandsounds,oc-literacy-gen
 09u.OC_Wm1|wm1/demo=true/words=fc_n_نَجار,fc_n_نیمکَت,fc_n_نَعلبِکی;fc_n_نارگیل,fc_n_نانوا,fc_n_نِگین|oc-lettersandsounds,oc-literacy-gen
 6zm.OC_Wm1|wm1/demo=true/words=fc_n_مَگَس,fc_n_مُرَبا,fc_n_مَردُم;fc_n_مُروارید,fc_n_مَلَخ,fc_n_مَزرَعه;fc_n_موز,fc_n_مُرَبا,fc_n_میز|oc-lettersandsounds,oc-literacy-gen
 CKy.OC_Wm1|wm1/demo=true/words=fc_n_خَرگوش,fc_n_خَرچَنگ,fc_n_خیس;fc_n_خارپُشت,fc_n_خودکار,fc_n_خِرس;fc_n_خِرس,fc_n_خُروس,fc_n_خانه|oc-lettersandsounds,oc-literacy-gen
@@ -1528,7 +1528,7 @@ kfE.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_شِ�
 2fr.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_کِلید,fc_n_کِلید,fc_n_کُلاه;fc_n_کِتاب,fc_n_کِتاب,fc_n_کِلید;fc_n_کَلاغ,fc_n_کِتاب,fc_n_کِتاب;fc_n_سُکوت,fc_n_سوت,fc_n_سُکوت|oc-lettersandsounds,oc-literacy-gen
 jGq.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_زَن,fc_n_زَرد,fc_n_زَرد;fc_n_بوق,fc_n_بادبِزَن,fc_n_بوق;fc_n_کِشو,fc_n_کِشو,fc_n_کُلبه;fc_n_کاموا,fc_n_کِبریت,fc_n_کِبریت|oc-lettersandsounds,oc-literacy-gen
 ntD.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_شِکَم,fc_n_شِکَم,fc_n_گِران;fc_n_زانو,fc_n_زانو,fc_n_زَبان;fc_n_زیپ,fc_n_روز,fc_n_روز;fc_n_دوچَرخه,fc_n_دو,fc_n_دوچَرخه|oc-lettersandsounds,oc-literacy-gen
-8ks.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_سَبَد,fc_n_دَرد,fc_n_سَبَد;fc_n_اِیوان,fc_حیوان,fc_حیوان;fc_n_چِکه,fc_n_چِک_چِک,fc_n_چِکه;fc_n_تَمبر,fc_n_تَمبر,fc_n_تَبَر|oc-lettersandsounds,oc-literacy-gen
+8ks.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_سَبَد,fc_n_دَرد,fc_n_سَبَد;fc_n_اِیوان,fc_n_اِمضا,fc_n_اِمضا;fc_n_چِکه,fc_n_چِک_چِک,fc_n_چِکه;fc_n_تَمبر,fc_n_تَمبر,fc_n_تَبَر|oc-lettersandsounds,oc-literacy-gen
 Z0t.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_فیل,fc_n_فِلفِل,fc_n_فِلفِل;fc_n_فِکر,fc_n_فَریاد,fc_n_فِکر;fc_n_شِکَر,fc_n_شِنا,fc_n_شِکَر;fc_n_هَسته,fc_n_هَفت,fc_n_هَفت|oc-lettersandsounds,oc-literacy-gen
 g4Y.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_چوب,fc_n_چوب,fc_n_چاه;fc_n_چَسب,fc_n_چَشم,fc_n_چَشم;fc_n_چاق,fc_n_چاه,fc_n_چاق;fc_n_چانه,fc_n_چای,fc_n_چای;fc_n_چِکه,fc_n_چِکه,fc_let_n_چِشمه;fc_n_چَتر,fc_n_چَتر,fc_n_چَپ;fc_let_n_چِشمه,fc_n_چَکمه,fc_let_n_چِشمه|oc-lettersandsounds,oc-literacy-gen
 5Se.OC_Th2|th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_سِفید,fc_n_سیاه,fc_n_سیاه;fc_n_بیل,fc_n_شِنا,fc_n_شِنا;fc_n_شانه,fc_n_شِنا,fc_n_شانه;fc_n_کیف,fc_n_کَفش,fc_n_کَفش|oc-lettersandsounds,oc-literacy-gen
