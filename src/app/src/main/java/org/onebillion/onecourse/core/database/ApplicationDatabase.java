@@ -4,17 +4,22 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 import org.onebillion.onecourse.core.database.dao.*;
 import org.onebillion.onecourse.core.database.entity.*;
+import org.onebillion.onecourse.core.database.converter.EnumConverter;
 
 @Database(entities = {
         ListEntity.class,
-        ListTypeEntity.class,
+//        ListTypeEntity.class,
         UnitEntity.class,
         UnitListEntity.class,
         UserActivityEntity.class,
         UserEntity.class,
-        UserPenaltyEntity.class}, version = 1)
+        UserPenaltyEntity.class},
+        exportSchema = false,
+        version = 1)
+@TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";
     private static ApplicationDatabase instance;
