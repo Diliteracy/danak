@@ -4,6 +4,7 @@ import androidx.room.*;
 import org.onebillion.onecourse.mainui.model.Unit;
 
 @Dao
+public
 interface UnitDAO {
 
     @Insert
