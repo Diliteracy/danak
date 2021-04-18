@@ -1,9 +1,13 @@
 package org.onebillion.onecourse.core.manager.unit;
 
+import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.entity.ListEntity;
+import org.onebillion.onecourse.core.database.entity.ListTypeEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UnitListEntity;
 import org.onebillion.onecourse.core.database.mapper.UnitMapper;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
@@ -15,10 +19,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.Callable;
 
 public class UnitManager {
 
+    public static final String PLAY_ZONE_PREFIX = "playzone_fa";
+    public static final String LIBRARY_PREFIX = "library_fa";
+    public static final String STUDY_PREFIX = "community_fa";
     File masterList;
     ApplicationDatabase database;
 
@@ -29,56 +37,45 @@ public class UnitManager {
 
     public void loadUnits() {
         try {
-            loadCommunity();
-            loadLibrary();
-            loadPlayZone();
+            loadList(STUDY_PREFIX, ListTypeEntity.STUDY);
+            loadList(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
+            loadList(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private void loadPlayZone() throws IOException, XmlPullParserException {
-        File playZoneDirectory = new File(masterList, "playzone_fa");
-        ArrayList<OBXMLNode> playZoneUnitList = processNode(new File(playZoneDirectory, "units.xml"));
-        ArrayList<UnitEntity> units = new ArrayList<>();
-        for (OBXMLNode unit : playZoneUnitList) {
-            UnitEntity dto = new UnitMapper(unit).map();
-            units.add(dto);
-        }
-        doOnIOThread(() -> database.unitDAO().insertUnits(units));
-    }
 
-    private void loadLibrary() throws IOException, XmlPullParserException {
-        File libraryDirectory = new File(masterList, "library_fa");
-        ArrayList<OBXMLNode> libraryUnitList = processNode(new File(libraryDirectory, "units.xml"));
-        ArrayList<UnitEntity> units = new ArrayList<>();
-        for (OBXMLNode unit : libraryUnitList) {
-            units.add(new UnitMapper(unit).map());
-        }
-        doOnIOThread(() -> database.unitDAO().insertUnits(units));
-    }
+    private void loadList(String folderPrefix, ListTypeEntity type) throws IOException, XmlPullParserException {
+        File listDirectory = new File(masterList, folderPrefix + "/lists");
+        ArrayList<OBXMLNode> fileLists = extractFileListFromFile(listDirectory);
+        for (OBXMLNode fileList :fileLists) {
+            Maybe<Long> maybeListId = database.listDAO().insert(new ListEntity(listDirectory.getName(), fileList.attributes.get("token"), type));
+            for (OBXMLNode motherNode : fileLists) {
+                ArrayList<OBXMLNode> list = getUnitsFromNode(motherNode);
+                for (int j = 0; j < list.size(); j++) {
+                    OBXMLNode unit = list.get(j);
+                    Maybe<Long> maybeUnitId = database.unitDAO().insertUnit(new UnitMapper(unit).map());
+                    Maybe<Long> maybeUnitListId = database.unitListDAO().insert(new UnitListEntity(0,"",j));
+                }
 
-    private void loadCommunity() throws IOException, XmlPullParserException {
-        File communityDirectory = new File(masterList, "community_fa/lists");
-        ArrayList<ArrayList<OBXMLNode>> studyUnitLists = new ArrayList<>();
-        for (File file : communityDirectory.listFiles()) {
-            studyUnitLists.add(processNode(file));
-        }
-        for (ArrayList<OBXMLNode> list:studyUnitLists){
-            ArrayList<UnitEntity> units = new ArrayList<>();
-            for (OBXMLNode unit : list) {
-                units.add(new UnitMapper(unit).map());
             }
-            doOnIOThread(() -> database.unitDAO().insertUnits(units));
         }
     }
 
-    private ArrayList<OBXMLNode> processNode(File xmlFile) throws IOException, XmlPullParserException {
+    private ArrayList<OBXMLNode> extractFileListFromFile(File listDirectory) throws IOException, XmlPullParserException {
+        ArrayList<OBXMLNode> result = new ArrayList<>();
+        for (File file : Objects.requireNonNull(listDirectory.listFiles())) result.add(processNode(file));
+        return result;
+    }
+
+    private OBXMLNode processNode(File xmlFile) throws IOException, XmlPullParserException {
         InputStream targetStream = new FileInputStream(xmlFile);
         OBXMLManager obxmlManager = new OBXMLManager();
         List<OBXMLNode> nodes = obxmlManager.parseFile(targetStream);
-        return getUnitsFromNode(nodes.get(0));
+        return nodes.get(0);
     }
+
 
     private ArrayList<OBXMLNode> getUnitsFromNode(OBXMLNode mother) {
         ArrayList<OBXMLNode> units = new ArrayList<>();
@@ -87,11 +84,8 @@ public class UnitManager {
     }
 
 
-    private void doOnIOThread(Callable<List<Long>> callable){
-        Observable
-                .fromCallable(callable)
-                .subscribeOn(Schedulers.io())
-                .subscribe();
+    private <T> Observable<T> doOnIOThread(Callable<T> callable) {
+        return Observable.fromCallable(callable).subscribeOn(Schedulers.io());
     }
 
 }
