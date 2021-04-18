@@ -17,7 +17,6 @@ import androidx.room.PrimaryKey;
 })
 public class UnitListEntity {
     @PrimaryKey
-    @NonNull
     public long id;
     public long listId;
     public String unitId;

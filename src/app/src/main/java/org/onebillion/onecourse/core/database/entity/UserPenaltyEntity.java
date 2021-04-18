@@ -13,7 +13,6 @@ import androidx.room.PrimaryKey;
 })
 public class UserPenaltyEntity {
     @PrimaryKey
-    @NonNull
     public long id;
     public long userId;
     public boolean penalized;

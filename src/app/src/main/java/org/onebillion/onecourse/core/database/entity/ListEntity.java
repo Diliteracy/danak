@@ -7,8 +7,7 @@ import androidx.room.PrimaryKey;
 @Entity
 public class ListEntity {
     @PrimaryKey
-    @NonNull
-    public Long id;
+    public long id;
     public String name;
     public String token;
     public ListTypeEntity type;
