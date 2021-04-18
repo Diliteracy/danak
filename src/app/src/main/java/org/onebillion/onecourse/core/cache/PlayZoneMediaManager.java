@@ -14,10 +14,10 @@ import java.util.UUID;
 
 public class PlayZoneMediaManager {
     private final String SHARED_PREFERENCES_NAME = "playzone_media";
-    private final Activity activity;
+    private final SharedPreferences prefs;
 
     protected PlayZoneMediaManager(Activity activity) {
-        this.activity = activity;
+        this.prefs = activity.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     public void saveDoodle(String thumbnail, String theme, String doodle) {
@@ -51,9 +51,7 @@ public class PlayZoneMediaManager {
         savePlayZoneMedia(data);
     }
 
-    public HashMap<String, HashMap<String, String>> getAllPlayZoneMedia() {
-        SharedPreferences prefs = activity.getSharedPreferences(
-                SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+    public HashMap<String, HashMap<String, String>> getAllPlayZoneMedias() {
         HashMap<String, String> prefsData = (HashMap<String, String>) prefs.getAll();
         HashMap<String, HashMap<String, String>> allMedia = new HashMap<>();
 
@@ -67,8 +65,6 @@ public class PlayZoneMediaManager {
     private void savePlayZoneMedia(HashMap<String, String> data) {
         String json = new Gson().toJson(data);
 
-        SharedPreferences prefs = activity.getSharedPreferences(
-                SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(UUID.randomUUID().toString(), json).apply();
     }
 }
