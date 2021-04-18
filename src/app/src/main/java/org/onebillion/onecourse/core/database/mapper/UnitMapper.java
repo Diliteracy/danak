@@ -12,12 +12,12 @@ public class UnitMapper {
 
     public UnitEntity map() {
         UnitEntity result = new UnitEntity();
+        result.id = unit.attributes.get("id").subSequence(0,2).toString();
         result.showBack = unit.attributes.get("showBack");
         result.icon = unit.attributes.get("icon");
         result.awardStar = unit.attributes.get("awardStar");
         result.duration = unit.attributes.get("targetDuration");
         result.passThreshold = unit.attributes.get("passThreshold");
-        result.id = unit.attributes.get("id");
         result.params = unit.attributes.get("params");
         result.lang = unit.attributes.get("lang");
         result.config = unit.attributes.get("config");

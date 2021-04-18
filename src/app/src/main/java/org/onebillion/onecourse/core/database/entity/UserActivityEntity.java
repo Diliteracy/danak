@@ -17,7 +17,6 @@ import androidx.room.PrimaryKey;
 })
 public class UserActivityEntity {
     @PrimaryKey
-    @NonNull
     public long id;
     public long userId;
     public long unitListId;

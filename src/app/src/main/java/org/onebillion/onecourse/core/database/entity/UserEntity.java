@@ -7,7 +7,6 @@ import androidx.room.PrimaryKey;
 @Entity
 public class UserEntity {
     @PrimaryKey
-    @NonNull
     public long id;
     public String firstName;
     public String lastName;

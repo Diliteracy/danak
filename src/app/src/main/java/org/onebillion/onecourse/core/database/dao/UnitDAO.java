@@ -1,24 +1,34 @@
 package org.onebillion.onecourse.core.database.dao;
 
-import androidx.room.*;
-import org.onebillion.onecourse.mainui.model.Unit;
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.Query;
+import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Maybe;
+import org.onebillion.onecourse.core.database.entity.UnitEntity;
+
+import java.util.List;
 
 @Dao
-public
-interface UnitDAO {
-
+public interface UnitDAO {
     @Insert
-    void insertUnit(Unit unit);
-
-    @Delete
-    void deleteUnit(Unit unit);
+    List<Long> insertUnits(List<UnitEntity> user);
 
     @Query("SELECT * FROM UnitEntity")
-    void getAllUnits();
+    List<UnitEntity> getAll();
 
-    @Update
-    void updateUnit();
-
-    @Query("SELECT * FROM UnitEntity")
-    void getUnit();
+//    @Insert
+//    void insertUnit(Unit unit);
+//
+//    @Delete
+//    void deleteUnit(Unit unit);
+//
+//    @Query("SELECT * FROM UnitEntity")
+//    void getAllUnits();
+//
+//    @Update
+//    void updateUnit();
+//
+//    @Query("SELECT * FROM UnitEntity")
+//    void getUnit();
 }
