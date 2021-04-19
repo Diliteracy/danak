@@ -174,7 +174,7 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     }
 
     private void animateNightSky() {
-        for (int i = 0; i < 3; i++)
+        while (true)
             animateNightStarsTwinkle();
     }
 
