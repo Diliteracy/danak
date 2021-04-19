@@ -4,8 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-import javax.annotation.Nonnull;
-
 @Entity
 public class UnitEntity {
     @PrimaryKey

@@ -1,7 +1,9 @@
 package org.onebillion.onecourse.core.manager.unit;
 
+import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
@@ -49,18 +51,34 @@ public class UnitManager {
     private void loadList(String folderPrefix, ListTypeEntity type) throws IOException, XmlPullParserException {
         File listDirectory = new File(masterList, folderPrefix + "/lists");
         ArrayList<OBXMLNode> fileLists = extractFileListFromFile(listDirectory);
-        for (OBXMLNode fileList :fileLists) {
-            Maybe<Long> maybeListId = database.listDAO().insert(new ListEntity(listDirectory.getName(), fileList.attributes.get("token"), type));
+        for (OBXMLNode fileList : fileLists) {
+            ListEntity listEntity = new ListEntity(listDirectory.getName(), fileList.attributes.get("token"), type);
+            List<UnitEntity> maybeUnitIds = new ArrayList<>();
             for (OBXMLNode motherNode : fileLists) {
                 ArrayList<OBXMLNode> list = getUnitsFromNode(motherNode);
                 for (int j = 0; j < list.size(); j++) {
                     OBXMLNode unit = list.get(j);
-                    Maybe<Long> maybeUnitId = database.unitDAO().insertUnit(new UnitMapper(unit).map());
-                    Maybe<Long> maybeUnitListId = database.unitListDAO().insert(new UnitListEntity(0,"",j));
+                    maybeUnitIds.add(new UnitMapper(unit).map());
                 }
+            }
+            addStuffToDB(listEntity, maybeUnitIds);
+        }
+    }
+
+    private void addStuffToDB(ListEntity maybeListId, List<UnitEntity> maybeUnitIds) {
+        doOnIOThread(() ->
+                database.listDAO().insert(maybeListId)
+        ).doAfterSuccess(listId -> {
+            for (int i = 0, maybeUnitIdsSize = maybeUnitIds.size(); i < maybeUnitIdsSize; i++) {
+                UnitEntity unit = maybeUnitIds.get(i);
+                final int step = i;
+                doOnIOThread((Callable<Void>) () -> {
+                    database.unitDAO().insertUnit(unit);
+                    return null;
+                }).doAfterSuccess(unitId -> database.unitListDAO().insert(new UnitListEntity(listId, unit.id, step)));
 
             }
-        }
+        });
     }
 
     private ArrayList<OBXMLNode> extractFileListFromFile(File listDirectory) throws IOException, XmlPullParserException {
@@ -84,8 +102,8 @@ public class UnitManager {
     }
 
 
-    private <T> Observable<T> doOnIOThread(Callable<T> callable) {
-        return Observable.fromCallable(callable).subscribeOn(Schedulers.io());
+    private <T> Single<T> doOnIOThread(Callable<T> callable) {
+        return Single.fromCallable(callable).subscribeOn(Schedulers.io());
     }
 
 }

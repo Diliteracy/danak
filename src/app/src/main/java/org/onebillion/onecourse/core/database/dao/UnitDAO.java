@@ -4,19 +4,18 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
-import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.core.Maybe;
+import io.reactivex.rxjava3.core.Single;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
 
 import java.util.List;
 
 @Dao
 public interface UnitDAO {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    List<Long> insertUnits(List<UnitEntity> units);
+//    @Insert(onConflict = OnConflictStrategy.REPLACE)
+//    List<Long> insertUnits(List<UnitEntity> units);
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    Maybe<Long> insertUnit(UnitEntity unit);
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    void insertUnit(UnitEntity unit);
 
     @Query("SELECT * FROM UnitEntity")
     List<UnitEntity> getAll();
