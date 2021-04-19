@@ -8,10 +8,10 @@ public interface ISplashScreenMenu extends IMenu {
     void setOnClickListener(OnClickEvent action);
 
     /**
-     * یک رفرنس از آبجکت ریموس منو به AppController برمیگرداند
+     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
      * @return
      */
-    Remus getRemus();
+    SecretDialog getSecretDialog();
 
     interface OnClickEvent {
         void onClick();

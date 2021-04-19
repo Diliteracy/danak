@@ -4,16 +4,23 @@ import android.graphics.Color;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
+import org.onebillion.onecourse.BuildConfig;
+import org.onebillion.onecourse.core.date.DayHelper;
+import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
 import org.onebillion.onecourse.mainui.menu.IDisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
+import org.onebillion.onecourse.mainui.menu.IListMenu;
 import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.IStudyMenu;
 import org.onebillion.onecourse.mainui.menu.LibraryMenu;
+import org.onebillion.onecourse.mainui.menu.ListMenu;
 import org.onebillion.onecourse.mainui.menu.LowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
@@ -21,17 +28,20 @@ import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
 
@@ -53,6 +63,7 @@ public class AppController {
     private ILowBatteryMenu lowBatteryMenu;
     private IPlayZoneMenu playZoneMenu;
     private ILibraryMenu libraryMenu;
+    private IListMenu listMenu;
     private OBSectionController currentSection;
 
     // Just for test
@@ -62,9 +73,9 @@ public class AppController {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
 
-        OBSystemsManager.sharedManager.setCurrentDay("1");
-        OBSystemsManager.sharedManager.setCurrentWeek("1");
-        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
+//        OBSystemsManager.sharedManager.setCurrentDay("1");
+//        OBSystemsManager.sharedManager.setCurrentWeek("1");
+//        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
     }
 
     /**
@@ -78,8 +89,29 @@ public class AppController {
 
         // show splash screen if battery is ok
         if (!onBatteryStatusReceived()) {
-            // create splash screen
-            new SplashScreenMenu().open();
+            if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
+                Observable
+                        .interval(0, 1, TimeUnit.MINUTES)
+                        .subscribeOn(Schedulers.newThread())
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .doOnNext((ignored) -> {
+                            if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                    && !(currentSection instanceof IDisallowHourMenu)) {
+                                MainViewController().cleanUpAll();
+                                new DisallowHourMenu().open();
+                            } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                    && currentSection instanceof IDisallowHourMenu) {
+                                MainViewController().cleanUpAll();
+                                new SplashScreenMenu().open();
+                            }
+                        })
+                        .subscribe();
+                if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
+                    new SplashScreenMenu().open();
+                }
+            } else {
+                new SplashScreenMenu().open();
+            }
         }
     }
 
@@ -89,15 +121,17 @@ public class AppController {
      * @param section منو یا یونیتی که اجرا شده است
      */
     public void onSectionStarted(OBSectionController section) {
+        currentSection = section;
+
         if (section instanceof IStudyMenu) {
             studyMenu = (IStudyMenu) section;
             studyMenu.setOnBigIconClickListener(this::studyMenuOnBigIconClick);
-            studyMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            studyMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onStudyMenuOpened();
         } else if (section instanceof ISplashScreenMenu) {
             splashScreenMenu = (ISplashScreenMenu) section;
             splashScreenMenu.setOnClickListener(this::onSplashScreenClick);
-            splashScreenMenu.getRemus().setOnRemusEnterListener(this::onRemusEnter);
+            splashScreenMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onSplashScreenMenuOpened();
         } else if (section instanceof IGridMenu) {
             gridMenu = (IGridMenu) section;
@@ -105,6 +139,7 @@ public class AppController {
             gridMenu.setPlayZoneBoxClickListener(this::gridMenuOnPlayZoneBoxClick);
             gridMenu.setOnNextGridButtonClickListener(this::gridMenuOnNextButtonClicked);
             gridMenu.setOnPreviousGridButtonClickListener(this::gridMenuOnPrevButtonClicked);
+            gridMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onGridMenuOpened();
         } else if (section instanceof IPlayZoneMenu) {
             playZoneMenu = (IPlayZoneMenu) section;
@@ -116,6 +151,10 @@ public class AppController {
             libraryMenu = (ILibraryMenu) section;
             libraryMenu.setOnBookIconClickEventListener(this::libraryOnBookIconClick);
             onLibraryMenuOpened();
+        } else if (section instanceof IListMenu) {
+            listMenu = (IListMenu) section;
+            listMenu.setOnButtonClickListener(this::listOnButtonClick);
+            onListMenuOpened();
         } else if (section instanceof IDisallowHourMenu) {
             disallowHourMenu = (IDisallowHourMenu) section;
             onDisallowHourMenuOpened();
@@ -132,37 +171,20 @@ public class AppController {
     public void onSectionExited(OBSectionController section) {
         if (studyMenu != null && studyMenu.equals(section)) {
             onStudyMenuClosed(true);
-            studyMenu = null;
         } else if (splashScreenMenu != null && splashScreenMenu.equals(section)) {
             onSplashScreenMenuClosed(true);
-            splashScreenMenu = null;
         } else if (gridMenu != null && gridMenu.equals(section)) {
             onGridMenuClosed(true);
-            gridMenu = null;
         } else if (playZoneMenu != null && playZoneMenu.equals(section)) {
             onPlayZoneMenuClosed(true);
-            playZoneMenu = null;
         } else if (libraryMenu != null && libraryMenu.equals(section)) {
             onLibraryMenuClosed(true);
-            libraryMenu = null;
+        } else if (listMenu != null && listMenu.equals(section)) {
+            onListMenuClosed(true);
         } else if (disallowHourMenu != null && disallowHourMenu.equals(section)) {
             onDisallowHourMenuClosed(true);
-            disallowHourMenu = null;
         } else if (lowBatteryMenu != null && lowBatteryMenu.equals(section)) {
             onLowBatteryMenuClosed(true);
-            lowBatteryMenu = null;
-        } else if (currentSection != null) {
-            if (currentSection.equals(section)) {
-                currentSection = null;
-            } else {
-                try {
-                    throw new Exception(String.format("given section: %s is not equal to currentSection: %s",
-                            section.getClass().getName(),
-                            currentSection.getClass().getName()));
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
         }
     }
 
@@ -228,6 +250,8 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onSplashScreenMenuClosed(boolean sectionExited) {
+        splashScreenMenu = null;
+
         if (!sectionExited) {
             new StudyMenu().open();
         }
@@ -247,7 +271,7 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onLowBatteryMenuClosed(boolean sectionExited) {
-
+        lowBatteryMenu = null;
     }
 
     ////////////////////// DISALLOW HOUR MENU //////////////////////
@@ -264,7 +288,7 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onDisallowHourMenuClosed(boolean sectionExited) {
-
+        disallowHourMenu = null;
     }
 
 
@@ -305,6 +329,8 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onStudyMenuClosed(boolean sectionExited) {
+        studyMenu = null;
+
         if (!sectionExited) {
             new GridMenu().open();
         }
@@ -386,7 +412,7 @@ public class AppController {
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onGridMenuClosed(boolean sectionExited) {
-
+        gridMenu = null;
     }
 
     ////////////////////// PLAYZONE ///////////////////////////
@@ -444,7 +470,9 @@ public class AppController {
      * زمانی که PlayZoneMenu بسته میشود این متد کال میشود
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
-    private void onPlayZoneMenuClosed(boolean sectionExited) {}
+    private void onPlayZoneMenuClosed(boolean sectionExited) {
+        playZoneMenu = null;
+    }
 
     ////////////////////// LIBRARY ////////////////////////////
 
@@ -463,20 +491,61 @@ public class AppController {
      * زمانی که LibraryMenu بسته میشود این متد کال میشود
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
-    private void onLibraryMenuClosed(boolean sectionExited) {}
+    private void onLibraryMenuClosed(boolean sectionExited) {
+        libraryMenu = null;
+    }
 
-    ////////////////////// REMUS //////////////////////////////
+    ////////////////////// List ////////////////////////////
+
+    /**
+     * زمانی که ListMenu باز میشود این متد کال میشود
+     */
+    private void onListMenuOpened() {
+//        listMenu.createGroup("danak4", "داناک ۴");
+//        listMenu.createGroup("danak3", "داناک ۳");
+        listMenu.createGroup("danak2", "داناک ۲");
+        listMenu.createGroup("danak1", "داناک ۱");
+        listMenu.createButton("danak1", IListMenu.Command.START);
+        listMenu.createButton("danak2", IListMenu.Command.START_OVER);
+        listMenu.createButton("danak2", IListMenu.Command.CONTINUE);
+//        listMenu.createButton("danak3", IListMenu.Command.START);
+//        listMenu.createButton("danak4", IListMenu.Command.START);
+        listMenu.refreshGroups();
+    }
+
+    private void listOnButtonClick(String groupId, IListMenu.Command command) {
+        listMenu.close(() -> onListMenuClosed(false));
+    }
+
+     /**
+     * زمانی که ListMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onListMenuClosed(boolean sectionExited) {
+        listMenu = null;
+
+        if (!sectionExited) {
+            new SplashScreenMenu().open();
+        }
+    }
+
+    ////////////////////// SECRET DIALOG //////////////////////////////
 
     private boolean gridOpenedByRemus;
 
     /**
-     * زمانی که کاربر پسوردی را در remus وارد میکند این متد کال میشود
+     * زمانی که کاربر پسوردی را در secret dialog وارد میکند این متد کال میشود
      * @param password پسوردی که کاربر وارد کرده است
      */
-    private void onRemusEnter(String password) {
-        if (password.equals("remus")) {
-            gridOpenedByRemus = true;
-            new GridMenu().open();
+    private void onPasswordEnter(String password) {
+        switch (password) {
+            case "remus":
+                gridOpenedByRemus = true;
+                new GridMenu().open();
+                break;
+            case "sumer":
+                new ListMenu().open();
+                break;
         }
     }
 

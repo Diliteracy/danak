@@ -5,10 +5,10 @@ import java.util.List;
 public interface IStudyMenu extends IMenu {
 
     /**
-     * یک رفرنس از آبجکت ریموس منو به AppController برمیگرداند
+     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
      * @return
      */
-    Remus getRemus();
+    SecretDialog getSecretDialog();
 
     /**
      * ابتدا starbar قبلی را حذف و سپس
