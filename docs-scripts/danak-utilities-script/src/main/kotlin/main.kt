@@ -8,11 +8,10 @@ fun main(args: Array<String>) {
         command.listCommands(
             "Main Menu", listOf(
                 "Quit",
-                "x",
-                "y"
+                "UnitsXmlLineMaker",
+                "UnitsXmlMaker"
             )
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
     }
-
 }
