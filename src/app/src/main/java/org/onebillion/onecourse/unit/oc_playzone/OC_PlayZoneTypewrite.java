@@ -10,6 +10,7 @@ import android.text.DynamicLayout;
 import android.text.SpannableStringBuilder;
 import android.view.View;
 
+import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
@@ -723,11 +724,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
     }
 
     public void saveCurrentText() {
-        Map<String, String> params = new HashMap<>();
-        params.put("theme", currentTheme);
-        params.put("font", (String) (themesData.get(currentTheme)).get("font"));
         String txt = textBox.textBuffer().toString();
-        params.put("text", txt);
 
         List<String> names = mediasNamesForNewFile(MEDIA_TEXT);
         String thumbname = names.get(0);
@@ -738,8 +735,13 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
             thumbnail(txt).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            // todo-rewrite
-//            fatController.savePlayZoneAsset(ASSET_TEXT, thumbname, params);
+            new PreferencesManager(activity).getPlayZoneMediaManager()
+                    .saveTypeWrite(
+                            thumbname,
+                            currentTheme,
+                            (String) (themesData.get(currentTheme)).get("font"),
+                            txt
+                    );
         } catch (Exception e) {
             e.printStackTrace();
         }
