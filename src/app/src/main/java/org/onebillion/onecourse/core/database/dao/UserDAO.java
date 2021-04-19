@@ -1,18 +1,15 @@
 package org.onebillion.onecourse.core.database.dao;
 
-import androidx.room.*;
+import androidx.room.Dao;
+import androidx.room.Insert;
+
+import org.onebillion.onecourse.core.database.entity.UserEntity;
+
+import io.reactivex.rxjava3.core.Maybe;
 
 @Dao
 public
 interface UserDAO {
-//    @Insert
-//    void createUser();
-//    @Delete
-//    void deleteUser();
-//    @Update
-//    void updateUser();
-//    @Query("")
-//    void getUser();
-//    @Query("")
-//    void getAllUser();
+    @Insert
+    Maybe<Long> createUser(UserEntity user);
 }
