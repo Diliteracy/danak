@@ -15,10 +15,18 @@ import android.graphics.RectF;
 import android.os.AsyncTask;
 import android.os.Handler;
 import android.os.SystemClock;
-import android.util.ArrayMap;
 import android.view.View;
 
 import org.onebillion.onecourse.R;
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.opengl.OBRenderer;
+import org.onebillion.onecourse.opengl.PixelShaderProgram;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGradientLayer;
 import org.onebillion.onecourse.widget.OBGroup;
@@ -28,14 +36,6 @@ import org.onebillion.onecourse.widget.OBPresenter;
 import org.onebillion.onecourse.widget.OBRadialGradientLayer;
 import org.onebillion.onecourse.widget.OBRadialGradientPath;
 import org.onebillion.onecourse.widget.OBShaderControl;
-import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.opengl.PixelShaderProgram;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 
 import java.io.FileOutputStream;
 import java.util.ArrayList;
@@ -577,12 +577,9 @@ public class OC_Doodle extends OC_SectionController {
             out = new FileOutputStream(thumbpath);
             thumbnail(name).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
-            Map<String, String> map = new ArrayMap<>();
-            map.put("theme", currentEvent());
-            map.put("doodle", name);
 
-            // todo-rewrite
-//            fc.savePlayZoneAsset(OC_PlayZoneAsset.ASSET_DOODLE, thumbname, map);
+            new PreferencesManager(activity).getPlayZoneMediaManager()
+                    .saveDoodle(thumbname, currentEvent(), name);
         } catch (Exception e) {
             e.printStackTrace();
         }
