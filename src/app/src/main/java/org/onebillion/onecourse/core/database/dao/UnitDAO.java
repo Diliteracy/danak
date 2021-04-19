@@ -17,8 +17,6 @@ public interface UnitDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertUnit(UnitEntity unit);
 
-    @Query("SELECT * FROM UnitEntity")
-    List<UnitEntity> getAll();
 
 //    @Insert
 //    void insertUnit(Unit unit);
