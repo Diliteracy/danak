@@ -11,5 +11,5 @@ import io.reactivex.rxjava3.core.Maybe;
 public
 interface UserDAO {
     @Insert
-    Maybe<Long> createUser(UserEntity user);
+    Long createUser(UserEntity user);
 }
