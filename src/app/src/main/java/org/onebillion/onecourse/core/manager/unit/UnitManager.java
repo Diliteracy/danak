@@ -51,34 +51,35 @@ public class UnitManager {
     private void loadList(String folderPrefix, ListTypeEntity type) throws IOException, XmlPullParserException {
         File listDirectory = new File(masterList, folderPrefix + "/lists");
         ArrayList<OBXMLNode> fileLists = extractFileListFromFile(listDirectory);
-        for (OBXMLNode fileList : fileLists) {
-            ListEntity listEntity = new ListEntity(listDirectory.getName(), fileList.attributes.get("token"), type);
-            List<UnitEntity> maybeUnitIds = new ArrayList<>();
+        for (int i = 0, fileListsSize = fileLists.size(); i < fileListsSize; i++) {
+            OBXMLNode fileList = fileLists.get(i);
             for (OBXMLNode motherNode : fileLists) {
+                ListEntity listEntity = new ListEntity(listDirectory.listFiles()[i].getName(), fileList.attributes.get("token"), type);
+                List<UnitEntity> maybeUnitIds = new ArrayList<>();
                 ArrayList<OBXMLNode> list = getUnitsFromNode(motherNode);
                 for (int j = 0; j < list.size(); j++) {
                     OBXMLNode unit = list.get(j);
                     maybeUnitIds.add(new UnitMapper(unit).map());
                 }
+                addStuffToDB(listEntity, maybeUnitIds);
             }
-            addStuffToDB(listEntity, maybeUnitIds);
         }
     }
 
     private void addStuffToDB(ListEntity maybeListId, List<UnitEntity> maybeUnitIds) {
         doOnIOThread(() ->
                 database.listDAO().insert(maybeListId)
-        ).doAfterSuccess(listId -> {
+        ).subscribe(listId -> {
             for (int i = 0, maybeUnitIdsSize = maybeUnitIds.size(); i < maybeUnitIdsSize; i++) {
                 UnitEntity unit = maybeUnitIds.get(i);
                 final int step = i;
                 doOnIOThread((Callable<Void>) () -> {
                     database.unitDAO().insertUnit(unit);
                     return null;
-                }).doAfterSuccess(unitId -> database.unitListDAO().insert(new UnitListEntity(listId, unit.id, step)));
+                }).subscribe(unitId -> database.unitListDAO().insert(new UnitListEntity(listId, unit.id, step)),Throwable::printStackTrace);
 
             }
-        });
+        },Throwable::printStackTrace);
     }
 
     private ArrayList<OBXMLNode> extractFileListFromFile(File listDirectory) throws IOException, XmlPullParserException {
