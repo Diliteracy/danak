@@ -41,7 +41,7 @@ import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
-import org.onebillion.onecourse.core.download.IAssetManager;
+import org.onebillion.onecourse.core.manager.download.IAssetManager;
 
 import java.io.BufferedReader;
 import java.io.File;

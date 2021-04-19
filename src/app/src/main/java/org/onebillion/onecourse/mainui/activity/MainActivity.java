@@ -32,9 +32,11 @@ import androidx.core.os.HandlerCompat;
 import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.download.AssetManager;
-import org.onebillion.onecourse.core.download.IAssetManager;
-import org.onebillion.onecourse.core.download.ui.ChooseListDialog;
+import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.manager.download.AssetManager;
+import org.onebillion.onecourse.core.manager.download.IAssetManager;
+import org.onebillion.onecourse.core.manager.download.ui.ChooseListDialog;
+import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.media.OBAudioManager;
 import org.onebillion.onecourse.core.media.OBImageManager;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
@@ -49,6 +51,7 @@ import org.onebillion.onecourse.widget.OBGroup;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -263,24 +266,27 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
-                    if (sharedPreferences.getBoolean("newItemsDownloaded", false)) {
-                        // mohammad: show choose list dialog
-                        ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
-                        chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
-
-                        boolean isAppUpdated =
-                                sharedPreferences.getBoolean("isAppUpdated", false);
-
-                        if (isAppUpdated) {
-                            chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
-                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
-                        } else {
-                            chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
-                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
-                        }
-                    } else {
-                        loadMainViewController();
-                    }
+//                    if (sharedPreferences.getBoolean("newItemsDownloaded", false)) {
+//                        // mohammad: show choose list dialog
+//                        ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
+//                        chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
+//
+//                        boolean isAppUpdated =
+//                                sharedPreferences.getBoolean("isAppUpdated", false);
+//
+//                        if (isAppUpdated) {
+//                            chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
+//                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+//                        } else {
+//                            chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
+//                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
+//                        }
+//                    } else {
+//                        loadMainViewController();
+//                    }
+                    List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
+                    UnitManager manager = new UnitManager(ApplicationDatabase.getInstance(this),paths.get(0).exists() ? paths.get(0) : paths.get(1));
+                    manager.loadUnits();
                 };
 
                 // check assets and download missing assets
@@ -290,6 +296,8 @@ public class MainActivity extends AppCompatActivity {
 
             });
         });
+
+
     }
 
     // TODO: clean up
