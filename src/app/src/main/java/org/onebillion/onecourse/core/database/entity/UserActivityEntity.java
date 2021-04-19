@@ -1,6 +1,5 @@
 package org.onebillion.onecourse.core.database.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.PrimaryKey;
@@ -16,9 +15,15 @@ import androidx.room.PrimaryKey;
                 onDelete = ForeignKey.CASCADE)
 })
 public class UserActivityEntity {
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     public long id;
     public long userId;
     public long unitListId;
     public long timeStamp;
+
+    public UserActivityEntity(long userId, long unitListId, long timeStamp) {
+        this.userId = userId;
+        this.unitListId = unitListId;
+        this.timeStamp = timeStamp;
+    }
 }
