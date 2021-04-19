@@ -39,4 +39,10 @@ public class DayHelper {
             day = 7;
         return day;
     }
+
+    public static boolean isCurrentTimeBetweenDisallowHours(int startDisallowHour,
+                                                            int endDisallowHour) {
+        int currentTime = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        return currentTime >= startDisallowHour || currentTime < endDisallowHour;
+    }
 }
