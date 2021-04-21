@@ -1,8 +1,5 @@
 package org.onebillion.onecourse.core.manager.unit;
 
-import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.core.Maybe;
-import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
@@ -53,33 +50,49 @@ public class UnitManager {
         ArrayList<OBXMLNode> fileLists = extractFileListFromFile(listDirectory);
         for (int i = 0, fileListsSize = fileLists.size(); i < fileListsSize; i++) {
             OBXMLNode fileList = fileLists.get(i);
+            ListEntity listEntity = new ListEntity(listDirectory.listFiles()[i].getName(), fileList.attributes.get("token"), type);
+            long listId = doOnIOThread(() -> database.listDAO().insert(listEntity)).blockingGet();
             for (OBXMLNode motherNode : fileLists) {
-                ListEntity listEntity = new ListEntity(listDirectory.listFiles()[i].getName(), fileList.attributes.get("token"), type);
                 List<UnitEntity> maybeUnitIds = new ArrayList<>();
                 ArrayList<OBXMLNode> list = getUnitsFromNode(motherNode);
                 for (int j = 0; j < list.size(); j++) {
                     OBXMLNode unit = list.get(j);
                     maybeUnitIds.add(new UnitMapper(unit).map());
                 }
-                addStuffToDB(listEntity, maybeUnitIds);
+                addStuffToDB(listId, maybeUnitIds);
             }
         }
     }
 
-    private void addStuffToDB(ListEntity maybeListId, List<UnitEntity> maybeUnitIds) {
-        doOnIOThread(() ->
-                database.listDAO().insert(maybeListId)
-        ).subscribe(listId -> {
-            for (int i = 0, maybeUnitIdsSize = maybeUnitIds.size(); i < maybeUnitIdsSize; i++) {
-                UnitEntity unit = maybeUnitIds.get(i);
-                final int step = i;
-                doOnIOThread((Callable<Void>) () -> {
-                    database.unitDAO().insertUnit(unit);
-                    return null;
-                }).subscribe(unitId -> database.unitListDAO().insert(new UnitListEntity(listId, unit.id, step)),Throwable::printStackTrace);
+    private void addStuffToDB(Long listId, List<UnitEntity> unitEntities) {
+        List<Long> unitIds = doOnIOThread(() -> database.unitDAO().insertUnits(unitEntities)).blockingGet();
+        List<UnitListEntity> unitListEntities = new ArrayList<>();
+        unitIds = fixDuplication(unitEntities, unitIds);
+        for (int i = 0, unitIdsSize = unitIds.size(); i < unitIdsSize; i++) {
+            Long unitId = unitIds.get(i);
+            unitListEntities.add(new UnitListEntity(listId, unitId, i+1));
+        }
+        doOnIOThread(() -> database.unitListDAO().insertUnitLists(unitListEntities)).blockingGet();
+    }
 
+    private List<Long> fixDuplication(List<UnitEntity> unitEntities, List<Long> unitIds) {
+        for (int i = 0, unitIdsSize = unitIds.size(); i < unitIdsSize; i++) {
+            Long unitId = unitIds.get(i);
+            if (unitId == -1) unitIds.set(i, findFirstUnitOccurrence(unitEntities, i));
+        }
+        return unitIds;
+    }
+
+    private Long findFirstUnitOccurrence(List<UnitEntity> unitEntities, int index) {
+        String caption = unitEntities.get(index).caption;
+        int occurrenceId = 0;
+        for (int i = index - 1; i >= 0; i--) {
+            UnitEntity unit = unitEntities.get(i);
+            if (Objects.equals(caption, unit.caption)) {
+                occurrenceId = i;
             }
-        },Throwable::printStackTrace);
+        }
+        return (long) occurrenceId;
     }
 
     private ArrayList<OBXMLNode> extractFileListFromFile(File listDirectory) throws IOException, XmlPullParserException {

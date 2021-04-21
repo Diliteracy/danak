@@ -6,7 +6,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(foreignKeys = {
+@Entity/*(foreignKeys = {
         @ForeignKey(entity = ListEntity.class,
                 parentColumns = "id",
                 childColumns = "listId",
@@ -15,15 +15,16 @@ import androidx.room.PrimaryKey;
                 parentColumns = "id",
                 childColumns = "unitId",
                 onDelete = ForeignKey.CASCADE)
-})
+})*/
 public class UnitListEntity {
     @PrimaryKey(autoGenerate = true)
+    @NonNull
     public long id;
     public long listId;
-    public String unitId;
+    public long unitId;
     public long step;
 
-    public UnitListEntity(long listId, String unitId,long step) {
+    public UnitListEntity(long listId, long unitId,long step) {
         this.listId = listId;
         this.unitId = unitId;
         this.step = step;

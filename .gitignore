@@ -65,3 +65,6 @@ fastlane/readme.md
 
 /docs-scripts/word-copier/.idea/
 
+/docs-scripts/danak-utilities-script/.idea/
+/docs-scripts/kotlin-word-utilities/.idea/
+/docs-scripts/kotlin-word-utilities/lib/

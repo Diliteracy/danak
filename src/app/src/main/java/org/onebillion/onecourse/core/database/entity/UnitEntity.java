@@ -2,13 +2,16 @@ package org.onebillion.onecourse.core.database.entity;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity
+@Entity(indices = {@Index(value = {"caption"},
+        unique = true)})
 public class UnitEntity {
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @NonNull
-    public String id;
+    public long id;
+    public String caption;
     public String target;
     public String config;
     public String params;
