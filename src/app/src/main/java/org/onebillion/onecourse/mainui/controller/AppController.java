@@ -10,6 +10,7 @@ import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UserEntity;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
@@ -33,7 +34,6 @@ import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
-import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
 import java.io.PrintWriter;
@@ -41,10 +41,10 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
@@ -68,6 +68,7 @@ public class AppController {
     private final float lowBatteryLevel;
     private final int sessionUnitCount = 15;
     private final List<Integer> starColors = new ArrayList<>();
+    private final List<Integer> rectColors = new ArrayList<>();
     private final UnitManager unitManager;
     private final PreferencesManager preferencesManager;
 
@@ -108,24 +109,37 @@ public class AppController {
             starColors.add(OBUtils.colorFromRGBString(s));
         }
 
+        // convert rect colors
+        for (String s : KCIS_ConfigManager.getInstance().getRectColors()) {
+            rectColors.add(OBUtils.colorFromRGBString(s));
+        }
+
         // choose units
-        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        if (currentUserId == -1) {
+            // TODO: user menu?
+            currentUserId = unitManager.createUser(new UserEntity("danak", "user"));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
+        }
+        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                .getCurrentStudyUnitIndexOfList(listId);
+                .getCurrentStudyUnitIndex(currentUserId, listId);
         int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
-        if (preferencesManager.getUnitExtraDataManager().getActiveStudyList() == -1) {
+        if (preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId) == -1) {
             new ListMenu().open();
-            return;
         }
         if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
-                .getLastWorkDayOfList(listId)) {
+                .getLastWorkDay(currentUserId, listId)) {
             currentUnits = unitManager.getStudyUnits(listId,
                     lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+
+            gridOpenedByRemus = true;
+            new GridMenu().open();
         } else {
             currentUnits = unitManager.getStudyUnits(listId,
                     lastCompletedUnitStep + 1, sessionUnitCount);
             preferencesManager.getUnitExtraDataManager()
-                    .setCurrentStudyUnitIndexForList(listId, 1);
+                    .setCurrentStudyUnitIndex(currentUserId, listId, 1);
         }
 
         // show proper menu
@@ -146,7 +160,9 @@ public class AppController {
                         }
                     })
                     .subscribe();
-            if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
+            if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                    && !(currentSection instanceof IGridMenu)
+                    && !(currentSection instanceof IListMenu)) {
                 new SplashScreenMenu().open();
             }
         } else {
@@ -282,8 +298,9 @@ public class AppController {
 
     private void onSplashScreenClick() {
         splashScreenMenu.close(() -> onSplashScreenMenuClosed(false));
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
-        if (preferencesManager.getUnitExtraDataManager().isWorkDayCompletedOfList(activeList)) {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        if (preferencesManager.getUnitExtraDataManager().isWorkDayCompleted(currentUserId, activeList)) {
             new GridMenu().open();
         } else {
             new StudyMenu().open();
@@ -297,9 +314,10 @@ public class AppController {
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         splashScreenMenu = null;
 
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         preferencesManager.getUnitExtraDataManager()
-                .setLastWorkDayForList(activeList, DayHelper.getCurrentDay());
+                .setLastWorkDay(currentUserId, activeList, DayHelper.getCurrentDay());
     }
 
     ////////////////////// LOW BATTERY MENU //////////////////////
@@ -343,11 +361,12 @@ public class AppController {
      * زمانی که StudyMenu باز میشود این متد کال میشود
      */
     private void onStudyMenuOpened() {
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                .getCurrentStudyUnitIndexOfList(activeList);
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
 
-        studyMenu.resetStarBar(sessionUnitCount);
+        studyMenu.resetStarBar(currentUnits.size());
         if (currentStudyUnitIndex != 1)
             studyMenu.setStarBarColors(starColors.subList(0, currentStudyUnitIndex - 1));
 
@@ -358,9 +377,10 @@ public class AppController {
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                .getCurrentStudyUnitIndexOfList(activeList);
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
 
         List<Integer> repeats = new ArrayList<>(currentUnits.values());
 
@@ -398,29 +418,67 @@ public class AppController {
      * زمانی که GridMenu به صورت عادی و بدون استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedNormally() {
-        gridMenu.resetStarBar(15);
+        // starbar
+        gridMenu.resetStarBar(currentUnits.size());
         gridMenu.showStarBar();
-        gridMenu.setStartBarColors(Collections.nCopies(15, "255,0,0"));
-        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
-        gridMenu.resetRectBar(50);
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(true, true,
-                1, 50, Arrays.asList(Color.GREEN, Color.MAGENTA));
+        gridMenu.setStarBarColors(starColors);
+
+        // grid
+        List<String> unitIcons = new ArrayList<>();
+        for (Map.Entry<UnitEntity, Integer> entry : currentUnits.entrySet()) {
+            unitIcons.add(getStudyUnitIconPath(entry.getKey().getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
+
+        // rectbar
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int totalUnitsCount = unitManager.getUnitCountByListId(activeList);
+        int rectCount = totalUnitsCount / (sessionUnitCount * 7);
+        gridMenu.resetRectBar(rectCount);
+
+        // presenter
+        int completedUnitsCount = unitManager
+                .getLastCompletedUnitStepOfList(currentUserId, activeList);
+        int firstUnitStepOfToday = completedUnitsCount - sessionUnitCount;
+        boolean newLevelReached = firstUnitStepOfToday < rectCount && rectCount < completedUnitsCount;
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true, rectCount,
+                Collections.nCopies(completedUnitsCount / (sessionUnitCount * 7),
+                        rectColors.get(new Random().nextInt(rectColors.size()))));
     }
 
     /**
      * زمانی که GridMenu با استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedByRemus() {
-        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
+
+        List<String> unitIcons = new ArrayList<>();
+        for (Map.Entry<UnitEntity, Integer> entry : currentUnits.entrySet()) {
+            unitIcons.add(getStudyUnitIconPath(entry.getKey().getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
+
         gridMenu.showPlayZoneBox();
     }
 
     /**
      * وقتی بر روی آیکن کوچک در gridMenu کلیک میشود، این متد کال میشود
      */
-    private void gridMenuOnSmallIconClick() {
-        gridMenu.animateStarToSmallIcon(0, "255,255,0");
+    private void gridMenuOnSmallIconClick(int index) {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
+
+        currentUnit = getStudyUnit(index);
+        List<Integer> repeats = new ArrayList<>(currentUnits.values());
+        int repeat = repeats.get(currentStudyUnitIndex);
+
+        startUnit(currentUnit, repeat);
     }
 
     /**
@@ -545,7 +603,8 @@ public class AppController {
      * زمانی که ListMenu باز میشود این متد کال میشود
      */
     private void onListMenuOpened() {
-        LinkedHashMap<ListEntity, ListStatusConfig> studyLists = unitManager.getStudyWithProgress();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        LinkedHashMap<ListEntity, ListStatusConfig> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
         for (Map.Entry<ListEntity, ListStatusConfig> entry : studyLists.entrySet()) {
             ListEntity list = entry.getKey();
             listMenu.createGroup(list.id, list.name);
@@ -566,39 +625,40 @@ public class AppController {
     }
 
     private void listOnButtonClick(long listId, IListMenu.Command command) {
-        preferencesManager.getUnitExtraDataManager().setActiveStudyList(listId);
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        preferencesManager.getUnitExtraDataManager().setActiveStudyList(currentUserId, listId);
 
         switch (command) {
             case START:
-                currentUnits = unitManager.getStudyUnits(listId, 1, sessionUnitCount);
+                currentUnits = unitManager.getStudyUnits(currentUserId, listId, 1, sessionUnitCount);
                 preferencesManager.getUnitExtraDataManager()
-                        .setCurrentStudyUnitIndexForList(listId, 1);
+                        .setCurrentStudyUnitIndex(currentUserId, listId, 1);
                 break;
             case CONTINUE:
-                int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
+                int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(currentUserId, listId);
                 int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                        .getCurrentStudyUnitIndexOfList(listId);
+                        .getCurrentStudyUnitIndex(currentUserId, listId);
 
                 if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
-                        .getLastWorkDayOfList(listId)) {
-                    currentUnits = unitManager.getStudyUnits(listId,
+                        .getLastWorkDay(currentUserId, listId)) {
+                    currentUnits = unitManager.getStudyUnits(currentUserId, listId,
                             lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
                 } else {
-                    currentUnits = unitManager.getStudyUnits(listId,
+                    currentUnits = unitManager.getStudyUnits(currentUserId, listId,
                             lastCompletedUnitStep + 1, sessionUnitCount);
                     preferencesManager.getUnitExtraDataManager()
-                            .setCurrentStudyUnitIndexForList(listId, 1);
+                            .setCurrentStudyUnitIndex(currentUserId, listId, 1);
                 }
                 break;
             case START_OVER:
                 // TODO: confirmation dialog?
-                currentUnits = unitManager.getStudyUnits(listId, 1, sessionUnitCount);
+                currentUnits = unitManager.getStudyUnits(currentUserId, listId, 1, sessionUnitCount);
                 preferencesManager.getUnitExtraDataManager()
-                        .setCurrentStudyUnitIndexForList(listId, 1);
+                        .setCurrentStudyUnitIndex(currentUserId, listId, 1);
                 break;
         }
 
-        new SplashScreenMenu().open();
+        listMenu.close(() -> onListMenuClosed(false));
     }
 
      /**
@@ -647,9 +707,10 @@ public class AppController {
         if(!sectionController._aborting)
             sectionController.exitEvent();
 
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
-                .isWorkDayCompletedOfList(activeList);
+                .isWorkDayCompleted(currentUserId, activeList);
         if (isWorkDayCompleted) {
             if (gridMenu != null)
                 gridMenu.animateStarToSmallIcon(unitEntities.indexOf(currentUnit), starColor);
@@ -658,17 +719,15 @@ public class AppController {
                 studyMenu.animateStarToPosition(unitEntities.indexOf(currentUnit), starColor);
 
                 int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                        .getCurrentStudyUnitIndexOfList(activeList);
+                        .getCurrentStudyUnitIndex(currentUserId, activeList);
                 if (currentStudyUnitIndex == sessionUnitCount) {
                     studyMenu.close(() -> onStudyMenuClosed(false));
 
-                    preferencesManager.getUnitExtraDataManager()
-                            .setCurrentStudyUnitIndexForList(
-                                    activeList, 1);
+                    preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
                 } else {
                     preferencesManager.getUnitExtraDataManager()
-                            .setCurrentStudyUnitIndexForList(
-                                    activeList, currentStudyUnitIndex + 1);
+                            .setCurrentStudyUnitIndex(
+                                    currentUserId, activeList, currentStudyUnitIndex + 1);
 
                     goToNextStudyUnit();
                 }
@@ -739,16 +798,18 @@ public class AppController {
         if (studyMenu == null)
             return;
 
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
-                .getCurrentStudyUnitIndexOfList(activeList);
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
 
         studyMenu.setBottomRightLabel(currentStudyUnitIndex + " از " + currentUnits.size());
 
         currentUnit = getStudyUnit(currentStudyUnitIndex);
         String unitIcon = getStudyUnitIconPath(currentUnit.getIcon);
 
-        int completedUnitsCount = unitManager.getLastCompletedUnitStepOfList(activeList);
+        int completedUnitsCount = unitManager
+                .getLastCompletedUnitStepOfList(currentUserId, activeList);
         if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
             studyMenu.sayGreetingAndDay(unitIcon);
         } else if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex > 1) {

@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.locks.ReentrantLock;
 
 import static org.onebillion.onecourse.widget.OBControl.LCC_DISABLED;
@@ -193,7 +194,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private void checkSmallButton(OBGroup button) {
         final OBControl icon = button.objectDict.get("icon");
         icon.setHighlightColour(Color.argb(100, 0, 0, 0));
-        onSmallIconClickEvent.onSmallIconClick();
+        onSmallIconClickEvent.onSmallIconClick(smallIcons.indexOf(button));
     }
 
     private void stopBoxGlowAnimate() {
@@ -263,9 +264,9 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void setStartBarColors(List<String> colors) {
+    public void setStarBarColors(List<Integer> colors) {
         for (int i = 0; i < colors.size(); i++) {
-            colorStar(stars.get(i), OBUtils.colorFromRGBString(colors.get(i)));
+            colorStar(stars.get(i), colors.get(i));
         }
     }
 
@@ -274,8 +275,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             addStar();
         }
         lockScreen();
-        if (count == 15) {
-            createFifteenStars();
+        if (count <= 15) {
+            createFifteenOrLessStars();
         } else {
             for (int index = 0; index < stars.size(); index++) {
                 OBGroup star = stars.get(index);
@@ -306,7 +307,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         unlockScreen();
     }
 
-    private void createFifteenStars() {
+    private void createFifteenOrLessStars() {
         for (int index = 0; index < stars.size(); index++) {
             OBGroup star = stars.get(index);
             OBGroup firstTempStar = (OBGroup) objectDict.get("top_bar_star_1").copy();
@@ -578,9 +579,9 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void setRectBarColors(List<String> colors) {
+    public void setRectBarColors(List<Integer> colors) {
         for (int i = 0; i < colors.size(); i++) {
-            colorRect(i, OBUtils.colorFromRGBString(colors.get(i)));
+            colorRect(i, colors.get(i));
         }
     }
 
@@ -670,10 +671,9 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     //////////////////////  PRESENTER  /////////////////////////////////
 
     // TODO: rename method
-    public void movedToGridMenuForFirstTimeWithoutRemus(boolean shouldShowRectBar,
+    public void movedToGridMenuForFirstTimeWithoutRemus(boolean newLevelReached,
                                                         boolean isPlayZoneActive,
-                                                        int currentDay,
-                                                        int maxStudyWeek,
+                                                        int totalRectCount,
                                                         List<Integer> rectBarColors) {
         try {
             setStatus(STATUS_BUSY);
@@ -683,46 +683,51 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 animateGridIconsIn();
                 waitForSecs(0.3f);
                 playSfxAudio("prog_sq_on", false);
-                if (shouldShowRectBar) {
-                    showRectBar();
-                }
+                showRectBar();
                 waitSFX();
                 walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
                 waitForSecs(0.3f);
-                if (shouldShowRectBar && currentDay % 7 == 0) {
-                    int week = currentDay / 7;
-                    if (week <= maxStudyWeek) {
-                        List<String> weekAudio1;
-                        List<String> weekAudio2;
-                        // todo: #DAN-29
-                        if (week < 3 || week == 35 || week == 68) {
-                            weekAudio1 = getAudioForScene(String.format("week_%d", week), "DEMO");
-                            weekAudio2 = getAudioForScene(String.format("week_%d", week), "DEMO2");
-                        } else {
-                            String scene;
-                            if (week < 35)
-                                scene = "week_default";
-                            else if (week < 64)
-                                scene = "week_default2";
-                            else
-                                scene = "week_default3";
-                            weekAudio1 = getAudioForScene(scene, "DEMO");
-                            List<String> audioArr = getAudioForScene(scene, "DEMO2");
-                            weekAudio2 = Collections.singletonList(audioArr.get(currentDay % audioArr.size()));
-                        }
-                        // end
-                        waitForSecs(0.3f);
-                        presenter.moveHandfromIndex(0, 6, 0.5);
-                        waitForSecs(0.3f);
-                        presenter.speak((List<Object>) (Object) weekAudio1, this);
-                        waitForSecs(0.3f);
-                        animateRectBarFill(rectBarColors);
-                        waitForSecs(0.3f);
-                        presenter.moveHandfromIndex(6, 0, 0.5);
-                        waitForSecs(0.3f);
-                        presenter.speak((List<Object>) (Object) weekAudio2, this);
-                        waitForSecs(1f);
+                if (newLevelReached) {
+                    List<String> weekAudio1;
+                    List<String> weekAudio2;
+
+                    int level = rectBarColors.size();
+
+                    if (level < 3) {
+                        weekAudio1 = getAudioForScene(String.format("week_%d", level), "DEMO");
+                        weekAudio2 = getAudioForScene(String.format("week_%d", level), "DEMO2");
+                    } else if (level == totalRectCount / 2) {
+                        weekAudio1 = getAudioForScene("week_35", "DEMO");
+                        weekAudio2 = getAudioForScene("week_35", "DEMO2");
+                    } else if (level == totalRectCount) {
+                        weekAudio1 = getAudioForScene("week_68", "DEMO");
+                        weekAudio2 = getAudioForScene("week_68", "DEMO2");
+                    } else {
+                        String scene;
+                        if (level < totalRectCount / 2)
+                            scene = "week_default";
+                        else if (level < totalRectCount)
+                            scene = "week_default2";
+                        else
+                            scene = "week_default3";
+                        weekAudio1 = getAudioForScene(scene, "DEMO");
+                        List<String> audioArr = getAudioForScene(scene, "DEMO2");
+                        weekAudio2 = Collections.singletonList(
+                                audioArr.get(new Random().nextInt(audioArr.size())));
                     }
+                    waitForSecs(0.3f);
+                    presenter.moveHandfromIndex(0, 6, 0.5);
+                    waitForSecs(0.3f);
+                    presenter.speak((List<Object>) (Object) weekAudio1, this);
+                    waitForSecs(0.3f);
+                    animateRectBarFill(rectBarColors);
+                    waitForSecs(0.3f);
+                    presenter.moveHandfromIndex(6, 0, 0.5);
+                    waitForSecs(0.3f);
+                    presenter.speak((List<Object>) (Object) weekAudio2, this);
+                    waitForSecs(1f);
+                } else {
+                    setRectBarColors(rectBarColors);
                 }
                 presenter.moveHandfromIndex(0, 4, 0.4);
                 presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO"), this);
@@ -740,7 +745,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 waitSFX();
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(4, 2, 0.2);
-                if (currentDay == 1) {
+                if (rectBarColors.size() < 1) {
                     presenter.speak((List<Object>) (Object) getAudioForScene("grid_for_first_time", "DEMO2"), this);
                 } else {
                     presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO2"), this);
@@ -894,8 +899,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     private void createGrid(List<String> iconPaths) {
         lockScreen();
-        if (iconPaths.size() == 15) {
-            addFifteenSmallIcons(iconPaths);
+        if (iconPaths.size() <= 15) {
+            addFifteenOrLessSmallIcons(iconPaths);
         } else {
             OBControl workrect = objectDict.get("work_rect");
             workrect.setScale(1.2f);
@@ -916,7 +921,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         unlockScreen();
     }
 
-    private void addFifteenSmallIcons(List<String> iconPaths) {
+    private void addFifteenOrLessSmallIcons(List<String> iconPaths) {
         OBControl workrect = objectDict.get("work_rect");
         OBGroup smallStar = (OBGroup) objectDict.get("icon_small_star");
         PointF relativeStarLoc = OB_Maths.relativePointInRectForLocation(smallStar.position(), objectDict.get("icon_small").frame());
@@ -996,8 +1001,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     private void animateGridIconsIn() {
         try {
-            if (smallIcons.size() == 15) {
-                animateFifteenGridIconsIn();
+            if (smallIcons.size() <= 15) {
+                animateFifteenOrLessGridIconsIn(smallIcons.size());
             } else {
                 for (int i = 0; i < smallIcons.size(); i++) {
                     playSfxAudio("starblank", false);
@@ -1024,10 +1029,11 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         }
     }
 
-    private void animateFifteenGridIconsIn() {
+    private void animateFifteenOrLessGridIconsIn(int smallIconsCount) {
         try {
             final int moveDist = this.bounds().width();
-            for (int a = 0; a < 3; a++) {
+            int rowCount = (int) Math.ceil(smallIconsCount / 5.0);
+            for (int a = 0; a < rowCount; a++) {
                 List<OBGroup> list;
                 try {
                     list = smallIcons.subList(a * 5, Math.min((a * 5) + 5, smallIcons.size()));
@@ -1066,7 +1072,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
             }
             waitForSecs(1f);
-            animateStarBarToSmallIcons(3, 5);
+            animateStarBarToSmallIcons(rowCount, 5);
             waitSFX();
             waitForSecs(0.5f);
             lockScreen();

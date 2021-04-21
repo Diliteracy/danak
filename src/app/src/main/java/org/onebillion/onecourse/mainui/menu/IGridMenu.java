@@ -29,7 +29,7 @@ public interface IGridMenu extends IMenu {
      * به این شکل که ستاره اول اولین رنگ را میگیرد، ستاره دوم رنگ دوم را و ...
      * @param colors ستاره ها به ترتیب به رنگ های داخل این لیست در می آیند. رنگ ها rgb و به این صورت است: 255,0,0
      */
-    void setStartBarColors(List<String> colors);
+    void setStarBarColors(List<Integer> colors);
 
     /**
      * جعبه ی بخش بازی ها را نمایش میدهد.
@@ -85,9 +85,9 @@ public interface IGridMenu extends IMenu {
     /**
      * مستطیل های بالای صفحه را به ترتیب از اول رنگ میکند.
      * به این شکل که مستطیل اول اولین رنگ را میگیرد، مستطیل دوم رنگ دوم را و ...
-     * @param colors مستطیل ها به ترتیب به رنگ های داخل این لیست در می آیند. رنگ ها rgb و به این صورت است: 255,0,0
+     * @param colors
      */
-    void setRectBarColors(List<String> colors);
+    void setRectBarColors(List<Integer> colors);
 
     /**
      * مجموعه ای از انیمیشن ها و دستورات presenter ای است که با ترتیب مشخص اجرا میشوند.
@@ -97,16 +97,14 @@ public interface IGridMenu extends IMenu {
      *سپس در زمان مناسب این element ها را نمایش میدهد.
      * * نکته مهم: برای نمایش انیمیشن جابه‌جایی ستاره ها از starbar به آیکن ها، حتما باید
      * تعداد ستاره ها با تعداد آیکن ها برابر باشد.
-     * @param shouldShowRectBar
+     * @param newLevelReached
      * @param isPlayZoneActive
-     * @param currentDay
-     * @param maxStudyWeek
+     * @param totalRectCount
      * @param rectBarColors
      */
-    void movedToGridMenuForFirstTimeWithoutRemus(boolean shouldShowRectBar,
+    void movedToGridMenuForFirstTimeWithoutRemus(boolean newLevelReached,
                                                  boolean isPlayZoneActive,
-                                                 int currentDay,
-                                                 int maxStudyWeek,
+                                                 int totalRectCount,
                                                  List<Integer> rectBarColors);
 
     /**
@@ -230,7 +228,7 @@ public interface IGridMenu extends IMenu {
     }
 
     interface OnSmallIconClickEvent {
-        void onSmallIconClick();
+        void onSmallIconClick(int index);
     }
 
     interface OnPlayZoneBoxClickEvent {
