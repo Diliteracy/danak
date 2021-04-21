@@ -851,7 +851,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void animateStarToSmallIcon(int smallIconIndex, String color) {
+    public void animateStarToSmallIcon(int smallIconIndex, int color) {
         try {
             OBUtils.runOnOtherThread(() -> {
                 OBGroup button = smallIcons.get(smallIconIndex);
@@ -866,7 +866,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 star.setPosition(targetLoc);
                 star.setLeft(bounds().width());
                 star.setShadowOpacity(0);
-                colorStar(star, OBUtils.colorFromRGBString(color));
+                colorStar(star, color);
                 attachControl(star);
                 playAudio(getAudioForScene("sfx", "onestar2").get(0));
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(targetLoc, star),
@@ -875,7 +875,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                         , 1, true, OBAnim.ANIM_EASE_OUT, this);
                 playSfxAudio("starsettle", false);
                 lockScreen();
-                colorStar(target, OBUtils.colorFromRGBString(color));
+                colorStar(target, color);
                 unlockScreen();
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(0, star), OBAnim.scaleAnim(star.scale() * 1.5f, star))
                         , 0.4, true, OBAnim.ANIM_LINEAR, this);

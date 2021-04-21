@@ -6,14 +6,14 @@ public interface IListMenu extends IMenu {
      * @param id
      * @param name
      */
-    void createGroup(String id, String name);
+    void createGroup(long id, String name);
 
     /**
      * Create a button in a group
      * @param groupId
      * @param buttonCommand
      */
-    void createButton(String groupId, Command buttonCommand);
+    void createButton(long groupId, Command buttonCommand);
 
     /**
      * Refreshes the groups, buttons and groupNames positions
@@ -30,7 +30,7 @@ public interface IListMenu extends IMenu {
      * Interface definition for a callback to be invoked when a button is clicked.
      */
     interface OnButtonClickEvent {
-        void onClick(String groupId, Command buttonCommand);
+        void onClick(long groupId, Command buttonCommand);
     }
 
     enum Command {

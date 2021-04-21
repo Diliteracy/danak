@@ -206,14 +206,14 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     }
 
     @Override
-    public void setStarBarColors(List<String> colors) {
+    public void setStarBarColors(List<Integer> colors) {
         for (int i = 0; i < colors.size(); i++) {
-            colorStar(stars.get(i), OBUtils.colorFromRGBString(colors.get(i)));
+            colorStar(stars.get(i), colors.get(i));
         }
     }
 
     @Override
-    public void animateStarToPosition(String color, int index) {
+    public void animateStarToPosition(int index, int color) {
         try {
             OBUtils.runOnOtherThread(() -> {
                 OBGroup target = stars.get(index);
@@ -222,7 +222,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 star.setZPosition(50);
                 star.setScale(star.scale() * 5);
 
-                colorStar(star, OBUtils.colorFromRGBString(color));
+                colorStar(star, color);
 
                 star.setPosition(OB_Maths.locationForRect(1.1f, 0.5f, bounds()));
                 attachControl(star);
@@ -260,7 +260,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 playSfxAudio("starsettle", false);
                 lockScreen();
 
-                colorStar(target, OBUtils.colorFromRGBString(color));
+                colorStar(target, color);
 
                 unlockScreen();
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(0, star), OBAnim.scaleAnim(star.scale() * 1.5f, star))
@@ -529,6 +529,20 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 if (!statusChanged(time))
                     playButtonAudio("greeting", time);
 
+                presenterLock.unlock();
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void sayTouchTheBigButton() {
+        try {
+            OBUtils.runOnOtherThread(() -> {
+                presenterLock.lock();
+                long time = setStatus(STATUS_AWAITING_CLICK);
+                OBMisc.doSceneAudio(4, "default", time, this);
                 presenterLock.unlock();
             });
         } catch (Exception e) {

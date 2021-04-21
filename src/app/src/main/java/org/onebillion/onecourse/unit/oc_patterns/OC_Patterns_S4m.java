@@ -2,14 +2,15 @@ package org.onebillion.onecourse.unit.oc_patterns;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.unit.generic.OC_Generic;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,8 +36,8 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         {
             waitForSecs(0.3);
             playAudioQueuedScene("finale", "DEMO", true);
-            // todo-rewrite
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+
+            AppController.getInstance().unitCompleted(this);
         }
         catch (Exception e)
         {

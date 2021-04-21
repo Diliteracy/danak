@@ -5,9 +5,16 @@ import android.util.ArrayMap;
 import android.widget.Toast;
 
 import org.onebillion.onecourse.BuildConfig;
+import org.onebillion.onecourse.core.cache.ListStatusConfig;
+import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.entity.ListEntity;
+import org.onebillion.onecourse.core.database.entity.UnitEntity;
 import org.onebillion.onecourse.core.date.DayHelper;
+import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
+import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
@@ -31,8 +38,12 @@ import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -55,6 +66,13 @@ public class AppController {
 
     private final AtomicBoolean initialized;
     private final float lowBatteryLevel;
+    private final int sessionUnitCount = 15;
+    private final List<Integer> starColors = new ArrayList<>();
+    private final UnitManager unitManager;
+    private final PreferencesManager preferencesManager;
+
+    private LinkedHashMap<UnitEntity, Integer> currentUnits = new LinkedHashMap<>();
+    private UnitEntity currentUnit;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -66,16 +84,12 @@ public class AppController {
     private IListMenu listMenu;
     private OBSectionController currentSection;
 
-    // Just for test
-    private int currentUnitIndexTest = 0;
-
     private AppController() {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
-
-//        OBSystemsManager.sharedManager.setCurrentDay("1");
-//        OBSystemsManager.sharedManager.setCurrentWeek("1");
-//        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
+        unitManager = new UnitManager(
+                ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
+        preferencesManager = new PreferencesManager(MainActivity.mainActivity);
     }
 
     /**
@@ -87,31 +101,56 @@ public class AppController {
         // now we are initialized
         initialized.set(true);
 
-        // show splash screen if battery is ok
-        if (!onBatteryStatusReceived()) {
-            if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
-                Observable
-                        .interval(0, 1, TimeUnit.MINUTES)
-                        .subscribeOn(Schedulers.newThread())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .doOnNext((ignored) -> {
-                            if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                    && !(currentSection instanceof IDisallowHourMenu)) {
-                                MainViewController().cleanUpAll();
-                                new DisallowHourMenu().open();
-                            } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                    && currentSection instanceof IDisallowHourMenu) {
-                                MainViewController().cleanUpAll();
-                                new SplashScreenMenu().open();
-                            }
-                        })
-                        .subscribe();
-                if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
-                    new SplashScreenMenu().open();
-                }
-            } else {
+        // choose star colors
+        Collections.shuffle(KCIS_ConfigManager.getInstance().getStarColors());
+        for (String s : KCIS_ConfigManager.getInstance().getStarColors()
+                .subList(0, sessionUnitCount)) {
+            starColors.add(OBUtils.colorFromRGBString(s));
+        }
+
+        // choose units
+        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndexOfList(listId);
+        int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
+        if (preferencesManager.getUnitExtraDataManager().getActiveStudyList() == -1) {
+            new ListMenu().open();
+            return;
+        }
+        if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
+                .getLastWorkDayOfList(listId)) {
+            currentUnits = unitManager.getStudyUnits(listId,
+                    lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+        } else {
+            currentUnits = unitManager.getStudyUnits(listId,
+                    lastCompletedUnitStep + 1, sessionUnitCount);
+            preferencesManager.getUnitExtraDataManager()
+                    .setCurrentStudyUnitIndexForList(listId, 1);
+        }
+
+        // show proper menu
+        if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
+            Observable
+                    .interval(0, 1, TimeUnit.MINUTES)
+                    .subscribeOn(Schedulers.newThread())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .doOnNext((ignored) -> {
+                        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                && !(currentSection instanceof IDisallowHourMenu)) {
+                            MainViewController().cleanUpAll();
+                            new DisallowHourMenu().open();
+                        } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                && currentSection instanceof IDisallowHourMenu) {
+                            MainViewController().cleanUpAll();
+                            new SplashScreenMenu().open();
+                        }
+                    })
+                    .subscribe();
+            if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
                 new SplashScreenMenu().open();
             }
+        } else {
+            new SplashScreenMenu().open();
         }
     }
 
@@ -243,6 +282,12 @@ public class AppController {
 
     private void onSplashScreenClick() {
         splashScreenMenu.close(() -> onSplashScreenMenuClosed(false));
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        if (preferencesManager.getUnitExtraDataManager().isWorkDayCompletedOfList(activeList)) {
+            new GridMenu().open();
+        } else {
+            new StudyMenu().open();
+        }
     }
 
     /**
@@ -252,9 +297,9 @@ public class AppController {
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         splashScreenMenu = null;
 
-        if (!sectionExited) {
-            new StudyMenu().open();
-        }
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        preferencesManager.getUnitExtraDataManager()
+                .setLastWorkDayForList(activeList, DayHelper.getCurrentDay());
     }
 
     ////////////////////// LOW BATTERY MENU //////////////////////
@@ -298,30 +343,29 @@ public class AppController {
      * زمانی که StudyMenu باز میشود این متد کال میشود
      */
     private void onStudyMenuOpened() {
-        studyMenu.setBottomRightLabel("Test");
-        studyMenu.resetStarBar(15);
-//        studyMenu.sayIntroDialog("masterlists/community_fa/icons/icon_0003.png");
-        studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png",true);
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndexOfList(activeList);
+
+        studyMenu.resetStarBar(sessionUnitCount);
+        if (currentStudyUnitIndex != 1)
+            studyMenu.setStarBarColors(starColors.subList(0, currentStudyUnitIndex - 1));
+
+        goToNextStudyUnit();
     }
 
     /**
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-//        studyMenu.animateStarToPosition("255,0,0", currentUnitIndexTest++);
-//        if (currentUnitIndexTest > 14)
-//            studyMenu.close(() -> onStudyMenuClosed(false));
-//        else
-//            studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png", true);
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndexOfList(activeList);
 
-        Unit unit = new Unit();
-        unit.setUniversalKey("cYl.OC_LetterTrace");
-        unit.setTarget("OC_LetterTrace");
-        unit.setConfig("oc-lettersandsounds,oc-literacy-gen");
-        unit.setParams("lt/letter=ا/notraces=4/intro=true");
-        unit.setIconId("lettertrace_1");
+        List<Integer> repeats = new ArrayList<>(currentUnits.values());
 
-        startUnit(unit);
+        int repeat = repeats.get(currentStudyUnitIndex);
+        startUnit(currentUnit, repeat);
     }
 
     /**
@@ -501,20 +545,60 @@ public class AppController {
      * زمانی که ListMenu باز میشود این متد کال میشود
      */
     private void onListMenuOpened() {
-//        listMenu.createGroup("danak4", "داناک ۴");
-//        listMenu.createGroup("danak3", "داناک ۳");
-        listMenu.createGroup("danak2", "داناک ۲");
-        listMenu.createGroup("danak1", "داناک ۱");
-        listMenu.createButton("danak1", IListMenu.Command.START);
-        listMenu.createButton("danak2", IListMenu.Command.START_OVER);
-        listMenu.createButton("danak2", IListMenu.Command.CONTINUE);
-//        listMenu.createButton("danak3", IListMenu.Command.START);
-//        listMenu.createButton("danak4", IListMenu.Command.START);
+        LinkedHashMap<ListEntity, ListStatusConfig> studyLists = unitManager.getStudyWithProgress();
+        for (Map.Entry<ListEntity, ListStatusConfig> entry : studyLists.entrySet()) {
+            ListEntity list = entry.getKey();
+            listMenu.createGroup(list.id, list.name);
+            switch (entry.getValue()) {
+                case NOT_YET_STARTED:
+                    listMenu.createButton(list.id, IListMenu.Command.START);
+                    break;
+                case STARTED:
+                    listMenu.createButton(list.id, IListMenu.Command.START_OVER);
+                    listMenu.createButton(list.id, IListMenu.Command.CONTINUE);
+                    break;
+                case COMPLETED:
+                    listMenu.createButton(list.id, IListMenu.Command.START_OVER);
+                    break;
+            }
+        }
         listMenu.refreshGroups();
     }
 
-    private void listOnButtonClick(String groupId, IListMenu.Command command) {
-        listMenu.close(() -> onListMenuClosed(false));
+    private void listOnButtonClick(long listId, IListMenu.Command command) {
+        preferencesManager.getUnitExtraDataManager().setActiveStudyList(listId);
+
+        switch (command) {
+            case START:
+                currentUnits = unitManager.getStudyUnits(listId, 1, sessionUnitCount);
+                preferencesManager.getUnitExtraDataManager()
+                        .setCurrentStudyUnitIndexForList(listId, 1);
+                break;
+            case CONTINUE:
+                int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
+                int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentStudyUnitIndexOfList(listId);
+
+                if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
+                        .getLastWorkDayOfList(listId)) {
+                    currentUnits = unitManager.getStudyUnits(listId,
+                            lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+                } else {
+                    currentUnits = unitManager.getStudyUnits(listId,
+                            lastCompletedUnitStep + 1, sessionUnitCount);
+                    preferencesManager.getUnitExtraDataManager()
+                            .setCurrentStudyUnitIndexForList(listId, 1);
+                }
+                break;
+            case START_OVER:
+                // TODO: confirmation dialog?
+                currentUnits = unitManager.getStudyUnits(listId, 1, sessionUnitCount);
+                preferencesManager.getUnitExtraDataManager()
+                        .setCurrentStudyUnitIndexForList(listId, 1);
+                break;
+        }
+
+        new SplashScreenMenu().open();
     }
 
      /**
@@ -551,7 +635,48 @@ public class AppController {
 
     //////////////////// UNIT /////////////////////////////////
 
-    private void startUnit(final Unit unit) {
+    public void unitCompleted(OBSectionController sectionController) {
+        List<UnitEntity> unitEntities = new ArrayList<>(currentUnits.keySet());
+        int starColor = starColors.get(unitEntities.indexOf(currentUnit));
+
+        try {
+            ((OC_SectionController) sectionController).displayAward2(starColor);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if(!sectionController._aborting)
+            sectionController.exitEvent();
+
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
+                .isWorkDayCompletedOfList(activeList);
+        if (isWorkDayCompleted) {
+            if (gridMenu != null)
+                gridMenu.animateStarToSmallIcon(unitEntities.indexOf(currentUnit), starColor);
+        } else {
+            if (studyMenu != null) {
+                studyMenu.animateStarToPosition(unitEntities.indexOf(currentUnit), starColor);
+
+                int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentStudyUnitIndexOfList(activeList);
+                if (currentStudyUnitIndex == sessionUnitCount) {
+                    studyMenu.close(() -> onStudyMenuClosed(false));
+
+                    preferencesManager.getUnitExtraDataManager()
+                            .setCurrentStudyUnitIndexForList(
+                                    activeList, 1);
+                } else {
+                    preferencesManager.getUnitExtraDataManager()
+                            .setCurrentStudyUnitIndexForList(
+                                    activeList, currentStudyUnitIndex + 1);
+
+                    goToNextStudyUnit();
+                }
+            }
+        }
+    }
+
+    private void startUnit(final UnitEntity unit, int repeat) {
         final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         new OBRunnableSyncUI()
         {
@@ -567,7 +692,8 @@ public class AppController {
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                            OBSystemsManager.sharedManager.setCurrentUnit(unit.getUniversalKey());
+                            OBSystemsManager.sharedManager.setCurrentUnit(
+                                    unit.getCaption() + "." + repeat);
                         }
                         // todo
 //                        startUnitInstanceTimeout(currentUnitInstance);
@@ -607,5 +733,49 @@ public class AppController {
                 }
             }
         }.run();
+    }
+
+    private void goToNextStudyUnit() {
+        if (studyMenu == null)
+            return;
+
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList();
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndexOfList(activeList);
+
+        studyMenu.setBottomRightLabel(currentStudyUnitIndex + " از " + currentUnits.size());
+
+        currentUnit = getStudyUnit(currentStudyUnitIndex);
+        String unitIcon = getStudyUnitIconPath(currentUnit.getIcon);
+
+        int completedUnitsCount = unitManager.getLastCompletedUnitStepOfList(activeList);
+        if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
+            studyMenu.sayGreetingAndDay(unitIcon);
+        } else if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex > 1) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayTouchTheBigButton();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
+            studyMenu.sayIntroDialog(unitIcon);
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 2) {
+            studyMenu.sayNowTouchThisBigButton(unitIcon);
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 3) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayLetsSeeWhatsNext();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 4) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayYouKnowWhatToDo();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex > 4) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayTouchTheBigButton();
+        }
+    }
+
+    private UnitEntity getStudyUnit(int index) {
+        List<UnitEntity> unitEntities = new ArrayList<>(currentUnits.keySet());
+        return unitEntities.get(index);
+    }
+
+    private String getStudyUnitIconPath(String icon) {
+        return "masterlists/community_fa/icons/" + icon + ".png";
     }
 }
