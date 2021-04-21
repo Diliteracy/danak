@@ -5,16 +5,17 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -181,8 +182,7 @@ public class OC_Hw3 extends OC_Hw
             waitForSecs(0.3f);
             playAudioQueuedScene("finale", "DEMO", true);
 
-            //todo
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+            AppController.getInstance().unitCompleted(this);
             //displayAward();
             //exitEvent();
         }

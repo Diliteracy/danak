@@ -149,7 +149,7 @@ public interface IGridMenu extends IMenu {
      * @param smallIconIndex ایندکس آیکنی که میخواهید ستاره را بر روی آن قرار دهید
      * @param color رنگ ستاره
      */
-    void animateStarToSmallIcon(int smallIconIndex, String color);
+    void animateStarToSmallIcon(int smallIconIndex, int color);
 
     /**
      * یک کال بک، برای کنترل کلیک بر روی آیکن های گرید، ست میکند

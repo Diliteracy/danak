@@ -45,4 +45,8 @@ public class DayHelper {
         int currentTime = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         return currentTime >= startDisallowHour || currentTime < endDisallowHour;
     }
+
+    public static long getCurrentDay() {
+        return (long) System.currentTimeMillis() / (1000 * 60 * 60 * 24);
+    }
 }

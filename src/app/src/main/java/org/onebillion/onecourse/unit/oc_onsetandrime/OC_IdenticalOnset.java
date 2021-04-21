@@ -1,22 +1,25 @@
 package org.onebillion.onecourse.unit.oc_onsetandrime;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.*;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
 import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
+import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
 
 /**
  * Created by alan on 15/03/2018.
@@ -176,8 +179,8 @@ public class OC_IdenticalOnset extends OC_Onset
                 waitForSecs(0.25f);
             }
             waitForSecs(0.8f);
-            //todo
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+
+            AppController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {

@@ -24,7 +24,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
     public static String ClassName = "ListMenu";
     private OBControl screenOverlay;
     private OnButtonClickEvent action;
-    private LinkedHashMap<String, List<OBControl>> buttonGroups = new LinkedHashMap<>();
+    private LinkedHashMap<Long, List<OBControl>> buttonGroups = new LinkedHashMap<>();
     private List<String> groupNames = new ArrayList<>();
 
     @Override
@@ -90,7 +90,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
                     button.highlight();
                     if (this.action != null) {
                         this.action.onClick(
-                                (String) button.propertyValue("groupId"),
+                                (long) button.propertyValue("groupId"),
                                 (Command) button.propertyValue("command")
                         );
                     }
@@ -102,14 +102,14 @@ public class ListMenu extends OC_Menu implements IListMenu {
     ///////////////////// BUTTONS ////////////////////////////
 
     @Override
-    public void createGroup(String id, String name) {
+    public void createGroup(long id, String name) {
         List<OBControl> group = new ArrayList<>();
         groupNames.add(name);
         buttonGroups.put(id, group);
     }
 
     @Override
-    public void createButton(String groupId, Command buttonCommand) {
+    public void createButton(long groupId, Command buttonCommand) {
         OBControl button = new OBControl();
         button.setProperty("command", buttonCommand);
         button.setProperty("groupId", groupId);
@@ -139,7 +139,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
 
         float sectionWidth = base.width() / buttonGroups.size();
         int index = 0;
-        for (Map.Entry<String, List<OBControl>> entry : buttonGroups.entrySet()) {
+        for (Map.Entry<Long, List<OBControl>> entry : buttonGroups.entrySet()) {
             RectF section = new RectF(sectionWidth * index, base.top,
                     sectionWidth * (index + 1), base.bottom);
             OBControl group = new OBControl();
@@ -217,7 +217,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
 
     private List<OBControl> getAllButtons() {
         ArrayList<OBControl> temp = new ArrayList<>();
-        for (Map.Entry<String, List<OBControl>> entry : buttonGroups.entrySet()) {
+        for (Map.Entry<Long, List<OBControl>> entry : buttonGroups.entrySet()) {
             temp.addAll(entry.getValue());
         }
         return temp;
