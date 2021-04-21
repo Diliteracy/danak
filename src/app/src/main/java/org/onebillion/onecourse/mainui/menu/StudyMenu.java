@@ -278,8 +278,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
             addStar();
         }
         lockScreen();
-        if (count == 15) {
-            createFifteenStars();
+        if (count <= 15) {
+            createFifteenOrLessStars();
         } else {
             for (int index = 0; index < stars.size(); index++) {
                 OBGroup star = stars.get(index);
@@ -310,7 +310,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         unlockScreen();
     }
 
-    private void createFifteenStars() {
+    private void createFifteenOrLessStars() {
         for (int index = 0; index < stars.size(); index++) {
             OBGroup star = stars.get(index);
             OBGroup firstTempStar = (OBGroup) objectDict.get("top_bar_star_1").copy();

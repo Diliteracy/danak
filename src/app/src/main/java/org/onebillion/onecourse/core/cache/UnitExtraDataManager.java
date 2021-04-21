@@ -6,31 +6,33 @@ import android.content.SharedPreferences;
 
 public class UnitExtraDataManager {
     private final String SHARED_PREFERENCES_NAME = "unit_extra_data";
-    private final String ACTIVE_STUDY_LIST = "active_study_list";
-    private final String CURRENT_STUDY_UNIT_INDEX_OF_LIST = "current_study_unit_index_of_list_";
+    private final String ACTIVE_STUDY_LIST_OF_USER = "active_study_list_of_user_";
+    private final String CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER = "current_study_unit_index_of_list_of_user_";
     private final String SHOULD_UPDATE_UNITS_IN_DB = "should_update_units_in_db";
-    private final String LAST_COMPLETED_DAY_OF_LIST = "last_completed_day_of_list_";
-    private final String IS_WORK_DAY_COMPLETED_OF_LIST = "is_work_day_completed_of_list_";
+    private final String LAST_WORK_DAY_OF_LIST_OF_USER = "last_work_day_of_list_of_user_";
+    private final String IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER = "is_work_day_completed_of_list_of_user_";
+    private final String CURRENT_USER = "current_user";
     private final SharedPreferences prefs;
 
     protected UnitExtraDataManager(Activity activity) {
         this.prefs = activity.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
-    public void setActiveStudyList(long listId) {
-        prefs.edit().putLong(ACTIVE_STUDY_LIST, listId).apply();
+    public void setActiveStudyList(long userId, long listId) {
+        prefs.edit().putLong(ACTIVE_STUDY_LIST_OF_USER + userId, listId).apply();
     }
 
-    public long getActiveStudyList() {
-        return prefs.getLong(ACTIVE_STUDY_LIST, -1);
+    public long getActiveStudyList(long userId) {
+        return prefs.getLong(ACTIVE_STUDY_LIST_OF_USER + userId, -1);
     }
 
-    public void setCurrentStudyUnitIndexForList(long listId, int index) {
-        prefs.edit().putInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST + listId, index).apply();
+    public void setCurrentStudyUnitIndex(long userId, long listId, int index) {
+        prefs.edit().putInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId,
+                index).apply();
     }
 
-    public int getCurrentStudyUnitIndexOfList(long listId) {
-        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST + listId, 1);
+    public int getCurrentStudyUnitIndex(long userId, long listId) {
+        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 1);
     }
 
     public void setShouldUpdateUnitsInDb(boolean shouldUpdateUnitsInDb) {
@@ -41,19 +43,29 @@ public class UnitExtraDataManager {
         return prefs.getBoolean(SHOULD_UPDATE_UNITS_IN_DB, false);
     }
 
-    public void setLastWorkDayForList(long listId, long day) {
-        prefs.edit().putLong(LAST_COMPLETED_DAY_OF_LIST + listId, day).apply();
+    public void setLastWorkDay(long userId, long listId, long day) {
+        prefs.edit().putLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, day).apply();
     }
 
-    public long getLastWorkDayOfList(long listId) {
-        return prefs.getLong(LAST_COMPLETED_DAY_OF_LIST + listId, -1);
+    public long getLastWorkDay(long userId, long listId) {
+        return prefs.getLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, -1);
     }
 
-    public void setWorkDayCompletedForList(long listId) {
-        prefs.edit().putBoolean(IS_WORK_DAY_COMPLETED_OF_LIST + listId, true).apply();
+    public void setWorkDayComplete(long userId, long listId) {
+        prefs.edit().putBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
+                true).apply();
     }
 
-    public boolean isWorkDayCompletedOfList(long listId) {
-        return prefs.getBoolean(IS_WORK_DAY_COMPLETED_OF_LIST + listId, false);
+    public boolean isWorkDayCompleted(long userId, long listId) {
+        return prefs.getBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
+                false);
+    }
+
+    public void setCurrentUser(long userId) {
+        prefs.edit().putLong(CURRENT_USER, userId).apply();
+    }
+
+    public long getCurrentUser() {
+        return prefs.getLong(CURRENT_USER, -1);
     }
 }
