@@ -1,10 +1,11 @@
 package org.onebillion.onecourse.core.database.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity
+@Entity(indices = {@Index(value = {"name"},
+        unique = true)})
 public class ListEntity {
     @PrimaryKey(autoGenerate = true)
     public long id;

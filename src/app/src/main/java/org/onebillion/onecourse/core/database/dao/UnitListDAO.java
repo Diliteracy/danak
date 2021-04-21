@@ -11,9 +11,11 @@ import java.util.List;
 @Dao
 public
 interface UnitListDAO {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(UnitListEntity entity);
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    List<Long> insertUnitLists(List<UnitListEntity> entity);
 
     @Query("SELECT * FROM UnitListEntity JOIN ListEntity " +
             "ON ListEntity.id = UnitListEntity.listId " +
