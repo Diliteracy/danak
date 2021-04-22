@@ -21,10 +21,10 @@ public class UnitListEntity {
     @NonNull
     public long id;
     public long listId;
-    public long unitId;
+    public String unitId;
     public long step;
 
-    public UnitListEntity(long listId, long unitId,long step) {
+    public UnitListEntity(long listId, String unitId,long step) {
         this.listId = listId;
         this.unitId = unitId;
         this.step = step;
