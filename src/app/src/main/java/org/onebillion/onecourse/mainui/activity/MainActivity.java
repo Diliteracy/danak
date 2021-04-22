@@ -8,6 +8,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.database.Cursor;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.media.AudioManager;
@@ -33,6 +34,9 @@ import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.entity.UnitListEntity;
+import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
+import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
@@ -268,8 +272,40 @@ public class MainActivity extends AppCompatActivity {
                     if (new PreferencesManager(this)
                             .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
                         List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
-                        UnitManager manager = new UnitManager(ApplicationDatabase.getInstance(this), paths.get(0).exists() ? paths.get(0) : paths.get(1));
+                        ApplicationDatabase database = ApplicationDatabase.getInstance(this);
+                        UnitManager manager = new UnitManager(database, paths.get(0).exists() ? paths.get(0) : paths.get(1));
                         manager.loadUnits();
+
+                        OBUtils.runOnOtherThread(() -> {
+                            DBSQL db = null;
+                            int lastVersionUnitStep = -1;
+                            String key = "";
+                            try {
+                                db = new DBSQL(false);
+                                db.beginTransaction();
+                                Cursor cursor1 = db.select("SELECT MAX(unitid) FROM unitinstances");
+                                lastVersionUnitStep = cursor1.getInt(0);
+                                Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
+                                key = cursor2.getString(0);
+                                db.commitTransaction();
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            } finally {
+                                if(db != null)
+                                    db.close();
+                            }
+
+                            if (lastVersionUnitStep != -1 && !key.equals("")) {
+                                String listName = key.startsWith("1.1.1") ? "danak1" : "danak2";
+                                long listId = database.listDAO().getListIdByName(listName);
+                                UnitListEntity unitListEntity = database.unitListDAO()
+                                        .getUnitList(listId, lastVersionUnitStep);
+                                database.userActivityDAO().setUserActivity(
+                                        new UserActivityEntity(1,
+                                                unitListEntity.getId(),
+                                                System.currentTimeMillis()));
+                            }
+                        });
                     }
                 };
 
