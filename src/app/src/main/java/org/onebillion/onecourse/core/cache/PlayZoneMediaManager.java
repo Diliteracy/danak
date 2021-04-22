@@ -8,7 +8,9 @@ import com.google.gson.Gson;
 
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -51,12 +53,12 @@ public class PlayZoneMediaManager {
         savePlayZoneMedia(data);
     }
 
-    public HashMap<String, HashMap<String, String>> getAllPlayZoneMedias() {
+    public List<HashMap<String, String>> getAllPlayZoneMedias() {
         HashMap<String, String> prefsData = (HashMap<String, String>) prefs.getAll();
-        HashMap<String, HashMap<String, String>> allMedia = new HashMap<>();
+        List<HashMap<String, String>> allMedia = new ArrayList<>();
 
         for (Map.Entry<String, String> entry : prefsData.entrySet()) {
-            allMedia.put(entry.getKey(), new Gson().fromJson(entry.getValue(), HashMap.class));
+            allMedia.add(new Gson().fromJson(entry.getValue(), HashMap.class));
         }
 
         return allMedia;

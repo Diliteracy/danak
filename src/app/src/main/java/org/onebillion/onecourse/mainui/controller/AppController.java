@@ -1,8 +1,10 @@
 package org.onebillion.onecourse.mainui.controller;
 
-import android.graphics.Color;
 import android.util.ArrayMap;
 import android.widget.Toast;
+
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Multimap;
 
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.core.cache.ListStatusConfig;
@@ -39,8 +41,8 @@ import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,6 +76,8 @@ public class AppController {
 
     private LinkedHashMap<UnitEntity, Integer> currentUnits = new LinkedHashMap<>();
     private UnitEntity currentUnit;
+    private List<UnitEntity> playZoneUnits;
+    private List<HashMap<String, String>> playZoneMedias;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -280,10 +284,10 @@ public class AppController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
-        if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
+        if (previousSection instanceof IStudyMenu) {
+            goToNextStudyUnit();
+        } else if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
-        } else if (currentSection instanceof IPlayZoneMenu) {
-            onBackToPlayZoneMenu();
         }
     }
 
@@ -519,53 +523,78 @@ public class AppController {
 
     ////////////////////// PLAYZONE ///////////////////////////
 
+    public void onBackToPlayZoneMenu(String thumbnail) {
+        if (thumbnail != null) {
+            playZoneMenu.animateMediaThumbnailOn(thumbnail,
+                    rectColors.get(new Random().nextInt(rectColors.size())));
+        }
+    }
+
     /**
      * زمانی که PlayZoneMenu باز میشود این متد کال میشود
      */
     private void onPlayZoneMenuOpened() {
-        playZoneMenu.createCircleButtons(Collections.nCopies(5, null));
-//        Multimap<String, Integer> temp = ArrayListMultimap.create();
-//        temp.put("thumbnail_beach.png", Color.MAGENTA);
-//        temp.put("thumbnail_beach.png", Color.GREEN);
-//        temp.put("thumbnail_beach.png", Color.YELLOW);
-//        temp.put("thumbnail_beach.png", Color.BLUE);
-//        temp.put("thumbnail_beach.png", Color.BLACK);
-//        temp.put("thumbnail_beach.png", Color.CYAN);
-//        playZoneMenu.loadMediaIcons(temp);
+        List<ListEntity> playZoneLists = unitManager.getPlayZoneLists();
+        List<String> listenedStories = preferencesManager.getUnitExtraDataManager()
+                .getListenedStories();
+        playZoneUnits = unitManager.getPlayZoneUnits(playZoneLists.get(0).getId(), listenedStories);
+        List<String> unitIcons = new ArrayList<>();
+        for (UnitEntity unit : playZoneUnits) {
+            if (unit.getTarget() == "OC_BedtimeStory") {
+                preferencesManager.getUnitExtraDataManager().addListenedStory(unit.caption());
+            }
+            unitIcons.add(getPlayZoneUnitIconPath(unit.getIcon()));
+        }
+
+        playZoneMenu.createCircleButtons(unitIcons);
+
+        playZoneMedias = preferencesManager.getPlayZoneMediaManager().getAllPlayZoneMedias();
+        List<String> mediaThumbnails = new ArrayList<>();
+        for (HashMap<String, String> entry : playZoneMedias) {
+            mediaThumbnails.add(entry.get("thumbnail"));
+        }
+        playZoneMenu.loadMediaThumbnails(mediaThumbnails, rectColors);
+
         playZoneMenu.intro();
     }
 
     /**
      * وقتی بر روی دکمه دایره شکل در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnCircleButtonClick() {
-        new LibraryMenu().open();
+    private void playZoneMenuOnCircleButtonClick(int index) {
+        UnitEntity clickedUnit = playZoneUnits.get(index);
+        if (clickedUnit.getTarget() == "OC_Library") {
+            new LibraryMenu().open();
+        } else {
+            startUnit(clickedUnit, 0);
+        }
     }
 
     /**
      * وقتی بر روی تصویر کوچکِ مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnMediaThumbnailClick() {
-        Map<String, String> parameters = new ArrayMap<>();
-        parameters.put("theme", "animals");
-        parameters.put("doodle", "thumbnail_beach.png");
-        playZoneMenu.playMedia(PlayZoneMediaUtils.MEDIA_DOODLE, parameters, 0);
+    private void playZoneMenuOnMediaThumbnailClick(int index) {
+        HashMap<String, String> media = playZoneMedias.get(index);
+        playZoneMenu.playMedia(Integer.parseInt(media.get("type")), media, index);
     }
 
     /**
      *  وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnMediaDeleteButtonClick() {
-        playZoneMenu.deleteMediaThumbnail(0);
-//        PlayZoneMediaUtils.deleteMediaFile(PlayZoneMediaUtils.MEDIA_TEXT, null,
-//                "thumbnail_beach.png");
-    }
-
-    /**
-     * وقتی از هر جایی با استفاده از دکمه ی بازگشت به بخش بازی ها بر میگردیم این متد کال میشود
-     */
-    private void onBackToPlayZoneMenu() {
-//        playZoneMenu.animateMediaThumbnailOn("thumbnail_beach.png", Color.RED);
+    private void playZoneMenuOnMediaDeleteButtonClick(int index) {
+        playZoneMenu.deleteMediaThumbnail(index);
+        HashMap<String, String> media = playZoneMedias.get(index);
+        int mediaType = Integer.parseInt(media.get("type"));
+        if (mediaType == PlayZoneMediaUtils.MEDIA_VIDEO) {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    media.get("doodle"), media.get("thumbnail"));
+        } else if (mediaType == PlayZoneMediaUtils.MEDIA_DOODLE) {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    media.get("video"), media.get("thumbnail"));
+        } else {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    null, media.get("thumbnail"));
+        }
     }
 
     /**
@@ -751,8 +780,13 @@ public class AppController {
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                            OBSystemsManager.sharedManager.setCurrentUnit(
-                                    unit.getCaption() + "." + repeat);
+                            if (repeat != 0) {
+                                OBSystemsManager.sharedManager.setCurrentUnit(
+                                        unit.getCaption() + "." + repeat);
+                            } else {
+                                OBSystemsManager.sharedManager.setCurrentUnit(
+                                        unit.getCaption());
+                            }
                         }
                         // todo
 //                        startUnitInstanceTimeout(currentUnitInstance);
@@ -838,5 +872,13 @@ public class AppController {
 
     private String getStudyUnitIconPath(String icon) {
         return "masterlists/community_fa/icons/" + icon + ".png";
+    }
+
+    private String getPlayZoneUnitIconPath(String icon) {
+        return "masterlists/playzone_fa/icons/" + icon + ".png";
+    }
+
+    private String getLibraryUnitIconPath(String icon) {
+        return "masterlists/library_fa/icons/" + icon + ".png";
     }
 }
