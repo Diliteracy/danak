@@ -78,6 +78,9 @@ public class AppController {
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
     private List<HashMap<String, String>> playZoneMedias;
+    private List<UnitEntity> libraryUnitsLevelOne;
+    private List<UnitEntity> libraryUnitsLevelTwo;
+    private List<UnitEntity> libraryUnitsLevelThree;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -611,11 +614,40 @@ public class AppController {
      * زمانی که LibraryMenu باز میشود این متد کال میشود
      */
     private void onLibraryMenuOpened() {
-        libraryMenu.createBookIcons(Collections.nCopies(23, null));
+        List<ListEntity> libraryLists = unitManager.getLibraryLists();
+        libraryUnitsLevelOne = unitManager.getLibraryUnits(libraryLists.get(0), 1);
+        libraryUnitsLevelTwo = unitManager.getLibraryUnits(libraryLists.get(0), 2);
+        libraryUnitsLevelThree = unitManager.getLibraryUnits(libraryLists.get(0), 3);
+        List<String> libraryUnitsLevelOneIcons = new ArrayList<>();
+        List<String> libraryUnitsLevelTwoIcons = new ArrayList<>();
+        List<String> libraryUnitsLevelThreeIcons = new ArrayList<>();
+        for (UnitEntity unitEntity : libraryUnitsLevelOne) {
+            libraryUnitsLevelOneIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+        for (UnitEntity unitEntity : libraryUnitsLevelTwo) {
+            libraryUnitsLevelTwoIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+        for (UnitEntity unitEntity : libraryUnitsLevelThree) {
+            libraryUnitsLevelThreeIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+
+        libraryMenu.createBookIcons(libraryUnitsLevelOneIcons, 1);
+        libraryMenu.createBookIcons(libraryUnitsLevelTwoIcons, 2);
+        libraryMenu.createBookIcons(libraryUnitsLevelThreeIcons, 3);
     }
 
-    private void libraryOnBookIconClick() {
-        int x = 0;
+    private void libraryOnBookIconClick(int level, int iconIndex) {
+        switch (level) {
+            case 1:
+                startUnit(libraryUnitsLevelOne.get(iconIndex), 0);
+                break;
+            case 2:
+                startUnit(libraryUnitsLevelTwo.get(iconIndex), 0);
+                break;
+            case 3:
+                startUnit(libraryUnitsLevelThree.get(iconIndex), 0);
+                break;
+        }
     }
 
     /**
