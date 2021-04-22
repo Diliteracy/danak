@@ -24,6 +24,9 @@ interface ListDAO {
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
     long getListIdByName(String name);
+
+    @Query("SELECT name FROM ListEntity WHERE id = :id")
+    String getListNameById(long id);
 //    @Insert
 //    void createList();
 //    @Delete
