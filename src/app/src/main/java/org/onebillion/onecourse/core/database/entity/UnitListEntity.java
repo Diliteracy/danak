@@ -2,8 +2,6 @@ package org.onebillion.onecourse.core.database.entity;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 @Entity/*(foreignKeys = {
@@ -27,6 +25,38 @@ public class UnitListEntity {
     public UnitListEntity(long listId, String unitId,long step) {
         this.listId = listId;
         this.unitId = unitId;
+        this.step = step;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public long getListId() {
+        return listId;
+    }
+
+    public void setListId(long listId) {
+        this.listId = listId;
+    }
+
+    public String getUnitId() {
+        return unitId;
+    }
+
+    public void setUnitId(String unitId) {
+        this.unitId = unitId;
+    }
+
+    public long getStep() {
+        return step;
+    }
+
+    public void setStep(long step) {
         this.step = step;
     }
 }
