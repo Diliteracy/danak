@@ -17,6 +17,7 @@ import org.onebillion.onecourse.core.media.OBVideoRecorder;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.controller.AppController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
@@ -198,6 +199,8 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                         );
 
                 OBUtils.runOnOtherThread(this::animateRecordFinish);
+
+                AppController.getInstance().onBackToPlayZoneMenu(thumbnalFileName);
             } catch (Exception e) {
                 exitEvent();
             }

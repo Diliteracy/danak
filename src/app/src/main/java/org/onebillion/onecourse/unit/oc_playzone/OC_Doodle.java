@@ -23,6 +23,7 @@ import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.AppController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.opengl.OBRenderer;
@@ -562,7 +563,7 @@ public class OC_Doodle extends OC_SectionController {
         return b2;
     }
 
-    void saveContentsToDisk() {
+    String saveContentsToDisk() {
         Bitmap cont = drawOn.layer.getContents();
         List<String> names = mediasNamesForNewFile(MEDIA_DOODLE);
         String name = names.get(1);
@@ -583,6 +584,7 @@ public class OC_Doodle extends OC_SectionController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return thumbname;
     }
 
     public void saveDoodle() {
@@ -590,10 +592,12 @@ public class OC_Doodle extends OC_SectionController {
         params.put("theme", currentEvent());
         //  Bitmap bm = drawn(null,true);
         // KCIS_ConfigManager.getInstance().setValue("oc_doodle", drawOn);
-        saveContentsToDisk();
+        String thumbnail = saveContentsToDisk();
 
         if (!_aborting)
             OBUtils.runOnOtherThread(this::exitEvent);
+
+        AppController.getInstance().onBackToPlayZoneMenu(thumbnail);
     }
 
     public void touchDownAtPoint(PointF pt, View v) {

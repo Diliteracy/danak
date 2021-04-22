@@ -1,7 +1,5 @@
 package org.onebillion.onecourse.mainui.menu;
 
-import com.google.common.collect.Multimap;
-
 import java.util.List;
 import java.util.Map;
 
@@ -34,7 +32,7 @@ public interface IPlayZoneMenu extends IMenu {
      * مدیا هایی را در نوار پایین صفحه قرار میدهد. این متد اینیمیشن ندارد
      * @param thumbnails مپی از نام فایل تصویر کوچک و رنگ کناره ی هر تصویر کوچک
      */
-    void loadMediaThumbnails(Multimap<String, Integer> thumbnails);
+    void loadMediaThumbnails(List<String> thumbnails, List<Integer> borderColors);
 
     /**
      * مدیای یک تصویر کوچک را پخش میکند. از آنجایی که مدیا های مختلفی وجود دارد پخش آن ها متفاوت است.
@@ -64,11 +62,11 @@ public interface IPlayZoneMenu extends IMenu {
     void setOnMediaDeleteButtonClickEventListener(OnMediaDeleteButtonClickEvent action);
 
     interface OnCircleButtonClickEvent {
-        void onCircleButtonClick();
+        void onCircleButtonClick(int index);
     }
 
     interface OnMediaThumbnailClickEvent {
-        void onMediaThumbnailClick();
+        void onMediaThumbnailClick(int index);
     }
 
     interface OnMediaDeleteButtonClickEvent {
