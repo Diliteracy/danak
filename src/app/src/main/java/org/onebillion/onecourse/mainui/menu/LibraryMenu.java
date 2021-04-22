@@ -153,7 +153,7 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
                 && Math.abs(lastPosition.x - pt.x) < snapDist && pointTouchAccepted(pt)
                 && pointTouchAccepted(lastPosition)) {
             curIcon.highlight();
-            onBookIconClickEvent.onBookIconClick();
+            onBookIconClickEvent.onBookIconClick(levelGroups.indexOf(curGroup), curGroup.members.indexOf(curIcon));
             OBUtils.runOnOtherThreadDelayed(1, curIcon::lowlight);
         }
         long time = setStatus(STATUS_WAITING_FOR_DRAG);
@@ -269,65 +269,50 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
     ///////////////////////// BOOKS //////////////////////////
 
     @Override
-    public void createBookIcons(List<String> iconPaths) {
+    public void createBookIcons(List<String> iconPaths, int level) {
         OBUtils.runOnOtherThread(() -> {
             try {
-                int divide = iconPaths.size() / 3;
-                int reminder = iconPaths.size() % 3;
-                List<ArrayList<String>> icons = new ArrayList<>();
-                icons.add(new ArrayList<>(iconPaths.subList(0, divide))); // level 1
-                icons.add(new ArrayList<>(iconPaths.subList(divide, divide * 2))); // level 2
-                icons.add(new ArrayList<>(iconPaths.subList(divide * 2, divide * 3))); // level 3
-                while (reminder != 0) {
-                    icons.get(2).add(iconPaths.get(iconPaths.size() - reminder)); // add reminder(s) to level 3
-                    reminder--;
-                }
                 levelGroups = new ArrayList<>();
                 OBControl icon = objectDict.get("icon");
-                int level = 1;
                 int locIndex = 0;
-                for (int i = 0; i < icons.size(); i++) {
-                    List<String> booksLevel = icons.get(i);
-                    @SuppressLint("DefaultLocale") OBControl levelControl = objectDict.get(String.format("level_%d", level));
-                    PointF startPoint = OBMisc.copyPoint(levelControl.position());
-                    startPoint.x = icon.position().x;
-                    List<OBControl> bookIcons = new ArrayList<>();
-                    int index = 0;
-                    lockScreen();
-                    for (String iconPath : booksLevel) {
-                        OBImage bookIcon = getBookIcon(iconPath);
-                        PointF loc = OBMisc.copyPoint(startPoint);
-                        loc.x += index * 1.2 * bookIcon.width();
-                        bookIcon.setPosition(loc);
-                        bookIcons.add(bookIcon);
-                        index++;
-                    }
-                    OBGroup group = new OBGroup(bookIcons);
-                    group.setShouldTexturise(false);
-
-                    attachControl(group);
-
-                    group.setZPosition(20);
-                    levelGroups.add(group);
-                    int currentLoc = OB_Maths.randomInt(1, booksLevel.size() > 7 ? booksLevel.size() - 6 : 1);
-                    if (group.width() < limitRight - limitLeft) {
-                        PointF loc = OBMisc.copyPoint(group.position());
-                        loc.x = OB_Maths.locationForRect(0.5f, 0.5f, this.bounds()).x;
-                        group.setPosition(loc);
-                        group.disable();
-                    } else {
-                        setBookLine(group, lineLocation(group, currentLoc).x);
-                        locIndex++;
-                        group.enable();
-                    }
-                    levelControl.setProperty("books", group);
-                    group.setProperty("snap_loc", startPoint);
-                    group.setProperty("start_loc", OBMisc.copyPoint(group.position()));
-                    level++;
-                    if (group.isEnabled())
-                        setBookLine(group, lineLocation(group, locIndex % 2 == 0 ? currentLoc - 1 : currentLoc + 1).x);
-                    unlockScreen();
+                @SuppressLint("DefaultLocale") OBControl levelControl = objectDict.get(String.format("level_%d", level));
+                PointF startPoint = OBMisc.copyPoint(levelControl.position());
+                startPoint.x = icon.position().x;
+                List<OBControl> bookIcons = new ArrayList<>();
+                int index = 0;
+                lockScreen();
+                for (String iconPath : iconPaths) {
+                    OBImage bookIcon = getBookIcon(iconPath);
+                    PointF loc = OBMisc.copyPoint(startPoint);
+                    loc.x += index * 1.2 * bookIcon.width();
+                    bookIcon.setPosition(loc);
+                    bookIcons.add(bookIcon);
+                    index++;
                 }
+                OBGroup group = new OBGroup(bookIcons);
+                group.setShouldTexturise(false);
+
+                attachControl(group);
+
+                group.setZPosition(20);
+                levelGroups.add(group);
+                int currentLoc = OB_Maths.randomInt(1, iconPaths.size() > 7 ? iconPaths.size() - 6 : 1);
+                if (group.width() < limitRight - limitLeft) {
+                    PointF loc = OBMisc.copyPoint(group.position());
+                    loc.x = OB_Maths.locationForRect(0.5f, 0.5f, this.bounds()).x;
+                    group.setPosition(loc);
+                    group.disable();
+                } else {
+                    setBookLine(group, lineLocation(group, currentLoc).x);
+                    locIndex++;
+                    group.enable();
+                }
+                levelControl.setProperty("books", group);
+                group.setProperty("snap_loc", startPoint);
+                group.setProperty("start_loc", OBMisc.copyPoint(group.position()));
+                if (group.isEnabled())
+                    setBookLine(group, lineLocation(group, locIndex % 2 == 0 ? currentLoc - 1 : currentLoc + 1).x);
+                unlockScreen();
                 animateBooksOn();
                 setStatus(STATUS_WAITING_FOR_DRAG);
             } catch (Exception e) {

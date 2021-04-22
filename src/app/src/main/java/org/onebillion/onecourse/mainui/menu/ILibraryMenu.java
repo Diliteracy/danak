@@ -8,7 +8,7 @@ public interface ILibraryMenu extends IMenu {
      * این متد آیکن ها را به طور مساوی تقسیم میکند و در سه طبقه میچنید
      * @param iconPaths لیست آیکن کتاب ها
      */
-    void createBookIcons(List<String> iconPaths);
+    void createBookIcons(List<String> iconPaths, int level);
 
     /**
      * یک کال بک، برای کنترل کلیک بر روی آیکن کتاب ها، ست میکند
@@ -17,6 +17,6 @@ public interface ILibraryMenu extends IMenu {
     void setOnBookIconClickEventListener(OnBookIconClickEvent action);
 
     interface OnBookIconClickEvent {
-        void onBookIconClick();
+        void onBookIconClick(int level, int iconIndex);
     }
 }

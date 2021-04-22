@@ -34,16 +34,16 @@ public interface IStudyMenu extends IMenu {
     /**
      * ستاره ها را به ترتیب از اول رنگ میکند.
      * به این شکل که ستاره اول اولین رنگ را میگیرد، ستاره دوم رنگ دوم را و ...
-     * @param colors ستاره ها به ترتیب به رنگ های داخل این لیست در می آیند. رنگ ها rgb و به این صورت است: 255,0,0
+     * @param colors
      */
-    void setStarBarColors(List<String> colors);
+    void setStarBarColors(List<Integer> colors);
 
     /**
      * یک ستاره از سمت چپ صفحه با انیمیشن بر روی ستاره ای در Starbar قرار میدهد
      * @param color رنگ ستاره
      * @param index ایندکس ستاره ای در starbar که ستاره ی رنگی قرار است روی آن قرار بگیرد
      */
-    void animateStarToPosition(String color, int index);
+    void animateStarToPosition(int index, int color);
 
     /**
      * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
@@ -87,6 +87,12 @@ public interface IStudyMenu extends IMenu {
      * @param iconPath آدرس آیکن دکمه ی بزرگی که در این متد نمایش داده میشود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
      */
     void sayGreetingAndDay(String iconPath);
+
+    /**
+     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
+     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
+     */
+    void sayTouchTheBigButton();
 
     /**
      * آیکن بزرگی جدید از سمت راست وارد صفحه و جایگزین آیکن بزرگ قبلی (اگر وجود داشته باشد) میکند

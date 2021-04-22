@@ -7,17 +7,21 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.onecourse.core.word.OBSyllable;
+import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.onecourse.mainui.controller.AppController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_meetletter.OC_LetterBox;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.onecourse.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -278,8 +282,8 @@ public class OC_MakeSylWord extends OC_SectionController
             box.closeLid("lid_open");
             waitForSecs(0.3f);
             playAudioQueued(OBUtils.insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
-            //todo
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+
+            AppController.getInstance().unitCompleted(this);
 
     }
 

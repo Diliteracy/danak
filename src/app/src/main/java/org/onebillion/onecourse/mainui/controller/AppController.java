@@ -1,13 +1,23 @@
 package org.onebillion.onecourse.mainui.controller;
 
-import android.graphics.Color;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Multimap;
+
 import org.onebillion.onecourse.BuildConfig;
+import org.onebillion.onecourse.core.cache.ListStatusConfig;
+import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.entity.ListEntity;
+import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UserEntity;
 import org.onebillion.onecourse.core.date.DayHelper;
+import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
+import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
@@ -26,14 +36,17 @@ import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
-import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
@@ -55,6 +68,19 @@ public class AppController {
 
     private final AtomicBoolean initialized;
     private final float lowBatteryLevel;
+    private final int sessionUnitCount = 15;
+    private final List<Integer> starColors = new ArrayList<>();
+    private final List<Integer> rectColors = new ArrayList<>();
+    private final UnitManager unitManager;
+    private final PreferencesManager preferencesManager;
+
+    private LinkedHashMap<UnitEntity, Integer> currentUnits = new LinkedHashMap<>();
+    private UnitEntity currentUnit;
+    private List<UnitEntity> playZoneUnits;
+    private List<HashMap<String, String>> playZoneMedias;
+    private List<UnitEntity> libraryUnitsLevelOne;
+    private List<UnitEntity> libraryUnitsLevelTwo;
+    private List<UnitEntity> libraryUnitsLevelThree;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -66,16 +92,12 @@ public class AppController {
     private IListMenu listMenu;
     private OBSectionController currentSection;
 
-    // Just for test
-    private int currentUnitIndexTest = 0;
-
     private AppController() {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
-
-//        OBSystemsManager.sharedManager.setCurrentDay("1");
-//        OBSystemsManager.sharedManager.setCurrentWeek("1");
-//        OBSystemsManager.sharedManager.setCurrentUnit("cYl.OC_LetterTrace");
+        unitManager = new UnitManager(
+                ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
+        preferencesManager = new PreferencesManager(MainActivity.mainActivity);
     }
 
     /**
@@ -87,31 +109,71 @@ public class AppController {
         // now we are initialized
         initialized.set(true);
 
-        // show splash screen if battery is ok
-        if (!onBatteryStatusReceived()) {
-            if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
-                Observable
-                        .interval(0, 1, TimeUnit.MINUTES)
-                        .subscribeOn(Schedulers.newThread())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .doOnNext((ignored) -> {
-                            if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                    && !(currentSection instanceof IDisallowHourMenu)) {
-                                MainViewController().cleanUpAll();
-                                new DisallowHourMenu().open();
-                            } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                    && currentSection instanceof IDisallowHourMenu) {
-                                MainViewController().cleanUpAll();
-                                new SplashScreenMenu().open();
-                            }
-                        })
-                        .subscribe();
-                if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
-                    new SplashScreenMenu().open();
-                }
-            } else {
+        // choose star colors
+        Collections.shuffle(KCIS_ConfigManager.getInstance().getStarColors());
+        for (String s : KCIS_ConfigManager.getInstance().getStarColors()
+                .subList(0, sessionUnitCount)) {
+            starColors.add(OBUtils.colorFromRGBString(s));
+        }
+
+        // convert rect colors
+        for (String s : KCIS_ConfigManager.getInstance().getRectColors()) {
+            rectColors.add(OBUtils.colorFromRGBString(s));
+        }
+
+        // choose units
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        if (currentUserId == -1) {
+            // TODO: user menu?
+            currentUserId = unitManager.createUser(new UserEntity("danak", "user"));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
+        }
+        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, listId);
+        int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
+        if (preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId) == -1) {
+            new ListMenu().open();
+        }
+        if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
+                .getLastWorkDay(currentUserId, listId)) {
+            currentUnits = unitManager.getStudyUnits(listId,
+                    lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+
+            gridOpenedByRemus = true;
+            new GridMenu().open();
+        } else {
+            currentUnits = unitManager.getStudyUnits(listId,
+                    lastCompletedUnitStep + 1, sessionUnitCount);
+            preferencesManager.getUnitExtraDataManager()
+                    .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+        }
+
+        // show proper menu
+        if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
+            Observable
+                    .interval(0, 1, TimeUnit.MINUTES)
+                    .subscribeOn(Schedulers.newThread())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .doOnNext((ignored) -> {
+                        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                && !(currentSection instanceof IDisallowHourMenu)) {
+                            MainViewController().cleanUpAll();
+                            new DisallowHourMenu().open();
+                        } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                                && currentSection instanceof IDisallowHourMenu) {
+                            MainViewController().cleanUpAll();
+                            new SplashScreenMenu().open();
+                        }
+                    })
+                    .subscribe();
+            if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                    && !(currentSection instanceof IGridMenu)
+                    && !(currentSection instanceof IListMenu)) {
                 new SplashScreenMenu().open();
             }
+        } else {
+            new SplashScreenMenu().open();
         }
     }
 
@@ -225,10 +287,10 @@ public class AppController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
-        if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
+        if (previousSection instanceof IStudyMenu) {
+            goToNextStudyUnit();
+        } else if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
-        } else if (currentSection instanceof IPlayZoneMenu) {
-            onBackToPlayZoneMenu();
         }
     }
 
@@ -243,6 +305,13 @@ public class AppController {
 
     private void onSplashScreenClick() {
         splashScreenMenu.close(() -> onSplashScreenMenuClosed(false));
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        if (preferencesManager.getUnitExtraDataManager().isWorkDayCompleted(currentUserId, activeList)) {
+            new GridMenu().open();
+        } else {
+            new StudyMenu().open();
+        }
     }
 
     /**
@@ -252,9 +321,10 @@ public class AppController {
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         splashScreenMenu = null;
 
-        if (!sectionExited) {
-            new StudyMenu().open();
-        }
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        preferencesManager.getUnitExtraDataManager()
+                .setLastWorkDay(currentUserId, activeList, DayHelper.getCurrentDay());
     }
 
     ////////////////////// LOW BATTERY MENU //////////////////////
@@ -298,30 +368,31 @@ public class AppController {
      * زمانی که StudyMenu باز میشود این متد کال میشود
      */
     private void onStudyMenuOpened() {
-        studyMenu.setBottomRightLabel("Test");
-        studyMenu.resetStarBar(15);
-//        studyMenu.sayIntroDialog("masterlists/community_fa/icons/icon_0003.png");
-        studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png",true);
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
+
+        studyMenu.resetStarBar(currentUnits.size());
+        if (currentStudyUnitIndex != 1)
+            studyMenu.setStarBarColors(starColors.subList(0, currentStudyUnitIndex - 1));
+
+        goToNextStudyUnit();
     }
 
     /**
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-//        studyMenu.animateStarToPosition("255,0,0", currentUnitIndexTest++);
-//        if (currentUnitIndexTest > 14)
-//            studyMenu.close(() -> onStudyMenuClosed(false));
-//        else
-//            studyMenu.animateBigIcon("masterlists/community_fa/icons/icon_0003.png", true);
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
 
-        Unit unit = new Unit();
-        unit.setUniversalKey("cYl.OC_LetterTrace");
-        unit.setTarget("OC_LetterTrace");
-        unit.setConfig("oc-lettersandsounds,oc-literacy-gen");
-        unit.setParams("lt/letter=ا/notraces=4/intro=true");
-        unit.setIconId("lettertrace_1");
+        List<Integer> repeats = new ArrayList<>(currentUnits.values());
 
-        startUnit(unit);
+        int repeat = repeats.get(currentStudyUnitIndex);
+        startUnit(currentUnit, repeat);
     }
 
     /**
@@ -354,29 +425,67 @@ public class AppController {
      * زمانی که GridMenu به صورت عادی و بدون استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedNormally() {
-        gridMenu.resetStarBar(15);
+        // starbar
+        gridMenu.resetStarBar(currentUnits.size());
         gridMenu.showStarBar();
-        gridMenu.setStartBarColors(Collections.nCopies(15, "255,0,0"));
-        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
-        gridMenu.resetRectBar(50);
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(true, true,
-                1, 50, Arrays.asList(Color.GREEN, Color.MAGENTA));
+        gridMenu.setStarBarColors(starColors);
+
+        // grid
+        List<String> unitIcons = new ArrayList<>();
+        for (Map.Entry<UnitEntity, Integer> entry : currentUnits.entrySet()) {
+            unitIcons.add(getStudyUnitIconPath(entry.getKey().getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
+
+        // rectbar
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int totalUnitsCount = unitManager.getUnitCountByListId(activeList);
+        int rectCount = totalUnitsCount / (sessionUnitCount * 7);
+        gridMenu.resetRectBar(rectCount);
+
+        // presenter
+        int completedUnitsCount = unitManager
+                .getLastCompletedUnitStepOfList(currentUserId, activeList);
+        int firstUnitStepOfToday = completedUnitsCount - sessionUnitCount;
+        boolean newLevelReached = firstUnitStepOfToday < rectCount && rectCount < completedUnitsCount;
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true, rectCount,
+                Collections.nCopies(completedUnitsCount / (sessionUnitCount * 7),
+                        rectColors.get(new Random().nextInt(rectColors.size()))));
     }
 
     /**
      * زمانی که GridMenu با استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedByRemus() {
-        gridMenu.resetGrid(Collections.nCopies(15, "masterlists/community_fa/icons/icon_0000.png"));
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
+
+        List<String> unitIcons = new ArrayList<>();
+        for (Map.Entry<UnitEntity, Integer> entry : currentUnits.entrySet()) {
+            unitIcons.add(getStudyUnitIconPath(entry.getKey().getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
+
         gridMenu.showPlayZoneBox();
     }
 
     /**
      * وقتی بر روی آیکن کوچک در gridMenu کلیک میشود، این متد کال میشود
      */
-    private void gridMenuOnSmallIconClick() {
-        gridMenu.animateStarToSmallIcon(0, "255,255,0");
+    private void gridMenuOnSmallIconClick(int index) {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
+
+        currentUnit = getStudyUnit(index);
+        List<Integer> repeats = new ArrayList<>(currentUnits.values());
+        int repeat = repeats.get(currentStudyUnitIndex);
+
+        startUnit(currentUnit, repeat);
     }
 
     /**
@@ -417,53 +526,78 @@ public class AppController {
 
     ////////////////////// PLAYZONE ///////////////////////////
 
+    public void onBackToPlayZoneMenu(String thumbnail) {
+        if (thumbnail != null) {
+            playZoneMenu.animateMediaThumbnailOn(thumbnail,
+                    rectColors.get(new Random().nextInt(rectColors.size())));
+        }
+    }
+
     /**
      * زمانی که PlayZoneMenu باز میشود این متد کال میشود
      */
     private void onPlayZoneMenuOpened() {
-        playZoneMenu.createCircleButtons(Collections.nCopies(5, null));
-//        Multimap<String, Integer> temp = ArrayListMultimap.create();
-//        temp.put("thumbnail_beach.png", Color.MAGENTA);
-//        temp.put("thumbnail_beach.png", Color.GREEN);
-//        temp.put("thumbnail_beach.png", Color.YELLOW);
-//        temp.put("thumbnail_beach.png", Color.BLUE);
-//        temp.put("thumbnail_beach.png", Color.BLACK);
-//        temp.put("thumbnail_beach.png", Color.CYAN);
-//        playZoneMenu.loadMediaIcons(temp);
+        List<ListEntity> playZoneLists = unitManager.getPlayZoneLists();
+        List<String> listenedStories = preferencesManager.getUnitExtraDataManager()
+                .getListenedStories();
+        playZoneUnits = unitManager.getPlayZoneUnits(playZoneLists.get(0).getId(), listenedStories);
+        List<String> unitIcons = new ArrayList<>();
+        for (UnitEntity unit : playZoneUnits) {
+            if (unit.getTarget() == "OC_BedtimeStory") {
+                preferencesManager.getUnitExtraDataManager().addListenedStory(unit.caption());
+            }
+            unitIcons.add(getPlayZoneUnitIconPath(unit.getIcon()));
+        }
+
+        playZoneMenu.createCircleButtons(unitIcons);
+
+        playZoneMedias = preferencesManager.getPlayZoneMediaManager().getAllPlayZoneMedias();
+        List<String> mediaThumbnails = new ArrayList<>();
+        for (HashMap<String, String> entry : playZoneMedias) {
+            mediaThumbnails.add(entry.get("thumbnail"));
+        }
+        playZoneMenu.loadMediaThumbnails(mediaThumbnails, rectColors);
+
         playZoneMenu.intro();
     }
 
     /**
      * وقتی بر روی دکمه دایره شکل در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnCircleButtonClick() {
-        new LibraryMenu().open();
+    private void playZoneMenuOnCircleButtonClick(int index) {
+        UnitEntity clickedUnit = playZoneUnits.get(index);
+        if (clickedUnit.getTarget() == "OC_Library") {
+            new LibraryMenu().open();
+        } else {
+            startUnit(clickedUnit, 0);
+        }
     }
 
     /**
      * وقتی بر روی تصویر کوچکِ مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnMediaThumbnailClick() {
-        Map<String, String> parameters = new ArrayMap<>();
-        parameters.put("theme", "animals");
-        parameters.put("doodle", "thumbnail_beach.png");
-        playZoneMenu.playMedia(PlayZoneMediaUtils.MEDIA_DOODLE, parameters, 0);
+    private void playZoneMenuOnMediaThumbnailClick(int index) {
+        HashMap<String, String> media = playZoneMedias.get(index);
+        playZoneMenu.playMedia(Integer.parseInt(media.get("type")), media, index);
     }
 
     /**
      *  وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
-    private void playZoneMenuOnMediaDeleteButtonClick() {
-        playZoneMenu.deleteMediaThumbnail(0);
-//        PlayZoneMediaUtils.deleteMediaFile(PlayZoneMediaUtils.MEDIA_TEXT, null,
-//                "thumbnail_beach.png");
-    }
-
-    /**
-     * وقتی از هر جایی با استفاده از دکمه ی بازگشت به بخش بازی ها بر میگردیم این متد کال میشود
-     */
-    private void onBackToPlayZoneMenu() {
-//        playZoneMenu.animateMediaThumbnailOn("thumbnail_beach.png", Color.RED);
+    private void playZoneMenuOnMediaDeleteButtonClick(int index) {
+        playZoneMenu.deleteMediaThumbnail(index);
+        HashMap<String, String> media = playZoneMedias.get(index);
+        int mediaType = Integer.parseInt(media.get("type"));
+        if (mediaType == PlayZoneMediaUtils.MEDIA_VIDEO) {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    media.get("doodle"), media.get("thumbnail"));
+        } else if (mediaType == PlayZoneMediaUtils.MEDIA_DOODLE) {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    media.get("video"), media.get("thumbnail"));
+        } else {
+            PlayZoneMediaUtils.deleteMediaFile(mediaType,
+                    null, media.get("thumbnail"));
+        }
     }
 
     /**
@@ -480,11 +614,40 @@ public class AppController {
      * زمانی که LibraryMenu باز میشود این متد کال میشود
      */
     private void onLibraryMenuOpened() {
-        libraryMenu.createBookIcons(Collections.nCopies(23, null));
+        List<ListEntity> libraryLists = unitManager.getLibraryLists();
+        libraryUnitsLevelOne = unitManager.getLibraryUnits(libraryLists.get(0), 1);
+        libraryUnitsLevelTwo = unitManager.getLibraryUnits(libraryLists.get(0), 2);
+        libraryUnitsLevelThree = unitManager.getLibraryUnits(libraryLists.get(0), 3);
+        List<String> libraryUnitsLevelOneIcons = new ArrayList<>();
+        List<String> libraryUnitsLevelTwoIcons = new ArrayList<>();
+        List<String> libraryUnitsLevelThreeIcons = new ArrayList<>();
+        for (UnitEntity unitEntity : libraryUnitsLevelOne) {
+            libraryUnitsLevelOneIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+        for (UnitEntity unitEntity : libraryUnitsLevelTwo) {
+            libraryUnitsLevelTwoIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+        for (UnitEntity unitEntity : libraryUnitsLevelThree) {
+            libraryUnitsLevelThreeIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        }
+
+        libraryMenu.createBookIcons(libraryUnitsLevelOneIcons, 1);
+        libraryMenu.createBookIcons(libraryUnitsLevelTwoIcons, 2);
+        libraryMenu.createBookIcons(libraryUnitsLevelThreeIcons, 3);
     }
 
-    private void libraryOnBookIconClick() {
-        int x = 0;
+    private void libraryOnBookIconClick(int level, int iconIndex) {
+        switch (level) {
+            case 1:
+                startUnit(libraryUnitsLevelOne.get(iconIndex), 0);
+                break;
+            case 2:
+                startUnit(libraryUnitsLevelTwo.get(iconIndex), 0);
+                break;
+            case 3:
+                startUnit(libraryUnitsLevelThree.get(iconIndex), 0);
+                break;
+        }
     }
 
     /**
@@ -501,19 +664,61 @@ public class AppController {
      * زمانی که ListMenu باز میشود این متد کال میشود
      */
     private void onListMenuOpened() {
-//        listMenu.createGroup("danak4", "داناک ۴");
-//        listMenu.createGroup("danak3", "داناک ۳");
-        listMenu.createGroup("danak2", "داناک ۲");
-        listMenu.createGroup("danak1", "داناک ۱");
-        listMenu.createButton("danak1", IListMenu.Command.START);
-        listMenu.createButton("danak2", IListMenu.Command.START_OVER);
-        listMenu.createButton("danak2", IListMenu.Command.CONTINUE);
-//        listMenu.createButton("danak3", IListMenu.Command.START);
-//        listMenu.createButton("danak4", IListMenu.Command.START);
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        LinkedHashMap<ListEntity, ListStatusConfig> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
+        for (Map.Entry<ListEntity, ListStatusConfig> entry : studyLists.entrySet()) {
+            ListEntity list = entry.getKey();
+            listMenu.createGroup(list.id, list.name);
+            switch (entry.getValue()) {
+                case NOT_YET_STARTED:
+                    listMenu.createButton(list.id, IListMenu.Command.START);
+                    break;
+                case STARTED:
+                    listMenu.createButton(list.id, IListMenu.Command.START_OVER);
+                    listMenu.createButton(list.id, IListMenu.Command.CONTINUE);
+                    break;
+                case COMPLETED:
+                    listMenu.createButton(list.id, IListMenu.Command.START_OVER);
+                    break;
+            }
+        }
         listMenu.refreshGroups();
     }
 
-    private void listOnButtonClick(String groupId, IListMenu.Command command) {
+    private void listOnButtonClick(long listId, IListMenu.Command command) {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        preferencesManager.getUnitExtraDataManager().setActiveStudyList(currentUserId, listId);
+
+        switch (command) {
+            case START:
+                currentUnits = unitManager.getStudyUnits(currentUserId, listId, 1, sessionUnitCount);
+                preferencesManager.getUnitExtraDataManager()
+                        .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+                break;
+            case CONTINUE:
+                int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(currentUserId, listId);
+                int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentStudyUnitIndex(currentUserId, listId);
+
+                if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
+                        .getLastWorkDay(currentUserId, listId)) {
+                    currentUnits = unitManager.getStudyUnits(currentUserId, listId,
+                            lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+                } else {
+                    currentUnits = unitManager.getStudyUnits(currentUserId, listId,
+                            lastCompletedUnitStep + 1, sessionUnitCount);
+                    preferencesManager.getUnitExtraDataManager()
+                            .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+                }
+                break;
+            case START_OVER:
+                // TODO: confirmation dialog?
+                currentUnits = unitManager.getStudyUnits(currentUserId, listId, 1, sessionUnitCount);
+                preferencesManager.getUnitExtraDataManager()
+                        .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+                break;
+        }
+
         listMenu.close(() -> onListMenuClosed(false));
     }
 
@@ -551,7 +756,47 @@ public class AppController {
 
     //////////////////// UNIT /////////////////////////////////
 
-    private void startUnit(final Unit unit) {
+    public void unitCompleted(OBSectionController sectionController) {
+        List<UnitEntity> unitEntities = new ArrayList<>(currentUnits.keySet());
+        int starColor = starColors.get(unitEntities.indexOf(currentUnit));
+
+        try {
+            ((OC_SectionController) sectionController).displayAward2(starColor);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if(!sectionController._aborting)
+            sectionController.exitEvent();
+
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
+                .isWorkDayCompleted(currentUserId, activeList);
+        if (isWorkDayCompleted) {
+            if (gridMenu != null)
+                gridMenu.animateStarToSmallIcon(unitEntities.indexOf(currentUnit), starColor);
+        } else {
+            if (studyMenu != null) {
+                studyMenu.animateStarToPosition(unitEntities.indexOf(currentUnit), starColor);
+
+                int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentStudyUnitIndex(currentUserId, activeList);
+                if (currentStudyUnitIndex == sessionUnitCount) {
+                    studyMenu.close(() -> onStudyMenuClosed(false));
+
+                    preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
+                } else {
+                    preferencesManager.getUnitExtraDataManager()
+                            .setCurrentStudyUnitIndex(
+                                    currentUserId, activeList, currentStudyUnitIndex + 1);
+
+                    goToNextStudyUnit();
+                }
+            }
+        }
+    }
+
+    private void startUnit(final UnitEntity unit, int repeat) {
         final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         new OBRunnableSyncUI()
         {
@@ -567,7 +812,13 @@ public class AppController {
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                            OBSystemsManager.sharedManager.setCurrentUnit(unit.getUniversalKey());
+                            if (repeat != 0) {
+                                OBSystemsManager.sharedManager.setCurrentUnit(
+                                        unit.getCaption() + "." + repeat);
+                            } else {
+                                OBSystemsManager.sharedManager.setCurrentUnit(
+                                        unit.getCaption());
+                            }
                         }
                         // todo
 //                        startUnitInstanceTimeout(currentUnitInstance);
@@ -607,5 +858,59 @@ public class AppController {
                 }
             }
         }.run();
+    }
+
+    private void goToNextStudyUnit() {
+        if (studyMenu == null)
+            return;
+
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeList);
+
+        studyMenu.setBottomRightLabel(currentStudyUnitIndex + " از " + currentUnits.size());
+
+        currentUnit = getStudyUnit(currentStudyUnitIndex);
+        String unitIcon = getStudyUnitIconPath(currentUnit.getIcon);
+
+        int completedUnitsCount = unitManager
+                .getLastCompletedUnitStepOfList(currentUserId, activeList);
+        if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
+            studyMenu.sayGreetingAndDay(unitIcon);
+        } else if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex > 1) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayTouchTheBigButton();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
+            studyMenu.sayIntroDialog(unitIcon);
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 2) {
+            studyMenu.sayNowTouchThisBigButton(unitIcon);
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 3) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayLetsSeeWhatsNext();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 4) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayYouKnowWhatToDo();
+        } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex > 4) {
+            studyMenu.animateBigIcon(unitIcon, true);
+            studyMenu.sayTouchTheBigButton();
+        }
+    }
+
+    private UnitEntity getStudyUnit(int index) {
+        List<UnitEntity> unitEntities = new ArrayList<>(currentUnits.keySet());
+        return unitEntities.get(index);
+    }
+
+    private String getStudyUnitIconPath(String icon) {
+        return "masterlists/community_fa/icons/" + icon + ".png";
+    }
+
+    private String getPlayZoneUnitIconPath(String icon) {
+        return "masterlists/playzone_fa/icons/" + icon + ".png";
+    }
+
+    private String getLibraryUnitIconPath(String icon) {
+        return "masterlists/library_fa/icons/" + icon + ".png";
     }
 }

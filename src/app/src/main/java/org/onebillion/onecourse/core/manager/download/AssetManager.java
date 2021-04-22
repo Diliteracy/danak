@@ -10,6 +10,7 @@ import android.text.TextUtils;
 
 import androidx.fragment.app.FragmentManager;
 
+import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.core.manager.download.connections.AssetConnectionFactory;
 import org.onebillion.onecourse.core.manager.download.connections.IAssetConnection;
@@ -287,13 +288,15 @@ public class AssetManager implements IAssetManager {
         // if there are no operations to be done, then end this
         if (items.size() == 0) {
             // mohammad
-            sharedPreferences.edit().putBoolean("newItemsDownloaded", false).apply();
+            new PreferencesManager(MainActivity.mainActivity)
+                    .getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
             // end
             assetsChecked(true);
             return;
         } else {
             // mohammad
-            sharedPreferences.edit().putBoolean("newItemsDownloaded", true).apply();
+            new PreferencesManager(MainActivity.mainActivity)
+                    .getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
             // end
         }
 

@@ -7,37 +7,35 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import com.google.common.collect.ArrayListMultimap;
-import com.google.common.collect.Multimap;
-
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.media.OBImageManager;
+import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.onecourse.core.utils.OBMisc;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.opengl.OBRenderer;
+import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
+import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
+import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.widget.OBScrollingText;
 import org.onebillion.onecourse.widget.OBShaderControl;
 import org.onebillion.onecourse.widget.OBVideoPlayer;
-import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
-import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
-import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
-import org.onebillion.onecourse.mainui.controller.AppController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
@@ -311,7 +309,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                             setStatus(STATUS_BUSY);
                             setControlSpeed(targ, 0.0f, 0.0f);
                             stopFloatLoop();
-                            onMediaThumbnailClickEvent.onMediaThumbnailClick();
+                            onMediaThumbnailClickEvent.onMediaThumbnailClick(mediaThumbnails.indexOf(targ));
                         }
                     } else {
                         targ.enable();
@@ -459,7 +457,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         stopFloatLoop();
         playAudio(null);
         OBUtils.runOnMainThread(() -> {
-            onCircleButtonClickEvent.onCircleButtonClick();
+            onCircleButtonClickEvent.onCircleButtonClick(circleButtons.indexOf(targ));
         });
     }
 
@@ -1200,15 +1198,15 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             viewLock.lock();
 
             lockScreen();
-            Multimap<String, Integer> temp = ArrayListMultimap.create();
+            List<String> thumbnails = new ArrayList<>();
+            List<Integer> borderColors = new ArrayList<>();
             mediaThumbnails.add(0, createMediaThumbnail(thumbnailFileName, borderColor));
             for (int i = 0; i < mediaThumbnails.size() ; i++) {
-                String thumbnail = mediaThumbnails.get(i).propertyValue("thumbnailFileName").toString();
-                int color = (int) mediaThumbnails.get(i).propertyValue("borderColor");
-                temp.put(thumbnail, color);
+                thumbnails.add(mediaThumbnails.get(i).propertyValue("thumbnailFileName").toString());
+                borderColors.add((int) mediaThumbnails.get(i).propertyValue("borderColor"));
             }
             PointF lastPosition = mediaThumbnailsGroup.position();
-            loadMediaThumbnails(temp);
+            loadMediaThumbnails(thumbnails, borderColors);
             if (lastPosition.x != 0.0f && lastPosition.y != 0.0f)
                 mediaThumbnailsGroup.setPosition(lastPosition);
             mediaThumbnailsGroup.show();
@@ -1244,22 +1242,20 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     }
 
     @Override
-    public void loadMediaThumbnails(Multimap<String, Integer> thumbnails) {
+    public void loadMediaThumbnails(List<String> thumbnails, List<Integer> borderColors) {
         if (mediaThumbnailsGroup != null) {
             detachControl(mediaThumbnailsGroup);
         }
         mediaThumbnails.clear();
         OBControl mrect = objectDict.get("media_bg");
-        int index = 0;
-        for (Map.Entry<String, Integer> thumbnail : thumbnails.entries()) {
-            String thumbnailFileName = thumbnail.getKey();
-            int borderColor = thumbnail.getValue();
+        for (int i = 0 ; i < thumbnails.size() ; i++) {
+            String thumbnailFileName = thumbnails.get(i);
+            int borderColor = borderColors.get(new Random().nextInt(borderColors.size()));
 
             OBGroup icon = createMediaThumbnail(thumbnailFileName, borderColor);
             icon.setPosition(OB_Maths.locationForRect(0.5f, 0.5f, objectDict.get("bottom_bar").frame()));
-            icon.setLeft(objectDict.get("bottom_bar_gradient_left").right() + mrect.width() * 1.2f * index);
+            icon.setLeft(objectDict.get("bottom_bar_gradient_left").right() + mrect.width() * 1.2f * i);
             mediaThumbnails.add(icon);
-            index++;
         }
         mediaThumbnailsGroup = new OBGroup((List<OBControl>) (Object) mediaThumbnails);
         setMediaIconsGroupLoc(OB_Maths.locationForRect(0.5f, 0.5f, objectDict.get("bottom_bar").frame()));
