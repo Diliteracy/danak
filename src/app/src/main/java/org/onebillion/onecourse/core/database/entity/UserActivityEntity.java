@@ -26,4 +26,36 @@ public class UserActivityEntity {
         this.unitListId = unitListId;
         this.timeStamp = timeStamp;
     }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(long userId) {
+        this.userId = userId;
+    }
+
+    public long getUnitListId() {
+        return unitListId;
+    }
+
+    public void setUnitListId(long unitListId) {
+        this.unitListId = unitListId;
+    }
+
+    public long getTimeStamp() {
+        return timeStamp;
+    }
+
+    public void setTimeStamp(long timeStamp) {
+        this.timeStamp = timeStamp;
+    }
 }
