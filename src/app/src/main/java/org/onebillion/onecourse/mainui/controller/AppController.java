@@ -3,9 +3,12 @@ package org.onebillion.onecourse.mainui.controller;
 import android.util.ArrayMap;
 import android.widget.Toast;
 
+import androidx.multidex.BuildConfig;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 
+import com.google.common.eventbus.Subscribe;
+import io.reactivex.rxjava3.core.Single;
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.core.cache.ListStatusConfig;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
@@ -47,6 +50,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
@@ -92,12 +96,19 @@ public class AppController {
     private IListMenu listMenu;
     private OBSectionController currentSection;
 
+    ApplicationDatabase database;
+
     private AppController() {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
         preferencesManager = new PreferencesManager(MainActivity.mainActivity);
+        this.database = ApplicationDatabase.getInstance(MainActivity.mainActivity);
+    }
+
+    private <T> T doOnIOThread(Callable<T> callable) {
+        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
     }
 
     /**
@@ -125,20 +136,21 @@ public class AppController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (currentUserId == -1) {
             // TODO: user menu?
-            currentUserId = unitManager.createUser(new UserEntity("danak", "user"));
+            currentUserId = doOnIOThread(() -> database.userDAO().createUser(new UserEntity("danak", "user")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
         }
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
                 .getCurrentStudyUnitIndex(currentUserId, listId);
-        int lastCompletedUnitStep = unitManager.getLastCompletedUnitStepOfList(listId);
+        long finalCurrentUserId = currentUserId;
+        int lastCompletedUnitStep = doOnIOThread(() -> database.userActivityDAO().getLastUserActivityStepInList(finalCurrentUserId,listId));
         if (preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId) == -1) {
             new ListMenu().open();
         }
         if (DayHelper.getCurrentDay() <= preferencesManager.getUnitExtraDataManager()
                 .getLastWorkDay(currentUserId, listId)) {
-            currentUnits = unitManager.getStudyUnits(listId,
-                    lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount);
+            currentUnits = doOnIOThread(() -> database.unitListDAO().getStudyUnits(listId,
+                    lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount));
 
             gridOpenedByRemus = true;
             new GridMenu().open();
@@ -440,7 +452,7 @@ public class AppController {
         // rectbar
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-        int totalUnitsCount = unitManager.getUnitCountByListId(activeList);
+        int totalUnitsCount = doOnIOThread(() -> database.unitListDAO().getUnitCountByListId(activeList)).intValue();
         int rectCount = totalUnitsCount / (sessionUnitCount * 7);
         gridMenu.resetRectBar(rectCount);
 
