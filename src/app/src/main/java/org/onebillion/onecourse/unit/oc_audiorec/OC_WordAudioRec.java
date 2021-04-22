@@ -6,13 +6,15 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.*;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -188,8 +190,8 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         {
             waitForSecs(0.3f);
             playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
-            //todo
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+
+            AppController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {

@@ -29,13 +29,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
 
-import org.apache.commons.io.FileUtils;
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
+import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
-import org.onebillion.onecourse.core.manager.download.ui.ChooseListDialog;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.media.OBAudioManager;
 import org.onebillion.onecourse.core.media.OBImageManager;
@@ -266,27 +265,12 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
-//                    if (sharedPreferences.getBoolean("newItemsDownloaded", false)) {
-//                        // mohammad: show choose list dialog
-//                        ChooseListDialog chooseListDialog = ChooseListDialog.getInstance();
-//                        chooseListDialog.show(getSupportFragmentManager(), "chooselistdialog");
-//
-//                        boolean isAppUpdated =
-//                                sharedPreferences.getBoolean("isAppUpdated", false);
-//
-//                        if (isAppUpdated) {
-//                            chooseListDialog.setOnDanakYekClickListener(v -> finishChooseListDialog());
-//                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
-//                        } else {
-//                            chooseListDialog.setOnDanakYekClickListener(v -> startList(1));
-//                            chooseListDialog.setOnDanakDoClickListener(v -> startList(2));
-//                        }
-//                    } else {
-//                        loadMainViewController();
-//                    }
-                    List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
-                    UnitManager manager = new UnitManager(ApplicationDatabase.getInstance(this),paths.get(0).exists() ? paths.get(0) : paths.get(1));
-                    manager.loadUnits();
+                    if (new PreferencesManager(this)
+                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                        List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
+                        UnitManager manager = new UnitManager(ApplicationDatabase.getInstance(this), paths.get(0).exists() ? paths.get(0) : paths.get(1));
+                        manager.loadUnits();
+                    }
                 };
 
                 // check assets and download missing assets
@@ -298,31 +282,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-    }
-
-    // TODO: clean up
-    private void startList(int listNumber) {
-        // copy list to units.xml
-        String fileName = "danak" + listNumber + ".xml";
-        try {
-            File root = getFilesDir();
-            File assetsRoot = new File(root, "assets");
-            File list = new File(assetsRoot, "masterlists/community_fa/lists/" + fileName);
-            File dest = new File(assetsRoot, "masterlists/community_fa/units.xml");
-            FileUtils.copyFile(list, dest);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        // close dialog
-        finishChooseListDialog();
-    }
-
-    // TODO: clean up
-    private void finishChooseListDialog() {
-        ChooseListDialog.getInstance().dismiss();
-
-        loadMainViewController();
     }
 
     public void loadMainViewController() {

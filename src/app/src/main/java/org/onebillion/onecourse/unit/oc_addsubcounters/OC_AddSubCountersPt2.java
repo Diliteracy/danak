@@ -1,18 +1,21 @@
 package org.onebillion.onecourse.unit.oc_addsubcounters;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.text.TextUtils;
 import android.view.View;
 
+import org.onebillion.onecourse.core.media.OBAudioManager;
+import org.onebillion.onecourse.core.model.OBFont;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.AppController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -311,8 +314,8 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
             waitForSecs(0.3f);
             Map<String, List> eventd = (Map<String, List>) audioScenes.get(String.format("finale%d",standalone?1:2));
             playAudioQueued(eventd.get(String.format("DEMO%s",isPlus?"":"2")),true);
-            // todo-rewrite
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+
+            AppController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {

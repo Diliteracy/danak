@@ -259,8 +259,7 @@ public class OC_SectionController extends OBSectionController {
             playAudioQueuedScene("finale", "DEMO", true);
             //displayAward();
 
-            // todo-rewrite
-//            MainActivity.mainActivity.fatController.completeEvent(this);
+            AppController.getInstance().unitCompleted(this);
         } catch (Exception e) {
             e.printStackTrace();
         }
