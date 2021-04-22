@@ -295,7 +295,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                             if (finger(1, 1, Arrays.asList(iconGroup.objectDict.get("cross")), pt) != null) {
                                 OBUtils.runOnOtherThread(() -> {
                                     stopDeleteMode();
-                                    onMediaDeleteButtonClickEvent.onMediaReadyToDelete();
+                                    onMediaDeleteButtonClickEvent.onMediaReadyToDelete(mediaThumbnails.indexOf(targ));
                                     setStatus(STATUS_AWAITING_CLICK);
                                 });
                             } else {

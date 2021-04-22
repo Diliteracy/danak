@@ -70,6 +70,6 @@ public interface IPlayZoneMenu extends IMenu {
     }
 
     interface OnMediaDeleteButtonClickEvent {
-        void onMediaReadyToDelete();
+        void onMediaReadyToDelete(int index);
     }
 }
