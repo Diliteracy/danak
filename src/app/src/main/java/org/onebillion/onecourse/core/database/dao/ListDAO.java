@@ -21,6 +21,9 @@ interface ListDAO {
     List<ListEntity> getPlayZoneLists();
     @Query("SELECT id FROM ListEntity WHERE type='STUDY'")
     List<Long> getStudyList();
+
+    @Query("SELECT id FROM ListEntity WHERE name = :name")
+    long getListIdByName(String name);
 //    @Insert
 //    void createList();
 //    @Delete
