@@ -5,13 +5,11 @@ import androidx.room.Entity;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(indices = {@Index(value = {"caption"},
-        unique = true)})
+@Entity
 public class UnitEntity {
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     @NonNull
-    public long id;
-    public String caption;
+    public String id;
     public String target;
     public String config;
     public String params;

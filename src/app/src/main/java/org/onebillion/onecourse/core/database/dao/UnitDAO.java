@@ -12,7 +12,7 @@ import java.util.List;
 @Dao
 public interface UnitDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    List<Long> insertUnits(List<UnitEntity> units);
+    void insertUnits(List<UnitEntity> units);
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertUnit(UnitEntity unit);

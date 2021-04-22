@@ -12,7 +12,7 @@ public class UnitMapper {
 
     public UnitEntity map() {
         UnitEntity result = new UnitEntity();
-        result.caption = unit.attributes.get("id").subSequence(0,3).toString();
+        result.id = unit.attributes.get("id").subSequence(0,3).toString();
         result.showBack = unit.attributes.get("showBack");
         result.icon = unit.attributes.get("icon");
         result.awardStar = unit.attributes.get("awardStar");
