@@ -41,7 +41,7 @@ public class UnitManager {
     }
 
     public Map<Long, ListStatusEntity> getStudyListsWithProgress(Long userId) {
-        List<Long> listIDs = doOnIOThread(() -> database.unitListDAO().getListsByUserId()).blockingGet();
+        List<Long> listIDs = doOnIOThread(() -> database.unitListDAO().getStudyLists()).blockingGet();
         List<OccurrenceEntity> occurrences = doOnIOThread(() -> database.userActivityDAO().getHowManyOfEachListExistInUserActivity(userId)).blockingGet();
         HashMap<Long, ListStatusEntity> result = new HashMap<>();
         for (OccurrenceEntity occurrence : occurrences) {
@@ -50,6 +50,10 @@ public class UnitManager {
         }
         for (Long listId : listIDs)
             if (!result.containsKey(listId)) result.put(listId, ListStatusEntity.NOT_YET_STARTED);
+        for (Long key:result.keySet()){
+            if (!listIDs.contains(key))
+                result.remove(key);
+        }
         return result;
     }
 
