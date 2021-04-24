@@ -138,7 +138,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
         lockScreen();
 
         DisplayMetrics displayMetrics = new DisplayMetrics();
-        MainActivity.mainActivity.getDisplay().getRealMetrics(displayMetrics);
+        MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         int screenWidth = displayMetrics.widthPixels;
         int screenHeight = displayMetrics.heightPixels;
 
