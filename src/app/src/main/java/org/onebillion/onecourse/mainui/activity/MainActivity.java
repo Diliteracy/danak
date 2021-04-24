@@ -32,7 +32,6 @@ import androidx.core.os.HandlerCompat;
 
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.UnitListEntity;
 import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
@@ -269,8 +268,9 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
-                    if (new PreferencesManager(this)
-                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+//                    if (new PreferencesManager(this)
+//                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                    if (true) {
                         List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
                         ApplicationDatabase database = ApplicationDatabase.getInstance(this);
                         UnitManager manager = new UnitManager(database, paths.get(0).exists() ? paths.get(0) : paths.get(1));
