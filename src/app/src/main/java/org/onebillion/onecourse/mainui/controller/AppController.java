@@ -299,7 +299,19 @@ public class AppController {
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
         if (currentSection instanceof IStudyMenu) {
-            goToNextStudyUnit();
+            long currentUser = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+            long activeList = preferencesManager
+                    .getUnitExtraDataManager().getActiveStudyList(currentUser);
+            int currentStudyUnitIndex = preferencesManager
+                    .getUnitExtraDataManager().getCurrentStudyUnitIndex(currentUser, activeList);
+
+            if (currentUnits.size() > currentStudyUnitIndex) {
+                preferencesManager.getUnitExtraDataManager()
+                        .setCurrentStudyUnitIndex(currentUser, activeList, currentStudyUnitIndex + 1);
+                goToNextStudyUnit();
+            } else {
+                new GridMenu().open();
+            }
         } else if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
         }
@@ -388,7 +400,11 @@ public class AppController {
         if (currentStudyUnitIndex != 1)
             studyMenu.setStarBarColors(starColors.subList(0, currentStudyUnitIndex - 1));
 
-        goToNextStudyUnit();
+        if (currentStudyUnitIndex < currentUnits.size()) {
+            goToNextStudyUnit();
+        } else {
+            new GridMenu().open();
+        }
     }
 
     /**
@@ -801,7 +817,7 @@ public class AppController {
 
                 int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
                         .getCurrentStudyUnitIndex(currentUserId, activeList);
-                if (currentStudyUnitIndex == sessionUnitCount) {
+                if (currentStudyUnitIndex >= currentUnits.size()) {
                     studyMenu.close(() -> onStudyMenuClosed(false));
 
                     preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
@@ -886,7 +902,7 @@ public class AppController {
 
         studyMenu.setBottomRightLabel(currentStudyUnitIndex + " از " + currentUnits.size());
 
-        currentUnit = currentUnits.get(currentStudyUnitIndex);
+        currentUnit = currentUnits.get(currentStudyUnitIndex - 1);
         String unitIcon = getStudyUnitIconPath(currentUnit.getIcon());
 
         int completedUnitsCount = doOnIOThread(() -> database.userActivityDAO()
