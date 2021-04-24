@@ -78,7 +78,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.standardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
-        bottomRightLabel.setString("---");
+        bottomRightLabel.setString("");
         bottomRightLabel.setPosition(OB_Maths.locationForRect(0.97f, 0.9f, this.bounds()));
         bottomRightLabel.setRight(this.bounds().width() - applyGraphicScale(10));
         bottomRightLabel.setColour(Color.BLACK);
