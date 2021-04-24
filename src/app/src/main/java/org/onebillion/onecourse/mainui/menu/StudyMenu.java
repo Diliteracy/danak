@@ -387,12 +387,9 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     presenter.speak((List<Object>) (Object) getAudioForScene("now_touch_this_big_button", "DEMO"), this);
-                if (!statusChanged(time))
-                    waitForSecs(0.3f);
-                if (!statusChanged(time))
-                    presenter.moveHandfromIndex(3, 0, 0.2f);
-                if (!statusChanged(time))
-                    walkPresenterOut();
+                waitForSecs(0.3f);
+                presenter.moveHandfromIndex(3, 0, 0.2f);
+                walkPresenterOut();
                 if (!statusChanged(time))
                     playButtonAudio("now_touch_this_big_button", time);
 
@@ -416,12 +413,9 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     presenter.speak((List<Object>) (Object) getAudioForScene("lets_see_whats_next", "DEMO2"), this);
-                if (!statusChanged(time))
-                    waitForSecs(0.3f);
-                if (!statusChanged(time))
-                    presenter.moveHandfromIndex(3, 0, 0.2f);
-                if (!statusChanged(time))
-                    walkPresenterOut();
+                waitForSecs(0.3f);
+                presenter.moveHandfromIndex(3, 0, 0.2f);
+                walkPresenterOut();
                 if (!statusChanged(time))
                     playButtonAudio("lets_see_whats_next", time);
 
