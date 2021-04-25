@@ -1,14 +1,15 @@
 package org.onebillion.onecourse.mainui.controller;
 
+import android.graphics.Color;
 import android.widget.Toast;
 
-import androidx.multidex.BuildConfig;
-
+import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
 import org.onebillion.onecourse.core.database.entity.UserEntity;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
@@ -168,8 +169,9 @@ public class AppController {
                         .getLastUserActivityStepInList(finalCurrentUserId,listId)).intValue();
         if (DayHelper.getCurrentDay() <= preferencesManager
                 .getUnitExtraDataManager().getLastWorkDay(currentUserId, listId)) {
+            int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 1), 1);
             currentUnits = doOnIOThread(() -> database.unitListDAO().getStudyUnits(listId,
-                    lastCompletedUnitStep - (currentStudyUnitIndex - 1), sessionUnitCount));
+                    startStep, sessionUnitCount));
 
             if (preferencesManager.getUnitExtraDataManager()
                     .isWorkDayCompleted(currentUserId, listId)) {
@@ -183,6 +185,8 @@ public class AppController {
                     lastCompletedUnitStep + 1, sessionUnitCount));
             preferencesManager.getUnitExtraDataManager()
                     .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+            preferencesManager.getUnitExtraDataManager()
+                    .setWorkDayCompleted(currentUserId, listId, false);
 
             new SplashScreenMenu().open();
         }
@@ -298,12 +302,23 @@ public class AppController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
-        if (currentSection instanceof IStudyMenu) {
+        if (currentSection instanceof IStudyMenu && !(previousSection instanceof IListMenu)) {
             long currentUser = preferencesManager.getUnitExtraDataManager().getCurrentUser();
             long activeList = preferencesManager
                     .getUnitExtraDataManager().getActiveStudyList(currentUser);
             int currentStudyUnitIndex = preferencesManager
                     .getUnitExtraDataManager().getCurrentStudyUnitIndex(currentUser, activeList);
+
+            long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
+                    .getLastUserActivityStepInList(currentUser, activeList)), 1);
+            long unitListId = doOnIOThread(() -> database.unitListDAO()
+                    .getUnitList(activeList, lastStep + 1).getId());
+
+            doOnIOThread(() -> database.userActivityDAO().setUserActivity(new UserActivityEntity(currentUser, unitListId,
+                    System.currentTimeMillis(), true)));
+            
+            starColors.remove(currentStudyUnitIndex);
+            starColors.add(currentStudyUnitIndex, Color.WHITE);
 
             if (currentUnits.size() > currentStudyUnitIndex) {
                 preferencesManager.getUnitExtraDataManager()
@@ -323,7 +338,10 @@ public class AppController {
      * زمانی که SplashScreenMenu باز میشود این متد کال میشود
      */
     private void onSplashScreenMenuOpened() {
-
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        preferencesManager.getUnitExtraDataManager()
+                .setLastWorkDay(currentUserId, activeList, DayHelper.getCurrentDay());
     }
 
     private void onSplashScreenClick() {
@@ -331,6 +349,7 @@ public class AppController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
         if (preferencesManager.getUnitExtraDataManager().isWorkDayCompleted(currentUserId, activeList)) {
+            gridOpenedByRemus = true;
             new GridMenu().open();
         } else {
             new StudyMenu().open();
@@ -343,11 +362,6 @@ public class AppController {
      */
     private void onSplashScreenMenuClosed(boolean sectionExited) {
         splashScreenMenu = null;
-
-        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-        preferencesManager.getUnitExtraDataManager()
-                .setLastWorkDay(currentUserId, activeList, DayHelper.getCurrentDay());
     }
 
     ////////////////////// LOW BATTERY MENU //////////////////////
@@ -481,8 +495,10 @@ public class AppController {
      */
     private void onGridMenuOpenedByRemus() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
-        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-        preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
+        long activeList = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUserId);
+        preferencesManager.getUnitExtraDataManager()
+                .setWorkDayCompleted(currentUserId, activeList, true);
 
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
@@ -782,8 +798,10 @@ public class AppController {
     private void onPasswordEnter(String password) {
         switch (password) {
             case "remus":
-                gridOpenedByRemus = true;
-                new GridMenu().open();
+                if (BuildConfig.FLAVOR.toLowerCase().contains("instructor")) {
+                    gridOpenedByRemus = true;
+                    new GridMenu().open();
+                }
                 break;
             case "sumer":
                 new ListMenu().open();
@@ -797,7 +815,7 @@ public class AppController {
         int starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
         try {
-            ((OC_SectionController) sectionController).displayAward2(starColor);
+            sectionController.displayAward2(starColor);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -806,6 +824,14 @@ public class AppController {
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
+                .getLastUserActivityStepInList(currentUserId, activeList)), 1);
+        long unitListId = doOnIOThread(() -> database.unitListDAO()
+                .getUnitList(activeList, lastStep + 1).getId());
+
+        doOnIOThread(() -> database.userActivityDAO().setUserActivity(new UserActivityEntity(currentUserId, unitListId,
+                System.currentTimeMillis(), false)));
+
         boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
                 .isWorkDayCompleted(currentUserId, activeList);
         if (isWorkDayCompleted) {
@@ -820,7 +846,8 @@ public class AppController {
                 if (currentStudyUnitIndex >= currentUnits.size()) {
                     studyMenu.close(() -> onStudyMenuClosed(false));
 
-                    preferencesManager.getUnitExtraDataManager().setWorkDayComplete(currentUserId, activeList);
+                    preferencesManager.getUnitExtraDataManager()
+                            .setWorkDayCompleted(currentUserId, activeList, true);
                 } else {
                     preferencesManager.getUnitExtraDataManager()
                             .setCurrentStudyUnitIndex(

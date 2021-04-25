@@ -20,11 +20,13 @@ public class UserActivityEntity {
     public long userId;
     public long unitListId;
     public long timeStamp;
+    public boolean skipped;
 
-    public UserActivityEntity(long userId, long unitListId, long timeStamp) {
+    public UserActivityEntity(long userId, long unitListId, long timeStamp, boolean skipped) {
         this.userId = userId;
         this.unitListId = unitListId;
         this.timeStamp = timeStamp;
+        this.skipped = skipped;
     }
 
     public long getId() {
@@ -57,5 +59,13 @@ public class UserActivityEntity {
 
     public void setTimeStamp(long timeStamp) {
         this.timeStamp = timeStamp;
+    }
+
+    public boolean isSkipped() {
+        return skipped;
+    }
+
+    public void setSkipped(boolean skipped) {
+        this.skipped = skipped;
     }
 }

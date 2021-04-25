@@ -35,7 +35,7 @@ public interface UnitListDAO {
     List<UnitEntity> getPlayZoneUnits(long listId);
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
-    UnitListEntity getUnitList(long listId, int step);
+    UnitListEntity getUnitList(long listId, long step);
 
     @Query("SELECT DISTINCT id FROM ListEntity WHERE type = 'STUDY'")
     List<Long> getStudyLists();

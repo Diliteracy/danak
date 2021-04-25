@@ -57,9 +57,9 @@ public class UnitExtraDataManager {
         return prefs.getLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, -1);
     }
 
-    public void setWorkDayComplete(long userId, long listId) {
+    public void setWorkDayCompleted(long userId, long listId, boolean isComplete) {
         prefs.edit().putBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
-                true).apply();
+                isComplete).apply();
     }
 
     public boolean isWorkDayCompleted(long userId, long listId) {
