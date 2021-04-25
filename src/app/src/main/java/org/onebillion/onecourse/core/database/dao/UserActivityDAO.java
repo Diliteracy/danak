@@ -15,9 +15,9 @@ interface UserActivityDAO {
     @Insert
     long setUserActivity(UserActivityEntity userActivity);
 
-    @Query("SELECT max(timeStamp) FROM USERACTIVITYENTITY " +
-            "JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id" +
-            "  WHERE userId=:userId AND listId=:listId")
+    @Query("SELECT step FROM USERACTIVITYENTITY " +
+            "JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id " +
+            "WHERE userId=:userId AND listId=:listId ORDER BY step DESC LIMIT 1" )
     long getLastUserActivityStepInList(long userId, long listId);
 
     @Query("SELECT COUNT(*) FROM UserActivityEntity JOIN UnitListEntity " +

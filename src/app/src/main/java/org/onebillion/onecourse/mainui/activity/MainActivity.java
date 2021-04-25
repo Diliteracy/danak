@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -258,9 +257,6 @@ public class MainActivity extends AppCompatActivity {
 
         // TODO: clean up
         OBUtils.runOnMainThread(() -> {
-            // mohammad
-            SharedPreferences sharedPreferences = getSharedPreferences("chooseList", MODE_PRIVATE);
-            // end
 
             OBSystemsManager.sharedManager.unzipAssetsIfFound(() -> {
 
@@ -268,6 +264,7 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
+                    // TODO fix path
 //                    if (new PreferencesManager(this)
 //                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
                     if (true) {
@@ -287,12 +284,11 @@ public class MainActivity extends AppCompatActivity {
                                 lastVersionUnitStep = cursor1.getInt(0);
                                 Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
                                 key = cursor2.getString(0);
-                                db.commitTransaction();
                             } catch (Exception e) {
                                 e.printStackTrace();
                             } finally {
                                 if(db != null)
-                                    db.close();
+                                    db.commitTransaction();
                             }
 
                             if (lastVersionUnitStep != -1 && !key.equals("")) {
@@ -303,7 +299,7 @@ public class MainActivity extends AppCompatActivity {
                                 database.userActivityDAO().setUserActivity(
                                         new UserActivityEntity(1,
                                                 unitListEntity.getId(),
-                                                System.currentTimeMillis()));
+                                                System.currentTimeMillis(), false));
                             }
                         });
                     }
