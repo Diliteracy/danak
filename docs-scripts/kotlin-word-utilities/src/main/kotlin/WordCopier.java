@@ -146,7 +146,7 @@ public class WordCopier {
 
     private static String openFileDialog(final String title, boolean isDirectory, FileNameExtensionFilter filter) {
         JFileChooser chooser = new JFileChooser();
-        chooser.setCurrentDirectory(new java.io.File("."));
+        chooser.setCurrentDirectory(new File("."));
         chooser.setDialogTitle(title);
         chooser.setFileSelectionMode(isDirectory ? JFileChooser.DIRECTORIES_ONLY : JFileChooser.FILES_ONLY);
         if (filter != null) chooser.setFileFilter(filter);
