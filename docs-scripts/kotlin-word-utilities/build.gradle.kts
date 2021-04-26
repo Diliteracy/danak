@@ -25,5 +25,5 @@ tasks.withType<KotlinCompile>() {
 }
 
 application {
-    mainClassName = "WordReplacerKt"
+    mainClassName = "UnitsXMLLineMakerKT"
 }

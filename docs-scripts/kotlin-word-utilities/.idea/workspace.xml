@@ -5,21 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b746b777-c9fa-4aff-a6de-d60dc467dcab" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-reflect-sources.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-reflect.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk7-sources.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk7.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk8-sources.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk8.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-sources.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-test-sources.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/kotlin-test.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/UnitsXMLMaker.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/UnitsXmlLineMaker.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/WordChecker.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/WordCopier.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/WordReplacer.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/app/src/main/content/masterlists/community_fa/lists/danak1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/app/src/main/content/masterlists/community_fa/lists/danak1.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../src/app/src/main/content/masterlists/community_fa/remained-units/new-words.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/app/src/main/content/masterlists/community_fa/remained-units/new-words.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +71,20 @@
       <recent name="$PROJECT_DIR$/src/main/kotlin" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.UnitsXmlLineMakerKt">
+    <configuration name="UnitsXmlLineMakerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <module name="untitled.main" />
+      <option name="VM_PARAMETERS" />
+      <option name="PROGRAM_PARAMETERS" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
+      <option name="ALTERNATIVE_JRE_PATH" />
+      <option name="PASS_PARENT_ENVS" value="true" />
+      <option name="MAIN_CLASS_NAME" value="UnitsXmlLineMakerKt" />
+      <option name="WORKING_DIRECTORY" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="WordReplacerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <module name="untitled.main" />
       <option name="VM_PARAMETERS" />
@@ -98,6 +100,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.UnitsXmlLineMakerKt" />
         <item itemvalue="Application.WordReplacerKt" />
       </list>
     </recent_temporary>
