@@ -113,6 +113,8 @@ public interface IGridMenu extends IMenu {
      */
     void returnedFromPlayZoneMenu();
 
+    void backToGridMenu();
+
     /**
      * ابتدا گرید فعلی را حذف و سپس
      * گریدی از آیکن بر اساس اندازه ی صفحه دستگاه کاربر میسازد.

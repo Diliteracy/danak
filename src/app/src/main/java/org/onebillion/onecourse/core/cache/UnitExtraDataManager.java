@@ -18,6 +18,7 @@ public class UnitExtraDataManager {
     private final String IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER = "is_work_day_completed_of_list_of_user_";
     private final String CURRENT_USER = "current_user";
     private final String LISTENED_STORIES = "listened_stories";
+    private final String LAST_REACHED_LEVEL_OF_LIST_OF_USER_ = "last_reached_level_of_list_of_user_";
     private final SharedPreferences prefs;
 
     protected UnitExtraDataManager(Activity activity) {
@@ -38,7 +39,7 @@ public class UnitExtraDataManager {
     }
 
     public int getCurrentStudyUnitIndex(long userId, long listId) {
-        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 1);
+        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 0);
     }
 
     public void setShouldUpdateUnitsInDb(boolean shouldUpdateUnitsInDb) {
@@ -73,6 +74,14 @@ public class UnitExtraDataManager {
 
     public long getCurrentUser() {
         return prefs.getLong(CURRENT_USER, -1);
+    }
+
+    public void setLastReachedLevel(long userId, long listId, int level) {
+        prefs.edit().putInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, level).apply();
+    }
+
+    public int getLastReachedLevel(long userId, long listId) {
+        return prefs.getInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, 0);
     }
 
     public void addListenedStory(String storyUnitId) {
