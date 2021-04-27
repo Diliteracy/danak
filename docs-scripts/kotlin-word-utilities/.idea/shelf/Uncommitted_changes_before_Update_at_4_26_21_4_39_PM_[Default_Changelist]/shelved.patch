@@ -1,0 +1,619 @@
+Index: src/main/kotlin/WordReplacer.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import java.io.BufferedWriter\nimport java.io.File\nimport java.io.FileNotFoundException\nimport java.util.regex.Pattern\nimport javax.swing.JFileChooser\nimport javax.swing.filechooser.FileNameExtensionFilter\n\nfun main() {\n    val pathToUnitsXML = openFileDialog(\"Please select Units.xml\",\n        FileNameExtensionFilter(\"XML FILES\", \"xml\"))\n    val pathToCSV = openFileDialog(\"Please select CSV\",\n        FileNameExtensionFilter(\"CSV FILES\", \"csv\"))\n    val xmlContent: String = readFileDirectlyAsText(pathToUnitsXML!!)\n    val words = getWordsOutOfString(xmlContent)\n    val pairs: HashMap<String, String> = HashMap()\n    for ((index, word) in words\n        .withIndex()) {\n        val filter = File(pathToCSV!!)\n            .readLines()\n            .filter { it.split(\",\")[0] == word }\n            .map { word to it.split(\",\")[3].replace(' ', '_').replace('\\u200C', '_') }\n        when {\n            filter.size >= 2 -> println(\"conflict --> ${filter[0]} , ${filter[1]}\")\n            filter.isNullOrEmpty() -> println(\"$word not found\")\n            else -> pairs[filter[0].first] = filter[0].second\n        }\n    }\n    val linesToWrite: MutableList<String> = ArrayList()\n    File(pathToUnitsXML)\n        .readLines().forEach { line ->\n            var newLine: String = line\n            getWordsOutOfString(line).forEach { word ->\n                if (pairs[word] != null)\n                    newLine = newLine.replace(word, \"fc_n_${pairs[word]}\"!!)\n            }\n            linesToWrite.add(newLine)\n        }\n    File(pathToUnitsXML).bufferedWriter().use {\n        linesToWrite.forEach(it::writeLn)\n    }\n//    for (line in File(pathToCSV!!).readLines()){\n//        val lineSeparated = line.split(\",\")\n//        val reg = line.split(\",\")[0]\n//        val th = line.split(\",\")[0].replace(\"fc_\", \"fc_th_\")\n//        val wordText = \"fc_n_${lineSeparated[3]}\"\n//        s = s.replace(reg,wordText)\n//        s = s.replace(th,wordText)\n//    }\n//    File(pathToUnitsXML).writeText(s)\n//    val words: MutableList<String> = ArrayList()\n//    val xmlLines: MutableList<String> = ArrayList()\n//    for (xmlLine in File(pathToUnitsXML!!).readLines()) {\n//        extractWordOutOfLine(xmlLine).forEach(words::add)\n//        xmlLines.add(xmlLine)\n//    }\n//    val pairs: HashMap<String, String> = HashMap()\n//    words.forEach { s ->\n//        for (line in File(pathToCSV!!).readLines()) {\n//            val lineSeparated = line.split(\",\")\n//            val th = line.split(\",\")[0].replace(\"fc_\",\"fc_th_\")\n//            val wordText = \"fc_n_${lineSeparated[3]}\"\n//            if (s == lineSeparated[0]) {\n//                pairs[s] = wordText\n//            }else if (s == th){\n//                pairs[s] = wordText\n//            }\n//        }\n//    }\n//    val editedLines: MutableList<String> = ArrayList()\n//    for (xmlLine in xmlLines) {\n//        val wordsInLine = extractWordOutOfLine(xmlLine)\n//        var tempLine = xmlLine\n//        wordsInLine.forEach {\n//            if (pairs[it] != null)\n//                tempLine = tempLine.replace(it, pairs[it]!!)\n//            else\n//                editedLines.size\n//\n//        }\n//        editedLines.add(tempLine)\n//    }\n//    File(pathToUnitsXML).bufferedWriter().use {\n//        editedLines.forEach(it::writeLn)\n//    }\n}\n\nprivate fun getWordsOutOfList(inp: List<String>): List<String> {\n    val listResult = ArrayList<String>()\n    inp.forEach { listResult.addAll(getWordsOutOfString(it)) }\n    return listResult\n}\n\nprivate val regex = Regex(\"fc_[\\\\u0600-\\\\u065F\\\\u066A-\\\\u06EF\\\\u06FA-\\\\u06FF\\\\ \\\\u200C\\\\_]*\")\nprivate fun getWordsOutOfString(inp: String): List<String> {\n    val listResult = ArrayList<String>()\n    val matches = regex.findAll(inp)\n    matches.iterator().forEach { listResult.add(it.value) }\n    listResult.removeIf { t -> t == \"fc_\" || t == \"fc_شیر_حیوان\" || t == \"fc_تو_داخل\" }\n    return listResult\n}\n\nfun BufferedWriter.writeLn(line: String) {\n    this.write(line)\n    this.newLine()\n}\n\nprivate fun extractWordOutOfLine(xmlLine: String): List<String> {\n    val split = xmlLine.split(\"=\")\n    val result: MutableList<String> = ArrayList()\n    for (part in split) {\n        if (part.startsWith(\"fc_\")) {\n            val hit = part.indexOf(\"\\\"\")\n            if (hit != -1) {\n                val onlyWordPart = part.substring(0, hit)\n                val elementsWithComma = onlyWordPart.split(\",\", \";\")\n                result.addAll(elementsWithComma)\n            }\n\n        }\n    }\n    return result\n}\n\nprivate fun readFileDirectlyAsText(fileName: String): String = File(fileName).readText(Charsets.UTF_8)\n\n\nprivate fun CharSequence.indicesOf(input: String): List<Int> =\n    Regex(Pattern.quote(input)) // build regex\n        .findAll(this)          // get the matches\n        .map { it.range.first } // get the index\n        .toCollection(mutableListOf()) // collect the result as list\n\n@Throws(FileNotFoundException::class)\nprivate fun openFileDialog(title: String, filter: FileNameExtensionFilter?): String? {\n    with(JFileChooser()) {\n        currentDirectory = File(\".\")\n        dialogTitle = title\n        fileSelectionMode = JFileChooser.FILES_ONLY\n        fileFilter = filter!!\n        isAcceptAllFileFilterUsed = false\n        return when (JFileChooser.APPROVE_OPTION) {\n            showOpenDialog(null) -> selectedFile.toString()\n            else -> null\n        }\n    }\n\n}\n\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- src/main/kotlin/WordReplacer.kt	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ src/main/kotlin/WordReplacer.kt	(date 1619436610000)
+@@ -4,6 +4,7 @@
+ import java.util.regex.Pattern
+ import javax.swing.JFileChooser
+ import javax.swing.filechooser.FileNameExtensionFilter
++import kotlin.jvm.Throws
+ 
+ fun main() {
+     val pathToUnitsXML = openFileDialog("Please select Units.xml",
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_1_4_32.xml	(date 1619436478000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_1_4_32.xml	(date 1619436478000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-test:1.4.32">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test/1.4.32/b69ce2967e16fc561f60120f97af6398f1610ee1/kotlin-test-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test/1.4.32/f62b6f6ba6114da00dda852ef7e201912bb096e2/kotlin-test-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/compiler.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"CompilerConfiguration\">\n    <bytecodeTargetLevel target=\"13\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/compiler.xml	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ .idea/compiler.xml	(date 1619436325000)
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+   <component name="CompilerConfiguration">
+-    <bytecodeTargetLevel target="13" />
++    <bytecodeTargetLevel target="1.8" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_annotations_common_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_annotations_common_1_4_32.xml	(date 1619436479000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_annotations_common_1_4_32.xml	(date 1619436479000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-test-annotations-common:1.4.32" type="kotlin.common">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-annotations-common/1.4.32/f242cb223feb6d44e79588c26ca66bf57b0bc3a8/kotlin-test-annotations-common-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-annotations-common/1.4.32/57512e29ee20defe37d54ce19507d599b0f2113/kotlin-test-annotations-common-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"ExternalStorageConfigurationManager\" enabled=\"true\" />\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_13\" default=\"true\" project-jdk-name=\"13\" project-jdk-type=\"JavaSDK\">\n    <output url=\"file://$PROJECT_DIR$/out\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/misc.xml	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ .idea/misc.xml	(date 1619436543000)
+@@ -1,7 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+-  <component name="ExternalStorageConfigurationManager" enabled="true" />
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_13" default="true" project-jdk-name="13" project-jdk-type="JavaSDK">
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+     <output url="file://$PROJECT_DIR$/out" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_common_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_common_1_4_32.xml	(date 1619436479000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_common_1_4_32.xml	(date 1619436479000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-test-common:1.4.32" type="kotlin.common">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-common/1.4.32/a10168dd408319a4af03763ad11f12e0fc1fc5ba/kotlin-test-common-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-common/1.4.32/d1818d1bdc457b51289f006884a260b56a55cb77/kotlin-test-common-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: ../../src/gradle/wrapper/gradle-wrapper.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>#Thu Mar 26 03:20:33 IRDT 2020\ndistributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-6.3-all.zip\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- ../../src/gradle/wrapper/gradle-wrapper.properties	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ ../../src/gradle/wrapper/gradle-wrapper.properties	(date 1619435600000)
+@@ -1,6 +1,6 @@
+-#Thu Mar 26 03:20:33 IRDT 2020
++#Mon Apr 26 11:09:08 IRDT 2021
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-6.3-all.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-6.5-bin.zip
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_junit_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_junit_1_4_32.xml	(date 1619436479000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_junit_1_4_32.xml	(date 1619436479000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-test-junit:1.4.32">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-junit/1.4.32/98c6b4f870ed7e79fc540f0107cbb7884622a6a3/kotlin-test-junit-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-test-junit/1.4.32/cd79773b5e950e75857393dcd2530c5cbc74bfb9/kotlin-test-junit-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"b746b777-c9fa-4aff-a6de-d60dc467dcab\" name=\"Default Changelist\" comment=\"\">\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-reflect-sources.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-reflect.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib-jdk7-sources.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib-jdk7.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib-jdk8-sources.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib-jdk8.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib-sources.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-stdlib.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-test-sources.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/lib/kotlin-test.jar\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/UnitsXMLMaker.kt\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/UnitsXmlLineMaker.kt\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/WordChecker.kt\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/WordCopier.java\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/WordReplacer.kt\" beforeDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"ExternalProjectsData\">\n    <projectState path=\"$PROJECT_DIR$\">\n      <ProjectState />\n    </projectState>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$/../..\" value=\"feature/Feature-Create-Danak-Awesome-Script\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$/../..\" />\n  </component>\n  <component name=\"GitToolBoxStore\">\n    <option name=\"recentBranches\">\n      <RecentBranches>\n        <option name=\"branchesForRepo\">\n          <list>\n            <RecentBranchesForRepo>\n              <option name=\"branches\">\n                <list>\n                  <RecentBranch>\n                    <option name=\"branchName\" value=\"create-new-xml\" />\n                    <option name=\"lastUsedInstant\" value=\"1619435506\" />\n                  </RecentBranch>\n                  <RecentBranch>\n                    <option name=\"branchName\" value=\"feature/Feature-Create-Danak-Awesome-Script\" />\n                    <option name=\"lastUsedInstant\" value=\"1619435422\" />\n                  </RecentBranch>\n                </list>\n              </option>\n              <option name=\"repositoryRootUrl\" value=\"file://$PROJECT_DIR$/../..\" />\n            </RecentBranchesForRepo>\n          </list>\n        </option>\n      </RecentBranches>\n    </option>\n  </component>\n  <component name=\"ProjectId\" id=\"1rhh7axxIJWoxbWNvnQNcSgQuQG\" />\n  <component name=\"ProjectLevelVcsManager\" settingsEditedManually=\"true\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\">\n    <property name=\"RunOnceActivity.OpenProjectViewOnStart\" value=\"true\" />\n    <property name=\"RunOnceActivity.ShowReadmeOnStart\" value=\"true\" />\n    <property name=\"android.sdk.path\" value=\"$USER_HOME$/Android/Sdk\" />\n    <property name=\"dart.analysis.tool.window.visible\" value=\"false\" />\n    <property name=\"last_opened_file_path\" value=\"$PROJECT_DIR$/src/main/kotlin\" />\n    <property name=\"show.migrate.to.gradle.popup\" value=\"false\" />\n  </component>\n  <component name=\"RecentsManager\">\n    <key name=\"CopyFile.RECENT_KEYS\">\n      <recent name=\"$PROJECT_DIR$/src/main/kotlin\" />\n    </key>\n  </component>\n  <component name=\"RunManager\">\n    <configuration name=\"WordReplacerKt\" type=\"JetRunConfigurationType\" temporary=\"true\" nameIsGenerated=\"true\">\n      <module name=\"untitled.main\" />\n      <option name=\"VM_PARAMETERS\" />\n      <option name=\"PROGRAM_PARAMETERS\" />\n      <option name=\"ALTERNATIVE_JRE_PATH_ENABLED\" value=\"false\" />\n      <option name=\"ALTERNATIVE_JRE_PATH\" />\n      <option name=\"PASS_PARENT_ENVS\" value=\"true\" />\n      <option name=\"MAIN_CLASS_NAME\" value=\"WordReplacerKt\" />\n      <option name=\"WORKING_DIRECTORY\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n    <recent_temporary>\n      <list>\n        <item itemvalue=\"Application.WordReplacerKt\" />\n      </list>\n    </recent_temporary>\n  </component>\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"b746b777-c9fa-4aff-a6de-d60dc467dcab\" name=\"Default Changelist\" comment=\"\" />\n      <created>1619434065060</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1619434065060</updated>\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"fixed kotlin-word-utilities\">\n      <created>1619435220866</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1619435220866</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"2\" />\n    <servers />\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"fixed kotlin-word-utilities\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"fixed kotlin-word-utilities\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/workspace.xml	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ .idea/workspace.xml	(date 1619438955000)
+@@ -3,23 +3,54 @@
+   <component name="AutoImportSettings">
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
++  <component name="BranchesTreeState">
++    <expand>
++      <path>
++        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
++      </path>
++      <path>
++        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
++      </path>
++      <path>
++        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
++      </path>
++      <path>
++        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
++        <item name="GROUP_NODE:feature" type="e8cecc67:BranchNodeDescriptor" />
++      </path>
++    </expand>
++    <select />
++  </component>
+   <component name="ChangeListManager">
+     <list default="true" id="b746b777-c9fa-4aff-a6de-d60dc467dcab" name="Default Changelist" comment="">
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-reflect-sources.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-reflect.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk7-sources.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk7.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk8-sources.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-jdk8.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib-sources.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-stdlib.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-test-sources.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/lib/kotlin-test.jar" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/UnitsXMLMaker.kt" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/UnitsXmlLineMaker.kt" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/WordChecker.kt" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/WordCopier.java" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/WordReplacer.kt" beforeDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/caches/build_file_checksums.ser" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__junit_junit_4_12.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_hamcrest_hamcrest_core_1_3.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_annotations_13_0.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_common_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk7_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk8_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_annotations_common_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_common_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_junit_1_4_32.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/kotlin/WordReplacer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/WordReplacer.kt" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/../../src/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/build.gradle" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/../../src/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../../src/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -30,6 +61,18 @@
+     <projectState path="$PROJECT_DIR$">
+       <ProjectState />
+     </projectState>
++  </component>
++  <component name="ExternalProjectsManager">
++    <system id="GRADLE">
++      <state>
++        <projects_view>
++          <tree_state>
++            <expand />
++            <select />
++          </tree_state>
++        </projects_view>
++      </state>
++    </system>
+   </component>
+   <component name="Git.Settings">
+     <option name="RECENT_BRANCH_BY_REPOSITORY">
+@@ -72,9 +115,10 @@
+   <component name="PropertiesComponent">
+     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
++    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
+     <property name="android.sdk.path" value="$USER_HOME$/Android/Sdk" />
+     <property name="dart.analysis.tool.window.visible" value="false" />
+-    <property name="last_opened_file_path" value="$PROJECT_DIR$/src/main/kotlin" />
++    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+     <property name="show.migrate.to.gradle.popup" value="false" />
+   </component>
+   <component name="RecentsManager">
+@@ -82,7 +126,40 @@
+       <recent name="$PROJECT_DIR$/src/main/kotlin" />
+     </key>
+   </component>
+-  <component name="RunManager">
++  <component name="RunManager" selected="Kotlin.UnitsXmlLineMakerKt">
++    <configuration default="true" type="AndroidJUnit" factoryName="Android JUnit">
++      <option name="TEST_OBJECT" value="class" />
++      <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
++      <method v="2">
++        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
++      </method>
++    </configuration>
++    <configuration name="UnitsXmlLineMakerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
++      <module name="untitled" />
++      <option name="VM_PARAMETERS" />
++      <option name="PROGRAM_PARAMETERS" />
++      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
++      <option name="ALTERNATIVE_JRE_PATH" />
++      <option name="PASS_PARENT_ENVS" value="true" />
++      <option name="MAIN_CLASS_NAME" value="UnitsXmlLineMakerKt" />
++      <option name="WORKING_DIRECTORY" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
++    <configuration name="WordReplacerKt (1)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
++      <module name="untitled" />
++      <option name="VM_PARAMETERS" />
++      <option name="PROGRAM_PARAMETERS" />
++      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
++      <option name="ALTERNATIVE_JRE_PATH" />
++      <option name="PASS_PARENT_ENVS" value="true" />
++      <option name="MAIN_CLASS_NAME" value="WordReplacerKt" />
++      <option name="WORKING_DIRECTORY" />
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
+     <configuration name="WordReplacerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+       <module name="untitled.main" />
+       <option name="VM_PARAMETERS" />
+@@ -98,11 +175,15 @@
+     </configuration>
+     <recent_temporary>
+       <list>
+-        <item itemvalue="Application.WordReplacerKt" />
++        <item itemvalue="Kotlin.UnitsXmlLineMakerKt" />
++        <item itemvalue="Kotlin.WordReplacerKt (1)" />
+       </list>
+     </recent_temporary>
+   </component>
+-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
++  <component name="SpellCheckerSettings" BundledDictionaries="0" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" Dictionaries="0" CorrectionsLimit="5" DefaultDictionary="application-level" UseSingleDictionary="true" />
++  <component name="SvnConfiguration">
++    <configuration />
++  </component>
+   <component name="TaskManager">
+     <task active="true" id="Default" summary="Default task">
+       <changelist id="b746b777-c9fa-4aff-a6de-d60dc467dcab" name="Default Changelist" comment="" />
+@@ -120,9 +201,43 @@
+     </task>
+     <option name="localTasksCounter" value="2" />
+     <servers />
++  </component>
++  <component name="Vcs.Log.Tabs.Properties">
++    <option name="TAB_STATES">
++      <map>
++        <entry key="MAIN">
++          <value>
++            <State />
++          </value>
++        </entry>
++      </map>
++    </option>
++    <option name="oldMeFiltersMigrated" value="true" />
+   </component>
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="fixed kotlin-word-utilities" />
+     <option name="LAST_COMMIT_MESSAGE" value="fixed kotlin-word-utilities" />
+   </component>
++  <component name="WindowStateProjectService">
++    <state x="490" y="155" width="424" height="491" key="FileChooserDialogImpl" timestamp="1619438006991">
++      <screen x="48" y="27" width="1318" height="741" />
++    </state>
++    <state x="490" y="155" width="424" height="491" key="FileChooserDialogImpl/48.27.1318.741@48.27.1318.741" timestamp="1619438006991" />
++    <state width="1262" height="172" key="GridCell.Tab.0.bottom" timestamp="1619437457412">
++      <screen x="48" y="27" width="1318" height="741" />
++    </state>
++    <state width="1262" height="172" key="GridCell.Tab.0.bottom/48.27.1318.741@48.27.1318.741" timestamp="1619437457412" />
++    <state width="1262" height="172" key="GridCell.Tab.0.center" timestamp="1619437457410">
++      <screen x="48" y="27" width="1318" height="741" />
++    </state>
++    <state width="1262" height="172" key="GridCell.Tab.0.center/48.27.1318.741@48.27.1318.741" timestamp="1619437457410" />
++    <state width="1262" height="172" key="GridCell.Tab.0.left" timestamp="1619437457409">
++      <screen x="48" y="27" width="1318" height="741" />
++    </state>
++    <state width="1262" height="172" key="GridCell.Tab.0.left/48.27.1318.741@48.27.1318.741" timestamp="1619437457409" />
++    <state width="1262" height="172" key="GridCell.Tab.0.right" timestamp="1619437457411">
++      <screen x="48" y="27" width="1318" height="741" />
++    </state>
++    <state width="1262" height="172" key="GridCell.Tab.0.right/48.27.1318.741@48.27.1318.741" timestamp="1619437457411" />
++  </component>
+ </project>
+\ No newline at end of file
+Index: .idea/gradle.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/gradle.xml	(date 1619437927000)
++++ .idea/gradle.xml	(date 1619437927000)
+@@ -0,0 +1,21 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="GradleMigrationSettings" migrationVersion="1" />
++  <component name="GradleSettings">
++    <option name="linkedExternalProjectsSettings">
++      <GradleProjectSettings>
++        <option name="testRunner" value="PLATFORM" />
++        <option name="distributionType" value="DEFAULT_WRAPPED" />
++        <option name="externalProjectPath" value="$PROJECT_DIR$" />
++        <option name="gradleJvm" value="1.8" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$" />
++          </set>
++        </option>
++        <option name="resolveModulePerSourceSet" value="false" />
++        <option name="useQualifiedModuleNames" value="true" />
++      </GradleProjectSettings>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: ../../src/build.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>// Top-level build file where you can add configuration options common to all sub-projects/modules.\r\n\r\nbuildscript {\r\n    repositories {\r\n        google()\r\n        maven {\r\n            url \"https://jcenter.bintray.com\"\r\n        }\r\n//        jcenter()\r\n    }\r\n    dependencies {\r\n        classpath 'com.android.tools.build:gradle:4.0.1'\r\n        // NOTE: Do not place your application dependencies here; they belong\r\n        // in the individual module build.gradle files\r\n    }\r\n}\r\n\r\nallprojects {\r\n    repositories {\r\n        maven { url 'https://maven.google.com' }\r\n        google()\r\n        jcenter()\r\n    }\r\n}\r\n\r\ntask clean(type: Delete) {\r\n    delete rootProject.buildDir\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- ../../src/build.gradle	(revision b8acd792f9345fabecf811ea3930426339ebf2e1)
++++ ../../src/build.gradle	(date 1619435600000)
+@@ -9,7 +9,7 @@
+ //        jcenter()
+     }
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:4.0.1'
++        classpath 'com.android.tools.build:gradle:4.1.3'
+         // NOTE: Do not place your application dependencies here; they belong
+         // in the individual module build.gradle files
+     }
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/vcs.xml	(date 1619436324000)
++++ .idea/vcs.xml	(date 1619436324000)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$/../.." vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/jarRepositories.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/jarRepositories.xml	(date 1619436477000)
++++ .idea/jarRepositories.xml	(date 1619436477000)
+@@ -0,0 +1,20 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="RemoteRepositoriesConfiguration">
++    <remote-repository>
++      <option name="id" value="central" />
++      <option name="name" value="Maven Central repository" />
++      <option name="url" value="https://repo1.maven.org/maven2" />
++    </remote-repository>
++    <remote-repository>
++      <option name="id" value="jboss.community" />
++      <option name="name" value="JBoss Community repository" />
++      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
++    </remote-repository>
++    <remote-repository>
++      <option name="id" value="MavenRepo" />
++      <option name="name" value="MavenRepo" />
++      <option name="url" value="https://repo.maven.apache.org/maven2/" />
++    </remote-repository>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/modules.xml	(date 1619436477000)
++++ .idea/modules.xml	(date 1619436477000)
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/modules/untitled.iml" filepath="$PROJECT_DIR$/.idea/modules/untitled.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_1_4_32.xml	(date 1619436478000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_1_4_32.xml	(date 1619436478000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-stdlib:1.4.32">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.4.32/461367948840adbb0839c51d91ed74ef4a9ccb52/kotlin-stdlib-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.4.32/858c8c760457dc82d87e6128330b23c319e20303/kotlin-stdlib-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_common_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_common_1_4_32.xml	(date 1619436478000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_common_1_4_32.xml	(date 1619436478000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-stdlib-common:1.4.32" type="kotlin.common">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-common/1.4.32/ef50bfa2c0491a11dcc35d9822edbfd6170e1ea2/kotlin-stdlib-common-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-common/1.4.32/f3e47c26a177728549b3dd2a624fec333aa17b36/kotlin-stdlib-common-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk7_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk7_1_4_32.xml	(date 1619436478000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk7_1_4_32.xml	(date 1619436478000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.4.32">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk7/1.4.32/3546900a3ebff0c43f31190baf87a9220e37b7ea/kotlin-stdlib-jdk7-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk7/1.4.32/2bd98f00a02c4c6cf817c56a87866c6ca2bfce4f/kotlin-stdlib-jdk7-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk8_1_4_32.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk8_1_4_32.xml	(date 1619436478000)
++++ .idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_jdk8_1_4_32.xml	(date 1619436478000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.4.32">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.4.32/3302f9ec8a5c1ed220781dbd37770072549bd333/kotlin-stdlib-jdk8-1.4.32.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.4.32/c038f6244e3d0f67c2140f58ba32ce7cfdaf66e7/kotlin-stdlib-jdk8-1.4.32-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__junit_junit_4_12.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__junit_junit_4_12.xml	(date 1619436477000)
++++ .idea/libraries/Gradle__junit_junit_4_12.xml	(date 1619436477000)
+@@ -0,0 +1,14 @@
++<component name="libraryTable">
++  <library name="Gradle: junit:junit:4.12">
++    <ANNOTATIONS>
++      <root url="jar://$USER_HOME$/.m2/repository/org/jetbrains/externalAnnotations/junit/junit/4.12-an1/junit-4.12-an1-annotations.zip!/" />
++    </ANNOTATIONS>
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/junit/junit/4.12/2973d150c0dc1fefe998f834810d68f278ea58ec/junit-4.12.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/junit/junit/4.12/a6c32b40bf3d76eca54e3c601e5d1470c86fcdfa/junit-4.12-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_hamcrest_hamcrest_core_1_3.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_hamcrest_hamcrest_core_1_3.xml	(date 1619436477000)
++++ .idea/libraries/Gradle__org_hamcrest_hamcrest_core_1_3.xml	(date 1619436477000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.hamcrest:hamcrest-core:1.3">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/42a25dc3219429f0e5d060061f71acb49bf010a0/hamcrest-core-1.3.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hamcrest/hamcrest-core/1.3/1dc37250fbc78e23a65a67fbbaf71d2e9cbc3c0b/hamcrest-core-1.3-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/libraries/Gradle__org_jetbrains_annotations_13_0.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/libraries/Gradle__org_jetbrains_annotations_13_0.xml	(date 1619436477000)
++++ .idea/libraries/Gradle__org_jetbrains_annotations_13_0.xml	(date 1619436477000)
+@@ -0,0 +1,11 @@
++<component name="libraryTable">
++  <library name="Gradle: org.jetbrains:annotations:13.0">
++    <CLASSES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES>
++      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/5991ca87ef1fb5544943d9abc5a9a37583fabe03/annotations-13.0-sources.jar!/" />
++    </SOURCES>
++  </library>
++</component>
+\ No newline at end of file
