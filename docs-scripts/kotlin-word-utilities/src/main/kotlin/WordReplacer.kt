@@ -4,6 +4,7 @@ import java.io.FileNotFoundException
 import java.util.regex.Pattern
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.jvm.Throws
 
 fun main() {
     val pathToUnitsXML = openFileDialog("Please select Units.xml",
