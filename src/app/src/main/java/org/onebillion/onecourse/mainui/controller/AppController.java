@@ -2,7 +2,6 @@ package org.onebillion.onecourse.mainui.controller;
 
 import android.widget.Toast;
 
-import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
@@ -52,6 +51,7 @@ import java.util.logging.Logger;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
@@ -78,6 +78,7 @@ public class AppController {
     private List<UnitEntity> libraryUnitsLevelOne;
     private List<UnitEntity> libraryUnitsLevelTwo;
     private List<UnitEntity> libraryUnitsLevelThree;
+    private Disposable disallowHourObservable;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -139,6 +140,24 @@ public class AppController {
             return;
         }
 
+        // setup disallow hour menu
+        disallowHourObservable = Observable
+                .interval(0, 1, TimeUnit.MINUTES)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext((ignored) -> {
+                    if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                            && !(currentSection instanceof IDisallowHourMenu)) {
+                        MainViewController().cleanUpAll();
+                        new DisallowHourMenu().open();
+                    } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                            && currentSection instanceof IDisallowHourMenu) {
+                        MainViewController().cleanUpAll();
+                        new SplashScreenMenu().open();
+                    }
+                })
+                .subscribe();
+
         chooseUnits();
     }
 
@@ -184,6 +203,7 @@ public class AppController {
             onListMenuOpened();
         } else if (section instanceof IDisallowHourMenu) {
             disallowHourMenu = (IDisallowHourMenu) section;
+            disallowHourMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
             onDisallowHourMenuOpened();
         } else if (section instanceof ILowBatteryMenu) {
             lowBatteryMenu = (ILowBatteryMenu) section;
@@ -686,15 +706,25 @@ public class AppController {
      */
     private void onPasswordEnter(String password) {
         switch (password) {
-            case "remus":
-                if (BuildConfig.FLAVOR.toLowerCase().contains("instructor")
-                        && !(currentSection instanceof IGridMenu)) {
+            case "moroor":
+                if (!(currentSection instanceof IGridMenu)
+                        && !(currentSection instanceof IDisallowHourMenu)) {
                     gridOpenedByRemus = true;
                     new GridMenu().open();
                 }
                 break;
-            case "sumer":
-                new ListMenu().open();
+            case "danak":
+                if (!(currentSection instanceof IDisallowHourMenu))
+                    new ListMenu().open();
+                break;
+            case "zaman":
+                if (disallowHourObservable != null) {
+                    disallowHourObservable.dispose();
+                    if (currentSection instanceof IDisallowHourMenu) {
+                        MainViewController().cleanUpAll();
+                        new SplashScreenMenu().open();
+                    }
+                }
                 break;
         }
     }
@@ -885,24 +915,8 @@ public class AppController {
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
 
-        // setup disallow hour menu for child variant
-        if (BuildConfig.FLAVOR.toLowerCase().contains("child")) {
-            Observable
-                    .interval(0, 1, TimeUnit.MINUTES)
-                    .subscribeOn(Schedulers.newThread())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .doOnNext((ignored) -> {
-                        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                && !(currentSection instanceof IDisallowHourMenu)) {
-                            MainViewController().cleanUpAll();
-                            new DisallowHourMenu().open();
-                        } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                                && currentSection instanceof IDisallowHourMenu) {
-                            MainViewController().cleanUpAll();
-                            new SplashScreenMenu().open();
-                        }
-                    })
-                    .subscribe();
+        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
+            return;
         }
 
         if (preferencesManager.getUnitExtraDataManager()

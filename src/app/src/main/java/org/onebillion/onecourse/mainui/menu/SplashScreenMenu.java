@@ -63,7 +63,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
         }
         objectDict.get("button_start").setOpacity(0);
 
-        // create a PasswordVerifier
         secretDialog = new SecretDialog(this);
     }
 

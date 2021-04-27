@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.mainui.menu;
 
 import android.graphics.PointF;
+import android.view.View;
 
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
@@ -21,6 +22,7 @@ import java.util.List;
 public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     public static String ClassName = "DisallowHourMenu";
     private OBPresenter presenter;
+    private SecretDialog secretDialog;
 
     @Override
     public int buttonFlags() {
@@ -52,6 +54,8 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
         presenter.faceFront();
         presenter.control.setRight(0);
         presenter.control.setProperty("end_loc", OBMisc.copyPoint(presenter.control.position()));
+
+        secretDialog = new SecretDialog(this);
     }
 
     @Override
@@ -94,6 +98,16 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
             stopAllAudio();
             success.run();
         });
+    }
+
+    @Override
+    public void touchDownAtPoint(PointF pt, View v) {
+        secretDialog.checkSecretTouchBox(pt);
+    }
+
+    @Override
+    public SecretDialog getSecretDialog() {
+        return secretDialog;
     }
 
     private void loadNightSky(boolean show) {
