@@ -293,9 +293,10 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                         final OBGroup iconGroup = (OBGroup) icon;
                         if (iconsDeleteMode) {
                             if (finger(1, 1, Arrays.asList(iconGroup.objectDict.get("cross")), pt) != null) {
+                                OBControl finalIcon = icon;
                                 OBUtils.runOnOtherThread(() -> {
                                     stopDeleteMode();
-                                    onMediaDeleteButtonClickEvent.onMediaReadyToDelete(mediaThumbnails.indexOf(targ));
+                                    onMediaDeleteButtonClickEvent.onMediaReadyToDelete(mediaThumbnails.indexOf(finalIcon));
                                     setStatus(STATUS_AWAITING_CLICK);
                                 });
                             } else {
@@ -309,7 +310,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                             setStatus(STATUS_BUSY);
                             setControlSpeed(targ, 0.0f, 0.0f);
                             stopFloatLoop();
-                            onMediaThumbnailClickEvent.onMediaThumbnailClick(mediaThumbnails.indexOf(targ));
+                            onMediaThumbnailClickEvent.onMediaThumbnailClick(mediaThumbnails.indexOf(icon));
                         }
                     } else {
                         targ.enable();

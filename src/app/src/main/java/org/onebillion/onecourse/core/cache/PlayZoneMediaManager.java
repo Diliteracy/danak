@@ -5,17 +5,16 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 public class PlayZoneMediaManager {
     private final String SHARED_PREFERENCES_NAME = "playzone_media";
+    private final String MEDIAS = "medias";
     private final SharedPreferences prefs;
 
     protected PlayZoneMediaManager(Activity activity) {
@@ -54,19 +53,27 @@ public class PlayZoneMediaManager {
     }
 
     public List<HashMap<String, String>> getAllPlayZoneMedias() {
-        HashMap<String, String> prefsData = (HashMap<String, String>) prefs.getAll();
-        List<HashMap<String, String>> allMedia = new ArrayList<>();
+        return new Gson().fromJson(prefs.getString(MEDIAS, "[]"),
+                new TypeToken<List<HashMap<String, String>>>() {}.getType());
+    }
 
-        for (Map.Entry<String, String> entry : prefsData.entrySet()) {
-            allMedia.add(new Gson().fromJson(entry.getValue(), HashMap.class));
-        }
-
-        return allMedia;
+    public void deletePlayZoneMedia(HashMap<String, String> data) {
+        List<HashMap<String, String>> allMedia =
+                new Gson().fromJson(prefs.getString(MEDIAS, "[]"),
+                        new TypeToken<List<HashMap<String, String>>>() {}.getType());
+        allMedia.remove(data);
+        String json = new Gson().toJson(allMedia);
+        prefs.edit().putString(MEDIAS, json).apply();
     }
 
     private void savePlayZoneMedia(HashMap<String, String> data) {
-        String json = new Gson().toJson(data);
+        List<HashMap<String, String>> allMedia =
+                new Gson().fromJson(prefs.getString(MEDIAS, "[]"),
+                        new TypeToken<List<HashMap<String, String>>>() {}.getType());
+        allMedia.add(0, data);
 
-        prefs.edit().putString(UUID.randomUUID().toString(), json).apply();
+        String json = new Gson().toJson(allMedia);
+
+        prefs.edit().putString(MEDIAS, json).apply();
     }
 }

@@ -75,7 +75,6 @@ public class AppController {
     private List<UnitEntity> currentUnits = new ArrayList<>();
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
-    private List<HashMap<String, String>> playZoneMedias;
     private List<UnitEntity> libraryUnitsLevelOne;
     private List<UnitEntity> libraryUnitsLevelTwo;
     private List<UnitEntity> libraryUnitsLevelThree;
@@ -497,20 +496,16 @@ public class AppController {
      */
     private void onPlayZoneMenuOpened() {
         List<ListEntity> playZoneLists = doOnIOThread(() -> database.listDAO().getPlayZoneLists());
-        List<String> listenedStories = preferencesManager.getUnitExtraDataManager()
-                .getListenedStories();
         playZoneUnits = doOnIOThread(() -> database.unitListDAO().getPlayZoneUnits(playZoneLists.get(0).getId()));
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unit : playZoneUnits) {
-            if (unit.getTarget().equals("OC_BedtimeStory")) {
-                preferencesManager.getUnitExtraDataManager().addListenedStory(unit.getId());
-            }
             unitIcons.add(getPlayZoneUnitIconPath(unit.getIcon()));
         }
 
         playZoneMenu.createCircleButtons(unitIcons);
 
-        playZoneMedias = preferencesManager.getPlayZoneMediaManager().getAllPlayZoneMedias();
+        List<HashMap<String, String>> playZoneMedias = preferencesManager.getPlayZoneMediaManager()
+                .getAllPlayZoneMedias();
         List<String> mediaThumbnails = new ArrayList<>();
         for (HashMap<String, String> entry : playZoneMedias) {
             mediaThumbnails.add(entry.get("thumbnail"));
@@ -536,6 +531,8 @@ public class AppController {
      * وقتی بر روی تصویر کوچکِ مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
     private void playZoneMenuOnMediaThumbnailClick(int index) {
+        List<HashMap<String, String>> playZoneMedias = preferencesManager.getPlayZoneMediaManager()
+                .getAllPlayZoneMedias();
         HashMap<String, String> media = playZoneMedias.get(index);
         playZoneMenu.playMedia(Integer.parseInt(media.get("type")), media, index);
     }
@@ -544,8 +541,11 @@ public class AppController {
      *  وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
     private void playZoneMenuOnMediaDeleteButtonClick(int index) {
+        List<HashMap<String, String>> playZoneMedias = preferencesManager.getPlayZoneMediaManager()
+                .getAllPlayZoneMedias();
         playZoneMenu.deleteMediaThumbnail(index);
         HashMap<String, String> media = playZoneMedias.get(index);
+        preferencesManager.getPlayZoneMediaManager().deletePlayZoneMedia(media);
         int mediaType = Integer.parseInt(media.get("type"));
         if (mediaType == PlayZoneMediaUtils.MEDIA_VIDEO) {
             PlayZoneMediaUtils.deleteMediaFile(mediaType,

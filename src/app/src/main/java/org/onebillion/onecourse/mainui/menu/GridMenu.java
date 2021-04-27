@@ -134,6 +134,12 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
+    public void start() {
+        super.start();
+        setStatus(STATUS_AWAITING_CLICK);
+    }
+
+    @Override
     public void close(Runnable success) {
         setStatus(STATUS_EXITING);
         killAnimations();
