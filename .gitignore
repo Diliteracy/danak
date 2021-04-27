@@ -70,3 +70,4 @@ fastlane/readme.md
 *.directory
 
 /docs-scripts/word-copier/.idea/
+/docs-scripts/kotlin-word-utilities/.idea/
