@@ -2,6 +2,7 @@ import java.io.File
 import java.io.FileNotFoundException
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.jvm.Throws
 
 fun readInts() = readLine()!!.split(' ').map { it.toInt() }
 
