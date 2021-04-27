@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<content token="52">
+    <level id="1">
+        <unit id="OC_Hw2" target="OC_Hw2" config="oc-handwriting,oc-literacy-gen" params="hw/presenter=true/words=" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="hw2_ananas" ub_index="174" awardStar="-1" />
+
+    </level>
+</content>
