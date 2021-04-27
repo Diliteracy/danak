@@ -147,7 +147,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (status() == STATUS_AWAITING_CLICK || status() == STATUS_IDLE) {
+        if (status() == STATUS_AWAITING_CLICK) {
             final OBControl smallButton = finger(0, 1,
                     (List<OBControl>) (Object) smallIcons, pt);
             if (smallButton != null) {
@@ -195,6 +195,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         final OBControl icon = button.objectDict.get("icon");
         icon.setHighlightColour(Color.argb(100, 0, 0, 0));
         onSmallIconClickEvent.onSmallIconClick(smallIcons.indexOf(button));
+        waitForSecsNoThrow(1);
+        icon.lowlight();
     }
 
     private void stopBoxGlowAnimate() {
@@ -895,6 +897,11 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     @Override
     public void setOnSmallIconClickListener(OnSmallIconClickEvent action) {
         onSmallIconClickEvent = action;
+    }
+
+    @Override
+    public void backToGridMenu() {
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     private void createGrid(List<String> iconPaths) {

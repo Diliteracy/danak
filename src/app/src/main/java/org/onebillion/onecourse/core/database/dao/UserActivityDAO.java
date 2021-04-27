@@ -28,6 +28,10 @@ interface UserActivityDAO {
     @Query("SELECT listId,Count(*) as 'occurrence' FROM USERACTIVITYENTITY  JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id  WHERE userId=:userId GROUP BY listId")
     List<OccurrenceEntity> getHowManyOfEachListExistInUserActivity(long userId);
 
+    @Query("SELECT skipped FROM UserActivityEntity JOIN UnitListEntity " +
+            "ON UnitListEntity.id = UserActivityEntity.unitListId " +
+            "WHERE userId = :userId AND listId = :listId AND step >= :startStep AND step <= :endStep")
+    List<Boolean> isUnitsSkipped(long userId, long listId, long startStep, long endStep);
 
 //
 //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")

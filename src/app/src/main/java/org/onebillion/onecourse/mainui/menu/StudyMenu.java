@@ -103,7 +103,6 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     @Override
     public void close(Runnable success) {
         try {
-            animateBigIconOut();
             waitSFX();
             waitForSecsNoThrow(2f);
         } catch (Exception e) {

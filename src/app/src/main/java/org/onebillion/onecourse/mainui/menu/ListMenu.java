@@ -95,13 +95,13 @@ public class ListMenu extends OC_Menu implements IListMenu {
                 OBUtils.runOnOtherThread(() -> {
                     playAudio(null);
                     button.highlight();
-                    if (this.action != null) {
-                        this.action.onClick(
-                                (long) button.propertyValue("groupId"),
-                                (Command) button.propertyValue("command")
-                        );
-                    }
                 });
+                if (this.action != null) {
+                    this.action.onClick(
+                            (long) button.propertyValue("groupId"),
+                            (Command) button.propertyValue("command")
+                    );
+                }
             }
         }
     }
