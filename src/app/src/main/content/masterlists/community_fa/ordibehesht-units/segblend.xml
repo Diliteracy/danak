@@ -45,7 +45,5 @@
         <unit id="OC_Segblend3" target="OC_Segblend3" config="oc-segblend,oc-literacy-gen" params="segblend3;sbs3/mode=phoneme/showpic=true/words=fc_n_آغوش,fc_n_غَذا,fc_n_اُلاغ,fc_n_جُغد" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="segblend_3" ub_index="432" awardStar="-1" />
         <unit id="OC_Segblend3" target="OC_Segblend3" config="oc-segblend,oc-literacy-gen" params="segblend3;sbs3/mode=phoneme/showpic=true/words=fc_n_ماشین,fc_n_فُروشگاه,fc_n_مَغازه,fc_n_قِیچی" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="segblend_3" ub_index="432" awardStar="-1" />
         <unit id="OC_Segblend3" target="OC_Segblend3" config="oc-segblend,oc-literacy-gen" params="segblend3;sbs3/mode=phoneme/showpic=true/words=fc_n_تابلو,fc_n_کِتابخانه,fc_n_پَتو,fc_n_جارو" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="segblend_3" ub_index="432" awardStar="-1" />
-
-
     </level>
 </content>
