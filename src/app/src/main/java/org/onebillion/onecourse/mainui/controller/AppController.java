@@ -366,7 +366,7 @@ public class AppController {
             studyMenu.showStarBar();
         }
 
-        goToNextStudyUnit();
+        showStudyUnit();
     }
 
     /**
@@ -709,6 +709,12 @@ public class AppController {
             case "moroor":
                 if (!(currentSection instanceof IGridMenu)
                         && !(currentSection instanceof IDisallowHourMenu)) {
+                    long currentUserId = preferencesManager.getUnitExtraDataManager()
+                            .getCurrentUser();
+                    long activeListId = preferencesManager.getUnitExtraDataManager()
+                            .getActiveStudyList(currentUserId);
+                    preferencesManager.getUnitExtraDataManager()
+                            .setWorkDayCompleted(currentUserId, activeListId, true);
                     gridOpenedByRemus = true;
                     new GridMenu().open();
                 }
@@ -724,6 +730,9 @@ public class AppController {
                         MainViewController().cleanUpAll();
                         new SplashScreenMenu().open();
                     }
+                    Toast.makeText(MainActivity.mainActivity,
+                            "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
+                            Toast.LENGTH_SHORT).show();
                 }
                 break;
         }
@@ -842,6 +851,17 @@ public class AppController {
         preferencesManager.getUnitExtraDataManager()
                 .setCurrentStudyUnitIndex(currentUserId, activeListId, currentStudyUnitIndex);
 
+        showStudyUnit();
+    }
+
+    private void showStudyUnit() {
+        long currentUserId = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeListId = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeListId);
+
         // if current session's units are all completed, then close the study menu
         if (currentStudyUnitIndex > currentUnits.size()) {
             studyMenu.close(() -> onStudyMenuClosed(false));
@@ -895,7 +915,7 @@ public class AppController {
             currentUnits = doOnIOThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
             preferencesManager.getUnitExtraDataManager()
-                    .setCurrentStudyUnitIndex(currentUserId, activeListId, 0);
+                    .setCurrentStudyUnitIndex(currentUserId, activeListId, 1);
             preferencesManager.getUnitExtraDataManager()
                     .setWorkDayCompleted(currentUserId, activeListId, false);
             preferencesManager.getUnitExtraDataManager()

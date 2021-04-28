@@ -33,7 +33,7 @@ public class UnitExtraDataManager {
     }
 
     public int getCurrentStudyUnitIndex(long userId, long listId) {
-        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 0);
+        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 1);
     }
 
     public void setShouldUpdateUnitsInDb(boolean shouldUpdateUnitsInDb) {
