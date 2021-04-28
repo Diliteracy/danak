@@ -14,7 +14,7 @@ public interface UnitDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertUnits(List<UnitEntity> units);
 
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertUnit(UnitEntity unit);
 
 
