@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.core.database.dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 
@@ -28,6 +29,13 @@ interface UserActivityDAO {
     @Query("SELECT listId,Count(*) as 'occurrence' FROM USERACTIVITYENTITY  JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id  WHERE userId=:userId GROUP BY listId")
     List<OccurrenceEntity> getHowManyOfEachListExistInUserActivity(long userId);
 
+    @Query("DELETE FROM UserActivityEntity\n" +
+            "  WHERE EXISTS ( SELECT *\n" +
+            "                   FROM UnitListEntity S\n" +
+            "                  WHERE S.id = UserActivityEntity.unitListId\n" +
+            "                        AND userId = :userId" +
+            "                        AND listId = :listId)")
+    void clearUserActivity(long userId, long listId);
 
 //
 //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")
