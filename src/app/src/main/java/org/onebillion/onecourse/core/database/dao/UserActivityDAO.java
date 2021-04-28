@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.core.database.dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 
@@ -32,6 +33,14 @@ interface UserActivityDAO {
             "ON UnitListEntity.id = UserActivityEntity.unitListId " +
             "WHERE userId = :userId AND listId = :listId AND step >= :startStep AND step <= :endStep")
     List<Boolean> isUnitsSkipped(long userId, long listId, long startStep, long endStep);
+
+    @Query("DELETE FROM UserActivityEntity\n" +
+            "  WHERE EXISTS ( SELECT *\n" +
+            "                   FROM UnitListEntity S\n" +
+            "                  WHERE S.id = UserActivityEntity.unitListId\n" +
+            "                        AND userId = :userId" +
+            "                        AND listId = :listId)")
+    void clearUserActivity(long userId, long listId);
 
 //
 //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")
