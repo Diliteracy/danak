@@ -457,6 +457,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         targ.highlight();
         stopFloatLoop();
         playAudio(null);
+        OBUtils.runOnOtherThread(this::stopAllAudio);
         OBUtils.runOnMainThread(() -> {
             onCircleButtonClickEvent.onCircleButtonClick(circleButtons.indexOf(targ));
         });

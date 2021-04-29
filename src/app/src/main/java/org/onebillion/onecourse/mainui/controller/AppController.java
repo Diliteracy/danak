@@ -75,9 +75,7 @@ public class AppController {
     private List<UnitEntity> currentUnits = new ArrayList<>();
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
-    private List<UnitEntity> libraryUnitsLevelOne;
-    private List<UnitEntity> libraryUnitsLevelTwo;
-    private List<UnitEntity> libraryUnitsLevelThree;
+    private List<List<UnitEntity>> libraryUnits = new ArrayList<>();
     private Disposable disallowHourObservable;
 
     private ISplashScreenMenu splashScreenMenu;
@@ -598,40 +596,36 @@ public class AppController {
      */
     private void onLibraryMenuOpened() {
         List<ListEntity> libraryLists = doOnIOThread(() -> database.listDAO().getLibraryLists());
-        libraryUnitsLevelOne = doOnIOThread(() -> database.unitListDAO()
-                .getLibraryUnits(libraryLists.get(0).getId(), 1));
-        libraryUnitsLevelTwo = doOnIOThread(() -> database.unitListDAO()
-                .getLibraryUnits(libraryLists.get(0).getId(), 2));
-        libraryUnitsLevelThree = doOnIOThread(() -> database.unitListDAO()
-                .getLibraryUnits(libraryLists.get(0).getId(), 3));
-        List<String> libraryUnitsLevelOneIcons = new ArrayList<>();
-        List<String> libraryUnitsLevelTwoIcons = new ArrayList<>();
-        List<String> libraryUnitsLevelThreeIcons = new ArrayList<>();
-        for (UnitEntity unitEntity : libraryUnitsLevelOne) {
-            libraryUnitsLevelOneIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
-        }
-        for (UnitEntity unitEntity : libraryUnitsLevelTwo) {
-            libraryUnitsLevelTwoIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
-        }
-        for (UnitEntity unitEntity : libraryUnitsLevelThree) {
-            libraryUnitsLevelThreeIcons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+                .getLibraryUnits(libraryLists.get(0).getId(), 1)));
+        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+                .getLibraryUnits(libraryLists.get(0).getId(), 2)));
+        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+                .getLibraryUnits(libraryLists.get(0).getId(), 3)));
+        List<List<String>> libraryUnitsIcons = new ArrayList<>();
+        for (List<UnitEntity> level : libraryUnits) {
+            List<String> icons = new ArrayList<>();
+            for (UnitEntity unitEntity : level) {
+                icons.add(getLibraryUnitIconPath(unitEntity.getIcon()));
+            }
+            libraryUnitsIcons.add(icons);
         }
 
-        libraryMenu.createBookIcons(libraryUnitsLevelOneIcons, 1);
-        libraryMenu.createBookIcons(libraryUnitsLevelTwoIcons, 2);
-        libraryMenu.createBookIcons(libraryUnitsLevelThreeIcons, 3);
+        libraryMenu.createBookIcons(libraryUnitsIcons.get(0), 1);
+        libraryMenu.createBookIcons(libraryUnitsIcons.get(1), 2);
+        libraryMenu.createBookIcons(libraryUnitsIcons.get(2), 3);
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
         switch (level) {
             case 1:
-                startUnit(libraryUnitsLevelOne.get(iconIndex));
+                startUnit(libraryUnits.get(0).get(iconIndex));
                 break;
             case 2:
-                startUnit(libraryUnitsLevelTwo.get(iconIndex));
+                startUnit(libraryUnits.get(1).get(iconIndex));
                 break;
             case 3:
-                startUnit(libraryUnitsLevelThree.get(iconIndex));
+                startUnit(libraryUnits.get(2).get(iconIndex));
                 break;
         }
     }
