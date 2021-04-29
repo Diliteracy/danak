@@ -20,8 +20,8 @@ public interface UnitListDAO {
 
     @Query("SELECT * FROM UnitListEntity JOIN UnitEntity " +
             "ON UnitEntity.id = UnitListEntity.unitId " +
-            "WHERE listId = :listId AND step = :step")
-    List<UnitEntity> getLibraryUnits(long listId, int step);
+            "WHERE listId = :listId AND level = :level")
+    List<UnitEntity> getLibraryUnits(long listId, int level);
 
     @Query("SELECT COUNT() FROM UnitListEntity where listId = :listId")
     long getUnitCountByListId(long listId);
