@@ -105,6 +105,10 @@ public class AppController {
         return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
     }
 
+    private void doOnIOThread(Runnable runnable) {
+        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).blockingSubscribe();
+    }
+
     /**
      * اولین متد بعد از ساخته شدن AppController
      * این متد اولین منو رو اجرا میکند
@@ -681,6 +685,11 @@ public class AppController {
 
         if (command == IListMenu.Command.START_OVER) {
             // TODO: confirmation dialog?
+            doOnIOThread(() -> database.userActivityDAO().clearUserActivity(currentUserId, listId));
+            preferencesManager.getUnitExtraDataManager()
+                    .setCurrentStudyUnitIndex(currentUserId, listId, 1);
+            preferencesManager.getUnitExtraDataManager()
+                    .setWorkDayCompleted(currentUserId, listId, false);
         }
 
         chooseUnits();
