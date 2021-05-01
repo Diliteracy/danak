@@ -7,20 +7,20 @@ import android.os.SystemClock;
 import android.util.MutableBoolean;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBMisc;
+import org.onebillion.onecourse.core.model.OB_MutFloat;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.model.OB_MutFloat;
 import org.onebillion.onecourse.core.utils.ScrollingHelper;
+import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBImage;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -96,6 +96,11 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
     }
 
     @Override
+    public void start() {
+        setStatus(STATUS_WAITING_FOR_DRAG);
+    }
+
+    @Override
     public void touchDownAtPoint(final PointF pt, View v) {
         if (status() == STATUS_WAITING_FOR_DRAG) {
             final OBControl level = finger(-1, -1, filterControls("level_.*"), pt);
@@ -153,7 +158,7 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
                 && Math.abs(lastPosition.x - pt.x) < snapDist && pointTouchAccepted(pt)
                 && pointTouchAccepted(lastPosition)) {
             curIcon.highlight();
-            onBookIconClickEvent.onBookIconClick(levelGroups.indexOf(curGroup), curGroup.members.indexOf(curIcon));
+            onBookIconClickEvent.onBookIconClick(levelGroups.indexOf(curGroup) + 1, curGroup.members.indexOf(curIcon));
             OBUtils.runOnOtherThreadDelayed(1, curIcon::lowlight);
         }
         long time = setStatus(STATUS_WAITING_FOR_DRAG);

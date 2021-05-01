@@ -4,11 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.google.gson.Gson;
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class UnitExtraDataManager {
     private final String SHARED_PREFERENCES_NAME = "unit_extra_data";
     private final String ACTIVE_STUDY_LIST_OF_USER = "active_study_list_of_user_";
@@ -17,7 +12,7 @@ public class UnitExtraDataManager {
     private final String LAST_WORK_DAY_OF_LIST_OF_USER = "last_work_day_of_list_of_user_";
     private final String IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER = "is_work_day_completed_of_list_of_user_";
     private final String CURRENT_USER = "current_user";
-    private final String LISTENED_STORIES = "listened_stories";
+    private final String LAST_REACHED_LEVEL_OF_LIST_OF_USER_ = "last_reached_level_of_list_of_user_";
     private final SharedPreferences prefs;
 
     protected UnitExtraDataManager(Activity activity) {
@@ -57,9 +52,9 @@ public class UnitExtraDataManager {
         return prefs.getLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, -1);
     }
 
-    public void setWorkDayComplete(long userId, long listId) {
+    public void setWorkDayCompleted(long userId, long listId, boolean isComplete) {
         prefs.edit().putBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
-                true).apply();
+                isComplete).apply();
     }
 
     public boolean isWorkDayCompleted(long userId, long listId) {
@@ -75,22 +70,11 @@ public class UnitExtraDataManager {
         return prefs.getLong(CURRENT_USER, -1);
     }
 
-    public void addListenedStory(String storyUnitId) {
-        List<String> stories = new ArrayList<>();
-        String json = prefs.getString(LISTENED_STORIES, "");
-        if (!json.equals("")) {
-            stories = new Gson().fromJson(json, List.class);
-        }
-        stories.add(storyUnitId);
-        prefs.edit().putString(LISTENED_STORIES, new Gson().toJson(stories)).apply();
+    public void setLastReachedLevel(long userId, long listId, int level) {
+        prefs.edit().putInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, level).apply();
     }
 
-    public List<String> getListenedStories() {
-        List<String> stories = new ArrayList<>();
-        String json = prefs.getString(LISTENED_STORIES, "");
-        if (!json.equals("")) {
-            stories = new Gson().fromJson(json, List.class);
-        }
-        return stories;
+    public int getLastReachedLevel(long userId, long listId) {
+        return prefs.getInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, 0);
     }
 }

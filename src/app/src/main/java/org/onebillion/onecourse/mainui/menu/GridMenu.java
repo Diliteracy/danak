@@ -78,7 +78,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.standardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
-        bottomRightLabel.setString("---");
+        bottomRightLabel.setString("");
         bottomRightLabel.setPosition(OB_Maths.locationForRect(0.97f, 0.9f, this.bounds()));
         bottomRightLabel.setRight(this.bounds().width() - applyGraphicScale(10));
         bottomRightLabel.setColour(Color.BLACK);
@@ -134,6 +134,12 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
+    public void start() {
+        super.start();
+        setStatus(STATUS_AWAITING_CLICK);
+    }
+
+    @Override
     public void close(Runnable success) {
         setStatus(STATUS_EXITING);
         killAnimations();
@@ -147,7 +153,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (status() == STATUS_AWAITING_CLICK || status() == STATUS_IDLE) {
+        if (status() == STATUS_AWAITING_CLICK) {
             final OBControl smallButton = finger(0, 1,
                     (List<OBControl>) (Object) smallIcons, pt);
             if (smallButton != null) {
@@ -195,6 +201,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         final OBControl icon = button.objectDict.get("icon");
         icon.setHighlightColour(Color.argb(100, 0, 0, 0));
         onSmallIconClickEvent.onSmallIconClick(smallIcons.indexOf(button));
+        waitForSecsNoThrow(1);
+        icon.lowlight();
     }
 
     private void stopBoxGlowAnimate() {
@@ -642,7 +650,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 }
             };
 
-            if (animSquares.size() == 1) {
+            if (animSquares.size() == 0) {
                 playSfxAudio("progress_note_1", false);
             } else {
                 OBUtils.runOnOtherThread(() -> {
@@ -728,6 +736,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     waitForSecs(1f);
                 } else {
                     setRectBarColors(rectBarColors);
+                    rectBar.setNeedsRetexture();
                 }
                 presenter.moveHandfromIndex(0, 4, 0.4);
                 presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO"), this);
@@ -895,6 +904,11 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     @Override
     public void setOnSmallIconClickListener(OnSmallIconClickEvent action) {
         onSmallIconClickEvent = action;
+    }
+
+    @Override
+    public void backToGridMenu() {
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     private void createGrid(List<String> iconPaths) {

@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.model.OBFont;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
@@ -29,7 +30,13 @@ public class ListMenu extends OC_Menu implements IListMenu {
 
     @Override
     public int buttonFlags() {
-        return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
+        PreferencesManager prefs = new PreferencesManager(MainActivity.mainActivity);
+        long currentUser = prefs.getUnitExtraDataManager().getCurrentUser();
+        long activeListId = prefs.getUnitExtraDataManager().getActiveStudyList(currentUser);
+        if (activeListId != -1)
+            return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
+        else
+            return 0;
     }
 
     @Override
@@ -88,13 +95,13 @@ public class ListMenu extends OC_Menu implements IListMenu {
                 OBUtils.runOnOtherThread(() -> {
                     playAudio(null);
                     button.highlight();
-                    if (this.action != null) {
-                        this.action.onClick(
-                                (long) button.propertyValue("groupId"),
-                                (Command) button.propertyValue("command")
-                        );
-                    }
                 });
+                if (this.action != null) {
+                    this.action.onClick(
+                            (long) button.propertyValue("groupId"),
+                            (Command) button.propertyValue("command")
+                    );
+                }
             }
         }
     }
@@ -131,7 +138,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
         lockScreen();
 
         DisplayMetrics displayMetrics = new DisplayMetrics();
-//        MainActivity.mainActivity.getDisplay().getRealMetrics(displayMetrics);
+        MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         int screenWidth = displayMetrics.widthPixels;
         int screenHeight = displayMetrics.heightPixels;
 

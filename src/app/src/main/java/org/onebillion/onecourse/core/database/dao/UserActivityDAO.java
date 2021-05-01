@@ -16,9 +16,9 @@ interface UserActivityDAO {
     @Insert
     long setUserActivity(UserActivityEntity userActivity);
 
-    @Query("SELECT max(timeStamp) FROM USERACTIVITYENTITY " +
-            "JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id" +
-            "  WHERE userId=:userId AND listId=:listId")
+    @Query("SELECT step FROM USERACTIVITYENTITY " +
+            "JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id " +
+            "WHERE userId=:userId AND listId=:listId ORDER BY step DESC LIMIT 1" )
     long getLastUserActivityStepInList(long userId, long listId);
 
     @Query("SELECT COUNT(*) FROM UserActivityEntity JOIN UnitListEntity " +
@@ -28,6 +28,11 @@ interface UserActivityDAO {
 
     @Query("SELECT listId,Count(*) as 'occurrence' FROM USERACTIVITYENTITY  JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id  WHERE userId=:userId GROUP BY listId")
     List<OccurrenceEntity> getHowManyOfEachListExistInUserActivity(long userId);
+
+    @Query("SELECT skipped FROM UserActivityEntity JOIN UnitListEntity " +
+            "ON UnitListEntity.id = UserActivityEntity.unitListId " +
+            "WHERE userId = :userId AND listId = :listId AND step >= :startStep AND step <= :endStep")
+    List<Boolean> isUnitsSkipped(long userId, long listId, long startStep, long endStep);
 
     @Query("DELETE FROM UserActivityEntity\n" +
             "  WHERE EXISTS ( SELECT *\n" +

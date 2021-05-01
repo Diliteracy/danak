@@ -17,8 +17,9 @@ interface ListDAO {
     @Query("SELECT * FROM ListEntity WHERE type = 'LIBRARY'")
     List<ListEntity> getLibraryLists();
 
-    @Query("SELECT * FROM ListEntity WHERE type = 'PLAYZONE'")
+    @Query("SELECT * FROM ListEntity WHERE type = 'PLAY_ZONE'")
     List<ListEntity> getPlayZoneLists();
+
     @Query("SELECT id FROM ListEntity WHERE type='STUDY'")
     List<Long> getStudyList();
 

@@ -20,8 +20,8 @@ public interface UnitListDAO {
 
     @Query("SELECT * FROM UnitListEntity JOIN UnitEntity " +
             "ON UnitEntity.id = UnitListEntity.unitId " +
-            "WHERE listId = :listId AND step = :step")
-    List<UnitEntity> getLibraryUnits(long listId, int step);
+            "WHERE listId = :listId AND level = :level")
+    List<UnitEntity> getLibraryUnits(long listId, int level);
 
     @Query("SELECT COUNT() FROM UnitListEntity where listId = :listId")
     long getUnitCountByListId(long listId);
@@ -35,7 +35,7 @@ public interface UnitListDAO {
     List<UnitEntity> getPlayZoneUnits(long listId);
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
-    UnitListEntity getUnitList(long listId, int step);
+    UnitListEntity getUnitList(long listId, long step);
 
     @Query("SELECT DISTINCT id FROM ListEntity WHERE type = 'STUDY'")
     List<Long> getStudyLists();
