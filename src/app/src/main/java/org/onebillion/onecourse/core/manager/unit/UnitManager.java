@@ -50,7 +50,7 @@ public class UnitManager {
         }
         for (Long listId : listIDs)
             if (!result.containsKey(listId)) result.put(listId, ListStatusEntity.NOT_YET_STARTED);
-        for (Long key:result.keySet()){
+        for (Long key : result.keySet()) {
             if (!listIDs.contains(key))
                 result.remove(key);
         }
@@ -70,22 +70,27 @@ public class UnitManager {
             OBXMLNode motherNode = fileLists.get(i);
             ListEntity listEntity = new ListEntity(listDirectory.listFiles()[i].getName(), motherNode.attributes.get("token"), type);
             long listId = doOnIOThread(() -> database.listDAO().insert(listEntity)).blockingGet();
-            List<UnitEntity> maybeUnitIds = new ArrayList<>();
-            ArrayList<OBXMLNode> list = getUnitsFromNode(motherNode);
-            for (OBXMLNode unit : list) {
-                maybeUnitIds.add(new UnitMapper(unit).map());
-            }
-            addStuffToDB(listId, maybeUnitIds);
+            ArrayList<UnitsWithLevelEntity> unitWithLevelList = getUnitsFromNode(motherNode);
+            addUnitsWithListToDB(makeFlatUnitListWithUnit(listId, unitWithLevelList));
         }
     }
 
-    private void addStuffToDB(Long listId, List<UnitEntity> unitEntities) {
-        Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitEntities)).subscribeOn(Schedulers.io()).subscribe();
-        List<UnitListEntity> unitListEntities = new ArrayList<>();
-        for (int i = 0, unitEntitiesSize = unitEntities.size(); i < unitEntitiesSize; i++) {
-            unitListEntities.add(new UnitListEntity(listId, unitEntities.get(i).id, i + 1));
+    private UnitWithUnitListEntity makeFlatUnitListWithUnit(Long listId, ArrayList<UnitsWithLevelEntity> unitWithLevelList) {
+        ArrayList<UnitListEntity> unitListEntities = new ArrayList<>();
+        ArrayList<UnitEntity> unitEntities = new ArrayList<>();
+        int step = 0;
+        for (UnitsWithLevelEntity unitsWithLevel : unitWithLevelList) {
+            for (UnitEntity unit : unitsWithLevel.getUnits()) {
+                unitEntities.add(unit);
+                unitListEntities.add(new UnitListEntity(listId, unit.id, ++step, unitsWithLevel.getLevel()));
+            }
         }
-        doOnIOThread(() -> database.unitListDAO().insertUnitLists(unitListEntities)).subscribe();
+        return new UnitWithUnitListEntity(unitEntities, unitListEntities);
+    }
+
+    private void addUnitsWithListToDB(UnitWithUnitListEntity unitWithUnitListEntities) {
+        Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitWithUnitListEntities.getUnitEntity())).subscribeOn(Schedulers.io()).subscribe();
+        doOnIOThread(() -> database.unitListDAO().insertUnitLists(unitWithUnitListEntities.getUnitListEntity())).subscribe();
     }
 
     private ArrayList<OBXMLNode> extractFileListFromFile(File listDirectory) throws IOException, XmlPullParserException {
@@ -102,10 +107,19 @@ public class UnitManager {
     }
 
 
-    private ArrayList<OBXMLNode> getUnitsFromNode(OBXMLNode mother) {
-        ArrayList<OBXMLNode> units = new ArrayList<>();
-        for (OBXMLNode child : mother.children) units.addAll(child.children);
-        return units;
+    private ArrayList<UnitsWithLevelEntity> getUnitsFromNode(OBXMLNode mother) {
+        ArrayList<UnitsWithLevelEntity> result = new ArrayList<>();
+        for (OBXMLNode child : mother.children) {
+            ArrayList<UnitEntity> unitList = new ArrayList<>();
+            for (OBXMLNode unit : child.children) {
+                unitList.add(new UnitMapper(unit).map());
+            }
+            result.add(new UnitsWithLevelEntity(
+                    new ArrayList<>(unitList),
+                    Integer.parseInt(child.attributes.get("id"))
+            ));
+        }
+        return result;
     }
 
 

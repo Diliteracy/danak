@@ -21,11 +21,18 @@ public class UnitListEntity {
     public long listId;
     public String unitId;
     public long step;
+    public int level;
 
-    public UnitListEntity(long listId, String unitId,long step) {
+    public UnitListEntity(long listId, String unitId, long step, int level) {
         this.listId = listId;
         this.unitId = unitId;
         this.step = step;
+        this.level = level;
+    }
+
+
+    public long getLevel() {
+        return level;
     }
 
     public long getId() {

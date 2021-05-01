@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -36,6 +35,7 @@ import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.UnitListEntity;
 import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
+import org.onebillion.onecourse.core.database.entity.UserEntity;
 import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
@@ -57,10 +57,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.locks.ReentrantLock;
+
+import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static android.R.attr.targetSdkVersion;
 
@@ -259,9 +264,6 @@ public class MainActivity extends AppCompatActivity {
 
         // TODO: clean up
         OBUtils.runOnMainThread(() -> {
-            // mohammad
-            SharedPreferences sharedPreferences = getSharedPreferences("chooseList", MODE_PRIVATE);
-            // end
 
             OBSystemsManager.sharedManager.unzipAssetsIfFound(() -> {
 
@@ -269,14 +271,16 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
-                    if (new PreferencesManager(this)
-                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                    // TODO fix path
+//                    if (new PreferencesManager(this)
+//                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                    if (true) {
                         List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
                         ApplicationDatabase database = ApplicationDatabase.getInstance(this);
                         UnitManager manager = new UnitManager(database, paths.get(0).exists() ? paths.get(0) : paths.get(1));
                         manager.loadUnits();
 
-                        OBUtils.runOnOtherThread(() -> {
+                        doOnIOThread(() -> {
                             DBSQL db = null;
                             int lastVersionUnitStep = -1;
                             String key = "";
@@ -284,26 +288,36 @@ public class MainActivity extends AppCompatActivity {
                                 db = new DBSQL(false);
                                 db.beginTransaction();
                                 Cursor cursor1 = db.select("SELECT MAX(unitid) FROM unitinstances");
-                                lastVersionUnitStep = cursor1.getInt(0);
+                                if (cursor1.moveToFirst())
+                                    lastVersionUnitStep = cursor1.getInt(0);
                                 Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
-                                key = cursor2.getString(0);
-                                db.commitTransaction();
+                                if (cursor2.moveToFirst())
+                                    key = cursor2.getString(0);
                             } catch (Exception e) {
                                 e.printStackTrace();
                             } finally {
                                 if(db != null)
-                                    db.close();
+                                    db.commitTransaction();
                             }
 
                             if (lastVersionUnitStep != -1 && !key.equals("")) {
-                                String listName = key.startsWith("1.1.1") ? "danak1" : "danak2";
+                                String listName = key.startsWith("1.1.1") ? "danak1.xml" : "danak2.xml";
                                 long listId = database.listDAO().getListIdByName(listName);
                                 UnitListEntity unitListEntity = database.unitListDAO()
                                         .getUnitList(listId, lastVersionUnitStep);
+                                long currentUserId = new PreferencesManager(this)
+                                        .getUnitExtraDataManager().getCurrentUser();
+                                if (currentUserId == -1) {
+                                    // TODO: user menu?
+                                    currentUserId = doOnIOThread(() -> database.userDAO()
+                                            .createUser(new UserEntity("danak", "user")));
+                                    new PreferencesManager(this).getUnitExtraDataManager()
+                                            .setCurrentUser(currentUserId);
+                                }
                                 database.userActivityDAO().setUserActivity(
-                                        new UserActivityEntity(1,
+                                        new UserActivityEntity(currentUserId,
                                                 unitListEntity.getId(),
-                                                System.currentTimeMillis()));
+                                                System.currentTimeMillis(), false));
                             }
                         });
                     }
@@ -505,6 +519,14 @@ public class MainActivity extends AppCompatActivity {
             finish();
             startActivity(i);
         });
+    }
+
+    private <T> T doOnIOThread(Callable<T> callable) {
+        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
+    }
+
+    private void doOnIOThread(Runnable runnable) {
+        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).blockingSubscribe();
     }
 }
 
