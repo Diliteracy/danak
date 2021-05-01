@@ -650,7 +650,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 }
             };
 
-            if (animSquares.size() == 1) {
+            if (animSquares.size() == 0) {
                 playSfxAudio("progress_note_1", false);
             } else {
                 OBUtils.runOnOtherThread(() -> {
@@ -736,6 +736,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     waitForSecs(1f);
                 } else {
                     setRectBarColors(rectBarColors);
+                    rectBar.setNeedsRetexture();
                 }
                 presenter.moveHandfromIndex(0, 4, 0.4);
                 presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO"), this);
