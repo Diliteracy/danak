@@ -441,9 +441,13 @@ public class AppController {
             preferencesManager.getUnitExtraDataManager()
                     .setLastReachedLevel(currentUserId, activeListId, currentReachedLevel);
         }
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true, rectCount,
-                Collections.nCopies(currentReachedLevel,
-                        rectColors.get(new Random().nextInt(rectColors.size()))));
+        Random random = new Random();
+        List<Integer> rectBarColors = new ArrayList<>();
+        for (int i = 0 ; i < currentReachedLevel ; i++) {
+            rectBarColors.add(rectColors.get(random.nextInt(rectColors.size())));
+        }
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true,
+                rectCount, rectBarColors);
     }
 
     /**
