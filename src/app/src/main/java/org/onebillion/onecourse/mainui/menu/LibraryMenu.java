@@ -33,7 +33,7 @@ import java.util.List;
 
 public class LibraryMenu extends OC_Menu implements ILibraryMenu {
     public static String ClassName = "LibraryMenu";
-    private List<OBGroup> levelGroups;
+    private List<OBGroup> levelGroups = new ArrayList<>();
     private OBGroup currentGroup;
     private OBControl currentIcon;
     private PointF snapLoc;
@@ -113,6 +113,11 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
                     currentIcon = finger(-1, -1, group.members, pt);
                     dragOffset = OB_Maths.DiffPoints(group.position(), pt);
                     currentGroup = group;
+                    String lvlid = (String) level.attributes().get("id");
+                    int lvl = Integer.parseInt(
+                            String.valueOf(lvlid.charAt(lvlid.length() - 1))
+                    );
+                    currentGroup.setProperty("level", lvl);
                     currentGroup.setProperty("touch_loc", pt);
                     if (currentGroup.isEnabled()) {
                         ScrollingHelper.prepareForScrollMeasureTickValue(currentGroup, 0.0025f, 0.99f,
@@ -158,7 +163,8 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
                 && Math.abs(lastPosition.x - pt.x) < snapDist && pointTouchAccepted(pt)
                 && pointTouchAccepted(lastPosition)) {
             curIcon.highlight();
-            onBookIconClickEvent.onBookIconClick(levelGroups.indexOf(curGroup) + 1, curGroup.members.indexOf(curIcon));
+            int lvl = (int) curGroup.propertyValue("level");
+            onBookIconClickEvent.onBookIconClick(lvl, curGroup.members.indexOf(curIcon));
             OBUtils.runOnOtherThreadDelayed(1, curIcon::lowlight);
         }
         long time = setStatus(STATUS_WAITING_FOR_DRAG);
@@ -277,7 +283,6 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
     public void createBookIcons(List<String> iconPaths, int level) {
         OBUtils.runOnOtherThread(() -> {
             try {
-                levelGroups = new ArrayList<>();
                 OBControl icon = objectDict.get("icon");
                 int locIndex = 0;
                 @SuppressLint("DefaultLocale") OBControl levelControl = objectDict.get(String.format("level_%d", level));
