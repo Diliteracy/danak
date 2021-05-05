@@ -621,17 +621,7 @@ public class AppController {
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
-        switch (level) {
-            case 1:
-                startUnit(libraryUnits.get(0).get(iconIndex));
-                break;
-            case 2:
-                startUnit(libraryUnits.get(1).get(iconIndex));
-                break;
-            case 3:
-                startUnit(libraryUnits.get(2).get(iconIndex));
-                break;
-        }
+        startUnit(libraryUnits.get(level - 1).get(iconIndex));
     }
 
     /**
