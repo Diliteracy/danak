@@ -1,5 +1,5 @@
 # Built application files
-*.apk
+src/*.apk
 *.ap_
 *.aab
 

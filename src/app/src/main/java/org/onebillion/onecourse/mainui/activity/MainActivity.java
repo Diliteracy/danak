@@ -54,7 +54,6 @@ import org.onebillion.onecourse.widget.OBGroup;
 
 import java.io.File;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -222,9 +221,6 @@ public class MainActivity extends AppCompatActivity {
 //                if (downloadFilesNeeded()) {
                     setUpData();
 //                }
-
-                OBUtils.runOnMainThread(this::setToLTRAndRestart);
-                loadMainViewController();
             }
 
             ((ThreadPoolExecutor) AsyncTask.THREAD_POOL_EXECUTOR).setCorePoolSize(20);
@@ -271,13 +267,14 @@ public class MainActivity extends AppCompatActivity {
 
                 // callback
                 OBUtils.RunLambda completion = () -> {
-                    // TODO fix path
-//                    if (new PreferencesManager(this)
-//                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
-                    if (true) {
-                        List<File> paths = KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths();
+                    PreferencesManager preferencesManager = new PreferencesManager(this);
+                    if (preferencesManager
+                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                        preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
                         ApplicationDatabase database = ApplicationDatabase.getInstance(this);
-                        UnitManager manager = new UnitManager(database, paths.get(0).exists() ? paths.get(0) : paths.get(1));
+                        File assetPath = getFilesDir();
+                        assetPath = new File(assetPath, "assets");
+                        UnitManager manager = new UnitManager(database, assetPath);
                         manager.loadUnits();
 
                         doOnIOThread(() -> {
@@ -321,6 +318,8 @@ public class MainActivity extends AppCompatActivity {
                             }
                         });
                     }
+                    OBUtils.runOnMainThread(this::setToLTRAndRestart);
+                    loadMainViewController();
                 };
 
                 // check assets and download missing assets
@@ -461,8 +460,6 @@ public class MainActivity extends AppCompatActivity {
 //                if (downloadFilesNeeded()) {
                 setUpData();
 //                }
-                OBUtils.runOnMainThread(this::setToLTRAndRestart);
-                loadMainViewController();
             }
         }
     }
