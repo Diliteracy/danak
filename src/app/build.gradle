@@ -8,21 +8,20 @@ apply plugin: 'com.android.application'
 
 
 android {
-    compileSdkVersion 29
+    compileSdkVersion 30
     buildToolsVersion '30.0.2'
     defaultConfig {
         multiDexEnabled true
         applicationId 'org.kcis.savadd'
         minSdkVersion 22
-        targetSdkVersion 29
-        versionCode 53
-        versionName "0.53"
+        targetSdkVersion 30
+        versionCode 54
+        versionName "0.54"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
     dependencies {
         implementation fileTree(dir: 'libs', include: ['*.jar'])
-        testImplementation 'junit:junit:4.12'
         implementation "androidx.appcompat:appcompat:1.2.0"
     }
     dexOptions {
@@ -175,8 +174,17 @@ dependencies {
 
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.parse:parse-android:1.15.8'
-    implementation 'com.google.code.gson:gson:2.8.5'
+    implementation 'com.google.code.gson:gson:2.8.6'
 
     implementation 'com.dropbox.core:dropbox-core-sdk:3.1.3'
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.19'
+
+    implementation 'org.apache.commons:commons-lang3:3.10'
+    implementation 'com.google.guava:guava:30.0-android'
+
+    annotationProcessor "androidx.room:room-compiler:2.2.6"
+    implementation "androidx.room:room-runtime:2.2.6"
+    implementation "androidx.room:room-rxjava3:2.3.0-rc01"
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.0'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
 }

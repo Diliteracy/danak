@@ -5,13 +5,12 @@ import android.graphics.PointF;
 import android.view.View;
 
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.controls.OBControl;
-import org.onebillion.onecourse.controls.OBEmitter;
-import org.onebillion.onecourse.controls.OBShaderControl;
-import org.onebillion.onecourse.glstuff.OBRenderer;
-import org.onebillion.onecourse.glstuff.PixelShaderProgram;
-
-import java.util.Collections;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBEmitter;
+import org.onebillion.onecourse.widget.OBShaderControl;
+import org.onebillion.onecourse.opengl.OBRenderer;
+import org.onebillion.onecourse.opengl.PixelShaderProgram;
 
 /**
  * Created by alan on 20/12/15.
