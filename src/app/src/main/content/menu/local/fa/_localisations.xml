@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localisation dir="ltr" version="1" type="r">
+  <phrase id="day_1" audio="true">دوشنبه</phrase>
+  <phrase id="day_2" audio="true">سه‌شنبه</phrase>
+  <phrase id="day_3" audio="true">چهارشنبه</phrase>
+  <phrase id="day_4" audio="true">پنج‌شنبه</phrase>
+  <phrase id="day_5" audio="true">جمعه</phrase>
+  <phrase id="day_6" audio="true">شنبه</phrase>
+  <phrase id="day_7" audio="true">یک‌شنبه</phrase>
+</localisation>
