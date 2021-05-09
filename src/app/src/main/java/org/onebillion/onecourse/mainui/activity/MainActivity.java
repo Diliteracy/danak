@@ -109,8 +109,6 @@ public class MainActivity extends AppCompatActivity {
     public static Typeface standardTypeFace;
 
     private static final String[] PERMISSION_ALL = {
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.ACCESS_WIFI_STATE,
             Manifest.permission.CHANGE_WIFI_STATE,
             Manifest.permission.RECORD_AUDIO,
