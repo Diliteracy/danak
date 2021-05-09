@@ -193,8 +193,8 @@ public class OBUtils {
     public static InputStream getInputStreamForPath(String path) {
         if (path == null) return null;
 
-        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled
-        if (assetsType.equals("download")) {
+        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled, dev
+        if (assetsType.equals("download") || assetsType.equals("dev")) {
             try {
                 IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
                 InputStream res = assetMgr.getInputStream(path);
@@ -259,8 +259,8 @@ public class OBUtils {
 
 
     public static AssetFileDescriptor getAssetFileDescriptorForPath(String path) {
-        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled
-        if (assetsType.equals("download")) {
+        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled, dev
+        if (assetsType.equals("download") || assetsType.equals("dev")) {
             AssetFileDescriptor res = null;
             try {
                 IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
