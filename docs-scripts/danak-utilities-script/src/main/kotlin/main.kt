@@ -9,9 +9,13 @@ fun main(args: Array<String>) {
             "Main Menu", listOf(
                 "Quit",
                 "UnitsXmlLineMaker",
-                "UnitsXmlMaker"
+                "UnitsXmlMaker",
+                "WordChecker",
+                "WordReplacer"
             )
         )
-        command.executeCommand(Scanner(System.`in`).nextInt())
+        //command.executeCommand(Scanner(System.`in`).nextInt())
+        val integer: Int = Scanner(System.`in`).nextInt()
+        command.executeCommand(integer)
     }
 }
