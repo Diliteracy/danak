@@ -104,7 +104,7 @@ android {
             applicationId 'org.kcis.savadd.child_dev_fa'
             resValue "string", "app_name", "کودک-dev"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
-            buildConfigField 'String', 'ASSETS_TYPE', '"none"'
+            buildConfigField 'String', 'ASSETS_TYPE', '"dev"'
             buildConfigField 'String', 'ASSETS_SERVER', '""'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
