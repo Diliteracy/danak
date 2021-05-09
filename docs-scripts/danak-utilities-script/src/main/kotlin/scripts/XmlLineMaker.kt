@@ -1,0 +1,28 @@
+package scripts
+
+class XmlLineMaker(private val csvLines: List<String>) {
+    fun makeLine(line: String): String {
+        return try {
+            line.split('،')
+                .filter(String::isNotEmpty)
+                .map(String::trim)
+                .joinToString(separator = ",") { replaceEquivalent("fc_$it") }
+        } catch (e: Exception) {
+            return e.toString()
+        }
+    }
+
+    private fun replaceEquivalent(word: String): String {
+        return try {
+            csvLines
+                .filter { it.split(",")[0] == word }
+                .map { it.split(",")[3] }
+                .map { "fc_n_$it" }
+                .first()
+        } catch (e: Exception) {
+            println(word + e)
+            throw e
+        }
+    }
+
+}

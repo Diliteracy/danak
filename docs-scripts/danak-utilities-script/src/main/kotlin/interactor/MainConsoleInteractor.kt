@@ -1,13 +1,12 @@
 package interactor
 
 import command.GenericCommandFactory
-
-
+import main
+import scripts.Executable
 
 
 class MainConsoleInteractor {
-    fun doSomething() {
-        print("something")
-    }
-
+   fun executeScript(executable: Executable){
+       executable.entryPoint()
+   }
 }
