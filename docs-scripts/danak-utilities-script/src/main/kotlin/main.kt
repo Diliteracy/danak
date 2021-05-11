@@ -11,7 +11,9 @@ fun main(args: Array<String>) {
                 "UnitsXmlLineMaker",
                 "UnitsXmlMaker",
                 "WordChecker",
-                "WordReplacer"
+                "WordReplacer",
+                "PushAppAssets",
+                "PushAppAssets + SetupDB"
             )
         )
         //command.executeCommand(Scanner(System.`in`).nextInt())
