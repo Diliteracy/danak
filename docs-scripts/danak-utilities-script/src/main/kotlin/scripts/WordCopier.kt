@@ -38,9 +38,9 @@ class WordCopier:Executable {
                    //                    copyLetSound(wordId, wordIdSpaceRemoved);
                    //                    copyLetETPA(wordId, wordIdSpaceRemoved);
                    appendToWordComponents(wordIdSpaceRemoved, wordText, unitName)
-                   print(Color.GREEN_BOLD)
+                   print(ConsoleColors.GREEN_BOLD)
                    //                    System.out.println("FINISHED");
-                   print(Color.RESET)
+                   print(ConsoleColors.RESET)
                } catch (e: Exception) {
                    handleException(e)
                }
@@ -72,9 +72,9 @@ class WordCopier:Executable {
 
     private fun printFileNotFound(fileName: String) {
         print("The file '")
-        print(Color.MAGENTA_BOLD)
+        print(ConsoleColors.MAGENTA_BOLD)
         print(fileName)
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
         print("' not found... skipping...\n")
     }
 
@@ -128,34 +128,34 @@ class WordCopier:Executable {
     @Throws(Exception::class)
     private fun checkAndRetrieveUnitName(): String {
         print("Please enter your unit's name")
-        print(Color.YELLOW_UNDERLINED)
+        print(ConsoleColors.YELLOW_UNDERLINED)
         print("(like makesylword)")
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
         println(":\t")
         val scanner = Scanner(System.`in`)
         val unitName = scanner.next()
-        print(Color.BLUE_BOLD)
+        print(ConsoleColors.BLUE_BOLD)
         println("Checking if the input is right...")
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
         if (unitName.isEmpty()) throw Exception()
-        print(Color.GREEN_BOLD)
+        print(ConsoleColors.GREEN_BOLD)
         println("OK")
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
         return unitName
     }
 
     @Throws(FileNotFoundException::class)
     private fun checkPathAndRetrieveFiles(pathToMain: String) {
-        print(Color.BLUE_BOLD)
+        print(ConsoleColors.BLUE_BOLD)
         println("Checking if the path is right...")
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
         imageFolder = makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
         literacyGenFolder = makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
         wordComponents =
             makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml", pathToMain))
-        print(Color.GREEN_BOLD)
+        print(ConsoleColors.GREEN_BOLD)
         println("OK")
-        print(Color.RESET)
+        print(ConsoleColors.RESET)
     }
 
     @Throws(FileNotFoundException::class)
@@ -176,19 +176,6 @@ class WordCopier:Executable {
             chooser.selectedFile.toString()
         } else {
             null
-        }
-    }
-
-    internal enum class Color(  // YELLOW
-        private val code: String
-    ) {
-        RESET("\u001b[0m"), GREEN_BOLD("\u001b[1;32m"),  // GREEN
-        BLUE_BOLD("\u001b[1;34m"),  // BLUE
-        MAGENTA_BOLD("\u001b[1;35m"),  // MAGENTA// GREEN
-        YELLOW_UNDERLINED("\u001b[4;33m");
-
-        override fun toString(): String {
-            return code
         }
     }
 }
