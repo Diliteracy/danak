@@ -1,11 +1,12 @@
 package command
 
 import java.util.*
+import kotlin.system.exitProcess
 
 class MainCommandFactory : GenericCommandFactory() {
     fun initialize(): MainCommandFactory =
         MainCommandFactory().apply {
-            addCommand(0) { System.exit(0) }
+            addCommand(0) { exitProcess(0) }
             addCommand(1) { wordCommands() }
             addCommand(2) { assetCommands() }
 
@@ -32,7 +33,8 @@ class MainCommandFactory : GenericCommandFactory() {
             "Assets Menu",
             listOf(
                 "PushAppAssets",
-                "PushAppAssets + SetupDB"
+                "PushAppAssets + SetupDB",
+                "Compare XMLs"
             )
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
