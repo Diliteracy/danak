@@ -1,20 +1,41 @@
 package command
 
-import UnitsXMLMaker
-import interactor.MainConsoleInteractor
-import scripts.PushAppAssets
+import java.util.*
 
 class MainCommandFactory : GenericCommandFactory() {
-    /* Factory pattern */
-    fun initialize(interactor: MainConsoleInteractor): MainCommandFactory =
+    fun initialize(): MainCommandFactory =
         MainCommandFactory().apply {
             addCommand(0) { System.exit(0) }
-            addCommand(1) { interactor.executeScript(UnitsXMLMaker()) }
-            addCommand(2) { interactor.executeScript(UnitsXMLMaker()) }
-            addCommand(3) { interactor.executeScript(UnitsXMLMaker()) }
-            addCommand(4) { interactor.executeScript(UnitsXMLMaker()) }
-            addCommand(5) { interactor.executeScript(PushAppAssets(false)) }
-            addCommand(6) { interactor.executeScript(PushAppAssets(true)) }
+            addCommand(1) { wordCommands() }
+            addCommand(2) { assetCommands() }
+
         }
+
+    private fun wordCommands() {
+        val command = WordCommandFactory().initialize()
+        command.listCommands(
+            "Word Menu",
+            listOf(
+                "UnitsXmlLineMaker",
+                "UnitsXmlMaker",
+                "WordChecker",
+                "WordReplacer"
+            )
+        )
+        command.executeCommand(Scanner(System.`in`).nextInt())
+    }
+
+
+    private fun assetCommands() {
+        val command = AssetCommandFactory().initialize()
+        command.listCommands(
+            "Assets Menu",
+            listOf(
+                "PushAppAssets",
+                "PushAppAssets + SetupDB"
+            )
+        )
+        command.executeCommand(Scanner(System.`in`).nextInt())
+    }
 
 }
