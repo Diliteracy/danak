@@ -45,8 +45,8 @@ public class OBVideoPlayer extends OBControl
     public Lock playerLock;
     public boolean activityPaused,playAfterPrepare=true,stopOnCompletion=true;
     public static int VP_FILL_TYPE_STRETCH = 0,
-    VP_FILL_TYPE_ASPECT_FIT = 1,
-    VP_FILL_TYPE_ASPECT_FILL = 2;
+            VP_FILL_TYPE_ASPECT_FIT = 1,
+            VP_FILL_TYPE_ASPECT_FILL = 2;
     private OBUtils.RunLambda playCompletionBlock, seekCompletionBlock;
 
 
@@ -229,7 +229,7 @@ public class OBVideoPlayer extends OBControl
             else if (ratioh < ratiow)
             {
                 left = (boundsWidth - cameraWidth * ratioh) / 2;
-                right = boundsHeight - left;
+                right = boundsWidth - left;
             }
         }
 
