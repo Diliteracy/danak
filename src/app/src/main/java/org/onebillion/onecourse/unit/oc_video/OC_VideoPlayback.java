@@ -727,7 +727,7 @@ public class OC_VideoPlayback extends OC_SectionController
             videoPlayer = new OBVideoPlayer(r, this, false, false);
             videoPlayer.stopOnCompletion = true;
             videoPlayer.setZPosition(190);
-            videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL);
+            videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FIT);
             //
             attachControl(videoPlayer);
             //
@@ -939,7 +939,7 @@ public class OC_VideoPlayback extends OC_SectionController
         {
             lockScreen();
             OBControl placeHolder = objectDict.get("video_video");
-            videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL);
+            videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FIT);
             videoPlayer.setFrame(placeHolder.frame());
             unlockScreen();
             //
