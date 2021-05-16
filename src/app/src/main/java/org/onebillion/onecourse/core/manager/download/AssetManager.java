@@ -76,12 +76,12 @@ public class AssetManager implements IAssetManager {
         asyncer = new Asyncer(executor, threadHandler);
         needToDownload = assetsType.equalsIgnoreCase("download");
         service = new AssetService(context);
+        File root = context.getFilesDir();
+        assetsRoot = new File(root, "assets");
+        if (assetsRoot.exists() == false) {
+            assetsRoot.mkdir();
+        }
         if (needToDownload) {
-            File root = context.getFilesDir();
-            assetsRoot = new File(root, "assets");
-            if (assetsRoot.exists() == false) {
-                assetsRoot.mkdir();
-            }
             File tempRoot = new File(root, "zip_files");
             if (tempRoot.exists()) {
                 try {
@@ -98,7 +98,6 @@ public class AssetManager implements IAssetManager {
             runner = new DefaultAssetRunner(DOWNLOAD_RETRY, connection, storage, asyncer);
         } else {
             server = null;
-            assetsRoot = null;
             connection = null;
             runner = null;
         }

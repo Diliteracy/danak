@@ -1,17 +1,20 @@
 import command.MainCommandFactory
-import interactor.MainConsoleInteractor
 import java.util.*
 
 fun main(args: Array<String>) {
-    val command: MainCommandFactory = MainCommandFactory().initialize(MainConsoleInteractor())
+    val command = MainCommandFactory().initialize()
     while (true) {
-        command.listCommands(
-            "Main Menu", listOf(
-                "Quit",
-                "UnitsXmlLineMaker",
-                "UnitsXmlMaker"
+        try {
+            command.listCommands(
+                "Main Menu",
+                listOf(
+                    "Quit",
+                    "Word Utilities",
+                    "Asset Utilities"
+                )
             )
-        )
-        command.executeCommand(Scanner(System.`in`).nextInt())
+            command.executeCommand(Scanner(System.`in`).nextInt())
+        }catch (e:Exception){
+        }
     }
 }
