@@ -5,7 +5,7 @@ plugins {
     application
 }
 
-group = "me.shaheen"
+group = "me.danak"
 version = "1.0-SNAPSHOT"
 
 repositories {
