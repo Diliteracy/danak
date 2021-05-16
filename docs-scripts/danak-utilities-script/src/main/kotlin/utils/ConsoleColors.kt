@@ -15,7 +15,7 @@ enum class ConsoleColors(
     }
 }
 
-fun print(text: String, color: ConsoleColors) {
+fun colorPrint(text: String, color: ConsoleColors) {
     print(color)
     println(text)
     print(ConsoleColors.RESET)

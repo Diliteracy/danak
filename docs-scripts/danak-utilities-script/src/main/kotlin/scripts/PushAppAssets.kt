@@ -3,7 +3,7 @@ package scripts
 import io.OpenFileDialog
 import org.w3c.dom.NodeList
 import utils.ConsoleColors
-import utils.print
+import utils.colorPrint
 import java.io.*
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.Transformer
@@ -36,34 +36,34 @@ class PushAppAssets(private val setupDB: Boolean) : Executable {
             setShouldSetupDbInSharedPreferences()
         }
 
-        print("Done!", ConsoleColors.BLUE_BOLD)
+        colorPrint("Done!", ConsoleColors.BLUE_BOLD)
     }
 
     private fun removeAssetsFromTempDirectory() {
-        print("Removing assets from temp directory...", ConsoleColors.RED)
+        colorPrint("Removing assets from temp directory...", ConsoleColors.RED)
         runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
     }
 
     private fun removeAssetsFromInternalStorage() {
-        print("Removing assets from internal storage...", ConsoleColors.RED)
+        colorPrint("Removing assets from internal storage...", ConsoleColors.RED)
         runCommand(System.getenv("adb") +
                 " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets")
     }
 
     private fun pushAssetsToTempDirectory() {
-        print("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
+        colorPrint("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
         runCommand(System.getenv("adb") + " push -p $contentDirectory /data/local/tmp/assets")
     }
 
     private fun copyAssetsToInternalStorage() {
-        print("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
+        colorPrint("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
         runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p files")
         runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
                 "cp -r /data/local/tmp/assets files/assets")
     }
 
     private fun setShouldSetupDbInSharedPreferences() {
-        print("Manipulating shared preferences...", ConsoleColors.GREEN_BOLD)
+        colorPrint("Manipulating shared preferences...", ConsoleColors.GREEN_BOLD)
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val xformer: Transformer = TransformerFactory.newInstance().newTransformer()
 
