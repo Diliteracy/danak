@@ -22,7 +22,7 @@ class WordReplacer : Executable {
         val words = getWordsOutOfString(xmlContent)
         val pairs: HashMap<String, String> = HashMap()
         for (word in words) {
-            val filter = FileRW(pathToCSV!!).readFileAsLinesUsingReadLines()
+            val filter = FileRW(pathToCSV!!).readFileAsLines()
                 .filter { it.split(",")[0] == word }
                 .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
             when {
@@ -32,7 +32,7 @@ class WordReplacer : Executable {
             }
         }
         val linesToWrite: MutableList<String> = ArrayList()
-        FileRW(pathToUnitsXML).readFileAsLinesUsingReadLines().forEach { line ->
+        FileRW(pathToUnitsXML).readFileAsLines().forEach { line ->
                 var newLine: String = line
                 getWordsOutOfString(line).forEach { word ->
                     if (pairs[word] != null)

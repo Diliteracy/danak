@@ -2,7 +2,6 @@ import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
 import utils.WordUtils
-import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class UnitsXMLMaker: Executable {
@@ -12,7 +11,7 @@ class UnitsXMLMaker: Executable {
             FileNameExtensionFilter("XML FILES", "xml")
         ).open()
         val allWords: MutableList<String> = ArrayList()
-        for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLinesUsingReadLines()) {
+        for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLines()) {
             WordUtils().extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }
         }
         val TH2 =

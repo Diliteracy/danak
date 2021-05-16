@@ -2,7 +2,6 @@ import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
 import scripts.XmlLineMaker
-import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class UnitsXmlLineMaker : Executable {
@@ -18,10 +17,10 @@ class UnitsXmlLineMaker : Executable {
             FileNameExtensionFilter("TEXT FILES", "txt")
         ).open()
 
-        val maker = XmlLineMaker(FileRW(pathToCSV!!).readFileAsLinesUsingReadLines())
+        val maker = XmlLineMaker(FileRW(pathToCSV!!).readFileAsLines())
         while (true) {
             val (beginIndex, endIndex) = readInts()
-            val textLines = FileRW(pathToText!!).readFileAsLinesUsingReadLines()
+            val textLines = FileRW(pathToText!!).readFileAsLines()
                 .subList(beginIndex - 1, endIndex - 1)
             textLines.forEach { println(maker.makeLine(it)) }
 

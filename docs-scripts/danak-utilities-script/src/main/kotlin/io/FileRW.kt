@@ -5,8 +5,8 @@ import java.io.File
 import java.io.FileNotFoundException
 
 class FileRW(private val path: String) {
-    fun readFileAsLinesUsingReadLines(): List<String> = File(path).readLines()
-    fun readFileAsLinesUsingReadLines(file:File): List<String> = file.readLines()
+    fun readFileAsLines(): List<String> = File(path).readLines()
+    fun readFileAsLines(file:File): List<String> = file.readLines()
     fun readFileDirectlyAsText(): String = File(path).readText(Charsets.UTF_8)
     fun readFileBufferWriter(): BufferedWriter = File(path).bufferedWriter()
     fun makeFileIfExists(path: String): File {

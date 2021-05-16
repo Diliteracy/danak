@@ -1,13 +1,8 @@
 package scripts
 
+import io.FileRW
 import io.OpenFileDialog
-import org.w3c.dom.Document
-import java.io.ByteArrayInputStream
-import java.io.File
-import java.lang.IllegalStateException
-import java.nio.file.Files
 import javax.swing.filechooser.FileNameExtensionFilter
-import javax.xml.parsers.DocumentBuilderFactory
 
 
 class XmlCompare : Executable {
@@ -25,9 +20,53 @@ class XmlCompare : Executable {
         val lazyError = { throw IllegalStateException("You need to select a path for xml") }
         requireNotNull(firstXmlPath, lazyError)
         requireNotNull(secondXmlPath, lazyError)
-        val factory = DocumentBuilderFactory.newInstance()
-        val builder = factory.newDocumentBuilder()
-        val doc: Document = builder.parse(File(firstXmlPath).readText(Charsets.UTF_8))
-        doc.toString()
+        val command = arrayOf("diff", "--brief", "-I", "'REGEXPATTERN'", firstXmlPath, secondXmlPath)
+        val p = Runtime.getRuntime().exec(command)
+        val changeList = beginCompare(firstXmlPath, secondXmlPath)
+    }
+
+    private fun beginCompare(firstXmlPath: String, secondXmlPath: String): List<String> {
+        val rawFirstFileLines = FileRW(firstXmlPath).readFileAsLines()
+        val rawSecondFileLines = FileRW(secondXmlPath).readFileAsLines()
+        val (firstIds, secondIds) = getIdsFromFiles(rawFirstFileLines, rawSecondFileLines)
+        val deletedIds = findDifference(firstIds, secondIds)
+        val addedIds = findDifference(secondIds, firstIds)
+        TODO("Not yet implemented")
+    }
+
+    private fun getIdsFromFiles(firstLines: List<String>, secondLines: List<String>): Pair<List<String>, List<String>> {
+        val firstIds = firstLines.mapNotNull(this::findIdFromLine)
+        val secondIds = secondLines.mapNotNull(this::findIdFromLine)
+        return Pair(firstIds, secondIds)
+    }
+
+    private fun findIdFromLine(line: String) =
+        with(line.trim()) {
+            if (startsWith("<unit")) substring(10, 13)
+            else null
+        }
+
+    private fun findDifference(firstIds: List<String>, secondIds: List<String>): List<String> {
+        val iterator = firstIds.listIterator()
+        val result= mutableListOf<String>()
+        var offset = 0
+        var counter = 0
+        while (iterator.hasNext()) {
+            if (firstIds[counter]!=secondIds[counter-offset]) {
+                result.add(firstIds[counter])
+                offset++
+            }
+            counter++
+            iterator.next()
+        }
+        return result
+    }
+
+    private fun findAddedIds(firstIds: List<String>, secondIds: List<String>): List<String> {
+        TODO()
+    }
+
+    private fun findModifiedIds(firstIds: List<String>, secondIds: List<String>): List<String> {
+        TODO("Not yet implemented")
     }
 }

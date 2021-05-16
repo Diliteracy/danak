@@ -15,7 +15,7 @@ class WordChecker : Executable {
         ).open()
         pathToSavadd = OpenFileDialog("Please select Savadd folder", isDir = true, filter = null).open()
         val shouldPrintList: MutableList<String> = ArrayList()
-        for ((lineNumber, xmlLine) in FileRW(pathToUnitsXML!!).readFileAsLinesUsingReadLines().withIndex()) {
+        for ((lineNumber, xmlLine) in FileRW(pathToUnitsXML!!).readFileAsLines().withIndex()) {
             val words: List<String> = WordUtils().extractWordOutOfLine(xmlLine)
             words.forEach {
                 checkExistenceAndPrint(lineNumber + 1, it).forEach(shouldPrintList::add)
@@ -27,7 +27,7 @@ class WordChecker : Executable {
     }
 
     private fun checkWordComponents(word: String) {
-        val wordExistInFile = FileRW("").readFileAsLinesUsingReadLines(wordComponentsFile!!)
+        val wordExistInFile = FileRW("").readFileAsLines(wordComponentsFile!!)
             .flatMap { WordUtils().extractWordOutOfLine(it) }.filter { it == word }
         if (wordExistInFile.isNullOrEmpty()) println("$word is not present in word component")
     }
