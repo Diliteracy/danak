@@ -2,36 +2,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="org.onebillion.onecourse"
-    android:installLocation="internalOnly"
+    android:installLocation="internalOnly">
 
-    >
-<!--    android:sharedUserId="${appuserid}"  -->
-
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
-    <uses-permission android:name="android.permission.BLUETOOTH"/>
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
     <uses-feature android:name="android.hardware.camera"/>
     <uses-feature android:name="android.hardware.camera.autofocus"/>
 
-    <uses-feature
-        android:name="android.software.device_admin"
-        android:required="true"/>
-
-
-<!--    joker: android:requestLegacyExternalStorage="true" is needed for Android 10 scoped storage policies-->
-<!--    joker: see https://stackoverflow.com/questions/56821095/android-q-file-mkdirs-returns-false -->
     <application
-        android:requestLegacyExternalStorage="true"
         android:allowBackup="false"
         android:icon="${appIcon}"
         android:label="@string/app_name"
@@ -41,68 +24,6 @@
         tools:replace="android:supportsRtl"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-
-
-<!--        <receiver-->
-<!--            android:name="org.onebillion.onecourse.receivers.OBStartUpBootReceiver"-->
-<!--            android:enabled="true"-->
-<!--            android:exported="true">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.BOOT_COMPLETED"/>-->
-<!--                <category android:name="android.intent.category.DEFAULT"/>-->
-<!--                <category android:name="android.intent.category.LAUNCHER"/>-->
-<!--                <category android:name="android.intent.category.HOME"/>-->
-<!--            </intent-filter>-->
-<!--        </receiver>-->
-
-
-<!--        <receiver android:name="org.onebillion.onecourse.receivers.OBHeadphoneReceiver" >-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.HEADSET_PLUG" />-->
-<!--            </intent-filter>-->
-<!--        </receiver>-->
-
-
-<!--        <receiver-->
-<!--            android:name="org.onebillion.onecourse.receivers.OBDeviceAdminReceiver"-->
-<!--            android:description="@string/device_admin_description"-->
-<!--            android:label="@string/device_admin_label"-->
-<!--            android:permission="android.permission.BIND_DEVICE_ADMIN">-->
-
-<!--            <meta-data-->
-<!--                android:name="android.app.device_admin"-->
-<!--                android:resource="@xml/device_admin_policies"/>-->
-
-<!--            <intent-filter>-->
-<!--                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/>-->
-<!--                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED"/>-->
-<!--            </intent-filter>-->
-<!--        </receiver>-->
-
-
-<!--        <receiver android:name="org.onebillion.onecourse.receivers.OBShutdownReceiver">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.ACTION_SHUTDOWN" />-->
-<!--                <action android:name="android.intent.action.QUICKBOOT_POWEROFF" />-->
-<!--            </intent-filter>-->
-<!--        </receiver>-->
-
-
-        <service
-            android:name=".core.utils.OBAutoStartActivityService"
-            android:enabled="true"
-            android:exported="true">
-        </service>
-
-        <!--android:debuggable="true"-->
-
-        <!--android:theme="@android:style/Theme.Holo.Light.NoActionBar.Fullscreen"-->
-        <!--android:theme="@style/AppTheme.NoActionBar">-->
-        <!--android:theme="@android:style/Theme.NoTitleBar">-->
-        <!--android:theme="@android:style/Theme.NoTitleBar.Fullscreen"-->
-
-        <!--android:excludeFromRecents="true"-->
-
 
         <activity
             android:name="org.onebillion.onecourse.mainui.activity.MainActivity"
@@ -115,19 +36,6 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-
-        <!--
-        <receiver android:name="org.onebillion.onecourse.core.receiver.OBBatteryReceiver">
-            <intent-filter>
-                <action android:name="android.intent.action.ACTION_BATTERY_LOW"/>
-                <action android:name="android.intent.action.ACTION_BATTERY_OKAY"/>
-                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
-                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
-            </intent-filter>
-        </receiver>
--->
-<!--        <receiver android:name="org.onebillion.onecourse.receivers.OBAlarmReceiver"></receiver>-->
     </application>
-
 </manifest>
 

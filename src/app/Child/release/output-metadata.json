@@ -1,19 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "artifactType": {
     "type": "APK",
     "kind": "Directory"
   },
   "applicationId": "org.kcis.savadd.child_fa",
-  "variantName": "ChildRelease",
+  "variantName": "processChildReleaseResources",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
-      "properties": [],
-      "versionCode": 50,
-      "versionName": "0.50",
-      "enabled": true,
+      "versionCode": 54,
+      "versionName": "0.54",
       "outputFile": "app-Child-release.apk"
     }
   ]

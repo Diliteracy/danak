@@ -1,6 +1,6 @@
 package command
 
-import java.util.HashMap
+import java.util.*
 
 
 abstract class GenericCommandFactory {

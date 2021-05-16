@@ -186,7 +186,7 @@ public class OBAudioRecorder {
             waitTime = endTime - startTime;
         }
         String assetsType = BuildConfig.ASSETS_TYPE;
-        if (assetsType.equals("download")){
+        if (assetsType.equals("download") || assetsType.equals("dev")){
             AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver()
                     .openAssetFileDescriptor(Uri.fromFile(new
                             File(recordedPath)), "r");
