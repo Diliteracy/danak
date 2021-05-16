@@ -1,10 +1,10 @@
 package scripts
 
 import io.OpenFileDialog
-import org.w3c.dom.Attr
 import org.w3c.dom.NodeList
+import utils.ConsoleColors
+import utils.print
 import java.io.*
-import java.lang.Exception
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.Transformer
 import javax.xml.xpath.XPathConstants
@@ -14,15 +14,16 @@ import javax.xml.transform.stream.StreamResult
 import javax.xml.transform.dom.DOMSource
 
 import javax.xml.transform.TransformerFactory
+import kotlin.system.exitProcess
 
 
-class PushAppAssets(val setupDB: Boolean) : Executable {
+class PushAppAssets(private val setupDB: Boolean) : Executable {
     private var contentDirectory: String? = null
 
     override fun entryPoint() {
         contentDirectory = OpenFileDialog("Select Content Directory", true, null).open()
         if (contentDirectory.isNullOrBlank()) {
-            System.exit(0)
+            exitProcess(0)
         }
 
         removeAssetsFromInternalStorage()

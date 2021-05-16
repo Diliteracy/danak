@@ -1,23 +1,22 @@
+import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
+import utils.WordUtils
 import java.io.File
 import java.io.FileNotFoundException
 import javax.swing.filechooser.FileNameExtensionFilter
 
 
-class WordChecker: Executable {
+class WordChecker : Executable {
     override fun entryPoint() {
-        val pathToUnitsXML = OpenFileDialog("Please select Units.xml", isDir = false,
-        FileNameExtensionFilter("XML FILES", "xml")).open()
+        val pathToUnitsXML = OpenFileDialog(
+            "Please select Units.xml", isDir = false,
+            FileNameExtensionFilter("XML FILES", "xml")
+        ).open()
         pathToSavadd = OpenFileDialog("Please select Savadd folder", isDir = true, filter = null).open()
-
-//    val pathToCSV = openFileDialog("Please select CSV", isDir = false,
-//        FileNameExtensionFilter("CSV FILES", "csv"))
-//    val pathToSavadd = openFileDialog("Please select CSV", isDir = true,
-//        FileNameExtensionFilter("CSV FILES", "csv"))
         val shouldPrintList: MutableList<String> = ArrayList()
-        for ((lineNumber, xmlLine) in File(pathToUnitsXML!!).readLines().withIndex()) {
-            val words: List<String> = extractWordOutOfLine(xmlLine)
+        for ((lineNumber, xmlLine) in FileRW(pathToUnitsXML!!).readFileAsLinesUsingReadLines().withIndex()) {
+            val words: List<String> = WordUtils().extractWordOutOfLine(xmlLine)
             words.forEach {
                 checkExistenceAndPrint(lineNumber + 1, it).forEach(shouldPrintList::add)
                 checkWordComponents(it)
@@ -28,7 +27,8 @@ class WordChecker: Executable {
     }
 
     private fun checkWordComponents(word: String) {
-        val wordExistInFile = wordComponentsFile!!.readLines().flatMap(::extractWordOutOfLine).filter { it == word }
+        val wordExistInFile = FileRW("").readFileAsLinesUsingReadLines(wordComponentsFile!!)
+            .flatMap { WordUtils().extractWordOutOfLine(it) }.filter { it == word }
         if (wordExistInFile.isNullOrEmpty()) println("$word is not present in word component")
     }
 
@@ -61,26 +61,17 @@ class WordChecker: Executable {
     @Throws(FileNotFoundException::class)
     private fun checkPathAndRetrieveFiles(pathToMain: String) {
         imageFolder =
-            makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
+            FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
         literacyGenFolder =
-            makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
+            FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
         wordComponentsFile =
-            makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml", pathToMain))
+            FileRW("").makeFileIfExists(
+                String.format(
+                    "%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml",
+                    pathToMain
+                )
+            )
     }
 
-    @Throws(FileNotFoundException::class)
-    private fun makeFileIfExists(path: String): File {
-        val file = File(path)
-        if (file.exists()) return file
-        throw FileNotFoundException()
-    }
 
-    private val regex = Regex("fc_n_[\\u0600-\\u065F\\u066A-\\u06EF\\u06FA-\\u06FF\\ \\u200C\\_]*")
-    private fun extractWordOutOfLine(inp: String): List<String> {
-        val listResult = ArrayList<String>()
-        val matches = regex.findAll(inp)
-        matches.iterator().forEach { listResult.add(it.value) }
-        listResult.removeIf { t -> t == "fc_" }
-        return listResult
-    }
 }

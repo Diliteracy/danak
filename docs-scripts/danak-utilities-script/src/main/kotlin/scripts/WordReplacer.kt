@@ -1,7 +1,8 @@
+import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
 import java.io.BufferedWriter
-import java.io.File
+
 import java.util.regex.Pattern
 import javax.swing.filechooser.FileNameExtensionFilter
 
@@ -17,13 +18,11 @@ class WordReplacer : Executable {
             false,
             FileNameExtensionFilter("CSV FILES", "csv")
         ).open()
-        val xmlContent: String = readFileDirectlyAsText(pathToUnitsXML!!)
+        val xmlContent: String = FileRW(pathToUnitsXML!!).readFileDirectlyAsText()
         val words = getWordsOutOfString(xmlContent)
         val pairs: HashMap<String, String> = HashMap()
-        for ((index, word) in words
-            .withIndex()) {
-            val filter = File(pathToCSV!!)
-                .readLines()
+        for (word in words) {
+            val filter = FileRW(pathToCSV!!).readFileAsLinesUsingReadLines()
                 .filter { it.split(",")[0] == word }
                 .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
             when {
@@ -33,8 +32,7 @@ class WordReplacer : Executable {
             }
         }
         val linesToWrite: MutableList<String> = ArrayList()
-        File(pathToUnitsXML)
-            .readLines().forEach { line ->
+        FileRW(pathToUnitsXML).readFileAsLinesUsingReadLines().forEach { line ->
                 var newLine: String = line
                 getWordsOutOfString(line).forEach { word ->
                     if (pairs[word] != null)
@@ -42,7 +40,7 @@ class WordReplacer : Executable {
                 }
                 linesToWrite.add(newLine)
             }
-        File(pathToUnitsXML).bufferedWriter().use {
+        FileRW(pathToUnitsXML).readFileBufferWriter().use {
             linesToWrite.forEach { line -> it.writeLn(line) }
         }
 //    for (line in File(pathToCSV!!).readLines()){
@@ -128,7 +126,6 @@ class WordReplacer : Executable {
         return result
     }
 
-    private fun readFileDirectlyAsText(fileName: String): String = File(fileName).readText(Charsets.UTF_8)
 
 
     private fun CharSequence.indicesOf(input: String): List<Int> =

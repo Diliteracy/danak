@@ -1,4 +1,4 @@
-package scripts
+package utils
 
 enum class ConsoleColors(
     private val code: String
