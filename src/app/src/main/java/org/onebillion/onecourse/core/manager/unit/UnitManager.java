@@ -30,6 +30,17 @@ public class UnitManager {
         this.database = database;
     }
 
+    public void loadOrUpdateUnits(){
+        if (unitsAreEmpty()){
+            loadUnits();
+        }else updateUnits();
+    }
+
+    private boolean unitsAreEmpty() {
+       long countUnits = doOnIOThread(() -> database.unitDAO().countUnits()).blockingGet();
+       return countUnits==0;
+    }
+
     public void loadUnits() {
         try {
             loadList(STUDY_PREFIX, ListTypeEntity.STUDY);
