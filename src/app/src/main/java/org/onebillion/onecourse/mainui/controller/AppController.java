@@ -280,7 +280,7 @@ public class AppController {
                     .getUnitExtraDataManager().getActiveStudyList(currentUser);
 
             long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
-                    .getLastUserActivityStepInList(currentUser, activeList)), 1);
+                    .getLastUserActivityStepInList(currentUser, activeList)), 0);
             long unitListId = doOnIOThread(() -> database.unitListDAO()
                     .getUnitList(activeList, lastStep + 1).getId());
 
@@ -750,14 +750,6 @@ public class AppController {
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-        long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
-                .getLastUserActivityStepInList(currentUserId, activeList)), 1);
-        long unitListId = doOnIOThread(() -> database.unitListDAO()
-                .getUnitList(activeList, lastStep + 1).getId());
-
-        doOnIOThread(() -> database.userActivityDAO().setUserActivity(
-                new UserActivityEntity(currentUserId, unitListId,
-                        System.currentTimeMillis(), false)));
 
         boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
                 .isWorkDayCompleted(currentUserId, activeList);
@@ -768,6 +760,15 @@ public class AppController {
             }
         } else {
             if (studyMenu != null) {
+                long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
+                        .getLastUserActivityStepInList(currentUserId, activeList)), 0);
+                long unitListId = doOnIOThread(() -> database.unitListDAO()
+                        .getUnitList(activeList, lastStep + 1).getId());
+
+                doOnIOThread(() -> database.userActivityDAO().setUserActivity(
+                        new UserActivityEntity(currentUserId, unitListId,
+                                System.currentTimeMillis(), false)));
+
                 studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
 
                 goToNextStudyUnit();
@@ -909,6 +910,13 @@ public class AppController {
 
         if (DayHelper.getCurrentDay() > preferencesManager
                 .getUnitExtraDataManager().getLastWorkDay(currentUserId, activeListId)) {
+            Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
+            if (studyLists.get(activeListId) == ListStatusEntity.COMPLETED) {
+                preferencesManager.getUnitExtraDataManager().setActiveStudyList(currentUserId, -1);
+                new ListMenu().open();
+                return;
+            }
+
             currentUnits = doOnIOThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
             preferencesManager.getUnitExtraDataManager()
