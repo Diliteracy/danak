@@ -1,4 +1,4 @@
-package scripts
+package utils
 
 enum class ConsoleColors(
     private val code: String
@@ -15,7 +15,7 @@ enum class ConsoleColors(
     }
 }
 
-fun print(text: String, color: ConsoleColors) {
+fun colorPrint(text: String, color: ConsoleColors) {
     print(color)
     println(text)
     print(ConsoleColors.RESET)
