@@ -17,49 +17,99 @@ import javax.xml.transform.TransformerFactory
 import kotlin.system.exitProcess
 
 
-class PushAppAssets(private val setupDB: Boolean) : Executable {
+class PushAppAssets {
     private var contentDirectory: String? = null
 
-    override fun entryPoint() {
+    init {
         contentDirectory = OpenFileDialog("Select Content Directory", true, null).open()
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
         }
+    }
 
-        removeAssetsFromInternalStorage()
-        removeAssetsFromTempDirectory()
-        pushAssetsToTempDirectory()
-        copyAssetsToInternalStorage()
-        removeAssetsFromTempDirectory()
+    fun pushAllAssets(): Executable {
+        return object : Executable {
+            override fun entryPoint() {
+                removeAssetsFromInternalStorage()
+                removeAssetsFromTempDirectory()
+                pushAssetsToTempDirectory()
+                copyAssetsToInternalStorage()
+                removeAssetsFromTempDirectory()
 
-        if (setupDB) {
-            setShouldSetupDbInSharedPreferences()
+                colorPrint("Done!", ConsoleColors.BLUE_BOLD)
+            }
         }
-
-        colorPrint("Done!", ConsoleColors.BLUE_BOLD)
     }
 
-    private fun removeAssetsFromTempDirectory() {
+    fun setupDatabase(): Executable {
+        return object : Executable {
+            override fun entryPoint() {
+                setShouldSetupDbInSharedPreferences()
+
+                colorPrint("Done!", ConsoleColors.BLUE_BOLD)
+            }
+        }
+    }
+
+    fun pushDirectory(): Executable {
+        return object : Executable {
+            override fun entryPoint() {
+                var directory = OpenFileDialog("Select Directory",
+                    true, null, File(contentDirectory!!)).open()
+                if (directory.isNullOrBlank()) {
+                    exitProcess(0)
+                }
+                directory = directory.removePrefix("$contentDirectory/")
+
+                removeAssetsFromInternalStorage(directory)
+                removeAssetsFromTempDirectory(directory)
+                pushAssetsToTempDirectory(directory)
+                copyAssetsToInternalStorage(directory)
+                removeAssetsFromTempDirectory(directory)
+
+                colorPrint("Done!", ConsoleColors.BLUE_BOLD)
+            }
+        }
+    }
+
+    private fun removeAssetsFromTempDirectory(directoryToBeRemoved: String? = null) {
         colorPrint("Removing assets from temp directory...", ConsoleColors.RED)
-        runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
+        if (directoryToBeRemoved.isNullOrBlank())
+            runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
+        else
+            runCommand(System.getenv("adb") +
+                    " shell rm -rf /data/local/tmp/assets/$directoryToBeRemoved")
     }
 
-    private fun removeAssetsFromInternalStorage() {
+    private fun removeAssetsFromInternalStorage(directoryToBeRemoved: String? = null) {
         colorPrint("Removing assets from internal storage...", ConsoleColors.RED)
-        runCommand(System.getenv("adb") +
-                " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets")
+        if (directoryToBeRemoved.isNullOrBlank())
+            runCommand(System.getenv("adb") +
+                    " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets")
+        else
+            runCommand(System.getenv("adb") +
+                    " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets/$directoryToBeRemoved")
     }
 
-    private fun pushAssetsToTempDirectory() {
+    private fun pushAssetsToTempDirectory(directoryToBePushed: String? = null) {
         colorPrint("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
-        runCommand(System.getenv("adb") + " push -p $contentDirectory /data/local/tmp/assets")
+        if (directoryToBePushed.isNullOrBlank())
+            runCommand(System.getenv("adb") +
+                    " push -p $contentDirectory /data/local/tmp/assets")
+        else
+            runCommand(System.getenv("adb") +
+                    " push -p $contentDirectory/$directoryToBePushed /data/local/tmp/assets/$directoryToBePushed")
     }
 
-    private fun copyAssetsToInternalStorage() {
+    private fun copyAssetsToInternalStorage(directoryToBeCopied: String? = null) {
         colorPrint("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
         runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p files")
-        runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                "cp -r /data/local/tmp/assets files/assets")
+        if (directoryToBeCopied.isNullOrBlank())
+            runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                    "cp -r /data/local/tmp/assets files/assets")
+        else
+            runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                    "cp -r /data/local/tmp/assets/$directoryToBeCopied files/assets/$directoryToBeCopied")
     }
 
     private fun setShouldSetupDbInSharedPreferences() {
