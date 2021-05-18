@@ -32,8 +32,10 @@ class MainCommandFactory : GenericCommandFactory() {
         command.listCommands(
             "Assets Menu",
             listOf(
-                "PushAppAssets",
-                "PushAppAssets + SetupDB"
+                "Push All Assets",
+                "Setup Database",
+                "Push All Assets + Setup Database",
+                "Push A Directory"
             )
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
