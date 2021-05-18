@@ -146,6 +146,13 @@ public class OBMainViewController extends OBViewController {
         invalidateView(0, 0, glView().getRight(), (int) topLeftButton.height());
     }
 
+    public void hideTopLeftButton() {
+        if (topLeftButton == null)
+            addButtons();
+        topLeftButton.hide();
+        invalidateView(0, 0, glView().getRight(), (int) topLeftButton.height());
+    }
+
     public void viewWasLaidOut(boolean changed, int l, int t, int r, int b) {
         if (!inited) {
             prepare();

@@ -274,21 +274,7 @@ public class AppController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
-        if (currentSection instanceof IStudyMenu && !(previousSection instanceof IListMenu)) {
-            long currentUser = preferencesManager.getUnitExtraDataManager().getCurrentUser();
-            long activeList = preferencesManager
-                    .getUnitExtraDataManager().getActiveStudyList(currentUser);
-
-            long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
-                    .getLastUserActivityStepInList(currentUser, activeList)), 0);
-            long unitListId = doOnIOThread(() -> database.unitListDAO()
-                    .getUnitList(activeList, lastStep + 1).getId());
-
-            doOnIOThread(() -> database.userActivityDAO().setUserActivity(new UserActivityEntity(currentUser, unitListId,
-                    System.currentTimeMillis(), true)));
-
-            goToNextStudyUnit();
-        } else if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
+        if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
             gridMenu.backToGridMenu();
@@ -375,7 +361,7 @@ public class AppController {
      * وقتی بر روی آیکن بزرگ در studyMenu کلیک میشود، این متد کال میشود
      */
     private void studyMenuOnBigIconClick() {
-        startUnit(currentUnit);
+        startUnit(currentUnit, true);
     }
 
     /**
@@ -469,7 +455,7 @@ public class AppController {
      */
     private void gridMenuOnSmallIconClick(int index) {
         currentUnit = currentUnits.get(index);
-        startUnit(currentUnit);
+        startUnit(currentUnit, false);
     }
 
     /**
@@ -549,7 +535,7 @@ public class AppController {
         if (clickedUnit.getTarget().equals("OC_Library")) {
             new LibraryMenu().open();
         } else {
-            startUnit(clickedUnit);
+            startUnit(clickedUnit, false);
         }
     }
 
@@ -621,7 +607,7 @@ public class AppController {
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
-        startUnit(libraryUnits.get(level - 1).get(iconIndex));
+        startUnit(libraryUnits.get(level - 1).get(iconIndex), false);
     }
 
     /**
@@ -776,7 +762,7 @@ public class AppController {
         }
     }
 
-    private void startUnit(final UnitEntity unit) {
+    private void startUnit(final UnitEntity unit, boolean hideBackButton) {
         final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         new OBRunnableSyncUI()
         {
@@ -791,6 +777,9 @@ public class AppController {
                     if(MainViewController().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
+                        if (hideBackButton) {
+                            MainViewController().hideTopLeftButton();
+                        }
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                             OBSystemsManager.sharedManager.setCurrentUnit(
                                     unit.getId());
