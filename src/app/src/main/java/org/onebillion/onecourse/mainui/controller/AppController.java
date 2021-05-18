@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.mainui.controller;
 
+import android.database.Cursor;
 import android.widget.Toast;
 
 import org.onebillion.onecourse.core.cache.PreferencesManager;
@@ -7,8 +8,10 @@ import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UnitListEntity;
 import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
 import org.onebillion.onecourse.core.database.entity.UserEntity;
+import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
@@ -133,6 +136,8 @@ public class AppController {
             // TODO: user menu?
             currentUserId = doOnIOThread(() -> database.userDAO().createUser(new UserEntity("danak", "user")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
+
+            setUserActivityFromOldDatabase();
         }
 
         // choose list
@@ -940,6 +945,42 @@ public class AppController {
         } else {
             new SplashScreenMenu().open();
         }
+    }
+
+    private void setUserActivityFromOldDatabase() {
+        doOnIOThread(() -> {
+            DBSQL db = null;
+            int lastVersionUnitStep = -1;
+            String key = "";
+            try {
+                db = new DBSQL(false);
+                db.beginTransaction();
+                Cursor cursor1 = db.select("SELECT MAX(unitid) FROM unitinstances");
+                if (cursor1.moveToFirst())
+                    lastVersionUnitStep = cursor1.getInt(0);
+                Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
+                if (cursor2.moveToFirst())
+                    key = cursor2.getString(0);
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                if(db != null)
+                    db.commitTransaction();
+            }
+
+            if (lastVersionUnitStep != -1 && !key.equals("")) {
+                String listName = key.startsWith("1.1.1") ? "danak1.xml" : "danak2.xml";
+                long listId = database.listDAO().getListIdByName(listName);
+                UnitListEntity unitListEntity = database.unitListDAO()
+                        .getUnitList(listId, lastVersionUnitStep);
+                long currentUserId = preferencesManager
+                        .getUnitExtraDataManager().getCurrentUser();
+                database.userActivityDAO().setUserActivity(
+                        new UserActivityEntity(currentUserId,
+                                unitListEntity.getId(),
+                                System.currentTimeMillis(), false));
+            }
+        });
     }
 
     private List<Integer> getCorrectStarColors() {
