@@ -8,7 +8,7 @@ import java.util.*
 abstract class GenericCommandFactory {
     private val commands: HashMap<Int, Command> = HashMap<Int, Command>()
     fun listCommands(title: String?, menu: List<String>, isMain: Boolean) {
-        colorPrint("$title", ConsoleColors.RED)
+        colorPrint("\uD83D\uDCDC $title", ConsoleColors.YELLOW)
         if (!isMain) colorPrint("0 => Back", ConsoleColors.BLUE_BOLD)
         menu.withIndex().forEach { (index, x) ->
             colorPrint("${isMain.let { if (it) index else index + 1 }} => $x", ConsoleColors.BLUE_BOLD)

@@ -12,15 +12,16 @@ fun main(args: Array<String>) {
             command.listCommands(
                 "Main Menu",
                 listOf(
-                    "Quit",
-                    "Word Utilities",
-                    "Asset Utilities"
+                    "Quit \uD83D\uDC4B",
+                    "Word Menu \uD83D\uDD24",
+                    "Asset Menu \uD83D\uDDBC"
                 ),true
             )
             command.executeCommand(Scanner(System.`in`).nextInt())
         }catch (e:Exception){
         }
     }
+
 }
 
 fun showBanner() {

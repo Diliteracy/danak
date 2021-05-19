@@ -8,13 +8,13 @@ class AssetCommandFactory : GenericCommandFactory() {
     fun initialize(): AssetCommandFactory {
         val pushAppAssets = PushAppAssets()
         return AssetCommandFactory().apply {
-            addCommand(0) { execute(pushAppAssets.pushAllAssets()) }
-            addCommand(1) { execute(pushAppAssets.setupDatabase()) }
-            addCommand(2) {
+            addCommand(1) { execute(pushAppAssets.pushAllAssets()) }
+            addCommand(2) { execute(pushAppAssets.setupDatabase()) }
+            addCommand(3) {
                 execute(pushAppAssets.pushAllAssets())
                 execute(pushAppAssets.setupDatabase())
             }
-            addCommand(3) { execute(pushAppAssets.pushDirectory()) }
+            addCommand(4) { execute(pushAppAssets.pushDirectory()) }
         }
     }
 
