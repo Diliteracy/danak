@@ -7,9 +7,9 @@ import javax.swing.filechooser.FileNameExtensionFilter
 class UnitsXMLMaker: Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
-            "Please select Units.xml", isDir = false,
-            FileNameExtensionFilter("XML FILES", "xml")
-        ).open()
+
+        ).open(            "Please select Units.xml", isDir = false,
+            FileNameExtensionFilter("XML FILES", "xml"))
         val allWords: MutableList<String> = ArrayList()
         for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLines()) {
             WordUtils().extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }

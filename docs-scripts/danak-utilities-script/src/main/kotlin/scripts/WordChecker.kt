@@ -10,10 +10,10 @@ import javax.swing.filechooser.FileNameExtensionFilter
 class WordChecker : Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
-            "Please select Units.xml", isDir = false,
-            FileNameExtensionFilter("XML FILES", "xml")
-        ).open()
-        pathToSavadd = OpenFileDialog("Please select Savadd folder", isDir = true, filter = null).open()
+
+        ).open(            "Please select Units.xml", isDir = false,
+            FileNameExtensionFilter("XML FILES", "xml"))
+        pathToSavadd = OpenFileDialog().open("Please select Savadd folder", isDir = true, filter = null)
         val shouldPrintList: MutableList<String> = ArrayList()
         for ((lineNumber, xmlLine) in FileRW(pathToUnitsXML!!).readFileAsLines().withIndex()) {
             val words: List<String> = WordUtils().extractWordOutOfLine(xmlLine)

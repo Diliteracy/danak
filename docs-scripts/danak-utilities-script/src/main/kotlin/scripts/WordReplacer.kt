@@ -9,15 +9,15 @@ import javax.swing.filechooser.FileNameExtensionFilter
 class WordReplacer : Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
-            "Please select Units.xml",
+
+        ).open(            "Please select Units.xml",
             false,
-            FileNameExtensionFilter("XML FILES", "xml")
-        ).open()
+            FileNameExtensionFilter("XML FILES", "xml"))
         val pathToCSV = OpenFileDialog(
-            "Please select CSV",
+
+        ).open(            "Please select CSV",
             false,
-            FileNameExtensionFilter("CSV FILES", "csv")
-        ).open()
+            FileNameExtensionFilter("CSV FILES", "csv"))
         val xmlContent: String = FileRW(pathToUnitsXML!!).readFileDirectlyAsText()
         val words = getWordsOutOfString(xmlContent)
         val pairs: HashMap<String, String> = HashMap()
