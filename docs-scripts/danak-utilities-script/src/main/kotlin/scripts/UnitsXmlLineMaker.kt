@@ -9,13 +9,13 @@ class UnitsXmlLineMaker : Executable {
 
     override fun entryPoint() {
         val pathToCSV = OpenFileDialog(
-            "Please select CSV", isDir = false,
-            FileNameExtensionFilter("CSV FILES", "csv")
-        ).open()
+
+        ).open(            "Please select CSV", isDir = false,
+            FileNameExtensionFilter("CSV FILES", "csv"))
         val pathToText = OpenFileDialog(
-            "Please select TEXT", isDir = false,
-            FileNameExtensionFilter("TEXT FILES", "txt")
-        ).open()
+
+        ).open(            "Please select TEXT", isDir = false,
+            FileNameExtensionFilter("TEXT FILES", "txt"))
 
         val maker = XmlLineMaker(FileRW(pathToCSV!!).readFileAsLines())
         while (true) {

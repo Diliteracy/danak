@@ -21,14 +21,14 @@ class WordCopier : Executable {
     private var unitName: String? = null
     override fun entryPoint() {
         try {
-            val pathToMain = OpenFileDialog("Please select your Danak folder", true, null).open()
+            val pathToMain = OpenFileDialog().open("Please select your Danak folder", true, null)
                 ?: throw NullPointerException()
             checkPathAndRetrieveFiles(pathToMain)
             unitName = checkAndRetrieveUnitName()
             val pathToText = OpenFileDialog(
-                "Please select csv", false,
-                FileNameExtensionFilter("CSV FILES", "csv", "csv")
-            ).open() ?: throw NullPointerException()
+
+            ).open(                "Please select csv", false,
+                FileNameExtensionFilter("CSV FILES", "csv", "csv")) ?: throw NullPointerException()
             Files.lines(Paths.get(pathToText)).forEach { line: String ->
                 try {
                     val lineSeparated = line.split(",".toRegex()).toTypedArray()

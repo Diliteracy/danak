@@ -1,18 +1,52 @@
 package io
 
+import utils.ConsoleColors
+import utils.colorPrint
 import java.io.File
 import java.io.FileNotFoundException
+import java.util.*
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
 
-class OpenFileDialog(
-    private val title: String,
-    private val isDir: Boolean?,
-    private val filter: FileNameExtensionFilter?,
-    private val baseDirectory: File = File(".")
-) {
+class OpenFileDialog {
+    var defaultAddresses: Map<DefAddressEnum, String> = mutableMapOf(
+        DefAddressEnum.ROOT to "./../../src/app/src/main/content/"
+    )
+
+    enum class DefAddressEnum {
+        ROOT,
+        DANAK1,
+        DANAK2,
+        LIBRARY
+    }
+
+    fun checkAndOpen(
+        address: DefAddressEnum,
+        title: String,
+        isDir: Boolean?,
+        filter: FileNameExtensionFilter?,
+        baseDirectory: File = File(".")
+    ): String? {
+        colorPrint("access to the $address directory required...", ConsoleColors.RED)
+        val resolvedAddress = defaultAddresses[address]
+        if (File(resolvedAddress!!).exists())
+            colorPrint("Do you want to continue with default directory?(y/n)",ConsoleColors.GREEN_BOLD)
+        if (Scanner(System.`in`).next() != "n") {
+            colorPrint("Default directory selected...",ConsoleColors.GREEN_BOLD)
+            return resolvedAddress
+        }
+        return open(
+            title, isDir, filter, baseDirectory
+        )
+    }
+
     @Throws(FileNotFoundException::class)
-    fun open(): String? {
+    fun open(
+        title: String,
+        isDir: Boolean?,
+        filter: FileNameExtensionFilter?,
+        baseDirectory: File = File(".")
+    ): String? {
         with(JFileChooser()) {
             currentDirectory = baseDirectory
             dialogTitle = title
