@@ -21,7 +21,7 @@ class MainCommandFactory : GenericCommandFactory() {
                 "UnitsXmlMaker",
                 "WordChecker",
                 "WordReplacer"
-            )
+            ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
     }
@@ -36,7 +36,7 @@ class MainCommandFactory : GenericCommandFactory() {
                 "Setup Database",
                 "Push All Assets + Setup Database",
                 "Push A Directory"
-            )
+            ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
     }

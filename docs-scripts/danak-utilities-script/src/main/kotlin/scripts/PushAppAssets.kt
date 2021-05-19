@@ -21,6 +21,7 @@ class PushAppAssets {
     private var contentDirectory: String? = null
 
     init {
+        colorPrint("access to the content directory required...",ConsoleColors.GREEN_BOLD)
         contentDirectory = OpenFileDialog("Select Content Directory", true, null).open()
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
