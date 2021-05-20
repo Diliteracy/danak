@@ -920,7 +920,7 @@ public class AppController {
             preferencesManager.getUnitExtraDataManager()
                     .setLastWorkDay(currentUserId, activeListId, DayHelper.getCurrentDay());
         } else {
-            int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 1), 1);
+            int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 2), 1);
             currentUnits = doOnIOThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, startStep, sessionUnitCount));
         }
