@@ -91,6 +91,9 @@ public class AppController {
     private IListMenu listMenu;
     private OBSectionController currentSection;
 
+    private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
+            | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+
     ApplicationDatabase database;
 
     private AppController() {
@@ -729,6 +732,8 @@ public class AppController {
     //////////////////// UNIT /////////////////////////////////
 
     public void unitCompleted(OBSectionController sectionController) {
+        buttonFlags = sectionController.buttonFlags();
+
         int starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
         try {
@@ -779,12 +784,12 @@ public class AppController {
                 try {
                     KCIS_ConfigManager.getInstance().updateConfigPaths(
                             unit.getConfig(), false, "fa");
+                    if (hideBackButton) {
+                        buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+                    }
                     if(MainViewController().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
-                        if (hideBackButton) {
-                            MainViewController().hideTopLeftButton();
-                        }
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                             OBSystemsManager.sharedManager.setCurrentUnit(
                                     unit.getId());
@@ -1016,8 +1021,6 @@ public class AppController {
         return correctStarColors;
     }
 
-
-
     private String getStudyUnitIconPath(String icon) {
         return "masterlists/community_fa/icons/" + icon + ".png";
     }
@@ -1028,5 +1031,9 @@ public class AppController {
 
     private String getLibraryUnitIconPath(String icon) {
         return "masterlists/library_fa/icons/" + icon + ".png";
+    }
+
+    public int getButtonFlags() {
+        return buttonFlags;
     }
 }

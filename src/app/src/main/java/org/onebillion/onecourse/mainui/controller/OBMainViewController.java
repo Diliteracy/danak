@@ -146,13 +146,6 @@ public class OBMainViewController extends OBViewController {
         invalidateView(0, 0, glView().getRight(), (int) topLeftButton.height());
     }
 
-    public void hideTopLeftButton() {
-        if (topLeftButton == null)
-            addButtons();
-        topLeftButton.hide();
-        invalidateView(0, 0, glView().getRight(), (int) topLeftButton.height());
-    }
-
     public void viewWasLaidOut(boolean changed, int l, int t, int r, int b) {
         if (!inited) {
             prepare();
@@ -363,8 +356,8 @@ public class OBMainViewController extends OBViewController {
         }
         if (controller.requiresOpenGL) {
             enterGLMode();
-            showButtons(controller.buttonFlagsWithFatController());
-            showHideButtons(controller.buttonFlagsWithFatController());
+            showButtons(controller.buttonFlagsWithAppController());
+            showHideButtons(controller.buttonFlagsWithAppController());
         } else {
             ViewGroup vg = (ViewGroup) glView().getParent();
             if (vg != null) {
@@ -453,8 +446,8 @@ public class OBMainViewController extends OBViewController {
         } else
             transition(nextvc, topvc, false, 0.5);
         viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithFatController());
-        showHideButtons(nextvc.buttonFlagsWithFatController());
+        showButtons(nextvc.buttonFlagsWithAppController());
+        showHideButtons(nextvc.buttonFlagsWithAppController());
         nextvc.start();
     }
 
@@ -464,8 +457,8 @@ public class OBMainViewController extends OBViewController {
         nextvc.viewWillAppear(false);
         transitionZoom(nextvc, topvc, false, zoomRect, 0.4);
         viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithFatController());
-        showHideButtons(nextvc.buttonFlagsWithFatController());
+        showButtons(nextvc.buttonFlagsWithAppController());
+        showHideButtons(nextvc.buttonFlagsWithAppController());
         nextvc.start();
     }
 
@@ -480,8 +473,8 @@ public class OBMainViewController extends OBViewController {
                 toRemove.add(viewControllers.get(i));
             if (toRemove.size() > 0)
                 viewControllers.removeAll(toRemove);
-            showButtons(bottomvc.buttonFlagsWithFatController());
-            showHideButtons(bottomvc.buttonFlagsWithFatController());
+            showButtons(bottomvc.buttonFlagsWithAppController());
+            showHideButtons(bottomvc.buttonFlagsWithAppController());
             bottomvc.start();
         }
     }
