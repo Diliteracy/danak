@@ -91,6 +91,9 @@ public class AppController {
     private IListMenu listMenu;
     private OBSectionController currentSection;
 
+    private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
+            | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+
     ApplicationDatabase database;
 
     private AppController() {
@@ -130,6 +133,24 @@ public class AppController {
             rectColors.add(OBUtils.colorFromRGBString(s));
         }
 
+        // setup disallow hour menu
+        disallowHourObservable = Observable
+                .interval(0, 1, TimeUnit.MINUTES)
+                .subscribeOn(Schedulers.newThread())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnNext((ignored) -> {
+                    if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                            && !(currentSection instanceof IDisallowHourMenu)) {
+                        MainViewController().cleanUpAll();
+                        new DisallowHourMenu().open();
+                    } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                            && currentSection instanceof IDisallowHourMenu) {
+                        MainViewController().cleanUpAll();
+                        showProperMenu();
+                    }
+                })
+                .subscribe();
+
         // choose user
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (currentUserId == -1) {
@@ -146,24 +167,6 @@ public class AppController {
             new ListMenu().open();
             return;
         }
-
-        // setup disallow hour menu
-        disallowHourObservable = Observable
-                .interval(0, 1, TimeUnit.MINUTES)
-                .subscribeOn(Schedulers.newThread())
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext((ignored) -> {
-                    if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                            && !(currentSection instanceof IDisallowHourMenu)) {
-                        MainViewController().cleanUpAll();
-                        new DisallowHourMenu().open();
-                    } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                            && currentSection instanceof IDisallowHourMenu) {
-                        MainViewController().cleanUpAll();
-                        new SplashScreenMenu().open();
-                    }
-                })
-                .subscribe();
 
         chooseUnits();
     }
@@ -716,7 +719,7 @@ public class AppController {
                     disallowHourObservable.dispose();
                     if (currentSection instanceof IDisallowHourMenu) {
                         MainViewController().cleanUpAll();
-                        new SplashScreenMenu().open();
+                        showProperMenu();
                     }
                     Toast.makeText(MainActivity.mainActivity,
                             "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
@@ -729,6 +732,8 @@ public class AppController {
     //////////////////// UNIT /////////////////////////////////
 
     public void unitCompleted(OBSectionController sectionController) {
+        buttonFlags = sectionController.buttonFlags();
+
         int starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
         try {
@@ -779,12 +784,12 @@ public class AppController {
                 try {
                     KCIS_ConfigManager.getInstance().updateConfigPaths(
                             unit.getConfig(), false, "fa");
+                    if (hideBackButton) {
+                        buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+                    }
                     if(MainViewController().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
                             true,true,unit.getParams())) {
-                        if (hideBackButton) {
-                            MainViewController().hideTopLeftButton();
-                        }
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                             OBSystemsManager.sharedManager.setCurrentUnit(
                                     unit.getId());
@@ -920,7 +925,7 @@ public class AppController {
             preferencesManager.getUnitExtraDataManager()
                     .setLastWorkDay(currentUserId, activeListId, DayHelper.getCurrentDay());
         } else {
-            int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 1), 1);
+            int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 2), 1);
             currentUnits = doOnIOThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, startStep, sessionUnitCount));
         }
@@ -934,7 +939,15 @@ public class AppController {
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
 
-        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
+        if (currentUserId == -1) {
+            // TODO: user menu?
+        } else if (activeListId == -1) {
+            new ListMenu().open();
+            return;
+        }
+
+        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                && !disallowHourObservable.isDisposed()) {
             return;
         }
 
@@ -988,12 +1001,13 @@ public class AppController {
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeListId);
         int lastCompletedStep = doOnIOThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
 
         List<Integer> correctStarColors = new ArrayList<>();
-        long startStep = doOnIOThread(() -> database.userActivityDAO()
-                .getLastUserActivityStepInList(currentUserId, activeListId) - currentUnits.size() + 1);
+        int startStep = Math.max(lastCompletedStep - (currentStudyUnitIndex - 2), 1);
         List<Boolean> unitsSkipped = doOnIOThread(() -> database.userActivityDAO()
                 .isUnitsSkipped(currentUserId, activeListId, startStep, lastCompletedStep));
         for (int i = 0 ; i < unitsSkipped.size() ; i++) {
@@ -1017,5 +1031,9 @@ public class AppController {
 
     private String getLibraryUnitIconPath(String icon) {
         return "masterlists/library_fa/icons/" + icon + ".png";
+    }
+
+    public int getButtonFlags() {
+        return buttonFlags;
     }
 }
