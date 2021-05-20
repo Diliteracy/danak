@@ -10,7 +10,6 @@ import java.nio.file.Paths
 import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.util.*
-import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class WordCopier : Executable {
@@ -21,13 +20,13 @@ class WordCopier : Executable {
     private var unitName: String? = null
     override fun entryPoint() {
         try {
-            val pathToMain = OpenFileDialog().open("Please select your Danak folder", true, null)
+            val pathToMain = OpenFileDialog().checkAndOpen(OpenFileDialog.DefAddressEnum.ROOT,"Please select your Danak folder", true, null)
                 ?: throw NullPointerException()
             checkPathAndRetrieveFiles(pathToMain)
             unitName = checkAndRetrieveUnitName()
             val pathToText = OpenFileDialog(
 
-            ).open(                "Please select csv", false,
+            ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV,                "Please select csv", false,
                 FileNameExtensionFilter("CSV FILES", "csv", "csv")) ?: throw NullPointerException()
             Files.lines(Paths.get(pathToText)).forEach { line: String ->
                 try {

@@ -11,9 +11,9 @@ class WordChecker : Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
 
-        ).open(            "Please select Units.xml", isDir = false,
-            FileNameExtensionFilter("XML FILES", "xml"))
-        pathToSavadd = OpenFileDialog().open("Please select Savadd folder", isDir = true, filter = null)
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.DANAK1, "Please select Units.xml", isDir = false,
+                FileNameExtensionFilter("XML FILES", "xml"))
+        pathToSavadd = OpenFileDialog().checkAndOpen(OpenFileDialog.DefAddressEnum.ROOT,"Please select Danak folder", isDir = true, filter = null)
         val shouldPrintList: MutableList<String> = ArrayList()
         for ((lineNumber, xmlLine) in FileRW(pathToUnitsXML!!).readFileAsLines().withIndex()) {
             val words: List<String> = WordUtils().extractWordOutOfLine(xmlLine)
@@ -28,7 +28,7 @@ class WordChecker : Executable {
 
     private fun checkWordComponents(word: String) {
         val wordExistInFile = FileRW("").readFileAsLines(wordComponentsFile!!)
-            .flatMap { WordUtils().extractWordOutOfLine(it) }.filter { it == word }
+                .flatMap { WordUtils().extractWordOutOfLine(it) }.filter { it == word }
         if (wordExistInFile.isNullOrEmpty()) println("$word is not present in word component")
     }
 
@@ -61,16 +61,16 @@ class WordChecker : Executable {
     @Throws(FileNotFoundException::class)
     private fun checkPathAndRetrieveFiles(pathToMain: String) {
         imageFolder =
-            FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
+                FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
         literacyGenFolder =
-            FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
+                FileRW("").makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
         wordComponentsFile =
-            FileRW("").makeFileIfExists(
-                String.format(
-                    "%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml",
-                    pathToMain
+                FileRW("").makeFileIfExists(
+                        String.format(
+                                "%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml",
+                                pathToMain
+                        )
                 )
-            )
     }
 
 
