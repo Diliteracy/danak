@@ -22,7 +22,7 @@ class PushAppAssets {
 
     init {
         contentDirectory = OpenFileDialog().checkAndOpen(
-            OpenFileDialog.DefAddressEnum.ROOT,
+            OpenFileDialog.DefAddressEnum.CONTENT,
             "Select Content Directory",
             true,
             null
