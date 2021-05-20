@@ -140,13 +140,6 @@ public class AppController {
             setUserActivityFromOldDatabase();
         }
 
-        // choose list
-        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-        if (listId == -1) {
-            new ListMenu().open();
-            return;
-        }
-
         // setup disallow hour menu
         disallowHourObservable = Observable
                 .interval(0, 1, TimeUnit.MINUTES)
@@ -164,6 +157,13 @@ public class AppController {
                     }
                 })
                 .subscribe();
+
+        // choose list
+        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+        if (listId == -1) {
+            new ListMenu().open();
+            return;
+        }
 
         chooseUnits();
     }
@@ -997,15 +997,13 @@ public class AppController {
         List<Boolean> unitsSkipped = doOnIOThread(() -> database.userActivityDAO()
                 .isUnitsSkipped(currentUserId, activeListId, startStep, lastCompletedStep));
         for (int i = 0 ; i < unitsSkipped.size() ; i++) {
-            if (unitsSkipped.get(i)) {
-                correctStarColors.add(null);
-                continue;
-            }
             correctStarColors.add(starColors.get(i));
         }
 
         return correctStarColors;
     }
+
+
 
     private String getStudyUnitIconPath(String icon) {
         return "masterlists/community_fa/icons/" + icon + ".png";
