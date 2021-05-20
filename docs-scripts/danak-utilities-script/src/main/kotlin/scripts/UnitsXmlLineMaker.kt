@@ -10,7 +10,7 @@ class UnitsXmlLineMaker : Executable {
     override fun entryPoint() {
         val pathToCSV = OpenFileDialog(
 
-        ).open(            "Please select CSV", isDir = false,
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV,            "Please select CSV", isDir = false,
             FileNameExtensionFilter("CSV FILES", "csv"))
         val pathToText = OpenFileDialog(
 

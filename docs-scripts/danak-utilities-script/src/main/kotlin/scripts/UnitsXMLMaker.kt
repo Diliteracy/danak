@@ -8,7 +8,7 @@ class UnitsXMLMaker: Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
 
-        ).open(            "Please select Units.xml", isDir = false,
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.DANAK1,            "Please select Units.xml", isDir = false,
             FileNameExtensionFilter("XML FILES", "xml"))
         val allWords: MutableList<String> = ArrayList()
         for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLines()) {
