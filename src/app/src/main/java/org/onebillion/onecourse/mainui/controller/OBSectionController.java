@@ -2007,12 +2007,8 @@ public class OBSectionController extends OBViewController {
         return OBMainViewController.SHOW_TOP_LEFT_BUTTON | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
     }
 
-    public int buttonFlagsWithFatController() {
-        // todo-rewrite
-        return this.buttonFlags();
-//        return this.buttonFlags() &
-//                MainActivity.mainActivity.fatController
-//                .controller.getButtonFlags();
+    public int buttonFlagsWithAppController() {
+        return buttonFlags() & AppController.getInstance().getButtonFlags();
     }
 
     public Path convertPathFromControl(Path p, OBControl c) {
