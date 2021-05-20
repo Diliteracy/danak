@@ -996,15 +996,20 @@ public class AppController {
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
+        int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
+                .getCurrentStudyUnitIndex(currentUserId, activeListId);
         int lastCompletedStep = doOnIOThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
 
         List<Integer> correctStarColors = new ArrayList<>();
-        long startStep = doOnIOThread(() -> database.userActivityDAO()
-                .getLastUserActivityStepInList(currentUserId, activeListId) - currentUnits.size() + 1);
+        int startStep = Math.max(lastCompletedStep - (currentStudyUnitIndex - 2), 1);
         List<Boolean> unitsSkipped = doOnIOThread(() -> database.userActivityDAO()
                 .isUnitsSkipped(currentUserId, activeListId, startStep, lastCompletedStep));
         for (int i = 0 ; i < unitsSkipped.size() ; i++) {
+            if (unitsSkipped.get(i)) {
+                correctStarColors.add(null);
+                continue;
+            }
             correctStarColors.add(starColors.get(i));
         }
 
