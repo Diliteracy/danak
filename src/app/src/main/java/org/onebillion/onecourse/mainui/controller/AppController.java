@@ -130,16 +130,6 @@ public class AppController {
             rectColors.add(OBUtils.colorFromRGBString(s));
         }
 
-        // choose user
-        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
-        if (currentUserId == -1) {
-            // TODO: user menu?
-            currentUserId = doOnIOThread(() -> database.userDAO().createUser(new UserEntity("danak", "user")));
-            preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
-
-            setUserActivityFromOldDatabase();
-        }
-
         // setup disallow hour menu
         disallowHourObservable = Observable
                 .interval(0, 1, TimeUnit.MINUTES)
@@ -153,10 +143,20 @@ public class AppController {
                     } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
                             && currentSection instanceof IDisallowHourMenu) {
                         MainViewController().cleanUpAll();
-                        new SplashScreenMenu().open();
+                        showProperMenu();
                     }
                 })
                 .subscribe();
+
+        // choose user
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        if (currentUserId == -1) {
+            // TODO: user menu?
+            currentUserId = doOnIOThread(() -> database.userDAO().createUser(new UserEntity("danak", "user")));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
+
+            setUserActivityFromOldDatabase();
+        }
 
         // choose list
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
@@ -716,7 +716,7 @@ public class AppController {
                     disallowHourObservable.dispose();
                     if (currentSection instanceof IDisallowHourMenu) {
                         MainViewController().cleanUpAll();
-                        new SplashScreenMenu().open();
+                        showProperMenu();
                     }
                     Toast.makeText(MainActivity.mainActivity,
                             "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
@@ -934,7 +934,15 @@ public class AppController {
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
 
-        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)) {
+        if (currentUserId == -1) {
+            // TODO: user menu?
+        } else if (activeListId == -1) {
+            new ListMenu().open();
+            return;
+        }
+
+        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+                && !disallowHourObservable.isDisposed()) {
             return;
         }
 
