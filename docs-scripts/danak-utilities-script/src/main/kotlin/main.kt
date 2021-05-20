@@ -19,6 +19,7 @@ fun main(args: Array<String>) {
             )
             command.executeCommand(Scanner(System.`in`).nextInt())
         }catch (e:Exception){
+            print(e.cause)
         }
     }
 

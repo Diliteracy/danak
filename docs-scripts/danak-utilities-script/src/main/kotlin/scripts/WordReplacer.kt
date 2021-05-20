@@ -10,21 +10,21 @@ class WordReplacer : Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
 
-        ).open(            "Please select Units.xml",
-            false,
-            FileNameExtensionFilter("XML FILES", "xml"))
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.DANAK1, "Please select Units.xml",
+                false,
+                FileNameExtensionFilter("XML FILES", "xml"))
         val pathToCSV = OpenFileDialog(
 
-        ).open(            "Please select CSV",
-            false,
-            FileNameExtensionFilter("CSV FILES", "csv"))
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV, "Please select CSV",
+                false,
+                FileNameExtensionFilter("CSV FILES", "csv"))
         val xmlContent: String = FileRW(pathToUnitsXML!!).readFileDirectlyAsText()
         val words = getWordsOutOfString(xmlContent)
         val pairs: HashMap<String, String> = HashMap()
         for (word in words) {
             val filter = FileRW(pathToCSV!!).readFileAsLines()
-                .filter { it.split(",")[0] == word }
-                .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
+                    .filter { it.split(",")[0] == word }
+                    .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
             when {
                 filter.size >= 2 -> println("conflict --> ${filter[0]} , ${filter[1]}")
                 filter.isNullOrEmpty() -> println("$word not found")
@@ -33,13 +33,13 @@ class WordReplacer : Executable {
         }
         val linesToWrite: MutableList<String> = ArrayList()
         FileRW(pathToUnitsXML).readFileAsLines().forEach { line ->
-                var newLine: String = line
-                getWordsOutOfString(line).forEach { word ->
-                    if (pairs[word] != null)
-                        newLine = newLine.replace(word, "fc_n_${pairs[word]}"!!)
-                }
-                linesToWrite.add(newLine)
+            var newLine: String = line
+            getWordsOutOfString(line).forEach { word ->
+                if (pairs[word] != null)
+                    newLine = newLine.replace(word, "fc_n_${pairs[word]}"!!)
             }
+            linesToWrite.add(newLine)
+        }
         FileRW(pathToUnitsXML).readFileBufferWriter().use {
             linesToWrite.forEach { line -> it.writeLn(line) }
         }
@@ -127,12 +127,11 @@ class WordReplacer : Executable {
     }
 
 
-
     private fun CharSequence.indicesOf(input: String): List<Int> =
-        Regex(Pattern.quote(input)) // build regex
-            .findAll(this)          // get the matches
-            .map { it.range.first } // get the index
-            .toCollection(mutableListOf()) // collect the result as list
+            Regex(Pattern.quote(input)) // build regex
+                    .findAll(this)          // get the matches
+                    .map { it.range.first } // get the index
+                    .toCollection(mutableListOf()) // collect the result as list
 
 
 }
