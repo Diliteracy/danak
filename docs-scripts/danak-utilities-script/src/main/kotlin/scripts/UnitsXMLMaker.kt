@@ -1,17 +1,18 @@
+import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
-import java.io.File
+import utils.WordUtils
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class UnitsXMLMaker: Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
-            "Please select Units.xml", isDir = false,
-            FileNameExtensionFilter("XML FILES", "xml")
-        ).open()
+
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.DANAK1,            "Please select Units.xml", isDir = false,
+            FileNameExtensionFilter("XML FILES", "xml"))
         val allWords: MutableList<String> = ArrayList()
-        for ((lineNumber, xmlLine) in File(pathToUnitsXML!!).readLines().withIndex()) {
-            extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }
+        for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLines()) {
+            WordUtils().extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }
         }
         val TH2 =
             "        <unit id=\"%s.OC_Th2.repeat\" target=\"OC_Th2\" config=\"oc-lettersandsounds,oc-literacy-gen\" params=\"th2/presenter=true/mode=word/showText=false/demo=true/sets=%s\" targetDuration=\"900\" passThreshold=\"0.5\" catAudio=\"\" lang=\"fa\" icon=\"icon_0036\" ub_index=\"40\" awardStar=\"-1\" />\n"
@@ -54,12 +55,4 @@ class UnitsXMLMaker: Executable {
             }
     }
 
-    private val regex = Regex("fc_n_[\\u0600-\\u065F\\u066A-\\u06EF\\u06FA-\\u06FF\\ \\u200C\\_]*")
-    private fun extractWordOutOfLine(inp: String): List<String> {
-        val listResult = ArrayList<String>()
-        val matches = regex.findAll(inp)
-        matches.iterator().forEach { listResult.add(it.value) }
-        listResult.removeIf { t -> t == "fc_" }
-        return listResult
-    }
 }
