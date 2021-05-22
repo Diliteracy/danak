@@ -1,11 +1,12 @@
 package command
 
 import java.util.*
+import kotlin.system.exitProcess
 
 class MainCommandFactory : GenericCommandFactory() {
     fun initialize(): MainCommandFactory =
         MainCommandFactory().apply {
-            addCommand(0) { System.exit(0) }
+            addCommand(0) { exitProcess(0) }
             addCommand(1) { wordCommands() }
             addCommand(2) { assetCommands() }
 
@@ -20,7 +21,7 @@ class MainCommandFactory : GenericCommandFactory() {
                 "UnitsXmlMaker",
                 "WordChecker",
                 "WordReplacer"
-            )
+            ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
     }
@@ -31,9 +32,11 @@ class MainCommandFactory : GenericCommandFactory() {
         command.listCommands(
             "Assets Menu",
             listOf(
-                "PushAppAssets",
-                "PushAppAssets + SetupDB"
-            )
+                "Push All Assets",
+                "Setup Database",
+                "Push All Assets + Setup Database",
+                "Push A Directory"
+            ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
     }
