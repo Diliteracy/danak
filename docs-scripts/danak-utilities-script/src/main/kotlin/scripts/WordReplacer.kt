@@ -1,31 +1,30 @@
+import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
 import java.io.BufferedWriter
-import java.io.File
+
 import java.util.regex.Pattern
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class WordReplacer : Executable {
     override fun entryPoint() {
         val pathToUnitsXML = OpenFileDialog(
-            "Please select Units.xml",
-            false,
-            FileNameExtensionFilter("XML FILES", "xml")
-        ).open()
+
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.DANAK1, "Please select Units.xml",
+                false,
+                FileNameExtensionFilter("XML FILES", "xml"))
         val pathToCSV = OpenFileDialog(
-            "Please select CSV",
-            false,
-            FileNameExtensionFilter("CSV FILES", "csv")
-        ).open()
-        val xmlContent: String = readFileDirectlyAsText(pathToUnitsXML!!)
+
+        ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV, "Please select CSV",
+                false,
+                FileNameExtensionFilter("CSV FILES", "csv"))
+        val xmlContent: String = FileRW(pathToUnitsXML!!).readFileDirectlyAsText()
         val words = getWordsOutOfString(xmlContent)
         val pairs: HashMap<String, String> = HashMap()
-        for ((index, word) in words
-            .withIndex()) {
-            val filter = File(pathToCSV!!)
-                .readLines()
-                .filter { it.split(",")[0] == word }
-                .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
+        for (word in words) {
+            val filter = FileRW(pathToCSV!!).readFileAsLines()
+                    .filter { it.split(",")[0] == word }
+                    .map { word to it.split(",")[3].replace(' ', '_').replace('\u200C', '_') }
             when {
                 filter.size >= 2 -> println("conflict --> ${filter[0]} , ${filter[1]}")
                 filter.isNullOrEmpty() -> println("$word not found")
@@ -33,16 +32,15 @@ class WordReplacer : Executable {
             }
         }
         val linesToWrite: MutableList<String> = ArrayList()
-        File(pathToUnitsXML)
-            .readLines().forEach { line ->
-                var newLine: String = line
-                getWordsOutOfString(line).forEach { word ->
-                    if (pairs[word] != null)
-                        newLine = newLine.replace(word, "fc_n_${pairs[word]}"!!)
-                }
-                linesToWrite.add(newLine)
+        FileRW(pathToUnitsXML).readFileAsLines().forEach { line ->
+            var newLine: String = line
+            getWordsOutOfString(line).forEach { word ->
+                if (pairs[word] != null)
+                    newLine = newLine.replace(word, "fc_n_${pairs[word]}"!!)
             }
-        File(pathToUnitsXML).bufferedWriter().use {
+            linesToWrite.add(newLine)
+        }
+        FileRW(pathToUnitsXML).readFileBufferWriter().use {
             linesToWrite.forEach { line -> it.writeLn(line) }
         }
 //    for (line in File(pathToCSV!!).readLines()){
@@ -128,14 +126,12 @@ class WordReplacer : Executable {
         return result
     }
 
-    private fun readFileDirectlyAsText(fileName: String): String = File(fileName).readText(Charsets.UTF_8)
-
 
     private fun CharSequence.indicesOf(input: String): List<Int> =
-        Regex(Pattern.quote(input)) // build regex
-            .findAll(this)          // get the matches
-            .map { it.range.first } // get the index
-            .toCollection(mutableListOf()) // collect the result as list
+            Regex(Pattern.quote(input)) // build regex
+                    .findAll(this)          // get the matches
+                    .map { it.range.first } // get the index
+                    .toCollection(mutableListOf()) // collect the result as list
 
 
 }
