@@ -116,7 +116,9 @@ public class OC_Grid33S extends OC_Wordcontroller
         currReadingWord = (OBWord) wordDict.get(wordid);
         currWord = currReadingWord.text;
         setUpImage(currReadingWord.imageName);
-        firstSound = currReadingWord.phonemes().get(0).text;
+        String firstPersianPhoneme = currReadingWord.phonemesPersian().get(0).text;
+        firstSound = firstPersianPhoneme.length()==2?firstPersianPhoneme:currReadingWord.text.substring(0,1);
+        if (firstSound.equals("اﻳ"))firstSound="ای";
         for(OBLabel l : labels)
             l.setProperty("correct",(l.propertyValue("sound").equals(firstSound)));
         objectDict.get("im").hide();
