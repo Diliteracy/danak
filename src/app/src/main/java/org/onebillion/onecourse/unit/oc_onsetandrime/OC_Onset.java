@@ -744,7 +744,7 @@ public class OC_Onset extends OC_Reading
 
         RectF f = AllLabelsFrame(bottomLabels);
         movePointerToPoint(OB_Maths.locationForRect(new PointF(0, 0.6f) , f),-35,-1,true);
-        playAudioScene("DEMO",2,false);
+        playAudioScene("DEMO",2,true);
         waitForSecs(0.5f);
 
         movePointerToPoint(OB_Maths.locationForRect(new PointF(1, 0.6f) , f),-5,-1,true);
