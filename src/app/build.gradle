@@ -172,6 +172,8 @@ dependencies {
     implementation files('libs/commons-io-2.5.jar')
     implementation files('libs/commons-net-3.6.jar')
 
+    implementation "androidx.constraintlayout:constraintlayout:2.0.4"
+    implementation 'androidx.recyclerview:recyclerview:1.2.0'
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.parse:parse-android:1.15.8'
     implementation 'com.google.code.gson:gson:2.8.6'
