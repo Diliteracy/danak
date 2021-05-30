@@ -14,6 +14,7 @@ import org.onebillion.onecourse.core.database.entity.UserEntity;
 import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
+import org.onebillion.onecourse.core.manager.user.UserManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -28,12 +29,14 @@ import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.IStudyMenu;
+import org.onebillion.onecourse.mainui.menu.IUserMenu;
 import org.onebillion.onecourse.mainui.menu.LibraryMenu;
 import org.onebillion.onecourse.mainui.menu.ListMenu;
 import org.onebillion.onecourse.mainui.menu.LowBatteryMenu;
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.StudyMenu;
+import org.onebillion.onecourse.mainui.menu.UserMenu;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
@@ -73,6 +76,8 @@ public class AppController {
     private final List<Integer> starColors = new ArrayList<>();
     private final List<Integer> rectColors = new ArrayList<>();
     private final UnitManager unitManager;
+    private final UserManager userManager;
+    private final ApplicationDatabase database;
     private final PreferencesManager preferencesManager;
 
     private List<UnitEntity> currentUnits = new ArrayList<>();
@@ -89,12 +94,11 @@ public class AppController {
     private IPlayZoneMenu playZoneMenu;
     private ILibraryMenu libraryMenu;
     private IListMenu listMenu;
+    private IUserMenu userMenu;
     private OBSectionController currentSection;
 
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
-
-    ApplicationDatabase database;
 
     private AppController() {
         lowBatteryLevel = 10;
@@ -103,6 +107,7 @@ public class AppController {
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
         preferencesManager = new PreferencesManager(MainActivity.mainActivity);
         this.database = ApplicationDatabase.getInstance(MainActivity.mainActivity);
+        this.userManager = new UserManager(preferencesManager, database);
     }
 
     private <T> T doOnIOThread(Callable<T> callable) {
@@ -221,6 +226,15 @@ public class AppController {
         }
     }
 
+    public void onSectionStarted(String sectionName) {
+        if (sectionName.equals(UserMenu.ClassName)) {
+            userMenu = UserMenu.getInstance();
+            userMenu.setOnUserSelectListener(this::userMenuOnUserSelected);
+            userMenu.setOnSaveButtonClickListener(this::userMenuOnSaveButtonClicked);
+            onUserMenuOpened();
+        }
+    }
+
     /**
      * به محض خارج شدن از یک منو یا یونیت این متد کال میشود
      * @param section منو یا یونیتی که از آن خارج شده ایم
@@ -242,6 +256,12 @@ public class AppController {
             onDisallowHourMenuClosed(true);
         } else if (lowBatteryMenu != null && lowBatteryMenu.equals(section)) {
             onLowBatteryMenuClosed(true);
+        }
+    }
+
+    public void onSectionExited(String sectionName) {
+        if (sectionName.equals(UserMenu.ClassName)) {
+            onUserMenuClosed();
         }
     }
 
@@ -687,6 +707,59 @@ public class AppController {
         listMenu = null;
     }
 
+    ////////////////////// User ////////////////////////////
+
+    /**
+     * زمانی که UserMenu باز میشود این متد کال میشود
+     */
+    private void onUserMenuOpened() {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        userMenu.setBackButtonVisibility(currentUserId != -1);
+        userMenu.setUsers(userManager.getUsersWithActivness());
+    }
+
+    private void userMenuOnUserSelected(long userId) {
+        preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
+        userMenu.setUsers(userManager.getUsersWithActivness());
+    }
+
+    private void userMenuOnSaveButtonClicked(long userId, String firstName, String lastName) {
+        if (firstName.length() == 0 || lastName.length() == 0) {
+            Toast.makeText(MainActivity.mainActivity,
+                    "نام و نام خانوادگی نباید خالی باشند.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        boolean isUserExists =
+                doOnIOThread(() -> database.userDAO().isUserExists(firstName, lastName));
+        if (isUserExists) {
+            Toast.makeText(MainActivity.mainActivity,
+                    "نام و نام خانوادگی تکراری است.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        if (userId == -1) {
+                doOnIOThread(() ->
+                        database.userDAO().createUser(new UserEntity(firstName, lastName)));
+                userMenu.setUsers(userManager.getUsersWithActivness());
+                Toast.makeText(MainActivity.mainActivity,
+                        "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
+        } else {
+            doOnIOThread(() -> database.userDAO()
+                    .updateUser(new UserEntity(userId, firstName, lastName)));
+            userMenu.setUsers(userManager.getUsersWithActivness());
+            Toast.makeText(MainActivity.mainActivity,
+                    "کاربر ویرایش شد.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * زمانی که UserMenu بسته میشود این متد کال میشود
+     */
+    private void onUserMenuClosed() {
+        userMenu = null;
+    }
+
     ////////////////////// SECRET DIALOG //////////////////////////////
 
     private boolean gridOpenedByRemus;
@@ -725,6 +798,10 @@ public class AppController {
                             "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
                             Toast.LENGTH_SHORT).show();
                 }
+                break;
+            case "user":
+                if (!(currentSection instanceof IDisallowHourMenu))
+                    UserMenu.getInstance().open();
                 break;
         }
     }
