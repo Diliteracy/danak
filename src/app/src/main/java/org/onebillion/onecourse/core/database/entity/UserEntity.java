@@ -1,6 +1,8 @@
 package org.onebillion.onecourse.core.database.entity;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity
@@ -11,6 +13,13 @@ public class UserEntity {
     public String lastName;
 
     public UserEntity(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    @Ignore
+    public UserEntity(long id, String firstName, String lastName) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
     }
@@ -37,5 +46,11 @@ public class UserEntity {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return firstName + " " + lastName;
     }
 }
