@@ -502,23 +502,6 @@ public class OBMainViewController extends OBViewController {
         nextvc.start();
     }
 
-    public void popViewControllerToBottom(boolean animate) {
-        if (viewControllers.size() > 1) {
-            OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
-            OBSectionController bottomvc = viewControllers.get(0);
-            bottomvc.viewWillAppear(false);
-            transition(bottomvc, topvc, false, 0.5);
-            List<OBSectionController> toRemove = new ArrayList<>();
-            for (int i = 1; i < viewControllers.size(); i++)
-                toRemove.add(viewControllers.get(i));
-            if (toRemove.size() > 0)
-                viewControllers.removeAll(toRemove);
-            showButtons(bottomvc.buttonFlagsWithAppController());
-            showHideButtons(bottomvc.buttonFlagsWithAppController());
-            bottomvc.start();
-        }
-    }
-
     public void cleanUpAll() {
         List<OBSectionController> controllers = MainViewController().viewControllers;
         for (int i = controllers.size() - 1; i >= 1; i--) {
@@ -527,7 +510,7 @@ public class OBMainViewController extends OBViewController {
                 sectionController.cleanUp();
             }
         }
-        popViewControllerToBottom(true);
+        viewControllers.clear();
     }
 
     public OBSectionController topController() {

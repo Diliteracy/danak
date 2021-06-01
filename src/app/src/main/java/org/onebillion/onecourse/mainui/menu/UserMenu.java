@@ -54,8 +54,10 @@ public class UserMenu extends DialogFragment implements IUserMenu {
 
     @Override
     public void close(Runnable success) {
+        dismiss();
         MainActivity.mainActivity.getSupportFragmentManager()
                 .beginTransaction().remove(getInstance()).commit();
+        success.run();
     }
 
     @Nullable
@@ -72,7 +74,8 @@ public class UserMenu extends DialogFragment implements IUserMenu {
 
         // back button
         backButton = root.findViewById(R.id.back_button);
-        backButton.setOnClickListener((view) -> dismiss());
+        backButton.setOnClickListener((view) ->
+                AppController.getInstance().onBackButtonClicked(ClassName));
 
         // form title
         AppCompatTextView formTitle = root.findViewById(R.id.form_title);
@@ -153,12 +156,6 @@ public class UserMenu extends DialogFragment implements IUserMenu {
                 window.getDecorView().setSystemUiVisibility(uiOptions);
             });
         }
-    }
-
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        AppController.getInstance().onSectionExited(ClassName);
     }
 
     @Override
