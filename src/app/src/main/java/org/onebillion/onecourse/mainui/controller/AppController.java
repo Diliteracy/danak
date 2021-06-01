@@ -85,6 +85,7 @@ public class AppController {
     private List<UnitEntity> playZoneUnits;
     private List<List<UnitEntity>> libraryUnits = new ArrayList<>();
     private Disposable disallowHourObservable;
+    private long lastActiveUserId = -1;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -269,12 +270,6 @@ public class AppController {
         }
     }
 
-    public void onSectionExited(String sectionName) {
-        if (sectionName.equals(UserMenu.ClassName)) {
-            onUserMenuClosed();
-        }
-    }
-
     /**
      * با تغییر وضعیت باتری این متد کال میشود
      * @return true به معنی این است که باتری از حد مجاز کمتر است
@@ -316,6 +311,12 @@ public class AppController {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
             gridMenu.backToGridMenu();
+        }
+    }
+
+    public void onBackButtonClicked(String previousSectionName) {
+        if (previousSectionName.equals(UserMenu.ClassName)) {
+            userMenu.close(this::onUserMenuClosed);
         }
     }
 
@@ -724,6 +725,7 @@ public class AppController {
      */
     private void onUserMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        lastActiveUserId = currentUserId;
         userMenu.setBackButtonVisibility(currentUserId != -1);
         userMenu.setUsers(userManager.getUsersWithActivness());
     }
@@ -752,8 +754,9 @@ public class AppController {
 
         if (userId == -1) {
             UserEntity userEntity = new UserEntity(firstName, lastName);
-            doOnIOThread(() ->
+            long createdUserId = doOnIOThread(() ->
                     database.userDAO().createUser(userEntity));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(createdUserId);
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
                     "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
@@ -774,6 +777,13 @@ public class AppController {
      */
     private void onUserMenuClosed() {
         userMenu = null;
+
+        // reinitialize AppController (session) if user changed
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        if (lastActiveUserId != currentUserId) {
+            cleanUpAllSections();
+            initialize();
+        }
     }
 
     ////////////////////// SECRET DIALOG //////////////////////////////
