@@ -164,17 +164,17 @@ public class AppController {
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
 
             setUserActivityFromOldDatabase();
-        } else {
-            long finalCurrentUserId = currentUserId;
-            UserEntity userEntity = doOnIOThread(() ->
-                    database.userDAO().getUser(finalCurrentUserId));
-            if (userEntity.getFirstName().equals("danak") &&
-                    userEntity.getLastName().equals("user")) {
-                userEntity.setFirstName("کاربر");
-                userEntity.setLastName("پیش‌فرض");
-                doOnIOThread(() -> database.userDAO().updateUser(userEntity));
-            }
         }
+        long finalCurrentUserId = currentUserId;
+        UserEntity userEntity = doOnIOThread(() ->
+                database.userDAO().getUser(finalCurrentUserId));
+        if (userEntity.getFirstName().equals("danak") &&
+                userEntity.getLastName().equals("user")) {
+            userEntity.setFirstName("کاربر");
+            userEntity.setLastName("پیش‌فرض");
+            doOnIOThread(() -> database.userDAO().updateUser(userEntity));
+        }
+        MainViewController().setBottomLeftLabel(userEntity.toString());
 
         // choose list
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
@@ -731,6 +731,8 @@ public class AppController {
     private void userMenuOnUserSelected(long userId) {
         preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
         userMenu.setUsers(userManager.getUsersWithActivness());
+        UserEntity userEntity = doOnIOThread(() -> database.userDAO().getUser(userId));
+        MainViewController().setBottomLeftLabel(userEntity.toString());
     }
 
     private void userMenuOnSaveButtonClicked(long userId, String firstName, String lastName) {
@@ -749,17 +751,21 @@ public class AppController {
         }
 
         if (userId == -1) {
-                doOnIOThread(() ->
-                        database.userDAO().createUser(new UserEntity(firstName, lastName)));
-                userMenu.setUsers(userManager.getUsersWithActivness());
-                Toast.makeText(MainActivity.mainActivity,
-                        "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
+            UserEntity userEntity = new UserEntity(firstName, lastName);
+            doOnIOThread(() ->
+                    database.userDAO().createUser(userEntity));
+            userMenu.setUsers(userManager.getUsersWithActivness());
+            Toast.makeText(MainActivity.mainActivity,
+                    "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
+            MainViewController().setBottomLeftLabel(userEntity.toString());
         } else {
+            UserEntity userEntity = new UserEntity(userId, firstName, lastName);
             doOnIOThread(() -> database.userDAO()
-                    .updateUser(new UserEntity(userId, firstName, lastName)));
+                    .updateUser(userEntity));
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
                     "کاربر ویرایش شد.", Toast.LENGTH_LONG).show();
+            MainViewController().setBottomLeftLabel(userEntity.toString());
         }
     }
 
