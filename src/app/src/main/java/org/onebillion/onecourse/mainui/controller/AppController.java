@@ -85,6 +85,7 @@ public class AppController {
     private List<UnitEntity> playZoneUnits;
     private List<List<UnitEntity>> libraryUnits = new ArrayList<>();
     private Disposable disallowHourObservable;
+    private long lastActiveUserId = -1;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -146,11 +147,11 @@ public class AppController {
                 .doOnNext((ignored) -> {
                     if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
                             && !(currentSection instanceof IDisallowHourMenu)) {
-                        MainViewController().cleanUpAll();
+                        cleanUpAllSections();
                         new DisallowHourMenu().open();
                     } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
                             && currentSection instanceof IDisallowHourMenu) {
-                        MainViewController().cleanUpAll();
+                        cleanUpAllSections();
                         showProperMenu();
                     }
                 })
@@ -159,12 +160,22 @@ public class AppController {
         // choose user
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (currentUserId == -1) {
-            // TODO: user menu?
-            currentUserId = doOnIOThread(() -> database.userDAO().createUser(new UserEntity("danak", "user")));
+            currentUserId = doOnIOThread(() ->
+                    database.userDAO().createUser(new UserEntity("کاربر", "پیش‌فرض")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
 
             setUserActivityFromOldDatabase();
         }
+        long finalCurrentUserId = currentUserId;
+        UserEntity userEntity = doOnIOThread(() ->
+                database.userDAO().getUser(finalCurrentUserId));
+        if (userEntity.getFirstName().equals("danak") &&
+                userEntity.getLastName().equals("user")) {
+            userEntity.setFirstName("کاربر");
+            userEntity.setLastName("پیش‌فرض");
+            doOnIOThread(() -> database.userDAO().updateUser(userEntity));
+        }
+        MainViewController().setBottomLeftLabel(userEntity.toString());
 
         // choose list
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
@@ -259,12 +270,6 @@ public class AppController {
         }
     }
 
-    public void onSectionExited(String sectionName) {
-        if (sectionName.equals(UserMenu.ClassName)) {
-            onUserMenuClosed();
-        }
-    }
-
     /**
      * با تغییر وضعیت باتری این متد کال میشود
      * @return true به معنی این است که باتری از حد مجاز کمتر است
@@ -285,7 +290,7 @@ public class AppController {
         // low battery
         if (lowBatteryMenu == null) {
             // تمام لایه های زیرین باید حذف بشن
-            MainViewController().cleanUpAll();
+            cleanUpAllSections();
 
             // نمایش منو
             new LowBatteryMenu().open();
@@ -306,6 +311,12 @@ public class AppController {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
             gridMenu.backToGridMenu();
+        }
+    }
+
+    public void onBackButtonClicked(String previousSectionName) {
+        if (previousSectionName.equals(UserMenu.ClassName)) {
+            userMenu.close(this::onUserMenuClosed);
         }
     }
 
@@ -714,6 +725,7 @@ public class AppController {
      */
     private void onUserMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        lastActiveUserId = currentUserId;
         userMenu.setBackButtonVisibility(currentUserId != -1);
         userMenu.setUsers(userManager.getUsersWithActivness());
     }
@@ -721,6 +733,8 @@ public class AppController {
     private void userMenuOnUserSelected(long userId) {
         preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
         userMenu.setUsers(userManager.getUsersWithActivness());
+        UserEntity userEntity = doOnIOThread(() -> database.userDAO().getUser(userId));
+        MainViewController().setBottomLeftLabel(userEntity.toString());
     }
 
     private void userMenuOnSaveButtonClicked(long userId, String firstName, String lastName) {
@@ -739,17 +753,22 @@ public class AppController {
         }
 
         if (userId == -1) {
-                doOnIOThread(() ->
-                        database.userDAO().createUser(new UserEntity(firstName, lastName)));
-                userMenu.setUsers(userManager.getUsersWithActivness());
-                Toast.makeText(MainActivity.mainActivity,
-                        "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
+            UserEntity userEntity = new UserEntity(firstName, lastName);
+            long createdUserId = doOnIOThread(() ->
+                    database.userDAO().createUser(userEntity));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(createdUserId);
+            userMenu.setUsers(userManager.getUsersWithActivness());
+            Toast.makeText(MainActivity.mainActivity,
+                    "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
+            MainViewController().setBottomLeftLabel(userEntity.toString());
         } else {
+            UserEntity userEntity = new UserEntity(userId, firstName, lastName);
             doOnIOThread(() -> database.userDAO()
-                    .updateUser(new UserEntity(userId, firstName, lastName)));
+                    .updateUser(userEntity));
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
                     "کاربر ویرایش شد.", Toast.LENGTH_LONG).show();
+            MainViewController().setBottomLeftLabel(userEntity.toString());
         }
     }
 
@@ -758,6 +777,13 @@ public class AppController {
      */
     private void onUserMenuClosed() {
         userMenu = null;
+
+        // reinitialize AppController (session) if user changed
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        if (lastActiveUserId != currentUserId) {
+            cleanUpAllSections();
+            initialize();
+        }
     }
 
     ////////////////////// SECRET DIALOG //////////////////////////////
@@ -791,7 +817,7 @@ public class AppController {
                 if (disallowHourObservable != null) {
                     disallowHourObservable.dispose();
                     if (currentSection instanceof IDisallowHourMenu) {
-                        MainViewController().cleanUpAll();
+                        cleanUpAllSections();
                         showProperMenu();
                     }
                     Toast.makeText(MainActivity.mainActivity,
@@ -1017,8 +1043,11 @@ public class AppController {
                 .getActiveStudyList(currentUserId);
 
         if (currentUserId == -1) {
-            // TODO: user menu?
-        } else if (activeListId == -1) {
+            currentUserId = doOnIOThread(() ->
+                    database.userDAO().createUser(new UserEntity("کاربر", "پیش‌فرض")));
+            preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
+        }
+        if (activeListId == -1) {
             new ListMenu().open();
             return;
         }
@@ -1110,7 +1139,15 @@ public class AppController {
         return "masterlists/library_fa/icons/" + icon + ".png";
     }
 
+    //////////////////// SECTIONS /////////////////////////////////
+
     public int getButtonFlags() {
         return buttonFlags;
+    }
+
+    private void cleanUpAllSections() {
+        MainViewController().cleanUpAll();
+        if (userMenu != null)
+            userMenu.close(this::onUserMenuClosed);
     }
 }

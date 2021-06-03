@@ -63,7 +63,7 @@ public class OBRenderer implements GLSurfaceView.Renderer
     }
     public void onSurfaceCreated(GL10 glUnused, EGLConfig config)
     {
-        glClearColor(1.0f, 0.0f, 0.0f, 0.0f);
+        glClearColor(1.0f, 1.0f, 1.0f, 0.0f);
         colourProgram = new ColorShaderProgram();
         textureProgram = new TextureShaderProgram();
         maskProgram = new MaskShaderProgram();
