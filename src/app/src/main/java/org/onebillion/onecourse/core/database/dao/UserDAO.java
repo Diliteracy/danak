@@ -18,6 +18,9 @@ interface UserDAO {
     @Query("SELECT * FROM UserEntity")
     List<UserEntity> getUsers();
 
+    @Query("SELECT * FROM UserEntity WHERE id = :id")
+    UserEntity getUser(long id);
+
     @Query("SELECT EXISTS(SELECT * FROM UserEntity " +
             "WHERE firstName = :firstName AND lastName = :lastName)")
     Boolean isUserExists(String firstName, String lastName);

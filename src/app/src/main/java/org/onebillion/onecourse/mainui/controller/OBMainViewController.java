@@ -16,6 +16,10 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.menu.IGridMenu;
+import org.onebillion.onecourse.mainui.menu.IListMenu;
+import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
+import org.onebillion.onecourse.mainui.menu.IStudyMenu;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBTextLayer;
@@ -39,7 +43,7 @@ public class OBMainViewController extends OBViewController {
             SHOW_BOTTOM_RIGHT_BUTTON = 8;
     public List<OBSectionController> viewControllers;
     public OBControl topLeftButton, topRightButton, bottomLeftButton, bottomRightButton;
-    public OBLabel topLabel;
+    public OBLabel topLabel, bottomLeftLabel;
     public boolean navigating;
     protected Rect _buttonBoxRect = null;
     OBControl downButton;
@@ -90,6 +94,30 @@ public class OBMainViewController extends OBViewController {
             topLabel.setTop(0);
             OBSystemsManager.sharedManager.setStatusLabel(topLabel);
         }
+
+        Typeface tf = OBUtils.standardTypeFace();
+        bottomLeftLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(30));
+        bottomLeftLabel.setColour(Color.BLACK);
+        bottomLeftLabel.controller = this;
+        bottomLeftLabel.sizeToBoundingBox();
+        bottomLeftLabel.setLeft(0);
+        bottomLeftLabel.setBottom(bounds.height());
+        setBottomLeftLabelVisibility(false);
+    }
+
+    public void setBottomLeftLabel(String text) {
+        Typeface tf = OBUtils.standardTypeFace();
+        bottomLeftLabel = new OBLabel(text, tf, applyGraphicScale(30));
+        bottomLeftLabel.setColour(Color.BLACK);
+        bottomLeftLabel.controller = this;
+        bottomLeftLabel.sizeToBoundingBox();
+        bottomLeftLabel.setLeft(applyGraphicScale(20));
+        bottomLeftLabel.setBottom(bounds().height() - applyGraphicScale(20));
+    }
+
+    public void setBottomLeftLabelVisibility(boolean visible) {
+        bottomLeftLabel.setHidden(!visible);
+        bottomLeftLabel.setOpacity(visible ? 1.0f : 0.0f);
     }
 
     public void setBottomRightButton(String itype) {
@@ -366,6 +394,10 @@ public class OBMainViewController extends OBViewController {
         }
         final OBSectionController vc = controller;
         AppController.getInstance().onSectionStarted(controller);
+        setBottomLeftLabelVisibility(controller instanceof ISplashScreenMenu
+                || controller instanceof IStudyMenu
+                || controller instanceof IGridMenu
+                || controller instanceof IListMenu);
         new Handler().post(vc::start);
     }
 
@@ -448,6 +480,10 @@ public class OBMainViewController extends OBViewController {
         viewControllers.remove(viewControllers.size() - 1);
         showButtons(nextvc.buttonFlagsWithAppController());
         showHideButtons(nextvc.buttonFlagsWithAppController());
+        setBottomLeftLabelVisibility(nextvc instanceof ISplashScreenMenu
+                || nextvc instanceof IStudyMenu
+                || nextvc instanceof IGridMenu
+                || nextvc instanceof IListMenu);
         nextvc.start();
     }
 
@@ -459,24 +495,11 @@ public class OBMainViewController extends OBViewController {
         viewControllers.remove(viewControllers.size() - 1);
         showButtons(nextvc.buttonFlagsWithAppController());
         showHideButtons(nextvc.buttonFlagsWithAppController());
+        setBottomLeftLabelVisibility(nextvc instanceof ISplashScreenMenu
+                || nextvc instanceof IStudyMenu
+                || nextvc instanceof IGridMenu
+                || nextvc instanceof IListMenu);
         nextvc.start();
-    }
-
-    public void popViewControllerToBottom(boolean animate) {
-        if (viewControllers.size() > 1) {
-            OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
-            OBSectionController bottomvc = viewControllers.get(0);
-            bottomvc.viewWillAppear(false);
-            transition(bottomvc, topvc, false, 0.5);
-            List<OBSectionController> toRemove = new ArrayList<>();
-            for (int i = 1; i < viewControllers.size(); i++)
-                toRemove.add(viewControllers.get(i));
-            if (toRemove.size() > 0)
-                viewControllers.removeAll(toRemove);
-            showButtons(bottomvc.buttonFlagsWithAppController());
-            showHideButtons(bottomvc.buttonFlagsWithAppController());
-            bottomvc.start();
-        }
     }
 
     public void cleanUpAll() {
@@ -487,7 +510,7 @@ public class OBMainViewController extends OBViewController {
                 sectionController.cleanUp();
             }
         }
-        popViewControllerToBottom(true);
+        viewControllers.clear();
     }
 
     public OBSectionController topController() {
@@ -506,6 +529,9 @@ public class OBMainViewController extends OBViewController {
         bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
         if (topLabel != null) {
             topLabel.render(renderer, this, renderer.projectionMatrix);
+        }
+        if (bottomLeftLabel != null) {
+            bottomLeftLabel.render(renderer, this, renderer.projectionMatrix);
         }
     }
 
