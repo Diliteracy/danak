@@ -1450,7 +1450,7 @@
         <word id="fc_n_بیکار">بیکار</word>
         <word id="fc_n_خَریدار">خَریدار</word>
         <word id="fc_n_دَستگیره">دَستگیره</word>
-        <word id="fc_n_شیر">شیر</word>
+        <word id="fc_n_شیره">شیره</word>
         <word id="fc_n_فُرود">فُرود</word>
         <word id="fc_n_فُروشگاه">فُروشگاه</word>
         <word id="fc_n_آزمون">آزمون</word>
@@ -1475,6 +1475,9 @@
         <word id="fc_n_پُلیس">پُلیس</word>
         <word id="fc_n_دُرود">دُرود</word>
         <word id="fc_n_آفتاب_‌پَرَست">آفتاب‌پَرَست</word>
+        <word id="fc_n_کِشمِش">کِشمِش</word>
+        <word id="fc_n_آهَنگین">آهَنگین</word>
+        <word id="fc_n_اَخبار" phonemes="is_اَ/is_ﺧ/is_ﺒ/is_ﺎ/is_ر">اَخبار</word>
 
     </words>
 </root>
