@@ -1,53 +1,48 @@
 package com.example.demo.view
 
-import javafx.beans.property.SimpleDoubleProperty
-import javafx.beans.property.SimpleLongProperty
 import javafx.beans.property.SimpleObjectProperty
 import javafx.beans.property.SimpleStringProperty
-import javafx.geometry.Insets
-import javafx.geometry.Orientation
 import javafx.geometry.Pos
-import javafx.scene.control.Alert
 import javafx.scene.layout.Priority
 import tornadofx.*
 
-class SensorData(v: Double, t: Long) {
-    private val voltageProperty = SimpleDoubleProperty(v)
-    var voltage by voltageProperty
-    private val timeProperty = SimpleLongProperty(t)
-    var time by timeProperty
-
-    override fun toString(): String = "$voltage (time=$time)"
-}
 
 class ListSelectView : View("List Select App") {
 
-    private val sensorReadings = mutableListOf(
-        SensorData(0.0, 0L),
-        SensorData(0.5, 1L),
-        SensorData(1.0, 2L)
-    ).observable()
+    private val wordList = mutableListOf(
+        "word1",
+        "word2",
+        "word3"
+    ).asObservable()
 
-    private val selectedReading = SimpleObjectProperty<SensorData>()
+    private val selectedList = mutableListOf(
+        "word1",
+    ).asObservable()
+    private val selectedLine = mutableListOf(
+        "word1,word23,word121,word156",
+    ).asObservable()
+
+    private val selectedReading = SimpleObjectProperty<String>()
 
     private val newVoltage = SimpleStringProperty()
     private val newTime = SimpleStringProperty()
 
     override val root = vbox {
+        paddingAll = 10.0
         vgrow = Priority.ALWAYS
         hbox {
-            listview(sensorReadings) {
+            listview(wordList) {
                 bindSelected(selectedReading)
                 cellFormat {
-                    text = "${it.voltage}V (t=${it.time}ms)"  // the toString() doesn't have units
+                    text = it  // the toString() doesn't have units
                 }
                 hgrow = Priority.ALWAYS
                 vgrow = Priority.ALWAYS
             }
-            listview(sensorReadings) {
+            listview(selectedList) {
                 bindSelected(selectedReading)
                 cellFormat {
-                    text = "${it.voltage}V (t=${it.time}ms)"  // the toString() doesn't have units
+                    text = it  // the toString() doesn't have units
                 }
                 hgrow = Priority.ALWAYS
                 vgrow = Priority.ALWAYS
@@ -55,20 +50,34 @@ class ListSelectView : View("List Select App") {
             maxWidth = Double.POSITIVE_INFINITY
             spacing = 9.0
         }
+        spacing = 9.0
+        listview(selectedLine) {
+            bindSelected(selectedReading)
+            cellFormat {
+                text = it  // the toString() doesn't have units
+            }
+            hgrow = Priority.ALWAYS
+            vgrow = Priority.ALWAYS
+        }
         hbox {
             hgrow = Priority.ALWAYS
-            label("New Voltage")
+            label("Search word")
             textfield(newVoltage) {
                 hgrow = Priority.ALWAYS
             }
-            button("Add") {
-                enableWhen { newVoltage.isNotEmpty.and(newTime.isNotEmpty) }
-                action {
-                    sensorReadings.add(SensorData(newVoltage.value.toDouble(), newTime.value.toLong()))
-                }
+            button("Export") {
+//                enableWhen { newVoltage.isNotEmpty.and(newTime.isNotEmpty) }
+//                action {
+//                    sensorReadings.add(SensorData(newVoltage.value.toDouble(), newTime.value.toLong()))
+//                }
+            }
+            button("Add Line") {
+            }
+            button("Delete Line") {
+            }
+            button("Delete Word") {
             }
             alignment = Pos.CENTER_LEFT
-            paddingAll = 10.0
             spacing = 4.0
         }
     }
