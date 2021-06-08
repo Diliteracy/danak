@@ -3,6 +3,7 @@ package com.example.demo.view
 import javafx.beans.property.SimpleObjectProperty
 import javafx.beans.property.SimpleStringProperty
 import javafx.geometry.Pos
+import javafx.scene.control.cell.TextFieldListCell
 import javafx.scene.layout.Priority
 import service.io.resource.Resource
 import service.io.resource.file.FileResource
@@ -48,15 +49,8 @@ class ListSelectView : View("List Select App") {
         spacing = 9.0
         listview(selectedLines) {
             bindSelected(selectedReading)
-            onLeftClick {
-                selectedItem?.split(",")?.onEach { it.trim() }?.let {
-                    selectedWords.clear()
-                    selectedWords.addAll(it)
-                }
-            }
-            cellFormat {
-                text = it  // the toString() doesn't have units
-            }
+            isEditable = true
+            cellFactory = TextFieldListCell.forListView()
             hgrow = Priority.ALWAYS
             vgrow = Priority.ALWAYS
         }
