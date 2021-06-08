@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بی-کار">
+		<timing id="0" start="0" end="0.9404139426391214" text="بی"/>
+		<timing id="1" start="1.095498" end="1.9504809052285137" text="کار"/>
+	</timings>
+</xml>

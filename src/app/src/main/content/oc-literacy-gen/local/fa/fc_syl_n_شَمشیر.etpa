@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شم-شیر">
+		<timing id="0" start="0" end="1.1377861426609313" text="شم"/>
+		<timing id="1" start="1.70344" end="2.786402238306752" text="شیر"/>
+	</timings>
+</xml>

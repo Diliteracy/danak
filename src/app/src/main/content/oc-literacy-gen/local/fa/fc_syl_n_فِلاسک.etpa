@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ف-لاسک">
+		<timing id="0" start="0" end="0.9346088779325975" text="ف"/>
+		<timing id="1" start="1.146436" end="2.1420408163265305" text="لاسک"/>
+	</timings>
+</xml>

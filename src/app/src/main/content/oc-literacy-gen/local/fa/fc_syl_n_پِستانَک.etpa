@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پس-تا-نک">
+		<timing id="0" start="0" end="0.905578231292517" text="پس"/>
+		<timing id="1" start="1.288221" end="2.0317480601677556" text="تا"/>
+		<timing id="2" start="2.227903" end="3.047621752181346" text="نک"/>
+	</timings>
+</xml>
