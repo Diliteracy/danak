@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ت-فنگ">
+		<timing id="0" start="0" end="1.0274899132369788" text="ت"/>
+		<timing id="1" start="1.386283" end="2.612254479552614" text="فنگ"/>
+	</timings>
+</xml>

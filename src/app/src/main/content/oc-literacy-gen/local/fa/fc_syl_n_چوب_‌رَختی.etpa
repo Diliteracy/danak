@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چوب-رخ-تی">
+		<timing id="0" start="0" end="0.905578231292517" text="چوب"/>
+		<timing id="1" start="1.388059" end="2.2929758446494115" text="رخ"/>
+		<timing id="2" start="2.678626" end="3.4307516452729896" text="تی"/>
+	</timings>
+</xml>
