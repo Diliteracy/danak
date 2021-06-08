@@ -5,9 +5,11 @@ import javafx.beans.property.SimpleStringProperty
 import javafx.geometry.Pos
 import javafx.scene.control.cell.TextFieldListCell
 import javafx.scene.layout.Priority
+import me.xdrop.fuzzywuzzy.FuzzySearch
 import service.io.resource.Resource
 import service.io.resource.file.FileResource
 import tornadofx.*
+import javax.swing.text.html.ListView
 
 
 class ListSelectView : View("List Select App") {
@@ -17,7 +19,16 @@ class ListSelectView : View("List Select App") {
     private val wordFilter = SimpleStringProperty()
 
     private val filteredList =
-        SortedFilteredList(wordList).apply { filterWhen(wordFilter) { prop, item -> item.contains(prop) } }
+        SortedFilteredList(wordList).apply { filterWhen(wordFilter) { prop, item -> fuzzyMatching(prop, item) } }
+
+    private fun fuzzyMatching(prop: String?, item: String): Boolean {
+        if (prop.isNullOrEmpty()) return true
+        if (item.contains(prop)) return true
+        if (FuzzySearch.ratio(prop, item) > 60) return true
+        return false
+    }
+
+
     private val selectedWords = mutableListOf<String>().asObservable()
     private val selectedLines = mutableListOf<String>().asObservable()
 
@@ -28,6 +39,8 @@ class ListSelectView : View("List Select App") {
         wordList.addAll(resource.getResourceLinesAslist("src/main/resources/words.txt"))
     }
 
+    private var selectedWordsList: javafx.scene.control.ListView<String>? = null
+    private var selectedLinesList: javafx.scene.control.ListView<String>? = null
     override val root = vbox {
         paddingAll = 10.0
         vgrow = Priority.ALWAYS
@@ -42,6 +55,7 @@ class ListSelectView : View("List Select App") {
                 bindSelected(selectedReading)
                 hgrow = Priority.ALWAYS
                 vgrow = Priority.ALWAYS
+                selectedWordsList = this
             }
             maxWidth = Double.POSITIVE_INFINITY
             spacing = 9.0
@@ -53,6 +67,7 @@ class ListSelectView : View("List Select App") {
             cellFactory = TextFieldListCell.forListView()
             hgrow = Priority.ALWAYS
             vgrow = Priority.ALWAYS
+            selectedLinesList = this
         }
         hbox {
             hgrow = Priority.ALWAYS
@@ -71,8 +86,10 @@ class ListSelectView : View("List Select App") {
                 }
             }
             button("Delete Line") {
+                action { selectedLinesList?.selectedItem?.let { selectedLines.remove(it) } }
             }
             button("Delete Word") {
+                action { selectedWordsList?.selectedItem?.let { selectedWords.remove(it) } }
             }
             alignment = Pos.CENTER_LEFT
             spacing = 4.0
