@@ -4,77 +4,14 @@ import javafx.beans.property.SimpleObjectProperty
 import javafx.beans.property.SimpleStringProperty
 import javafx.geometry.Pos
 import javafx.scene.layout.Priority
+import service.io.resource.Resource
+import service.io.resource.file.FileResource
 import tornadofx.*
 
 
 class ListSelectView : View("List Select App") {
 
-    private var wordList = listOf(
-        "gIpdF",
-        "8dvr5j",
-        "9pO9V",
-        "m2xRbN",
-        "hqvKkBG",
-        "naijlW",
-        "Hjx",
-        "RsxCn",
-        "vzkG",
-        "5tuY",
-        "S8Y",
-        "DY06Cf",
-        "wEspt3c",
-        "O86G4C",
-        "57C",
-        "P60tHv0",
-        "FYe",
-        "yEBR4",
-        "lemgf",
-        "cD49w",
-        "x4Blb4s",
-        "gIpdF",
-        "8dvr5j",
-        "9pO9V",
-        "m2xRbN",
-        "hqvKkBG",
-        "naijlW",
-        "Hjx",
-        "RsxCn",
-        "vzkG",
-        "5tuY",
-        "S8Y",
-        "DY06Cf",
-        "wEspt3c",
-        "O86G4C",
-        "57C",
-        "P60tHv0",
-        "FYe",
-        "yEBR4",
-        "lemgf",
-        "cD49w",
-        "x4Blb4s",
-        "gIpdF",
-        "8dvr5j",
-        "9pO9V",
-        "m2xRbN",
-        "hqvKkBG",
-        "naijlW",
-        "Hjx",
-        "RsxCn",
-        "vzkG",
-        "5tuY",
-        "S8Y",
-        "DY06Cf",
-        "wEspt3c",
-        "O86G4C",
-        "57C",
-        "P60tHv0",
-        "FYe",
-        "yEBR4",
-        "lemgf",
-        "cD49w",
-        "x4Blb4s",
-        "SQZWwucj"
-    ).asObservable()
+    private val wordList = mutableListOf<String>().asObservable()
 
     private val wordFilter = SimpleStringProperty()
 
@@ -84,7 +21,11 @@ class ListSelectView : View("List Select App") {
     private val selectedLines = mutableListOf<String>().asObservable()
 
     private val selectedReading = SimpleObjectProperty<String>()
+    private val resource: Resource = FileResource()
 
+    init {
+        wordList.addAll(resource.getResourceLinesAslist("src/main/resources/words.txt"))
+    }
 
     override val root = vbox {
         paddingAll = 10.0
@@ -93,17 +34,11 @@ class ListSelectView : View("List Select App") {
             listview(filteredList) {
                 bindSelected(selectedReading)
                 onDoubleClick { selectedWords.addAll(selectedItem) }
-                cellFormat {
-                    text = it  // the toString() doesn't have units
-                }
                 hgrow = Priority.ALWAYS
                 vgrow = Priority.ALWAYS
             }
             listview(selectedWords) {
                 bindSelected(selectedReading)
-                cellFormat {
-                    text = it  // the toString() doesn't have units
-                }
                 hgrow = Priority.ALWAYS
                 vgrow = Priority.ALWAYS
             }
@@ -132,10 +67,6 @@ class ListSelectView : View("List Select App") {
                 hgrow = Priority.ALWAYS
             }
             button("Export") {
-//
-//                action {
-//                    sensorReadings.add(SensorData(newVoltage.value.toDouble(), newTime.value.toLong()))
-//                }
             }
             button("Add Line") {
                 action {
