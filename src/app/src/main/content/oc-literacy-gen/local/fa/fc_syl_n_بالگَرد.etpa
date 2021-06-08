@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بال-گرد">
+		<timing id="0" start="0.073671" end="1.1435875477196866" text="بال"/>
+		<timing id="1" start="1.393058" end="2.4148796300646915" text="گرد"/>
+	</timings>
+</xml>
