@@ -133,7 +133,7 @@ public class PersianEngineWrapper {
         return res.toString();
     }
 
-    private String reshape(String allText) {
+    public String reshape(String allText) {
         StringBuilder result = new StringBuilder();
         String[] sentences = allText.split("\n");
         for (int i = 0; i < sentences.length; i++) {
