@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آم-پول">
+		<timing id="0" start="0" end="1.0971506897152645" text="آم"/>
+		<timing id="1" start="1.369035" end="2.3045862782400284" text="پول"/>
+	</timings>
+</xml>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دا-نش-گاه">
+		<timing id="0" start="0" end="0.9578291367586927" text="دا"/>
+		<timing id="1" start="1.230408" end="2.1942917978370984" text="نش"/>
+		<timing id="2" start="2.44508" end="3.320458457624729" text="گاه"/>
+	</timings>
+</xml>

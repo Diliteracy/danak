@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پیش-بند">
+		<timing id="0" start="0" end="0.9868544602913119" text="پیش"/>
+		<timing id="1" start="1.221108" end="2.1304362381541213" text="بند"/>
+	</timings>
+</xml>
