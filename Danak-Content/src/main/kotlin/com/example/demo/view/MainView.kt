@@ -9,7 +9,6 @@ import me.xdrop.fuzzywuzzy.FuzzySearch
 import service.io.resource.Resource
 import service.io.resource.file.FileResource
 import tornadofx.*
-import javax.swing.text.html.ListView
 
 
 class ListSelectView : View("List Select App") {
@@ -36,7 +35,7 @@ class ListSelectView : View("List Select App") {
     private val resource: Resource = FileResource()
 
     init {
-        wordList.addAll(resource.getResourceLinesAslist("src/main/resources/words.txt"))
+        wordList.addAll(resource.getResourceLinesAsList("src/main/resources/words.txt"))
     }
 
     private var selectedWordsList: javafx.scene.control.ListView<String>? = null
@@ -76,6 +75,7 @@ class ListSelectView : View("List Select App") {
                 hgrow = Priority.ALWAYS
             }
             button("Export") {
+                action { resource.writeList("src/main/resources/export.txt", selectedLines) }
             }
             button("Add Line") {
                 action {
