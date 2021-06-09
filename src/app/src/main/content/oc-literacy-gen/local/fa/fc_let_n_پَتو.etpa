@@ -2,8 +2,8 @@
   <creator name="program">KCIS-fc-let-creator</creator>
   <timings text="پ - اَ - ت - او">
     <timing id="0" start="0" end="2.0808958333333334" text="پ"/>
-    <timing id="1" start="3.0808958333333334" end="4.4461458333333335" text="اَ"/>
-    <timing id="2" start="5.4461458333333335" end="6.507041666666667" text="ت"/>
-    <timing id="3" start="7.507041666666667" end="8.786958333333333" text="او"/>
+    <timing id="1" start="3.0808958333333334" end="4.189791666666666" text="اَ"/>
+    <timing id="2" start="5.189791666666666" end="6.2506875" text="ت"/>
+    <timing id="3" start="7.2506875" end="8.530604166666667" text="او"/>
   </timings>
 </xml>
