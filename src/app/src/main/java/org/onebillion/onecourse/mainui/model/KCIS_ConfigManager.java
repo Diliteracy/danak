@@ -252,7 +252,7 @@ public class KCIS_ConfigManager {
                         "255,1,1"
                 )))
                 .setStarBorderColor("220,220,220")
-                .setDefaultStarColor("255,0,0")
+                .setDefaultStarColor("255,255,0")
                 .build();
     }
 
