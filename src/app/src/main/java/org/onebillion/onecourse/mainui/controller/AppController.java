@@ -646,6 +646,7 @@ public class AppController {
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
+        currentUnit = null;
         startUnit(libraryUnits.get(level - 1).get(iconIndex), false);
     }
 
@@ -825,7 +826,7 @@ public class AppController {
                             Toast.LENGTH_SHORT).show();
                 }
                 break;
-            case "user":
+            case "karbar":
                 if (!(currentSection instanceof IDisallowHourMenu))
                     UserMenu.getInstance().open();
                 break;
@@ -837,7 +838,20 @@ public class AppController {
     public void unitCompleted(OBSectionController sectionController) {
         buttonFlags = sectionController.buttonFlags();
 
-        int starColor = starColors.get(currentUnits.indexOf(currentUnit));
+        int starColor;
+        if (!currentUnits.contains(currentUnit)) {
+            starColor = OBUtils.colorFromRGBString(
+                    KCIS_ConfigManager.getInstance().getDefaultStarColor());
+            try {
+                sectionController.displayAward2(starColor);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            if(!sectionController._aborting)
+                sectionController.exitEvent();
+            return;
+        }
+        starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
         try {
             sectionController.displayAward2(starColor);
