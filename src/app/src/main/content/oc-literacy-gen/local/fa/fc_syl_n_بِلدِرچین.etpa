@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بل-در-چین">
+		<timing id="0" start="0.027435" end="0.9462131519274376" text="بل"/>
+		<timing id="1" start="0.996822" end="1.8692063492063493" text="در"/>
+		<timing id="2" start="2.064849" end="2.902497180515324" text="چین"/>
+	</timings>
+</xml>

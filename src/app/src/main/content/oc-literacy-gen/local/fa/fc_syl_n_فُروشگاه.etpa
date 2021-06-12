@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ف-روش-گاه">
+		<timing id="0" start="0" end="0.8881683602804068" text="ف"/>
+		<timing id="1" start="1.033937" end="2.0723880245094364" text="روش"/>
+		<timing id="2" start="2.251851" end="2.9895691609977324" text="گاه"/>
+	</timings>
+</xml>

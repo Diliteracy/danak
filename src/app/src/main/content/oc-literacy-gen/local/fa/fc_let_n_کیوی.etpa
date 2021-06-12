@@ -1,0 +1,9 @@
+<xml>
+  <creator name="program">KCIS-fc-let-creator</creator>
+  <timings text="ک - ای - و - ای">
+    <timing id="0" start="0" end="2.0688958333333334" text="ک"/>
+    <timing id="1" start="3.0688958333333334" end="4.141791666666666" text="ای"/>
+    <timing id="2" start="5.141791666666666" end="6.2386875" text="و"/>
+    <timing id="3" start="7.2386875" end="8.311583333333333" text="ای"/>
+  </timings>
+</xml>

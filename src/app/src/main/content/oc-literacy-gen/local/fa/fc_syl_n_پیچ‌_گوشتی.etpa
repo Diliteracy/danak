@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پیچ-گوش-تی">
+		<timing id="0" start="0" end="0.8765532879818594" text="پیچ"/>
+		<timing id="1" start="1.506364" end="2.4845414590768518" text="گوش"/>
+		<timing id="2" start="2.953711" end="3.819687406523647" text="تی"/>
+	</timings>
+</xml>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جیر-جی-رک">
+		<timing id="0" start="0" end="0.8881632653061224" text="جیر"/>
+		<timing id="1" start="1.096778" end="2.1188208616780044" text="جی"/>
+		<timing id="2" start="2.215145" end="2.90830190523723" text="رک"/>
+	</timings>
+</xml>
