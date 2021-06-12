@@ -6,7 +6,7 @@ Saeid Farahi
 param (
     [Parameter(HelpMessage = "Last portion of applicationId (see build.gradle)")]
     [string]
-    $variant = "instructor_dev_fa",
+    $variant = "child_dev_fa",
 
     [Parameter(HelpMessage = "Remove database")]
     [switch]
@@ -95,8 +95,13 @@ function RunPathDScaler {
 
 # This will remove all assets from device
 function RemoveAllAssets {
-    Write-Host -ForegroundColor Red "removing all assets from device..."
-    adb shell rm -rf /sdcard/onebillion/assets
+    Write-Host -ForegroundColor Red "removing all assets from temp directory..."
+    adb shell rm -rf /data/local/tmp/assets
+}
+
+function RemoveAllAssetsFromInternalStorage {
+    Write-Host -ForegroundColor Red "removing all assets from internal storage..."
+    adb shell run-as org.kcis.savadd.$variant rm -r files/assets
 }
 
 function BooleanToConsoleColor {
@@ -124,8 +129,13 @@ UpdateAssets -paths $folders
 # Push all assets
 if ($full -eq $true) {
     RemoveAllAssets
-    Write-Host -ForegroundColor Green "pushing all assets to device..."
-    adb push -p ../src/app/src/main/content/. /sdcard/onebillion/assets
+    RemoveAllAssetsFromInternalStorage
+    Write-Host -ForegroundColor Green "pushing all assets to temp directory..."
+    adb push -p ../src/app/src/main/content/. /data/local/tmp/assets
+    Write-Host -ForegroundColor Green "copying all assets from temp directory to internal storage..."
+    adb shell run-as org.kcis.savadd.$variant mkdir -p files
+    adb shell run-as org.kcis.savadd.$variant cp -r /data/local/tmp/assets files/assets
+    RemoveAllAssets
 }
 elseif ($null -ne $special -and $special.Length -gt 0) {
     if ($special.Contains("units")) {

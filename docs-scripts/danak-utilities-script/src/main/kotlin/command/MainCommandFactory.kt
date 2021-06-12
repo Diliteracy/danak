@@ -1,12 +1,44 @@
 package command
 
-import interactor.MainConsoleInteractor
+import java.util.*
+import kotlin.system.exitProcess
 
 class MainCommandFactory : GenericCommandFactory() {
-    /* Factory pattern */
-    fun initialize(interactor: MainConsoleInteractor): MainCommandFactory =
+    fun initialize(): MainCommandFactory =
         MainCommandFactory().apply {
-            addCommand(0) { interactor.doSomething() }
+            addCommand(0) { exitProcess(0) }
+            addCommand(1) { wordCommands() }
+            addCommand(2) { assetCommands() }
+
         }
+
+    private fun wordCommands() {
+        val command = WordCommandFactory().initialize()
+        command.listCommands(
+            "Word Menu",
+            listOf(
+                "UnitsXmlLineMaker",
+                "UnitsXmlMaker",
+                "WordChecker",
+                "WordReplacer"
+            ), false
+        )
+        command.executeCommand(Scanner(System.`in`).nextInt())
+    }
+
+
+    private fun assetCommands() {
+        val command = AssetCommandFactory().initialize()
+        command.listCommands(
+            "Assets Menu",
+            listOf(
+                "Push All Assets",
+                "Setup Database",
+                "Push All Assets + Setup Database",
+                "Push A Directory"
+            ), false
+        )
+        command.executeCommand(Scanner(System.`in`).nextInt())
+    }
 
 }

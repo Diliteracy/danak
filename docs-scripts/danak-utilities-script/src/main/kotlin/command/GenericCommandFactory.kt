@@ -1,14 +1,17 @@
 package command
 
-import java.util.HashMap
+import utils.ConsoleColors
+import utils.colorPrint
+import java.util.*
 
 
 abstract class GenericCommandFactory {
     private val commands: HashMap<Int, Command> = HashMap<Int, Command>()
-    fun listCommands(title: String?, menu: List<String>) {
-        println("***$title***")
+    fun listCommands(title: String?, menu: List<String>, isMain: Boolean) {
+        colorPrint("\uD83D\uDCDC $title", ConsoleColors.YELLOW)
+        if (!isMain) colorPrint("0 => Back", ConsoleColors.BLUE_BOLD)
         menu.withIndex().forEach { (index, x) ->
-            println("$index - $x")
+            colorPrint("${isMain.let { if (it) index else index + 1 }} => $x", ConsoleColors.BLUE_BOLD)
         }
         print("Enter number: ")
     }

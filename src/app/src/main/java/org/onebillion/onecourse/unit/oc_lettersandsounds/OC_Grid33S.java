@@ -116,11 +116,21 @@ public class OC_Grid33S extends OC_Wordcontroller
         currReadingWord = (OBWord) wordDict.get(wordid);
         currWord = currReadingWord.text;
         setUpImage(currReadingWord.imageName);
-        firstSound = currReadingWord.phonemesPersian().get(0).text;
+        //shaheen: we get first sound from input parameters now
+        //firstSound = currReadingWord.phonemes().get(0).text;
+        firstSound = findFirstSoundFromSounds(currReadingWord);
         for(OBLabel l : labels)
             l.setProperty("correct",(l.propertyValue("sound").equals(firstSound)));
         objectDict.get("im").hide();
         targets = (List<OBControl>)(Object)squares;
+    }
+
+    //shaheen: we get first sound from input parameters now
+    private String findFirstSoundFromSounds(OBWord word) {
+        for (String sound : sounds) {
+            if (word.text.startsWith(sound))return sound;
+        }
+        return currReadingWord.phonemes.get(0).text;
     }
 
 

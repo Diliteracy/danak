@@ -45,6 +45,10 @@ public interface UnitListDAO {
             "ON UnitEntity.id = UnitListEntity.unitId " +
             "WHERE listId = :listId AND step >= :startStep AND step < :startStep + :unitCount")
     List<UnitEntity> getStudyUnits(long listId, int startStep, int unitCount);
+
+
+    @Query("SELECT * FROM UnitListEntity WHERE listId = :listId")
+    List<UnitListEntity> getUnitsByListId(long listId);
 //    @Insert
 //    @Insert
 //    void createUnitList();
