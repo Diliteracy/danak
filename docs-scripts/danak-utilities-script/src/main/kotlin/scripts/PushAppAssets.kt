@@ -66,7 +66,7 @@ class PushAppAssets {
                 if (directory.isNullOrBlank()) {
                     exitProcess(0)
                 }
-                directory = directory.removePrefix("$contentDirectory/")
+                directory = directory.substringAfter("src/app/src/main/content/")
 
                 removeAssetsFromInternalStorage(directory)
                 removeAssetsFromTempDirectory(directory)
