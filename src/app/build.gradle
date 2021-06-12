@@ -15,8 +15,8 @@ android {
         applicationId 'org.kcis.savadd'
         minSdkVersion 22
         targetSdkVersion 30
-        versionCode 54
-        versionName "0.54"
+        versionCode 55
+        versionName "0.55"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
@@ -104,7 +104,7 @@ android {
             applicationId 'org.kcis.savadd.child_dev_fa'
             resValue "string", "app_name", "کودک-dev"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
-            buildConfigField 'String', 'ASSETS_TYPE', '"none"'
+            buildConfigField 'String', 'ASSETS_TYPE', '"dev"'
             buildConfigField 'String', 'ASSETS_SERVER', '""'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
@@ -172,6 +172,8 @@ dependencies {
     implementation files('libs/commons-io-2.5.jar')
     implementation files('libs/commons-net-3.6.jar')
 
+    implementation "androidx.constraintlayout:constraintlayout:2.0.4"
+    implementation 'androidx.recyclerview:recyclerview:1.2.0'
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation 'com.parse:parse-android:1.15.8'
     implementation 'com.google.code.gson:gson:2.8.6'

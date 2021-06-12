@@ -5,7 +5,7 @@ plugins {
     application
 }
 
-group = "me.shaheen"
+group = "me.danak"
 version = "1.0-SNAPSHOT"
 
 repositories {
@@ -13,6 +13,8 @@ repositories {
 }
 
 dependencies {
+    implementation("org.apache.commons:commons-csv:1.8")
+
     testImplementation(kotlin("test-junit5"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.6.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.6.0")
@@ -22,8 +24,8 @@ tasks.test {
     useJUnitPlatform()
 }
 
-tasks.withType<KotlinCompile>() {
-    kotlinOptions.jvmTarget = "13"
+tasks.withType<KotlinCompile> {
+    kotlinOptions.jvmTarget = "1.8"
 }
 
 application {

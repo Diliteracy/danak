@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.database.Cursor;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.media.AudioManager;
@@ -33,10 +32,6 @@ import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
-import org.onebillion.onecourse.core.database.entity.UnitListEntity;
-import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
-import org.onebillion.onecourse.core.database.entity.UserEntity;
-import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
@@ -56,15 +51,10 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.locks.ReentrantLock;
-
-import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.core.Single;
-import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static android.R.attr.targetSdkVersion;
 
@@ -109,8 +99,6 @@ public class MainActivity extends AppCompatActivity {
     public static Typeface standardTypeFace;
 
     private static final String[] PERMISSION_ALL = {
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.ACCESS_WIFI_STATE,
             Manifest.permission.CHANGE_WIFI_STATE,
             Manifest.permission.RECORD_AUDIO,
@@ -275,48 +263,7 @@ public class MainActivity extends AppCompatActivity {
                         File assetPath = getFilesDir();
                         assetPath = new File(assetPath, "assets");
                         UnitManager manager = new UnitManager(database, assetPath);
-                        manager.loadUnits();
-
-                        doOnIOThread(() -> {
-                            DBSQL db = null;
-                            int lastVersionUnitStep = -1;
-                            String key = "";
-                            try {
-                                db = new DBSQL(false);
-                                db.beginTransaction();
-                                Cursor cursor1 = db.select("SELECT MAX(unitid) FROM unitinstances");
-                                if (cursor1.moveToFirst())
-                                    lastVersionUnitStep = cursor1.getInt(0);
-                                Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
-                                if (cursor2.moveToFirst())
-                                    key = cursor2.getString(0);
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            } finally {
-                                if(db != null)
-                                    db.commitTransaction();
-                            }
-
-                            if (lastVersionUnitStep != -1 && !key.equals("")) {
-                                String listName = key.startsWith("1.1.1") ? "danak1.xml" : "danak2.xml";
-                                long listId = database.listDAO().getListIdByName(listName);
-                                UnitListEntity unitListEntity = database.unitListDAO()
-                                        .getUnitList(listId, lastVersionUnitStep);
-                                long currentUserId = new PreferencesManager(this)
-                                        .getUnitExtraDataManager().getCurrentUser();
-                                if (currentUserId == -1) {
-                                    // TODO: user menu?
-                                    currentUserId = doOnIOThread(() -> database.userDAO()
-                                            .createUser(new UserEntity("danak", "user")));
-                                    new PreferencesManager(this).getUnitExtraDataManager()
-                                            .setCurrentUser(currentUserId);
-                                }
-                                database.userActivityDAO().setUserActivity(
-                                        new UserActivityEntity(currentUserId,
-                                                unitListEntity.getId(),
-                                                System.currentTimeMillis(), false));
-                            }
-                        });
+                        manager.loadOrUpdateUnits();
                     }
                     OBUtils.runOnMainThread(this::setToLTRAndRestart);
                     loadMainViewController();
@@ -516,14 +463,6 @@ public class MainActivity extends AppCompatActivity {
             finish();
             startActivity(i);
         });
-    }
-
-    private <T> T doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
-    }
-
-    private void doOnIOThread(Runnable runnable) {
-        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).blockingSubscribe();
     }
 }
 
