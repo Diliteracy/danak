@@ -75,3 +75,8 @@ fastlane/readme.md
 /docs-scripts/kotlin-word-utilities/.idea/
 /docs-scripts/kotlin-word-utilities/lib/
 /.idea/
+
+.vscode/
+
+# python
+/docs-scripts/kcis-fc-let-creator/venv/

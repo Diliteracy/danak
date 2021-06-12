@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پ-لی-کان">
+		<timing id="0" start="0" end="0.8823582766439909" text="پ"/>
+		<timing id="1" start="1.116479" end="2.124625850340136" text="لی"/>
+		<timing id="2" start="2.225323" end="3.0302066413076854" text="کان"/>
+	</timings>
+</xml>
