@@ -504,12 +504,14 @@ public class OBMainViewController extends OBViewController {
 
     public void cleanUpAll() {
         List<OBSectionController> controllers = MainViewController().viewControllers;
-        for (int i = controllers.size() - 1; i >= 1; i--) {
+        for (int i = controllers.size() - 1; i >= 0; i--) {
             OBSectionController sectionController = controllers.get(i);
             if (!sectionController._aborting) {
                 sectionController.cleanUp();
             }
         }
+        showButtons(0);
+        showHideButtons(0);
         viewControllers.clear();
     }
 
