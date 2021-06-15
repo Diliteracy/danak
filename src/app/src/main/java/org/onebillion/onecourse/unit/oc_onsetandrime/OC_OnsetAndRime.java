@@ -45,8 +45,8 @@ public class OC_OnsetAndRime extends OC_Onset
         movePointerToPoint(destpt, -35, -1, true);
         waitForSecs(0.4f);
         OBLabel dragLabel = bottomLabels.get(0);
-        destpt.x = (completeLabel.left() + (dragLabel.width() / 2));
-        destpt.y = (completeLabel.position().y);
+        destpt.x = (completeLabel.left() + (dragLabel.width() / 2) + 50);
+        destpt.y = (completeLabel.position().y );
         //moveObjects(Arrays.asList(dragLabel,thePointer),destpt,-1,OBAnim.ANIM_EASE_IN_EASE_OUT,null);
 
         List anims = AnimsForMoveToPoint(Arrays.asList(dragLabel, thePointer), destpt);
