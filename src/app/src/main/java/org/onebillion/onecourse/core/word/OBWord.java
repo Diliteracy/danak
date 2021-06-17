@@ -102,6 +102,40 @@ public class OBWord extends OBSyllable
         return syllables;
     }
 
+    public List<OBSyllable> syllablesPersian()
+    {
+        if (!syllablesChecked)
+        {
+            String partSylWordAudio = new String(soundid).replace("fc_", "fc_syl_");
+            String fullpath = locationInSameDirectory(soundid, partSylWordAudio);
+            if (fullpath != null)
+            {
+                fullpath = String.format("%s%s.%s", fullpath, partSylWordAudio, "etpa");
+                List<List<Double>> sylTiming = OBUtils.ComponentTimingsForWord(fullpath);
+                //
+                if (sylTiming.size() > 0)
+                {
+                    List timingSyllables = new ArrayList();
+                    String reShapedText = new PersianEngineWrapper().reshape(text, false);
+                    int textIndex = 0;
+                    int index = 0;
+                    for (OBSyllable syllable : syllables)
+                    {
+                        OBSyllable sylCopy = syllable.copy();
+                        sylCopy.timings = (List<Object>) (Object) sylTiming.get(index);
+                        sylCopy.soundid = partSylWordAudio;
+                        sylCopy.text = reShapedText.substring(textIndex, textIndex + sylCopy.text.length());
+                        textIndex += sylCopy.text.length();
+                        timingSyllables.add(sylCopy);
+                        index++;
+                    }
+                    syllables = timingSyllables;
+                }
+                syllablesChecked = true;
+            }
+        }
+        return syllables;
+    }
 
     public List<OBPhoneme> phonemes()
     {
@@ -151,9 +185,15 @@ public class OBWord extends OBSyllable
     {
         if (!phonemesChecked)
         {
-            if (phonemes.size() == 0)
-                for (OBSyllable syllable : syllables())
-                    phonemes.addAll(reshapePhonemes(syllable.phonemes, syllable.text));
+            if (phonemes.size() == 0) {
+                OBSyllable mergedSyllable = new OBSyllable();
+                mergedSyllable.text = "";
+                for(OBSyllable syllable : syllables()) {
+                    mergedSyllable.text += syllable.text;
+                    mergedSyllable.phonemes.addAll(syllable.phonemes);
+                }
+                phonemes.addAll(reshapePhonemes(mergedSyllable.phonemes, mergedSyllable.text));
+            }
             String partPhoWordAudio = soundid.replace("fc_", "fc_let_");
             String fullpath = locationInSameDirectory(soundid, partPhoWordAudio);
             if (fullpath != null)
