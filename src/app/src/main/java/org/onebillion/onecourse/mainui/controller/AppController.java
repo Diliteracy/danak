@@ -124,6 +124,9 @@ public class AppController {
      * این متد اولین منو رو اجرا میکند
      */
     public void initialize() {
+        if (initialized.get())
+            return;
+
         // now we are initialized
         initialized.set(true);
 
@@ -783,6 +786,7 @@ public class AppController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (lastActiveUserId != currentUserId) {
             cleanUpAllSections();
+            initialized.set(false);
             initialize();
         }
     }
