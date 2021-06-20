@@ -450,7 +450,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
         playSfxAudio("wordon",true);
         waitForSecs(0.4f);
         highlightAndSpeakWord();
-        waitForSecs(0.7f);
+        waitForSecs(1f);
         //Shaheen: we need to hide main label and show each letter instead
         mainLabel.hide();
         for(OBLabel item: tempLabels){
@@ -476,7 +476,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
         joinComponents(wordLabels,leftOffsets,mainLabel);
         waitForSecs(0.6f);
         highlightAndSpeakWord();
-        waitForSecs(0.8f);
+        waitForSecs(1f);
     }
 
 
