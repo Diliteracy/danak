@@ -66,7 +66,7 @@ public class OC_Onset extends OC_Reading {
         loadEvent("mastera");
         showDemo = OBUtils.coalesce(parameters.get("demo"), "false").equals("true");
         showPic = OBUtils.coalesce(parameters.get("showpic"), "true").equals("true");
-        rime = parameters.get("rime");
+        rime = new PersianEngineWrapper().reshapeRime(parameters.get("rime"),true);
         wordIDs = Arrays.asList(parameters.get("words").split(","));
         fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "56"));
         letterSpacing = 0;
