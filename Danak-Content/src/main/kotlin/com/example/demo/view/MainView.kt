@@ -6,9 +6,12 @@ import javafx.geometry.Pos
 import javafx.scene.control.cell.TextFieldListCell
 import javafx.scene.layout.Priority
 import me.xdrop.fuzzywuzzy.FuzzySearch
+import service.io.FileDialog
 import service.io.resource.Resource
 import service.io.resource.file.FileResource
 import tornadofx.*
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.system.exitProcess
 
 
 class ListSelectView : View("List Select App") {
@@ -18,7 +21,7 @@ class ListSelectView : View("List Select App") {
     private val wordFilter = SimpleStringProperty()
 
     private val filteredList =
-        SortedFilteredList(wordList).apply { filterWhen(wordFilter) { prop, item -> fuzzyMatching(prop, item) } }
+            SortedFilteredList(wordList).apply { filterWhen(wordFilter) { prop, item -> fuzzyMatching(prop, item) } }
 
     private fun fuzzyMatching(prop: String?, item: String): Boolean {
         if (prop.isNullOrEmpty()) return true
@@ -34,15 +37,51 @@ class ListSelectView : View("List Select App") {
     private val selectedReading = SimpleObjectProperty<String>()
     private val resource: Resource = FileResource()
 
-    init {
-        wordList.addAll(resource.getResourceLinesAsList("src/main/resources/words.txt"))
-    }
 
     private var selectedWordsList: javafx.scene.control.ListView<String>? = null
     private var selectedLinesList: javafx.scene.control.ListView<String>? = null
     override val root = vbox {
         paddingAll = 10.0
         vgrow = Priority.ALWAYS
+
+        menubar {
+            menu("File") {
+                item("Export") {
+                    action {
+                        val path = FileDialog().save("Please select directory", isDir = false,
+                                FileNameExtensionFilter("All FILES", "allfile"))
+                        resource.writeList(path.toString(), selectedLines)
+                    }
+                }
+                item("Import") {
+                    action {
+                        val path = FileDialog().open("Please select a file", isDir = false,
+                                null)
+                        wordList.clear()
+                        val tempList = mutableListOf<String>().asObservable()
+                        tempList.addAll(resource.getResourceLinesAsList(path.toString()))
+
+                        for (item in tempList) {
+                            val s = ","
+                            val w = item.trim()
+                            val text = w.split(s)
+                            var myWord = text[3]
+
+                            myWord = myWord.replace("‌", "_")
+                            myWord = myWord.replace(" ", "_")
+
+                            wordList.add(myWord.trim())
+
+                        }
+                    }
+                }
+                item("Exit") {
+                    action {
+                        exitProcess(0)
+                    }
+                }
+            }
+        }
         hbox {
             listview(filteredList) {
                 bindSelected(selectedReading)
@@ -72,10 +111,7 @@ class ListSelectView : View("List Select App") {
             hgrow = Priority.ALWAYS
             label("Search word")
             textfield(wordFilter) {
-                hgrow = Priority.ALWAYS
-            }
-            button("Export") {
-                action { resource.writeList("src/main/resources/export.txt", selectedLines) }
+                hgrow = Priority.NEVER
             }
             button("Add Line") {
                 action {
@@ -92,7 +128,7 @@ class ListSelectView : View("List Select App") {
                 action { selectedWordsList?.selectedItem?.let { selectedWords.remove(it) } }
             }
             alignment = Pos.CENTER_LEFT
-            spacing = 4.0
+            spacing = 9.0
         }
     }
 }

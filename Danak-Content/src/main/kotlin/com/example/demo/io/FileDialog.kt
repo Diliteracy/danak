@@ -23,4 +23,21 @@ class FileDialog {
             }
         }
     }
+    fun save(title: String, isDir: Boolean, filter: FileNameExtensionFilter?): String? {
+        with(JFileChooser()) {
+            currentDirectory = File(".")
+            dialogTitle = title
+            fileSelectionMode = when (isDir) {
+                true -> JFileChooser.DIRECTORIES_ONLY
+                false -> JFileChooser.FILES_ONLY
+            }
+            fileFilter = filter
+            isAcceptAllFileFilterUsed = false
+            return when (JFileChooser.APPROVE_OPTION) {
+                showSaveDialog(null) -> selectedFile.toString()
+                else -> null
+            }
+        }
+    }
+
 }
