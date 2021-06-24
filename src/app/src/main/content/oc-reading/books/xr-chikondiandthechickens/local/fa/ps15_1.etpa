@@ -1,36 +1,36 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.2190476190476192" text="New"/>
-		<timing id="1" start="2.833896" end="4.028662131519274" text="New"/>
-		<timing id="2" start="5.561179" end="7.035646258503402" text="New"/>
-		<timing id="3" start="8.161814" end="9.804625850340136" text="New"/>
-		<timing id="4" start="11.697052" end="12.469115646258503" text="New"/>
-		<timing id="5" start="13.676553" end="15.580589569160997" text="New"/>
-		<timing id="6" start="17.978049" end="19.458321995464853" text="New"/>
-		<timing id="7" start="20.909569" end="22.842630385487528" text="New"/>
-		<timing id="8" start="25.692879" end="27.19637188208617" text="New"/>
-		<timing id="9" start="29.471927" end="30.511020408163265" text="New"/>
-		<timing id="10" start="31.695238" end="32.61823129251701" text="New"/>
-		<timing id="11" start="33.506394" end="34.9924716553288" text="New"/>
-		<timing id="12" start="36.263764" end="37.92979591836735" text="New"/>
-		<timing id="13" start="39.990566" end="41.308299319727894" text="New"/>
-		<timing id="14" start="42.225487" end="44.007619047619045" text="New"/>
-		<timing id="15" start="45.783945" end="47.438367346938776" text="New"/>
-		<timing id="16" start="48.663219" end="50.02739229024943" text="New"/>
-		<timing id="17" start="51.17678" end="52.569977324263036" text="New"/>
-		<timing id="18" start="54.671383" end="56.151655328798185" text="New"/>
-		<timing id="19" start="58.078911" end="59.054149659863945" text="New"/>
-		<timing id="20" start="60.064217" end="61.14394557823129" text="New"/>
-		<timing id="21" start="61.410975" end="63.36145124716553" text="New"/>
-		<timing id="22" start="65.068117" end="66.18848072562358" text="New"/>
-		<timing id="23" start="66.618049" end="68.78911564625851" text="New"/>
-		<timing id="24" start="69.166439" end="70.99501133786848" text="New"/>
-		<timing id="25" start="72.806167" end="73.94975056689343" text="New"/>
-		<timing id="26" start="75.041088" end="76.11501133786848" text="New"/>
-		<timing id="27" start="77.810068" end="79.42965986394557" text="New"/>
-		<timing id="28" start="81.58331" end="83.06938775510204" text="New"/>
-		<timing id="29" start="84.526439" end="85.94285714285714" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="پس از آن، شیرین به مرغ‌ها شب بخیر می‌گوید و به آن‌ها می‌گوید: »شما مرغ‌های خیلی خوبی هستید. شما همه را خنداندید. این بهترین عروسی‌ای بود که تابه‌حال دیده بودم.«">
+		<timing id="0" start="0" end="1.2190476190476192" text="پس" />
+		<timing id="1" start="2.833896" end="4.028662131519274" text="از" />
+		<timing id="2" start="5.561179" end="7.035646258503402" text="آن،" />
+		<timing id="3" start="8.161814" end="9.804625850340136" text="شیرین" />
+		<timing id="4" start="11.697052" end="12.469115646258503" text="به" />
+		<timing id="5" start="13.676553" end="15.580589569160997" text="مرغ‌ها" />
+		<timing id="6" start="17.978049" end="19.458321995464853" text="شب" />
+		<timing id="7" start="20.909569" end="22.842630385487528" text="بخیر" />
+		<timing id="8" start="25.692879" end="27.19637188208617" text="می‌گوید" />
+		<timing id="9" start="29.471927" end="30.511020408163265" text="و" />
+		<timing id="10" start="31.695238" end="32.61823129251701" text="به" />
+		<timing id="11" start="33.506394" end="34.9924716553288" text="آن‌ها" />
+		<timing id="12" start="36.263764" end="37.92979591836735" text="می‌گوید:" />
+		<timing id="13" start="39.990566" end="41.308299319727894" text="»شما" />
+		<timing id="14" start="42.225487" end="44.007619047619045" text="مرغ‌های" />
+		<timing id="15" start="45.783945" end="47.438367346938776" text="خیلی" />
+		<timing id="16" start="48.663219" end="50.02739229024943" text="خوبی" />
+		<timing id="17" start="51.17678" end="52.569977324263036" text="هستید." />
+		<timing id="18" start="54.671383" end="56.151655328798185" text="شما" />
+		<timing id="19" start="58.078911" end="59.054149659863945" text="همه" />
+		<timing id="20" start="60.064217" end="61.14394557823129" text="را" />
+		<timing id="21" start="61.410975" end="63.36145124716553" text="خنداندید." />
+		<timing id="22" start="65.068117" end="66.18848072562358" text="این" />
+		<timing id="23" start="66.618049" end="68.78911564625851" text="بهترین" />
+		<timing id="24" start="69.166439" end="70.99501133786848" text="عروسی‌ای" />
+		<timing id="25" start="72.806167" end="73.94975056689343" text="بود" />
+		<timing id="26" start="75.041088" end="76.11501133786848" text="که" />
+		<timing id="27" start="77.810068" end="79.42965986394557" text="تابه‌حال" />
+		<timing id="28" start="81.58331" end="83.06938775510204" text="دیده" />
+		<timing id="29" start="84.526439" end="85.94285714285714" text="بودم.«" />
 	</timings>
 </xml>

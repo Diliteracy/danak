@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0.5863038548752835" end="2.2291156462585033" text="New"/>
-		<timing id="1" start="3.76721" end="5.334784580498866" text="New"/>
-		<timing id="2" start="5.706303" end="7.569705215419501" text="New"/>
-		<timing id="3" start="9.816235" end="11.99891156462585" text="New"/>
-		<timing id="4" start="13.659138" end="15.087165532879819" text="New"/>
-		<timing id="5" start="16.555827" end="17.890975056689342" text="New"/>
-		<timing id="6" start="18.883628" end="21.095328798185943" text="New"/>
-		<timing id="7" start="22.430476" end="23.858503401360544" text="New"/>
-		<timing id="8" start="24.827936" end="26.424308390022677" text="New"/>
-		<timing id="9" start="27.475011" end="29.12362811791383" text="New"/>
-		<timing id="10" start="30.029206" end="31.660408163265306" text="New"/>
-		<timing id="11" start="32.937505" end="34.68480725623583" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها به توافق می‌رسند که همه‌ی شغل‌ها در جای خود مهم هستند.">
+		<timing id="0" start="0.5863038548752835" end="2.2291156462585033" text="آن‌ها" />
+		<timing id="1" start="3.76721" end="5.334784580498866" text="به" />
+		<timing id="2" start="5.706303" end="7.569705215419501" text="توافق" />
+		<timing id="3" start="9.816235" end="11.99891156462585" text="می‌رسند" />
+		<timing id="4" start="13.659138" end="15.087165532879819" text="که" />
+		<timing id="5" start="16.555827" end="17.890975056689342" text="همه‌ی" />
+		<timing id="6" start="18.883628" end="21.095328798185943" text="شغل‌ها" />
+		<timing id="7" start="22.430476" end="23.858503401360544" text="در" />
+		<timing id="8" start="24.827936" end="26.424308390022677" text="جای" />
+		<timing id="9" start="27.475011" end="29.12362811791383" text="خود" />
+		<timing id="10" start="30.029206" end="31.660408163265306" text="مهم" />
+		<timing id="11" start="32.937505" end="34.68480725623583" text="هستند." />
 	</timings>
 </xml>

@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.5847619047619048" text="New"/>
-		<timing id="1" start="2.977959" end="4.4524263038548755" text="New"/>
-		<timing id="2" start="5.926893" end="7.558095238095238" text="New"/>
-		<timing id="3" start="8.899047" end="9.93233560090703" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="امروز، روز عروسی است.">
+		<timing id="0" start="0" end="1.5847619047619048" text="امروز،" />
+		<timing id="1" start="2.977959" end="4.4524263038548755" text="روز" />
+		<timing id="2" start="5.926893" end="7.558095238095238" text="عروسی" />
+		<timing id="3" start="8.899047" end="9.93233560090703" text="است." />
 	</timings>
 </xml>

@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.7124716553287982" text="New"/>
-		<timing id="1" start="2.298775" end="3.5352380952380953" text="New"/>
-		<timing id="2" start="5.671473" end="7.41297052154195" text="New"/>
-		<timing id="3" start="8.690068" end="10.234195011337869" text="New"/>
-		<timing id="4" start="11.743492" end="13.334058956916099" text="New"/>
-		<timing id="5" start="14.320907" end="16.91573696145125" text="New"/>
-		<timing id="6" start="18.297324" end="19.319002267573698" text="New"/>
-		<timing id="7" start="23.754013" end="25.14140589569161" text="New"/>
-		<timing id="8" start="26.337233" end="27.89297052154195" text="New"/>
-		<timing id="9" start="29.164263" end="30.54004535147392" text="New"/>
-		<timing id="10" start="31.387573" end="32.71691609977324" text="New"/>
-		<timing id="11" start="33.639909" end="34.98086167800454" text="New"/>
-		<timing id="12" start="36.072199" end="37.755646258503404" text="New"/>
-		<timing id="13" start="38.736689" end="39.949931972789116" text="New"/>
-		<timing id="14" start="41.087709" end="42.736326530612246" text="New"/>
-		<timing id="15" start="45.075736" end="46.625668934240366" text="New"/>
-		<timing id="16" start="48.12916" end="49.90548752834467" text="New"/>
-		<timing id="17" start="51.223219" end="52.35519274376417" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین در روز عروسی خیلی هیجان‌زده است. او برای آن روز یک لباس و کفش نو پوشیده است.">
+		<timing id="0" start="0" end="1.7124716553287982" text="شیرین" />
+		<timing id="1" start="2.298775" end="3.5352380952380953" text="در" />
+		<timing id="2" start="5.671473" end="7.41297052154195" text="روز" />
+		<timing id="3" start="8.690068" end="10.234195011337869" text="عروسی" />
+		<timing id="4" start="11.743492" end="13.334058956916099" text="خیلی" />
+		<timing id="5" start="14.320907" end="16.91573696145125" text="هیجان‌زده" />
+		<timing id="6" start="18.297324" end="19.319002267573698" text="است." />
+		<timing id="7" start="23.754013" end="25.14140589569161" text="او" />
+		<timing id="8" start="26.337233" end="27.89297052154195" text="برای" />
+		<timing id="9" start="29.164263" end="30.54004535147392" text="آن" />
+		<timing id="10" start="31.387573" end="32.71691609977324" text="روز" />
+		<timing id="11" start="33.639909" end="34.98086167800454" text="یک" />
+		<timing id="12" start="36.072199" end="37.755646258503404" text="لباس" />
+		<timing id="13" start="38.736689" end="39.949931972789116" text="و" />
+		<timing id="14" start="41.087709" end="42.736326530612246" text="کفش" />
+		<timing id="15" start="45.075736" end="46.625668934240366" text="نو" />
+		<timing id="16" start="48.12916" end="49.90548752834467" text="پوشیده" />
+		<timing id="17" start="51.223219" end="52.35519274376417" text="است." />
 	</timings>
 </xml>

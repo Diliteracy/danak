@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.7240816326530612" text="New"/>
-		<timing id="1" start="2.530975" end="4.481451247165533" text="New"/>
-		<timing id="2" start="5.468299" end="7.1807709750566895" text="New"/>
-		<timing id="3" start="8.457868" end="10.054240362811791" text="New"/>
-		<timing id="4" start="11.679637" end="13.531428571428572" text="New"/>
-		<timing id="5" start="17.786485" end="19.156462585034014" text="New"/>
-		<timing id="6" start="21.060984" end="22.906485260770975" text="New"/>
-		<timing id="7" start="23.945578" end="25.40843537414966" text="New"/>
-		<timing id="8" start="26.592653" end="28.299319727891156" text="New"/>
-		<timing id="9" start="29.413877" end="31.317913832199547" text="New"/>
-		<timing id="10" start="32.86204" end="34.44680272108844" text="New"/>
-		<timing id="11" start="36.890702" end="38.905034013605444" text="New"/>
-		<timing id="12" start="39.874467" end="41.65079365079365" text="New"/>
-		<timing id="13" start="42.974331" end="44.611337868480724" text="New"/>
-		<timing id="14" start="45.90585" end="47.51963718820862" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="حالا مرغ‌ها خیلی تمیز شده‌اند. شیرین آن‌ها را روی سبزه‌ها می‌گذارد. مرغ‌ها اصلا حرکت نمی‌کنند.">
+		<timing id="0" start="0" end="1.7240816326530612" text="حالا" />
+		<timing id="1" start="2.530975" end="4.481451247165533" text="مرغ‌ها" />
+		<timing id="2" start="5.468299" end="7.1807709750566895" text="خیلی" />
+		<timing id="3" start="8.457868" end="10.054240362811791" text="تمیز" />
+		<timing id="4" start="11.679637" end="13.531428571428572" text="شده‌اند." />
+		<timing id="5" start="17.786485" end="19.156462585034014" text="شیرین" />
+		<timing id="6" start="21.060984" end="22.906485260770975" text="آن‌ها" />
+		<timing id="7" start="23.945578" end="25.40843537414966" text="را" />
+		<timing id="8" start="26.592653" end="28.299319727891156" text="روی" />
+		<timing id="9" start="29.413877" end="31.317913832199547" text="سبزه‌ها" />
+		<timing id="10" start="32.86204" end="34.44680272108844" text="می‌گذارد." />
+		<timing id="11" start="36.890702" end="38.905034013605444" text="مرغ‌ها" />
+		<timing id="12" start="39.874467" end="41.65079365079365" text="اصلا" />
+		<timing id="13" start="42.974331" end="44.611337868480724" text="حرکت" />
+		<timing id="14" start="45.90585" end="47.51963718820862" text="نمی‌کنند." />
 	</timings>
 </xml>

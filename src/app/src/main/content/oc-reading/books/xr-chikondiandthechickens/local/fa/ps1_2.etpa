@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.2190476190476192" text="New"/>
-		<timing id="1" start="2.31619" end="3.5062131519274375" text="New"/>
-		<timing id="2" start="4.597551" end="6.6525170068027215" text="New"/>
-		<timing id="3" start="8.144399" end="10.756643990929705" text="New"/>
-		<timing id="4" start="14.471836" end="15.725714285714286" text="New"/>
-		<timing id="5" start="16.770612" end="18.65142857142857" text="New"/>
-		<timing id="6" start="19.353832" end="21.693242630385488" text="New"/>
-		<timing id="7" start="22.215691" end="24.073287981859412" text="New"/>
-		<timing id="8" start="26.801632" end="28.50829931972789" text="New"/>
-		<timing id="9" start="29.454512" end="31.352743764172335" text="New"/>
-		<timing id="10" start="32.774965" end="34.748662131519275" text="New"/>
-		<timing id="11" start="36.031564" end="38.04589569160998" text="New"/>
-		<timing id="12" start="38.748299" end="39.85124716553288" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="او به مرغ‌ها می‌گوید: »من خیلی هیجان‌زده هستم. خواهرم، پردیس، فردا عروسی می‌کند.«">
+		<timing id="0" start="0" end="1.2190476190476192" text="او" />
+		<timing id="1" start="2.31619" end="3.5062131519274375" text="به" />
+		<timing id="2" start="4.597551" end="6.6525170068027215" text="مرغ‌ها" />
+		<timing id="3" start="8.144399" end="10.756643990929705" text="می‌گوید:" />
+		<timing id="4" start="14.471836" end="15.725714285714286" text="»من" />
+		<timing id="5" start="16.770612" end="18.65142857142857" text="خیلی" />
+		<timing id="6" start="19.353832" end="21.693242630385488" text="هیجان‌زده" />
+		<timing id="7" start="22.215691" end="24.073287981859412" text="هستم." />
+		<timing id="8" start="26.801632" end="28.50829931972789" text="خواهرم،" />
+		<timing id="9" start="29.454512" end="31.352743764172335" text="پردیس،" />
+		<timing id="10" start="32.774965" end="34.748662131519275" text="فردا" />
+		<timing id="11" start="36.031564" end="38.04589569160998" text="عروسی" />
+		<timing id="12" start="38.748299" end="39.85124716553288" text="می‌کند.«" />
 	</timings>
 </xml>

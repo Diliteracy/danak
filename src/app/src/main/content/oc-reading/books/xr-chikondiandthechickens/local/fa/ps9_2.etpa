@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.5383219954648526" text="New"/>
-		<timing id="1" start="2.908299" end="4.069297052154195" text="New"/>
-		<timing id="2" start="4.76009" end="6.791836734693877" text="New"/>
-		<timing id="3" start="8.219863" end="9.880090702947847" text="New"/>
-		<timing id="4" start="11.400997" end="12.846439909297052" text="New"/>
-		<timing id="5" start="15.03036" end="17.04344671201814" text="New"/>
-		<timing id="6" start="19.458321" end="21.420408163265307" text="New"/>
-		<timing id="7" start="22.98195" end="24.630566893424035" text="New"/>
-		<timing id="8" start="27.370521" end="28.62439909297052" text="New"/>
-		<timing id="9" start="29.866666" end="31.17859410430839" text="New"/>
-		<timing id="10" start="31.997097" end="33.48897959183673" text="New"/>
-		<timing id="11" start="35.601995" end="37.58730158730159" text="New"/>
-		<timing id="12" start="39.833832" end="41.11092970521542" text="New"/>
-		<timing id="13" start="42.109387" end="44.17015873015873" text="New"/>
-		<timing id="14" start="45.90585" end="47.71120181405896" text="New"/>
-		<timing id="15" start="50.834285" end="52.45968253968254" text="New"/>
-		<timing id="16" start="54.230204" end="56.1168253968254" text="New"/>
-		<timing id="17" start="60.877707" end="62.55455782312925" text="New"/>
-		<timing id="18" start="65.039092" end="66.89668934240363" text="New"/>
-		<timing id="19" start="69.201269" end="70.55383219954649" text="New"/>
-		<timing id="20" start="71.772879" end="73.27637188208617" text="New"/>
-		<timing id="21" start="75.070113" end="76.42267573696145" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین به سبزه‌ها نگاه می‌کند. مرغ‌ها آن‌جا نیستند. او با خودش می‌گوید: »تا الان مرغ‌ها بیدار شده‌اند. من نمی‌دانم آن‌ها کجا هستند؟«">
+		<timing id="0" start="0" end="1.5383219954648526" text="شیرین" />
+		<timing id="1" start="2.908299" end="4.069297052154195" text="به" />
+		<timing id="2" start="4.76009" end="6.791836734693877" text="سبزه‌ها" />
+		<timing id="3" start="8.219863" end="9.880090702947847" text="نگاه" />
+		<timing id="4" start="11.400997" end="12.846439909297052" text="می‌کند." />
+		<timing id="5" start="15.03036" end="17.04344671201814" text="مرغ‌ها" />
+		<timing id="6" start="19.458321" end="21.420408163265307" text="آن‌جا" />
+		<timing id="7" start="22.98195" end="24.630566893424035" text="نیستند." />
+		<timing id="8" start="27.370521" end="28.62439909297052" text="او" />
+		<timing id="9" start="29.866666" end="31.17859410430839" text="با" />
+		<timing id="10" start="31.997097" end="33.48897959183673" text="خودش" />
+		<timing id="11" start="35.601995" end="37.58730158730159" text="می‌گوید:" />
+		<timing id="12" start="39.833832" end="41.11092970521542" text="»تا" />
+		<timing id="13" start="42.109387" end="44.17015873015873" text="الان" />
+		<timing id="14" start="45.90585" end="47.71120181405896" text="مرغ‌ها" />
+		<timing id="15" start="50.834285" end="52.45968253968254" text="بیدار" />
+		<timing id="16" start="54.230204" end="56.1168253968254" text="شده‌اند." />
+		<timing id="17" start="60.877707" end="62.55455782312925" text="من" />
+		<timing id="18" start="65.039092" end="66.89668934240363" text="نمی‌دانم" />
+		<timing id="19" start="69.201269" end="70.55383219954649" text="آن‌ها" />
+		<timing id="20" start="71.772879" end="73.27637188208617" text="کجا" />
+		<timing id="21" start="75.070113" end="76.42267573696145" text="هستند؟«" />
 	</timings>
 </xml>

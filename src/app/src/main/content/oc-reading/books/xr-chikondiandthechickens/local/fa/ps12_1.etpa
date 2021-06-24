@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="2.1942857142857144" text="New"/>
-		<timing id="1" start="2.995374" end="4.765895691609978" text="New"/>
-		<timing id="2" start="7.558095" end="9.485351473922902" text="New"/>
-		<timing id="3" start="11.615782" end="12.939319727891156" text="New"/>
-		<timing id="4" start="14.332517" end="16.13206349206349" text="New"/>
-		<timing id="5" start="17.670385" end="19.504761904761907" text="New"/>
-		<timing id="6" start="20.114285" end="21.983492063492065" text="New"/>
-		<timing id="7" start="23.632108" end="25.2865306122449" text="New"/>
-		<timing id="8" start="27.544671" end="28.723083900226758" text="New"/>
-		<timing id="9" start="31.039274" end="32.879455782312924" text="New"/>
-		<timing id="10" start="34.301678" end="35.83419501133787" text="New"/>
-		<timing id="11" start="37.146122" end="39.07918367346939" text="New"/>
-		<timing id="12" start="39.822222" end="41.95265306122449" text="New"/>
-		<timing id="13" start="42.910476" end="44.88417233560091" text="New"/>
-		<timing id="14" start="46.161269" end="47.94920634920635" text="New"/>
-		<timing id="15" start="50.632932" end="52.54675736961451" text="New"/>
-		<timing id="16" start="54.543673" end="56.43609977324263" text="New"/>
-		<timing id="17" start="57.927981" end="59.64045351473923" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="ناگهان مرغ اول از پشت بام پرواز می‌کند و روی سر خانم زرین فرود می‌آید. خانم سیمین می‌خندد.">
+		<timing id="0" start="0" end="2.1942857142857144" text="ناگهان" />
+		<timing id="1" start="2.995374" end="4.765895691609978" text="مرغ" />
+		<timing id="2" start="7.558095" end="9.485351473922902" text="اول" />
+		<timing id="3" start="11.615782" end="12.939319727891156" text="از" />
+		<timing id="4" start="14.332517" end="16.13206349206349" text="پشت" />
+		<timing id="5" start="17.670385" end="19.504761904761907" text="بام" />
+		<timing id="6" start="20.114285" end="21.983492063492065" text="پرواز" />
+		<timing id="7" start="23.632108" end="25.2865306122449" text="می‌کند" />
+		<timing id="8" start="27.544671" end="28.723083900226758" text="و" />
+		<timing id="9" start="31.039274" end="32.879455782312924" text="روی" />
+		<timing id="10" start="34.301678" end="35.83419501133787" text="سر" />
+		<timing id="11" start="37.146122" end="39.07918367346939" text="خانم" />
+		<timing id="12" start="39.822222" end="41.95265306122449" text="زرین" />
+		<timing id="13" start="42.910476" end="44.88417233560091" text="فرود" />
+		<timing id="14" start="46.161269" end="47.94920634920635" text="می‌آید." />
+		<timing id="15" start="50.632932" end="52.54675736961451" text="خانم" />
+		<timing id="16" start="54.543673" end="56.43609977324263" text="سیمین" />
+		<timing id="17" start="57.927981" end="59.64045351473923" text="می‌خندد." />
 	</timings>
 </xml>

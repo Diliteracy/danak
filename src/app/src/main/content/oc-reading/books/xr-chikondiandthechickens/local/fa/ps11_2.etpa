@@ -1,29 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.7298866213151927" text="New"/>
-		<timing id="1" start="3.227573" end="4.818140589569161" text="New"/>
-		<timing id="2" start="6.548027" end="7.7496598639455785" text="New"/>
-		<timing id="3" start="8.597188" end="10.437369614512471" text="New"/>
-		<timing id="4" start="12.283356" end="14.164172335600908" text="New"/>
-		<timing id="5" start="17.171156" end="19.6324716553288" text="New"/>
-		<timing id="6" start="20.851519" end="22.349206349206348" text="New"/>
-		<timing id="7" start="24.746666" end="27.19637188208617" text="New"/>
-		<timing id="8" start="29.738956" end="31.13215419501134" text="New"/>
-		<timing id="9" start="32.107391" end="33.744399092970525" text="New"/>
-		<timing id="10" start="34.371337" end="35.677460317460316" text="New"/>
-		<timing id="11" start="36.652698" end="38.42902494331066" text="New"/>
-		<timing id="12" start="40.989024" end="42.28934240362812" text="New"/>
-		<timing id="13" start="44.059863" end="45.99873015873016" text="New"/>
-		<timing id="14" start="47.328072" end="48.68063492063492" text="New"/>
-		<timing id="15" start="49.980952" end="51.2928798185941" text="New"/>
-		<timing id="16" start="51.710839" end="53.46394557823129" text="New"/>
-		<timing id="17" start="54.590113" end="56.517369614512475" text="New"/>
-		<timing id="18" start="58.78712" end="60.72598639455782" text="New"/>
-		<timing id="19" start="62.659047" end="64.2031746031746" text="New"/>
-		<timing id="20" start="66.15365" end="67.77904761904762" text="New"/>
-		<timing id="21" start="68.974875" end="70.6292970521542" text="New"/>
-		<timing id="22" start="72.068934" end="73.83365079365079" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="آقای دیبا در مراسم عروسی، سخنرانی می‌کند. سخنرانی او خیلی طول می‌کشد. در مدتی که او صحبت می‌کند مرغ‌ها یکی یکی بیدار می‌شوند.">
+		<timing id="0" start="0" end="1.7298866213151927" text="آقای" />
+		<timing id="1" start="3.227573" end="4.818140589569161" text="دیبا" />
+		<timing id="2" start="6.548027" end="7.7496598639455785" text="در" />
+		<timing id="3" start="8.597188" end="10.437369614512471" text="مراسم" />
+		<timing id="4" start="12.283356" end="14.164172335600908" text="عروسی،" />
+		<timing id="5" start="17.171156" end="19.6324716553288" text="سخنرانی" />
+		<timing id="6" start="20.851519" end="22.349206349206348" text="می‌کند." />
+		<timing id="7" start="24.746666" end="27.19637188208617" text="سخنرانی" />
+		<timing id="8" start="29.738956" end="31.13215419501134" text="او" />
+		<timing id="9" start="32.107391" end="33.744399092970525" text="خیلی" />
+		<timing id="10" start="34.371337" end="35.677460317460316" text="طول" />
+		<timing id="11" start="36.652698" end="38.42902494331066" text="می‌کشد." />
+		<timing id="12" start="40.989024" end="42.28934240362812" text="در" />
+		<timing id="13" start="44.059863" end="45.99873015873016" text="مدتی" />
+		<timing id="14" start="47.328072" end="48.68063492063492" text="که" />
+		<timing id="15" start="49.980952" end="51.2928798185941" text="او" />
+		<timing id="16" start="51.710839" end="53.46394557823129" text="صحبت" />
+		<timing id="17" start="54.590113" end="56.517369614512475" text="می‌کند" />
+		<timing id="18" start="58.78712" end="60.72598639455782" text="مرغ‌ها" />
+		<timing id="19" start="62.659047" end="64.2031746031746" text="یکی" />
+		<timing id="20" start="66.15365" end="67.77904761904762" text="یکی" />
+		<timing id="21" start="68.974875" end="70.6292970521542" text="بیدار" />
+		<timing id="22" start="72.068934" end="73.83365079365079" text="می‌شوند." />
 	</timings>
 </xml>

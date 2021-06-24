@@ -1,22 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.6370068027210884" text="New"/>
-		<timing id="1" start="3.761632" end="5.299954648526077" text="New"/>
-		<timing id="2" start="9.235736" end="10.681179138321996" text="New"/>
-		<timing id="3" start="11.319727" end="12.45750566893424" text="New"/>
-		<timing id="4" start="13.345668" end="14.947845804988662" text="New"/>
-		<timing id="5" start="15.534149" end="17.066666666666666" text="New"/>
-		<timing id="6" start="17.931609" end="19.748571428571427" text="New"/>
-		<timing id="7" start="22.720725" end="23.73659863945578" text="New"/>
-		<timing id="8" start="24.607346" end="26.308208616780046" text="New"/>
-		<timing id="9" start="27.242811" end="28.398004535147393" text="New"/>
-		<timing id="10" start="29.210702" end="30.928979591836736" text="New"/>
-		<timing id="11" start="31.857777" end="33.10585034013605" text="New"/>
-		<timing id="12" start="34.580317" end="35.9502947845805" text="New"/>
-		<timing id="13" start="36.681723" end="38.36517006802721" text="New"/>
-		<timing id="14" start="39.356819" end="41.34893424036281" text="New"/>
-		<timing id="15" start="42.074557" end="43.40390022675737" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="دیو گفت: با من بیا دختر کوچولو! او نغمه را ربود و به جنگل فرار کرد.">
+		<timing id="0" start="0" end="1.6370068027210884" text="دیو" />
+		<timing id="1" start="3.761632" end="5.299954648526077" text="گفت:" />
+		<timing id="2" start="9.235736" end="10.681179138321996" text="با" />
+		<timing id="3" start="11.319727" end="12.45750566893424" text="من" />
+		<timing id="4" start="13.345668" end="14.947845804988662" text="بیا" />
+		<timing id="5" start="15.534149" end="17.066666666666666" text="دختر" />
+		<timing id="6" start="17.931609" end="19.748571428571427" text="کوچولو!" />
+		<timing id="7" start="22.720725" end="23.73659863945578" text="او" />
+		<timing id="8" start="24.607346" end="26.308208616780046" text="نغمه" />
+		<timing id="9" start="27.242811" end="28.398004535147393" text="را" />
+		<timing id="10" start="29.210702" end="30.928979591836736" text="ربود" />
+		<timing id="11" start="31.857777" end="33.10585034013605" text="و" />
+		<timing id="12" start="34.580317" end="35.9502947845805" text="به" />
+		<timing id="13" start="36.681723" end="38.36517006802721" text="جنگل" />
+		<timing id="14" start="39.356819" end="41.34893424036281" text="فرار" />
+		<timing id="15" start="42.074557" end="43.40390022675737" text="کرد." />
 	</timings>
 </xml>

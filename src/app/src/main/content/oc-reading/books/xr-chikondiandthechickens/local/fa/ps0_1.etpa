@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.8808163265306121" text="New"/>
-		<timing id="1" start="2.737371" end="4.4175963718820865" text="New"/>
-		<timing id="2" start="4.66721" end="5.944308390022676" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین و مرغ‌ها">
+		<timing id="0" start="0" end="1.8808163265306121" text="شیرین" />
+		<timing id="1" start="2.737371" end="4.4175963718820865" text="و" />
+		<timing id="2" start="4.66721" end="5.944308390022676" text="مرغ‌ها" />
 	</timings>
 </xml>

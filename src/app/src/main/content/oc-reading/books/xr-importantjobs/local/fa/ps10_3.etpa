@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="">
+	<timings text="اما هرکسی ابتدا باید دانش‌آموز خوبی باشد.">
 		<timing id="0" start="0" end="1.7763265306122449" text="New"/>
 		<timing id="1" start="4.110267" end="5.404444444444445" text="New"/>
 		<timing id="2" start="6.809587" end="8.312743764172335" text="New"/>

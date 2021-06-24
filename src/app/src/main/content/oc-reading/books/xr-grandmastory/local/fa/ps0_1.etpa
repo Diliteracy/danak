@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="2.234920634920635" text="New"/>
-		<timing id="1" start="3.384308" end="4.6439909297052155" text="New"/>
-		<timing id="2" start="6.100687" end="7.082086167800454" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ قصه می‌گوید">
+		<timing id="0" start="0" end="2.234920634920635" text="مادربزرگ" />
+		<timing id="1" start="3.384308" end="4.6439909297052155" text="قصه" />
+		<timing id="2" start="6.100687" end="7.082086167800454" text="می‌گوید" />
 	</timings>
 </xml>

@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.4048072562358276" text="New"/>
-		<timing id="1" start="4.62077" end="6.640907029478458" text="New"/>
-		<timing id="2" start="11.395192" end="13.64172335600907" text="New"/>
-		<timing id="3" start="16.033377" end="17.937414965986395" text="New"/>
-		<timing id="4" start="21.710657" end="23.92816326530612" text="New"/>
-		<timing id="5" start="27.086077" end="28.786938775510205" text="New"/>
-		<timing id="6" start="31.492063" end="33.34385487528345" text="New"/>
-		<timing id="7" start="35.71229" end="36.78040816326531" text="New"/>
-		<timing id="8" start="41.244444" end="42.75374149659864" text="New"/>
-		<timing id="9" start="45.377596" end="46.92172335600907" text="New"/>
-		<timing id="10" start="49.185668" end="50.60208616780045" text="New"/>
-		<timing id="11" start="53.794829" end="56.45351473922903" text="New"/>
-		<timing id="12" start="59.895873" end="61.6431746031746" text="New"/>
-		<timing id="13" start="65.044897" end="66.75736961451247" text="New"/>
-		<timing id="14" start="70.240362" end="71.74965986394558" text="New"/>
-		<timing id="15" start="74.057251" end="76.81160997732427" text="New"/>
-		<timing id="16" start="80.433922" end="82.12897959183674" text="New"/>
-		<timing id="17" start="84.979229" end="86.4130612244898" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌گوید: »ساختمان سازی مهم‌ترین شغل دنیا است. بدون ما مردم نمی‌توانند خانه، مدرسه یا بیمارستان داشته باشند.«">
+		<timing id="0" start="0" end="1.4048072562358276" text="او" />
+		<timing id="1" start="4.62077" end="6.640907029478458" text="می‌گوید:" />
+		<timing id="2" start="11.395192" end="13.64172335600907" text="»ساختمان" />
+		<timing id="3" start="16.033377" end="17.937414965986395" text="سازی" />
+		<timing id="4" start="21.710657" end="23.92816326530612" text="مهم‌ترین" />
+		<timing id="5" start="27.086077" end="28.786938775510205" text="شغل" />
+		<timing id="6" start="31.492063" end="33.34385487528345" text="دنیا" />
+		<timing id="7" start="35.71229" end="36.78040816326531" text="است." />
+		<timing id="8" start="41.244444" end="42.75374149659864" text="بدون" />
+		<timing id="9" start="45.377596" end="46.92172335600907" text="ما" />
+		<timing id="10" start="49.185668" end="50.60208616780045" text="مردم" />
+		<timing id="11" start="53.794829" end="56.45351473922903" text="نمی‌توانند" />
+		<timing id="12" start="59.895873" end="61.6431746031746" text="خانه،" />
+		<timing id="13" start="65.044897" end="66.75736961451247" text="مدرسه" />
+		<timing id="14" start="70.240362" end="71.74965986394558" text="یا" />
+		<timing id="15" start="74.057251" end="76.81160997732427" text="بیمارستان" />
+		<timing id="16" start="80.433922" end="82.12897959183674" text="داشته" />
+		<timing id="17" start="84.979229" end="86.4130612244898" text="باشند.«" />
 	</timings>
 </xml>

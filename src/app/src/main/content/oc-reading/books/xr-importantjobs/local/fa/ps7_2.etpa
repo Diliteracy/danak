@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="2.3278004535147394" text="New"/>
-		<timing id="1" start="5.65204" end="7.186575963718821" text="New"/>
-		<timing id="2" start="9.067392" end="10.594104308390023" text="New"/>
-		<timing id="3" start="12.8" end="14.895600907029479" text="New"/>
-		<timing id="4" start="18.163809" end="20.810884353741496" text="New"/>
-		<timing id="5" start="23.812063" end="25.779954648526076" text="New"/>
-		<timing id="6" start="28.415419" end="29.843446712018142" text="New"/>
-		<timing id="7" start="31.730068" end="32.89687074829932" text="New"/>
-		<timing id="8" start="35.93868480725624" end="37.16353741496599" text="New"/>
-		<timing id="9" start="39.781587" end="41.16897959183674" text="New"/>
-		<timing id="10" start="43.996009" end="45.49950113378685" text="New"/>
-		<timing id="11" start="47.380317" end="49.46430839002267" text="New"/>
-		<timing id="12" start="52.540952" end="54.4043537414966" text="New"/>
-		<timing id="13" start="56.737959" end="58.067301587301586" text="New"/>
-		<timing id="14" start="59.692698" end="61.811519274376415" text="New"/>
-		<timing id="15" start="64.162538" end="66.17106575963719" text="New"/>
-		<timing id="16" start="68.684625" end="70.4087074829932" text="New"/>
-		<timing id="17" start="72.649433" end="74.37931972789116" text="New"/>
-		<timing id="18" start="77.386303" end="78.48344671201814" text="New"/>
-		<timing id="19" start="82.192834" end="83.597641723356" text="New"/>
-		<timing id="20" start="84.868934" end="86.66267573696145" text="New"/>
-		<timing id="21" start="89.257505" end="91.1267120181406" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="کشاورز به او می‌گوید: »کشاورزی مهم‌ترین شغل است چون اگر ما نباشیم مردم هیچ غذایی برای خوردن نخواهند داشت و گرسنه می‌مانند.«">
+		<timing id="0" start="0" end="2.3278004535147394" text="کشاورز" />
+		<timing id="1" start="5.65204" end="7.186575963718821" text="به" />
+		<timing id="2" start="9.067392" end="10.594104308390023" text="او" />
+		<timing id="3" start="12.8" end="14.895600907029479" text="می‌گوید:" />
+		<timing id="4" start="18.163809" end="20.810884353741496" text="»کشاورزی" />
+		<timing id="5" start="23.812063" end="25.779954648526076" text="مهم‌ترین" />
+		<timing id="6" start="28.415419" end="29.843446712018142" text="شغل" />
+		<timing id="7" start="31.730068" end="32.89687074829932" text="است" />
+		<timing id="8" start="35.93868480725624" end="37.16353741496599" text="چون" />
+		<timing id="9" start="39.781587" end="41.16897959183674" text="اگر" />
+		<timing id="10" start="43.996009" end="45.49950113378685" text="ما" />
+		<timing id="11" start="47.380317" end="49.46430839002267" text="نباشیم" />
+		<timing id="12" start="52.540952" end="54.4043537414966" text="مردم" />
+		<timing id="13" start="56.737959" end="58.067301587301586" text="هیچ" />
+		<timing id="14" start="59.692698" end="61.811519274376415" text="غذایی" />
+		<timing id="15" start="64.162538" end="66.17106575963719" text="برای" />
+		<timing id="16" start="68.684625" end="70.4087074829932" text="خوردن" />
+		<timing id="17" start="72.649433" end="74.37931972789116" text="نخواهند" />
+		<timing id="18" start="77.386303" end="78.48344671201814" text="داشت" />
+		<timing id="19" start="82.192834" end="83.597641723356" text="و" />
+		<timing id="20" start="84.868934" end="86.66267573696145" text="گرسنه" />
+		<timing id="21" start="89.257505" end="91.1267120181406" text="می‌مانند.«" />
 	</timings>
 </xml>

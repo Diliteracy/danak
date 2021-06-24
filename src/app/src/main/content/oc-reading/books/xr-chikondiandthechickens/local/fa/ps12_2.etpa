@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.6486167800453515" text="New"/>
-		<timing id="1" start="3.314648" end="5.253514739229025" text="New"/>
-		<timing id="2" start="7.958639" end="10.083265306122449" text="New"/>
-		<timing id="3" start="11.685442" end="13.351473922902494" text="New"/>
-		<timing id="4" start="15.017505" end="16.573242630385487" text="New"/>
-		<timing id="5" start="18.059319" end="19.86467120181406" text="New"/>
-		<timing id="6" start="20.584489" end="22.349206349206348" text="New"/>
-		<timing id="7" start="23.307029" end="25.153015873015875" text="New"/>
-		<timing id="8" start="26.499773" end="28.299319727891156" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="مرغ دیگری پرواز می‌کند و روی خانم سیمین می‌نشیند.">
+		<timing id="0" start="0" end="1.6486167800453515" text="مرغ" />
+		<timing id="1" start="3.314648" end="5.253514739229025" text="دیگری" />
+		<timing id="2" start="7.958639" end="10.083265306122449" text="پرواز" />
+		<timing id="3" start="11.685442" end="13.351473922902494" text="می‌کند" />
+		<timing id="4" start="15.017505" end="16.573242630385487" text="و" />
+		<timing id="5" start="18.059319" end="19.86467120181406" text="روی" />
+		<timing id="6" start="20.584489" end="22.349206349206348" text="خانم" />
+		<timing id="7" start="23.307029" end="25.153015873015875" text="سیمین" />
+		<timing id="8" start="26.499773" end="28.299319727891156" text="می‌نشیند." />
 	</timings>
 </xml>

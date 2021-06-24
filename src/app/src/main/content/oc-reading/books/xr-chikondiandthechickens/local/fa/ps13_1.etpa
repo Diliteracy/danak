@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.9272562358276644" text="New"/>
-		<timing id="1" start="3.552653" end="5.450884353741497" text="New"/>
-		<timing id="2" start="6.658321" end="8.469478458049887" text="New"/>
-		<timing id="3" start="10.22839" end="11.679637188208616" text="New"/>
-		<timing id="4" start="13.154104" end="15.000090702947846" text="New"/>
-		<timing id="5" start="17.281451" end="18.5643537414966" text="New"/>
-		<timing id="6" start="19.887891" end="21.51328798185941" text="New"/>
-		<timing id="7" start="23.330249" end="25.460680272108842" text="New"/>
-		<timing id="8" start="27.115102" end="28.74049886621315" text="New"/>
-		<timing id="9" start="30.20916" end="32.287346938775514" text="New"/>
-		<timing id="10" start="34.957641" end="36.165079365079364" text="New"/>
-		<timing id="11" start="38.359365" end="39.833832199546485" text="New"/>
-		<timing id="12" start="40.205351" end="41.90621315192744" text="New"/>
-		<timing id="13" start="43.223945" end="44.994467120181405" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="به‌زودی تمام مرغ‌ها بال می‌زنند و در اطراف خانم سیمین و خانم زرین می‌چرخند.">
+		<timing id="0" start="0" end="1.9272562358276644" text="به‌زودی" />
+		<timing id="1" start="3.552653" end="5.450884353741497" text="تمام" />
+		<timing id="2" start="6.658321" end="8.469478458049887" text="مرغ‌ها" />
+		<timing id="3" start="10.22839" end="11.679637188208616" text="بال" />
+		<timing id="4" start="13.154104" end="15.000090702947846" text="می‌زنند" />
+		<timing id="5" start="17.281451" end="18.5643537414966" text="و" />
+		<timing id="6" start="19.887891" end="21.51328798185941" text="در" />
+		<timing id="7" start="23.330249" end="25.460680272108842" text="اطراف" />
+		<timing id="8" start="27.115102" end="28.74049886621315" text="خانم" />
+		<timing id="9" start="30.20916" end="32.287346938775514" text="سیمین" />
+		<timing id="10" start="34.957641" end="36.165079365079364" text="و" />
+		<timing id="11" start="38.359365" end="39.833832199546485" text="خانم" />
+		<timing id="12" start="40.205351" end="41.90621315192744" text="زرین" />
+		<timing id="13" start="43.223945" end="44.994467120181405" text="می‌چرخند." />
 	</timings>
 </xml>
