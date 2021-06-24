@@ -19,10 +19,13 @@ class FileDialog {
             isAcceptAllFileFilterUsed = false
             return when (JFileChooser.APPROVE_OPTION) {
                 showOpenDialog(null) -> selectedFile.toString()
-                else -> null
+                else -> cancelSelection().toString()
+
+
             }
         }
     }
+
     fun save(title: String, isDir: Boolean, filter: FileNameExtensionFilter?): String? {
         with(JFileChooser()) {
             currentDirectory = File(".")
@@ -35,7 +38,7 @@ class FileDialog {
             isAcceptAllFileFilterUsed = false
             return when (JFileChooser.APPROVE_OPTION) {
                 showSaveDialog(null) -> selectedFile.toString()
-                else -> null
+                else -> cancelSelection().toString()
             }
         }
     }
