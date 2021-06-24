@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="">
+	<timings text="نوید، آرام در قفس را باز کرد. آن‌ها بی‌سروصدا از غار بیرون آمدند.">
 		<timing id="0" start="0" end="1.8808163265306121" text="New"/>
 		<timing id="1" start="2.943129" end="5.241904761904762" text="New"/>
 		<timing id="2" start="6.391292" end="7.987664399092971" text="New"/>

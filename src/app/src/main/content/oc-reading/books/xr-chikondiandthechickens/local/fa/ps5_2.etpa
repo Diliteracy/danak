@@ -1,31 +1,31 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.7473015873015874" text="New"/>
-		<timing id="1" start="3.988027" end="5.1722448979591835" text="New"/>
-		<timing id="2" start="7.813514" end="9.630476190476191" text="New"/>
-		<timing id="3" start="11.981496" end="14.030657596371881" text="New"/>
-		<timing id="4" start="16.137868" end="17.4962358276644" text="New"/>
-		<timing id="5" start="19.911111" end="21.90222222222222" text="New"/>
-		<timing id="6" start="23.388299" end="25.698684807256235" text="New"/>
-		<timing id="7" start="27.817505" end="30.06403628117914" text="New"/>
-		<timing id="8" start="34.330702" end="35.53814058956916" text="New"/>
-		<timing id="9" start="36.321814" end="37.52925170068027" text="New"/>
-		<timing id="10" start="38.748299" end="39.85124716553288" text="New"/>
-		<timing id="11" start="41.018049" end="42.475102040816324" text="New"/>
-		<timing id="12" start="43.554829" end="45.09315192743764" text="New"/>
-		<timing id="13" start="46.393469" end="47.618321995464854" text="New"/>
-		<timing id="14" start="49.342403" end="50.561451247165536" text="New"/>
-		<timing id="15" start="51.681814" end="53.469750566893424" text="New"/>
-		<timing id="16" start="55.605986" end="56.92371882086168" text="New"/>
-		<timing id="17" start="58.630385" end="60.05260770975057" text="New"/>
-		<timing id="18" start="61.300653" end="63.535600907029476" text="New"/>
-		<timing id="19" start="65.671836" end="67.03020408163265" text="New"/>
-		<timing id="20" start="68.74848" end="70.60607709750568" text="New"/>
-		<timing id="21" start="72.092154" end="74.01360544217687" text="New"/>
-		<timing id="22" start="75.290702" end="77.07863945578231" text="New"/>
-		<timing id="23" start="79.592199" end="81.08408163265307" text="New"/>
-		<timing id="24" start="82.837188" end="83.91691609977325" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="شیرین به آن‌ها می‌گوید: »خوب بخوابید مرغ‌های عزیزم!« و پس از آن می‌رود که به مادر در غذا پختن و تمیز کردن خانه کمک کند.">
+		<timing id="0" start="0" end="1.7473015873015874" text="شیرین" />
+		<timing id="1" start="3.988027" end="5.1722448979591835" text="به" />
+		<timing id="2" start="7.813514" end="9.630476190476191" text="آن‌ها" />
+		<timing id="3" start="11.981496" end="14.030657596371881" text="می‌گوید:" />
+		<timing id="4" start="16.137868" end="17.4962358276644" text="»خوب" />
+		<timing id="5" start="19.911111" end="21.90222222222222" text="بخوابید" />
+		<timing id="6" start="23.388299" end="25.698684807256235" text="مرغ‌های" />
+		<timing id="7" start="27.817505" end="30.06403628117914" text="عزیزم!«" />
+		<timing id="8" start="34.330702" end="35.53814058956916" text="و" />
+		<timing id="9" start="36.321814" end="37.52925170068027" text="پس" />
+		<timing id="10" start="38.748299" end="39.85124716553288" text="از" />
+		<timing id="11" start="41.018049" end="42.475102040816324" text="آن" />
+		<timing id="12" start="43.554829" end="45.09315192743764" text="می‌رود" />
+		<timing id="13" start="46.393469" end="47.618321995464854" text="که" />
+		<timing id="14" start="49.342403" end="50.561451247165536" text="به" />
+		<timing id="15" start="51.681814" end="53.469750566893424" text="مادر" />
+		<timing id="16" start="55.605986" end="56.92371882086168" text="در" />
+		<timing id="17" start="58.630385" end="60.05260770975057" text="غذا" />
+		<timing id="18" start="61.300653" end="63.535600907029476" text="پختن" />
+		<timing id="19" start="65.671836" end="67.03020408163265" text="و" />
+		<timing id="20" start="68.74848" end="70.60607709750568" text="تمیز" />
+		<timing id="21" start="72.092154" end="74.01360544217687" text="کردن" />
+		<timing id="22" start="75.290702" end="77.07863945578231" text="خانه" />
+		<timing id="23" start="79.592199" end="81.08408163265307" text="کمک" />
+		<timing id="24" start="82.837188" end="83.91691609977325" text="کند." />
 	</timings>
 </xml>

@@ -1,31 +1,31 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="2.136235827664399" text="New"/>
-		<timing id="1" start="3.268208" end="4.551111111111111" text="New"/>
-		<timing id="2" start="5.729523" end="7.465215419501134" text="New"/>
-		<timing id="3" start="8.585578" end="9.66530612244898" text="New"/>
-		<timing id="4" start="11.006258" end="12.422675736961452" text="New"/>
-		<timing id="5" start="13.740408" end="14.913015873015873" text="New"/>
-		<timing id="6" start="16.323628" end="17.65877551020408" text="New"/>
-		<timing id="7" start="20.160725" end="21.611972789115647" text="New"/>
-		<timing id="8" start="22.62204" end="24.177777777777777" text="New"/>
-		<timing id="9" start="25.704489" end="27.068662131519275" text="New"/>
-		<timing id="10" start="28.13678" end="29.80861678004535" text="New"/>
-		<timing id="11" start="31.451428" end="32.62984126984127" text="New"/>
-		<timing id="12" start="33.941768" end="35.79356009070295" text="New"/>
-		<timing id="13" start="37.471201" end="38.69605442176871" text="New"/>
-		<timing id="14" start="39.793197" end="41.25605442176871" text="New"/>
-		<timing id="15" start="45.760725" end="47.28743764172336" text="New"/>
-		<timing id="16" start="48.819954" end="50.07383219954649" text="New"/>
-		<timing id="17" start="51.536689" end="54.25922902494331" text="New"/>
-		<timing id="18" start="56.331609" end="57.817687074829934" text="New"/>
-		<timing id="19" start="60.331247" end="61.95083900226757" text="New"/>
-		<timing id="20" start="62.833197" end="64.55147392290249" text="New"/>
-		<timing id="21" start="65.428027" end="67.18113378684808" text="New"/>
-		<timing id="22" start="68.324716" end="69.86303854875284" text="New"/>
-		<timing id="23" start="71.47102" end="73.58403628117914" text="New"/>
-		<timing id="24" start="75.702857" end="77.32244897959184" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ قصه گفتن را خیلی دوست دارد. بچه‌ها هم دوست دارند به قصه‌های‌اش گوش دهند. پونه به مادربزرگ گفت: »ما برای شنیدن قصه آماده‌ایم مادربزرگ!«">
+		<timing id="0" start="0" end="2.136235827664399" text="مادربزرگ" />
+		<timing id="1" start="3.268208" end="4.551111111111111" text="قصه" />
+		<timing id="2" start="5.729523" end="7.465215419501134" text="گفتن" />
+		<timing id="3" start="8.585578" end="9.66530612244898" text="را" />
+		<timing id="4" start="11.006258" end="12.422675736961452" text="خیلی" />
+		<timing id="5" start="13.740408" end="14.913015873015873" text="دوست" />
+		<timing id="6" start="16.323628" end="17.65877551020408" text="دارد." />
+		<timing id="7" start="20.160725" end="21.611972789115647" text="بچه‌ها" />
+		<timing id="8" start="22.62204" end="24.177777777777777" text="هم" />
+		<timing id="9" start="25.704489" end="27.068662131519275" text="دوست" />
+		<timing id="10" start="28.13678" end="29.80861678004535" text="دارند" />
+		<timing id="11" start="31.451428" end="32.62984126984127" text="به" />
+		<timing id="12" start="33.941768" end="35.79356009070295" text="قصه‌های‌اش" />
+		<timing id="13" start="37.471201" end="38.69605442176871" text="گوش" />
+		<timing id="14" start="39.793197" end="41.25605442176871" text="دهند." />
+		<timing id="15" start="45.760725" end="47.28743764172336" text="پونه" />
+		<timing id="16" start="48.819954" end="50.07383219954649" text="به" />
+		<timing id="17" start="51.536689" end="54.25922902494331" text="مادربزرگ" />
+		<timing id="18" start="56.331609" end="57.817687074829934" text="گفت:" />
+		<timing id="19" start="60.331247" end="61.95083900226757" text="»ما" />
+		<timing id="20" start="62.833197" end="64.55147392290249" text="برای" />
+		<timing id="21" start="65.428027" end="67.18113378684808" text="شنیدن" />
+		<timing id="22" start="68.324716" end="69.86303854875284" text="قصه" />
+		<timing id="23" start="71.47102" end="73.58403628117914" text="آماده‌ایم" />
+		<timing id="24" start="75.702857" end="77.32244897959184" text="مادربزرگ!«" />
 	</timings>
 </xml>

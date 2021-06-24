@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="">
+	<timings text="نغمه به او لگد زد. جیغ کشید. فریاد زد. اما کسی صدای‌اش را نشنید. آن‌ها به اعماق جنگل رفتند.">
 		<timing id="0" start="0" end="1.7414965986394557" text="New"/>
 		<timing id="1" start="3.500408" end="4.765895691609978" text="New"/>
 		<timing id="2" start="5.485714" end="6.530612244897959" text="New"/>

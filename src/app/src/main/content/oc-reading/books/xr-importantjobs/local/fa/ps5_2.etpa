@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.4222222222222223" text="New"/>
-		<timing id="1" start="3.320453" end="5.38702947845805" text="New"/>
-		<timing id="2" start="8.573968" end="10.588299319727891" text="New"/>
-		<timing id="3" start="12.631655" end="14.506666666666666" text="New"/>
-		<timing id="4" start="17.066666" end="18.825578231292518" text="New"/>
-		<timing id="5" start="20.776054" end="22.325986394557823" text="New"/>
-		<timing id="6" start="25.303945" end="26.226938775510202" text="New"/>
-		<timing id="7" start="27.80009" end="29.013333333333332" text="New"/>
-		<timing id="8" start="31.288888" end="32.96072562358277" text="New"/>
-		<timing id="9" start="36.356643" end="37.54086167800453" text="New"/>
-		<timing id="10" start="39.874467" end="41.33151927437642" text="New"/>
-		<timing id="11" start="43.49678" end="44.98866213151928" text="New"/>
-		<timing id="12" start="47.397732" end="49.458503401360545" text="New"/>
-		<timing id="13" start="53.38848" end="54.49142857142857" text="New"/>
-		<timing id="14" start="55.774331" end="57.53324263038549" text="New"/>
-		<timing id="15" start="59.843628" end="61.207800453514736" text="New"/>
-		<timing id="16" start="62.130793" end="64.05804988662132" text="New"/>
-		<timing id="17" start="67.616507" end="68.76589569160998" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="او می‌گوید: »نجاری مهم‌ترین شغلِ دنیاست. اگر ما نباشیم، هیچ میز و صندلی‌ای در خانه‌ها و مدرسه‌ها نیست.«">
+		<timing id="0" start="0" end="1.4222222222222223" text="او" />
+		<timing id="1" start="3.320453" end="5.38702947845805" text="می‌گوید:" />
+		<timing id="2" start="8.573968" end="10.588299319727891" text="»نجاری" />
+		<timing id="3" start="12.631655" end="14.506666666666666" text="مهم‌ترین" />
+		<timing id="4" start="17.066666" end="18.825578231292518" text="شغلِ" />
+		<timing id="5" start="20.776054" end="22.325986394557823" text="دنیاست." />
+		<timing id="6" start="25.303945" end="26.226938775510202" text="اگر" />
+		<timing id="7" start="27.80009" end="29.013333333333332" text="ما" />
+		<timing id="8" start="31.288888" end="32.96072562358277" text="نباشیم،" />
+		<timing id="9" start="36.356643" end="37.54086167800453" text="هیچ" />
+		<timing id="10" start="39.874467" end="41.33151927437642" text="میز" />
+		<timing id="11" start="43.49678" end="44.98866213151928" text="و" />
+		<timing id="12" start="47.397732" end="49.458503401360545" text="صندلی‌ای" />
+		<timing id="13" start="53.38848" end="54.49142857142857" text="در" />
+		<timing id="14" start="55.774331" end="57.53324263038549" text="خانه‌ها" />
+		<timing id="15" start="59.843628" end="61.207800453514736" text="و" />
+		<timing id="16" start="62.130793" end="64.05804988662132" text="مدرسه‌ها" />
+		<timing id="17" start="67.616507" end="68.76589569160998" text="نیست.«" />
 	</timings>
 </xml>

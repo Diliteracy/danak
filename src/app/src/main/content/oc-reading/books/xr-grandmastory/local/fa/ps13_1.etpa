@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.474467120181406" text="New"/>
-		<timing id="1" start="2.50195" end="4.713650793650793" text="New"/>
-		<timing id="2" start="5.352199" end="7.087891156462585" text="New"/>
-		<timing id="3" start="8.132789" end="9.93814058956916" text="New"/>
-		<timing id="4" start="11.464852" end="13.229569160997732" text="New"/>
-		<timing id="5" start="14.466031" end="15.96952380952381" text="New"/>
-		<timing id="6" start="19.139047" end="20.805079365079365" text="New"/>
-		<timing id="7" start="22.349206" end="24.514467120181404" text="New"/>
-		<timing id="8" start="25.739319" end="27.608526077097505" text="New"/>
-		<timing id="9" start="30.795464" end="32.565986394557825" text="New"/>
-		<timing id="10" start="34.847346" end="35.9677097505669" text="New"/>
-		<timing id="11" start="37.012607" end="38.64380952380952" text="New"/>
-		<timing id="12" start="41.824943" end="44.05986394557823" text="New"/>
-		<timing id="13" start="46.968163" end="48.97668934240363" text="New"/>
-		<timing id="14" start="50.95619" end="52.73832199546485" text="New"/>
-		<timing id="15" start="53.44653" end="55.08353741496599" text="New"/>
-		<timing id="16" start="57.138503401360545" end="58.2530612244898" text="New"/>
-		<timing id="17" start="59.419863" end="60.958185941043084" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="در جنگل، هوا داشت تاریک می‌شد. بچه‌ها ترسیده بودند. آن‌ها به سوی خانه‌های‌شان دویدند و دویدند و دویدند.">
+		<timing id="0" start="0" end="1.474467120181406" text="در" />
+		<timing id="1" start="2.50195" end="4.713650793650793" text="جنگل،" />
+		<timing id="2" start="5.352199" end="7.087891156462585" text="هوا" />
+		<timing id="3" start="8.132789" end="9.93814058956916" text="داشت" />
+		<timing id="4" start="11.464852" end="13.229569160997732" text="تاریک" />
+		<timing id="5" start="14.466031" end="15.96952380952381" text="می‌شد." />
+		<timing id="6" start="19.139047" end="20.805079365079365" text="بچه‌ها" />
+		<timing id="7" start="22.349206" end="24.514467120181404" text="ترسیده" />
+		<timing id="8" start="25.739319" end="27.608526077097505" text="بودند." />
+		<timing id="9" start="30.795464" end="32.565986394557825" text="آن‌ها" />
+		<timing id="10" start="34.847346" end="35.9677097505669" text="به" />
+		<timing id="11" start="37.012607" end="38.64380952380952" text="سوی" />
+		<timing id="12" start="41.824943" end="44.05986394557823" text="خانه‌های‌شان" />
+		<timing id="13" start="46.968163" end="48.97668934240363" text="دویدند" />
+		<timing id="14" start="50.95619" end="52.73832199546485" text="و" />
+		<timing id="15" start="53.44653" end="55.08353741496599" text="دویدند" />
+		<timing id="16" start="57.138503401360545" end="58.2530612244898" text="و" />
+		<timing id="17" start="59.419863" end="60.958185941043084" text="دویدند." />
 	</timings>
 </xml>

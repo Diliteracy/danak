@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.8808163265306121" text="New"/>
-		<timing id="1" start="3.854512" end="6.466757369614513" text="New"/>
-		<timing id="2" start="8.957097" end="10.762448979591836" text="New"/>
-		<timing id="3" start="11.569342" end="13.473378684807257" text="New"/>
-		<timing id="4" start="14.338321" end="16.07981859410431" text="New"/>
-		<timing id="5" start="17.414965" end="18.2334693877551" text="New"/>
-		<timing id="6" start="19.469931" end="21.304308390022676" text="New"/>
-		<timing id="7" start="22.68009" end="24.23002267573696" text="New"/>
-		<timing id="8" start="28.351564" end="29.7621768707483" text="New"/>
-		<timing id="9" start="31.939047" end="33.541224489795916" text="New"/>
-		<timing id="10" start="35.45687" end="36.884897959183675" text="New"/>
-		<timing id="11" start="37.95882" end="38.81215419501134" text="New"/>
-		<timing id="12" start="40.65814" end="42.82340136054422" text="New"/>
-		<timing id="13" start="44.152743" end="46.13804988662132" text="New"/>
-		<timing id="14" start="48.309115" end="49.83002267573696" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="اما ناگهان، صدای بلندی را از جنگل شنیدند. نغمه گفت: نه! دیو دارد گریه می‌کند!«">
+		<timing id="0" start="0" end="1.8808163265306121" text="اما" />
+		<timing id="1" start="3.854512" end="6.466757369614513" text="ناگهان،" />
+		<timing id="2" start="8.957097" end="10.762448979591836" text="صدای" />
+		<timing id="3" start="11.569342" end="13.473378684807257" text="بلندی" />
+		<timing id="4" start="14.338321" end="16.07981859410431" text="را" />
+		<timing id="5" start="17.414965" end="18.2334693877551" text="از" />
+		<timing id="6" start="19.469931" end="21.304308390022676" text="جنگل" />
+		<timing id="7" start="22.68009" end="24.23002267573696" text="شنیدند." />
+		<timing id="8" start="28.351564" end="29.7621768707483" text="نغمه" />
+		<timing id="9" start="31.939047" end="33.541224489795916" text="گفت:" />
+		<timing id="10" start="35.45687" end="36.884897959183675" text="نه!" />
+		<timing id="11" start="37.95882" end="38.81215419501134" text="دیو" />
+		<timing id="12" start="40.65814" end="42.82340136054422" text="دارد" />
+		<timing id="13" start="44.152743" end="46.13804988662132" text="گریه" />
+		<timing id="14" start="48.309115" end="49.83002267573696" text="می‌کند!«" />
 	</timings>
 </xml>

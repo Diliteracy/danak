@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="2.234920634920635" text="New"/>
-		<timing id="1" start="5.398639" end="7.6335600907029475" text="New"/>
-		<timing id="2" start="10.652154" end="12.637460317460317" text="New"/>
-		<timing id="3" start="15.481904" end="17.66458049886621" text="New"/>
-		<timing id="4" start="20.776054" end="22.442086167800454" text="New"/>
-		<timing id="5" start="24.584126" end="25.925079365079366" text="New"/>
-		<timing id="6" start="28.444444" end="29.698321995464852" text="New"/>
-		<timing id="7" start="32.473106" end="34.08108843537415" text="New"/>
-		<timing id="8" start="36.165079" end="37.622131519274376" text="New"/>
-		<timing id="9" start="39.624852" end="42.48090702947846" text="New"/>
-		<timing id="10" start="45.258894" end="48.1059410430839" text="New"/>
-		<timing id="11" start="50.787845" end="52.11138321995465" text="New"/>
-		<timing id="12" start="54.793287" end="56.592834467120184" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="آموزگار می‌گوید: »آموزگاری مهم‌ترین شغل است. چون بدون ما دانش‌آموزان نمی‌توانند چیزی بیاموزند.«">
+		<timing id="0" start="0" end="2.234920634920635" text="آموزگار" />
+		<timing id="1" start="5.398639" end="7.6335600907029475" text="می‌گوید:" />
+		<timing id="2" start="10.652154" end="12.637460317460317" text="»آموزگاری" />
+		<timing id="3" start="15.481904" end="17.66458049886621" text="مهم‌ترین" />
+		<timing id="4" start="20.776054" end="22.442086167800454" text="شغل" />
+		<timing id="5" start="24.584126" end="25.925079365079366" text="است." />
+		<timing id="6" start="28.444444" end="29.698321995464852" text="چون" />
+		<timing id="7" start="32.473106" end="34.08108843537415" text="بدون" />
+		<timing id="8" start="36.165079" end="37.622131519274376" text="ما" />
+		<timing id="9" start="39.624852" end="42.48090702947846" text="دانش‌آموزان" />
+		<timing id="10" start="45.258894" end="48.1059410430839" text="نمی‌توانند" />
+		<timing id="11" start="50.787845" end="52.11138321995465" text="چیزی" />
+		<timing id="12" start="54.793287" end="56.592834467120184" text="بیاموزند.«" />
 	</timings>
 </xml>

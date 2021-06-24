@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.6370068027210884" text="New"/>
-		<timing id="1" start="2.4439" end="4.237641723356009" text="New"/>
-		<timing id="2" start="5.996553" end="7.581315192743764" text="New"/>
-		<timing id="3" start="9.102222" end="10.286439909297052" text="New"/>
-		<timing id="4" start="12.056961" end="13.455963718820861" text="New"/>
-		<timing id="5" start="14.96526" end="16.84607709750567" text="New"/>
-		<timing id="6" start="18.036099" end="19.812426303854874" text="New"/>
-		<timing id="7" start="22.343401" end="23.800453514739228" text="New"/>
-		<timing id="8" start="26.569433" end="28.827573696145123" text="New"/>
-		<timing id="9" start="32.107391" end="33.6108843537415" text="New"/>
-		<timing id="10" start="34.435192" end="36.07800453514739" text="New"/>
-		<timing id="11" start="36.855873" end="38.59156462585034" text="New"/>
-		<timing id="12" start="40.385306" end="41.517278911564624" text="New"/>
-		<timing id="13" start="42.411247" end="44.21659863945578" text="New"/>
-		<timing id="14" start="45.783945" end="47.36290249433107" text="New"/>
-		<timing id="15" start="51.06068" end="52.66866213151928" text="New"/>
-		<timing id="16" start="54.032834" end="56.60444444444445" text="New"/>
-		<timing id="17" start="58.885804" end="60.81306122448979" text="New"/>
-		<timing id="18" start="62.014693" end="63.38467120181406" text="New"/>
-		<timing id="19" start="64.841723" end="66.57741496598639" text="New"/>
-		<timing id="20" start="67.912562" end="69.34639455782313" text="New"/>
-		<timing id="21" start="70.965986" end="72.34757369614512" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی شیرین سر و نوک اولین مرغ را می‌شوید، آن مرغ ساکت و بی‌حال می‌شود. برای مرغ‌های دیگر هم، این اتفاق می‌افتد.">
+		<timing id="0" start="0" end="1.6370068027210884" text="وقتی" />
+		<timing id="1" start="2.4439" end="4.237641723356009" text="شیرین" />
+		<timing id="2" start="5.996553" end="7.581315192743764" text="سر" />
+		<timing id="3" start="9.102222" end="10.286439909297052" text="و" />
+		<timing id="4" start="12.056961" end="13.455963718820861" text="نوک" />
+		<timing id="5" start="14.96526" end="16.84607709750567" text="اولین" />
+		<timing id="6" start="18.036099" end="19.812426303854874" text="مرغ" />
+		<timing id="7" start="22.343401" end="23.800453514739228" text="را" />
+		<timing id="8" start="26.569433" end="28.827573696145123" text="می‌شوید،" />
+		<timing id="9" start="32.107391" end="33.6108843537415" text="آن" />
+		<timing id="10" start="34.435192" end="36.07800453514739" text="مرغ" />
+		<timing id="11" start="36.855873" end="38.59156462585034" text="ساکت" />
+		<timing id="12" start="40.385306" end="41.517278911564624" text="و" />
+		<timing id="13" start="42.411247" end="44.21659863945578" text="بی‌حال" />
+		<timing id="14" start="45.783945" end="47.36290249433107" text="می‌شود." />
+		<timing id="15" start="51.06068" end="52.66866213151928" text="برای" />
+		<timing id="16" start="54.032834" end="56.60444444444445" text="مرغ‌های" />
+		<timing id="17" start="58.885804" end="60.81306122448979" text="دیگر" />
+		<timing id="18" start="62.014693" end="63.38467120181406" text="هم،" />
+		<timing id="19" start="64.841723" end="66.57741496598639" text="این" />
+		<timing id="20" start="67.912562" end="69.34639455782313" text="اتفاق" />
+		<timing id="21" start="70.965986" end="72.34757369614512" text="می‌افتد." />
 	</timings>
 </xml>

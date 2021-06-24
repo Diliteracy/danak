@@ -1,25 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="">
-		<timing id="0" start="0" end="1.4106122448979592" text="New"/>
-		<timing id="1" start="2.31619" end="4.3363265306122445" text="New"/>
-		<timing id="2" start="5.305759" end="6.907936507936508" text="New"/>
-		<timing id="3" start="8.475283" end="10.681179138321996" text="New"/>
-		<timing id="4" start="12.085986" end="14.152562358276644" text="New"/>
-		<timing id="5" start="15.09297" end="16.933151927437642" text="New"/>
-		<timing id="6" start="19.841451" end="20.880544217687074" text="New"/>
-		<timing id="7" start="22.482721" end="23.64952380952381" text="New"/>
-		<timing id="8" start="25.013696" end="26.62167800453515" text="New"/>
-		<timing id="9" start="28.676643" end="29.971156462585036" text="New"/>
-		<timing id="10" start="30.847709" end="32.76916099773243" text="New"/>
-		<timing id="11" start="33.756009" end="35.64843537414966" text="New"/>
-		<timing id="12" start="36.792018" end="39.29396825396825" text="New"/>
-		<timing id="13" start="41.975873" end="43.73478458049887" text="New"/>
-		<timing id="14" start="44.187573" end="46.11482993197279" text="New"/>
-		<timing id="15" start="47.653151" end="48.96507936507936" text="New"/>
-		<timing id="16" start="50.126077" end="51.79791383219955" text="New"/>
-		<timing id="17" start="53.568435" end="55.01968253968254" text="New"/>
-		<timing id="18" start="56.209705" end="57.835102040816324" text="New"/>
+	<creator program="KCIS-SavadD" />
+	<timings text="در میزهای دیگر، مردم لبخند می‌زنند. پس از آن، با صدای بلند می‌خندند. آن‌قدر می‌خندند که نفس نفس می‌زنند.">
+		<timing id="0" start="0" end="1.4106122448979592" text="در" />
+		<timing id="1" start="2.31619" end="4.3363265306122445" text="میزهای" />
+		<timing id="2" start="5.305759" end="6.907936507936508" text="دیگر،" />
+		<timing id="3" start="8.475283" end="10.681179138321996" text="مردم" />
+		<timing id="4" start="12.085986" end="14.152562358276644" text="لبخند" />
+		<timing id="5" start="15.09297" end="16.933151927437642" text="می‌زنند." />
+		<timing id="6" start="19.841451" end="20.880544217687074" text="پس" />
+		<timing id="7" start="22.482721" end="23.64952380952381" text="از" />
+		<timing id="8" start="25.013696" end="26.62167800453515" text="آن،" />
+		<timing id="9" start="28.676643" end="29.971156462585036" text="با" />
+		<timing id="10" start="30.847709" end="32.76916099773243" text="صدای" />
+		<timing id="11" start="33.756009" end="35.64843537414966" text="بلند" />
+		<timing id="12" start="36.792018" end="39.29396825396825" text="می‌خندند." />
+		<timing id="13" start="41.975873" end="43.73478458049887" text="آن‌قدر" />
+		<timing id="14" start="44.187573" end="46.11482993197279" text="می‌خندند" />
+		<timing id="15" start="47.653151" end="48.96507936507936" text="که" />
+		<timing id="16" start="50.126077" end="51.79791383219955" text="نفس" />
+		<timing id="17" start="53.568435" end="55.01968253968254" text="نفس" />
+		<timing id="18" start="56.209705" end="57.835102040816324" text="می‌زنند." />
 	</timings>
 </xml>
