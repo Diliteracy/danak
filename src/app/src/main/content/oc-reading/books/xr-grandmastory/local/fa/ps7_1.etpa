@@ -1,25 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="سرانجام آن‌ها به غاری رسیدند که دیو در آن زندگی می‌کرد. دیو، نغمه را درون قفس هل داد.">
-		<timing id="0" start="0" end="1.4512471655328798" text="New"/>
-		<timing id="1" start="2.414875" end="4.435011337868481" text="New"/>
-		<timing id="2" start="6.646712" end="8.510113378684807" text="New"/>
-		<timing id="3" start="9.682721" end="10.483809523809525" text="New"/>
-		<timing id="4" start="11.743492" end="13.043809523809523" text="New"/>
-		<timing id="5" start="13.920362" end="15.760544217687075" text="New"/>
-		<timing id="6" start="17.890975" end="19.382857142857144" text="New"/>
-		<timing id="7" start="20.747029" end="22.209886621315192" text="New"/>
-		<timing id="8" start="23.243174" end="24.392562358276646" text="New"/>
-		<timing id="9" start="26.163083" end="28.032290249433107" text="New"/>
-		<timing id="10" start="28.850793" end="30.79546485260771" text="New"/>
-		<timing id="11" start="32.542766" end="34.098503401360546" text="New"/>
-		<timing id="12" start="37.030022" end="38.45224489795918" text="New"/>
-		<timing id="13" start="39.520362" end="41.0702947845805" text="New"/>
-		<timing id="14" start="42.184852" end="43.386485260770975" text="New"/>
-		<timing id="15" start="44.820317" end="46.585034013605444" text="New"/>
-		<timing id="16" start="47.850521" end="49.075374149659865" text="New"/>
-		<timing id="17" start="51.687619" end="52.81378684807256" text="New"/>
-		<timing id="18" start="54.317278" end="55.05451247165533" text="New"/>
+	<timings text="سرانجام-آنها-به-غاری-رسیدند-که-در-آن-زندگی-می کرد-دیو-نغمه-را-درون-قفس-هل-داد">
+		<timing id="0" start="0" end="3.2275736961451247" text="سرانجام"/>
+		<timing id="1" start="5.363809" end="7.349115646258503" text="آنها"/>
+		<timing id="2" start="8.254693" end="9.380861678004536" text="به"/>
+		<timing id="3" start="10.373514" end="11.987301587301587" text="غاری"/>
+		<timing id="4" start="12.55619" end="14.309297052154195" text="رسیدند"/>
+		<timing id="5" start="16.133769" end="17.815510204081633" text="که"/>
+		<timing id="6" start="21.902222" end="23.301224489795917" text="در"/>
+		<timing id="7" start="24.706786" end="26.54621315192744" text="آن"/>
+		<timing id="8" start="27.422766" end="29.588027210884352" text="زندگی"/>
+		<timing id="9" start="31.137959" end="33.041995464852604" text="می کرد"/>
+		<timing id="10" start="35.543945" end="37.122902494331065" text="دیو"/>
+		<timing id="11" start="38.057505" end="39.949931972789116" text="نغمه"/>
+		<timing id="12" start="40.745215" end="41.912018140589566" text="را"/>
+		<timing id="13" start="43.374875" end="45.069931972789114" text="درون"/>
+		<timing id="14" start="46.306394" end="47.75764172335601" text="قفس"/>
+		<timing id="15" start="50.137687" end="51.420589569160995" text="هل"/>
+		<timing id="16" start="52.999546" end="53.58004535147392" text="داد"/>
 	</timings>
 </xml>
