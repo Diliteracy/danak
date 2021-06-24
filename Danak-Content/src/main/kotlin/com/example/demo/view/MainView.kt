@@ -49,14 +49,14 @@ class ListSelectView : View("List Select App") {
                 item("Export") {
                     action {
                         val path = FileDialog().save("Please select directory", isDir = false,
-                                FileNameExtensionFilter("All FILES", "allfile"))
+                                null)
                         resource.writeList(path.toString(), selectedLines)
                     }
                 }
                 item("Import") {
                     action {
-                        val path = FileDialog().open("Please select a file", isDir = false,
-                                null)
+                        val path = FileDialog().open("Please import file", isDir = false,
+                                FileNameExtensionFilter("CSV FILes", "csv"))
                         wordList.clear()
                         val tempList = mutableListOf<String>().asObservable()
                         tempList.addAll(resource.getResourceLinesAsList(path.toString()))
@@ -83,22 +83,35 @@ class ListSelectView : View("List Select App") {
             }
         }
         hbox {
-            listview(filteredList) {
-                bindSelected(selectedReading)
-                onDoubleClick { selectedWords.addAll(selectedItem) }
+            vbox {
                 hgrow = Priority.ALWAYS
-                vgrow = Priority.ALWAYS
+
+                label("All words")
+                spacing = 9.0
+                listview(filteredList) {
+                    bindSelected(selectedReading)
+                    onDoubleClick { selectedWords.addAll(selectedItem) }
+                    hgrow = Priority.ALWAYS
+                    vgrow = Priority.ALWAYS
+                }
             }
-            listview(selectedWords) {
-                bindSelected(selectedReading)
+            vbox {
                 hgrow = Priority.ALWAYS
-                vgrow = Priority.ALWAYS
-                selectedWordsList = this
+
+                label("Selected words")
+                spacing = 9.0
+                listview(selectedWords) {
+                    bindSelected(selectedReading)
+                    hgrow = Priority.ALWAYS
+                    vgrow = Priority.ALWAYS
+                    selectedWordsList = this
+                }
             }
-            maxWidth = Double.POSITIVE_INFINITY
+            alignment = Pos.CENTER
             spacing = 9.0
         }
         spacing = 9.0
+        label("Selected line")
         listview(selectedLines) {
             bindSelected(selectedReading)
             isEditable = true
