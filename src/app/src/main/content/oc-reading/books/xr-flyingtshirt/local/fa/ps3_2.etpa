@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="درها-به-هم-کوبیده-می شوند-مرغ ها-سروصدا-می کنند-سگ-پارس-می کند">
-		<timing id="0" start="0" end="1.5325170068027212" text="درها"/>
-		<timing id="1" start="3.174524" end="3.8951473922902493" text="به"/>
-		<timing id="2" start="5.17466" end="6.600272108843537" text="هم"/>
-		<timing id="3" start="7.371531" end="8.968707482993198" text="کوبیده"/>
-		<timing id="4" start="9.929082" end="11.720272108843538" text="می شوند"/>
-		<timing id="5" start="13.011259" end="15.063945578231293" text="مرغ ها"/>
-		<timing id="6" start="17.142687" end="19.02875283446712" text="سر و صدا"/>
-		<timing id="7" start="20.782279" end="22.413061224489795" text="می کنند"/>
-		<timing id="8" start="25.044864" end="26.836462585034013" text="سگ"/>
-		<timing id="9" start="28.276099" end="29.68090702947846" text="پارس"/>
-		<timing id="10" start="30.38949" end="31.648798185941043" text="می کند"/>
+	<timings text="درها-به‌هم-کوبیده-می شوند-مرغ‌ها-سروصدا-می کنند-سگ-پارس-می کند">
+		<timing id="0" start="0" end="1.607981859410431" text="درها"/>
+		<timing id="1" start="3.959002" end="5.410249433106576" text="به‌هم"/>
+		<timing id="2" start="6.873106" end="8.771337868480726" text="کوبیده"/>
+		<timing id="3" start="10.692789" end="12.376235827664399" text="می شوند"/>
+		<timing id="4" start="14.885343" end="16.718367346938777" text="مرغ ها"/>
+		<timing id="5" start="19.115827" end="21.066303854875283" text="سروصدا"/>
+		<timing id="6" start="22.76136" end="24.4215873015873" text="می کنند"/>
+		<timing id="7" start="27.028027" end="28.57795918367347" text="سگ"/>
+		<timing id="8" start="30.093061" end="31.497868480725625" text="پارس"/>
+		<timing id="9" start="32.386031" end="33.66312925170068" text="می کند"/>
 	</timings>
 </xml>
