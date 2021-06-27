@@ -41,8 +41,6 @@ class ListSelectView : View("List Select App") {
     private var selectedWordsList: javafx.scene.control.ListView<String>? = null
     private var selectedLinesList: javafx.scene.control.ListView<String>? = null
     override val root = vbox {
-        paddingAll = 10.0
-        vgrow = Priority.ALWAYS
 
         menubar {
             menu("File") {
@@ -82,66 +80,72 @@ class ListSelectView : View("List Select App") {
                 }
             }
         }
-        hbox {
-            vbox {
-                hgrow = Priority.ALWAYS
 
-                label("All words")
-                spacing = 9.0
-                listview(filteredList) {
-                    bindSelected(selectedReading)
-                    onDoubleClick { selectedWords.addAll(selectedItem) }
-                    hgrow = Priority.ALWAYS
-                    vgrow = Priority.ALWAYS
-                }
-            }
-            vbox {
-                hgrow = Priority.ALWAYS
-
-                label("Selected words")
-                spacing = 9.0
-                listview(selectedWords) {
-                    bindSelected(selectedReading)
-                    hgrow = Priority.ALWAYS
-                    vgrow = Priority.ALWAYS
-                    selectedWordsList = this
-                }
-            }
-            alignment = Pos.CENTER
-            spacing = 9.0
-        }
-        spacing = 9.0
-        label("Selected line")
-        listview(selectedLines) {
-            bindSelected(selectedReading)
-            isEditable = true
-            cellFactory = TextFieldListCell.forListView()
-            hgrow = Priority.ALWAYS
+        vbox {
+            paddingAll = 10.0
             vgrow = Priority.ALWAYS
-            selectedLinesList = this
-        }
-        hbox {
-            hgrow = Priority.ALWAYS
-            label("Search word")
-            textfield(wordFilter) {
-                hgrow = Priority.NEVER
-            }
-            button("Add Line") {
-                action {
-                    if (selectedWords.isNotEmpty()) {
-                        selectedLines.add(selectedWords.joinToString())
-                        selectedWords.clear()
+
+            hbox {
+                vbox {
+                    hgrow = Priority.ALWAYS
+
+                    label("All words")
+                    spacing = 9.0
+                    listview(filteredList) {
+                        bindSelected(selectedReading)
+                        onDoubleClick { selectedWords.addAll(selectedItem) }
+                        hgrow = Priority.ALWAYS
+                        vgrow = Priority.ALWAYS
                     }
                 }
+                vbox {
+                    hgrow = Priority.ALWAYS
+
+                    label("Selected words")
+                    spacing = 9.0
+                    listview(selectedWords) {
+                        bindSelected(selectedReading)
+                        hgrow = Priority.ALWAYS
+                        vgrow = Priority.ALWAYS
+                        selectedWordsList = this
+                    }
+                }
+                alignment = Pos.CENTER
+                spacing = 9.0
             }
-            button("Delete Line") {
-                action { selectedLinesList?.selectedItem?.let { selectedLines.remove(it) } }
-            }
-            button("Delete Word") {
-                action { selectedWordsList?.selectedItem?.let { selectedWords.remove(it) } }
-            }
-            alignment = Pos.CENTER_LEFT
             spacing = 9.0
+            label("Selected line")
+            listview(selectedLines) {
+                bindSelected(selectedReading)
+                isEditable = true
+                cellFactory = TextFieldListCell.forListView()
+                hgrow = Priority.ALWAYS
+                vgrow = Priority.ALWAYS
+                selectedLinesList = this
+            }
+            hbox {
+                hgrow = Priority.ALWAYS
+                label("Search word")
+                textfield(wordFilter) {
+                    hgrow = Priority.NEVER
+                }
+                button("Add Line") {
+                    action {
+                        if (selectedWords.isNotEmpty()) {
+                            selectedLines.add(selectedWords.joinToString())
+                            selectedWords.clear()
+                        }
+                    }
+                }
+                button("Delete Line") {
+                    action { selectedLinesList?.selectedItem?.let { selectedLines.remove(it) } }
+                }
+                button("Delete Word") {
+                    action { selectedWordsList?.selectedItem?.let { selectedWords.remove(it) } }
+                }
+                alignment = Pos.CENTER_LEFT
+                spacing = 9.0
+            }
         }
     }
 }
