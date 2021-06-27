@@ -46,9 +46,26 @@ class ListSelectView : View("List Select App") {
             menu("File") {
                 item("Export") {
                     action {
-                        val path = FileDialog().save("Please select directory", isDir = false,
-                                null)
-                        resource.writeList(path.toString(), selectedLines)
+                        val path = FileDialog().save("Please enter a name", isDir = false,
+                                FileNameExtensionFilter("TEXT FILes", "txt"))
+                        val selectedLinesFc = mutableListOf<String>().asObservable()
+                        var finaLine = ""
+
+                        for (item in selectedLines) {
+                            val s = ","
+                            val w = item.trim()
+                            val text = w.split(s)
+
+                            for (item2 in text) {
+                                val c = "fc_n_"
+                                val mw = item2.trim()
+                                finaLine += "$c$mw"+ ","
+                            }
+                            finaLine = finaLine.dropLast(1)
+                            selectedLinesFc.add(finaLine)
+                        }
+
+                        resource.writeList(path.toString(), selectedLinesFc)
                     }
                 }
                 item("Import") {
