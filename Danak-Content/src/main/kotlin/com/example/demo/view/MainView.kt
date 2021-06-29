@@ -4,8 +4,8 @@ package com.example.demo.view
 import javafx.beans.property.SimpleObjectProperty
 import javafx.beans.property.SimpleStringProperty
 import javafx.geometry.Pos
+import javafx.scene.control.TabPane
 import javafx.scene.control.cell.TextFieldListCell
-import javafx.scene.layout.BackgroundFill
 import javafx.scene.layout.Priority
 import javafx.scene.paint.Color
 import me.xdrop.fuzzywuzzy.FuzzySearch
@@ -13,13 +13,11 @@ import service.io.FileDialog
 import service.io.resource.Resource
 import service.io.resource.file.FileResource
 import tornadofx.*
-import tornadofx.WizardStyles.Companion.graphic
-import java.awt.Button
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.system.exitProcess
 
 
-class ListSelectView : View("List Select App") {
+class ListSelectView : View("کمک کننده به تیم محتوا") {
 
     private val wordList = mutableListOf<String>().asObservable()
 
@@ -53,6 +51,7 @@ class ListSelectView : View("List Select App") {
     override val root = tabpane {
 
         tab("انتخاب کلمات") {
+            tabClosingPolicy = TabPane.TabClosingPolicy.UNAVAILABLE
             vbox {
                 menubar {
                     menu("فایل") {
@@ -191,6 +190,7 @@ class ListSelectView : View("List Select App") {
             }
         }
         tab("دمو") {
+            tabClosingPolicy = TabPane.TabClosingPolicy.UNAVAILABLE
             hbox {
 
 
