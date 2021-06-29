@@ -28,7 +28,6 @@ class ListSelectView : View("کمک کننده به تیم محتوا") {
 
     private fun fuzzyMatching(prop: String?, item: String): Boolean {
         if (prop.isNullOrEmpty()) return true
-        if (item.contains(prop)) return true
         if (FuzzySearch.ratio(prop, item) > 60) return true
         return false
     }
