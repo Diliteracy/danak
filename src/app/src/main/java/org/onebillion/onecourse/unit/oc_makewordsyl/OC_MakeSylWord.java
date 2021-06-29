@@ -14,7 +14,7 @@ import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBSyllable;
 import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_meetletter.OC_LetterBox;
@@ -283,7 +283,7 @@ public class OC_MakeSylWord extends OC_SectionController
             waitForSecs(0.3f);
             playAudioQueued(OBUtils.insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
 
     }
 

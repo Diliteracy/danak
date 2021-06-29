@@ -8,7 +8,7 @@ public interface ISplashScreenMenu extends IMenu {
     void setOnClickListener(OnClickEvent action);
 
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
+     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
      * @return
      */
     SecretDialog getSecretDialog();

@@ -5,7 +5,7 @@ import java.util.List;
 public interface IStudyMenu extends IMenu {
 
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
+     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
      * @return
      */
     SecretDialog getSecretDialog();

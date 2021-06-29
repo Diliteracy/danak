@@ -62,11 +62,11 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
 
-public class AppController {
+public class SessionController {
 
-    private static final AppController instance = new AppController();
+    private static final SessionController instance = new SessionController();
 
-    public static AppController getInstance() {
+    public static SessionController getInstance() {
         return instance;
     }
 
@@ -101,7 +101,7 @@ public class AppController {
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
-    private AppController() {
+    private SessionController() {
         lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
@@ -119,10 +119,6 @@ public class AppController {
         Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).blockingSubscribe();
     }
 
-    /**
-     * اولین متد بعد از ساخته شدن AppController
-     * این متد اولین منو رو اجرا میکند
-     */
     public void initialize() {
         if (initialized.get())
             return;
@@ -782,7 +778,7 @@ public class AppController {
     private void onUserMenuClosed() {
         userMenu = null;
 
-        // reinitialize AppController (session) if user changed
+        // reinitialize session if user changed
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (lastActiveUserId != currentUserId) {
             cleanUpAllSections();
