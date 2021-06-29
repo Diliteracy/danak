@@ -204,7 +204,7 @@ public interface IGridMenu extends IMenu {
     void disablePreviousGridButton();
 
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به AppController برمیگرداند
+     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
      * @return
      */
     SecretDialog getSecretDialog();

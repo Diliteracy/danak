@@ -29,7 +29,7 @@
             android:name="org.onebillion.onecourse.mainui.activity.MainActivity"
             android:launchMode="singleTask"
             android:screenOrientation="landscape"
-            android:configChanges="orientation|screenSize|keyboardHidden">
+            android:configChanges="locale|layoutDirection|orientation|screenSize|keyboardHidden">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
