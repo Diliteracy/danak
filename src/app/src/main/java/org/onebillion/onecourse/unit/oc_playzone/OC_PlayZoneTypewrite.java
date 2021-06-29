@@ -17,7 +17,7 @@ import org.onebillion.onecourse.core.media.OBAudioManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.widget.OBControl;
@@ -769,7 +769,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         if (!_aborting)
             exitEvent();
 
-        AppController.getInstance().onBackToPlayZoneMenu(thumbname);
+        SessionController.getInstance().onBackToPlayZoneMenu(thumbname);
     }
 
     public void touchUpKey(OBGroup key) {
