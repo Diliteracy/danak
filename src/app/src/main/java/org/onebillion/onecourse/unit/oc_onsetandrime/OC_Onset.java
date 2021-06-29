@@ -16,7 +16,7 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBImage;
@@ -452,7 +452,7 @@ public class OC_Onset extends OC_Reading {
 
             waitForSecs(0.8f);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         } catch (Exception exception) {
         }
     }

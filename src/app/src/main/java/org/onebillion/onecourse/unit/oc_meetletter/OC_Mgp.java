@@ -13,7 +13,7 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.widget.OBControl;
@@ -227,7 +227,7 @@ public class OC_Mgp extends OC_SectionController
             playTargetLetter();
             waitForSecs(0.3f);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
 
     }
 
