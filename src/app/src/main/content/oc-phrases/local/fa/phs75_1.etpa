@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چکمه‌ها گِلی شده‌اند">
+		<timing id="0" start="0" end="2.0549659863945577" text="New"/>
+		<timing id="1" start="2.629659" end="4.20281179138322" text="New"/>
+		<timing id="2" start="4.63238" end="6.629297052154195" text="New"/>
+	</timings>
+</xml>

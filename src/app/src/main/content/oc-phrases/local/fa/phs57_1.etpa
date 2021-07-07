@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بز جانوری گیاه‌خوار است">
+		<timing id="0" start="0" end="1.6253968253968254" text="New"/>
+		<timing id="1" start="2.45551" end="4.893605442176871" text="New"/>
+		<timing id="2" start="5.212879" end="7.56390022675737" text="New"/>
+		<timing id="3" start="8.306938" end="9.636281179138322" text="New"/>
+	</timings>
+</xml>

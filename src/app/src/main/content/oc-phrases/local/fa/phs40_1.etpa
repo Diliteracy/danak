@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من برای مامان یک لیوان آب خنک آوردم">
+		<timing id="0" start="0" end="1.6370068027210884" text="New"/>
+		<timing id="1" start="2.42068" end="4.27827664399093" text="New"/>
+		<timing id="2" start="4.93424" end="7.000816326530612" text="New"/>
+		<timing id="3" start="7.42458" end="8.730702947845804" text="New"/>
+		<timing id="4" start="9.276371" end="11.360362811791383" text="New"/>
+		<timing id="5" start="11.940861" end="13.676553287981859" text="New"/>
+		<timing id="6" start="13.862312" end="15.598004535147393" text="New"/>
+		<timing id="7" start="15.969523" end="18.088344671201813" text="New"/>
+	</timings>
+</xml>

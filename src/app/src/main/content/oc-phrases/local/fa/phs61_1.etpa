@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ لباس من را اتو کرد">
+		<timing id="0" start="0" end="2.6644897959183673" text="New"/>
+		<timing id="1" start="3.477188" end="5.276734693877551" text="New"/>
+		<timing id="2" start="5.857233" end="7.430385487528345" text="New"/>
+		<timing id="3" start="7.761269" end="9.36344671201814" text="New"/>
+		<timing id="4" start="9.78721" end="11.319727891156463" text="New"/>
+		<timing id="5" start="11.993106" end="13.479183673469388" text="New"/>
+	</timings>
+</xml>

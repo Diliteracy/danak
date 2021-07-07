@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ یک ساعت دیواری بزرگ دارد">
+		<timing id="0" start="0" end="2.641269841269841" text="New"/>
+		<timing id="1" start="3.616507" end="4.916825396825397" text="New"/>
+		<timing id="2" start="5.195464" end="7.267845804988662" text="New"/>
+		<timing id="3" start="7.63356" end="10.31546485260771" text="New"/>
+		<timing id="4" start="10.924988" end="12.794195011337868" text="New"/>
+		<timing id="5" start="13.235374" end="14.779501133786848" text="New"/>
+	</timings>
+</xml>

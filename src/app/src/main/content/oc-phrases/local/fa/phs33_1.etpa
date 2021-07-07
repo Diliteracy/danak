@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک تمساح در دریاچه است">
+		<timing id="0" start="0" end="1.5441269841269842" text="New"/>
+		<timing id="1" start="2.345215" end="4.260861678004535" text="New"/>
+		<timing id="2" start="4.823945" end="6.222947845804988" text="New"/>
+		<timing id="3" start="6.449342" end="8.817777777777778" text="New"/>
+		<timing id="4" start="9.479546" end="10.588299319727891" text="New"/>
+	</timings>
+</xml>
