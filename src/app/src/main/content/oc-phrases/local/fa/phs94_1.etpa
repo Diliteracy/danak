@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مورچه روی برگ است">
+		<timing id="0" start="0" end="1.555736961451247" text="New"/>
+		<timing id="1" start="2.16526" end="3.900952380952381" text="New"/>
+		<timing id="2" start="4.011247" end="5.566984126984127" text="New"/>
+		<timing id="3" start="6.025578" end="7.116916099773243" text="New"/>
+	</timings>
+</xml>

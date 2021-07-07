@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک قورباغه‌ سبز توی بشقاب‌ است">
+		<timing id="0" start="0" end="1.555736961451247" text="New"/>
+		<timing id="1" start="1.816961" end="3.6629478458049887" text="New"/>
+		<timing id="2" start="4.533696" end="6.251972789115646" text="New"/>
+		<timing id="3" start="6.931156" end="8.272108843537415" text="New"/>
+		<timing id="4" start="8.852607" end="10.762448979591836" text="New"/>
+		<timing id="5" start="11.865396" end="13.246984126984128" text="New"/>
+	</timings>
+</xml>

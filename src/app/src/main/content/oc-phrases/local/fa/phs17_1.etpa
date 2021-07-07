@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="او می‌خواهد یک خانه بسازد">
+		<timing id="0" start="0" end="1.5034920634920634" text="New"/>
+		<timing id="1" start="1.927256" end="3.9299773242630387" text="New"/>
+		<timing id="2" start="4.260861" end="5.520544217687075" text="New"/>
+		<timing id="3" start="5.764353" end="7.366530612244898" text="New"/>
+		<timing id="4" start="7.755464" end="9.293786848072562" text="New"/>
+	</timings>
+</xml>

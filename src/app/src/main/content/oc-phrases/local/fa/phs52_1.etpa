@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="قورباغه در آب و خشکی زندگی می‌کند">
+		<timing id="0" start="0" end="2.182675736961451" text="New"/>
+		<timing id="1" start="2.53678" end="3.9706122448979593" text="New"/>
+		<timing id="2" start="4.249251" end="5.834013605442177" text="New"/>
+		<timing id="3" start="6.344852" end="7.813514739229025" text="New"/>
+		<timing id="4" start="8.022494" end="9.798820861678005" text="New"/>
+		<timing id="5" start="10.762448" end="12.620045351473923" text="New"/>
+		<timing id="6" start="13.078639" end="14.640181405895692" text="New"/>
+	</timings>
+</xml>
