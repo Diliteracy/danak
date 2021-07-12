@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن مرد می‌خواست کیف زن را از او بدزدد.">
+		<timing id="0" start="0.505034" end="1.5789569160997732" text="New"/>
+		<timing id="1" start="2.356825" end="3.633922902494331" text="New"/>
+		<timing id="2" start="4.417596" end="6.072018140589569" text="New"/>
+		<timing id="3" start="7.256235" end="8.428843537414966" text="New"/>
+		<timing id="4" start="9.328616" end="10.6637641723356" text="New"/>
+		<timing id="5" start="11.383582" end="12.527165532879819" text="New"/>
+		<timing id="6" start="13.484988" end="14.286077097505668" text="New"/>
+		<timing id="7" start="15.731519" end="16.70095238095238" text="New"/>
+		<timing id="8" start="18.012879" end="19.661496598639456" text="New"/>
+	</timings>
+</xml>

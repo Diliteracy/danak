@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدر بوق زد تا آن پسر از جلوی ماشین کنار برود.">
+		<timing id="0" start="0.696598" end="1.921451247165533" text="New"/>
+		<timing id="1" start="3.099863" end="4.429206349206349" text="New"/>
+		<timing id="2" start="5.590204" end="6.623492063492064" text="New"/>
+		<timing id="3" start="7.981859" end="8.991927437641724" text="New"/>
+		<timing id="4" start="10.315464" end="11.284897959183674" text="New"/>
+		<timing id="5" start="12.77678" end="14.088707482993197" text="New"/>
+		<timing id="6" start="15.580589" end="16.35265306122449" text="New"/>
+		<timing id="7" start="17.64136" end="18.87201814058957" text="New"/>
+		<timing id="8" start="20.114285" end="22.00671201814059" text="New"/>
+		<timing id="9" start="22.790385" end="24.235827664399093" text="New"/>
+		<timing id="10" start="25.303945" end="26.74358276643991" text="New"/>
+	</timings>
+</xml>

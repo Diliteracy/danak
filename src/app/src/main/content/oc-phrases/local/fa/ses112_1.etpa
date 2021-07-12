@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما می‌خواهیم به عروسی برویم. من یک پیراهن زرد پوشیدم.">
+		<timing id="0" start="0.673378" end="1.7066666666666668" text="New"/>
+		<timing id="1" start="2.56" end="4.8588027175991355" text="New"/>
+		<timing id="2" start="6.141678" end="7.291065759637188" text="New"/>
+		<timing id="3" start="8.515918" end="10.164535147392291" text="New"/>
+		<timing id="4" start="11.261678" end="12.823236015788186" text="New"/>
+		<timing id="5" start="14.541496" end="15.62122448979592" text="New"/>
+		<timing id="6" start="16.538412" end="17.47302245545016" text="New"/>
+		<timing id="7" start="18.721088" end="20.735442408005106" text="New"/>
+		<timing id="8" start="21.751292" end="23.208359152557247" text="New"/>
+		<timing id="9" start="24.607346" end="26.389497854289584" text="New"/>
+	</timings>
+</xml>

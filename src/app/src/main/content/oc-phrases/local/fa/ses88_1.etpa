@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="فیل گیاه‌خوار است و عاج و خرطوم دارد.">
+		<timing id="0" start="0.255419" end="1.7182766439909296" text="New"/>
+		<timing id="1" start="3.024399" end="5.404444444444445" text="New"/>
+		<timing id="2" start="6.519002" end="7.471020408163265" text="New"/>
+		<timing id="3" start="8.597188" end="9.665314723496449" text="New"/>
+		<timing id="4" start="10.983038" end="12.132426303854876" text="New"/>
+		<timing id="5" start="13.125079" end="14.245442176870748" text="New"/>
+		<timing id="6" start="14.785306" end="16.759002267573695" text="New"/>
+		<timing id="7" start="17.56009" end="19.18548752834467" text="New"/>
+	</timings>
+</xml>

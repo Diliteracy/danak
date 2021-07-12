@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باد بادکنک میترا را به آسمان برد و در مزرعه‌ی خانم گل‌بو انداخت.">
+		<timing id="0" start="0.371519" end="1.6370068027210884" text="New"/>
+		<timing id="1" start="3.169523" end="5.189682858582688" text="New"/>
+		<timing id="2" start="6.211337" end="7.83092970521542" text="New"/>
+		<timing id="3" start="8.881632" end="10.060045351473923" text="New"/>
+		<timing id="4" start="11.859591" end="12.794201593772154" text="New"/>
+		<timing id="5" start="14.518276" end="16.07981859410431" text="New"/>
+		<timing id="6" start="18.059319" end="19.06359040206368" text="New"/>
+		<timing id="7" start="21.379773" end="22.38984126984127" text="New"/>
+		<timing id="8" start="23.812063" end="24.961461076934064" text="New"/>
+		<timing id="9" start="26.464943" end="28.30514499045089" text="New"/>
+		<timing id="10" start="29.315192" end="30.789659863945577" text="New"/>
+		<timing id="11" start="32.269931" end="33.7037641723356" text="New"/>
+		<timing id="12" start="35.137596" end="36.6875283446712" text="New"/>
+	</timings>
+</xml>

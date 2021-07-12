@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="صدای بوق آن ماشین مادرم را از خواب بیدار کرد.">
+		<timing id="0" start="0.754648" end="2.374257301609357" text="New"/>
+		<timing id="1" start="4.028661" end="5.375419501133787" text="New"/>
+		<timing id="2" start="6.844081" end="7.796099773242631" text="New"/>
+		<timing id="3" start="9.781405" end="11.354557823129252" text="New"/>
+		<timing id="4" start="13.612698" end="15.36" text="New"/>
+		<timing id="5" start="16.991201" end="18.140589569160998" text="New"/>
+		<timing id="6" start="19.324807" end="20.21297052154195" text="New"/>
+		<timing id="7" start="21.478458" end="22.813605442176872" text="New"/>
+		<timing id="8" start="24.421587" end="26.17469387755102" text="New"/>
+		<timing id="9" start="28.02068" end="29.251348926970326" text="New"/>
+	</timings>
+</xml>

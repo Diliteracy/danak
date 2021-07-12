@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نیما از کتاب‌خانه دو کتاب امانت گرفته است.">
+		<timing id="0" start="0.516642" end="2.037566467187291" text="New"/>
+		<timing id="1" start="3.604897" end="4.626583862639966" text="New"/>
+		<timing id="2" start="5.897868" end="8.150230586901383" text="New"/>
+		<timing id="3" start="10.210975" end="11.215245730861868" text="New"/>
+		<timing id="4" start="12.921904" end="14.291882086167801" text="New"/>
+		<timing id="5" start="16.294602" end="17.629763205167258" text="New"/>
+		<timing id="6" start="19.498956" end="20.950218475222293" text="New"/>
+		<timing id="7" start="23.225759" end="24.166174470653594" text="New"/>
+	</timings>
+</xml>

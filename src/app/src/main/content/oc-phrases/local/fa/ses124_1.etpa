@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک مارمولک روی صندلی است. من از آن نمی‌ترسم.">
+		<timing id="0" start="0.487619" end="1.4222222222222223" text="New"/>
+		<timing id="1" start="2.47873" end="4.1912201571091705" text="New"/>
+		<timing id="2" start="5.369614" end="6.681554237324048" text="New"/>
+		<timing id="3" start="8.144399" end="9.8743043206333" text="New"/>
+		<timing id="4" start="11.261678" end="12.120816326530612" text="New"/>
+		<timing id="5" start="13.960997" end="15.1684460815761" text="New"/>
+		<timing id="6" start="16.166893" end="16.88671535324063" text="New"/>
+		<timing id="7" start="17.85034" end="19.133254478767203" text="New"/>
+		<timing id="8" start="19.916916" end="22.11700680272109" text="New"/>
+	</timings>
+</xml>
