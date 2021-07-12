@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بیست و یک روز طول می‌کشد تا جوجه‌های مرغ از تخم بیرون بیایند.">
+		<timing id="0" start="0.766258" end="1.9504761904761905" text="New"/>
+		<timing id="1" start="3.343673" end="4.121541950113379" text="New"/>
+		<timing id="2" start="5.915283" end="6.791836734693877" text="New"/>
+		<timing id="3" start="8.394013" end="9.415691609977324" text="New"/>
+		<timing id="4" start="11.064308" end="12.434285714285714" text="New"/>
+		<timing id="5" start="13.514013" end="15.121995464852608" text="New"/>
+		<timing id="6" start="16.805442" end="17.890975056689342" text="New"/>
+		<timing id="7" start="19.771791" end="21.73968253968254" text="New"/>
+		<timing id="8" start="22.627845" end="23.939785529841053" text="New"/>
+		<timing id="9" start="25.14721" end="25.971519274376416" text="New"/>
+		<timing id="10" start="27.045442" end="28.34575963718821" text="New"/>
+		<timing id="11" start="29.135238" end="30.853514739229023" text="New"/>
+		<timing id="12" start="31.898412" end="33.59929254393587" text="New"/>
+	</timings>
+</xml>

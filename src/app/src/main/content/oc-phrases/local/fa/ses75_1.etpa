@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ‌ هانا برای‌اش عروسکی با موهای مشکی بافته است.">
+		<timing id="0" start="0.557278" end="3.326292819825445" text="New"/>
+		<timing id="1" start="4.928435" end="6.455162926835167" text="New"/>
+		<timing id="2" start="9.171882" end="10.855346702407203" text="New"/>
+		<timing id="3" start="13.525623" end="15.330994803992205" text="New"/>
+		<timing id="4" start="17.385941" end="18.355374149659863" text="New"/>
+		<timing id="5" start="19.632471" end="21.484283487977937" text="New"/>
+		<timing id="6" start="23.161904" end="24.65380185602274" text="New"/>
+		<timing id="7" start="26.552018" end="28.0497052154195" text="New"/>
+		<timing id="8" start="30.000181" end="30.934784580498867" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مارمولک یک جانور خزنده است و حس بویایی قوی دارد.">
+		<timing id="0" start="0.592108" end="2.3568253968253967" text="New"/>
+		<timing id="1" start="3.784852" end="4.673021753323836" text="New"/>
+		<timing id="2" start="5.822403" end="7.2852753400962795" text="New"/>
+		<timing id="3" start="8.301133" end="9.926547638808254" text="New"/>
+		<timing id="4" start="11.006258" end="11.871207343303759" text="New"/>
+		<timing id="5" start="13.345668" end="14.506676671966781" text="New"/>
+		<timing id="6" start="15.412244" end="16.799637188208617" text="New"/>
+		<timing id="7" start="17.693605" end="19.760181405895693" text="New"/>
+		<timing id="8" start="20.880544" end="22.093797643264793" text="New"/>
+		<timing id="9" start="23.730793" end="25.135614598492797" text="New"/>
+	</timings>
+</xml>

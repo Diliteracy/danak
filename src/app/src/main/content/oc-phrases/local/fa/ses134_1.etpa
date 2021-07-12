@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر هانا جلوی در خانه منتظر بود تا هانا از مدرسه بیابد.">
+		<timing id="0" start="0.365714" end="1.8459863945578232" text="New"/>
+		<timing id="1" start="3.140498" end="4.533709661056453" text="New"/>
+		<timing id="2" start="5.804988" end="6.820861678004535" text="New"/>
+		<timing id="3" start="8.138593" end="9.079008937773773" text="New"/>
+		<timing id="4" start="10.414149" end="12.004733053256595" text="New"/>
+		<timing id="5" start="13.734603" end="15.656075924387379" text="New"/>
+		<timing id="6" start="17.084081" end="17.850344173280785" text="New"/>
+		<timing id="7" start="18.901043" end="19.969169598779892" text="New"/>
+		<timing id="8" start="20.886349" end="22.378246300467183" text="New"/>
+		<timing id="9" start="23.289614" end="24.456427326625995" text="New"/>
+		<timing id="10" start="25.048526" end="26.755192743764173" text="New"/>
+		<timing id="11" start="27.86975" end="29.141043083900225" text="New"/>
+	</timings>
+</xml>
