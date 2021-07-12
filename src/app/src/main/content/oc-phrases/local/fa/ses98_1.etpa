@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="قورباغه زبان درازی دارد و با آن حشره‌ها را شکار می‌کند.">
+		<timing id="0" start="0.528253" end="2.3045804988662133" text="New"/>
+		<timing id="1" start="4.435011" end="6.14748316872886" text="New"/>
+		<timing id="2" start="7.3317" end="8.968724685088135" text="New"/>
+		<timing id="3" start="10.437369" end="11.871201814058956" text="New"/>
+		<timing id="4" start="13.322448" end="14.413786848072561" text="New"/>
+		<timing id="5" start="15.493514" end="16.381683884843113" text="New"/>
+		<timing id="6" start="17.58331" end="18.73269841269841" text="New"/>
+		<timing id="7" start="19.99238" end="21.652625262908668" text="New"/>
+		<timing id="8" start="23.417324" end="24.560907029478457" text="New"/>
+		<timing id="9" start="25.32136" end="26.726167800453513" text="New"/>
+		<timing id="10" start="27.75365" end="29.135238095238094" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مرغ پرنده است اما نمی‌تواند در آسمان پرواز کند">
+		<timing id="0" start="0" end="1.6137868480725623" text="New"/>
+		<timing id="1" start="3.976417" end="5.804988662131519" text="New"/>
+		<timing id="2" start="8.469478" end="9.868480725623582" text="New"/>
+		<timing id="3" start="12.32399" end="14.077097505668934" text="New"/>
+		<timing id="4" start="15.934693" end="18.500498866213153" text="New"/>
+		<timing id="5" start="20.03882" end="21.722267573696143" text="New"/>
+		<timing id="6" start="23.034195" end="25.112380952380953" text="New"/>
+		<timing id="7" start="26.702947" end="28.862403628117914" text="New"/>
+		<timing id="8" start="30.481995" end="31.846167800453514" text="New"/>
+	</timings>
+</xml>

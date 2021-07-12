@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="امروز در کلاس شمارورزی یاد گرفتیم که مربع چهار گوشه‌ی برابر دارد.">
+		<timing id="0" start="0.667573" end="2.182675736961451" text="New"/>
+		<timing id="1" start="3.006984" end="3.924172335600907" text="New"/>
+		<timing id="2" start="4.731065" end="6.42031746031746" text="New"/>
+		<timing id="3" start="7.796099" end="10.303854875283447" text="New"/>
+		<timing id="4" start="12.039546" end="13.380498866213152" text="New"/>
+		<timing id="5" start="14.878185" end="16.468769334435734" text="New"/>
+		<timing id="6" start="18.599183" end="19.568616780045353" text="New"/>
+		<timing id="7" start="20.787664" end="22.360816326530614" text="New"/>
+		<timing id="8" start="23.933968" end="25.385229813090774" text="New"/>
+		<timing id="9" start="26.865487" end="28.496706456732777" text="New"/>
+		<timing id="10" start="29.785396" end="31.724263038548752" text="New"/>
+		<timing id="11" start="33.355463" end="34.60354873675296" text="New"/>
+	</timings>
+</xml>

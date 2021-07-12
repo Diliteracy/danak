@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدرم با نارگیل شیرینی پخت و مادرم سوپ لوبیا درست کرد.">
+		<timing id="0" start="0.476009" end="1.6718367346938776" text="New"/>
+		<timing id="1" start="2.356825" end="3.111473922902494" text="New"/>
+		<timing id="2" start="3.924172" end="5.416054421768708" text="New"/>
+		<timing id="3" start="5.741133" end="7.099501133786848" text="New"/>
+		<timing id="4" start="8.312742" end="9.386666666666667" text="New"/>
+		<timing id="5" start="11.650612" end="12.788390022675737" text="New"/>
+		<timing id="6" start="15.04653" end="16.62548752834467" text="New"/>
+		<timing id="7" start="19.005532" end="20.491609977324263" text="New"/>
+		<timing id="8" start="22.267936" end="23.73079365079365" text="New"/>
+		<timing id="9" start="25.234285" end="26.5578231292517" text="New"/>
+		<timing id="10" start="28.177414965986394" end="29.361632653061225" text="New"/>
+	</timings>
+</xml>

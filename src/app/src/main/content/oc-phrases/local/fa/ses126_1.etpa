@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کامیون یک خودروی بزرگ است که جای بار دارد.">
+		<timing id="0" start="0.568888" end="1.9911250658718" text="New"/>
+		<timing id="1" start="2.931519" end="3.8835374149659865" text="New"/>
+		<timing id="2" start="4.76009" end="6.159092970521542" text="New"/>
+		<timing id="3" start="6.965986" end="8.481088435374149" text="New"/>
+		<timing id="4" start="9.717551" end="10.594104308390023" text="New"/>
+		<timing id="5" start="11.946666" end="12.968344671201814" text="New"/>
+		<timing id="6" start="13.990022" end="15.394829931972788" text="New"/>
+		<timing id="7" start="16.364263" end="17.693617992684914" text="New"/>
+		<timing id="8" start="18.924263" end="20.300045351473923" text="New"/>
+	</timings>
+</xml>

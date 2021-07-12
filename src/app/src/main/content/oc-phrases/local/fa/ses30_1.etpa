@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="برای درست کردن سوپ به هویج و قارچ بیش‌تری نیاز داریم">
+		<timing id="0" start="0" end="2.5483900226757368" text="New"/>
+		<timing id="1" start="4.940045" end="6.379682539682539" text="New"/>
+		<timing id="2" start="8.277913" end="10.385124716553287" text="New"/>
+		<timing id="3" start="11.726077" end="13.357278911564626" text="New"/>
+		<timing id="4" start="15.319365" end="16.65451247165533" text="New"/>
+		<timing id="5" start="17.931609" end="19.818231292517005" text="New"/>
+		<timing id="6" start="20.503219" end="22.029931972789115" text="New"/>
+		<timing id="7" start="23.150294" end="25.14140589569161" text="New"/>
+		<timing id="8" start="26.940952" end="29.42548752834467" text="New"/>
+		<timing id="9" start="31.753287" end="33.70956916099773" text="New"/>
+		<timing id="10" start="35.009886" end="36.95455782312925" text="New"/>
+	</timings>
+</xml>

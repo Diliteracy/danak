@@ -1,35 +1,165 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sentences>
-    <sentence id="se1" type="sentences" imagename="ph_cat_in_hat">The cat has a red hat.</sentence>
-    <sentence id="se2" type="sentences" imagename="ph_boy_with_dog_in_bag">The boy put his dog in a big bag.</sentence>
-    <sentence id="se3" type="sentences" imagename="ph_duck_in_grass">The duck is off to the pond.</sentence>
-    <sentence id="se3a" type="sentences" imagename="ph_mouse_on_shelf">There is a mouse on the shelf.</sentence>
-    <sentence id="se3b" type="sentences" imagename="ph_bottle_with_flower">My mum put a yellow flower in the green bottle. </sentence>
-    <sentence id="se3c" type="sentences" imagename="ph_bowl_with_sweets">There are sweets in the bowl but I will not eat them. </sentence>
-    <sentence id="se3d" type="sentences" imagename="ph_boat_on_lake">I saw a boy in a boat on the lake.</sentence>
-    <sentence id="se3e" type="sentences" imagename="ph_goat_with_balloon">The happy goat has a pink balloon. </sentence>
-    <sentence id="se4" type="sentences" imagename="ph_camel_at_door">The cam/el is at the door.</sentence>
-    <sentence id="se5" type="sentences" imagename="ph_carrot_and_mushroom">Chop the car/rot and mush/room.</sentence>
-    <sentence id="se6" type="sentences" imagename="ph_cat_in_hat">The cat put her hat on, and set off for town.</sentence>
-    <sentence id="se7" type="sentences" imagename="ph_boy_with_dog_in_bag">The big dog is black, and his bas/ket is red.</sentence>
-    <sentence id="se8" type="sentences" imagename="ph_duck_in_grass">The duck is look/ing for her duck/lings, which the fox took.</sentence>
-    <sentence id="se9" type="sentences" imagename="ph_camel_at_door">The cam/el wait/ed at the door, but Tom did not come out.</sentence>
-    <sentence id="se10" type="sentences" imagename="ph_carrot_and_mushroom">There is just one car/rot left, and one mush/room.</sentence>
-    <sentence id="se11" type="sentences" imagename="ph_cat_in_hat">Have you ev/er seen a cat with a hat?</sentence>
-    <sentence id="se12" type="sentences" imagename="ph_boy_with_dog_in_bag">Why is the dog sit/ting in that big bag?</sentence>
-    <sentence id="se13" type="sentences" imagename="ph_duck_in_grass">Do all ducks look like this one?</sentence>
-    <sentence id="se14" type="sentences" imagename="ph_camel_at_door">Why is that cam/el stand/ing at my door?</sentence>
-    <sentence id="se15" type="sentences" imagename="ph_carrot_and_mushroom">Where are the rest of the car/rots and mush/rooms?</sentence>
-    <sentence id="se16" type="sentences" imagename="ph_cat_in_hat">What a smart red hat!</sentence>
-    <sentence id="se17" type="sentences" imagename="ph_boy_with_dog_in_bag">I want a big dog like that one!</sentence>
-    <sentence id="se18" type="sentences" imagename="ph_duck_in_grass">The poor duck has lost its duck/lings!</sentence>
-    <sentence id="se19" type="sentences" imagename="ph_camel_at_door">Help! There is a cam/el at my door!</sentence>
-    <sentence id="se20" type="sentences" imagename="ph_carrot_and_mushroom">No! I do not eat car/rots or mush/rooms!</sentence>
-    <sentence id="se21" type="sentences" imagename="ph_cat_in_hat">"I am off to the ci/ne/ma," said the cat.</sentence>
-    <sentence id="se22" type="sentences" imagename="ph_boy_with_dog_in_bag">"His name is Big Dog," said the boy.</sentence>
-    <sentence id="se23" type="sentences" imagename="ph_duck_in_grass">"I could eat that duck for sup/per," thought the fox.</sentence>
-    <sentence id="se24" type="sentences" imagename="ph_camel_at_door">"No! We can/not let the cam/el in," said mum. "He is too tall."</sentence>
-    <sentence id="se25" type="sentences" imagename="ph_carrot_and_mushroom">"We need more car/rots and mush/rooms," yelled grand/ma.</sentence>
-    <sentence id="smf1" type="sentences" imagename="ph_cat_in_hat">شمارِ زیادی گربه.</sentence>
-    <sentence id="smf2" type="sentences" imagename="ph_boy_and_two_girls">کارهایی که من دوست دارم در آینده انجام بدهم.</sentence>
+    <sentence id="se1" type="sentences" imagename="ph_ant_on_leaf">مورچه یک حشره‌‌ی کوچک است.</sentence>
+    <sentence id="se2" type="sentences" imagename="ph_balloon_in_air">ریسمانِ بادکنکِ پویان از دست‌اش رها شد و به آسمان رفت.</sentence>
+    <sentence id="se3" type="sentences" imagename="ph_bee_on_leaf">زنبور چهار بال و یک نیش دارد.</sentence>
+    <sentence id="se4" type="sentences" imagename="ph_bee_on_leaf">در مزرعه‌ی خانم گل‌بو یک کندوی زنبور عسل است.</sentence>
+    <sentence id="se5" type="sentences" imagename="ph_bird_and_worm">پرنده دنبالِ کرم است. کرم زیرِ خاک می‌رود.</sentence>
+    <sentence id="se6" type="sentences" imagename="ph_bird_flying_in_sky">عقاب در آسمان پرواز می‌کند. بال‌هایِ عقاب بزرگ است.</sentence>
+    <sentence id="se7" type="sentences" imagename="ph_bird_flying_in_sky">عقاب یک پرنده‌‌ی شکاری است. چنگال‌هایِ عقاب نیرومند است.</sentence>
+    <sentence id="se8" type="sentences" imagename="ph_birthday_present">او یک جعبه‌ی صورتی دارد. او هدیه گرفته است.</sentence>
+    <sentence id="se9" type="sentences" imagename="ph_birthday_present">من به مادرم هدیه دادم. او خوش‌حال شد.</sentence>
+    <sentence id="se10" type="sentences" imagename="ph_boat_on_lake">یک قایقِ چوبی روی دریاچه‌ی آبی شناور است.</sentence>
+    <sentence id="se11" type="sentences" imagename="ph_boat_on_lake">من یک پسر را در یک قایق رویِ دریاچه دیدم.</sentence>
+    <sentence id="se12" type="sentences" imagename="ph_books_on_shelf">چند کتاب رویِ قفسه است. جلدِ کتاب‌ها رنگی است.</sentence>
+    <sentence id="se13" type="sentences" imagename="ph_bottle_with_flower">به پدرم یک شاخه گل هدیه دادم. او گلِ زرد را در بطری سبز گذاشت.</sentence>
+    <sentence id="se14" type="sentences" imagename="ph_bowl_with_sweets">شُکلات‌ها در کاسه است اما من آن‌ها را نمی‌خورم.</sentence>
+    <sentence id="se15" type="sentences" imagename="ph_boy_and_two_girls">پسر پیراهنِ آبی پوشیده است. یکی از دخترها صندل سبز پوشیده است. </sentence>
+    <sentence id="se16" type="sentences" imagename="ph_boy_and_two_girls">پونه و دانا و خورشید دوستان من هستند.</sentence>
+    <sentence id="se17" type="sentences" imagename="ph_boy_in_rain">باران می‌بارد. من باران را دوست دارم.</sentence>
+    <sentence id="se18" type="sentences" imagename="ph_boy_in_rain">یک پسر زیر ِباران است. لباس‌هایِ او خیس شده است.</sentence>
+    <sentence id="se19" type="sentences" imagename="ph_boy_with_dog_in_bag">پسر سگ‌اش را در کیفِ بزرگ گذاشت.</sentence>
+    <sentence id="se20" type="sentences" imagename="ph_bread_and_jam">یک شیشه‌ی مربا و چند تکه نان روی میز است.</sentence>
+    <sentence id="se21" type="sentences" imagename="ph_bread_and_jam">این مربا را مادرم پخته است. من مربای توت‌فرنگی دوست دارم.</sentence>
+    <sentence id="se22" type="sentences" imagename="ph_bride_and_groom">ما به عروسی دعوت شده‌ایم. لباسِ عروس و داماد سفید است.</sentence>
+    <sentence id="se23" type="sentences" imagename="ph_builder_and_wall">بابای من مهندس است. او می‌خواهد یک خانه بسازد.</sentence>
+    <sentence id="se24" type="sentences" imagename="ph_builder_and_wall">یک مهندس روبه‌رویِ یک دیوارِ آجری ایستاده است.</sentence>
+    <sentence id="se25" type="sentences" imagename="ph_bus_car">یک مینی‌بوسِ قرمز و یک ماشینِ آبی در کوچه‌ی ما است.</sentence>
+    <sentence id="se26" type="sentences" imagename="ph_bus_car">ما می‌خواهیم به سفر برویم. مادر من یک ماشینِ آبی دارد.</sentence>
+    <sentence id="se27" type="sentences" imagename="ph_camel_at_door">یک شتر پشت در است. آن شتر تشنه است.</sentence>
+    <sentence id="se28" type="sentences" imagename="ph_camel_at_door">شتر خار می‌خورد و در بیابان زندگی می‌کند.</sentence>
+    <sentence id="se29" type="sentences" imagename="ph_camel_at_door">شترِ پشتِ در منتظر ماند اما دانا بیرون نیامد.</sentence>
+    <sentence id="se30" type="sentences" imagename="ph_carrot_and_mushroom">برای درست کردن سوپ به هویج و قارچ بیش‌تری نیاز داریم.</sentence>
+    <sentence id="se31" type="sentences" imagename="ph_carrot_and_mushroom">هویج و قارچ را خرد کن. این قارچ سمی نیست.</sentence>
+    <sentence id="se32" type="sentences" imagename="ph_carrot_and_mushroom">ما هویج و قارچ را روی این تخته خُرد می‌کنیم.</sentence>
+    <sentence id="se33" type="sentences" imagename="ph_cat_in_hat">یک گربه با کلاه قرمز روی دیوار ما است.</sentence>
+    <sentence id="se34" type="sentences" imagename="ph_cat_in_hat">گربه یک کلاهِ قرمز دارد. این گربه از سَگ نمی‌ترسد.</sentence>
+    <sentence id="se35" type="sentences" imagename="ph_cat_in_hat_and_boots">گربه‌ی مَن یک کلاه قرمز و چهار چکمه‌ی آبی دارد.</sentence>
+    <sentence id="se36" type="sentences" imagename="ph_cat_in_hat_and_boots">این گربه‌‌ کلاه بابای‌ام و چکمه‌های پونه را پوشیده است.</sentence>
+    <sentence id="se37" type="sentences" imagename="ph_cat_in_hat_and_boots">چکمه‌های پونه گم شده است. تو می‌دانی چکمه‌ها کجا هستند.</sentence>
+    <sentence id="se38" type="sentences" imagename="ph_cat_on_sofa">گربه روی مبل خوابیده است. بدنِ گربه از مو پوشیده شده است.</sentence>
+    <sentence id="se39" type="sentences" imagename="ph_cat_on_sofa">هومان در حیاط دنبالِ گربه‌اش می‌گردد. گربه در اتاق است.</sentence>
+    <sentence id="se40" type="sentences" imagename="ph_cat_under_table">یک گربه‌ی سیاه زیر میز چوبی است. میز چهار پایه دارد.</sentence>
+    <sentence id="se41" type="sentences" imagename="ph_cat_under_table">من با گربه‌ام قایم باشک بازی می‌کنم.</sentence>
+    <sentence id="se42" type="sentences" imagename="ph_chicken_under_chair">یک مرغِ چاق زیر صندلی است. مرغ قُدقُد می‌کند.</sentence>
+    <sentence id="se43" type="sentences" imagename="ph_chicken_under_chair">من فراموش کردم که به مرغ دانه بدهم.</sentence>
+    <sentence id="se44" type="sentences" imagename="ph_chicken_under_table">جوجه‌های مرغ در لانه هستند.</sentence>
+    <sentence id="se45" type="sentences" imagename="ph_chicken_under_table">مرغ پرنده است اما نمی‌تواند در آسمان پرواز کند.</sentence>
+    <sentence id="se46" type="sentences" imagename="ph_chicken_under_table">بدنِ مرغ از پر پوشیده شده است. مرغ دو پا و دوبال دارد.</sentence>
+    <sentence id="se47" type="sentences" imagename="ph_children_at_desk">دو دانش‌آموز در کلاس است. آن‌‌ها پشتِ نیمکتِ چوبی نشسته‌اند.</sentence>
+    <sentence id="se48" type="sentences" imagename="ph_children_at_desk">خورشید و پونه درس خواندن را دوست دارند.</sentence>
+    <sentence id="se49" type="sentences" imagename="ph_children_at_desk">آن‌ها به مدرسه می‌آیند تا خواندن و نوشتن و شمارورزی را یاد بگیرند.</sentence>
+    <sentence id="se50" type="sentences" imagename="ph_children_on_bridge">روی این رود یک پل ساخته شده است. بچه‌ها روی پل ایستاده‌اند.</sentence>
+    <sentence id="se51" type="sentences" imagename="ph_children_on_path">بچه‌ها به مدرسه می‌روند. آن‌ها برای رفتن به مدرسه از میان جنگل می‌گذرند.</sentence>
+    <sentence id="se52" type="sentences" imagename="ph_children_on_path">خورشید و دانا صدایی شنیدند. آن‌ها از چیزی نمی‌ترسند.</sentence>
+    <sentence id="se53" type="sentences" imagename="ph_children_playing">بچه‌ها با یک حلقه و یک چوب بازی می‌کنند. ما در تابستان بازی می‌کنیم.</sentence>
+    <sentence id="se54" type="sentences" imagename="ph_children_playing">پیراهنِ پونه صورتی است و بلوزِ دانا آبی است.</sentence>
+    <sentence id="se55" type="sentences" imagename="ph_clock_on_wall">عقربه‌‌ی کوچک‌ ساعت عدد ده را نشان می‌دهد.</sentence>
+    <sentence id="se56" type="sentences" imagename="ph_clock_on_wall">عقربه‌ی بزرگ ساعت عدد دو را نشان می‌دهد.</sentence>
+    <sentence id="se57" type="sentences" imagename="ph_coconut_cashewapple_beans">یک نارگیل یک فلفل و شماری لوبیا در آشپزخانه است.</sentence>
+    <sentence id="se58" type="sentences" imagename="ph_coconut_cashewapple_beans">پدرم با نارگیل شیرینی پخت و مادرم سوپ لوبیا درست کرد.</sentence>
+    <sentence id="se59" type="sentences" imagename="ph_coconut_cashewapple_beans">لوبیا یک دانه‌ی گیاهی است. نارگیل یک میوه است و پوست سختی دارد.</sentence>
+    <sentence id="se60" type="sentences" imagename="ph_crocodile_at_lake">یک تمساح در دریاچه است. تمساح دندان‌های تیزی دارد.</sentence>
+    <sentence id="se61" type="sentences" imagename="ph_crocodile_at_lake">تمساح یک خزنده‌ی بزرگ است. تمساح می‌تواند در خشکی و در آب زندگی کند.</sentence>
+    <sentence id="se62" type="sentences" imagename="ph_cup_fork_glass_spoon">یک لیوان و یک فنجان و یک قاشق و یک چنگال روی میز است.</sentence>
+    <sentence id="se63" type="sentences" imagename="ph_cup_fork_glass_spoon">گلدان‌ من هر هفته به یک لیوان آب نیاز دارد.</sentence>
+    <sentence id="se64" type="sentences" imagename="ph_cup_fork_spoon">روی میز یک فنجانِ قرمز و یک قاشق و یک چنگال بود.</sentence>
+    <sentence id="se65" type="sentences" imagename="ph_cup_fork_spoon">دانا ظرف‌های‌اش را خودش می‌شوید.</sentence>
+    <sentence id="se66" type="sentences" imagename="ph_cycling_to_work">نوید با دوچرخه به مدرسه می‌رود.</sentence>
+    <sentence id="se67" type="sentences" imagename="ph_cycling_to_work">نوید صدای خش خشی شنید. او تند رکاب زد.</sentence>
+    <sentence id="se68" type="sentences" imagename="ph_cycling_to_work">نوید و نیما با هم مسابقه می‌دهند. نوید جلوتر است.</sentence>
+    <sentence id="se69" type="sentences" imagename="ph_dad_with_jerrycan_and_bucket">پدرِ من می‌خواهد خانه را رنگ کند.</sentence>
+    <sentence id="se70" type="sentences" imagename="ph_dad_with_jerrycan_and_bucket">سطل آبی توی انبار بود. پدرم آن را پیدا کرد.</sentence>
+    <sentence id="se71" type="sentences" imagename="ph_dad_with_jerrycan_and_bucket">پدرم نقاش است. او خانه‌ها را رنگ می‌کند.</sentence>
+    <sentence id="se72" type="sentences" imagename="ph_dad_with_torch">هوا تاریک شده بود. سینا هنوز به خانه برنگشته بود.</sentence>
+    <sentence id="se73" type="sentences" imagename="ph_dad_with_torch">آقای بهنام چراغ‌قوه را روشن کرد و بیرون رفت.</sentence>
+    <sentence id="se74" type="sentences" imagename="ph_doll_in_box">مامان گفت می‌توانم عروسک‌ام را با خود به سفر بیاورم.</sentence>
+    <sentence id="se75" type="sentences" imagename="ph_doll_in_box">مادربزرگ‌ هانا برای‌اش عروسکی با موهای مشکی بافته است.</sentence>
+    <sentence id="se76" type="sentences" imagename="ph_drinking_water">امروز هوا گرم بود. من برای مامان یک لیوان آب خنک آوردم.</sentence>
+    <sentence id="se77" type="sentences" imagename="ph_driving_to_work">صدای بوق آن ماشین مادرم را از خواب بیدار کرد.</sentence>
+    <sentence id="se78" type="sentences" imagename="ph_driving_to_work">پدر بوق زد تا آن پسر از جلوی ماشین کنار برود.</sentence>
+    <sentence id="se79" type="sentences" imagename="ph_duck_and_chicken">نیما و سینا به روستا رفته بودند. آن‌‌جا مرغ و اردک دیدند.</sentence>
+    <sentence id="se80" type="sentences" imagename="ph_duck_and_chicken">پاهای اردک مانند پارو است. او در آب و خشکی زندگی می‌کند.</sentence>
+    <sentence id="se81" type="sentences" imagename="ph_duck_chicken_tortoise">لاک‌پشت جانوری خزنده و گیاه‌خوار است.</sentence>
+    <sentence id="se82" type="sentences" imagename="ph_duck_chicken_tortoise">مرغ و لاک‌پشت و اردک برای آب‌تنی به دریاچه رفتند.</sentence>
+    <sentence id="se83" type="sentences" imagename="ph_duck_in_grass">اردک دنبال جوجه‌های‌اش می‌گردد که روباه آنها را گرفته است.</sentence>
+    <sentence id="se84" type="sentences" imagename="ph_duck_in_grass">اردک جوجه‌های‌اش را گم کرده است.</sentence>
+    <sentence id="se85" type="sentences" imagename="ph_duck_on_lake">ما برای شنا به دریاچه رفته بودیم که آن اردک را دیدیم.</sentence>
+    <sentence id="se86" type="sentences" imagename="ph_eggs_in_nest">لانه‌ی پرنده روی درخت چنار است.</sentence>
+    <sentence id="se87" type="sentences" imagename="ph_elephant_and_hippo">فیل و اسب‌آبی از بزرگ‌ترین جانوران در خشکی هستند.</sentence>
+    <sentence id="se88" type="sentences" imagename="ph_elephant_and_hippo">فیل گیاه‌خوار است و عاج و خرطوم دارد.</sentence>
+    <sentence id="se89" type="sentences" imagename="ph_elephant_and_hippo">غذای اسب‌آبی گیاه و علف و میوه است.</sentence>
+    <sentence id="se90" type="sentences" imagename="ph_exercise_book_and_books">آموزگار کتاب قرمز را از روی میز برداشت و برای دانش‌آموزان یک داستان خواند.</sentence>
+    <sentence id="se91" type="sentences" imagename="ph_exercise_book_and_books">نیما از کتاب‌خانه دو کتاب امانت گرفته است.</sentence>
+    <sentence id="se92" type="sentences" imagename="ph_farmer_in_garden">آقای دیبا هر روز باغچه‌اش را با آب‌پاش آب می‌دهد.</sentence>
+    <sentence id="se93" type="sentences" imagename="ph_farmer_in_garden">کلم‌ها و کاهوهای باغچه‌ی آقای دیبا خیلی بزرگ هستند.</sentence>
+    <sentence id="se94" type="sentences" imagename="ph_football_shirt_and_sneakers">امروز مسابقه‌ی فوتبال برگزار می‌شود. من دروازه‌بان هستم.</sentence>
+    <sentence id="se95" type="sentences" imagename="ph_football_shirt_and_sneakers">کفش‌های ورزشی‌ من اندازه‌ام نبود. آن‌ها را به برادرم دادم.</sentence>
+    <sentence id="se96" type="sentences" imagename="ph_fork_and_three_knives">من یا یکی از چاقوها خیار را پوست کندم.</sentence>
+    <sentence id="se97" type="sentences" imagename="ph_frog_on_log">قورباغه در آب و خشکی زندگی می‌کند.</sentence>
+    <sentence id="se98" type="sentences" imagename="ph_frog_on_log">قورباغه زبان درازی دارد و با آن حشره‌ها را شکار می‌کند.</sentence>
+    <sentence id="se99" type="sentences" imagename="ph_frog_on_log">دانا صدای غورغور شنید. قورباغه جهید و روی تنه‌ی درخت نشست.</sentence>
+    <sentence id="se100" type="sentences" imagename="ph_frog_on_plate">من خواب دیدم که یک قورباغه‌‌ی سبز توی بشقاب‌ام بود.</sentence>
+    <sentence id="se101" type="sentences" imagename="ph_girl_on_horse">اسب جانوری چهارپا است و بدنی نیرومند دارد.</sentence>
+    <sentence id="se102" type="sentences" imagename="ph_goal_for_team">هومان دروازه‌بان بود. او نتوانست توپ را بگیرد.</sentence>
+    <sentence id="se103" type="sentences" imagename="ph_goal_for_team">باران باریده بود و چمن‌ها خیس شده بود.</sentence>
+    <sentence id="se104" type="sentences" imagename="ph_goat_and_dog">بز جانوری گیاه‌خوار است و دو شاخ دارد.</sentence>
+    <sentence id="se105" type="sentences" imagename="ph_goat_and_dog">بدن بز از مو پوشیده شده است. از شیرِ بز ماست و پنیر درست می‌کنند.</sentence>
+    <sentence id="se106" type="sentences" imagename="ph_goat_and_dog">خانم گل‌بو در مزرعه‌اش جانورانی مانند سگ و بز دارد.</sentence>
+    <sentence id="se107" type="sentences" imagename="ph_goat_with_balloon">ریسمان بادکنک به پای بز بسته شده است.</sentence>
+    <sentence id="se108" type="sentences" imagename="ph_goat_with_balloon">باد بادکنک میترا را به آسمان برد و در مزرعه‌ی خانم گل‌بو انداخت.</sentence>
+    <sentence id="se109" type="sentences" imagename="ph_going_on_holiday">آن‌ها لباس‌های‌شان را در چمدان‌ها گذاشتند و به سفر رفتند.</sentence>
+    <sentence id="se110" type="sentences" imagename="ph_going_to_farm">مادر خانم گل‌بو در کارهای مزرعه به او کمک می‌کند.</sentence>
+    <sentence id="se111" type="sentences" imagename="ph_going_to_farm">خانم گل‌بو یک مزرعه‌ی ذرت دارد.</sentence>
+    <sentence id="se112" type="sentences" imagename="ph_grandma_ironing">ما می‌خواهیم به عروسی برویم. من یک پیراهن زرد پوشیدم.</sentence>
+    <sentence id="se113" type="sentences" imagename="ph_grandma_on_bench">مادربزرگ روی نیمکت نشسته است و به آوای پرندگان گوش می‌دهد.</sentence>
+    <sentence id="se114" type="sentences" imagename="ph_grandma_with_charcoal_iron">مادربزرگ گفت اُتو هنوز داغ نشده است.</sentence>
+    <sentence id="se115" type="sentences" imagename="ph_having_a_row">دانا فکر می‌کند که خورشید جعبه‌ی مدادرنگی‌اش را برداشته است.</sentence>
+    <sentence id="se116" type="sentences" imagename="ph_having_a_snooze">نقاش نرده‌های چوبی مزرعه‌ی خانم گل‌بو را رنگ کرد.</sentence>
+    <sentence id="se117" type="sentences" imagename="ph_having_a_snooze">خانم گل‌بو می‌خواست تمام نرده‌های چوبی دور مزرعه را رنگ کند.</sentence>
+    <sentence id="se118" type="sentences" imagename="ph_hen_on_nest">بیست و یک روز طول می‌کشد تا جوجه‌های مرغ از تخم بیرون بیایند.</sentence>
+    <sentence id="se119" type="sentences" imagename="ph_in_the_classroom">امروز در کلاس شمارورزی یاد گرفتیم که مربع چهار گوشه‌ی برابر دارد.</sentence>
+    <sentence id="se120" type="sentences" imagename="ph_in_the_classroom">دانا و هومان با هم در یک کلاس درس می‌خوانند. آن‌ها در یک نیمکت کنار هم می‌نشینند. </sentence>
+    <sentence id="se121" type="sentences" imagename="ph_jug_on_table">مادر پارچ را روی میز گذاشت و من بشقاب‌ها را آوردم.</sentence>
+    <sentence id="se122" type="sentences" imagename="ph_jug_on_table">من صدای ویزویز شنیدم. یک مگس در پارچ افتاده بود.</sentence>
+    <sentence id="se123" type="sentences" imagename="ph_lizard_on_chair">مارمولک یک جانور خزنده است و حس بویایی قوی دارد.</sentence>
+    <sentence id="se124" type="sentences" imagename="ph_lizard_on_chair">یک مارمولک روی صندلی است. من از آن نمی‌ترسم.</sentence>
+    <sentence id="se125" type="sentences" imagename="ph_lock_and_key">پدرم یک قفل به درِ انباری زد و کلیدش را توی جعبه گذاشت.</sentence>
+    <sentence id="se126" type="sentences" imagename="ph_lorry_with_sacks">کامیون یک خودروی بزرگ است که جای بار دارد.</sentence>
+    <sentence id="se127" type="sentences" imagename="ph_lorry_with_sacks">خانم گل‌بو کیسه‌های سیب‌زمینی را توی کامیون گذاشت و برای فروش به شهر فرستاد.</sentence>
+    <sentence id="se128" type="sentences" imagename="ph_monkey_in_minibus">یک میمون در ماشین آقای پویان است. او رانندگی بلد نیست.</sentence>
+    <sentence id="se129" type="sentences" imagename="ph_monkey_in_minibus">ما سوار ماشین آقای پویان نشدیم. پونه از آن میمون می‌ترسید.</sentence>
+    <sentence id="se130" type="sentences" imagename="ph_mosquito_on_skin">پشه یک حشره‌ی دوبال است و شش پا و یک نیش دارد.</sentence>
+    <sentence id="se131" type="sentences" imagename="ph_mouse_on_shelf">موش جونده‌ی کوچکی است و دُم بلندی دارد.</sentence>
+    <sentence id="se132" type="sentences" imagename="ph_mud_on_boots">آقای دیبا چکمه‌های گِلی‌اش را از پاهای‌اش درآورد.</sentence>
+    <sentence id="se133" type="sentences" imagename="ph_mud_on_boots">باران باریده بود و باغچه‌ گِل شده بود.</sentence>
+    <sentence id="se134" type="sentences" imagename="ph_mum_outside_house">مادر هانا جلوی در خانه منتظر بود تا هانا از مدرسه بیابد.</sentence>
+    <sentence id="se135" type="sentences" imagename="ph_parrot_in_tree">طوطی پرنده‌ای است که نوک خمیده و زبانی کلفت دارد.</sentence>
+    <sentence id="se136" type="sentences" imagename="ph_parrot_in_tree">من یک طوطی روی درخت دیدم. او پرهای سبز و زرد و قرمز داشت.</sentence>
+    <sentence id="se137" type="sentences" imagename="ph_pineapple_and_apple">آناناس میوه‌ای است که پوست سختی دارد.</sentence>
+    <sentence id="se138" type="sentences" imagename="ph_pineapple_and_apple">سینا سیبِ سبز و سارا سیبِ قرمز دوست دارد.</sentence>
+    <sentence id="se139" type="sentences" imagename="ph_policeman_with_torch">دیشب برقِ ساختمان رفته بود. نگهبان برای ما یک چراغ‌قوه آورد.</sentence>
+    <sentence id="se140" type="sentences" imagename="ph_playing_ball_game">بچه‌ها دارند بازی می‌کنند. خورشید توپ را پرتاب می‌کند.</sentence>
+    <sentence id="se141" type="sentences" imagename="ph_playing_ball_game">خورشید و پونه و دانا با هم بازی می‌کنند.</sentence>
+    <sentence id="se142" type="sentences" imagename="ph_rabbit_on_wall">خرگوش جانوری گیاه‌خوار است و گوش‌های بلند دارد.</sentence>
+    <sentence id="se143" type="sentences" imagename="ph_rabbit_on_wall">ماهان برای خرگوشِ روی دیوار کاهو و هویج برد.</sentence>
+    <sentence id="se144" type="sentences" imagename="ph_red_chillies_on_table">فلفل‌ها خیلی تند بودند. پدر فقط یکی از آن‌ها را در غذا ریخت.</sentence>
+    <sentence id="se145" type="sentences" imagename="ph_seated_baby_crying">کودک گرسنه‌اش بود و گریه می‌کرد.</sentence>
+    <sentence id="se146" type="sentences" imagename="ph_secret_for_friend">آن‌ها درِ گوشی حرف می‌زدند. من صدای‌شان را نمی‌شنیدم.</sentence>
+    <sentence id="se147" type="sentences" imagename="ph_snatching_a_bag">آن مرد می‌خواست کیف زن را از او بدزدد.</sentence>
+    <sentence id="se148" type="sentences" imagename="ph_snatching_a_bag">کیفِ خانم همسایه را دزدیدند. او به پلیس شکایت کرد.</sentence>
+    <sentence id="se149" type="sentences" imagename="ph_stain_on_cap">پژمان کلاه‌ قرمزش را در حیاط مدرسه جا گذاشته بود.</sentence>
+    <sentence id="se150" type="sentences" imagename="ph_sweeping_the_yard">سمانه حیاط خانه‌ی مادربزرگ را جاور کرد.</sentence>
+    <sentence id="se151" type="sentences" imagename="ph_talking_on_phone">پدرم به عمو فرشاد تلفن کرد و او را به خانه‌مان دعوت کرد.</sentence>
+    <sentence id="se152" type="sentences" imagename="ph_talking_on_phone">پدرم گفت خبر خوبی دارم. امشب مهمان داریم.</sentence>
+    <sentence id="se153" type="sentences" imagename="ph_tomato_onion_and_potato">گوجه و پیاز و سیب‌زمینی از سبزی‌ها هستند. می‌توانی با آن‌ها سوپ درست کنی.</sentence>
+    <sentence id="se154" type="sentences" imagename="ph_tomato_onion_and_potato">پدرم پیاز و سیب‌زمینی و گوجه را روی تخته‌ی آشپزخانه خرد کرد.</sentence>
+    <sentence id="se155" type="sentences" imagename="ph_toothbrush_and_toothpaste">مسواک من آبی است و مسواک‌ خواهرم قرمز است.</sentence>
+    <sentence id="se156" type="sentences" imagename="ph_t-shirt_and_shorts">هومان بلوز قرمز و شلوارک‌ آبی‌اش را از توی کمد درآورد.</sentence>
+    <sentence id="se157" type="sentences" imagename="ph_visitors_at_door">میترا و مادرش همسایه‌ی جدید ما هستند.</sentence>
+    <sentence id="se158" type="sentences" imagename="ph_visitors_at_door">میترا و مادرش به خانه‌ی ما آمدند. من و میترا با هم درس می‌خوانیم.</sentence>
+    <sentence id="se159" type="sentences" imagename="ph_water_in_pot">وقتی به مزرعه خانم گل‌بو می‌رویم از کوزه‌ی سفالی آب می‌خوریم.</sentence>
+    <sentence id="se160" type="sentences" imagename="ph_wild_animals">فیل بزرگ‌ترین جانور گیاه‌خوار روی خاک است و عاج و خرطوم دارد.</sentence>
+    <sentence id="se161" type="sentences" imagename="ph_wild_animals">گورخر جانوری گیاه‌خوار است. پوست او خط‌های سیاه و سفید دارد.</sentence>
+    <sentence id="se162" type="sentences" imagename="ph_wild_animals">آهو جانوری گیاه‌خور است و پاهای کشیده و چشم‌های زیبایی دارد.</sentence>
 </sentences>

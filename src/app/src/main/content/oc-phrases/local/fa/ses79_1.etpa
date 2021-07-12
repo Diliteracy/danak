@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نیما و سینا به روستا رفته بودند. آن‌‌جا مرغ و اردک دیدند.">
+		<timing id="0" start="0.522448" end="1.9562953094305922" text="New"/>
+		<timing id="1" start="3.604897" end="4.661414321207498" text="New"/>
+		<timing id="2" start="6.054603" end="7.66260179727959" text="New"/>
+		<timing id="3" start="9.467936" end="10.286439909297052" text="New"/>
+		<timing id="4" start="11.923446" end="13.5953011754017" text="New"/>
+		<timing id="5" start="15.18585" end="16.55002267573696" text="New"/>
+		<timing id="6" start="18.477278" end="20.06205722852935" text="New"/>
+		<timing id="7" start="25.559365" end="26.993211409203834" text="New"/>
+		<timing id="8" start="28.392199" end="29.63447835420259" text="New"/>
+		<timing id="9" start="30.905759" end="31.95647092278411" text="New"/>
+		<timing id="10" start="33.320634" end="34.60354926334771" text="New"/>
+		<timing id="11" start="36.083809" end="37.76146906362101" text="New"/>
+	</timings>
+</xml>

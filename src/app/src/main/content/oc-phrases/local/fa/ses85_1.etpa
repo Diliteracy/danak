@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ما برای شنا به دریاچه رفته بودیم که آن اردک را دیدیم.">
+		<timing id="0" start="0.684988" end="1.8982420877092379" text="New"/>
+		<timing id="1" start="3.285623" end="4.945867893294154" text="New"/>
+		<timing id="2" start="6.675736" end="7.947041151308186" text="New"/>
+		<timing id="3" start="9.920725" end="10.872750609903996" text="New"/>
+		<timing id="4" start="12.37043" end="14.31512389449816" text="New"/>
+		<timing id="5" start="15.986938" end="17.61815770389831" text="New"/>
+		<timing id="6" start="19.220317" end="20.892171923701017" text="New"/>
+		<timing id="7" start="22.83102" end="23.893341846615012" text="New"/>
+		<timing id="8" start="25.065941" end="26.273378684807255" text="New"/>
+		<timing id="9" start="27.370521" end="28.763732336793414" text="New"/>
+		<timing id="10" start="30.905759" end="32.01452168706333" text="New"/>
+		<timing id="11" start="33.314829" end="35.06793650793651" text="New"/>
+	</timings>
+</xml>

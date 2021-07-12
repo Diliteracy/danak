@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بدنِ مرغ از پر پوشیده شده است. مرغ دو پا و دوبال دارد.">
+		<timing id="0" start="0.348299" end="1.5034920634920634" text="New"/>
+		<timing id="1" start="2.879274" end="4.0344671201814055" text="New"/>
+		<timing id="2" start="5.874648" end="7.093696145124716" text="New"/>
+		<timing id="3" start="8.492698" end="9.647891156462585" text="New"/>
+		<timing id="4" start="11.087528" end="12.805804988662132" text="New"/>
+		<timing id="5" start="14.936235" end="16.224943310657597" text="New"/>
+		<timing id="6" start="18.024489" end="19.02294784580499" text="New"/>
+		<timing id="7" start="20.706394" end="21.93124716553288" text="New"/>
+		<timing id="8" start="23.069024" end="23.962993197278912" text="New"/>
+		<timing id="9" start="24.90340136054422" end="26.05278911564626" text="New"/>
+		<timing id="10" start="27.057052154195013" end="27.736235827664398" text="New"/>
+		<timing id="11" start="30.093061" end="31.660408163265306" text="New"/>
+		<timing id="12" start="32.229297" end="33.66312925170068" text="New"/>
+	</timings>
+</xml>
