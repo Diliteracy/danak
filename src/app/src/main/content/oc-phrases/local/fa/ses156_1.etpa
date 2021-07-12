@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هومان بلوز قرمز و شلوارک‌ آبی‌اش را از توی کمد درآورد.">
+		<timing id="0" start="0.847528" end="2.1478579166677503" text="New"/>
+		<timing id="1" start="3.802267" end="5.04453514739229" text="New"/>
+		<timing id="2" start="6.257777" end="7.685804988662132" text="New"/>
+		<timing id="3" start="9.044172" end="9.78140949408902" text="New"/>
+		<timing id="4" start="11.128163" end="13.11929693222539" text="New"/>
+		<timing id="5" start="15.11619" end="16.416507936507937" text="New"/>
+		<timing id="6" start="17.519455" end="18.63982798504389" text="New"/>
+		<timing id="7" start="20.14331" end="20.86312925170068" text="New"/>
+		<timing id="8" start="21.902222" end="22.819416749975918" text="New"/>
+		<timing id="9" start="24.067482" end="25.211075501639936" text="New"/>
+		<timing id="10" start="26.290793" end="28.281927317712917" text="New"/>
+	</timings>
+</xml>
