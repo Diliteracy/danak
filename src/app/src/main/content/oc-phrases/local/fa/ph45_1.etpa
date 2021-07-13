@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پرهای اردک در آب خیس نمی‌شود">
+		<timing id="0" start="0.061658" end="1.2480725623582767" text="New"/>
+		<timing id="1" start="1.270666" end="2.269750566893424" text="New"/>
+		<timing id="2" start="2.293944" end="2.8560544217687074" text="New"/>
+		<timing id="3" start="2.813091" end="3.5700680272108842" text="New"/>
+		<timing id="4" start="3.596496" end="4.39437641723356" text="New"/>
+		<timing id="5" start="4.406048" end="5.566984126984127" text="New"/>
+	</timings>
+</xml>

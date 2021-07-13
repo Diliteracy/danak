@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کلاه پژمان کثیف شده بود">
+		<timing id="0" start="0" end="0.8068934240362812" text="New"/>
+		<timing id="1" start="0.8533333333333334" end="1.8401814058956916" text="New"/>
+		<timing id="2" start="1.847904" end="2.8908843537414968" text="New"/>
+		<timing id="3" start="2.921592" end="3.790657596371882" text="New"/>
+		<timing id="4" start="3.803743" end="4.6788208616780045" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="احسان یک دفترچه‌ی خاطرات دارد">
+		<timing id="0" start="0.133483" end="1.4802721088435373" text="New"/>
+		<timing id="1" start="1.494302" end="1.994302" text="New"/>
+		<timing id="2" start="2.016904" end="3.0360090702947846" text="New"/>
+		<timing id="3" start="3.0708390022675736" end="4.20281179138322" text="New"/>
+		<timing id="4" start="4.289886" end="5.601814058956916" text="New"/>
+	</timings>
+</xml>

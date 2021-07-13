@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بز خوشحال است">
+		<timing id="0" start="0.046439" end="0.8301133786848073" text="New"/>
+		<timing id="1" start="0.952018" end="2.414875283446712" text="New"/>
+		<timing id="2" start="2.577414" end="3.5526530612244898" text="New"/>
+	</timings>
+</xml>
