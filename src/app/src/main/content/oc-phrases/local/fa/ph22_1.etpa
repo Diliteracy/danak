@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گربه‌ی مَن یک کلاه قرمز و چهار چکمه‌ی آبی دارد">
+		<timing id="0" start="0.046439" end="0.6791836734693878" text="New"/>
+		<timing id="1" start="0.70751" end="1.5209070294784581" text="New"/>
+		<timing id="2" start="1.550829" end="2.089795918367347" text="New"/>
+		<timing id="3" start="2.119226" end="2.7573696145124718" text="New"/>
+		<timing id="4" start="2.77376" end="3.8545124716553287" text="New"/>
+		<timing id="5" start="3.881212" end="4.167981859410431" text="New"/>
+		<timing id="6" start="4.170547" end="4.92843537414966" text="New"/>
+		<timing id="7" start="4.943358" end="5.8920634920634924" text="New"/>
+		<timing id="8" start="5.904149" end="6.797641723356009" text="New"/>
+		<timing id="9" start="6.813361" end="7.9760544217687075" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک گلِ زرد در بطری سبز است">
+		<timing id="0" start="0.314844" end="0.814844" text="New"/>
+		<timing id="1" start="0.817383" end="1.317383" text="New"/>
+		<timing id="2" start="1.334457" end="2.2291156462585033" text="New"/>
+		<timing id="3" start="2.260588" end="2.760588" text="New"/>
+		<timing id="4" start="2.769989" end="3.5874829931972787" text="New"/>
+		<timing id="5" start="3.593102" end="4.626575963718821" text="New"/>
+		<timing id="6" start="4.536399" end="5.572789115646258" text="New"/>
+	</timings>
+</xml>
