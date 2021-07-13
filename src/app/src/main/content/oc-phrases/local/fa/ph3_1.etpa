@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="زنبور رویِ برگ است">
+		<timing id="0" start="0.120231" end="1.364172335600907" text="New"/>
+		<timing id="1" start="1.390814" end="2.0839909297052155" text="New"/>
+		<timing id="2" start="2.101288" end="3.308843537414966" text="New"/>
+		<timing id="3" start="3.332149" end="4.208616780045351" text="New"/>
+	</timings>
+</xml>

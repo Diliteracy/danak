@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک هویج و یک قارچ باقی مانده است">
+		<timing id="0" start="0" end="0.47600907029478456" text="New"/>
+		<timing id="1" start="0.509888" end="1.4628571428571429" text="New"/>
+		<timing id="2" start="1.532517" end="1.7647165532879818" text="New"/>
+		<timing id="3" start="1.796241" end="2.1942857142857144" text="New"/>
+		<timing id="4" start="2.220403" end="2.948934240362812" text="New"/>
+		<timing id="5" start="3.0476190476190474" end="3.645532879818594" text="New"/>
+		<timing id="6" start="3.6687528344671203" end="4.35374149659864" text="New"/>
+		<timing id="7" start="4.405986394557823" end="5.456689342403628" text="New"/>
+	</timings>
+</xml>

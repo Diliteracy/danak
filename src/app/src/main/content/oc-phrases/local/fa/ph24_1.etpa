@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک گربه‌ی سیاه زیر میز چوبی است">
+		<timing id="0" start="0" end="0.5" text="New"/>
+		<timing id="1" start="0.512444" end="1.0797278911564625" text="New"/>
+		<timing id="2" start="1.098149" end="2.0839909297052155" text="New"/>
+		<timing id="3" start="2.287165" end="3.2565986394557824" text="New"/>
+		<timing id="4" start="3.281535" end="3.877732426303855" text="New"/>
+		<timing id="5" start="3.837097" end="4.823945578231292" text="New"/>
+		<timing id="6" start="4.94585" end="5.863038548752835" text="New"/>
+	</timings>
+</xml>

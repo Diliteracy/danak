@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="برگ سبز است">
+		<timing id="0" start="0.011609" end="1.0042630385487528" text="New"/>
+		<timing id="1" start="1.155192" end="2.0839909297052155" text="New"/>
+		<timing id="2" start="2.136235" end="3.076643990929705" text="New"/>
+	</timings>
+</xml>

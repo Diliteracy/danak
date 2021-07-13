@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مینی‌بوس مدرسه‌ی ما قرمز است">
+		<timing id="0" start="0.159245" end="1.195827664399093" text="New"/>
+		<timing id="1" start="1.211658" end="1.933061224489796" text="New"/>
+		<timing id="2" start="1.953986" end="2.838639455782313" text="New"/>
+		<timing id="3" start="2.843039" end="3.7732426303854876" text="New"/>
+		<timing id="4" start="3.784392" end="4.667210884353741" text="New"/>
+	</timings>
+</xml>

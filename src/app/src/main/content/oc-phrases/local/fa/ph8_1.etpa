@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="چند کتاب رویِ قفسه است">
+		<timing id="0" start="0" end="0.5804988662131519" text="New"/>
+		<timing id="1" start="0.603718" end="1.6718367346938776" text="New"/>
+		<timing id="2" start="1.822766" end="2.5193650793650795" text="New"/>
+		<timing id="3" start="2.594829931972789" end="3.6281179138321997" text="New"/>
+		<timing id="4" start="3.755827" end="4.609160997732427" text="New"/>
+	</timings>
+</xml>

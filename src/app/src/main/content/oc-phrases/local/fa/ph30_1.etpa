@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بچه‌ها به مدرسه می‌روند">
+		<timing id="0" start="0.272834" end="1.4106122448979592" text="New"/>
+		<timing id="1" start="1.431671" end="1.6834467120181407" text="New"/>
+		<timing id="2" start="1.686489" end="2.7921995464852607" text="New"/>
+		<timing id="3" start="2.79513" end="4.167981859410431" text="New"/>
+	</timings>
+</xml>
