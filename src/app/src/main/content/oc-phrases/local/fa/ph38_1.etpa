@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هوا تاریک شده بود">
+		<timing id="0" start="0.075464" end="0.9404081632653061" text="New"/>
+		<timing id="1" start="0.992653" end="2.0839909297052155" text="New"/>
+		<timing id="2" start="2.15365" end="3.1463038548752835" text="New"/>
+		<timing id="3" start="3.215963" end="4.005442176870749" text="New"/>
+	</timings>
+</xml>

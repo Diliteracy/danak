@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گوجه و پیاز و سیب‌زمینی از سبزی‌ها هستند">
+		<timing id="0" start="0" end="1.2887074829931973" text="New"/>
+		<timing id="1" start="1.399002" end="2.17687074829932" text="New"/>
+		<timing id="2" start="2.36263" end="3.221768707482993" text="New"/>
+		<timing id="3" start="3.401723" end="4.156371882086168" text="New"/>
+		<timing id="4" start="4.202811" end="5.7817687074829935" text="New"/>
+		<timing id="5" start="5.874648" end="6.356462585034014" text="New"/>
+		<timing id="6" start="6.397097" end="7.738049886621315" text="New"/>
+		<timing id="7" start="7.796099773242631" end="8.974512471655329" text="New"/>
+	</timings>
+</xml>

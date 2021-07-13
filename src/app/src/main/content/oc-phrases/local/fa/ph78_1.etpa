@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آناناس میوه است">
+		<timing id="0" start="0.284444" end="1.4396371882086167" text="New"/>
+		<timing id="1" start="1.503492" end="2.6064399092970523" text="New"/>
+		<timing id="2" start="2.664489" end="3.645532879818594" text="New"/>
+	</timings>
+</xml>

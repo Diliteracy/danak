@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هر شب پیش از خواب مسواک می‌زنم">
+		<timing id="0" start="0.072058" end="0.34829931972789113" text="New"/>
+		<timing id="1" start="0.380724" end="0.8807240000000001" text="New"/>
+		<timing id="2" start="1.207437" end="1.5209070294784581" text="New"/>
+		<timing id="3" start="1.544555" end="1.822766439909297" text="New"/>
+		<timing id="4" start="1.845842" end="2.6064399092970523" text="New"/>
+		<timing id="5" start="2.705124" end="3.755827664399093" text="New"/>
+		<timing id="6" start="3.813877" end="5.061950113378685" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="اتو داغ نشده است">
+		<timing id="0" start="0" end="0.9171882086167801" text="New"/>
+		<timing id="1" start="1.010068" end="1.8459863945578232" text="New"/>
+		<timing id="2" start="1.933061" end="3.076643990929705" text="New"/>
+		<timing id="3" start="3.146303" end="3.646303" text="New"/>
+	</timings>
+</xml>

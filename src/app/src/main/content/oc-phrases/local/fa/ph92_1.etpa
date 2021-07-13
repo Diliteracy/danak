@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من یک بلوز قرمز و یک شلوارک‌ آبی دارم">
+		<timing id="0" start="0" end="0.9868480725623583" text="New"/>
+		<timing id="1" start="1.114557" end="1.614557" text="New"/>
+		<timing id="2" start="1.648616" end="2.414875283446712" text="New"/>
+		<timing id="3" start="2.455510204081633" end="3.378503401360544" text="New"/>
+		<timing id="4" start="3.610702" end="3.825487528344671" text="New"/>
+		<timing id="5" start="3.854482" end="4.121541950113379" text="New"/>
+		<timing id="6" start="4.167981" end="5.526349206349207" text="New"/>
+		<timing id="7" start="5.528436" end="6.519002267573696" text="New"/>
+		<timing id="8" start="6.635102" end="7.616145124716553" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هانا با تلمبه توی سطل آب می‌ریزد">
+		<timing id="0" start="0" end="0.5688888888888889" text="New"/>
+		<timing id="1" start="0.6791836734693878" end="0.9520181405895691" text="New"/>
+		<timing id="2" start="0.9752380952380952" end="2.072380952380952" text="New"/>
+		<timing id="3" start="2.25814" end="2.705124716553288" text="New"/>
+		<timing id="4" start="2.734149" end="3.5584580498866214" text="New"/>
+		<timing id="5" start="3.808072" end="4.20281179138322" text="New"/>
+		<timing id="6" start="4.249251" end="5.410249433106576" text="New"/>
+	</timings>
+</xml>
