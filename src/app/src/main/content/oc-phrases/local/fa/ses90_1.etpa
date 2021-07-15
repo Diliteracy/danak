@@ -12,11 +12,9 @@
 		<timing id="7" start="21.739682" end="23.411519274376417" text="New"/>
 		<timing id="8" start="25.338775" end="26.534603174603173" text="New"/>
 		<timing id="9" start="27.759455" end="29.21652241786337" text="New"/>
-		<timing id="10" start="31.236643" end="34.098503401360546" text="New"/>
-		<timing id="11" start="35.50331" end="38.34195011337869" text="New"/>
-		<timing id="12" start="39.706122" end="42.39383219954649" text="New"/>
-		<timing id="13" start="43.717369" end="44.69260770975057" text="New"/>
-		<timing id="14" start="45.557551" end="47.357117165206006" text="New"/>
-		<timing id="15" start="48.158185" end="49.6152380952381" text="New"/>
+		<timing id="10" start="39.706122" end="42.39383219954649" text="New"/>
+		<timing id="11" start="43.717369" end="44.69260770975057" text="New"/>
+		<timing id="12" start="45.557551" end="47.357117165206006" text="New"/>
+		<timing id="13" start="48.158185" end="49.6152380952381" text="New"/>
 	</timings>
 </xml>
