@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="عقاب یک پرنده‌‌ی شکاری است. چنگال‌هایِ عقاب نیرومند است.">
+		<timing id="0" start="0.359909" end="1.3119274376417234" text="New"/>
+		<timing id="1" start="1.567346" end="1.9736961451247166" text="New"/>
+		<timing id="2" start="2.066574" end="3.1695238095238096" text="New"/>
+		<timing id="3" start="3.297233" end="4.371156462585034" text="New"/>
+		<timing id="4" start="4.446621" end="5.282539682539682" text="New"/>
+		<timing id="5" start="6.629297" end="7.877369614512472" text="New"/>
+		<timing id="6" start="7.904795" end="8.887437641723356" text="New"/>
+		<timing id="7" start="9.079002" end="10.46639455782313" text="New"/>
+		<timing id="8" start="10.698594" end="11.49968253968254" text="New"/>
+	</timings>
+</xml>

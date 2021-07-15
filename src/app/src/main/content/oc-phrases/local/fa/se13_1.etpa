@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="به پدرم یک شاخه گل هدیه دادم. او گلِ زرد را در بطری سبز گذاشت.">
+		<timing id="0" start="0.458594" end="0.6849886621315193" text="New"/>
+		<timing id="1" start="0.70609" end="1.4918820861678004" text="New"/>
+		<timing id="2" start="1.584761" end="1.9156462585034013" text="New"/>
+		<timing id="3" start="1.944671201814059" end="2.5425850340136056" text="New"/>
+		<timing id="4" start="2.589024943310658" end="3.140498866213152" text="New"/>
+		<timing id="5" start="3.256598" end="3.790657596371882" text="New"/>
+		<timing id="6" start="3.8080725623582765" end="4.823945578231292" text="New"/>
+		<timing id="7" start="5.793378" end="6.0778231292517" text="New"/>
+		<timing id="8" start="6.098738" end="6.408707482993197" text="New"/>
+		<timing id="9" start="6.431927437641724" end="6.9137414965986395" text="New"/>
+		<timing id="10" start="6.936926" end="7.378140589569161" text="New"/>
+		<timing id="11" start="7.47102" end="7.97102" text="New"/>
+		<timing id="12" start="7.993881" end="8.724897959183673" text="New"/>
+		<timing id="13" start="8.777142" end="9.700136054421769" text="New"/>
+		<timing id="14" start="9.885895" end="10.919183673469387" text="New"/>
+	</timings>
+</xml>

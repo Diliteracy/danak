@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پسر سگ‌اش را در کیفِ بزرگ گذاشت.">
+		<timing id="0" start="0.470204" end="1.2887074829931973" text="New"/>
+		<timing id="1" start="1.532517" end="2.29297052154195" text="New"/>
+		<timing id="2" start="2.333605" end="2.833605" text="New"/>
+		<timing id="3" start="2.995374" end="3.4133333333333336" text="New"/>
+		<timing id="4" start="3.482993" end="4.098321995464852" text="New"/>
+		<timing id="5" start="4.120063" end="5.137414965986395" text="New"/>
+		<timing id="6" start="5.381224" end="6.455147392290249" text="New"/>
+	</timings>
+</xml>

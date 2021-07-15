@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="خورشید و پونه درس خواندن را دوست دارند.">
+		<timing id="0" start="0.284444" end="1.1493877551020408" text="New"/>
+		<timing id="1" start="1.195827" end="1.509297052154195" text="New"/>
+		<timing id="2" start="1.529115" end="2.211700680272109" text="New"/>
+		<timing id="3" start="2.380045" end="3.0243990929705213" text="New"/>
+		<timing id="4" start="3.05641" end="3.6919727891156464" text="New"/>
+		<timing id="5" start="3.716023" end="4.121541950113379" text="New"/>
+		<timing id="6" start="4.243446" end="4.806530612244898" text="New"/>
+		<timing id="7" start="4.835555" end="5.880453514739229" text="New"/>
+	</timings>
+</xml>

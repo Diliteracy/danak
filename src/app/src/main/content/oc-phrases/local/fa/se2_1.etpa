@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ریسمانِ بادکنکِ پویان از دست‌اش رها شد و به آسمان رفت.">
+		<timing id="0" start="0.493424" end="1.8053514739229024" text="New"/>
+		<timing id="1" start="1.944671" end="3.1172789115646258" text="New"/>
+		<timing id="2" start="3.186938775510204" end="4.289886621315193" text="New"/>
+		<timing id="3" start="4.405986" end="4.66140589569161" text="New"/>
+		<timing id="4" start="4.690430839002268" end="5.572789115646258" text="New"/>
+		<timing id="5" start="5.729523" end="6.292607709750567" text="New"/>
+		<timing id="6" start="6.313721" end="6.813721" text="New"/>
+		<timing id="7" start="7.111111111111111" end="7.320090702947846" text="New"/>
+		<timing id="8" start="7.349115646258503" end="7.56390022675737" text="New"/>
+		<timing id="9" start="7.62195" end="8.690068027210884" text="New"/>
+		<timing id="10" start="8.846802" end="9.885895691609978" text="New"/>
+	</timings>
+</xml>

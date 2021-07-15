@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="بز جانوری گیاه‌خوار است و دو شاخ دارد.">
+		<timing id="0" start="0.249614" end="1.1377777777777778" text="New"/>
+		<timing id="1" start="1.306122" end="2.4671201814058956" text="New"/>
+		<timing id="2" start="2.652879" end="4.138956916099773" text="New"/>
+		<timing id="3" start="4.307301" end="4.807301" text="New"/>
+		<timing id="4" start="5.114195" end="5.944308390022676" text="New"/>
+		<timing id="5" start="6.234557" end="6.919546485260771" text="New"/>
+		<timing id="6" start="7.024036" end="7.772879818594104" text="New"/>
+		<timing id="7" start="7.830929" end="8.585578231292518" text="New"/>
+	</timings>
+</xml>

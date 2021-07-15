@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="لانه‌ی پرنده روی درخت چنار است.">
+		<timing id="0" start="0.412154" end="1.3293424036281178" text="New"/>
+		<timing id="1" start="1.352562" end="2.455510204081633" text="New"/>
+		<timing id="2" start="2.542585" end="3.3262585034013608" text="New"/>
+		<timing id="3" start="3.361088" end="4.179591836734694" text="New"/>
+		<timing id="4" start="4.197006" end="5.265124716553288" text="New"/>
+		<timing id="5" start="5.375419" end="6.170702947845805" text="New"/>
+	</timings>
+</xml>

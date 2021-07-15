@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ گفت اُتو هنوز داغ نشده است.">
+		<timing id="0" start="0.301859" end="1.6428117913832199" text="New"/>
+		<timing id="1" start="1.991111" end="2.8212244897959184" text="New"/>
+		<timing id="2" start="3.210158" end="4.080907029478458" text="New"/>
+		<timing id="3" start="4.185396" end="4.9806802721088435" text="New"/>
+		<timing id="4" start="5.149024" end="5.984943310657596" text="New"/>
+		<timing id="5" start="6.188117" end="7.1401360544217685" text="New"/>
+		<timing id="6" start="7.279455" end="7.970249433106576" text="New"/>
+	</timings>
+</xml>

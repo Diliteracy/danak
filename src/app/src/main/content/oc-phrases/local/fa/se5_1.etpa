@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پرنده دنبالِ کرم است. کرم زیرِ خاک می‌رود.">
+		<timing id="0" start="0.493424" end="1.486077097505669" text="New"/>
+		<timing id="1" start="1.648616" end="2.9605442176870747" text="New"/>
+		<timing id="2" start="3.053424" end="3.8603174603174604" text="New"/>
+		<timing id="3" start="4.040272" end="4.823945578231292" text="New"/>
+		<timing id="4" start="6.786031" end="7.662585034013605" text="New"/>
+		<timing id="5" start="7.738049" end="8.376598639455782" text="New"/>
+		<timing id="6" start="8.40562358276644" end="9.241541950113378" text="New"/>
+		<timing id="7" start="9.386666" end="10.46639455782313" text="New"/>
+	</timings>
+</xml>
