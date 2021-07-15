@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="باران باریده بود و چمن‌ها خیس شده بود.">
+		<timing id="0" start="0.272834" end="1.3467573696145125" text="New"/>
+		<timing id="1" start="1.503492" end="2.478730158730159" text="New"/>
+		<timing id="2" start="2.498128" end="2.998128" text="New"/>
+		<timing id="3" start="3.343673" end="3.546848072562358" text="New"/>
+		<timing id="4" start="3.570068" end="4.702040816326531" text="New"/>
+		<timing id="5" start="4.85297" end="5.613424036281179" text="New"/>
+		<timing id="6" start="5.799183" end="6.553832199546485" text="New"/>
+		<timing id="7" start="6.591175" end="7.1401360544217685" text="New"/>
+	</timings>
+</xml>

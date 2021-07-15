@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="نوید با دوچرخه به مدرسه می‌رود.">
+		<timing id="0" start="0.365714" end="1.486077097505669" text="New"/>
+		<timing id="1" start="1.613786" end="2.0085260770975055" text="New"/>
+		<timing id="2" start="2.031746" end="3.198548752834467" text="New"/>
+		<timing id="3" start="3.337868" end="3.500408163265306" text="New"/>
+		<timing id="4" start="3.523628" end="4.597551020408163" text="New"/>
+		<timing id="5" start="4.72526" end="6.072018140589569" text="New"/>
+	</timings>
+</xml>

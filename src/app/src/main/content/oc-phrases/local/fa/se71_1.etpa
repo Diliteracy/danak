@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدرم نقاش است. او خانه‌ها را رنگ می‌کند.">
+		<timing id="0" start="0.272834" end="1.1029478458049886" text="New"/>
+		<timing id="1" start="1.300317" end="2.2987755102040817" text="New"/>
+		<timing id="2" start="2.403265" end="3.01859410430839" text="New"/>
+		<timing id="3" start="3.831292" end="4.440816326530612" text="New"/>
+		<timing id="4" start="4.551111" end="5.456689342403628" text="New"/>
+		<timing id="5" start="5.508934" end="6.008934" text="New"/>
+		<timing id="6" start="6.054603" end="6.588662131519274" text="New"/>
+		<timing id="7" start="6.623492" end="7.616145124716553" text="New"/>
+	</timings>
+</xml>

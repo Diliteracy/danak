@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شترِ پشتِ در منتظر ماند اما دانا بیرون نیامد.">
+		<timing id="0" start="0.307664" end="1.0681179138321995" text="New"/>
+		<timing id="1" start="1.143582" end="1.5731519274376418" text="New"/>
+		<timing id="2" start="1.5905668934240362" end="2.2523356009070294" text="New"/>
+		<timing id="3" start="2.449705" end="3.3262585034013608" text="New"/>
+		<timing id="4" start="3.384308" end="4.20281179138322" text="New"/>
+		<timing id="5" start="4.516281" end="5.16063492063492" text="New"/>
+		<timing id="6" start="5.212879" end="6.072018140589569" text="New"/>
+		<timing id="7" start="6.176507" end="7.02984126984127" text="New"/>
+		<timing id="8" start="7.111111" end="8.283718820861678" text="New"/>
+	</timings>
+</xml>

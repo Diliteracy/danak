@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پسر پیراهنِ آبی پوشیده است. یکی از دخترها صندل سبز پوشیده است. ">
+		<timing id="0" start="0.563083" end="1.364172335600907" text="New"/>
+		<timing id="1" start="1.567346" end="2.583219954648526" text="New"/>
+		<timing id="2" start="2.617686" end="3.599092970521542" text="New"/>
+		<timing id="3" start="3.715192" end="4.533696145124717" text="New"/>
+		<timing id="4" start="4.568526" end="5.334784580498866" text="New"/>
+		<timing id="5" start="7.058866" end="7.529070294784581" text="New"/>
+		<timing id="6" start="7.610340136054422" end="7.825124716553288" text="New"/>
+		<timing id="7" start="7.864362" end="8.933877551020409" text="New"/>
+		<timing id="8" start="9.137052" end="9.903310657596371" text="New"/>
+		<timing id="9" start="9.967165532879818" end="10.895963718820862" text="New"/>
+		<timing id="10" start="11.035283" end="11.836371882086167" text="New"/>
+		<timing id="11" start="11.851789" end="12.544580498866214" text="New"/>
+	</timings>
+</xml>

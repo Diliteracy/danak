@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آقای دیبا هر روز باغچه‌اش را با آب‌پاش آب می‌دهد.">
+		<timing id="0" start="0.383129" end="1.2887074829931973" text="New"/>
+		<timing id="1" start="1.317732" end="2.1188208616780044" text="New"/>
+		<timing id="2" start="2.252335" end="2.6006349206349206" text="New"/>
+		<timing id="3" start="2.618049" end="3.244988662131519" text="New"/>
+		<timing id="4" start="3.303038" end="4.237641723356009" text="New"/>
+		<timing id="5" start="4.272471655328798" end="4.66140589569161" text="New"/>
+		<timing id="6" start="4.916825" end="5.340589569160998" text="New"/>
+		<timing id="7" start="5.387029" end="6.623492063492064" text="New"/>
+		<timing id="8" start="6.995011" end="7.495011" text="New"/>
+		<timing id="9" start="7.511655" end="8.417233560090702" text="New"/>
+	</timings>
+</xml>

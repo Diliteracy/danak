@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="لاک‌پشت جانوری خزنده و گیاه‌خوار است.">
+		<timing id="0" start="0.255419" end="1.6718367346938776" text="New"/>
+		<timing id="1" start="1.938866" end="2.803809523809524" text="New"/>
+		<timing id="2" start="2.827029" end="3.976417233560091" text="New"/>
+		<timing id="3" start="4.098321" end="4.725260770975057" text="New"/>
+		<timing id="4" start="4.86458" end="6.298412698412698" text="New"/>
+		<timing id="5" start="6.431927" end="7.192380952380953" text="New"/>
+	</timings>
+</xml>

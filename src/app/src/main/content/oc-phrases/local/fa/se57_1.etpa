@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک نارگیل یک فلفل و شماری لوبیا در آشپزخانه است.">
+		<timing id="0" start="0.325079" end="0.6617687074829932" text="New"/>
+		<timing id="1" start="0.719818" end="1.9620861678004535" text="New"/>
+		<timing id="2" start="2.078185" end="2.478730158730159" text="New"/>
+		<timing id="3" start="2.542585" end="3.5062131519274375" text="New"/>
+		<timing id="4" start="3.662947" end="3.871927437641723" text="New"/>
+		<timing id="5" start="3.912562" end="4.66140589569161" text="New"/>
+		<timing id="6" start="4.707845" end="5.607619047619048" text="New"/>
+		<timing id="7" start="5.758548" end="6.258548" text="New"/>
+		<timing id="8" start="6.286923" end="8.010884353741497" text="New"/>
+		<timing id="9" start="8.196643" end="9.003537414965987" text="New"/>
+	</timings>
+</xml>

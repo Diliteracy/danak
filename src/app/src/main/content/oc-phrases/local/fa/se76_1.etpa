@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="امروز هوا گرم بود. من برای مامان یک لیوان آب خنک آوردم.">
+		<timing id="0" start="0.493424" end="1.3119274376417234" text="New"/>
+		<timing id="1" start="1.433832" end="2.1072108843537416" text="New"/>
+		<timing id="2" start="2.15365" end="2.65365" text="New"/>
+		<timing id="3" start="2.693514" end="3.3901133786848074" text="New"/>
+		<timing id="4" start="4.742675" end="5.369614512471656" text="New"/>
+		<timing id="5" start="5.549569" end="6.315827664399093" text="New"/>
+		<timing id="6" start="6.356462" end="7.430385487528345" text="New"/>
+		<timing id="7" start="7.55229" end="8.086349206349206" text="New"/>
+		<timing id="8" start="8.112556" end="9.038367346938776" text="New"/>
+		<timing id="9" start="9.113832" end="9.502766439909298" text="New"/>
+		<timing id="10" start="9.549206349206349" end="10.164535147392291" text="New"/>
+		<timing id="11" start="10.186733" end="11.395192743764172" text="New"/>
+	</timings>
+</xml>

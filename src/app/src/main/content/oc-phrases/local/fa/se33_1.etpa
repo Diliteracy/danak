@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک گربه با کلاه قرمز روی دیوار ما است.">
+		<timing id="0" start="0.394739" end="0.8301133786848073" text="New"/>
+		<timing id="1" start="0.882358" end="1.654421768707483" text="New"/>
+		<timing id="2" start="1.776326" end="2.1304308390022677" text="New"/>
+		<timing id="3" start="2.17687" end="2.803809523809524" text="New"/>
+		<timing id="4" start="2.816971" end="3.5874829931972787" text="New"/>
+		<timing id="5" start="3.755827" end="4.365351473922902" text="New"/>
+		<timing id="6" start="4.387767" end="5.1722448979591835" text="New"/>
+		<timing id="7" start="5.230294784580499" end="5.712879" text="New"/>
+		<timing id="8" start="5.932698" end="6.6525170068027215" text="New"/>
+	</timings>
+</xml>

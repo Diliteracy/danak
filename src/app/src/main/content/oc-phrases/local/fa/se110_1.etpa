@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادر خانم گل‌بو در کارهای مزرعه به او کمک می‌کند.">
+		<timing id="0" start="0.441179" end="1.3815873015873017" text="New"/>
+		<timing id="1" start="1.404807" end="2.1652607709750566" text="New"/>
+		<timing id="2" start="2.22331" end="3.332063492063492" text="New"/>
+		<timing id="3" start="3.413333" end="3.825487528344671" text="New"/>
+		<timing id="4" start="3.855474" end="4.818140589569161" text="New"/>
+		<timing id="5" start="4.835555" end="5.81079365079365" text="New"/>
+		<timing id="6" start="6.147482" end="6.437732426303855" text="New"/>
+		<timing id="7" start="6.466757" end="6.797641723356009" text="New"/>
+		<timing id="8" start="6.826666" end="7.592925170068027" text="New"/>
+		<timing id="9" start="7.749659" end="8.928072562358278" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها به مدرسه می‌آیند تا خواندن و نوشتن و شمارورزی را یاد بگیرند.">
+		<timing id="0" start="0.522448" end="1.0855328798185941" text="New"/>
+		<timing id="1" start="1.111551" end="1.294512471655329" text="New"/>
+		<timing id="2" start="1.323537" end="2.0259410430839004" text="New"/>
+		<timing id="3" start="2.04916" end="3.244988662131519" text="New"/>
+		<timing id="4" start="3.436553" end="3.790657596371882" text="New"/>
+		<timing id="5" start="3.817767" end="4.974875283446712" text="New"/>
+		<timing id="6" start="5.079365" end="5.375419501133787" text="New"/>
+		<timing id="7" start="5.38702947845805" end="6.501587301587302" text="New"/>
+		<timing id="8" start="6.646712" end="6.873106575963718" text="New"/>
+		<timing id="9" start="6.896326" end="8.277913832199546" text="New"/>
+		<timing id="10" start="8.301133786848073" end="8.782947845804989" text="New"/>
+		<timing id="11" start="8.86629" end="9.415691609977324" text="New"/>
+		<timing id="12" start="9.456326" end="10.681179138321996" text="New"/>
+	</timings>
+</xml>

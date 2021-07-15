@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آن‌ها لباس‌های‌شان را در چمدان‌ها گذاشتند و به سفر رفتند.">
+		<timing id="0" start="0.505034" end="1.3119274376417234" text="New"/>
+		<timing id="1" start="1.433832" end="2.8676643990929707" text="New"/>
+		<timing id="2" start="2.890884" end="3.390884" text="New"/>
+		<timing id="3" start="3.604897" end="4.046077097505669" text="New"/>
+		<timing id="4" start="4.069296" end="5.352199546485261" text="New"/>
+		<timing id="5" start="5.578594" end="6.896326530612245" text="New"/>
+		<timing id="6" start="7.16916" end="7.366530612244898" text="New"/>
+		<timing id="7" start="7.389750566893424" end="7.534875283446712" text="New"/>
+		<timing id="8" start="7.5639" end="8.52172335600907" text="New"/>
+		<timing id="9" start="8.701678" end="9.996190476190476" text="New"/>
+	</timings>
+</xml>

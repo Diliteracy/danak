@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من به مادرم هدیه دادم. او خوش‌حال شد.">
+		<timing id="0" start="0.226394" end="0.9868480725623583" text="New"/>
+		<timing id="1" start="1.131972" end="1.3815873015873017" text="New"/>
+		<timing id="2" start="1.416417" end="2.3974603174603173" text="New"/>
+		<timing id="3" start="2.507755" end="3.3959183673469386" text="New"/>
+		<timing id="4" start="3.477188" end="4.632380952380952" text="New"/>
+		<timing id="5" start="5.810793" end="6.310793" text="New"/>
+		<timing id="6" start="6.397097" end="7.209795918367347" text="New"/>
+		<timing id="7" start="7.254526" end="8.097959183673469" text="New"/>
+	</timings>
+</xml>
