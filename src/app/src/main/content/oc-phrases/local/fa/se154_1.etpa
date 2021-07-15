@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدرم پیاز و سیب‌زمینی و گوجه را روی تخته‌ی آشپزخانه خرد کرد">
+		<timing id="0" start="0.133514" end="1.1784126984126984" text="New"/>
+		<timing id="1" start="1.329342" end="2.403265306122449" text="New"/>
+		<timing id="2" start="2.367208" end="3.105668934240363" text="New"/>
+		<timing id="3" start="3.215963" end="5.12" text="New"/>
+		<timing id="4" start="5.121729" end="5.851428571428571" text="New"/>
+		<timing id="5" start="5.869005" end="6.443537414965986" text="New"/>
+		<timing id="6" start="6.45638" end="6.95638" text="New"/>
+		<timing id="7" start="7.128526" end="8.074739229024944" text="New"/>
+		<timing id="8" start="8.103764172335602" end="8.991927437641724" text="New"/>
+		<timing id="9" start="9.017184" end="10.518639455782314" text="New"/>
+		<timing id="10" start="10.523573" end="11.488072562358276" text="New"/>
+		<timing id="11" start="11.493329" end="12.434285714285714" text="New"/>
+	</timings>
+</xml>

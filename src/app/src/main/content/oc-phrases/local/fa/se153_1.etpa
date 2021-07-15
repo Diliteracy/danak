@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="گوجه و پیاز و سیب‌زمینی از سبزی‌ها هستند. می‌توانی با آن‌ها سوپ درست کنی">
+		<timing id="0" start="0.267029" end="1.3003174603174603" text="New"/>
+		<timing id="1" start="1.305932" end="2.159455782312925" text="New"/>
+		<timing id="2" start="2.178884" end="3.239183673469388" text="New"/>
+		<timing id="3" start="3.24034" end="3.74034" text="New"/>
+		<timing id="4" start="3.75381" end="5.7411337868480725" text="New"/>
+		<timing id="5" start="5.750368" end="6.250368" text="New"/>
+		<timing id="6" start="6.27957" end="7.918004535147392" text="New"/>
+		<timing id="7" start="7.938053" end="9.36344671201814" text="New"/>
+		<timing id="8" start="10.379319" end="11.81315192743764" text="New"/>
+		<timing id="9" start="11.830103" end="12.330103" text="New"/>
+		<timing id="10" start="12.347385" end="13.194739229024943" text="New"/>
+		<timing id="11" start="13.220696" end="14.199002267573697" text="New"/>
+		<timing id="12" start="14.211371" end="14.773696145124717" text="New"/>
+		<timing id="13" start="14.77727" end="15.847619047619048" text="New"/>
+	</timings>
+</xml>

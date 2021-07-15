@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="ماهان برای خرگوشِ روی دیوار کاهو و هویج برد">
+		<timing id="0" start="0.330884" end="1.7124716553287982" text="New"/>
+		<timing id="1" start="2.16526" end="3.3901133786848074" text="New"/>
+		<timing id="2" start="3.662947" end="5.317369614512471" text="New"/>
+		<timing id="3" start="5.445079" end="6.5712471655328795" text="New"/>
+		<timing id="4" start="6.583769" end="7.883174603174603" text="New"/>
+		<timing id="5" start="7.89836" end="9.287981859410431" text="New"/>
+		<timing id="6" start="9.305185" end="10.054240362811791" text="New"/>
+		<timing id="7" start="10.057474" end="11.284897959183674" text="New"/>
+		<timing id="8" start="11.290532" end="12.358820861678005" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آهو جانوری گیاه‌خور است و پاهای کشیده و چشم‌های زیبایی دارد">
+		<timing id="0" start="0.476009" end="1.7298866213151927" text="New"/>
+		<timing id="1" start="1.742574" end="2.8792743764172335" text="New"/>
+		<timing id="2" start="2.907364" end="4.382766439909297" text="New"/>
+		<timing id="3" start="4.387844" end="5.137414965986395" text="New"/>
+		<timing id="4" start="5.375419" end="5.81079365079365" text="New"/>
+		<timing id="5" start="5.828913" end="6.942766439909297" text="New"/>
+		<timing id="6" start="6.945279" end="7.929614512471655" text="New"/>
+		<timing id="7" start="7.999274" end="8.306938775510204" text="New"/>
+		<timing id="8" start="8.32776" end="9.409886621315193" text="New"/>
+		<timing id="9" start="9.431773" end="10.913378684807256" text="New"/>
+		<timing id="10" start="11.035283" end="12.631655328798185" text="New"/>
+	</timings>
+</xml>

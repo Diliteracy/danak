@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="میترا و مادرش به خانه‌ی ما آمدند. من و میترا با هم درس می‌خوانیم">
+		<timing id="0" start="0.383129" end="1.6950566893424037" text="New"/>
+		<timing id="1" start="1.712893" end="2.043356009070295" text="New"/>
+		<timing id="2" start="2.072816" end="3.1927437641723357" text="New"/>
+		<timing id="3" start="3.164311" end="3.4946031746031747" text="New"/>
+		<timing id="4" start="3.496911" end="4.289886621315193" text="New"/>
+		<timing id="5" start="4.315114" end="4.815114" text="New"/>
+		<timing id="6" start="4.842327" end="6.519002267573696" text="New"/>
+		<timing id="7" start="7.546485" end="8.046485" text="New"/>
+		<timing id="8" start="8.059727" end="8.423038548752835" text="New"/>
+		<timing id="9" start="8.425674" end="9.253151927437642" text="New"/>
+		<timing id="10" start="9.254538" end="9.763990929705216" text="New"/>
+		<timing id="11" start="9.768331" end="10.419954648526078" text="New"/>
+		<timing id="12" start="10.449036" end="11.325532879818594" text="New"/>
+		<timing id="13" start="11.344876" end="12.602630385487528" text="New"/>
+	</timings>
+</xml>

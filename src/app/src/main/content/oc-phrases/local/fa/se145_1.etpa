@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="کودک گرسنه‌اش بود و گریه می‌کرد">
+		<timing id="0" start="0.212078" end="1.1493877551020408" text="New"/>
+		<timing id="1" start="1.160667" end="2.269750566893424" text="New"/>
+		<timing id="2" start="2.276092" end="3.0708390022675736" text="New"/>
+		<timing id="3" start="3.227573" end="4.133151927437642" text="New"/>
+		<timing id="4" start="4.161974" end="4.66140589569161" text="New"/>
+		<timing id="5" start="4.6715" end="5.81079365079365" text="New"/>
+	</timings>
+</xml>
