@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="مادر هانا جلوی در خانه منتظر بود تا هانا از مدرسه بیابد.">
+	<timings text="مادر هانا جلوی در خانه منتظر بود تا هانا از مدرسه بیاید.">
 		<timing id="0" start="0.365714" end="1.8459863945578232" text="New"/>
 		<timing id="1" start="3.140498" end="4.533709661056453" text="New"/>
 		<timing id="2" start="5.804988" end="6.820861678004535" text="New"/>
