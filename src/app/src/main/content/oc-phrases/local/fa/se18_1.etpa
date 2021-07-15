@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک پسر زیر ِباران است. لباس‌هایِ او خیس شده است.">
+		<timing id="0" start="0.452789" end="0.8997732426303855" text="New"/>
+		<timing id="1" start="0.936368" end="1.619591836734694" text="New"/>
+		<timing id="2" start="1.811156" end="2.6006349206349206" text="New"/>
+		<timing id="3" start="2.676099" end="3.6745578231292515" text="New"/>
+		<timing id="4" start="3.750022" end="4.522086167800453" text="New"/>
+		<timing id="5" start="5.514739" end="6.832471655328798" text="New"/>
+		<timing id="6" start="6.931156" end="7.581315192743764" text="New"/>
+		<timing id="7" start="7.639365" end="8.382403628117913" text="New"/>
+		<timing id="8" start="8.550748" end="9.102222222222222" text="New"/>
+		<timing id="9" start="9.142307" end="9.926530612244898" text="New"/>
+	</timings>
+</xml>

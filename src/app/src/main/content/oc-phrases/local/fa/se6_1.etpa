@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="عقاب در آسمان پرواز می‌کند. بال‌هایِ عقاب بزرگ است.">
+		<timing id="0" start="0.441179" end="1.5441269841269842" text="New"/>
+		<timing id="1" start="1.642811" end="1.9853061224489796" text="New"/>
+		<timing id="2" start="2.078185" end="3.2798185941043085" text="New"/>
+		<timing id="3" start="3.413333" end="4.597551020408163" text="New"/>
+		<timing id="4" start="4.673015" end="5.746938775510204" text="New"/>
+		<timing id="5" start="7.372335" end="8.986122448979591" text="New"/>
+		<timing id="6" start="9.079002" end="10.19936507936508" text="New"/>
+		<timing id="7" start="10.437369" end="11.267482993197278" text="New"/>
+		<timing id="8" start="11.354557" end="12.161451247165532" text="New"/>
+	</timings>
+</xml>

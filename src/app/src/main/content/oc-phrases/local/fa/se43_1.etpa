@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="من فراموش کردم که به مرغ دانه بدهم.">
+		<timing id="0" start="0.574693" end="1.0042630385487528" text="New"/>
+		<timing id="1" start="1.095159" end="1.8808163265306121" text="New"/>
+		<timing id="2" start="1.933061" end="2.6238548752834467" text="New"/>
+		<timing id="3" start="2.768979" end="2.995374149659864" text="New"/>
+		<timing id="4" start="3.036009" end="3.215963718820862" text="New"/>
+		<timing id="5" start="3.243197" end="3.81968253968254" text="New"/>
+		<timing id="6" start="3.976417" end="4.533696145124717" text="New"/>
+		<timing id="7" start="4.5859410430839" end="5.485714285714286" text="New"/>
+	</timings>
+</xml>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="هویج و قارچ را خرد کن. این قارچ سمی نیست.">
+		<timing id="0" start="0.145124" end="1.0448979591836736" text="New"/>
+		<timing id="1" start="1.120362" end="1.3873922902494331" text="New"/>
+		<timing id="2" start="1.439637" end="1.933061224489796" text="New"/>
+		<timing id="3" start="1.945712" end="2.269750566893424" text="New"/>
+		<timing id="4" start="2.312815" end="2.861859410430839" text="New"/>
+		<timing id="5" start="2.876227" end="3.376227" text="New"/>
+		<timing id="6" start="5.10839" end="5.50312925170068" text="New"/>
+		<timing id="7" start="5.537367" end="6.193922902494331" text="New"/>
+		<timing id="8" start="6.321632" end="7.134331065759637" text="New"/>
+		<timing id="9" start="7.167102" end="7.90639455782313" text="New"/>
+	</timings>
+</xml>
