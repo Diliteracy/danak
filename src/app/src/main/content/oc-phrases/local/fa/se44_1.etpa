@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="جوجه‌های مرغ در لانه هستند.">
+		<timing id="0" start="0.290249" end="1.2829024943310658" text="New"/>
+		<timing id="1" start="1.329342" end="2.1072108843537416" text="New"/>
+		<timing id="2" start="2.333605" end="2.571609977324263" text="New"/>
+		<timing id="3" start="2.623854" end="3.5526530612244898" text="New"/>
+		<timing id="4" start="3.616507" end="4.8703854875283445" text="New"/>
+	</timings>
+</xml>

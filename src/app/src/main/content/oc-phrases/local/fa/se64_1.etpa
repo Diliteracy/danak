@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="روی میز یک فنجانِ قرمز و یک قاشق و یک چنگال بود.">
+		<timing id="0" start="0.377324" end="0.9636281179138322" text="New"/>
+		<timing id="1" start="0.992653" end="1.8169614512471655" text="New"/>
+		<timing id="2" start="1.904036" end="2.3394104308390022" text="New"/>
+		<timing id="3" start="2.391655" end="3.3146485260770975" text="New"/>
+		<timing id="4" start="3.337868" end="4.504671201814059" text="New"/>
+		<timing id="5" start="4.614965" end="4.847165532879819" text="New"/>
+		<timing id="6" start="4.861674" end="5.276734693877551" text="New"/>
+		<timing id="7" start="5.305759" end="6.6118820861678005" text="New"/>
+		<timing id="8" start="6.751201" end="6.965986394557823" text="New"/>
+		<timing id="9" start="6.982908" end="7.320090702947846" text="New"/>
+		<timing id="10" start="7.36109" end="8.573968253968253" text="New"/>
+		<timing id="11" start="8.608798" end="9.479546485260771" text="New"/>
+	</timings>
+</xml>

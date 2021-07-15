@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="یک قایقِ چوبی روی دریاچه‌ی آبی شناور است.">
+		<timing id="0" start="0.435374" end="0.8997732426303855" text="New"/>
+		<timing id="1" start="0.946213" end="1.607981859410431" text="New"/>
+		<timing id="2" start="1.654421" end="2.641269841269841" text="New"/>
+		<timing id="3" start="2.728344" end="3.3436734693877552" text="New"/>
+		<timing id="4" start="3.401723" end="4.39437641723356" text="New"/>
+		<timing id="5" start="4.458231" end="5.23609977324263" text="New"/>
+		<timing id="6" start="5.410249" end="6.542222222222223" text="New"/>
+		<timing id="7" start="6.786031" end="7.581315192743764" text="New"/>
+	</timings>
+</xml>

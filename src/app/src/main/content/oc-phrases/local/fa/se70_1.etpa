@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="سطل آبی توی انبار بود. پدرم آن را پیدا کرد.">
+		<timing id="0" start="0.261224" end="1.0100680272108844" text="New"/>
+		<timing id="1" start="1.073922" end="2.0839909297052155" text="New"/>
+		<timing id="2" start="2.182675" end="2.641269841269841" text="New"/>
+		<timing id="3" start="2.69866" end="3.5816780045351475" text="New"/>
+		<timing id="4" start="3.604897" end="4.3014965986394555" text="New"/>
+		<timing id="5" start="5.154829" end="6.019773242630386" text="New"/>
+		<timing id="6" start="6.205532" end="6.437732426303855" text="New"/>
+		<timing id="7" start="6.489977" end="6.989977" text="New"/>
+		<timing id="8" start="7.047256" end="7.6741950113378685" text="New"/>
+		<timing id="9" start="7.691609" end="8.283718820861678" text="New"/>
+	</timings>
+</xml>

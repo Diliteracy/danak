@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="شُکلات‌ها در کاسه است اما من آن‌ها را نمی‌خورم.">
+		<timing id="0" start="0.406349" end="1.7066666666666668" text="New"/>
+		<timing id="1" start="1.805351" end="2.380045351473923" text="New"/>
+		<timing id="2" start="2.438095" end="3.3726984126984125" text="New"/>
+		<timing id="3" start="3.517823" end="4.2260317460317465" text="New"/>
+		<timing id="4" start="4.614965" end="5.154829931972789" text="New"/>
+		<timing id="5" start="5.294149" end="6.205532879818594" text="New"/>
+		<timing id="6" start="6.368072" end="7.082086167800454" text="New"/>
+		<timing id="7" start="7.1459410430839005" end="7.587120181405895" text="New"/>
+		<timing id="8" start="7.703219" end="9.351836734693878" text="New"/>
+	</timings>
+</xml>

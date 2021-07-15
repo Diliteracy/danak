@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دو دانش‌آموز در کلاس است. آن‌‌ها پشتِ نیمکتِ چوبی نشسته‌اند.">
+		<timing id="0" start="0.342494" end="0.626938775510204" text="New"/>
+		<timing id="1" start="0.640429" end="1.90984126984127" text="New"/>
+		<timing id="2" start="2.089795" end="2.455510204081633" text="New"/>
+		<timing id="3" start="2.507755" end="3.250793650793651" text="New"/>
+		<timing id="4" start="3.453968" end="4.167981859410431" text="New"/>
+		<timing id="5" start="5.804988" end="6.489977324263038" text="New"/>
+		<timing id="6" start="6.594467" end="7.262040816326531" text="New"/>
+		<timing id="7" start="7.279455" end="8.318548752834467" text="New"/>
+		<timing id="8" start="8.376598" end="9.32281179138322" text="New"/>
+		<timing id="9" start="9.375056" end="10.901768707482994" text="New"/>
+	</timings>
+</xml>
