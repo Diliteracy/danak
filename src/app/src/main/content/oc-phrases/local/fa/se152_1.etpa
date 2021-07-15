@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="پدرم گفت خبر خوبی دارم. امشب مهمان داریم">
+		<timing id="0" start="0.255419" end="1.0216780045351475" text="New"/>
+		<timing id="1" start="1.033093" end="1.7705215419501135" text="New"/>
+		<timing id="2" start="1.789689" end="2.455510204081633" text="New"/>
+		<timing id="3" start="2.466494" end="3.378503401360544" text="New"/>
+		<timing id="4" start="3.384416" end="4.289886621315193" text="New"/>
+		<timing id="5" start="4.835555" end="6.112653061224489" text="New"/>
+		<timing id="6" start="6.118987" end="6.826666666666667" text="New"/>
+		<timing id="7" start="6.85764" end="8.086349206349206" text="New"/>
+	</timings>
+</xml>

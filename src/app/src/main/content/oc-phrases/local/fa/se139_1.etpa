@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="دیشب برقِ ساختمان رفته بود. نگهبان برای ما یک چراغ‌قوه آورد">
+		<timing id="0" start="0.226394" end="1.6137868480725623" text="New"/>
+		<timing id="1" start="1.639249" end="2.3858503401360545" text="New"/>
+		<timing id="2" start="2.408729" end="4.01124716553288" text="New"/>
+		<timing id="3" start="4.021967" end="5.015510204081632" text="New"/>
+		<timing id="4" start="5.046338" end="6.0429931972789115" text="New"/>
+		<timing id="5" start="7.122721" end="8.562358276643991" text="New"/>
+		<timing id="6" start="8.575079" end="9.392471655328798" text="New"/>
+		<timing id="7" start="9.40951" end="10.367709750566894" text="New"/>
+		<timing id="8" start="10.390514" end="11.04689342403628" text="New"/>
+		<timing id="9" start="11.099138321995465" end="12.782585034013605" text="New"/>
+		<timing id="10" start="12.799717" end="14.210612244897959" text="New"/>
+	</timings>
+</xml>

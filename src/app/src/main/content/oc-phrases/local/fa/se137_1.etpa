@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+	<creator program="KCIS-SavadD"/>
+	<timings text="آناناس میوه‌ای است که پوست سختی دارد">
+		<timing id="0" start="0.243809" end="1.6428117913832199" text="New"/>
+		<timing id="1" start="1.657597" end="2.6877097505668934" text="New"/>
+		<timing id="2" start="2.689069" end="3.189069" text="New"/>
+		<timing id="3" start="3.205379" end="3.779047619047619" text="New"/>
+		<timing id="4" start="3.782241" end="4.713650793650793" text="New"/>
+		<timing id="5" start="4.738765" end="5.4741043083900225" text="New"/>
+		<timing id="6" start="5.503566" end="6.907936507936508" text="New"/>
+	</timings>
+</xml>
