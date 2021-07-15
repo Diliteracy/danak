@@ -8,8 +8,7 @@
 		<timing id="3" start="10.681179" end="11.61578231292517" text="New"/>
 		<timing id="4" start="13.328253" end="14.431201814058957" text="New"/>
 		<timing id="5" start="16.265578" end="17.699410430839002" text="New"/>
-		<timing id="6" start="18.674648" end="21.066303854875283" text="New"/>
-		<timing id="7" start="21.995102" end="24.177777777777777" text="New"/>
-		<timing id="8" start="24.990476" end="26.377868480725624" text="New"/>
+		<timing id="6" start="21.995102" end="24.177777777777777" text="New"/>
+		<timing id="7" start="24.990476" end="26.377868480725624" text="New"/>
 	</timings>
 </xml>
