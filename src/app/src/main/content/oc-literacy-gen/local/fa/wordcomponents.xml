@@ -1480,6 +1480,7 @@
         <word id="fc_n_آهَنگین">آهَنگین</word>
         <word id="fc_n_اَخبار" phonemes="is_اَ/is_ﺧ/is_ﺒ/is_ﺎ/is_ر">اَخبار</word>
 
+        <!--distractors-->
         <word id="fc_n_رانَندِگی">رانَندِگی</word>
         <word id="fc_n_آشپَز">آشپَز</word>
         <word id="fc_n_بُطری">بُطری</word>
