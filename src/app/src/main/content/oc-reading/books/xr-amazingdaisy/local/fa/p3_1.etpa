@@ -1,21 +1,21 @@
-<?xml version='1.0' encoding='utf8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
-	<timings text="همه‌ی روز، شیلا به پرواز کردن فکر می‌کرد. او می‌خواست در اوج آسمان پرواز کند.">
-		<timing id="0" start="0" end="0.5964625850340136" text="همه‌ی" />
-		<timing id="1" start="0.6508843537414966" end="0.9048526077097505" text="روز" />
-		<timing id="2" start="0.938231" end="1.486077097505669" text="شیلا" />
-		<timing id="3" start="1.646439909297052" end="1.804625850340136" text="به" />
-		<timing id="4" start="1.814058" end="2.3357823129251702" text="پرواز" />
-		<timing id="5" start="2.382222" end="2.8466213151927438" text="کردن" />
-		<timing id="6" start="2.885079" end="3.4191383219954647" text="فکر" />
-		<timing id="7" start="3.4314739229024944" end="3.866122448979592" text="می‌کرد" />
-		<timing id="8" start="4.353015" end="4.504671201814059" text="او" />
-		<timing id="9" start="4.517006" end="4.982857142857143" text="می‌خواست" />
-		<timing id="10" start="4.995918" end="5.285442176870748" text="در" />
-		<timing id="11" start="5.303582" end="5.6177777777777775" text="اوج" />
-		<timing id="12" start="5.692517006802721" end="6.273015873015873" text="آسمان" />
-		<timing id="13" start="6.303492" end="6.931156462585034" text="پرواز" />
-		<timing id="14" start="6.940816" end="7.535600907029479" text="کند" />
+	<creator program="KCIS-SavadD"/>
+	<timings text="همه‌ی روز، شیلا به پرواز کردن فکر می‌کرد. او می‌خواست در اوج آسمان پرواز کند">
+		<timing id="0" start="0" end="0.5" text="New"/>
+		<timing id="1" start="0.516339" end="1.0163389999999999" text="New"/>
+		<timing id="2" start="1.035554" end="1.7356916099773243" text="New"/>
+		<timing id="3" start="1.751352" end="2.1420408163265305" text="New"/>
+		<timing id="4" start="2.146676" end="2.7399546485260773" text="New"/>
+		<timing id="5" start="2.749607" end="3.249607" text="New"/>
+		<timing id="6" start="3.258288" end="3.6281179138321997" text="New"/>
+		<timing id="7" start="3.632824" end="4.429206349206349" text="New"/>
+		<timing id="8" start="5.410249" end="5.659863945578231" text="New"/>
+		<timing id="9" start="5.665992" end="6.484172335600907" text="New"/>
+		<timing id="10" start="6.501268" end="6.855691609977324" text="New"/>
+		<timing id="11" start="6.861968" end="7.361968" text="New"/>
+		<timing id="12" start="7.37487" end="8.573968253968253" text="New"/>
+		<timing id="13" start="8.561205" end="9.061205" text="New"/>
+		<timing id="14" start="9.078927" end="9.578927" text="New"/>
 	</timings>
 </xml>
