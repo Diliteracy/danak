@@ -1,31 +1,31 @@
-<?xml version='1.0' encoding='utf8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
+	<creator program="KCIS-SavadD"/>
 	<timings text="هر روز شیلا بال‌های‌اش را باز می‌کرد و به امید پرواز کردن، آن‌ها را تکان می‌داد. او تلاش می‌کرد تا سقف لانه‌ی خودشان پرواز کند.">
-		<timing id="0" start="0" end="0.2365532879818594" text="هر" />
-		<timing id="1" start="0.249614" end="0.5021315192743764" text="روز" />
-		<timing id="2" start="0.519546" end="1.0296598639455783" text="شیلا" />
-		<timing id="3" start="1.155192" end="1.9011337868480727" text="بال‌های‌اش" />
-		<timing id="4" start="1.92653" end="2.128979591836735" text="را" />
-		<timing id="5" start="2.143492" end="2.4794557823129253" text="باز" />
-		<timing id="6" start="2.493968" end="2.9380498866213154" text="می‌کرد" />
-		<timing id="7" start="3.205804" end="3.4234920634920636" text="و" />
-		<timing id="8" start="3.430748" end="3.5403174603174605" text="به" />
-		<timing id="9" start="3.551927" end="4.000362811791383" text="امید" />
-		<timing id="10" start="4.014875" end="4.574331065759637" text="پرواز" />
-		<timing id="11" start="4.613203" end="5.275283446712018" text="کردن" />
-		<timing id="12" start="5.455238" end="5.770884353741496" text="آن‌ها" />
-		<timing id="13" start="5.783945578231292" end="5.921814058956916" text="را" />
-		<timing id="14" start="5.934875" end="6.414512471655329" text="تکان" />
-		<timing id="15" start="6.430476" end="6.930476" text="می‌داد" />
-		<timing id="16" start="7.225034" end="7.353469387755102" text="او" />
-		<timing id="17" start="7.364353" end="8.039183673469388" text="تلاش" />
-		<timing id="18" start="8.063853" end="8.563853" text="می‌کرد" />
-		<timing id="19" start="8.698049886621316" end="8.788027210884353" text="تا" />
-		<timing id="20" start="8.81705215419501" end="9.329342403628118" text="سقف" />
-		<timing id="21" start="9.343129" end="9.692879818594104" text="لانه‌ی" />
-		<timing id="22" start="9.719002" end="10.319818594104309" text="خودشان" />
-		<timing id="23" start="10.35102" end="10.907573696145125" text="پرواز" />
-		<timing id="24" start="10.927165" end="11.427165" text="کند" />
+		<timing id="0" start="0" end="0.42376417233560093" text="New"/>
+		<timing id="1" start="0.438962" end="0.7836734693877551" text="New"/>
+		<timing id="2" start="0.804017" end="1.5383219954648526" text="New"/>
+		<timing id="3" start="1.6370068027210884" end="2.461315192743764" text="New"/>
+		<timing id="4" start="2.474094" end="2.7573696145124718" text="New"/>
+		<timing id="5" start="2.773528" end="3.273528" text="New"/>
+		<timing id="6" start="3.283498" end="3.9706122448979593" text="New"/>
+		<timing id="7" start="4.0344671201814055" end="4.208616780045351" text="New"/>
+		<timing id="8" start="4.232633" end="4.39437641723356" text="New"/>
+		<timing id="9" start="4.412744" end="4.912744" text="New"/>
+		<timing id="10" start="4.919104" end="5.61922902494331" text="New"/>
+		<timing id="11" start="5.628156" end="6.128156" text="New"/>
+		<timing id="12" start="6.129749" end="6.7628117913832195" text="New"/>
+		<timing id="13" start="6.790767" end="6.960181405895692" text="New"/>
+		<timing id="14" start="6.962022" end="7.462022" text="New"/>
+		<timing id="15" start="7.492169" end="8.237278911564626" text="New"/>
+		<timing id="16" start="8.690068" end="8.823582766439909" text="New"/>
+		<timing id="17" start="8.861255" end="9.361255" text="New"/>
+		<timing id="18" start="9.369461" end="9.869461" text="New"/>
+		<timing id="19" start="9.898718" end="10.398718" text="New"/>
+		<timing id="20" start="10.402376" end="10.902376" text="New"/>
+		<timing id="21" start="10.906071" end="11.406071" text="New"/>
+		<timing id="22" start="11.411608" end="11.911608" text="New"/>
+		<timing id="23" start="11.930636" end="12.881269841269841" text="New"/>
+		<timing id="24" start="12.900076" end="13.64172335600907" text="New"/>
 	</timings>
 </xml>
