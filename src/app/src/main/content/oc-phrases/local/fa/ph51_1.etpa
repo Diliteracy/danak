@@ -2,11 +2,10 @@
 <xml>
 	<creator program="KCIS-SavadD"/>
 	<timings text="دوتا از چنگال‌ها گم شده‌اند">
-		<timing id="0" start="0.211245" end="0.5630839002267574" text="New"/>
-		<timing id="1" start="0.573457" end="0.9520181405895691" text="New"/>
-		<timing id="2" start="0.958234" end="1.294512471655329" text="New"/>
-		<timing id="3" start="1.314869" end="2.815419501133787" text="New"/>
-		<timing id="4" start="2.817928" end="3.7151927437641725" text="New"/>
-		<timing id="5" start="3.736466" end="5.178049886621316" text="New"/>
+		<timing id="0" start="0.179954" end="0.9926530612244898" text="New"/>
+		<timing id="1" start="1.012514" end="1.3003174603174603" text="New"/>
+		<timing id="2" start="1.312703" end="2.6877097505668934" text="New"/>
+		<timing id="3" start="2.688526" end="3.7616326530612243" text="New"/>
+		<timing id="4" start="3.773597" end="5.346394557823129" text="New"/>
 	</timings>
 </xml>
