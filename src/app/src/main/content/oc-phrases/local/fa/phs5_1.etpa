@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="عقاب در آسمان پرواز می‌کند">
-		<timing id="0" start="0" end="1.787936507936508" text="New"/>
-		<timing id="1" start="1.933061" end="3.512018140589569" text="New"/>
-		<timing id="2" start="3.662947" end="5.561179138321996" text="New"/>
-		<timing id="3" start="5.897868" end="7.75546485260771" text="New"/>
-		<timing id="4" start="7.987664" end="9.491156462585034" text="New"/>
+		<timing id="0" start="0" end="1.787936507936508" text="عقاب" />
+		<timing id="1" start="1.933061" end="3.512018140589569" text="در" />
+		<timing id="2" start="3.662947" end="5.561179138321996" text="آسمان" />
+		<timing id="3" start="5.897868" end="7.75546485260771" text="پرواز" />
+		<timing id="4" start="7.987664" end="9.491156462585034" text="می‌کند" />
 	</timings>
 </xml>

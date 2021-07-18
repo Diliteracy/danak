@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text=" پونه و دانا و خورشید دوستان من هستند">
-		<timing id="0" start="0" end="2.1188208616780044" text="New"/>
-		<timing id="1" start="2.519365" end="3.790657596371882" text="New"/>
-		<timing id="2" start="4.504671" end="6.635102040816326" text="New"/>
-		<timing id="3" start="7.952834" end="9.229931972789116" text="New"/>
-		<timing id="4" start="9.711746" end="11.76671201814059" text="New"/>
-		<timing id="5" start="15.661859" end="18.15800453514739" text="New"/>
-		<timing id="6" start="19.133242" end="20.86893424036281" text="New"/>
-		<timing id="7" start="21.356553" end="23.318639455782314" text="New"/>
+		<timing id="0" start="0" end="2.1188208616780044" text="" />
+		<timing id="1" start="2.519365" end="3.790657596371882" text="پونه" />
+		<timing id="2" start="4.504671" end="6.635102040816326" text="و" />
+		<timing id="3" start="7.952834" end="9.229931972789116" text="دانا" />
+		<timing id="4" start="9.711746" end="11.76671201814059" text="و" />
+		<timing id="5" start="15.661859" end="18.15800453514739" text="خورشید" />
+		<timing id="6" start="19.133242" end="20.86893424036281" text="دوستان" />
+		<timing id="7" start="21.356553" end="23.318639455782314" text="من" />
 	</timings>
 </xml>

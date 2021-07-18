@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پژمان کلاه‌ قرمزش را در حیاط مدرسه جا گذاشته بود.">
-		<timing id="0" start="0.481814" end="1.956281179138322" text="New"/>
-		<timing id="1" start="2.774784" end="4.005453235360351" text="New"/>
-		<timing id="2" start="5.044535" end="6.478367346938776" text="New"/>
-		<timing id="3" start="7.865759" end="9.049977324263038" text="New"/>
-		<timing id="4" start="10.257414" end="11.052702888753728" text="New"/>
-		<timing id="5" start="12.219501" end="13.45015873015873" text="New"/>
-		<timing id="6" start="14.599546" end="16.24235827664399" text="New"/>
-		<timing id="7" start="17.693605" end="18.901043083900227" text="New"/>
-		<timing id="8" start="20.160725623582767" end="21.693258340461988" text="New"/>
-		<timing id="9" start="23.179319" end="24.055873015873015" text="New"/>
+		<timing id="0" start="0.481814" end="1.956281179138322" text="پژمان" />
+		<timing id="1" start="2.774784" end="4.005453235360351" text="کلاه‌" />
+		<timing id="2" start="5.044535" end="6.478367346938776" text="قرمزش" />
+		<timing id="3" start="7.865759" end="9.049977324263038" text="را" />
+		<timing id="4" start="10.257414" end="11.052702888753728" text="در" />
+		<timing id="5" start="12.219501" end="13.45015873015873" text="حیاط" />
+		<timing id="6" start="14.599546" end="16.24235827664399" text="مدرسه" />
+		<timing id="7" start="17.693605" end="18.901043083900227" text="جا" />
+		<timing id="8" start="20.160725623582767" end="21.693258340461988" text="گذاشته" />
+		<timing id="9" start="23.179319" end="24.055873015873015" text="بود." />
 	</timings>
 </xml>

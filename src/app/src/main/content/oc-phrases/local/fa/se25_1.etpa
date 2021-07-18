@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک مینی‌بوسِ قرمز و یک ماشینِ آبی در کوچه‌ی ما است.">
-		<timing id="0" start="0.249614" end="0.7894784580498866" text="New"/>
-		<timing id="1" start="0.824308" end="1.677641723356009" text="New"/>
-		<timing id="2" start="1.729886" end="2.9082993197278912" text="New"/>
-		<timing id="3" start="2.989569" end="3.221768707482993" text="New"/>
-		<timing id="4" start="3.245876" end="3.4713832199546486" text="New"/>
-		<timing id="5" start="3.517823129251701" end="4.493061224489796" text="New"/>
-		<timing id="6" start="4.574331" end="5.532154195011338" text="New"/>
-		<timing id="7" start="5.654058" end="6.0778231292517" text="New"/>
-		<timing id="8" start="6.119135" end="6.7628117913832195" text="New"/>
-		<timing id="9" start="6.786031746031746" end="7.389750566893424" text="New"/>
-		<timing id="10" start="7.581315" end="8.382403628117913" text="New"/>
+		<timing id="0" start="0.249614" end="0.7894784580498866" text="یک" />
+		<timing id="1" start="0.824308" end="1.677641723356009" text="مینی‌بوسِ" />
+		<timing id="2" start="1.729886" end="2.9082993197278912" text="قرمز" />
+		<timing id="3" start="2.989569" end="3.221768707482993" text="و" />
+		<timing id="4" start="3.245876" end="3.4713832199546486" text="یک" />
+		<timing id="5" start="3.517823129251701" end="4.493061224489796" text="ماشینِ" />
+		<timing id="6" start="4.574331" end="5.532154195011338" text="آبی" />
+		<timing id="7" start="5.654058" end="6.0778231292517" text="در" />
+		<timing id="8" start="6.119135" end="6.7628117913832195" text="کوچه‌ی" />
+		<timing id="9" start="6.786031746031746" end="7.389750566893424" text="ما" />
+		<timing id="10" start="7.581315" end="8.382403628117913" text="است." />
 	</timings>
 </xml>

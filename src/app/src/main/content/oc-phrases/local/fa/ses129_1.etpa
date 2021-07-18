@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="ما سوار ماشین آقای پویان نشدیم. پونه از آن میمون می‌ترسید.">
-		<timing id="0" start="0.505034" end="1.5905668934240362" text="New"/>
-		<timing id="1" start="3.024399" end="4.736889091349534" text="New"/>
-		<timing id="2" start="5.897868" end="7.627755102040816" text="New"/>
-		<timing id="3" start="10.298049" end="12.144056642842532" text="New"/>
-		<timing id="4" start="15.696689" end="17.310493041507968" text="New"/>
-		<timing id="5" start="19.771791" end="21.408815388035983" text="New"/>
-		<timing id="6" start="24.595736" end="25.97153252701078" text="New"/>
-		<timing id="7" start="27.428571" end="28.101952746352396" text="New"/>
-		<timing id="8" start="29.199092" end="30.151117956842768" text="New"/>
-		<timing id="9" start="30.981224" end="32.682086167800456" text="New"/>
-		<timing id="10" start="33.761814" end="35.590385487528344" text="New"/>
+		<timing id="0" start="0.505034" end="1.5905668934240362" text="ما" />
+		<timing id="1" start="3.024399" end="4.736889091349534" text="سوار" />
+		<timing id="2" start="5.897868" end="7.627755102040816" text="ماشین" />
+		<timing id="3" start="10.298049" end="12.144056642842532" text="آقای" />
+		<timing id="4" start="15.696689" end="17.310493041507968" text="پویان" />
+		<timing id="5" start="19.771791" end="21.408815388035983" text="نشدیم." />
+		<timing id="6" start="24.595736" end="25.97153252701078" text="پونه" />
+		<timing id="7" start="27.428571" end="28.101952746352396" text="از" />
+		<timing id="8" start="29.199092" end="30.151117956842768" text="آن" />
+		<timing id="9" start="30.981224" end="32.682086167800456" text="میمون" />
+		<timing id="10" start="33.761814" end="35.590385487528344" text="می‌ترسید." />
 	</timings>
 </xml>

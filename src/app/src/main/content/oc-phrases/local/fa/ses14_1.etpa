@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="شُکلات‌ها در کاسه است اما من آن‌ها را نمی‌خورم">
-		<timing id="0" start="0" end="2.9373242630385485" text="New"/>
-		<timing id="1" start="4.719455" end="6.222947845804988" text="New"/>
-		<timing id="2" start="7.999274" end="10.019410430839002" text="New"/>
-		<timing id="3" start="11.203628" end="12.596825396825396" text="New"/>
-		<timing id="4" start="14.407981" end="16.097233560090704" text="New"/>
-		<timing id="5" start="17.777476" end="19.551201814058956" text="New"/>
-		<timing id="6" start="20.868934" end="22.906485260770975" text="New"/>
-		<timing id="7" start="24.067482" end="25.274920634920633" text="New"/>
-		<timing id="8" start="26.935147" end="29.210702947845807" text="New"/>
+		<timing id="0" start="0" end="2.9373242630385485" text="شُکلات‌ها" />
+		<timing id="1" start="4.719455" end="6.222947845804988" text="در" />
+		<timing id="2" start="7.999274" end="10.019410430839002" text="کاسه" />
+		<timing id="3" start="11.203628" end="12.596825396825396" text="است" />
+		<timing id="4" start="14.407981" end="16.097233560090704" text="اما" />
+		<timing id="5" start="17.777476" end="19.551201814058956" text="من" />
+		<timing id="6" start="20.868934" end="22.906485260770975" text="آن‌ها" />
+		<timing id="7" start="24.067482" end="25.274920634920633" text="را" />
+		<timing id="8" start="26.935147" end="29.210702947845807" text="نمی‌خورم" />
 	</timings>
 </xml>

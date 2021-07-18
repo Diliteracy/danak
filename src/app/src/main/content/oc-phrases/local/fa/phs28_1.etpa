@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="بچه‌ها روی پل ایستاده‌اند">
-		<timing id="0" start="0" end="2.0317460317460316" text="New"/>
-		<timing id="1" start="2.24653" end="3.7848526077097504" text="New"/>
-		<timing id="2" start="4.017051" end="5.450884353741497" text="New"/>
-		<timing id="3" start="5.770158" end="8.010884353741497" text="New"/>
+		<timing id="0" start="0" end="2.0317460317460316" text="بچه‌ها" />
+		<timing id="1" start="2.24653" end="3.7848526077097504" text="روی" />
+		<timing id="2" start="4.017051" end="5.450884353741497" text="پل" />
+		<timing id="3" start="5.770158" end="8.010884353741497" text="ایستاده‌اند" />
 	</timings>
 </xml>

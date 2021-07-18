@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="قورباغه زبان درازی دارد و با آن حشره‌ها را شکار می‌کند.">
-		<timing id="0" start="0.313469" end="1.5209070294784581" text="New"/>
-		<timing id="1" start="1.619591" end="2.7341496598639456" text="New"/>
-		<timing id="2" start="2.798004" end="3.8022675736961453" text="New"/>
-		<timing id="3" start="3.825487" end="4.533696145124717" text="New"/>
-		<timing id="4" start="4.742675" end="5.04453514739229" text="New"/>
-		<timing id="5" start="5.07356" end="5.375419501133787" text="New"/>
-		<timing id="6" start="5.39219" end="5.909478458049887" text="New"/>
-		<timing id="7" start="6.008163" end="7.02984126984127" text="New"/>
-		<timing id="8" start="7.053061" end="7.517460317460317" text="New"/>
-		<timing id="9" start="7.57551" end="8.376598639455782" text="New"/>
-		<timing id="10" start="8.405623" end="9.380861678004536" text="New"/>
+		<timing id="0" start="0.313469" end="1.5209070294784581" text="قورباغه" />
+		<timing id="1" start="1.619591" end="2.7341496598639456" text="زبان" />
+		<timing id="2" start="2.798004" end="3.8022675736961453" text="درازی" />
+		<timing id="3" start="3.825487" end="4.533696145124717" text="دارد" />
+		<timing id="4" start="4.742675" end="5.04453514739229" text="و" />
+		<timing id="5" start="5.07356" end="5.375419501133787" text="با" />
+		<timing id="6" start="5.39219" end="5.909478458049887" text="آن" />
+		<timing id="7" start="6.008163" end="7.02984126984127" text="حشره‌ها" />
+		<timing id="8" start="7.053061" end="7.517460317460317" text="را" />
+		<timing id="9" start="7.57551" end="8.376598639455782" text="شکار" />
+		<timing id="10" start="8.405623" end="9.380861678004536" text="می‌کند." />
 	</timings>
 </xml>

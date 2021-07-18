@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="گوجه و پیاز و سیب‌زمینی از سبزی‌ها هستند. می‌توانی با آن‌ها سوپ درست کنی.">
-		<timing id="0" start="0.365714" end="1.457061106305642" text="New"/>
-		<timing id="1" start="2.577414" end="3.303041971618664" text="New"/>
-		<timing id="2" start="4.638185" end="6.072018140589569" text="New"/>
-		<timing id="3" start="6.965986" end="7.610340136054422" text="New"/>
-		<timing id="4" start="8.765532" end="10.983038548752834" text="New"/>
-		<timing id="5" start="12.858049" end="13.502403628117914" text="New"/>
-		<timing id="6" start="15.168435" end="17.142131519274376" text="New"/>
-		<timing id="7" start="18.837188" end="20.42777160200943" text="New"/>
-		<timing id="8" start="26.296598" end="27.707210884353742" text="New"/>
-		<timing id="9" start="28.612789" end="29.3384126984127" text="New"/>
-		<timing id="10" start="30.847709" end="32.229297052154195" text="New"/>
-		<timing id="11" start="32.833015" end="34.127528344671205" text="New"/>
-		<timing id="12" start="35.004081" end="36.32181405895692" text="New"/>
-		<timing id="13" start="37.407346" end="38.23165532879818" text="New"/>
+		<timing id="0" start="0.365714" end="1.457061106305642" text="گوجه" />
+		<timing id="1" start="2.577414" end="3.303041971618664" text="و" />
+		<timing id="2" start="4.638185" end="6.072018140589569" text="پیاز" />
+		<timing id="3" start="6.965986" end="7.610340136054422" text="و" />
+		<timing id="4" start="8.765532" end="10.983038548752834" text="سیب‌زمینی" />
+		<timing id="5" start="12.858049" end="13.502403628117914" text="از" />
+		<timing id="6" start="15.168435" end="17.142131519274376" text="سبزی‌ها" />
+		<timing id="7" start="18.837188" end="20.42777160200943" text="هستند." />
+		<timing id="8" start="26.296598" end="27.707210884353742" text="می‌توانی" />
+		<timing id="9" start="28.612789" end="29.3384126984127" text="با" />
+		<timing id="10" start="30.847709" end="32.229297052154195" text="آن‌ها" />
+		<timing id="11" start="32.833015" end="34.127528344671205" text="سوپ" />
+		<timing id="12" start="35.004081" end="36.32181405895692" text="درست" />
+		<timing id="13" start="37.407346" end="38.23165532879818" text="کنی." />
 	</timings>
 </xml>

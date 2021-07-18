@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کلم‌ها و کاهوهای باغچه‌ی آقای دیبا خیلی بزرگ هستند.">
-		<timing id="0" start="0.400544" end="2.078185941043084" text="New"/>
-		<timing id="1" start="3.105668" end="4.104126984126984" text="New"/>
-		<timing id="2" start="5.520544" end="7.767074829931973" text="New"/>
-		<timing id="3" start="9.270566" end="11.221043083900227" text="New"/>
-		<timing id="4" start="12.834829" end="14.645986394557823" text="New"/>
-		<timing id="5" start="17.153741" end="18.494693877551022" text="New"/>
-		<timing id="6" start="19.586031" end="21.002448979591836" text="New"/>
-		<timing id="7" start="22.047346" end="23.5740589569161" text="New"/>
-		<timing id="8" start="24.996281" end="26.63328798185941" text="New"/>
+		<timing id="0" start="0.400544" end="2.078185941043084" text="کلم‌ها" />
+		<timing id="1" start="3.105668" end="4.104126984126984" text="و" />
+		<timing id="2" start="5.520544" end="7.767074829931973" text="کاهوهای" />
+		<timing id="3" start="9.270566" end="11.221043083900227" text="باغچه‌ی" />
+		<timing id="4" start="12.834829" end="14.645986394557823" text="آقای" />
+		<timing id="5" start="17.153741" end="18.494693877551022" text="دیبا" />
+		<timing id="6" start="19.586031" end="21.002448979591836" text="خیلی" />
+		<timing id="7" start="22.047346" end="23.5740589569161" text="بزرگ" />
+		<timing id="8" start="24.996281" end="26.63328798185941" text="هستند." />
 	</timings>
 </xml>

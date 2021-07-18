@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="هانا با تلمبه توی سطل آب می‌ریزد">
-		<timing id="0" start="0" end="1.8053514739229024" text="New"/>
-		<timing id="1" start="2.07238" end="3.622312925170068" text="New"/>
-		<timing id="2" start="4.040272" end="5.897868480725624" text="New"/>
-		<timing id="3" start="6.466757" end="8.02249433106576" text="New"/>
-		<timing id="4" start="8.405623" end="10.210975056689342" text="New"/>
-		<timing id="5" start="11.087528" end="12.620045351473923" text="New"/>
-		<timing id="6" start="12.956734" end="14.854965986394557" text="New"/>
+		<timing id="0" start="0" end="1.8053514739229024" text="هانا" />
+		<timing id="1" start="2.07238" end="3.622312925170068" text="با" />
+		<timing id="2" start="4.040272" end="5.897868480725624" text="تلمبه" />
+		<timing id="3" start="6.466757" end="8.02249433106576" text="توی" />
+		<timing id="4" start="8.405623" end="10.210975056689342" text="سطل" />
+		<timing id="5" start="11.087528" end="12.620045351473923" text="آب" />
+		<timing id="6" start="12.956734" end="14.854965986394557" text="می‌ریزد" />
 	</timings>
 </xml>

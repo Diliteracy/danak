@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مورچه یک حشره‌‌ی کوچک است.">
-		<timing id="0" start="0.383129" end="1.509297052154195" text="New"/>
-		<timing id="1" start="1.596371" end="2.014331065759637" text="New"/>
-		<timing id="2" start="2.066575963718821" end="2.94312925170068" text="New"/>
-		<timing id="3" start="3.001179" end="3.93578231292517" text="New"/>
-		<timing id="4" start="4.226031" end="4.986485260770975" text="New"/>
+		<timing id="0" start="0.383129" end="1.509297052154195" text="مورچه" />
+		<timing id="1" start="1.596371" end="2.014331065759637" text="یک" />
+		<timing id="2" start="2.066575963718821" end="2.94312925170068" text="حشره‌‌ی" />
+		<timing id="3" start="3.001179" end="3.93578231292517" text="کوچک" />
+		<timing id="4" start="4.226031" end="4.986485260770975" text="است." />
 	</timings>
 </xml>

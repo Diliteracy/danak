@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آن فنجانِ قرمز مالِ من است">
-		<timing id="0" start="0.156734" end="0.3599092970521542" text="New"/>
-		<timing id="1" start="0.365754" end="1.497687074829932" text="New"/>
-		<timing id="2" start="1.500349" end="2.716734693877551" text="New"/>
-		<timing id="3" start="2.737103" end="3.436553287981859" text="New"/>
-		<timing id="4" start="3.5352380952380953" end="4.162176870748299" text="New"/>
-		<timing id="5" start="4.220226" end="4.934240362811791" text="New"/>
+		<timing id="0" start="0.156734" end="0.3599092970521542" text="آن" />
+		<timing id="1" start="0.365754" end="1.497687074829932" text="فنجانِ" />
+		<timing id="2" start="1.500349" end="2.716734693877551" text="قرمز" />
+		<timing id="3" start="2.737103" end="3.436553287981859" text="مالِ" />
+		<timing id="4" start="3.5352380952380953" end="4.162176870748299" text="من" />
+		<timing id="5" start="4.220226" end="4.934240362811791" text="است" />
 	</timings>
 </xml>

@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="در مزرعه‌ی خانم گل‌بو یک کندوی زنبور عسل است.">
-		<timing id="0" start="0.470204" end="0.8417233560090703" text="New"/>
-		<timing id="1" start="0.905578" end="1.8808163265306121" text="New"/>
-		<timing id="2" start="1.973696" end="2.7399546485260773" text="New"/>
-		<timing id="3" start="2.827029" end="3.8951473922902493" text="New"/>
-		<timing id="4" start="4.167981" end="4.667981" text="New"/>
-		<timing id="5" start="4.73687" end="5.706303854875284" text="New"/>
-		<timing id="6" start="5.770158" end="6.931156462585034" text="New"/>
-		<timing id="7" start="7.006621" end="7.877369614512472" text="New"/>
-		<timing id="8" start="8.202448" end="9.049977324263038" text="New"/>
+		<timing id="0" start="0.470204" end="0.8417233560090703" text="در" />
+		<timing id="1" start="0.905578" end="1.8808163265306121" text="مزرعه‌ی" />
+		<timing id="2" start="1.973696" end="2.7399546485260773" text="خانم" />
+		<timing id="3" start="2.827029" end="3.8951473922902493" text="گل‌بو" />
+		<timing id="4" start="4.167981" end="4.667981" text="یک" />
+		<timing id="5" start="4.73687" end="5.706303854875284" text="کندوی" />
+		<timing id="6" start="5.770158" end="6.931156462585034" text="زنبور" />
+		<timing id="7" start="7.006621" end="7.877369614512472" text="عسل" />
+		<timing id="8" start="8.202448" end="9.049977324263038" text="است." />
 	</timings>
 </xml>

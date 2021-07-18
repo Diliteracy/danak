@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="قفل و کلید از آهن ساخته شده‌اند">
-		<timing id="0" start="0" end="0.9694331065759637" text="New"/>
-		<timing id="1" start="0.984422" end="1.933061224489796" text="New"/>
-		<timing id="2" start="2.01433" end="3.01859410430839" text="New"/>
-		<timing id="3" start="3.157913" end="3.657913" text="New"/>
-		<timing id="4" start="3.669775" end="4.85297052154195" text="New"/>
-		<timing id="5" start="4.86235" end="6.2693877551020405" text="New"/>
-		<timing id="6" start="6.27047" end="7.604535147392291" text="New"/>
+		<timing id="0" start="0" end="0.9694331065759637" text="قفل" />
+		<timing id="1" start="0.984422" end="1.933061224489796" text="و" />
+		<timing id="2" start="2.01433" end="3.01859410430839" text="کلید" />
+		<timing id="3" start="3.157913" end="3.657913" text="از" />
+		<timing id="4" start="3.669775" end="4.85297052154195" text="آهن" />
+		<timing id="5" start="4.86235" end="6.2693877551020405" text="ساخته" />
+		<timing id="6" start="6.27047" end="7.604535147392291" text="شده‌اند" />
 	</timings>
 </xml>

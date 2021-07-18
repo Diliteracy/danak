@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک گربه‌ی سیاه زیر میز چوبی است">
-		<timing id="0" start="0" end="1.4048072562358276" text="New"/>
-		<timing id="1" start="1.782131" end="3.0011791383219957" text="New"/>
-		<timing id="2" start="3.314648" end="5.090975056689342" text="New"/>
-		<timing id="3" start="5.416054" end="6.710566893424036" text="New"/>
-		<timing id="4" start="7.19238" end="8.7481179138322" text="New"/>
-		<timing id="5" start="9.496961" end="11.139773242630385" text="New"/>
-		<timing id="6" start="12.161451" end="13.49079365079365" text="New"/>
+		<timing id="0" start="0" end="1.4048072562358276" text="یک" />
+		<timing id="1" start="1.782131" end="3.0011791383219957" text="گربه‌ی" />
+		<timing id="2" start="3.314648" end="5.090975056689342" text="سیاه" />
+		<timing id="3" start="5.416054" end="6.710566893424036" text="زیر" />
+		<timing id="4" start="7.19238" end="8.7481179138322" text="میز" />
+		<timing id="5" start="9.496961" end="11.139773242630385" text="چوبی" />
+		<timing id="6" start="12.161451" end="13.49079365079365" text="است" />
 	</timings>
 </xml>

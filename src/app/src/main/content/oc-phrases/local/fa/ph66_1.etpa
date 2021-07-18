@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مرغ چند تخم گذاشت و روی آن‌ها خوابید">
-		<timing id="0" start="0" end="1.2190476190476192" text="New"/>
-		<timing id="1" start="1.369977" end="1.90984126984127" text="New"/>
-		<timing id="2" start="1.92945" end="3.2565986394557824" text="New"/>
-		<timing id="3" start="3.282872" end="4.1505668934240365" text="New"/>
-		<timing id="4" start="4.510476" end="4.812335600907029" text="New"/>
-		<timing id="5" start="4.812629" end="5.532154195011338" text="New"/>
-		<timing id="6" start="5.540218" end="6.49578231292517" text="New"/>
-		<timing id="7" start="6.497536" end="7.4826303854875285" text="New"/>
+		<timing id="0" start="0" end="1.2190476190476192" text="مرغ" />
+		<timing id="1" start="1.369977" end="1.90984126984127" text="چند" />
+		<timing id="2" start="1.92945" end="3.2565986394557824" text="تخم" />
+		<timing id="3" start="3.282872" end="4.1505668934240365" text="گذاشت" />
+		<timing id="4" start="4.510476" end="4.812335600907029" text="و" />
+		<timing id="5" start="4.812629" end="5.532154195011338" text="روی" />
+		<timing id="6" start="5.540218" end="6.49578231292517" text="آن‌ها" />
+		<timing id="7" start="6.497536" end="7.4826303854875285" text="خوابید" />
 	</timings>
 </xml>

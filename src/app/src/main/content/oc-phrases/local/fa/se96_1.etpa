@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من یا یکی از چاقوها خیار را پوست کندم.">
-		<timing id="0" start="0.301859" end="0.6907936507936508" text="New"/>
-		<timing id="1" start="0.725623" end="1.1900226757369614" text="New"/>
-		<timing id="2" start="1.230657" end="1.7240816326530612" text="New"/>
-		<timing id="3" start="1.747301" end="2.182675736961451" text="New"/>
-		<timing id="4" start="2.205895" end="3.1579138321995464" text="New"/>
-		<timing id="5" start="3.297233" end="3.982222222222222" text="New"/>
-		<timing id="6" start="4.022857" end="4.435011337868481" text="New"/>
-		<timing id="7" start="4.580136" end="5.334784580498866" text="New"/>
-		<timing id="8" start="5.520544" end="6.646712018140589" text="New"/>
+		<timing id="0" start="0.301859" end="0.6907936507936508" text="من" />
+		<timing id="1" start="0.725623" end="1.1900226757369614" text="یا" />
+		<timing id="2" start="1.230657" end="1.7240816326530612" text="یکی" />
+		<timing id="3" start="1.747301" end="2.182675736961451" text="از" />
+		<timing id="4" start="2.205895" end="3.1579138321995464" text="چاقوها" />
+		<timing id="5" start="3.297233" end="3.982222222222222" text="خیار" />
+		<timing id="6" start="4.022857" end="4.435011337868481" text="را" />
+		<timing id="7" start="4.580136" end="5.334784580498866" text="پوست" />
+		<timing id="8" start="5.520544" end="6.646712018140589" text="کندم." />
 	</timings>
 </xml>

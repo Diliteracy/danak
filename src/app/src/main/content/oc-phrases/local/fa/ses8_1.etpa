@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="او یک جعبه‌ی صورتی دارد. او هدیه گرفته است">
-		<timing id="0" start="0.592108843537415" end="2.1304308390022677" text="New"/>
-		<timing id="1" start="3.204353" end="4.580136054421769" text="New"/>
-		<timing id="2" start="5.439274" end="7.529070294784581" text="New"/>
-		<timing id="3" start="8.243083" end="10.739229024943311" text="New"/>
-		<timing id="4" start="11.261678" end="13.21795918367347" text="New"/>
-		<timing id="5" start="15.783764" end="17.23501133786848" text="New"/>
-		<timing id="6" start="18.570158" end="20.462585034013607" text="New"/>
-		<timing id="7" start="21.031473" end="22.918095238095237" text="New"/>
-		<timing id="8" start="24.084897" end="25.350385487528346" text="New"/>
+		<timing id="0" start="0.592108843537415" end="2.1304308390022677" text="او" />
+		<timing id="1" start="3.204353" end="4.580136054421769" text="یک" />
+		<timing id="2" start="5.439274" end="7.529070294784581" text="جعبه‌ی" />
+		<timing id="3" start="8.243083" end="10.739229024943311" text="صورتی" />
+		<timing id="4" start="11.261678" end="13.21795918367347" text="دارد." />
+		<timing id="5" start="15.783764" end="17.23501133786848" text="او" />
+		<timing id="6" start="18.570158" end="20.462585034013607" text="هدیه" />
+		<timing id="7" start="21.031473" end="22.918095238095237" text="گرفته" />
+		<timing id="8" start="24.084897" end="25.350385487528346" text="است" />
 	</timings>
 </xml>

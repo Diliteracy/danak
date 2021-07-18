@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کفش‌های‌ام را به برادرم دادم">
-		<timing id="0" start="0.098576" end="1.207437641723356" text="New"/>
-		<timing id="1" start="1.231925" end="1.731925" text="New"/>
-		<timing id="2" start="1.851791" end="2.4903401360544217" text="New"/>
-		<timing id="3" start="2.623854" end="3.9067573696145126" text="New"/>
-		<timing id="4" start="4.040272" end="5.218684807256236" text="New"/>
+		<timing id="0" start="0.098576" end="1.207437641723356" text="کفش‌های‌ام" />
+		<timing id="1" start="1.231925" end="1.731925" text="را" />
+		<timing id="2" start="1.851791" end="2.4903401360544217" text="به" />
+		<timing id="3" start="2.623854" end="3.9067573696145126" text="برادرم" />
+		<timing id="4" start="4.040272" end="5.218684807256236" text="دادم" />
 	</timings>
 </xml>

@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کامیون یک خودروی بزرگ است که جای بار دارد">
-		<timing id="0" start="0" end="1.666031746031746" text="New"/>
-		<timing id="1" start="1.679919" end="2.179919" text="New"/>
-		<timing id="2" start="2.200071" end="3.4713832199546486" text="New"/>
-		<timing id="3" start="3.479393" end="4.307301587301588" text="New"/>
-		<timing id="4" start="4.324125" end="5.154829931972789" text="New"/>
-		<timing id="5" start="5.346394" end="5.526349206349207" text="New"/>
-		<timing id="6" start="5.542708" end="6.478367346938776" text="New"/>
-		<timing id="7" start="6.50254" end="7.2562358276643995" text="New"/>
-		<timing id="8" start="7.266932" end="8.962902494331066" text="New"/>
+		<timing id="0" start="0" end="1.666031746031746" text="کامیون" />
+		<timing id="1" start="1.679919" end="2.179919" text="یک" />
+		<timing id="2" start="2.200071" end="3.4713832199546486" text="خودروی" />
+		<timing id="3" start="3.479393" end="4.307301587301588" text="بزرگ" />
+		<timing id="4" start="4.324125" end="5.154829931972789" text="است" />
+		<timing id="5" start="5.346394" end="5.526349206349207" text="که" />
+		<timing id="6" start="5.542708" end="6.478367346938776" text="جای" />
+		<timing id="7" start="6.50254" end="7.2562358276643995" text="بار" />
+		<timing id="8" start="7.266932" end="8.962902494331066" text="دارد" />
 	</timings>
 </xml>

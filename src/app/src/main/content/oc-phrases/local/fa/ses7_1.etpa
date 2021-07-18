@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="عقاب یک پرنده‌‌ی شکاری است. چنگال‌هایِ عقاب نیرومند است">
-		<timing id="0" start="0" end="2.0607709750566894" text="New"/>
-		<timing id="1" start="2.896689" end="4.382766439909297" text="New"/>
-		<timing id="2" start="6.170702" end="7.964444444444444" text="New"/>
-		<timing id="3" start="9.653696" end="11.714467120181405" text="New"/>
-		<timing id="4" start="14.053877" end="15.47609977324263" text="New"/>
-		<timing id="5" start="19.110022" end="22.134421768707483" text="New"/>
-		<timing id="6" start="24.100138" end="25.87283446712018" text="New"/>
-		<timing id="7" start="27.66077" end="30.394920634920634" text="New"/>
-		<timing id="8" start="31.985487" end="33.82566893424036" text="New"/>
+		<timing id="0" start="0" end="2.0607709750566894" text="عقاب" />
+		<timing id="1" start="2.896689" end="4.382766439909297" text="یک" />
+		<timing id="2" start="6.170702" end="7.964444444444444" text="پرنده‌‌ی" />
+		<timing id="3" start="9.653696" end="11.714467120181405" text="شکاری" />
+		<timing id="4" start="14.053877" end="15.47609977324263" text="است." />
+		<timing id="5" start="19.110022" end="22.134421768707483" text="چنگال‌هایِ" />
+		<timing id="6" start="24.100138" end="25.87283446712018" text="عقاب" />
+		<timing id="7" start="27.66077" end="30.394920634920634" text="نیرومند" />
+		<timing id="8" start="31.985487" end="33.82566893424036" text="است" />
 	</timings>
 </xml>

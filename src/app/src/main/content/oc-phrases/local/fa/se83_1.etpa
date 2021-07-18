@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="اردک دنبال جوجه‌های‌اش می‌گردد که روباه آنها را گرفته است.">
-		<timing id="0" start="0.388934" end="1.4628571428571429" text="New"/>
-		<timing id="1" start="1.642811" end="2.7457596371882085" text="New"/>
-		<timing id="2" start="2.774784" end="3.8951473922902493" text="New"/>
-		<timing id="3" start="3.929977" end="5.015510204081632" text="New"/>
-		<timing id="4" start="5.398639" end="5.625034013605442" text="New"/>
-		<timing id="5" start="5.659863" end="6.5712471655328795" text="New"/>
-		<timing id="6" start="6.849886" end="7.505850340136054" text="New"/>
-		<timing id="7" start="7.558095" end="7.9760544217687075" text="New"/>
-		<timing id="8" start="8.248888" end="9.2821768707483" text="New"/>
-		<timing id="9" start="9.508571" end="10.187755102040816" text="New"/>
+		<timing id="0" start="0.388934" end="1.4628571428571429" text="اردک" />
+		<timing id="1" start="1.642811" end="2.7457596371882085" text="دنبال" />
+		<timing id="2" start="2.774784" end="3.8951473922902493" text="جوجه‌های‌اش" />
+		<timing id="3" start="3.929977" end="5.015510204081632" text="می‌گردد" />
+		<timing id="4" start="5.398639" end="5.625034013605442" text="که" />
+		<timing id="5" start="5.659863" end="6.5712471655328795" text="روباه" />
+		<timing id="6" start="6.849886" end="7.505850340136054" text="آنها" />
+		<timing id="7" start="7.558095" end="7.9760544217687075" text="را" />
+		<timing id="8" start="8.248888" end="9.2821768707483" text="گرفته" />
+		<timing id="9" start="9.508571" end="10.187755102040816" text="است." />
 	</timings>
 </xml>

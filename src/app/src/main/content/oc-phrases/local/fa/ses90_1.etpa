@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آموزگار کتاب قرمز را از روی میز برداشت و برای دانش‌آموزان یک داستان خواند.">
-		<timing id="0" start="0.673378" end="2.6993197278911563" text="New"/>
-		<timing id="1" start="5.479909" end="7.134331065759637" text="New"/>
-		<timing id="2" start="8.637823" end="10.286457286923572" text="New"/>
-		<timing id="3" start="11.470657" end="12.678095238095239" text="New"/>
-		<timing id="4" start="14.245442" end="15.394829931972788" text="New"/>
-		<timing id="5" start="16.364263" end="17.937414965986395" text="New"/>
-		<timing id="6" start="19.173877" end="20.619334033715006" text="New"/>
-		<timing id="7" start="21.739682" end="23.411519274376417" text="New"/>
-		<timing id="8" start="25.338775" end="26.534603174603173" text="New"/>
-		<timing id="9" start="27.759455" end="29.21652241786337" text="New"/>
-		<timing id="10" start="39.706122" end="42.39383219954649" text="New"/>
-		<timing id="11" start="43.717369" end="44.69260770975057" text="New"/>
-		<timing id="12" start="45.557551" end="47.357117165206006" text="New"/>
-		<timing id="13" start="48.158185" end="49.6152380952381" text="New"/>
+		<timing id="0" start="0.673378" end="2.6993197278911563" text="آموزگار" />
+		<timing id="1" start="5.479909" end="7.134331065759637" text="کتاب" />
+		<timing id="2" start="8.637823" end="10.286457286923572" text="قرمز" />
+		<timing id="3" start="11.470657" end="12.678095238095239" text="را" />
+		<timing id="4" start="14.245442" end="15.394829931972788" text="از" />
+		<timing id="5" start="16.364263" end="17.937414965986395" text="روی" />
+		<timing id="6" start="19.173877" end="20.619334033715006" text="میز" />
+		<timing id="7" start="21.739682" end="23.411519274376417" text="برداشت" />
+		<timing id="8" start="25.338775" end="26.534603174603173" text="و" />
+		<timing id="9" start="27.759455" end="29.21652241786337" text="برای" />
+		<timing id="10" start="39.706122" end="42.39383219954649" text="دانش‌آموزان" />
+		<timing id="11" start="43.717369" end="44.69260770975057" text="یک" />
+		<timing id="12" start="45.557551" end="47.357117165206006" text="داستان" />
+		<timing id="13" start="48.158185" end="49.6152380952381" text="خواند." />
 	</timings>
 </xml>

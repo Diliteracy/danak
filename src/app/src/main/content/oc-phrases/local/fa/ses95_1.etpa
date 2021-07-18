@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کفش‌های ورزشی‌ من اندازه‌ام نبود. آن‌ها را به برادرم دادم.">
-		<timing id="0" start="0.528253" end="2.147845804988662" text="New"/>
-		<timing id="1" start="3.407528" end="5.0213151927437645" text="New"/>
-		<timing id="2" start="6.251972" end="7.4420059089816775" text="New"/>
-		<timing id="3" start="9.171882" end="11.15718820861678" text="New"/>
-		<timing id="4" start="12.6839" end="13.862312925170068" text="New"/>
-		<timing id="5" start="16.671927" end="17.87356009070295" text="New"/>
-		<timing id="6" start="18.854603" end="20.06204081632653" text="New"/>
-		<timing id="7" start="21.130158" end="21.960272108843537" text="New"/>
-		<timing id="8" start="23.144489" end="24.83374149659864" text="New"/>
-		<timing id="9" start="26.522993" end="27.794285714285714" text="New"/>
+		<timing id="0" start="0.528253" end="2.147845804988662" text="کفش‌های" />
+		<timing id="1" start="3.407528" end="5.0213151927437645" text="ورزشی‌" />
+		<timing id="2" start="6.251972" end="7.4420059089816775" text="من" />
+		<timing id="3" start="9.171882" end="11.15718820861678" text="اندازه‌ام" />
+		<timing id="4" start="12.6839" end="13.862312925170068" text="نبود." />
+		<timing id="5" start="16.671927" end="17.87356009070295" text="آن‌ها" />
+		<timing id="6" start="18.854603" end="20.06204081632653" text="را" />
+		<timing id="7" start="21.130158" end="21.960272108843537" text="به" />
+		<timing id="8" start="23.144489" end="24.83374149659864" text="برادرم" />
+		<timing id="9" start="26.522993" end="27.794285714285714" text="دادم." />
 	</timings>
 </xml>

@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="گورخر جانوری گیاه‌خوار است. پوست او خط‌های سیاه و سفید دارد.">
-		<timing id="0" start="0.609523" end="2.36843537414966" text="New"/>
-		<timing id="1" start="3.906757" end="5.7817687074829935" text="New"/>
-		<timing id="2" start="7.244625" end="9.305397000928407" text="New"/>
-		<timing id="3" start="10.919183" end="11.836371882086167" text="New"/>
-		<timing id="4" start="14.373151" end="15.563174603174604" text="New"/>
-		<timing id="5" start="17.159546" end="18.088344671201813" text="New"/>
-		<timing id="6" start="19.139047" end="21.077913832199545" text="New"/>
-		<timing id="7" start="22.215691" end="23.405724729843357" text="New"/>
-		<timing id="8" start="24.653786" end="25.478100152979504" text="New"/>
-		<timing id="9" start="26.557823" end="28.009084688374223" text="New"/>
-		<timing id="10" start="29.181678" end="30.731609977324265" text="New"/>
+		<timing id="0" start="0.609523" end="2.36843537414966" text="گورخر" />
+		<timing id="1" start="3.906757" end="5.7817687074829935" text="جانوری" />
+		<timing id="2" start="7.244625" end="9.305397000928407" text="گیاه‌خوار" />
+		<timing id="3" start="10.919183" end="11.836371882086167" text="است." />
+		<timing id="4" start="14.373151" end="15.563174603174604" text="پوست" />
+		<timing id="5" start="17.159546" end="18.088344671201813" text="او" />
+		<timing id="6" start="19.139047" end="21.077913832199545" text="خط‌های" />
+		<timing id="7" start="22.215691" end="23.405724729843357" text="سیاه" />
+		<timing id="8" start="24.653786" end="25.478100152979504" text="و" />
+		<timing id="9" start="26.557823" end="28.009084688374223" text="سفید" />
+		<timing id="10" start="29.181678" end="30.731609977324265" text="دارد." />
 	</timings>
 </xml>

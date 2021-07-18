@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آن‌ها درِ گوشی حرف می‌زدند. من صدای‌شان را نمی‌شنیدم">
-		<timing id="0" start="0.272834" end="1.352562358276644" text="New"/>
-		<timing id="1" start="1.359381" end="1.859381" text="New"/>
-		<timing id="2" start="1.871717" end="2.94312925170068" text="New"/>
-		<timing id="3" start="2.946692" end="3.645532879818594" text="New"/>
-		<timing id="4" start="3.670012" end="4.8703854875283445" text="New"/>
-		<timing id="5" start="5.909478" end="6.849886621315193" text="New"/>
-		<timing id="6" start="6.872159" end="7.923809523809524" text="New"/>
-		<timing id="7" start="7.931151" end="8.527528344671202" text="New"/>
-		<timing id="8" start="8.608798" end="10.367709750566894" text="New"/>
+		<timing id="0" start="0.272834" end="1.352562358276644" text="آن‌ها" />
+		<timing id="1" start="1.359381" end="1.859381" text="درِ" />
+		<timing id="2" start="1.871717" end="2.94312925170068" text="گوشی" />
+		<timing id="3" start="2.946692" end="3.645532879818594" text="حرف" />
+		<timing id="4" start="3.670012" end="4.8703854875283445" text="می‌زدند." />
+		<timing id="5" start="5.909478" end="6.849886621315193" text="من" />
+		<timing id="6" start="6.872159" end="7.923809523809524" text="صدای‌شان" />
+		<timing id="7" start="7.931151" end="8.527528344671202" text="را" />
+		<timing id="8" start="8.608798" end="10.367709750566894" text="نمی‌شنیدم" />
 	</timings>
 </xml>

@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="فلفل‌ها خیلی تند بودند. پدر فقط یکی از آن‌ها را در غذا ریخت">
-		<timing id="0" start="0.185759" end="1.8401814058956916" text="New"/>
-		<timing id="1" start="1.846447" end="2.681904761904762" text="New"/>
-		<timing id="2" start="2.690276" end="3.3378684807256236" text="New"/>
-		<timing id="3" start="3.343312" end="4.626575963718821" text="New"/>
-		<timing id="4" start="5.450884" end="6.426122448979592" text="New"/>
-		<timing id="5" start="6.582857" end="7.511655328798186" text="New"/>
-		<timing id="6" start="7.512013" end="8.318548752834467" text="New"/>
-		<timing id="7" start="8.323011" end="8.655238095238095" text="New"/>
-		<timing id="8" start="8.683776" end="9.044172335600907" text="New"/>
-		<timing id="9" start="9.070143" end="9.868480725623582" text="New"/>
-		<timing id="10" start="9.869451" end="10.369451" text="New"/>
-		<timing id="11" start="10.395566" end="11.186213151927438" text="New"/>
-		<timing id="12" start="11.215692" end="12.173061224489796" text="New"/>
+		<timing id="0" start="0.185759" end="1.8401814058956916" text="فلفل‌ها" />
+		<timing id="1" start="1.846447" end="2.681904761904762" text="خیلی" />
+		<timing id="2" start="2.690276" end="3.3378684807256236" text="تند" />
+		<timing id="3" start="3.343312" end="4.626575963718821" text="بودند." />
+		<timing id="4" start="5.450884" end="6.426122448979592" text="پدر" />
+		<timing id="5" start="6.582857" end="7.511655328798186" text="فقط" />
+		<timing id="6" start="7.512013" end="8.318548752834467" text="یکی" />
+		<timing id="7" start="8.323011" end="8.655238095238095" text="از" />
+		<timing id="8" start="8.683776" end="9.044172335600907" text="آن‌ها" />
+		<timing id="9" start="9.070143" end="9.868480725623582" text="را" />
+		<timing id="10" start="9.869451" end="10.369451" text="در" />
+		<timing id="11" start="10.395566" end="11.186213151927438" text="غذا" />
+		<timing id="12" start="11.215692" end="12.173061224489796" text="ریخت" />
 	</timings>
 </xml>

@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پرنده دنبالِ کرم است. کرم زیرِ خاک می‌رود">
-		<timing id="0" start="0" end="2.815419501133787" text="New"/>
-		<timing id="1" start="3.691972" end="6.0429931972789115" text="New"/>
-		<timing id="2" start="8.788752" end="10.96562358276644" text="New"/>
-		<timing id="3" start="11.830566" end="13.212154195011339" text="New"/>
-		<timing id="4" start="14.96526" end="16.66031746031746" text="New"/>
-		<timing id="5" start="17.6878" end="19.48734693877551" text="New"/>
-		<timing id="6" start="21.153378" end="22.935510204081634" text="New"/>
-		<timing id="7" start="24.938231" end="26.917732426303854" text="New"/>
+		<timing id="0" start="0" end="2.815419501133787" text="پرنده" />
+		<timing id="1" start="3.691972" end="6.0429931972789115" text="دنبالِ" />
+		<timing id="2" start="8.788752" end="10.96562358276644" text="کرم" />
+		<timing id="3" start="11.830566" end="13.212154195011339" text="است." />
+		<timing id="4" start="14.96526" end="16.66031746031746" text="کرم" />
+		<timing id="5" start="17.6878" end="19.48734693877551" text="زیرِ" />
+		<timing id="6" start="21.153378" end="22.935510204081634" text="خاک" />
+		<timing id="7" start="24.938231" end="26.917732426303854" text="می‌رود" />
 	</timings>
 </xml>

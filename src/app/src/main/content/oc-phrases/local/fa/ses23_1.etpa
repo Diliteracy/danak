@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="بابای من مهندس است. او می‌خواهد یک خانه بسازد.">
-		<timing id="0" start="0" end="2.3045804988662133" text="New"/>
-		<timing id="1" start="3.442358" end="4.963265306122449" text="New"/>
-		<timing id="2" start="6.292607" end="8.231473922902495" text="New"/>
-		<timing id="3" start="9.79882" end="11.34294784580499" text="New"/>
-		<timing id="4" start="14.971065" end="16.526802721088437" text="New"/>
-		<timing id="5" start="17.107301" end="19.5221768707483" text="New"/>
-		<timing id="6" start="20.34068" end="21.85578231292517" text="New"/>
-		<timing id="7" start="22.511746" end="24.671201814058957" text="New"/>
-		<timing id="8" start="25.466485" end="27.49823129251701" text="New"/>
+		<timing id="0" start="0" end="2.3045804988662133" text="بابای" />
+		<timing id="1" start="3.442358" end="4.963265306122449" text="من" />
+		<timing id="2" start="6.292607" end="8.231473922902495" text="مهندس" />
+		<timing id="3" start="9.79882" end="11.34294784580499" text="است." />
+		<timing id="4" start="14.971065" end="16.526802721088437" text="او" />
+		<timing id="5" start="17.107301" end="19.5221768707483" text="می‌خواهد" />
+		<timing id="6" start="20.34068" end="21.85578231292517" text="یک" />
+		<timing id="7" start="22.511746" end="24.671201814058957" text="خانه" />
+		<timing id="8" start="25.466485" end="27.49823129251701" text="بسازد." />
 	</timings>
 </xml>

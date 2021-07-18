@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="فیل بزرگ‌ترین جانور گیاه‌خوار روی خاک است و عاج و خرطوم دارد.">
-		<timing id="0" start="0.586303" end="1.8459978918763782" text="New"/>
-		<timing id="1" start="2.792199" end="4.928460124102579" text="New"/>
-		<timing id="2" start="5.944308" end="7.7148299319727895" text="New"/>
-		<timing id="3" start="8.800362" end="11.23845804988662" text="New"/>
-		<timing id="4" start="12.40526" end="13.699772716035643" text="New"/>
-		<timing id="5" start="15.2439" end="16.375873015873015" text="New"/>
-		<timing id="6" start="18.245079" end="19.173877551020407" text="New"/>
-		<timing id="7" start="20.729614" end="21.79774102735132" text="New"/>
-		<timing id="8" start="23.161904" end="24.299692193919498" text="New"/>
-		<timing id="9" start="25.20526" end="26.40689342403628" text="New"/>
-		<timing id="10" start="27.004807" end="28.914669853164185" text="New"/>
-		<timing id="11" start="29.663492" end="31.172789115646257" text="New"/>
+		<timing id="0" start="0.586303" end="1.8459978918763782" text="فیل" />
+		<timing id="1" start="2.792199" end="4.928460124102579" text="بزرگ‌ترین" />
+		<timing id="2" start="5.944308" end="7.7148299319727895" text="جانور" />
+		<timing id="3" start="8.800362" end="11.23845804988662" text="گیاه‌خوار" />
+		<timing id="4" start="12.40526" end="13.699772716035643" text="روی" />
+		<timing id="5" start="15.2439" end="16.375873015873015" text="خاک" />
+		<timing id="6" start="18.245079" end="19.173877551020407" text="است" />
+		<timing id="7" start="20.729614" end="21.79774102735132" text="و" />
+		<timing id="8" start="23.161904" end="24.299692193919498" text="عاج" />
+		<timing id="9" start="25.20526" end="26.40689342403628" text="و" />
+		<timing id="10" start="27.004807" end="28.914669853164185" text="خرطوم" />
+		<timing id="11" start="29.663492" end="31.172789115646257" text="دارد." />
 	</timings>
 </xml>

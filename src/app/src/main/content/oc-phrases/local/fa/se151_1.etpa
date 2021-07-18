@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پدرم به عمو فرشاد تلفن کرد و او را به خانه‌مان دعوت کرد">
-		<timing id="0" start="0.150929" end="1.062312925170068" text="New"/>
-		<timing id="1" start="1.09013" end="1.4918820861678004" text="New"/>
-		<timing id="2" start="1.511941" end="2.011941" text="New"/>
-		<timing id="3" start="2.027627" end="3.076643990929705" text="New"/>
-		<timing id="4" start="3.079383" end="3.8370975056689343" text="New"/>
-		<timing id="5" start="3.871927437641723" end="4.435011337868481" text="New"/>
-		<timing id="6" start="4.46611" end="5.056145124716553" text="New"/>
-		<timing id="7" start="5.070269" end="5.294149659863946" text="New"/>
-		<timing id="8" start="5.302026" end="5.802026" text="New"/>
-		<timing id="9" start="5.823216" end="5.96172335600907" text="New"/>
-		<timing id="10" start="5.962294" end="7.285260770975056" text="New"/>
-		<timing id="11" start="7.286381" end="8.103764172335602" text="New"/>
-		<timing id="12" start="8.121208" end="8.945487528344671" text="New"/>
+		<timing id="0" start="0.150929" end="1.062312925170068" text="پدرم" />
+		<timing id="1" start="1.09013" end="1.4918820861678004" text="به" />
+		<timing id="2" start="1.511941" end="2.011941" text="عمو" />
+		<timing id="3" start="2.027627" end="3.076643990929705" text="فرشاد" />
+		<timing id="4" start="3.079383" end="3.8370975056689343" text="تلفن" />
+		<timing id="5" start="3.871927437641723" end="4.435011337868481" text="کرد" />
+		<timing id="6" start="4.46611" end="5.056145124716553" text="و" />
+		<timing id="7" start="5.070269" end="5.294149659863946" text="او" />
+		<timing id="8" start="5.302026" end="5.802026" text="را" />
+		<timing id="9" start="5.823216" end="5.96172335600907" text="به" />
+		<timing id="10" start="5.962294" end="7.285260770975056" text="خانه‌مان" />
+		<timing id="11" start="7.286381" end="8.103764172335602" text="دعوت" />
+		<timing id="12" start="8.121208" end="8.945487528344671" text="کرد" />
 	</timings>
 </xml>

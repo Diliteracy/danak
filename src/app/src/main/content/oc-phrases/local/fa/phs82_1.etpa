@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="خرگوش جانوری گیاه‌خوار است">
-		<timing id="0" start="0" end="2.0317460317460316" text="New"/>
-		<timing id="1" start="2.565804" end="4.568526077097506" text="New"/>
-		<timing id="2" start="5.02712" end="7.529070294784581" text="New"/>
-		<timing id="3" start="7.894784" end="9.044172335600907" text="New"/>
+		<timing id="0" start="0" end="2.0317460317460316" text="خرگوش" />
+		<timing id="1" start="2.565804" end="4.568526077097506" text="جانوری" />
+		<timing id="2" start="5.02712" end="7.529070294784581" text="گیاه‌خوار" />
+		<timing id="3" start="7.894784" end="9.044172335600907" text="است" />
 	</timings>
 </xml>

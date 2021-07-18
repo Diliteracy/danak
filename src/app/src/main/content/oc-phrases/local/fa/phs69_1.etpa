@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مارمولک یک جانور خزنده است">
-		<timing id="0" start="0" end="2.1072108843537416" text="New"/>
-		<timing id="1" start="2.850249" end="4.046077097505669" text="New"/>
-		<timing id="2" start="4.458231" end="6.600272108843537" text="New"/>
-		<timing id="3" start="6.820861" end="8.794557823129251" text="New"/>
-		<timing id="4" start="9.235736" end="10.425759637188209" text="New"/>
+		<timing id="0" start="0" end="2.1072108843537416" text="مارمولک" />
+		<timing id="1" start="2.850249" end="4.046077097505669" text="یک" />
+		<timing id="2" start="4.458231" end="6.600272108843537" text="جانور" />
+		<timing id="3" start="6.820861" end="8.794557823129251" text="خزنده" />
+		<timing id="4" start="9.235736" end="10.425759637188209" text="است" />
 	</timings>
 </xml>

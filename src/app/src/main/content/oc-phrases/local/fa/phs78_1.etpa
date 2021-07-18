@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آناناس میوه است">
-		<timing id="0" start="0" end="2.0375510204081633" text="New"/>
-		<timing id="1" start="2.832834" end="4.783310657596372" text="New"/>
-		<timing id="2" start="5.102585" end="6.315827664399093" text="New"/>
+		<timing id="0" start="0" end="2.0375510204081633" text="آناناس" />
+		<timing id="1" start="2.832834" end="4.783310657596372" text="میوه" />
+		<timing id="2" start="5.102585" end="6.315827664399093" text="است" />
 	</timings>
 </xml>

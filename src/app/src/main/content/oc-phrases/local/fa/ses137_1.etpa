@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آناناس میوه‌ای است که پوست سختی دارد.">
-		<timing id="0" start="0.847528" end="2.873469387755102" text="New"/>
-		<timing id="1" start="5.044535" end="6.710566893424036" text="New"/>
-		<timing id="2" start="7.871564" end="8.922267573696145" text="New"/>
-		<timing id="3" start="10.22839" end="11.04108843537415" text="New"/>
-		<timing id="4" start="12.32399" end="13.810082947395268" text="New"/>
-		<timing id="5" start="14.837551" end="16.42232933737289" text="New"/>
-		<timing id="6" start="17.589115" end="18.9881179138322" text="New"/>
+		<timing id="0" start="0.847528" end="2.873469387755102" text="آناناس" />
+		<timing id="1" start="5.044535" end="6.710566893424036" text="میوه‌ای" />
+		<timing id="2" start="7.871564" end="8.922267573696145" text="است" />
+		<timing id="3" start="10.22839" end="11.04108843537415" text="که" />
+		<timing id="4" start="12.32399" end="13.810082947395268" text="پوست" />
+		<timing id="5" start="14.837551" end="16.42232933737289" text="سختی" />
+		<timing id="6" start="17.589115" end="18.9881179138322" text="دارد." />
 	</timings>
 </xml>

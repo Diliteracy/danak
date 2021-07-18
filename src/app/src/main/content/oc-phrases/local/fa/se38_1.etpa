@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="گربه روی مبل خوابیده است. بدنِ گربه از مو پوشیده شده است.">
-		<timing id="0" start="0.603718" end="1.364172335600907" text="New"/>
-		<timing id="1" start="1.532517" end="2.066575963718821" text="New"/>
-		<timing id="2" start="2.101405" end="2.8444444444444446" text="New"/>
-		<timing id="3" start="2.960544" end="3.7151927437641725" text="New"/>
-		<timing id="4" start="3.767437" end="4.307301587301588" text="New"/>
-		<timing id="5" start="5.125804" end="5.77015873015873" text="New"/>
-		<timing id="6" start="5.799361" end="6.542222222222223" text="New"/>
-		<timing id="7" start="6.797641" end="7.076281179138322" text="New"/>
-		<timing id="8" start="7.111111111111111" end="7.894784580498866" text="New"/>
-		<timing id="9" start="8.086349" end="8.89904761904762" text="New"/>
-		<timing id="10" start="8.980317" end="9.55501133786848" text="New"/>
-		<timing id="11" start="9.57664" end="10.286439909297052" text="New"/>
+		<timing id="0" start="0.603718" end="1.364172335600907" text="گربه" />
+		<timing id="1" start="1.532517" end="2.066575963718821" text="روی" />
+		<timing id="2" start="2.101405" end="2.8444444444444446" text="مبل" />
+		<timing id="3" start="2.960544" end="3.7151927437641725" text="خوابیده" />
+		<timing id="4" start="3.767437" end="4.307301587301588" text="است." />
+		<timing id="5" start="5.125804" end="5.77015873015873" text="بدنِ" />
+		<timing id="6" start="5.799361" end="6.542222222222223" text="گربه" />
+		<timing id="7" start="6.797641" end="7.076281179138322" text="از" />
+		<timing id="8" start="7.111111111111111" end="7.894784580498866" text="مو" />
+		<timing id="9" start="8.086349" end="8.89904761904762" text="پوشیده" />
+		<timing id="10" start="8.980317" end="9.55501133786848" text="شده" />
+		<timing id="11" start="9.57664" end="10.286439909297052" text="است." />
 	</timings>
 </xml>

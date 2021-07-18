@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="بچه‌ها دارند بازی می‌کنند">
-		<timing id="0" start="0.061091" end="0.9171882086167801" text="New"/>
-		<timing id="1" start="0.922671" end="2.124625850340136" text="New"/>
-		<timing id="2" start="2.135266" end="3.3146485260770975" text="New"/>
-		<timing id="3" start="3.278278" end="4.85297052154195" text="New"/>
+		<timing id="0" start="0.061091" end="0.9171882086167801" text="بچه‌ها" />
+		<timing id="1" start="0.922671" end="2.124625850340136" text="دارند" />
+		<timing id="2" start="2.135266" end="3.3146485260770975" text="بازی" />
+		<timing id="3" start="3.278278" end="4.85297052154195" text="می‌کنند" />
 	</timings>
 </xml>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="دو دانش‌آموز پشتِ نیمکتِ چوبی نشسته‌اند">
-		<timing id="0" start="0" end="1.4454421768707484" text="New"/>
-		<timing id="1" start="1.909841" end="4.765895691609978" text="New"/>
-		<timing id="2" start="5.532154" end="7.041451247165533" text="New"/>
-		<timing id="3" start="7.52907" end="9.346031746031747" text="New"/>
-		<timing id="4" start="9.82204" end="11.755102040816327" text="New"/>
-		<timing id="5" start="11.964081" end="13.810068027210884" text="New"/>
+		<timing id="0" start="0" end="1.4454421768707484" text="دو" />
+		<timing id="1" start="1.909841" end="4.765895691609978" text="دانش‌آموز" />
+		<timing id="2" start="5.532154" end="7.041451247165533" text="پشتِ" />
+		<timing id="3" start="7.52907" end="9.346031746031747" text="نیمکتِ" />
+		<timing id="4" start="9.82204" end="11.755102040816327" text="چوبی" />
+		<timing id="5" start="11.964081" end="13.810068027210884" text="نشسته‌اند" />
 	</timings>
 </xml>

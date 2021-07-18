@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="گربه یک کلاهِ قرمز دارد. این گربه از سَگ نمی‌ترسد.">
-		<timing id="0" start="0.499229" end="1.3293424036281178" text="New"/>
-		<timing id="1" start="1.428027" end="1.8924263038548752" text="New"/>
-		<timing id="2" start="1.938866" end="2.7399546485260773" text="New"/>
-		<timing id="3" start="2.786394" end="3.651337868480726" text="New"/>
-		<timing id="4" start="3.761632" end="4.731065759637188" text="New"/>
-		<timing id="5" start="5.735328" end="6.176507936507937" text="New"/>
-		<timing id="6" start="6.20196" end="7.02984126984127" text="New"/>
-		<timing id="7" start="7.157551" end="7.505850340136054" text="New"/>
-		<timing id="8" start="7.542099" end="8.341768707482993" text="New"/>
-		<timing id="9" start="8.481088" end="9.943945578231293" text="New"/>
+		<timing id="0" start="0.499229" end="1.3293424036281178" text="گربه" />
+		<timing id="1" start="1.428027" end="1.8924263038548752" text="یک" />
+		<timing id="2" start="1.938866" end="2.7399546485260773" text="کلاهِ" />
+		<timing id="3" start="2.786394" end="3.651337868480726" text="قرمز" />
+		<timing id="4" start="3.761632" end="4.731065759637188" text="دارد." />
+		<timing id="5" start="5.735328" end="6.176507936507937" text="این" />
+		<timing id="6" start="6.20196" end="7.02984126984127" text="گربه" />
+		<timing id="7" start="7.157551" end="7.505850340136054" text="از" />
+		<timing id="8" start="7.542099" end="8.341768707482993" text="سَگ" />
+		<timing id="9" start="8.481088" end="9.943945578231293" text="نمی‌ترسد." />
 	</timings>
 </xml>

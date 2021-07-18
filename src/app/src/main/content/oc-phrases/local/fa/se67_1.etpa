@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="نوید صدای خش خشی شنید. او تند رکاب زد.">
-		<timing id="0" start="0.313469" end="1.253877551020408" text="New"/>
-		<timing id="1" start="1.410612" end="2.6064399092970523" text="New"/>
-		<timing id="2" start="2.641269" end="3.141269" text="New"/>
-		<timing id="3" start="3.175328" end="3.953197278911565" text="New"/>
-		<timing id="4" start="4.069296" end="5.2477097505668935" text="New"/>
-		<timing id="5" start="6.716371" end="7.216371" text="New"/>
-		<timing id="6" start="7.314285" end="8.132789115646258" text="New"/>
-		<timing id="7" start="8.190839" end="8.933877551020409" text="New"/>
-		<timing id="8" start="8.968707" end="9.659501133786849" text="New"/>
+		<timing id="0" start="0.313469" end="1.253877551020408" text="نوید" />
+		<timing id="1" start="1.410612" end="2.6064399092970523" text="صدای" />
+		<timing id="2" start="2.641269" end="3.141269" text="خش" />
+		<timing id="3" start="3.175328" end="3.953197278911565" text="خشی" />
+		<timing id="4" start="4.069296" end="5.2477097505668935" text="شنید." />
+		<timing id="5" start="6.716371" end="7.216371" text="او" />
+		<timing id="6" start="7.314285" end="8.132789115646258" text="تند" />
+		<timing id="7" start="8.190839" end="8.933877551020409" text="رکاب" />
+		<timing id="8" start="8.968707" end="9.659501133786849" text="زد." />
 	</timings>
 </xml>

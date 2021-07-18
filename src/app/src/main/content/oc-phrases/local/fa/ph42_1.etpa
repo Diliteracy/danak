@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مرغ ما هر روز تخم می‌گذارد">
-		<timing id="0" start="0.235475" end="0.7430385487528345" text="New"/>
-		<timing id="1" start="0.748851" end="1.4512471655328798" text="New"/>
-		<timing id="2" start="1.469591" end="1.969591" text="New"/>
-		<timing id="3" start="1.992612" end="2.641269841269841" text="New"/>
-		<timing id="4" start="2.649307" end="3.546848072562358" text="New"/>
-		<timing id="5" start="3.590512" end="5.450884353741497" text="New"/>
+		<timing id="0" start="0.235475" end="0.7430385487528345" text="مرغ" />
+		<timing id="1" start="0.748851" end="1.4512471655328798" text="ما" />
+		<timing id="2" start="1.469591" end="1.969591" text="هر" />
+		<timing id="3" start="1.992612" end="2.641269841269841" text="روز" />
+		<timing id="4" start="2.649307" end="3.546848072562358" text="تخم" />
+		<timing id="5" start="3.590512" end="5.450884353741497" text="می‌گذارد" />
 	</timings>
 </xml>

@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک گربه با کلاه قرمز روی دیوار است">
-		<timing id="0" start="0" end="0.38893424036281177" text="New"/>
-		<timing id="1" start="0.390984" end="1.4106122448979592" text="New"/>
-		<timing id="2" start="1.432443" end="1.7821315192743765" text="New"/>
-		<timing id="3" start="1.788897" end="2.571609977324263" text="New"/>
-		<timing id="4" start="2.589024" end="3.6165079365079364" text="New"/>
-		<timing id="5" start="3.720997" end="4.504671201814059" text="New"/>
-		<timing id="6" start="4.551111111111111" end="5.566984126984127" text="New"/>
-		<timing id="7" start="5.596009" end="6.373877551020408" text="New"/>
+		<timing id="0" start="0" end="0.38893424036281177" text="یک" />
+		<timing id="1" start="0.390984" end="1.4106122448979592" text="گربه" />
+		<timing id="2" start="1.432443" end="1.7821315192743765" text="با" />
+		<timing id="3" start="1.788897" end="2.571609977324263" text="کلاه" />
+		<timing id="4" start="2.589024" end="3.6165079365079364" text="قرمز" />
+		<timing id="5" start="3.720997" end="4.504671201814059" text="روی" />
+		<timing id="6" start="4.551111111111111" end="5.566984126984127" text="دیوار" />
+		<timing id="7" start="5.596009" end="6.373877551020408" text="است" />
 	</timings>
 </xml>

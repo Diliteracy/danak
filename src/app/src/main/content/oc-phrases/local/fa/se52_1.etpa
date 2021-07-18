@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="خورشید و دانا صدایی شنیدند. آن‌ها از چیزی نمی‌ترسند.">
-		<timing id="0" start="0.400544" end="1.364172335600907" text="New"/>
-		<timing id="1" start="1.396989" end="1.5905668934240362" text="New"/>
-		<timing id="2" start="1.645863" end="2.4380952380952383" text="New"/>
-		<timing id="3" start="2.554195" end="3.4249433106575964" text="New"/>
-		<timing id="4" start="3.482993" end="4.893605442176871" text="New"/>
-		<timing id="5" start="6.623492" end="7.476825396825397" text="New"/>
-		<timing id="6" start="7.627755" end="7.993469387755102" text="New"/>
-		<timing id="7" start="8.010884" end="8.835192743764173" text="New"/>
-		<timing id="8" start="8.899047" end="11.029478458049887" text="New"/>
+		<timing id="0" start="0.400544" end="1.364172335600907" text="خورشید" />
+		<timing id="1" start="1.396989" end="1.5905668934240362" text="و" />
+		<timing id="2" start="1.645863" end="2.4380952380952383" text="دانا" />
+		<timing id="3" start="2.554195" end="3.4249433106575964" text="صدایی" />
+		<timing id="4" start="3.482993" end="4.893605442176871" text="شنیدند." />
+		<timing id="5" start="6.623492" end="7.476825396825397" text="آن‌ها" />
+		<timing id="6" start="7.627755" end="7.993469387755102" text="از" />
+		<timing id="7" start="8.010884" end="8.835192743764173" text="چیزی" />
+		<timing id="8" start="8.899047" end="11.029478458049887" text="نمی‌ترسند." />
 	</timings>
 </xml>

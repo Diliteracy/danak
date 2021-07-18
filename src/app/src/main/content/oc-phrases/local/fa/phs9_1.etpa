@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک گلِ زرد در بطری سبز است">
-		<timing id="0" start="0" end="1.3931972789115645" text="New"/>
-		<timing id="1" start="1.648616" end="3.0011791383219957" text="New"/>
-		<timing id="2" start="3.622312" end="5.38702947845805" text="New"/>
-		<timing id="3" start="5.967528" end="7.662585034013605" text="New"/>
-		<timing id="4" start="8.974512" end="11.052698412698414" text="New"/>
-		<timing id="5" start="11.679637" end="13.455963718820861" text="New"/>
-		<timing id="6" start="14.576326" end="15.464489795918368" text="New"/>
+		<timing id="0" start="0" end="1.3931972789115645" text="یک" />
+		<timing id="1" start="1.648616" end="3.0011791383219957" text="گلِ" />
+		<timing id="2" start="3.622312" end="5.38702947845805" text="زرد" />
+		<timing id="3" start="5.967528" end="7.662585034013605" text="در" />
+		<timing id="4" start="8.974512" end="11.052698412698414" text="بطری" />
+		<timing id="5" start="11.679637" end="13.455963718820861" text="سبز" />
+		<timing id="6" start="14.576326" end="15.464489795918368" text="است" />
 	</timings>
 </xml>

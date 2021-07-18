@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مرغ پرنده است اما نمی‌تواند در آسمان پرواز کند.">
-		<timing id="0" start="0.191564" end="0.9404081632653061" text="New"/>
-		<timing id="1" start="1.143582" end="1.8692063492063493" text="New"/>
-		<timing id="2" start="1.898231" end="2.398231" text="New"/>
-		<timing id="3" start="2.693514" end="3.2624036281179136" text="New"/>
-		<timing id="4" start="3.291428" end="4.614965986394558" text="New"/>
-		<timing id="5" start="4.696235" end="5.149024943310658" text="New"/>
-		<timing id="6" start="5.172244" end="6.188117913832199" text="New"/>
-		<timing id="7" start="6.286802" end="7.122721088435374" text="New"/>
-		<timing id="8" start="7.145941" end="7.767074829931973" text="New"/>
+		<timing id="0" start="0.191564" end="0.9404081632653061" text="مرغ" />
+		<timing id="1" start="1.143582" end="1.8692063492063493" text="پرنده" />
+		<timing id="2" start="1.898231" end="2.398231" text="است" />
+		<timing id="3" start="2.693514" end="3.2624036281179136" text="اما" />
+		<timing id="4" start="3.291428" end="4.614965986394558" text="نمی‌تواند" />
+		<timing id="5" start="4.696235" end="5.149024943310658" text="در" />
+		<timing id="6" start="5.172244" end="6.188117913832199" text="آسمان" />
+		<timing id="7" start="6.286802" end="7.122721088435374" text="پرواز" />
+		<timing id="8" start="7.145941" end="7.767074829931973" text="کند." />
 	</timings>
 </xml>

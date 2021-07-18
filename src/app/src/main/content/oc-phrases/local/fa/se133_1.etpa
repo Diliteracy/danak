@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="باران باریده بود و باغچه‌ گِل شده بود">
-		<timing id="0" start="0.226394" end="1.619591836734694" text="New"/>
-		<timing id="1" start="1.646324" end="2.7225396825396824" text="New"/>
-		<timing id="2" start="2.705124716553288" end="3.297233560090703" text="New"/>
-		<timing id="3" start="3.390113" end="3.755827664399093" text="New"/>
-		<timing id="4" start="3.767447" end="4.702040816326531" text="New"/>
-		<timing id="5" start="4.706277" end="5.206277" text="New"/>
-		<timing id="6" start="5.211289" end="5.711289" text="New"/>
-		<timing id="7" start="5.713374" end="6.582857142857143" text="New"/>
+		<timing id="0" start="0.226394" end="1.619591836734694" text="باران" />
+		<timing id="1" start="1.646324" end="2.7225396825396824" text="باریده" />
+		<timing id="2" start="2.705124716553288" end="3.297233560090703" text="بود" />
+		<timing id="3" start="3.390113" end="3.755827664399093" text="و" />
+		<timing id="4" start="3.767447" end="4.702040816326531" text="باغچه‌" />
+		<timing id="5" start="4.706277" end="5.206277" text="گِل" />
+		<timing id="6" start="5.211289" end="5.711289" text="شده" />
+		<timing id="7" start="5.713374" end="6.582857142857143" text="بود" />
 	</timings>
 </xml>

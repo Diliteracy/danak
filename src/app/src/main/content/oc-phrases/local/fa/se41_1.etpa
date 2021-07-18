@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من با گربه‌ام قایم باشک بازی می‌کنم.">
-		<timing id="0" start="0.226394" end="0.6907936507936508" text="New"/>
-		<timing id="1" start="0.714013" end="1.0158730158730158" text="New"/>
-		<timing id="2" start="1.062312" end="2.0549659863945577" text="New"/>
-		<timing id="3" start="2.263945" end="2.763945" text="New"/>
-		<timing id="4" start="2.803809" end="3.2914285714285714" text="New"/>
-		<timing id="5" start="3.308843" end="3.9706122448979593" text="New"/>
-		<timing id="6" start="4.017051" end="4.916825396825397" text="New"/>
+		<timing id="0" start="0.226394" end="0.6907936507936508" text="من" />
+		<timing id="1" start="0.714013" end="1.0158730158730158" text="با" />
+		<timing id="2" start="1.062312" end="2.0549659863945577" text="گربه‌ام" />
+		<timing id="3" start="2.263945" end="2.763945" text="قایم" />
+		<timing id="4" start="2.803809" end="3.2914285714285714" text="باشک" />
+		<timing id="5" start="3.308843" end="3.9706122448979593" text="بازی" />
+		<timing id="6" start="4.017051" end="4.916825396825397" text="می‌کنم." />
 	</timings>
 </xml>

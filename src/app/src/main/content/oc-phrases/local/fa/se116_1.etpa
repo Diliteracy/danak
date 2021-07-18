@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="نقاش نرده‌های چوبی مزرعه‌ی خانم گل‌بو را رنگ کرد.">
-		<timing id="0" start="0.417959" end="1.6137868480725623" text="New"/>
-		<timing id="1" start="1.933061" end="3.5874829931972787" text="New"/>
-		<timing id="2" start="3.761632" end="5.090975056689342" text="New"/>
-		<timing id="3" start="5.346394" end="6.774421768707483" text="New"/>
-		<timing id="4" start="6.907936" end="8.086349206349206" text="New"/>
-		<timing id="5" start="8.318548" end="9.229931972789116" text="New"/>
-		<timing id="6" start="9.253151" end="9.89750566893424" text="New"/>
-		<timing id="7" start="10.19356" end="11.075918367346938" text="New"/>
-		<timing id="8" start="11.261678" end="12.213696145124716" text="New"/>
+		<timing id="0" start="0.417959" end="1.6137868480725623" text="نقاش" />
+		<timing id="1" start="1.933061" end="3.5874829931972787" text="نرده‌های" />
+		<timing id="2" start="3.761632" end="5.090975056689342" text="چوبی" />
+		<timing id="3" start="5.346394" end="6.774421768707483" text="مزرعه‌ی" />
+		<timing id="4" start="6.907936" end="8.086349206349206" text="خانم" />
+		<timing id="5" start="8.318548" end="9.229931972789116" text="گل‌بو" />
+		<timing id="6" start="9.253151" end="9.89750566893424" text="را" />
+		<timing id="7" start="10.19356" end="11.075918367346938" text="رنگ" />
+		<timing id="8" start="11.261678" end="12.213696145124716" text="کرد." />
 	</timings>
 </xml>

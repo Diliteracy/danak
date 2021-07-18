@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک هویج و یک قارچ باقی مانده است">
-		<timing id="0" start="0" end="1.5731519274376418" text="New"/>
-		<timing id="1" start="1.875011" end="3.4946031746031747" text="New"/>
-		<timing id="2" start="3.761632" end="4.951655328798186" text="New"/>
-		<timing id="3" start="5.131609" end="6.298412698412698" text="New"/>
-		<timing id="4" start="6.600272" end="7.825124716553288" text="New"/>
-		<timing id="5" start="8.115373" end="9.74657596371882" text="New"/>
-		<timing id="6" start="9.839455" end="11.54031746031746" text="New"/>
-		<timing id="7" start="11.714467" end="12.846439909297052" text="New"/>
+		<timing id="0" start="0" end="1.5731519274376418" text="یک" />
+		<timing id="1" start="1.875011" end="3.4946031746031747" text="هویج" />
+		<timing id="2" start="3.761632" end="4.951655328798186" text="و" />
+		<timing id="3" start="5.131609" end="6.298412698412698" text="یک" />
+		<timing id="4" start="6.600272" end="7.825124716553288" text="قارچ" />
+		<timing id="5" start="8.115373" end="9.74657596371882" text="باقی" />
+		<timing id="6" start="9.839455" end="11.54031746031746" text="مانده" />
+		<timing id="7" start="11.714467" end="12.846439909297052" text="است" />
 	</timings>
 </xml>

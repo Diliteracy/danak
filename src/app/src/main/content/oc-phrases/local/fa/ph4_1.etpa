@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پرنده دنبالِ کرم است">
-		<timing id="0" start="0.177505" end="1.2654875283446712" text="New"/>
-		<timing id="1" start="1.289504" end="2.7457596371882085" text="New"/>
-		<timing id="2" start="2.746017" end="3.680362811791383" text="New"/>
-		<timing id="3" start="3.688645" end="4.568526077097506" text="New"/>
+		<timing id="0" start="0.177505" end="1.2654875283446712" text="پرنده" />
+		<timing id="1" start="1.289504" end="2.7457596371882085" text="دنبالِ" />
+		<timing id="2" start="2.746017" end="3.680362811791383" text="کرم" />
+		<timing id="3" start="3.688645" end="4.568526077097506" text="است" />
 	</timings>
 </xml>

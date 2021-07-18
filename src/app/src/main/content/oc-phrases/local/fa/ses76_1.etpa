@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="امروز هوا گرم بود. من برای مامان یک لیوان آب خنک آوردم.">
-		<timing id="0" start="0.505034" end="2.014331065759637" text="New"/>
-		<timing id="1" start="4.12154" end="5.270929705215419" text="New"/>
-		<timing id="2" start="6.884716" end="8.515935481676086" text="New"/>
-		<timing id="3" start="9.79882" end="10.884353741496598" text="New"/>
-		<timing id="4" start="13.432743" end="14.6053616547546" text="New"/>
-		<timing id="5" start="16.294602" end="17.780680272108842" text="New"/>
-		<timing id="6" start="19.249342" end="20.810884353741496" text="New"/>
-		<timing id="7" start="22.88907" end="23.713378684807257" text="New"/>
-		<timing id="8" start="25.512925" end="27.242811791383218" text="New"/>
-		<timing id="9" start="29.129433" end="30.243990929705216" text="New"/>
-		<timing id="10" start="31.753287" end="32.89107541387415" text="New"/>
-		<timing id="11" start="34.597732" end="36.205714285714286" text="New"/>
+		<timing id="0" start="0.505034" end="2.014331065759637" text="امروز" />
+		<timing id="1" start="4.12154" end="5.270929705215419" text="هوا" />
+		<timing id="2" start="6.884716" end="8.515935481676086" text="گرم" />
+		<timing id="3" start="9.79882" end="10.884353741496598" text="بود." />
+		<timing id="4" start="13.432743" end="14.6053616547546" text="من" />
+		<timing id="5" start="16.294602" end="17.780680272108842" text="برای" />
+		<timing id="6" start="19.249342" end="20.810884353741496" text="مامان" />
+		<timing id="7" start="22.88907" end="23.713378684807257" text="یک" />
+		<timing id="8" start="25.512925" end="27.242811791383218" text="لیوان" />
+		<timing id="9" start="29.129433" end="30.243990929705216" text="آب" />
+		<timing id="10" start="31.753287" end="32.89107541387415" text="خنک" />
+		<timing id="11" start="34.597732" end="36.205714285714286" text="آوردم." />
 	</timings>
 </xml>
