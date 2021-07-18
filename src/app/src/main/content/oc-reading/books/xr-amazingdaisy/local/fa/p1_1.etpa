@@ -1,20 +1,20 @@
-<?xml version='1.0' encoding='utf8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
-	<timings text="روزی روزگاری جوجه‌ی کوچکی به نام شیلا بود که می‌خواست مثل پرنده‌ها پرواز کند.">
-		<timing id="0" start="0" end="0.35555555555555557" text="روزی" />
-		<timing id="1" start="0.3635374149659864" end="1.2081632653061225" text="روزگاری" />
-		<timing id="2" start="1.392471" end="1.8394557823129252" text="جوجه‌ی" />
-		<timing id="3" start="1.875011" end="2.38875283446712" text="کوچکی" />
-		<timing id="4" start="2.419954" end="2.54984126984127" text="به" />
-		<timing id="5" start="2.56" end="2.816145124716553" text="نام" />
-		<timing id="6" start="2.835011" end="3.3436734693877552" text="شیلا" />
-		<timing id="7" start="3.372698" end="3.6542403628117914" text="بود" />
-		<timing id="8" start="3.837097" end="3.963356009070295" text="که" />
-		<timing id="9" start="3.980045" end="4.599727891156463" text="می‌خواست" />
-		<timing id="10" start="4.809433" end="5.245532879818594" text="مثل" />
-		<timing id="11" start="5.278185" end="6.0429931972789115" text="پرنده‌ها" />
-		<timing id="12" start="6.066213" end="6.708390022675737" text="پرواز" />
-		<timing id="13" start="6.712743764172336" end="7.266394557823129" text="کند" />
+	<creator program="KCIS-SavadD"/>
+	<timings text="روزی روزگاری جوجه‌ مرغی به نام شیلا بود که می‌خواست مثل پرنده‌ها پرواز کند.">
+		<timing id="0" start="0" end="0.5630839002267574" text="New"/>
+		<timing id="1" start="0.5804988662131519" end="1.677641723356009" text="New"/>
+		<timing id="2" start="1.686468" end="2.2175056689342405" text="New"/>
+		<timing id="3" start="2.238659" end="2.738659" text="New"/>
+		<timing id="4" start="2.75369" end="2.9547392290249435" text="New"/>
+		<timing id="5" start="2.98486" end="3.3146485260770975" text="New"/>
+		<timing id="6" start="3.344696" end="3.844696" text="New"/>
+		<timing id="7" start="3.847231" end="4.347231" text="New"/>
+		<timing id="8" start="4.69043" end="4.998095238095238" text="New"/>
+		<timing id="9" start="4.940045351473923" end="5.758548752834467" text="New"/>
+		<timing id="10" start="5.777662" end="6.277662" text="New"/>
+		<timing id="11" start="6.314378" end="7.012426303854875" text="New"/>
+		<timing id="12" start="7.037958" end="7.9354195011337865" text="New"/>
+		<timing id="13" start="7.939816" end="8.643628117913833" text="New"/>
 	</timings>
 </xml>
