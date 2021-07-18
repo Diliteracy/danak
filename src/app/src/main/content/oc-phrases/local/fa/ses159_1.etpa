@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="وقتی به مزرعه خانم گل‌بو می‌رویم از کوزه‌ی سفالی آب می‌خوریم.">
+		<timing id="0" start="0.516642" end="1.7589227986470337" text="وقتی" />
+		<timing id="1" start="3.006984" end="3.74422128547224" text="به" />
+		<timing id="2" start="5.125804" end="6.995032050595038" text="مزرعه" />
+		<timing id="3" start="8.405623" end="10.019427281870778" text="خانم" />
+		<timing id="4" start="11.058503" end="12.202095909803198" text="گل‌بو" />
+		<timing id="5" start="13.246984" end="14.988480725623583" text="می‌رویم" />
+		<timing id="6" start="16.822857" end="17.734246594182917" text="از" />
+		<timing id="7" start="18.692063" end="19.893706764785367" text="کوزه‌ی" />
+		<timing id="8" start="20.880544" end="22.60464436892193" text="سفالی" />
+		<timing id="9" start="23.626303" end="24.514473000489367" text="آب" />
+		<timing id="10" start="25.54195" end="27.02804213106874" text="می‌خوریم." />
+	</timings>
+</xml>

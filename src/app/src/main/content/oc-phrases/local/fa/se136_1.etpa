@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک طوطی روی درخت دیدم. او پرهای سبز و زرد و قرمز داشت">
+		<timing id="0" start="0" end="0.5456689342403628" text="من" />
+		<timing id="1" start="0.548002" end="1.0480019999999999" text="یک" />
+		<timing id="2" start="1.057877" end="1.967891156462585" text="طوطی" />
+		<timing id="3" start="1.983202" end="2.838639455782313" text="روی" />
+		<timing id="4" start="2.855332" end="3.732607709750567" text="درخت" />
+		<timing id="5" start="3.753158" end="4.876190476190477" text="دیدم." />
+		<timing id="6" start="5.827837" end="6.5712471655328795" text="او" />
+		<timing id="7" start="6.646712" end="7.772879818594104" text="پرهای" />
+		<timing id="8" start="7.791556" end="8.858412698412698" text="سبز" />
+		<timing id="9" start="9.015147" end="9.671111111111111" text="و" />
+		<timing id="10" start="9.67273" end="11.145578231292516" text="زرد" />
+		<timing id="11" start="11.174198" end="11.981496598639456" text="و" />
+		<timing id="12" start="12.000754" end="13.18312925170068" text="قرمز" />
+		<timing id="13" start="13.19638" end="14.402176870748299" text="داشت" />
+	</timings>
+</xml>

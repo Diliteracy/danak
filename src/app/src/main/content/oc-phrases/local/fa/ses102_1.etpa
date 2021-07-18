@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هومان دروازه‌بان بود. او نتوانست توپ را بگیرد.">
+		<timing id="0" start="0.510839" end="2.066575963718821" text="هومان" />
+		<timing id="1" start="2.966349" end="5.387058528934705" text="دروازه‌بان" />
+		<timing id="2" start="7.018231" end="7.90639455782313" text="بود." />
+		<timing id="3" start="9.86848" end="10.750844794809748" text="او" />
+		<timing id="4" start="11.575147" end="13.409543995655623" text="نتوانست" />
+		<timing id="5" start="15.168435" end="15.963723296916992" text="توپ" />
+		<timing id="6" start="17.269841" end="18.43084900756769" text="را" />
+		<timing id="7" start="19.957551" end="21.379787197391074" text="بگیرد." />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فیل و اسب‌آبی از بزرگ‌ترین جانوران در خشکی هستند.">
+		<timing id="0" start="0.284444" end="1.253877551020408" text="فیل" />
+		<timing id="1" start="1.323537" end="1.9620861678004535" text="و" />
+		<timing id="2" start="2.240725" end="3.912562358276644" text="اسب‌آبی" />
+		<timing id="3" start="4.10993" end="4.429206349206349" text="از" />
+		<timing id="4" start="4.475646" end="5.758548752834467" text="بزرگ‌ترین" />
+		<timing id="5" start="5.776382" end="7.035646258503402" text="جانوران" />
+		<timing id="6" start="7.134331" end="7.552290249433106" text="در" />
+		<timing id="7" start="7.58712" end="8.36498866213152" text="خشکی" />
+		<timing id="8" start="8.388208" end="9.421496598639456" text="هستند." />
+	</timings>
+</xml>

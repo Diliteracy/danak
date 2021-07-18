@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من با قاشق و چنگال غذا می‌خورم">
+		<timing id="0" start="0.272834" end="0.772834" text="من" />
+		<timing id="1" start="0.797592" end="1.2654875283446712" text="با" />
+		<timing id="2" start="1.271292" end="2.2058956916099772" text="قاشق" />
+		<timing id="3" start="2.224993" end="2.478730158730159" text="و" />
+		<timing id="4" start="2.5048" end="3.709387755102041" text="چنگال" />
+		<timing id="5" start="3.717449" end="4.217449" text="غذا" />
+		<timing id="6" start="4.231385" end="5.50312925170068" text="می‌خورم" />
+	</timings>
+</xml>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="او هدیه گرفته است">
+		<timing id="0" start="0" end="1.3061224489795917" text="او" />
+		<timing id="1" start="1.387392" end="3.105668934240363" text="هدیه" />
+		<timing id="2" start="3.169523" end="4.963265306122449" text="گرفته" />
+	</timings>
+</xml>

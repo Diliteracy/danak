@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من یک طوطی روی درخت دیدم">
+		<timing id="0" start="0" end="1.364172335600907" text="من" />
+		<timing id="1" start="1.526712" end="2.82702947845805" text="یک" />
+		<timing id="2" start="3.285623" end="5.038730158730159" text="طوطی" />
+		<timing id="3" start="5.381224" end="7.302675736961452" text="روی" />
+		<timing id="4" start="7.743854" end="9.520181405895691" text="درخت" />
+		<timing id="5" start="9.839455" end="11.250068027210885" text="دیدم" />
+	</timings>
+</xml>

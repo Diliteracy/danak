@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مسواک من آبی است و مسواک‌ خواهرم قرمز است.">
+		<timing id="0" start="0.394739" end="2.054983539552657" text="مسواک" />
+		<timing id="1" start="3.094058" end="4.3014965986394555" text="من" />
+		<timing id="2" start="5.456689" end="6.878925519386539" text="آبی" />
+		<timing id="3" start="8.074738" end="9.009348986062404" text="است" />
+		<timing id="4" start="10.454784" end="11.418419719675938" text="و" />
+		<timing id="5" start="12.643265" end="14.187392290249432" text="مسواک‌" />
+		<timing id="6" start="15.203265" end="16.822874081654707" text="خواهرم" />
+		<timing id="7" start="17.914195" end="19.342221520095897" text="قرمز" />
+		<timing id="8" start="20.996643" end="21.896423289399635" text="است." />
+	</timings>
+</xml>

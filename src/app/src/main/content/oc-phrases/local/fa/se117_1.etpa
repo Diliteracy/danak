@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم گل‌بو می‌خواست تمام نرده‌های چوبی دور مزرعه را رنگ کند.">
+		<timing id="0" start="0.348299" end="1.4106122448979592" text="خانم" />
+		<timing id="1" start="1.596371" end="2.716734693877551" text="گل‌بو" />
+		<timing id="2" start="2.803809" end="4.040272108843538" text="می‌خواست" />
+		<timing id="3" start="4.226031" end="5.230294784580499" text="تمام" />
+		<timing id="4" start="5.561179" end="7.134331065759637" text="نرده‌های" />
+		<timing id="5" start="7.49424" end="8.602993197278911" text="چوبی" />
+		<timing id="6" start="8.829387" end="9.775600907029478" text="دور" />
+		<timing id="7" start="9.827845" end="10.727619047619047" text="مزرعه" />
+		<timing id="8" start="10.744629" end="11.174603174603174" text="را" />
+		<timing id="9" start="11.418412" end="11.946666666666667" text="رنگ" />
+		<timing id="10" start="12.027936" end="12.881269841269841" text="کند." />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سینا سیبِ سبز و سارا سیبِ قرمز دوست دارد">
+		<timing id="0" start="0.104489" end="1.4454421768707484" text="سینا" />
+		<timing id="1" start="1.470603" end="2.2233106575963717" text="سیبِ" />
+		<timing id="2" start="2.228057" end="3.3436734693877552" text="سبز" />
+		<timing id="3" start="3.358094" end="3.6397278911564626" text="و" />
+		<timing id="4" start="3.640503" end="4.6439909297052155" text="سارا" />
+		<timing id="5" start="4.654501" end="5.659863945578231" text="سیبِ" />
+		<timing id="6" start="5.682196" end="6.704761904761905" text="قرمز" />
+		<timing id="7" start="6.729648" end="7.662585034013605" text="دوست" />
+		<timing id="8" start="7.680818" end="9.096417233560091" text="دارد" />
+	</timings>
+</xml>
