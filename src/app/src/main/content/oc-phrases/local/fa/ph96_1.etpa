@@ -6,7 +6,8 @@
 		<timing id="1" start="1.369977" end="3.0011791383219957" text="New"/>
 		<timing id="2" start="3.070839" end="4.347936507936508" text="New"/>
 		<timing id="3" start="4.429206" end="6.013968253968254" text="New"/>
-		<timing id="4" start="6.159092" end="7.784489795918367" text="New"/>
-		<timing id="5" start="8.065784" end="8.565784" text="New"/>
+		<timing id="4" start="6.044173" end="6.751201814058957" text="New"/>
+		<timing id="5" start="6.775447" end="7.767074829931973" text="New"/>
+		<timing id="6" start="7.767191" end="8.89904761904762" text="New"/>
 	</timings>
 </xml>
