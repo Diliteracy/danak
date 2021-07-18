@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="ماهان برای خرگوشِ روی دیوار کاهو و هویج برد.">
-		<timing id="0" start="0.830113" end="2.461332307072911" text="New"/>
-		<timing id="1" start="3.773242" end="5.445079365079365" text="New"/>
-		<timing id="2" start="6.548027" end="8.428864425673105" text="New"/>
-		<timing id="3" start="9.131247" end="10.524457960376182" text="New"/>
-		<timing id="4" start="11.987301" end="13.177334707167619" text="New"/>
-		<timing id="5" start="14.233832" end="15.725714285714286" text="New"/>
-		<timing id="6" start="16.788027" end="17.58331065759637" text="New"/>
-		<timing id="7" start="18.872018" end="20.37552538756339" text="New"/>
-		<timing id="8" start="21.461043" end="22.633660974482492" text="New"/>
+		<timing id="0" start="0.830113" end="2.461332307072911" text="ماهان" />
+		<timing id="1" start="3.773242" end="5.445079365079365" text="برای" />
+		<timing id="2" start="6.548027" end="8.428864425673105" text="خرگوشِ" />
+		<timing id="3" start="9.131247" end="10.524457960376182" text="روی" />
+		<timing id="4" start="11.987301" end="13.177334707167619" text="دیوار" />
+		<timing id="5" start="14.233832" end="15.725714285714286" text="کاهو" />
+		<timing id="6" start="16.788027" end="17.58331065759637" text="و" />
+		<timing id="7" start="18.872018" end="20.37552538756339" text="هویج" />
+		<timing id="8" start="21.461043" end="22.633660974482492" text="برد." />
 	</timings>
 </xml>

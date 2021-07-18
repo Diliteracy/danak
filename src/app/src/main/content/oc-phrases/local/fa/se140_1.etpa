@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="بچه‌ها دارند بازی می‌کنند. خورشید توپ را پرتاب می‌کند">
-		<timing id="0" start="0.383129" end="1.242267573696145" text="New"/>
-		<timing id="1" start="1.258323" end="2.4090702947845806" text="New"/>
-		<timing id="2" start="2.413287" end="3.215963718820862" text="New"/>
-		<timing id="3" start="3.218596" end="4.9052154195011335" text="New"/>
-		<timing id="4" start="5.561179" end="6.896326530612245" text="New"/>
-		<timing id="5" start="6.965986" end="7.523265306122449" text="New"/>
-		<timing id="6" start="7.500045351473923" end="8.010884353741497" text="New"/>
-		<timing id="7" start="8.033346" end="9.154467120181407" text="New"/>
-		<timing id="8" start="9.160006" end="10.24" text="New"/>
+		<timing id="0" start="0.383129" end="1.242267573696145" text="بچه‌ها" />
+		<timing id="1" start="1.258323" end="2.4090702947845806" text="دارند" />
+		<timing id="2" start="2.413287" end="3.215963718820862" text="بازی" />
+		<timing id="3" start="3.218596" end="4.9052154195011335" text="می‌کنند." />
+		<timing id="4" start="5.561179" end="6.896326530612245" text="خورشید" />
+		<timing id="5" start="6.965986" end="7.523265306122449" text="توپ" />
+		<timing id="6" start="7.500045351473923" end="8.010884353741497" text="را" />
+		<timing id="7" start="8.033346" end="9.154467120181407" text="پرتاب" />
+		<timing id="8" start="9.160006" end="10.24" text="می‌کند" />
 	</timings>
 </xml>

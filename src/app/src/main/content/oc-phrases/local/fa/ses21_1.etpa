@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="این مربا را مادرم پخته است. من مربای توت‌فرنگی دوست دارم">
-		<timing id="0" start="0" end="2.020136054421769" text="New"/>
-		<timing id="1" start="2.972154" end="4.940045351473923" text="New"/>
-		<timing id="2" start="5.863038" end="7.621950113378685" text="New"/>
-		<timing id="3" start="8.672653" end="10.96562358276644" text="New"/>
-		<timing id="4" start="12.39365" end="14.338321995464852" text="New"/>
-		<timing id="5" start="15.894058" end="17.368526077097506" text="New"/>
-		<timing id="6" start="20.543854" end="22.401451247165532" text="New"/>
-		<timing id="7" start="23.690158" end="26.105034013605444" text="New"/>
-		<timing id="8" start="27.602721" end="30.133696145124716" text="New"/>
-		<timing id="9" start="31.933242" end="33.500589569161" text="New"/>
-		<timing id="10" start="34.615147" end="36.82104308390023" text="New"/>
+		<timing id="0" start="0" end="2.020136054421769" text="این" />
+		<timing id="1" start="2.972154" end="4.940045351473923" text="مربا" />
+		<timing id="2" start="5.863038" end="7.621950113378685" text="را" />
+		<timing id="3" start="8.672653" end="10.96562358276644" text="مادرم" />
+		<timing id="4" start="12.39365" end="14.338321995464852" text="پخته" />
+		<timing id="5" start="15.894058" end="17.368526077097506" text="است." />
+		<timing id="6" start="20.543854" end="22.401451247165532" text="من" />
+		<timing id="7" start="23.690158" end="26.105034013605444" text="مربای" />
+		<timing id="8" start="27.602721" end="30.133696145124716" text="توت‌فرنگی" />
+		<timing id="9" start="31.933242" end="33.500589569161" text="دوست" />
+		<timing id="10" start="34.615147" end="36.82104308390023" text="دارم" />
 	</timings>
 </xml>

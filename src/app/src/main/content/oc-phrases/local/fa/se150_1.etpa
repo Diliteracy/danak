@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="سمانه حیاط خانه‌ی مادربزرگ را جاور کرد">
-		<timing id="0" start="0.119679" end="1.3815873015873017" text="New"/>
-		<timing id="1" start="1.409661" end="2.403265306122449" text="New"/>
-		<timing id="2" start="2.431544" end="3.8545124716553287" text="New"/>
-		<timing id="3" start="3.879753" end="5.340589569160998" text="New"/>
-		<timing id="4" start="5.346073" end="5.846073" text="New"/>
-		<timing id="5" start="6.147482" end="6.832471655328798" text="New"/>
-		<timing id="6" start="6.841902" end="8.202448979591837" text="New"/>
+		<timing id="0" start="0.119679" end="1.3815873015873017" text="سمانه" />
+		<timing id="1" start="1.409661" end="2.403265306122449" text="حیاط" />
+		<timing id="2" start="2.431544" end="3.8545124716553287" text="خانه‌ی" />
+		<timing id="3" start="3.879753" end="5.340589569160998" text="مادربزرگ" />
+		<timing id="4" start="5.346073" end="5.846073" text="را" />
+		<timing id="5" start="6.147482" end="6.832471655328798" text="جاور" />
+		<timing id="6" start="6.841902" end="8.202448979591837" text="کرد" />
 	</timings>
 </xml>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="صدای بوق آن ماشین بلند بود">
-		<timing id="0" start="0" end="2.0085260770975055" text="New"/>
-		<timing id="1" start="2.54839" end="4.191201814058957" text="New"/>
-		<timing id="2" start="4.336326" end="5.979138321995465" text="New"/>
-		<timing id="3" start="6.519002" end="8.759727891156462" text="New"/>
-		<timing id="4" start="9.137052" end="11.174603174603174" text="New"/>
-		<timing id="5" start="12.045351" end="13.328253968253968" text="New"/>
+		<timing id="0" start="0" end="2.0085260770975055" text="صدای" />
+		<timing id="1" start="2.54839" end="4.191201814058957" text="بوق" />
+		<timing id="2" start="4.336326" end="5.979138321995465" text="آن" />
+		<timing id="3" start="6.519002" end="8.759727891156462" text="ماشین" />
+		<timing id="4" start="9.137052" end="11.174603174603174" text="بلند" />
+		<timing id="5" start="12.045351" end="13.328253968253968" text="بود" />
 	</timings>
 </xml>

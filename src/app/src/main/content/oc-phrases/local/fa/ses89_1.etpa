@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="غذای اسب‌آبی گیاه و علف و میوه است.">
-		<timing id="0" start="0.394739" end="2.020136054421769" text="New"/>
-		<timing id="1" start="3.726802" end="6.130068027210885" text="New"/>
-		<timing id="2" start="8.016688" end="9.148662131519274" text="New"/>
-		<timing id="3" start="10.657959" end="11.609977324263038" text="New"/>
-		<timing id="4" start="12.991564" end="14.088707482993197" text="New"/>
-		<timing id="5" start="15.963718" end="17.037650412169267" text="New"/>
-		<timing id="6" start="18.152199" end="19.580240799896096" text="New"/>
-		<timing id="7" start="21.559727" end="22.517551020408163" text="New"/>
+		<timing id="0" start="0.394739" end="2.020136054421769" text="غذای" />
+		<timing id="1" start="3.726802" end="6.130068027210885" text="اسب‌آبی" />
+		<timing id="2" start="8.016688" end="9.148662131519274" text="گیاه" />
+		<timing id="3" start="10.657959" end="11.609977324263038" text="و" />
+		<timing id="4" start="12.991564" end="14.088707482993197" text="علف" />
+		<timing id="5" start="15.963718" end="17.037650412169267" text="و" />
+		<timing id="6" start="18.152199" end="19.580240799896096" text="میوه" />
+		<timing id="7" start="21.559727" end="22.517551020408163" text="است." />
 	</timings>
 </xml>

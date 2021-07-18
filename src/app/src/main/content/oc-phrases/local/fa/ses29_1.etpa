@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="شترِ پشتِ در منتظر ماند اما دانا بیرون نیامد">
-		<timing id="0" start="0" end="1.9040362811791383" text="New"/>
-		<timing id="1" start="3.001179" end="4.922630385487528" text="New"/>
-		<timing id="2" start="5.752743" end="7.511655328798186" text="New"/>
-		<timing id="3" start="8.968707" end="11.070113378684807" text="New"/>
-		<timing id="4" start="12.34721" end="14.117732426303855" text="New"/>
-		<timing id="5" start="17.8039" end="19.400272108843538" text="New"/>
-		<timing id="6" start="20.34068" end="22.360816326530614" text="New"/>
-		<timing id="7" start="23.498594" end="25.710294784580498" text="New"/>
-		<timing id="8" start="27.289251" end="29.158458049886622" text="New"/>
+		<timing id="0" start="0" end="1.9040362811791383" text="شترِ" />
+		<timing id="1" start="3.001179" end="4.922630385487528" text="پشتِ" />
+		<timing id="2" start="5.752743" end="7.511655328798186" text="در" />
+		<timing id="3" start="8.968707" end="11.070113378684807" text="منتظر" />
+		<timing id="4" start="12.34721" end="14.117732426303855" text="ماند" />
+		<timing id="5" start="17.8039" end="19.400272108843538" text="اما" />
+		<timing id="6" start="20.34068" end="22.360816326530614" text="دانا" />
+		<timing id="7" start="23.498594" end="25.710294784580498" text="بیرون" />
+		<timing id="8" start="27.289251" end="29.158458049886622" text="نیامد" />
 	</timings>
 </xml>

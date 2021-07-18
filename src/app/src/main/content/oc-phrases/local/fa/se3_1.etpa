@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="زنبور چهار بال و یک نیش دارد.">
-		<timing id="0" start="0.354104" end="1.6137868480725623" text="New"/>
-		<timing id="1" start="1.753106" end="2.589024943310658" text="New"/>
-		<timing id="2" start="2.641269" end="3.4017233560090703" text="New"/>
-		<timing id="3" start="3.535238" end="3.6977777777777776" text="New"/>
-		<timing id="4" start="3.7268027210884354" end="4.051882086167801" text="New"/>
-		<timing id="5" start="4.121541950113379" end="4.85297052154195" text="New"/>
-		<timing id="6" start="4.998095" end="6.106848072562358" text="New"/>
+		<timing id="0" start="0.354104" end="1.6137868480725623" text="زنبور" />
+		<timing id="1" start="1.753106" end="2.589024943310658" text="چهار" />
+		<timing id="2" start="2.641269" end="3.4017233560090703" text="بال" />
+		<timing id="3" start="3.535238" end="3.6977777777777776" text="و" />
+		<timing id="4" start="3.7268027210884354" end="4.051882086167801" text="یک" />
+		<timing id="5" start="4.121541950113379" end="4.85297052154195" text="نیش" />
+		<timing id="6" start="4.998095" end="6.106848072562358" text="دارد." />
 	</timings>
 </xml>

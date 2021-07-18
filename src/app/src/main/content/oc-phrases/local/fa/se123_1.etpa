@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مارمولک یک جانور خزنده است و حس بویایی قوی دارد">
-		<timing id="0" start="0.156734" end="1.7647165532879818" text="New"/>
-		<timing id="1" start="1.778975" end="2.414875283446712" text="New"/>
-		<timing id="2" start="2.417122" end="3.633922902494331" text="New"/>
-		<timing id="3" start="3.661062" end="4.748480725623582" text="New"/>
-		<timing id="4" start="4.775846" end="5.625034013605442" text="New"/>
-		<timing id="5" start="5.793378" end="6.176507936507937" text="New"/>
-		<timing id="6" start="6.18203" end="6.68203" text="New"/>
-		<timing id="7" start="6.700429" end="8.475283446712018" text="New"/>
-		<timing id="8" start="8.562358" end="9.595646258503402" text="New"/>
-		<timing id="9" start="9.653696" end="11.139773242630385" text="New"/>
+		<timing id="0" start="0.156734" end="1.7647165532879818" text="مارمولک" />
+		<timing id="1" start="1.778975" end="2.414875283446712" text="یک" />
+		<timing id="2" start="2.417122" end="3.633922902494331" text="جانور" />
+		<timing id="3" start="3.661062" end="4.748480725623582" text="خزنده" />
+		<timing id="4" start="4.775846" end="5.625034013605442" text="است" />
+		<timing id="5" start="5.793378" end="6.176507936507937" text="و" />
+		<timing id="6" start="6.18203" end="6.68203" text="حس" />
+		<timing id="7" start="6.700429" end="8.475283446712018" text="بویایی" />
+		<timing id="8" start="8.562358" end="9.595646258503402" text="قوی" />
+		<timing id="9" start="9.653696" end="11.139773242630385" text="دارد" />
 	</timings>
 </xml>

@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="آن پسر شاد است">
-		<timing id="0" start="0.252798" end="0.6211337868480725" text="New"/>
-		<timing id="1" start="0.644353" end="1.6021768707482993" text="New"/>
-		<timing id="2" start="1.671836" end="2.641269841269841" text="New"/>
-		<timing id="3" start="2.722539" end="3.825487528344671" text="New"/>
+		<timing id="0" start="0.252798" end="0.6211337868480725" text="آن" />
+		<timing id="1" start="0.644353" end="1.6021768707482993" text="پسر" />
+		<timing id="2" start="1.671836" end="2.641269841269841" text="شاد" />
+		<timing id="3" start="2.722539" end="3.825487528344671" text="است" />
 	</timings>
 </xml>

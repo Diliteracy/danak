@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="چند کتاب رویِ قفسه است">
-		<timing id="0" start="0" end="1.8401814058956916" text="New"/>
-		<timing id="1" start="2.28136" end="4.092517006802721" text="New"/>
-		<timing id="2" start="5.090975" end="6.7628117913832195" text="New"/>
-		<timing id="3" start="7.32009" end="8.962902494331066" text="New"/>
-		<timing id="4" start="9.920725" end="11.093333333333334" text="New"/>
+		<timing id="0" start="0" end="1.8401814058956916" text="چند" />
+		<timing id="1" start="2.28136" end="4.092517006802721" text="کتاب" />
+		<timing id="2" start="5.090975" end="6.7628117913832195" text="رویِ" />
+		<timing id="3" start="7.32009" end="8.962902494331066" text="قفسه" />
+		<timing id="4" start="9.920725" end="11.093333333333334" text="است" />
 	</timings>
 </xml>

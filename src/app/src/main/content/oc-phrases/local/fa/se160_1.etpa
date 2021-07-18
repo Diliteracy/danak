@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="فیل بزرگ‌ترین جانور گیاه‌خوار روی خاک است و عاج و خرطوم دارد">
-		<timing id="0" start="0.034829" end="1.2248526077097506" text="New"/>
-		<timing id="1" start="1.23639" end="3.378503401360544" text="New"/>
-		<timing id="2" start="3.402961" end="4.626575963718821" text="New"/>
-		<timing id="3" start="4.636202" end="6.426122448979592" text="New"/>
-		<timing id="4" start="6.431618" end="7.198185941043084" text="New"/>
-		<timing id="5" start="7.222662" end="8.295328798185942" text="New"/>
-		<timing id="6" start="8.423038" end="9.264761904761905" text="New"/>
-		<timing id="7" start="9.444716" end="9.93814058956916" text="New"/>
-		<timing id="8" start="9.943186" end="10.89015873015873" text="New"/>
-		<timing id="9" start="10.894148" end="11.139773242630385" text="New"/>
-		<timing id="10" start="11.159694" end="12.49814058956916" text="New"/>
-		<timing id="11" start="12.506899" end="13.94358276643991" text="New"/>
+		<timing id="0" start="0.034829" end="1.2248526077097506" text="فیل" />
+		<timing id="1" start="1.23639" end="3.378503401360544" text="بزرگ‌ترین" />
+		<timing id="2" start="3.402961" end="4.626575963718821" text="جانور" />
+		<timing id="3" start="4.636202" end="6.426122448979592" text="گیاه‌خوار" />
+		<timing id="4" start="6.431618" end="7.198185941043084" text="روی" />
+		<timing id="5" start="7.222662" end="8.295328798185942" text="خاک" />
+		<timing id="6" start="8.423038" end="9.264761904761905" text="است" />
+		<timing id="7" start="9.444716" end="9.93814058956916" text="و" />
+		<timing id="8" start="9.943186" end="10.89015873015873" text="عاج" />
+		<timing id="9" start="10.894148" end="11.139773242630385" text="و" />
+		<timing id="10" start="11.159694" end="12.49814058956916" text="خرطوم" />
+		<timing id="11" start="12.506899" end="13.94358276643991" text="دارد" />
 	</timings>
 </xml>

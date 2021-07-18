@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من صدای ویزویز شنیدم. یک مگس در پارچ افتاده بود.">
-		<timing id="0" start="0.563083" end="1.631210415106426" text="New"/>
-		<timing id="1" start="3.186938" end="4.742691710335322" text="New"/>
-		<timing id="2" start="5.828208" end="7.703240755140874" text="New"/>
-		<timing id="3" start="9.311201" end="10.919183673469387" text="New"/>
-		<timing id="4" start="14.013242" end="14.913021928855416" text="New"/>
-		<timing id="5" start="16.341043" end="17.531076203766258" text="New"/>
-		<timing id="6" start="18.570158" end="19.49315833434035" text="New"/>
-		<timing id="7" start="20.578684" end="21.72808239212681" text="New"/>
-		<timing id="8" start="22.952925" end="24.595736961451248" text="New"/>
-		<timing id="9" start="25.39102" end="26.273378684807255" text="New"/>
+		<timing id="0" start="0.563083" end="1.631210415106426" text="من" />
+		<timing id="1" start="3.186938" end="4.742691710335322" text="صدای" />
+		<timing id="2" start="5.828208" end="7.703240755140874" text="ویزویز" />
+		<timing id="3" start="9.311201" end="10.919183673469387" text="شنیدم." />
+		<timing id="4" start="14.013242" end="14.913021928855416" text="یک" />
+		<timing id="5" start="16.341043" end="17.531076203766258" text="مگس" />
+		<timing id="6" start="18.570158" end="19.49315833434035" text="در" />
+		<timing id="7" start="20.578684" end="21.72808239212681" text="پارچ" />
+		<timing id="8" start="22.952925" end="24.595736961451248" text="افتاده" />
+		<timing id="9" start="25.39102" end="26.273378684807255" text="بود." />
 	</timings>
 </xml>

@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="خورشید و پونه و دانا با هم بازی می‌کنند.">
-		<timing id="0" start="0.476009" end="1.921451247165533" text="New"/>
-		<timing id="1" start="3.082448" end="3.74421768707483" text="New"/>
-		<timing id="2" start="4.858775" end="6.217142857142857" text="New"/>
-		<timing id="3" start="7.047256" end="7.883174603174603" text="New"/>
-		<timing id="4" start="8.962902" end="10.570884353741496" text="New"/>
-		<timing id="5" start="11.772517" end="12.614240362811792" text="New"/>
-		<timing id="6" start="13.601088" end="14.849160997732426" text="New"/>
-		<timing id="7" start="15.2439" end="16.753197278911564" text="New"/>
-		<timing id="8" start="17.66458" end="19.400272108843538" text="New"/>
+		<timing id="0" start="0.476009" end="1.921451247165533" text="خورشید" />
+		<timing id="1" start="3.082448" end="3.74421768707483" text="و" />
+		<timing id="2" start="4.858775" end="6.217142857142857" text="پونه" />
+		<timing id="3" start="7.047256" end="7.883174603174603" text="و" />
+		<timing id="4" start="8.962902" end="10.570884353741496" text="دانا" />
+		<timing id="5" start="11.772517" end="12.614240362811792" text="با" />
+		<timing id="6" start="13.601088" end="14.849160997732426" text="هم" />
+		<timing id="7" start="15.2439" end="16.753197278911564" text="بازی" />
+		<timing id="8" start="17.66458" end="19.400272108843538" text="می‌کنند." />
 	</timings>
 </xml>

@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من فراموش کردم که به مرغ دانه بدهم">
-		<timing id="0" start="0" end="1.6312018140589568" text="New"/>
-		<timing id="1" start="3.488798" end="5.392834467120181" text="New"/>
-		<timing id="2" start="7.854149" end="10.205170068027211" text="New"/>
-		<timing id="3" start="11.981496" end="13.235374149659863" text="New"/>
-		<timing id="4" start="14.814331" end="16.253968253968253" text="New"/>
-		<timing id="5" start="18.053514" end="19.736961451247165" text="New"/>
-		<timing id="6" start="20.805079" end="22.65687074829932" text="New"/>
-		<timing id="7" start="24.764081" end="26.226938775510202" text="New"/>
+		<timing id="0" start="0" end="1.6312018140589568" text="من" />
+		<timing id="1" start="3.488798" end="5.392834467120181" text="فراموش" />
+		<timing id="2" start="7.854149" end="10.205170068027211" text="کردم" />
+		<timing id="3" start="11.981496" end="13.235374149659863" text="که" />
+		<timing id="4" start="14.814331" end="16.253968253968253" text="به" />
+		<timing id="5" start="18.053514" end="19.736961451247165" text="مرغ" />
+		<timing id="6" start="20.805079" end="22.65687074829932" text="دانه" />
+		<timing id="7" start="24.764081" end="26.226938775510202" text="بدهم" />
 	</timings>
 </xml>

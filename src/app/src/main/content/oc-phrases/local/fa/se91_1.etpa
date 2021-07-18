@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="نیما از کتاب‌خانه دو کتاب امانت گرفته است.">
-		<timing id="0" start="0.441179" end="1.5325170068027212" text="New"/>
-		<timing id="1" start="1.637006" end="1.9040362811791383" text="New"/>
-		<timing id="2" start="1.944671" end="3.4191383219954647" text="New"/>
-		<timing id="3" start="3.593287" end="3.8951473922902493" text="New"/>
-		<timing id="4" start="3.918367" end="4.823945578231292" text="New"/>
-		<timing id="5" start="5.02712" end="6.060408163265306" text="New"/>
-		<timing id="6" start="6.251972" end="7.325895691609977" text="New"/>
-		<timing id="7" start="7.534875" end="8.248888888888889" text="New"/>
+		<timing id="0" start="0.441179" end="1.5325170068027212" text="نیما" />
+		<timing id="1" start="1.637006" end="1.9040362811791383" text="از" />
+		<timing id="2" start="1.944671" end="3.4191383219954647" text="کتاب‌خانه" />
+		<timing id="3" start="3.593287" end="3.8951473922902493" text="دو" />
+		<timing id="4" start="3.918367" end="4.823945578231292" text="کتاب" />
+		<timing id="5" start="5.02712" end="6.060408163265306" text="امانت" />
+		<timing id="6" start="6.251972" end="7.325895691609977" text="گرفته" />
+		<timing id="7" start="7.534875" end="8.248888888888889" text="است." />
 	</timings>
 </xml>

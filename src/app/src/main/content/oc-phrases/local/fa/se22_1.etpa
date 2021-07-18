@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="ما به عروسی دعوت شده‌ایم. لباسِ عروس و داماد سفید است.">
-		<timing id="0" start="0.452789" end="1.1029478458049886" text="New"/>
-		<timing id="1" start="1.271292" end="1.474467120181406" text="New"/>
-		<timing id="2" start="1.509297" end="2.507755102040816" text="New"/>
-		<timing id="3" start="2.536222" end="3.1579138321995464" text="New"/>
-		<timing id="4" start="3.215963718820862" end="4.167981859410431" text="New"/>
-		<timing id="5" start="5.810793" end="6.780226757369615" text="New"/>
-		<timing id="6" start="6.826666" end="7.558095238095238" text="New"/>
-		<timing id="7" start="7.714829" end="8.010884353741497" text="New"/>
-		<timing id="8" start="8.034998" end="9.038367346938776" text="New"/>
-		<timing id="9" start="9.090612" end="9.920725623582767" text="New"/>
-		<timing id="10" start="9.945565" end="10.61732426303855" text="New"/>
+		<timing id="0" start="0.452789" end="1.1029478458049886" text="ما" />
+		<timing id="1" start="1.271292" end="1.474467120181406" text="به" />
+		<timing id="2" start="1.509297" end="2.507755102040816" text="عروسی" />
+		<timing id="3" start="2.536222" end="3.1579138321995464" text="دعوت" />
+		<timing id="4" start="3.215963718820862" end="4.167981859410431" text="شده‌ایم." />
+		<timing id="5" start="5.810793" end="6.780226757369615" text="لباسِ" />
+		<timing id="6" start="6.826666" end="7.558095238095238" text="عروس" />
+		<timing id="7" start="7.714829" end="8.010884353741497" text="و" />
+		<timing id="8" start="8.034998" end="9.038367346938776" text="داماد" />
+		<timing id="9" start="9.090612" end="9.920725623582767" text="سفید" />
+		<timing id="10" start="9.945565" end="10.61732426303855" text="است." />
 	</timings>
 </xml>

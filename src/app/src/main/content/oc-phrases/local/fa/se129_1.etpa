@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="ما سوار ماشین آقای پویان نشدیم. پونه از آن میمون می‌ترسید">
-		<timing id="0" start="0.243809" end="1.0797278911564625" text="New"/>
-		<timing id="1" start="1.109323" end="2.0259410430839004" text="New"/>
-		<timing id="2" start="2.037532" end="3.1346938775510202" text="New"/>
-		<timing id="3" start="3.169043" end="4.092517006802721" text="New"/>
-		<timing id="4" start="4.108286" end="4.916825396825397" text="New"/>
-		<timing id="5" start="4.95104" end="6.460952380952381" text="New"/>
-		<timing id="6" start="7.883174" end="8.962902494331066" text="New"/>
-		<timing id="7" start="8.977539" end="9.398276643990929" text="New"/>
-		<timing id="8" start="9.423328" end="9.647891156462585" text="New"/>
-		<timing id="9" start="9.654093" end="10.65795918367347" text="New"/>
-		<timing id="10" start="10.669224" end="12.68390022675737" text="New"/>
+		<timing id="0" start="0.243809" end="1.0797278911564625" text="ما" />
+		<timing id="1" start="1.109323" end="2.0259410430839004" text="سوار" />
+		<timing id="2" start="2.037532" end="3.1346938775510202" text="ماشین" />
+		<timing id="3" start="3.169043" end="4.092517006802721" text="آقای" />
+		<timing id="4" start="4.108286" end="4.916825396825397" text="پویان" />
+		<timing id="5" start="4.95104" end="6.460952380952381" text="نشدیم." />
+		<timing id="6" start="7.883174" end="8.962902494331066" text="پونه" />
+		<timing id="7" start="8.977539" end="9.398276643990929" text="از" />
+		<timing id="8" start="9.423328" end="9.647891156462585" text="آن" />
+		<timing id="9" start="9.654093" end="10.65795918367347" text="میمون" />
+		<timing id="10" start="10.669224" end="12.68390022675737" text="می‌ترسید" />
 	</timings>
 </xml>

@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="نیما و سینا به روستا رفته بودند. آن‌‌جا مرغ و اردک دیدند.">
-		<timing id="0" start="0.505034" end="1.3990022675736962" text="New"/>
-		<timing id="1" start="1.561541" end="2.061541" text="New"/>
-		<timing id="2" start="2.194285" end="3.274013605442177" text="New"/>
-		<timing id="3" start="3.471383" end="3.7616326530612243" text="New"/>
-		<timing id="4" start="3.784852" end="4.713650793650793" text="New"/>
-		<timing id="5" start="4.916825" end="5.863038548752835" text="New"/>
-		<timing id="6" start="5.961723" end="7.000816326530612" text="New"/>
-		<timing id="7" start="8.568163" end="9.375056689342404" text="New"/>
-		<timing id="8" start="9.444716" end="10.332879818594105" text="New"/>
-		<timing id="9" start="10.414149" end="10.69859410430839" text="New"/>
-		<timing id="10" start="10.716054" end="11.679637188208616" text="New"/>
-		<timing id="11" start="11.766712" end="13.061224489795919" text="New"/>
+		<timing id="0" start="0.505034" end="1.3990022675736962" text="نیما" />
+		<timing id="1" start="1.561541" end="2.061541" text="و" />
+		<timing id="2" start="2.194285" end="3.274013605442177" text="سینا" />
+		<timing id="3" start="3.471383" end="3.7616326530612243" text="به" />
+		<timing id="4" start="3.784852" end="4.713650793650793" text="روستا" />
+		<timing id="5" start="4.916825" end="5.863038548752835" text="رفته" />
+		<timing id="6" start="5.961723" end="7.000816326530612" text="بودند." />
+		<timing id="7" start="8.568163" end="9.375056689342404" text="آن‌‌جا" />
+		<timing id="8" start="9.444716" end="10.332879818594105" text="مرغ" />
+		<timing id="9" start="10.414149" end="10.69859410430839" text="و" />
+		<timing id="10" start="10.716054" end="11.679637188208616" text="اردک" />
+		<timing id="11" start="11.766712" end="13.061224489795919" text="دیدند." />
 	</timings>
 </xml>

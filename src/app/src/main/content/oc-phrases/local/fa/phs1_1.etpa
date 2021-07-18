@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="برگ سَبز است">
-		<timing id="0" start="0" end="1.5267120181405895" text="New"/>
-		<timing id="1" start="1.880816" end="3.6861678004535148" text="New"/>
-		<timing id="2" start="4.487256" end="5.584399092970521" text="New"/>
+		<timing id="0" start="0" end="1.5267120181405895" text="برگ" />
+		<timing id="1" start="1.880816" end="3.6861678004535148" text="سَبز" />
+		<timing id="2" start="4.487256" end="5.584399092970521" text="است" />
 	</timings>
 </xml>

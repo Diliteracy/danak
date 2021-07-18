@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="هوا تاریک شده بود. سینا هنوز به خانه برنگشته بود.">
-		<timing id="0" start="0.261224" end="1.0913378684807256" text="New"/>
-		<timing id="1" start="1.201632" end="1.8924263038548752" text="New"/>
-		<timing id="2" start="1.921451" end="2.48453514739229" text="New"/>
-		<timing id="3" start="2.51356" end="3.01356" text="New"/>
-		<timing id="4" start="3.906757" end="4.934240362811791" text="New"/>
-		<timing id="5" start="5.02712" end="5.793378684807256" text="New"/>
-		<timing id="6" start="5.810558" end="5.973333333333334" text="New"/>
-		<timing id="7" start="5.983368" end="6.826666666666667" text="New"/>
-		<timing id="8" start="6.925351" end="8.02249433106576" text="New"/>
-		<timing id="9" start="8.086349206349206" end="8.626213151927438" text="New"/>
+		<timing id="0" start="0.261224" end="1.0913378684807256" text="هوا" />
+		<timing id="1" start="1.201632" end="1.8924263038548752" text="تاریک" />
+		<timing id="2" start="1.921451" end="2.48453514739229" text="شده" />
+		<timing id="3" start="2.51356" end="3.01356" text="بود." />
+		<timing id="4" start="3.906757" end="4.934240362811791" text="سینا" />
+		<timing id="5" start="5.02712" end="5.793378684807256" text="هنوز" />
+		<timing id="6" start="5.810558" end="5.973333333333334" text="به" />
+		<timing id="7" start="5.983368" end="6.826666666666667" text="خانه" />
+		<timing id="8" start="6.925351" end="8.02249433106576" text="برنگشته" />
+		<timing id="9" start="8.086349206349206" end="8.626213151927438" text="بود." />
 	</timings>
 </xml>

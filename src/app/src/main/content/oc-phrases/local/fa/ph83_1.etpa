@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="فلفل‌های خیلی تند بودند">
-		<timing id="0" start="0.313469" end="1.5731519274376418" text="New"/>
-		<timing id="1" start="1.585906" end="2.56" text="New"/>
-		<timing id="2" start="2.647074829931973" end="3.453968253968254" text="New"/>
-		<timing id="3" start="3.460055" end="4.899410430839002" text="New"/>
+		<timing id="0" start="0.313469" end="1.5731519274376418" text="فلفل‌های" />
+		<timing id="1" start="1.585906" end="2.56" text="خیلی" />
+		<timing id="2" start="2.647074829931973" end="3.453968253968254" text="تند" />
+		<timing id="3" start="3.460055" end="4.899410430839002" text="بودند" />
 	</timings>
 </xml>

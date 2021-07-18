@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="مامان گفت می‌توانم عروسک‌ام را با خود به سفر بیاورم.">
-		<timing id="0" start="0.470204" end="1.2248526077097506" text="New"/>
-		<timing id="1" start="1.248072" end="1.9620861678004535" text="New"/>
-		<timing id="2" start="2.11882" end="3.442358276643991" text="New"/>
-		<timing id="3" start="3.575873" end="4.527891156462585" text="New"/>
-		<timing id="4" start="4.551111" end="4.957460317460318" text="New"/>
-		<timing id="5" start="5.05034" end="5.468299319727891" text="New"/>
-		<timing id="6" start="5.497324263038549" end="6.2345578231292516" text="New"/>
-		<timing id="7" start="6.286802" end="6.489977324263038" text="New"/>
-		<timing id="8" start="6.507392" end="7.383945578231293" text="New"/>
-		<timing id="9" start="7.441995" end="8.562358276643991" text="New"/>
+		<timing id="0" start="0.470204" end="1.2248526077097506" text="مامان" />
+		<timing id="1" start="1.248072" end="1.9620861678004535" text="گفت" />
+		<timing id="2" start="2.11882" end="3.442358276643991" text="می‌توانم" />
+		<timing id="3" start="3.575873" end="4.527891156462585" text="عروسک‌ام" />
+		<timing id="4" start="4.551111" end="4.957460317460318" text="را" />
+		<timing id="5" start="5.05034" end="5.468299319727891" text="با" />
+		<timing id="6" start="5.497324263038549" end="6.2345578231292516" text="خود" />
+		<timing id="7" start="6.286802" end="6.489977324263038" text="به" />
+		<timing id="8" start="6.507392" end="7.383945578231293" text="سفر" />
+		<timing id="9" start="7.441995" end="8.562358276643991" text="بیاورم." />
 	</timings>
 </xml>

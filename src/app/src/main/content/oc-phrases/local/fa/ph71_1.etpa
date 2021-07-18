@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کامیون یک خودروی بزرگ است">
-		<timing id="0" start="0.073236" end="1.2480725623582767" text="New"/>
-		<timing id="1" start="1.323537" end="1.8866213151927438" text="New"/>
-		<timing id="2" start="1.8866213151927438" end="3.186938775510204" text="New"/>
-		<timing id="3" start="3.268208" end="4.609160997732427" text="New"/>
-		<timing id="4" start="4.684625" end="5.561179138321996" text="New"/>
+		<timing id="0" start="0.073236" end="1.2480725623582767" text="کامیون" />
+		<timing id="1" start="1.323537" end="1.8866213151927438" text="یک" />
+		<timing id="2" start="1.8866213151927438" end="3.186938775510204" text="خودروی" />
+		<timing id="3" start="3.268208" end="4.609160997732427" text="بزرگ" />
+		<timing id="4" start="4.684625" end="5.561179138321996" text="است" />
 	</timings>
 </xml>

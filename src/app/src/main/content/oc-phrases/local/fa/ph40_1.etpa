@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من برای مامان یک لیوان آب خنک آوردم">
-		<timing id="0" start="0" end="0.5688888888888889" text="New"/>
-		<timing id="1" start="0.563685" end="1.3583673469387756" text="New"/>
-		<timing id="2" start="1.3990022675736962" end="2.3858503401360545" text="New"/>
-		<timing id="3" start="2.49034" end="2.99034" text="New"/>
-		<timing id="4" start="3.00471" end="4.0344671201814055" text="New"/>
-		<timing id="5" start="4.092517" end="4.556916099773242" text="New"/>
-		<timing id="6" start="4.565427" end="5.491519274376417" text="New"/>
-		<timing id="7" start="5.630839" end="7.041451247165533" text="New"/>
+		<timing id="0" start="0" end="0.5688888888888889" text="من" />
+		<timing id="1" start="0.563685" end="1.3583673469387756" text="برای" />
+		<timing id="2" start="1.3990022675736962" end="2.3858503401360545" text="مامان" />
+		<timing id="3" start="2.49034" end="2.99034" text="یک" />
+		<timing id="4" start="3.00471" end="4.0344671201814055" text="لیوان" />
+		<timing id="5" start="4.092517" end="4.556916099773242" text="آب" />
+		<timing id="6" start="4.565427" end="5.491519274376417" text="خنک" />
+		<timing id="7" start="5.630839" end="7.041451247165533" text="آوردم" />
 	</timings>
 </xml>

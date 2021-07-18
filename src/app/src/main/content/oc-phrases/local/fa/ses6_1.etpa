@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="عقاب در آسمان پرواز می‌کند. بال‌هایِ عقاب بزرگ است">
-		<timing id="0" start="0.6733786848072563" end="2.6993197278911563" text="New"/>
-		<timing id="1" start="3.767437" end="5.596009070294785" text="New"/>
-		<timing id="2" start="6.536417" end="8.811972789115647" text="New"/>
-		<timing id="3" start="10.669569" end="12.72453514739229" text="New"/>
-		<timing id="4" start="13.804263" end="15.85922902494331" text="New"/>
-		<timing id="5" start="19.040362" end="21.62358276643991" text="New"/>
-		<timing id="6" start="22.72653" end="24.856961451247166" text="New"/>
-		<timing id="7" start="25.692879" end="27.567891156462586" text="New"/>
-		<timing id="8" start="28.839183" end="30.087256235827663" text="New"/>
+		<timing id="0" start="0.6733786848072563" end="2.6993197278911563" text="عقاب" />
+		<timing id="1" start="3.767437" end="5.596009070294785" text="در" />
+		<timing id="2" start="6.536417" end="8.811972789115647" text="آسمان" />
+		<timing id="3" start="10.669569" end="12.72453514739229" text="پرواز" />
+		<timing id="4" start="13.804263" end="15.85922902494331" text="می‌کند." />
+		<timing id="5" start="19.040362" end="21.62358276643991" text="بال‌هایِ" />
+		<timing id="6" start="22.72653" end="24.856961451247166" text="عقاب" />
+		<timing id="7" start="25.692879" end="27.567891156462586" text="بزرگ" />
+		<timing id="8" start="28.839183" end="30.087256235827663" text="است" />
 	</timings>
 </xml>

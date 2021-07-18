@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="موش جونده‌ی کوچکی است و دُم بلندی دارد">
-		<timing id="0" start="0.18648" end="1.1900226757369614" text="New"/>
-		<timing id="1" start="1.381587" end="2.4090702947845806" text="New"/>
-		<timing id="2" start="2.422639" end="3.6048979591836736" text="New"/>
-		<timing id="3" start="3.674557" end="4.487256235827664" text="New"/>
-		<timing id="4" start="4.661405" end="5.161405" text="New"/>
-		<timing id="5" start="5.162338" end="5.880453514739229" text="New"/>
-		<timing id="6" start="5.932698" end="7.174965986394557" text="New"/>
-		<timing id="7" start="7.30848" end="9.073197278911564" text="New"/>
+		<timing id="0" start="0.18648" end="1.1900226757369614" text="موش" />
+		<timing id="1" start="1.381587" end="2.4090702947845806" text="جونده‌ی" />
+		<timing id="2" start="2.422639" end="3.6048979591836736" text="کوچکی" />
+		<timing id="3" start="3.674557" end="4.487256235827664" text="است" />
+		<timing id="4" start="4.661405" end="5.161405" text="و" />
+		<timing id="5" start="5.162338" end="5.880453514739229" text="دُم" />
+		<timing id="6" start="5.932698" end="7.174965986394557" text="بلندی" />
+		<timing id="7" start="7.30848" end="9.073197278911564" text="دارد" />
 	</timings>
 </xml>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="شماری  شکلات در کاسه نارنجی است">
-		<timing id="0" start="0" end="0.9636281179138322" text="New"/>
-		<timing id="1" start="0.978837" end="2.0607709750566894" text="New"/>
-		<timing id="2" start="2.39746" end="3.0418140589569163" text="New"/>
-		<timing id="3" start="3.169523" end="3.8545124716553287" text="New"/>
-		<timing id="4" start="3.87309" end="5.358004535147392" text="New"/>
-		<timing id="5" start="5.372689" end="6.414512471655329" text="New"/>
+		<timing id="0" start="0" end="0.9636281179138322" text="شماری" />
+		<timing id="1" start="0.978837" end="2.0607709750566894" text="" />
+		<timing id="2" start="2.39746" end="3.0418140589569163" text="شکلات" />
+		<timing id="3" start="3.169523" end="3.8545124716553287" text="در" />
+		<timing id="4" start="3.87309" end="5.358004535147392" text="کاسه" />
+		<timing id="5" start="5.372689" end="6.414512471655329" text="نارنجی" />
 	</timings>
 </xml>

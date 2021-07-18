@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="کوزه‌ی سفالی آب را خنک نگه می‌دارد">
-		<timing id="0" start="0" end="0.8417233560090703" text="New"/>
-		<timing id="1" start="0.845856" end="2.159455782312925" text="New"/>
-		<timing id="2" start="2.26975" end="2.681904761904762" text="New"/>
-		<timing id="3" start="2.704921" end="3.204921" text="New"/>
-		<timing id="4" start="3.320453" end="4.359546485260771" text="New"/>
-		<timing id="5" start="4.429206" end="5.270929705215419" text="New"/>
-		<timing id="6" start="5.311564" end="6.727981859410431" text="New"/>
+		<timing id="0" start="0" end="0.8417233560090703" text="کوزه‌ی" />
+		<timing id="1" start="0.845856" end="2.159455782312925" text="سفالی" />
+		<timing id="2" start="2.26975" end="2.681904761904762" text="آب" />
+		<timing id="3" start="2.704921" end="3.204921" text="را" />
+		<timing id="4" start="3.320453" end="4.359546485260771" text="خنک" />
+		<timing id="5" start="4.429206" end="5.270929705215419" text="نگه" />
+		<timing id="6" start="5.311564" end="6.727981859410431" text="می‌دارد" />
 	</timings>
 </xml>

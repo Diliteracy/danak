@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک شتر پشت در است. آن شتر تشنه است.">
-		<timing id="0" start="0.522448" end="0.893968253968254" text="New"/>
-		<timing id="1" start="0.919517" end="1.8982312925170068" text="New"/>
-		<timing id="2" start="2.054965" end="2.7109297052154195" text="New"/>
-		<timing id="3" start="2.792199" end="3.465578231292517" text="New"/>
-		<timing id="4" start="3.587482" end="4.365351473922902" text="New"/>
-		<timing id="5" start="5.416054" end="5.758548752834467" text="New"/>
-		<timing id="6" start="5.789851" end="6.5770521541950115" text="New"/>
-		<timing id="7" start="6.780226" end="7.383945578231293" text="New"/>
-		<timing id="8" start="7.397116" end="8.028299319727891" text="New"/>
+		<timing id="0" start="0.522448" end="0.893968253968254" text="یک" />
+		<timing id="1" start="0.919517" end="1.8982312925170068" text="شتر" />
+		<timing id="2" start="2.054965" end="2.7109297052154195" text="پشت" />
+		<timing id="3" start="2.792199" end="3.465578231292517" text="در" />
+		<timing id="4" start="3.587482" end="4.365351473922902" text="است." />
+		<timing id="5" start="5.416054" end="5.758548752834467" text="آن" />
+		<timing id="6" start="5.789851" end="6.5770521541950115" text="شتر" />
+		<timing id="7" start="6.780226" end="7.383945578231293" text="تشنه" />
+		<timing id="8" start="7.397116" end="8.028299319727891" text="است." />
 	</timings>
 </xml>

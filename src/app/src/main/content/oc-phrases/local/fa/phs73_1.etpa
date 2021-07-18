@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پشه یک حشره‌ی دوبال است">
-		<timing id="0" start="0" end="1.5905668934240362" text="New"/>
-		<timing id="1" start="1.869206" end="3.244988662131519" text="New"/>
-		<timing id="2" start="3.593287" end="5.369614512471656" text="New"/>
-		<timing id="3" start="6.489977" end="8.55655328798186" text="New"/>
-		<timing id="4" start="9.758185" end="10.739229024943311" text="New"/>
+		<timing id="0" start="0" end="1.5905668934240362" text="پشه" />
+		<timing id="1" start="1.869206" end="3.244988662131519" text="یک" />
+		<timing id="2" start="3.593287" end="5.369614512471656" text="حشره‌ی" />
+		<timing id="3" start="6.489977" end="8.55655328798186" text="دوبال" />
+		<timing id="4" start="9.758185" end="10.739229024943311" text="است" />
 	</timings>
 </xml>

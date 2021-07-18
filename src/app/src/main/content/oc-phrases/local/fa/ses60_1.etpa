@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک تمساح در دریاچه است. تمساح دندان‌های تیزی دارد">
-		<timing id="0" start="0" end="1.4628571428571429" text="New"/>
-		<timing id="1" start="2.757369" end="4.556916099773242" text="New"/>
-		<timing id="2" start="5.851428" end="7.587120181405895" text="New"/>
-		<timing id="3" start="8.928072" end="11.57514739229025" text="New"/>
-		<timing id="4" start="13.171519" end="14.70984126984127" text="New"/>
-		<timing id="5" start="18.076734" end="19.90530612244898" text="New"/>
-		<timing id="6" start="22.122811" end="24.978866213151928" text="New"/>
-		<timing id="7" start="26.215328" end="28.339954648526078" text="New"/>
-		<timing id="8" start="29.866666" end="31.7881179138322" text="New"/>
+		<timing id="0" start="0" end="1.4628571428571429" text="یک" />
+		<timing id="1" start="2.757369" end="4.556916099773242" text="تمساح" />
+		<timing id="2" start="5.851428" end="7.587120181405895" text="در" />
+		<timing id="3" start="8.928072" end="11.57514739229025" text="دریاچه" />
+		<timing id="4" start="13.171519" end="14.70984126984127" text="است." />
+		<timing id="5" start="18.076734" end="19.90530612244898" text="تمساح" />
+		<timing id="6" start="22.122811" end="24.978866213151928" text="دندان‌های" />
+		<timing id="7" start="26.215328" end="28.339954648526078" text="تیزی" />
+		<timing id="8" start="29.866666" end="31.7881179138322" text="دارد" />
 	</timings>
 </xml>

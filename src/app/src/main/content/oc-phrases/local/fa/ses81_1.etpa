@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="لاک‌پشت جانوری خزنده و گیاه‌خوار است. ">
-		<timing id="0" start="0.702403" end="2.3568428622177056" text="New"/>
-		<timing id="1" start="4.522086" end="6.373877551020408" text="New"/>
-		<timing id="2" start="7.888979" end="9.51437641723356" text="New"/>
-		<timing id="3" start="10.559274" end="11.551927437641723" text="New"/>
-		<timing id="4" start="12.538775" end="14.611156550350826" text="New"/>
-		<timing id="5" start="16.422312" end="17.30467699435623" text="New"/>
+		<timing id="0" start="0.702403" end="2.3568428622177056" text="لاک‌پشت" />
+		<timing id="1" start="4.522086" end="6.373877551020408" text="جانوری" />
+		<timing id="2" start="7.888979" end="9.51437641723356" text="خزنده" />
+		<timing id="3" start="10.559274" end="11.551927437641723" text="و" />
+		<timing id="4" start="12.538775" end="14.611156550350826" text="گیاه‌خوار" />
+		<timing id="5" start="16.422312" end="17.30467699435623" text="است." />
 	</timings>
 </xml>

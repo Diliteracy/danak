@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک بادکنکِ آبی و سه ابر در آسمان است">
-		<timing id="0" start="0.313469" end="0.813469" text="New"/>
-		<timing id="1" start="0.838221" end="1.7705215419501135" text="New"/>
-		<timing id="2" start="1.784672" end="2.9547392290249435" text="New"/>
-		<timing id="3" start="3.065034" end="3.565034" text="New"/>
-		<timing id="4" start="3.564263" end="3.8951473922902493" text="New"/>
-		<timing id="5" start="3.900908" end="4.760090702947846" text="New"/>
-		<timing id="6" start="4.795173" end="5.295173" text="New"/>
-		<timing id="7" start="5.301011" end="6.362267573696145" text="New"/>
-		<timing id="8" start="6.507392" end="7.383945578231293" text="New"/>
+		<timing id="0" start="0.313469" end="0.813469" text="یک" />
+		<timing id="1" start="0.838221" end="1.7705215419501135" text="بادکنکِ" />
+		<timing id="2" start="1.784672" end="2.9547392290249435" text="آبی" />
+		<timing id="3" start="3.065034" end="3.565034" text="و" />
+		<timing id="4" start="3.564263" end="3.8951473922902493" text="سه" />
+		<timing id="5" start="3.900908" end="4.760090702947846" text="ابر" />
+		<timing id="6" start="4.795173" end="5.295173" text="در" />
+		<timing id="7" start="5.301011" end="6.362267573696145" text="آسمان" />
+		<timing id="8" start="6.507392" end="7.383945578231293" text="است" />
 	</timings>
 </xml>

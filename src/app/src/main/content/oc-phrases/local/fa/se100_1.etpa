@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من خواب دیدم که یک قورباغه‌‌ی سبز توی بشقاب‌ام بود.">
-		<timing id="0" start="0.435374" end="0.7662585034013606" text="New"/>
-		<timing id="1" start="0.812698" end="1.4048072562358276" text="New"/>
-		<timing id="2" start="1.439637" end="2.147845804988662" text="New"/>
-		<timing id="3" start="2.33941" end="2.5193650793650795" text="New"/>
-		<timing id="4" start="2.56" end="2.9024943310657596" text="New"/>
-		<timing id="5" start="2.931519" end="3.9880272108843537" text="New"/>
-		<timing id="6" start="4.003772" end="4.92843537414966" text="New"/>
-		<timing id="7" start="5.056145" end="5.556145" text="New"/>
-		<timing id="8" start="5.574638" end="6.757006802721088" text="New"/>
-		<timing id="9" start="6.797641" end="7.63936507936508" text="New"/>
+		<timing id="0" start="0.435374" end="0.7662585034013606" text="من" />
+		<timing id="1" start="0.812698" end="1.4048072562358276" text="خواب" />
+		<timing id="2" start="1.439637" end="2.147845804988662" text="دیدم" />
+		<timing id="3" start="2.33941" end="2.5193650793650795" text="که" />
+		<timing id="4" start="2.56" end="2.9024943310657596" text="یک" />
+		<timing id="5" start="2.931519" end="3.9880272108843537" text="قورباغه‌‌ی" />
+		<timing id="6" start="4.003772" end="4.92843537414966" text="سبز" />
+		<timing id="7" start="5.056145" end="5.556145" text="توی" />
+		<timing id="8" start="5.574638" end="6.757006802721088" text="بشقاب‌ام" />
+		<timing id="9" start="6.797641" end="7.63936507936508" text="بود." />
 	</timings>
 </xml>

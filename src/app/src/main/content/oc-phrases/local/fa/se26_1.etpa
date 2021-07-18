@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="ما می‌خواهیم به سفر برویم. مادر من یک ماشینِ آبی دارد.">
-		<timing id="0" start="0.400544" end="0.900544" text="New"/>
-		<timing id="1" start="0.922447" end="2.0956009070294783" text="New"/>
-		<timing id="2" start="2.171065" end="2.391655328798186" text="New"/>
-		<timing id="3" start="2.426485260770975" end="3.21015873015873" text="New"/>
-		<timing id="4" start="3.355283" end="4.580136054421769" text="New"/>
-		<timing id="5" start="7.302675" end="8.045714285714286" text="New"/>
-		<timing id="6" start="8.071378" end="8.713287981859411" text="New"/>
-		<timing id="7" start="8.794557" end="9.200907029478458" text="New"/>
-		<timing id="8" start="9.258956916099773" end="10.43156462585034" text="New"/>
-		<timing id="9" start="10.501224" end="11.406802721088436" text="New"/>
-		<timing id="10" start="11.505487" end="12.736145124716554" text="New"/>
+		<timing id="0" start="0.400544" end="0.900544" text="ما" />
+		<timing id="1" start="0.922447" end="2.0956009070294783" text="می‌خواهیم" />
+		<timing id="2" start="2.171065" end="2.391655328798186" text="به" />
+		<timing id="3" start="2.426485260770975" end="3.21015873015873" text="سفر" />
+		<timing id="4" start="3.355283" end="4.580136054421769" text="برویم." />
+		<timing id="5" start="7.302675" end="8.045714285714286" text="مادر" />
+		<timing id="6" start="8.071378" end="8.713287981859411" text="من" />
+		<timing id="7" start="8.794557" end="9.200907029478458" text="یک" />
+		<timing id="8" start="9.258956916099773" end="10.43156462585034" text="ماشینِ" />
+		<timing id="9" start="10.501224" end="11.406802721088436" text="آبی" />
+		<timing id="10" start="11.505487" end="12.736145124716554" text="دارد." />
 	</timings>
 </xml>

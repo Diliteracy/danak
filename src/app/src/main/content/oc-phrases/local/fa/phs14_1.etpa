@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="سگِ سیاه در کیف قرمز است">
-		<timing id="0" start="0" end="1.8459863945578232" text="New"/>
-		<timing id="1" start="2.530975" end="4.179591836734694" text="New"/>
-		<timing id="2" start="4.812335" end="6.3854875283446715" text="New"/>
-		<timing id="3" start="6.907936" end="8.602993197278911" text="New"/>
-		<timing id="4" start="9.038367" end="10.919183673469387" text="New"/>
-		<timing id="5" start="11.702857" end="12.811609977324263" text="New"/>
+		<timing id="0" start="0" end="1.8459863945578232" text="سگِ" />
+		<timing id="1" start="2.530975" end="4.179591836734694" text="سیاه" />
+		<timing id="2" start="4.812335" end="6.3854875283446715" text="در" />
+		<timing id="3" start="6.907936" end="8.602993197278911" text="کیف" />
+		<timing id="4" start="9.038367" end="10.919183673469387" text="قرمز" />
+		<timing id="5" start="11.702857" end="12.811609977324263" text="است" />
 	</timings>
 </xml>

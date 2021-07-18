@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="میترا و مادرش همسایه‌ی ما هستند">
-		<timing id="0" start="0" end="2.0549659863945577" text="New"/>
-		<timing id="1" start="2.652879" end="4.028662131519274" text="New"/>
-		<timing id="2" start="4.562721" end="6.42031746031746" text="New"/>
-		<timing id="3" start="7.27365" end="9.485351473922902" text="New"/>
-		<timing id="4" start="10.460589" end="11.946666666666667" text="New"/>
-		<timing id="5" start="12.41687" end="13.920362811791383" text="New"/>
+		<timing id="0" start="0" end="2.0549659863945577" text="میترا" />
+		<timing id="1" start="2.652879" end="4.028662131519274" text="و" />
+		<timing id="2" start="4.562721" end="6.42031746031746" text="مادرش" />
+		<timing id="3" start="7.27365" end="9.485351473922902" text="همسایه‌ی" />
+		<timing id="4" start="10.460589" end="11.946666666666667" text="ما" />
+		<timing id="5" start="12.41687" end="13.920362811791383" text="هستند" />
 	</timings>
 </xml>

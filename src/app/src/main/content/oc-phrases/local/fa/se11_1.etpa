@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="من یک پسر را در یک قایق رویِ دریاچه دیدم.">
-		<timing id="0" start="0.510839" end="0.8417233560090703" text="New"/>
-		<timing id="1" start="0.882358" end="1.2480725623582767" text="New"/>
-		<timing id="2" start="1.2596825396825397" end="1.6370068027210884" text="New"/>
-		<timing id="3" start="1.671836" end="2.171836" text="New"/>
-		<timing id="4" start="2.287165" end="2.5483900226757368" text="New"/>
-		<timing id="5" start="2.577414" end="2.9547392290249435" text="New"/>
-		<timing id="6" start="3.030204" end="3.9706122448979593" text="New"/>
-		<timing id="7" start="4.173786848072562" end="4.66140589569161" text="New"/>
-		<timing id="8" start="4.71365" end="5.880453514739229" text="New"/>
-		<timing id="9" start="6.153287" end="7.453605442176871" text="New"/>
+		<timing id="0" start="0.510839" end="0.8417233560090703" text="من" />
+		<timing id="1" start="0.882358" end="1.2480725623582767" text="یک" />
+		<timing id="2" start="1.2596825396825397" end="1.6370068027210884" text="پسر" />
+		<timing id="3" start="1.671836" end="2.171836" text="را" />
+		<timing id="4" start="2.287165" end="2.5483900226757368" text="در" />
+		<timing id="5" start="2.577414" end="2.9547392290249435" text="یک" />
+		<timing id="6" start="3.030204" end="3.9706122448979593" text="قایق" />
+		<timing id="7" start="4.173786848072562" end="4.66140589569161" text="رویِ" />
+		<timing id="8" start="4.71365" end="5.880453514739229" text="دریاچه" />
+		<timing id="9" start="6.153287" end="7.453605442176871" text="دیدم." />
 	</timings>
 </xml>

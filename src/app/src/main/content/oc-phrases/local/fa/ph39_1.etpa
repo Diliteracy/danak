@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="این عروسک مال من است.">
-		<timing id="0" start="0.214784" end="0.5863038548752835" text="New"/>
-		<timing id="1" start="0.603718" end="1.7937414965986394" text="New"/>
-		<timing id="2" start="1.869206" end="2.5774149659863945" text="New"/>
-		<timing id="3" start="2.593159" end="3.3030385487528346" text="New"/>
-		<timing id="4" start="3.407528" end="4.260861678004535" text="New"/>
+		<timing id="0" start="0.214784" end="0.5863038548752835" text="این" />
+		<timing id="1" start="0.603718" end="1.7937414965986394" text="عروسک" />
+		<timing id="2" start="1.869206" end="2.5774149659863945" text="مال" />
+		<timing id="3" start="2.593159" end="3.3030385487528346" text="من" />
+		<timing id="4" start="3.407528" end="4.260861678004535" text="است." />
 	</timings>
 </xml>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک قورباغه‌ سبز توی بشقاب‌ است">
-		<timing id="0" start="0.307664" end="0.8076639999999999" text="New"/>
-		<timing id="1" start="0.824711" end="1.677641723356009" text="New"/>
-		<timing id="2" start="1.688347" end="2.513560090702948" text="New"/>
-		<timing id="3" start="2.526793" end="3.0940589569160997" text="New"/>
-		<timing id="4" start="3.111412" end="4.057687074829932" text="New"/>
-		<timing id="5" start="4.073348" end="4.9806802721088435" text="New"/>
+		<timing id="0" start="0.307664" end="0.8076639999999999" text="یک" />
+		<timing id="1" start="0.824711" end="1.677641723356009" text="قورباغه‌" />
+		<timing id="2" start="1.688347" end="2.513560090702948" text="سبز" />
+		<timing id="3" start="2.526793" end="3.0940589569160997" text="توی" />
+		<timing id="4" start="3.111412" end="4.057687074829932" text="بشقاب‌" />
+		<timing id="5" start="4.073348" end="4.9806802721088435" text="است" />
 	</timings>
 </xml>

@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="پدرم یک قفل به درِ انباری زد و کلیدش را توی جعبه گذاشت.">
-		<timing id="0" start="0.621133" end="1.9620988938400759" text="New"/>
-		<timing id="1" start="4.632380952380952" end="5.532160338616673" text="New"/>
-		<timing id="2" start="6.849886" end="8.057324263038549" text="New"/>
-		<timing id="3" start="9.235736" end="9.978779196367283" text="New"/>
-		<timing id="4" start="10.988843" end="12.167256235827665" text="New"/>
-		<timing id="5" start="12.840634" end="14.686641676856137" text="New"/>
-		<timing id="6" start="15.574784" end="16.370072503266197" text="New"/>
-		<timing id="7" start="18.012879" end="19.040362811791383" text="New"/>
-		<timing id="8" start="20.816689" end="22.23891156462585" text="New"/>
-		<timing id="9" start="23.481179" end="24.653786848072563" text="New"/>
-		<timing id="10" start="26.122448" end="27.434376417233562" text="New"/>
-		<timing id="11" start="28.670839" end="30.19174603174603" text="New"/>
-		<timing id="12" start="31.596553" end="32.76335600907029" text="New"/>
+		<timing id="0" start="0.621133" end="1.9620988938400759" text="پدرم" />
+		<timing id="1" start="4.632380952380952" end="5.532160338616673" text="یک" />
+		<timing id="2" start="6.849886" end="8.057324263038549" text="قفل" />
+		<timing id="3" start="9.235736" end="9.978779196367283" text="به" />
+		<timing id="4" start="10.988843" end="12.167256235827665" text="درِ" />
+		<timing id="5" start="12.840634" end="14.686641676856137" text="انباری" />
+		<timing id="6" start="15.574784" end="16.370072503266197" text="زد" />
+		<timing id="7" start="18.012879" end="19.040362811791383" text="و" />
+		<timing id="8" start="20.816689" end="22.23891156462585" text="کلیدش" />
+		<timing id="9" start="23.481179" end="24.653786848072563" text="را" />
+		<timing id="10" start="26.122448" end="27.434376417233562" text="توی" />
+		<timing id="11" start="28.670839" end="30.19174603174603" text="جعبه" />
+		<timing id="12" start="31.596553" end="32.76335600907029" text="گذاشت." />
 	</timings>
 </xml>

@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="طوطی پرنده‌ای است که نوک خمیده و زبانی کلفت دارد">
-		<timing id="0" start="0.150929" end="1.2770975056689342" text="New"/>
-		<timing id="1" start="1.288233" end="2.2058956916099772" text="New"/>
-		<timing id="2" start="2.216306" end="3.030204081632653" text="New"/>
-		<timing id="3" start="3.215963" end="3.4829931972789114" text="New"/>
-		<timing id="4" start="3.495427" end="3.995427" text="New"/>
-		<timing id="5" start="4.016861" end="5.265124716553288" text="New"/>
-		<timing id="6" start="5.275946" end="5.57859410430839" text="New"/>
-		<timing id="7" start="5.601445" end="6.646712018140589" text="New"/>
-		<timing id="8" start="6.67575" end="7.668390022675737" text="New"/>
-		<timing id="9" start="7.670013" end="8.742312925170069" text="New"/>
+		<timing id="0" start="0.150929" end="1.2770975056689342" text="طوطی" />
+		<timing id="1" start="1.288233" end="2.2058956916099772" text="پرنده‌ای" />
+		<timing id="2" start="2.216306" end="3.030204081632653" text="است" />
+		<timing id="3" start="3.215963" end="3.4829931972789114" text="که" />
+		<timing id="4" start="3.495427" end="3.995427" text="نوک" />
+		<timing id="5" start="4.016861" end="5.265124716553288" text="خمیده" />
+		<timing id="6" start="5.275946" end="5.57859410430839" text="و" />
+		<timing id="7" start="5.601445" end="6.646712018140589" text="زبانی" />
+		<timing id="8" start="6.67575" end="7.668390022675737" text="کلفت" />
+		<timing id="9" start="7.670013" end="8.742312925170069" text="دارد" />
 	</timings>
 </xml>

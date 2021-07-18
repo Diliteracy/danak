@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="یک شیشه‌ی مربا و چند تکه نان روی میز است.">
-		<timing id="0" start="0.417959" end="0.7256235827664399" text="New"/>
-		<timing id="1" start="0.760453" end="1.5267120181405895" text="New"/>
-		<timing id="2" start="1.584761" end="2.4206802721088434" text="New"/>
-		<timing id="3" start="2.664489" end="2.948934240362812" text="New"/>
-		<timing id="4" start="2.963764" end="3.599092970521542" text="New"/>
-		<timing id="5" start="3.642944" end="4.197006802721089" text="New"/>
-		<timing id="6" start="4.224334" end="4.9458503401360545" text="New"/>
-		<timing id="7" start="5.06195" end="5.6656689342403626" text="New"/>
-		<timing id="8" start="5.677478" end="6.408707482993197" text="New"/>
-		<timing id="9" start="6.617687" end="7.4071655328798185" text="New"/>
+		<timing id="0" start="0.417959" end="0.7256235827664399" text="یک" />
+		<timing id="1" start="0.760453" end="1.5267120181405895" text="شیشه‌ی" />
+		<timing id="2" start="1.584761" end="2.4206802721088434" text="مربا" />
+		<timing id="3" start="2.664489" end="2.948934240362812" text="و" />
+		<timing id="4" start="2.963764" end="3.599092970521542" text="چند" />
+		<timing id="5" start="3.642944" end="4.197006802721089" text="تکه" />
+		<timing id="6" start="4.224334" end="4.9458503401360545" text="نان" />
+		<timing id="7" start="5.06195" end="5.6656689342403626" text="روی" />
+		<timing id="8" start="5.677478" end="6.408707482993197" text="میز" />
+		<timing id="9" start="6.617687" end="7.4071655328798185" text="است." />
 	</timings>
 </xml>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="این باغچه‌ پر از گیاه است">
-		<timing id="0" start="0.237344" end="0.5108390022675737" text="New"/>
-		<timing id="1" start="0.54151" end="1.7124716553287982" text="New"/>
-		<timing id="2" start="1.729886" end="2.2058956916099772" text="New"/>
-		<timing id="3" start="2.221995" end="2.4729251700680273" text="New"/>
-		<timing id="4" start="2.490226" end="3.4597732426303853" text="New"/>
-		<timing id="5" start="3.517823" end="4.4175963718820865" text="New"/>
+		<timing id="0" start="0.237344" end="0.5108390022675737" text="این" />
+		<timing id="1" start="0.54151" end="1.7124716553287982" text="باغچه‌" />
+		<timing id="2" start="1.729886" end="2.2058956916099772" text="پر" />
+		<timing id="3" start="2.221995" end="2.4729251700680273" text="از" />
+		<timing id="4" start="2.490226" end="3.4597732426303853" text="گیاه" />
+		<timing id="5" start="3.517823" end="4.4175963718820865" text="است" />
 	</timings>
 </xml>

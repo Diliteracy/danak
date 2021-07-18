@@ -1,23 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="دانا و هومان با هم در یک کلاس درس می‌خوانند. آن‌ها در یک نیمکت کنار هم می‌نشینند. ">
-		<timing id="0" start="0.394739" end="1.3699773242630386" text="New"/>
-		<timing id="1" start="1.387392" end="1.787936507936508" text="New"/>
-		<timing id="2" start="1.845986" end="2.7573696145124718" text="New"/>
-		<timing id="3" start="2.902494" end="3.3494784580498864" text="New"/>
-		<timing id="4" start="3.366893" end="4.115736961451248" text="New"/>
-		<timing id="5" start="4.266666" end="4.591746031746032" text="New"/>
-		<timing id="6" start="4.626575" end="5.04453514739229" text="New"/>
-		<timing id="7" start="5.07356" end="5.915283446712018" text="New"/>
-		<timing id="8" start="6.124263" end="7.018231292517007" text="New"/>
-		<timing id="9" start="7.134331" end="8.661043083900227" text="New"/>
-		<timing id="10" start="9.566621" end="10.205170068027211" text="New"/>
-		<timing id="11" start="10.210975056689342" end="10.50702947845805" text="New"/>
-		<timing id="12" start="10.530249" end="10.913378684807256" text="New"/>
-		<timing id="13" start="10.936378" end="11.906031746031745" text="New"/>
-		<timing id="14" start="12.231111" end="12.921904761904761" text="New"/>
-		<timing id="15" start="12.960567" end="13.29922902494331" text="New"/>
-		<timing id="16" start="13.397913" end="15.017505668934241" text="New"/>
+		<timing id="0" start="0.394739" end="1.3699773242630386" text="دانا" />
+		<timing id="1" start="1.387392" end="1.787936507936508" text="و" />
+		<timing id="2" start="1.845986" end="2.7573696145124718" text="هومان" />
+		<timing id="3" start="2.902494" end="3.3494784580498864" text="با" />
+		<timing id="4" start="3.366893" end="4.115736961451248" text="هم" />
+		<timing id="5" start="4.266666" end="4.591746031746032" text="در" />
+		<timing id="6" start="4.626575" end="5.04453514739229" text="یک" />
+		<timing id="7" start="5.07356" end="5.915283446712018" text="کلاس" />
+		<timing id="8" start="6.124263" end="7.018231292517007" text="درس" />
+		<timing id="9" start="7.134331" end="8.661043083900227" text="می‌خوانند." />
+		<timing id="10" start="9.566621" end="10.205170068027211" text="آن‌ها" />
+		<timing id="11" start="10.210975056689342" end="10.50702947845805" text="در" />
+		<timing id="12" start="10.530249" end="10.913378684807256" text="یک" />
+		<timing id="13" start="10.936378" end="11.906031746031745" text="نیمکت" />
+		<timing id="14" start="12.231111" end="12.921904761904761" text="کنار" />
+		<timing id="15" start="12.960567" end="13.29922902494331" text="هم" />
+		<timing id="16" start="13.397913" end="15.017505668934241" text="می‌نشینند." />
 	</timings>
 </xml>

@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="چند کتاب رویِ قفسه است. جلدِ کتاب‌ها رنگی است">
-		<timing id="0" start="0.7778684807256235" end="2.885079365079365" text="New"/>
-		<timing id="1" start="3.274013" end="4.940045351473923" text="New"/>
-		<timing id="2" start="5.671473" end="7.378140589569161" text="New"/>
-		<timing id="3" start="8.510113" end="10.379319727891156" text="New"/>
-		<timing id="4" start="11.656417" end="13.003174603174603" text="New"/>
-		<timing id="5" start="16.155283" end="18.134784580498867" text="New"/>
-		<timing id="6" start="19.034557" end="21.20562358276644" text="New"/>
-		<timing id="7" start="22.523356" end="24.212607709750568" text="New"/>
-		<timing id="8" start="25.774149" end="27.2021768707483" text="New"/>
+		<timing id="0" start="0.7778684807256235" end="2.885079365079365" text="چند" />
+		<timing id="1" start="3.274013" end="4.940045351473923" text="کتاب" />
+		<timing id="2" start="5.671473" end="7.378140589569161" text="رویِ" />
+		<timing id="3" start="8.510113" end="10.379319727891156" text="قفسه" />
+		<timing id="4" start="11.656417" end="13.003174603174603" text="است." />
+		<timing id="5" start="16.155283" end="18.134784580498867" text="جلدِ" />
+		<timing id="6" start="19.034557" end="21.20562358276644" text="کتاب‌ها" />
+		<timing id="7" start="22.523356" end="24.212607709750568" text="رنگی" />
+		<timing id="8" start="25.774149" end="27.2021768707483" text="است" />
 	</timings>
 </xml>

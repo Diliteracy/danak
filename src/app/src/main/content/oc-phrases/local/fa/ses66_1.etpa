@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <xml>
-	<creator program="KCIS-SavadD"/>
+	<creator program="KCIS-SavadD" />
 	<timings text="نوید با دوچرخه به مدرسه می‌رود">
-		<timing id="0" start="0" end="1.8517913832199546" text="New"/>
-		<timing id="1" start="2.461315" end="3.947392290249433" text="New"/>
-		<timing id="2" start="4.446621" end="6.704761904761905" text="New"/>
-		<timing id="3" start="7.302675" end="8.765532879818593" text="New"/>
-		<timing id="4" start="9.200907" end="11.139773242630385" text="New"/>
-		<timing id="5" start="12.178866" end="13.920362811791383" text="New"/>
+		<timing id="0" start="0" end="1.8517913832199546" text="نوید" />
+		<timing id="1" start="2.461315" end="3.947392290249433" text="با" />
+		<timing id="2" start="4.446621" end="6.704761904761905" text="دوچرخه" />
+		<timing id="3" start="7.302675" end="8.765532879818593" text="به" />
+		<timing id="4" start="9.200907" end="11.139773242630385" text="مدرسه" />
+		<timing id="5" start="12.178866" end="13.920362811791383" text="می‌رود" />
 	</timings>
 </xml>
