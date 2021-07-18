@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="لوبیا یک دانه‌ی گیاهی است. نارگیل یک میوه است و پوست سختی دارد">
+		<timing id="0" start="0" end="2.0085260770975055" text="لوبیا" />
+		<timing id="1" start="3.059229" end="4.260861678004535" text="یک" />
+		<timing id="2" start="5.375419" end="7.534875283446712" text="دانه‌ی" />
+		<timing id="3" start="8.736507" end="10.756643990929705" text="گیاهی" />
+		<timing id="4" start="12.196281" end="13.589478458049886" text="است." />
+		<timing id="5" start="16.126258" end="18.314739229024944" text="نارگیل" />
+		<timing id="6" start="19.249342" end="20.96761904761905" text="یک" />
+		<timing id="7" start="22.709115" end="24.40997732426304" text="میوه" />
+		<timing id="8" start="26.493968" end="27.794285714285714" text="است" />
+		<timing id="9" start="29.315192" end="30.772244897959183" text="و" />
+		<timing id="10" start="32.217686" end="34.35392290249433" text="پوست" />
+		<timing id="11" start="34.969251" end="37.17514739229025" text="سختی" />
+		<timing id="12" start="39.195283" end="41.1631746031746" text="دارد" />
+	</timings>
+</xml>

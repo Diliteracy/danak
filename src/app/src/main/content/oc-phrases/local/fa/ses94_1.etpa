@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="امروز مسابقه‌ی فوتبال برگزار می‌شود. من دروازه‌بان هستم.">
+		<timing id="0" start="0.325079" end="1.863417070620717" text="امروز" />
+		<timing id="1" start="3.070839" end="5.032947287047233" text="مسابقه‌ی" />
+		<timing id="2" start="6.658321" end="8.115374149659864" text="فوتبال" />
+		<timing id="3" start="10.001995" end="11.731900692515385" text="برگزار" />
+		<timing id="4" start="13.781043" end="15.180045351473924" text="می‌شود." />
+		<timing id="5" start="17.58331" end="18.68045351473923" text="من" />
+		<timing id="6" start="20.033015" end="22.349233819898775" text="دروازه‌بان" />
+		<timing id="7" start="23.365079" end="24.88018140589569" text="هستم." />
+	</timings>
+</xml>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پیراهنِ پونه صورتی است و بلوزِ دانا آبی است">
+		<timing id="0" start="0" end="2.391655328798186" text="پیراهنِ" />
+		<timing id="1" start="4.063492" end="5.944308390022676" text="پونه" />
+		<timing id="2" start="7.546485" end="9.85687074829932" text="صورتی" />
+		<timing id="3" start="11.528707" end="12.945124716553288" text="است" />
+		<timing id="4" start="14.024852" end="15.603809523809524" text="و" />
+		<timing id="5" start="16.921541" end="18.73269841269841" text="بلوزِ" />
+		<timing id="6" start="20.23619" end="22.0821768707483" text="دانا" />
+		<timing id="7" start="24.183582" end="25.820589569160997" text="آبی" />
+		<timing id="8" start="27.504036" end="28.63020408163265" text="است" />
+	</timings>
+</xml>

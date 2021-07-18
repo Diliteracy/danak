@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هومان دروازه‌بان بود">
+		<timing id="0" start="0" end="2.072380952380952" text="هومان" />
+		<timing id="1" start="3.082448" end="5.5147392290249435" text="دروازه‌بان" />
+		<timing id="2" start="6.228752" end="7.389750566893424" text="بود" />
+	</timings>
+</xml>

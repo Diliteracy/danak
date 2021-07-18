@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها با یک حلقه و یک چوب بازی می‌کنند. ما در تابستان بازی می‌کنیم.">
+		<timing id="0" start="0.348299" end="1.1435827664399092" text="بچه‌ها" />
+		<timing id="1" start="1.248072" end="1.5789569160997732" text="با" />
+		<timing id="2" start="1.597693" end="1.9504761904761905" text="یک" />
+		<timing id="3" start="2.01433" end="2.7573696145124718" text="حلقه" />
+		<timing id="4" start="2.914104" end="3.1230839002267574" text="و" />
+		<timing id="5" start="3.163718" end="3.4829931972789114" text="یک" />
+		<timing id="6" start="3.5526530612244898" end="4.260861678004535" text="چوب" />
+		<timing id="7" start="4.446621" end="5.108390022675737" text="بازی" />
+		<timing id="8" start="5.143219" end="6.15328798185941" text="می‌کنند." />
+		<timing id="9" start="8.103764" end="8.602993197278911" text="ما" />
+		<timing id="10" start="8.614603" end="8.93968253968254" text="در" />
+		<timing id="11" start="8.954859" end="10.31546485260771" text="تابستان" />
+		<timing id="12" start="10.437369" end="11.110748299319727" text="بازی" />
+		<timing id="13" start="11.162993" end="12.422675736961452" text="می‌کنیم." />
+	</timings>
+</xml>

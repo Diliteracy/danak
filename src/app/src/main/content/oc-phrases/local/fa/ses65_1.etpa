@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا ظرف‌های‌اش را خودش می‌شوید">
+		<timing id="0" start="0" end="2.1188208616780044" text="دانا" />
+		<timing id="1" start="3.001179" end="5.642448979591837" text="ظرف‌های‌اش" />
+		<timing id="2" start="7.145941" end="8.910657596371882" text="را" />
+		<timing id="3" start="9.584036" end="11.337142857142856" text="خودش" />
+		<timing id="4" start="12.219501" end="14.66920634920635" text="می‌شوید" />
+	</timings>
+</xml>

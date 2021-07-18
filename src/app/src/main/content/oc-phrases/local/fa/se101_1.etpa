@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="اسب جانوری چهارپا است و بدنی نیرومند دارد.">
+		<timing id="0" start="0.516642" end="1.242267573696145" text="اسب" />
+		<timing id="1" start="1.451247" end="2.589024943310658" text="جانوری" />
+		<timing id="2" start="2.629659" end="3.8080725623582765" text="چهارپا" />
+		<timing id="3" start="3.871927437641723" end="4.516281179138322" text="است" />
+		<timing id="4" start="4.93424" end="5.230294784580499" text="و" />
+		<timing id="5" start="5.253514" end="6.1184580498866215" text="بدنی" />
+		<timing id="6" start="6.217142" end="7.877369614512472" text="نیرومند" />
+		<timing id="7" start="7.918004" end="8.974512471655329" text="دارد." />
+	</timings>
+</xml>

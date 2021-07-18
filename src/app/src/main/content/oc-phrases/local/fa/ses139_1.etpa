@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دیشب برقِ ساختمان رفته بود. نگهبان برای ما یک چراغ‌قوه آورد.">
+		<timing id="0" start="0.870748" end="2.4380952380952383" text="دیشب" />
+		<timing id="1" start="3.877732" end="5.294149659863946" text="برقِ" />
+		<timing id="2" start="6.373877" end="8.417256905790975" text="ساختمان" />
+		<timing id="3" start="9.375056" end="10.704399092970522" text="رفته" />
+		<timing id="4" start="11.824761" end="12.794195011337868" text="بود." />
+		<timing id="5" start="15.743129" end="17.56011062578229" text="نگهبان" />
+		<timing id="6" start="18.587573" end="20.038820861678005" text="برای" />
+		<timing id="7" start="20.874739" end="21.91963718820862" text="ما" />
+		<timing id="8" start="22.801995" end="23.5740589569161" text="یک" />
+		<timing id="9" start="25.39102" end="27.55628117913832" text="چراغ‌قوه" />
+		<timing id="10" start="29.379047" end="30.406530612244897" text="آورد." />
+	</timings>
+</xml>

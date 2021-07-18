@@ -57,13 +57,15 @@ public class OC_SentenceMake extends OC_PhraseSentenceMake
 
     public void showCapAndPunctuation()throws Exception
     {
-        playSfxAudio("ping",false);
-        lockScreen();
-        capitaliseWord(words.get(0));
-        highlightWord(words.get(0),0,1,true,false);
-        unlockScreen();
-        waitSFX();
-        waitForSecs(0.3f);
+        // mohammad: there aren't any capital letters in persian so we don't need this
+//        playSfxAudio("ping",false);
+//        lockScreen();
+//        capitaliseWord(words.get(0));
+//        highlightWord(words.get(0),0,1,true,false);
+//        unlockScreen();
+//        waitSFX();
+//        waitForSecs(0.3f);
+        // end
         List<OBLabel> us = unspeakables();
         for(OBLabel l : us)
         {
