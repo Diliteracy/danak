@@ -1478,6 +1478,7 @@
         <word id="fc_n_آفتاب_پَرَست">آفتاب‌پَرَست</word>
         <word id="fc_n_کِشمِش">کِشمِش</word>
         <word id="fc_n_آهَنگین">آهَنگین</word>
+        <word id="fc_n_بوس">بوس</word>
         <word id="fc_n_اَخبار" phonemes="is_اَ/is_ﺧ/is_ﺒ/is_ﺎ/is_ر">اَخبار</word>
 
         <!--distractors-->
@@ -1528,8 +1529,6 @@
         <word id="fc_n_مِدادرَنگی">مِدادرَنگی</word>
         <word id="fc_n_دَفتَر">دَفتَر</word>
         <word id="fc_n_خواستَند" phonemes="is_ﺧ/is_ﻮا/is_ﺳ/is_ﺘ/is_ﹷ/is_ﻨ/is_ﺪ">خواستَند</word>
-
-
 
     </words>
 </root>
