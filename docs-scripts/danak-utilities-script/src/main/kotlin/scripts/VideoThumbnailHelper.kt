@@ -6,9 +6,7 @@ import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class VideoThumbnailHelper : Executable  {
-
-   // private var contentDirectory: String? = null
-
+    
     override fun entryPoint() {
 
         val img = OpenFileDialog().open(
