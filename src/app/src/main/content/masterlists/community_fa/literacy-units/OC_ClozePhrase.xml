@@ -1,4 +1,4 @@
-<content token="52">
+<content token="1533111586000">
     <level id="1">
         <unit id="cJ5.OC_ClozePhrase" target="OC_ClozePhrase" config="oc-phrases,oc-literacy-gen" params="cloze;clzp/demo=false/showpic=true/phrases=ph1,0,fc_n_دِرَخت,fc_n_گُل;ph2,1,7,fc_n_بادبادَک,fc_n_باران;ph3,0,fc_n_پَشه,fc_n_مورچه" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="zanboor" ub_index="1170" awardStar="-1" />
         <unit id="ZQU.OC_ClozePhrase" target="OC_ClozePhrase" config="oc-phrases,oc-literacy-gen" params="cloze;clzp/demo=false/showpic=true/phrases=ph4,0,fc_n_کَژدُم,fc_n_رُتِیل;ph5,0,3,fc_n_بُلبُل,fc_n_رانَندِگی;ph6,3,fc_n_شُد,fc_n_خواست" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="parande" ub_index="1170" awardStar="-1" />
