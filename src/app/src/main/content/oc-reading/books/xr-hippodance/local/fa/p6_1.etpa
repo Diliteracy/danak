@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="دُم‌عصایی دارد بچه‌های‌اش را می‌شوید. از اسب آبی می‌خواهد که از آن‌جا دور شود.">
+	<timings text="دُم‌عصایی دارد بچه‌های‌اش را می‌شوید. از اسبِ‌آبی می‌خواهد که از آن‌جا دور شود.<">
 		<timing id="0" start="0" end="0.7270748299319728" text="دُم‌عصایی"/>
 		<timing id="1" start="0.7546485260770975" end="1.1493877551020408" text="دارد"/>
 		<timing id="2" start="1.410612" end="2.151473922902494" text="بچه‌های‌اش"/>
 		<timing id="3" start="2.15717" end="2.29297052154195" text="را"/>
 		<timing id="4" start="2.303854" end="3.1891156462585033" text="می‌شوید"/>
 		<timing id="5" start="3.971337" end="4.1853968253968254" text="از"/>
-		<timing id="6" start="4.218775" end="4.5068480725623585" text="اسب"/>
-		<timing id="7" start="4.601179138321996" end="4.8979591836734695" text="آبی"/>
-		<timing id="8" start="4.911746" end="5.479183673469388" text="می‌خواهد"/>
-		<timing id="9" start="5.686712" end="5.8369160997732425" text="که"/>
-		<timing id="10" start="5.847369" end="5.979863945578232" text="از"/>
-		<timing id="11" start="6.001632" end="6.519002267573696" text="آن‌جا"/>
-		<timing id="12" start="6.555283" end="6.7765986394557824" text="دور"/>
-		<timing id="13" start="6.825215419501133" end="7.467392290249433" text="شود"/>
+		<timing id="6" start="4.194076" end="4.789115646258503" text="New"/>
+		<timing id="7" start="4.81478" end="5.31478" text="New"/>
+		<timing id="8" start="5.332465" end="5.832465" text="New"/>
+		<timing id="9" start="5.834029" end="6.031383219954648" text="New"/>
+		<timing id="10" start="6.039505" end="6.539505" text="New"/>
+		<timing id="11" start="6.539836" end="6.809251700680272" text="New"/>
+		<timing id="12" start="6.834184" end="7.465215419501134" text="New"/>
 	</timings>
 </xml>
