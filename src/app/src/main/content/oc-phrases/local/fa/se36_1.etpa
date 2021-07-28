@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="این گربه‌‌ کلاه بابای‌ام و چکمه‌های پونه را پوشیده است.">
+		<timing id="0" start="0.609523" end="0.9926530612244898" text="این" />
+		<timing id="1" start="1.033287" end="1.7356916099773243" text="گربه‌‌" />
+		<timing id="2" start="1.869206" end="2.536780045351474" text="کلاه" />
+		<timing id="3" start="2.594829" end="3.5352380952380953" text="بابای‌ام" />
+		<timing id="4" start="3.628117" end="3.8603174603174604" text="و" />
+		<timing id="5" start="3.889342" end="4.916825396825397" text="چکمه‌های" />
+		<timing id="6" start="4.963265" end="5.288344671201814" text="پونه" />
+		<timing id="7" start="5.311564" end="5.811564" text="را" />
+		<timing id="8" start="5.950113" end="6.629297052154195" text="پوشیده" />
+		<timing id="9" start="6.669931" end="7.436190476190476" text="است." />
+	</timings>
+</xml>

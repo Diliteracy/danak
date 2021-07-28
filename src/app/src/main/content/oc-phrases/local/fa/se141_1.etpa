@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید و پونه و دانا با هم بازی می‌کنند">
+		<timing id="0" start="0.278639" end="1.509297052154195" text="خورشید" />
+		<timing id="1" start="1.526585" end="2.3045804988662133" text="و" />
+		<timing id="2" start="2.333567" end="3.4249433106575964" text="پونه" />
+		<timing id="3" start="3.441319" end="4.4117913832199545" text="و" />
+		<timing id="4" start="4.433375" end="5.4741043083900225" text="دانا" />
+		<timing id="5" start="5.495275" end="6.03718820861678" text="با" />
+		<timing id="6" start="5.990748299319728" end="6.347924" text="هم" />
+		<timing id="7" start="6.559637" end="7.314285714285714" text="بازی" />
+		<timing id="8" start="7.331292" end="8.93968253968254" text="می‌کنند" />
+	</timings>
+</xml>

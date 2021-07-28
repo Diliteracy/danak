@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="چکمه‌های پونه گم شده است. تو می‌دانی چکمه‌ها کجا هستند.">
+		<timing id="0" start="0.499229" end="1.5209070294784581" text="چکمه‌های" />
+		<timing id="1" start="1.671836" end="2.391655328798186" text="پونه" />
+		<timing id="2" start="2.54839" end="3.04839" text="گم" />
+		<timing id="3" start="3.072686" end="3.5526530612244898" text="شده" />
+		<timing id="4" start="3.576758" end="4.266666666666667" text="است." />
+		<timing id="5" start="5.741133" end="5.979138321995465" text="تو" />
+		<timing id="6" start="6.002358" end="6.844081632653062" text="می‌دانی" />
+		<timing id="7" start="7.041451" end="7.970249433106576" text="چکمه‌ها" />
+		<timing id="8" start="8.161814" end="8.602993197278911" text="کجا" />
+		<timing id="9" start="8.649433106575964" end="9.967165532879818" text="هستند." />
+	</timings>
+</xml>

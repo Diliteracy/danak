@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آموزگار کتاب قرمز را از روی میز برداشت و برای دانش‌آموزان یک داستان خواند.">
+		<timing id="0" start="0.412154" end="1.6312018140589568" text="آموزگار" />
+		<timing id="1" start="1.816961" end="2.647074829931973" text="کتاب" />
+		<timing id="2" start="2.681773" end="3.2275736961451247" text="قرمز" />
+		<timing id="3" start="3.250793650793651" end="3.6919727891156464" text="را" />
+		<timing id="4" start="4.022857" end="4.289886621315193" text="از" />
+		<timing id="5" start="4.330521541950113" end="4.725260770975057" text="روی" />
+		<timing id="6" start="4.765895" end="5.265895" text="میز" />
+		<timing id="7" start="5.439274" end="6.565442176870748" text="برداشت" />
+		<timing id="8" start="6.849886" end="7.02984126984127" text="و" />
+		<timing id="9" start="7.054625" end="7.836734693877551" text="برای" />
+		<timing id="10" start="7.9005895691609975" end="9.868480725623582" text="دانش‌آموزان" />
+		<timing id="11" start="9.978775" end="10.338684807256236" text="یک" />
+		<timing id="12" start="10.367709750566894" end="11.3081179138322" text="داستان" />
+		<timing id="13" start="11.377777777777778" end="12.347210884353741" text="خواند." />
+	</timings>
+</xml>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="فلفل‌ها خیلی تند بودند. پدر فقط یکی از آن‌ها را در غذا ریخت.">
+		<timing id="0" start="0.417959" end="2.1304308390022677" text="فلفل‌ها" />
+		<timing id="1" start="3.517823" end="4.794920634920635" text="خیلی" />
+		<timing id="2" start="5.683083" end="6.87892209652071" text="تند" />
+		<timing id="3" start="7.923809" end="9.328630471508669" text="بودند." />
+		<timing id="4" start="11.639002" end="12.869659863945579" text="پدر" />
+		<timing id="5" start="14.332517" end="15.267126763840182" text="فقط" />
+		<timing id="6" start="16.735782" end="17.925804988662133" text="یکی" />
+		<timing id="7" start="19.371247" end="20.149115646258505" text="از" />
+		<timing id="8" start="21.786122" end="23.26639455782313" text="آن‌ها" />
+		<timing id="9" start="24.328707" end="25.164625850340137" text="را" />
+		<timing id="10" start="26.331428" end="27.248616780045353" text="در" />
+		<timing id="11" start="28.583764" end="29.744761904761905" text="غذا" />
+		<timing id="12" start="30.853514" end="31.91003110125285" text="ریخت." />
+	</timings>
+</xml>

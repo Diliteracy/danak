@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سمیرا رازی را به دوست‌اش گفت">
+		<timing id="0" start="0" end="2.1130158730158732" text="سمیرا" />
+		<timing id="1" start="2.52517" end="4.481451247165533" text="رازی" />
+		<timing id="2" start="4.96907" end="6.513197278911565" text="را" />
+		<timing id="3" start="7.018231" end="8.335963718820862" text="به" />
+		<timing id="4" start="8.835192" end="10.547664399092971" text="دوست‌اش" />
+		<timing id="5" start="11.250068" end="12.515555555555556" text="گفت" />
+	</timings>
+</xml>

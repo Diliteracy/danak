@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک میمون در ماشین آقای پویان است. او رانندگی بلد نیست">
+		<timing id="0" start="0.191564" end="0.6915640000000001" text="یک" />
+		<timing id="1" start="0.705047" end="1.9736961451247166" text="میمون" />
+		<timing id="2" start="2.002305" end="2.3858503401360545" text="در" />
+		<timing id="3" start="2.39148" end="3.3668934240362813" text="ماشین" />
+		<timing id="4" start="3.3610884353741497" end="4.667210884353741" text="آقای" />
+		<timing id="5" start="4.695509" end="5.746938775510204" text="پویان" />
+		<timing id="6" start="5.767657" end="6.716371882086168" text="است." />
+		<timing id="7" start="7.743854" end="8.347573696145124" text="او" />
+		<timing id="8" start="8.354195" end="9.943945578231293" text="رانندگی" />
+		<timing id="9" start="9.97085" end="10.837913832199547" text="بلد" />
+		<timing id="10" start="10.826303" end="12.2659410430839" text="نیست" />
+	</timings>
+</xml>

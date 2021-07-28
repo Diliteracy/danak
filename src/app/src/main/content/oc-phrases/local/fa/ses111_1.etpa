@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم گل‌بو یک مزرعه‌ی ذرت دارد.">
+		<timing id="0" start="0.348299" end="1.6834467120181407" text="خانم" />
+		<timing id="1" start="3.523628" end="4.974889677036353" text="گل‌بو" />
+		<timing id="2" start="5.874648" end="6.9137414965986395" text="یک" />
+		<timing id="3" start="8.504308" end="10.19936507936508" text="مزرعه‌ی" />
+		<timing id="4" start="11.580952" end="12.968344671201814" text="ذرت" />
+		<timing id="5" start="14.303492" end="15.824399092970522" text="دارد." />
+	</timings>
+</xml>

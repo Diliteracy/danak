@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بیست و یک روز طول می‌کشد تا جوجه‌های مرغ از تخم بیرون بیایند.">
+		<timing id="0" start="0.470204" end="0.9702040000000001" text="بیست" />
+		<timing id="1" start="0.992653" end="1.2248526077097506" text="و" />
+		<timing id="2" start="1.236462" end="1.509297052154195" text="یک" />
+		<timing id="3" start="1.556409" end="2.2407256235827666" text="روز" />
+		<timing id="4" start="2.42068" end="2.8444444444444446" text="طول" />
+		<timing id="5" start="2.890884" end="3.7209977324263037" text="می‌کشد" />
+		<timing id="6" start="4.080907" end="4.440816326530612" text="تا" />
+		<timing id="7" start="4.464036" end="5.50312925170068" text="جوجه‌های" />
+		<timing id="8" start="5.532154" end="6.217142857142857" text="مرغ" />
+		<timing id="9" start="6.495782" end="6.815056689342404" text="از" />
+		<timing id="10" start="6.855691609977324" end="7.7090249433106575" text="تخم" />
+		<timing id="11" start="7.859954" end="8.527528344671202" text="بیرون" />
+		<timing id="12" start="8.568163" end="9.74657596371882" text="بیایند." />
+	</timings>
+</xml>

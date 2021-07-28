@@ -9,7 +9,7 @@ import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 
@@ -180,7 +180,7 @@ public class OC_IdenticalOnset extends OC_Onset
             }
             waitForSecs(0.8f);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {

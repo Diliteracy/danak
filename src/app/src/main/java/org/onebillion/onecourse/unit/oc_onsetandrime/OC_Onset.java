@@ -16,7 +16,7 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBImage;
@@ -66,7 +66,7 @@ public class OC_Onset extends OC_Reading {
         loadEvent("mastera");
         showDemo = OBUtils.coalesce(parameters.get("demo"), "false").equals("true");
         showPic = OBUtils.coalesce(parameters.get("showpic"), "true").equals("true");
-        rime = parameters.get("rime");
+        rime = new PersianEngineWrapper().reshapeRime(parameters.get("rime"),true);
         wordIDs = Arrays.asList(parameters.get("words").split(","));
         fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "56"));
         letterSpacing = 0;
@@ -452,7 +452,7 @@ public class OC_Onset extends OC_Reading {
 
             waitForSecs(0.8f);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         } catch (Exception exception) {
         }
     }

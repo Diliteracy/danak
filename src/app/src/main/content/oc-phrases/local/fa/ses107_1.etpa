@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ریسمان بادکنک به پای بز بسته شده است.">
+		<timing id="0" start="0.243809" end="2.281360544217687" text="ریسمان" />
+		<timing id="1" start="3.645532" end="5.294149659863946" text="بادکنک" />
+		<timing id="2" start="6.838276" end="7.796099773242631" text="به" />
+		<timing id="3" start="8.835192" end="10.245804988662131" text="پای" />
+		<timing id="4" start="11.720272" end="13.020589569160999" text="بز" />
+		<timing id="5" start="14.460226" end="15.992743764172335" text="بسته" />
+		<timing id="6" start="17.449795" end="18.663038548752834" text="شده" />
+		<timing id="7" start="19.998185" end="20.990839002267574" text="است." />
+	</timings>
+</xml>
