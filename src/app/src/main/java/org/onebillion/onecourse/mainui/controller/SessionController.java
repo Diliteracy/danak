@@ -667,14 +667,8 @@ public class SessionController {
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
         for (Map.Entry<Long, ListStatusEntity> entry : studyLists.entrySet()) {
             long listId = entry.getKey();
-            // TODO list name is hard coded
-            String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
-            if (listName.equals("danak1.xml")) {
-                listName = "داناک ۱";
-            } else if (listName.equals("danak2.xml")) {
-                listName = "داناک ۲";
-            }
-            // end
+            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameById(listId));
+
             listMenu.createGroup(listId, listName);
             switch (entry.getValue()) {
                 case NOT_YET_STARTED:
