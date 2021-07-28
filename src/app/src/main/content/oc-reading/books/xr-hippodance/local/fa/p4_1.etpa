@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="مرغ ماهی‌خوار خیس می‌شود. او از اسب آبی می‌خواهد تا از آن‌جا دور شود.">
+	<timings text="مرغ ماهی‌خوار خیس می‌شود. او از اسبِ‌آبی می‌خواهد تا از آن‌جا دور شود">
 		<timing id="0" start="0" end="0.265578231292517" text="مرغ"/>
-		<timing id="13" start="0.277017" end="0.9440362811791383" text="ماهی‌خوار"/>
-		<timing id="1" start="1.160997" end="1.5825850340136054" text="خیس"/>
-		<timing id="2" start="1.593469" end="2.2704761904761903" text="می‌شود"/>
-		<timing id="3" start="2.917006" end="3.0519727891156463" text="او"/>
-		<timing id="4" start="3.076643990929705" end="3.368344671201814" text="از"/>
-		<timing id="5" start="3.442358" end="3.8015419501133785" text="اسب"/>
-		<timing id="6" start="3.832018140589569" end="4.193378684807256" text="آبی"/>
-		<timing id="7" start="4.211519" end="4.72453514739229" text="می‌خواهد"/>
-		<timing id="8" start="5.02712" end="5.201995464852608" text="تا"/>
-		<timing id="9" start="5.21941" end="5.543038548752834" text="از"/>
-		<timing id="10" start="5.56263" end="6.204081632653061" text="آن‌جا"/>
-		<timing id="11" start="6.246893" end="6.509569160997732" text="دور"/>
-		<timing id="12" start="6.532063" end="7.234467120181406" text="شود"/>
+		<timing id="1" start="0.277017" end="0.9440362811791383" text="ماهی‌خوار"/>
+		<timing id="2" start="1.160997" end="1.5825850340136054" text="خیس"/>
+		<timing id="3" start="1.593469" end="2.2704761904761903" text="می‌شود"/>
+		<timing id="4" start="2.917006" end="3.0519727891156463" text="او"/>
+		<timing id="5" start="3.076643990929705" end="3.368344671201814" text="از"/>
+		<timing id="6" start="3.393692" end="4.080907029478458" text="New"/>
+		<timing id="7" start="4.085447" end="4.585447" text="New"/>
+		<timing id="8" start="4.597911" end="5.097911" text="New"/>
+		<timing id="9" start="5.105708" end="5.369614512471656" text="New"/>
+		<timing id="10" start="5.401441" end="5.901441" text="New"/>
+		<timing id="11" start="5.923213" end="6.423213" text="New"/>
+		<timing id="12" start="6.436905" end="7.233015873015873" text="New"/>
 	</timings>
 </xml>
