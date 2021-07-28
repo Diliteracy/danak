@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="اسبِ آبی می‌خواهد برقصد. او روی زمین، بالا و پایین می‌پرد.">
-		<timing id="0" start="0" end="0.32798185941043084" text="اسبِ"/>
-		<timing id="1" start="0.38893424036281177" end="0.8301133786848073" text="آبی"/>
-		<timing id="2" start="0.893242" end="1.4817233560090703" text="می‌خواهد"/>
-		<timing id="3" start="1.533242" end="2.4417233560090703" text="برقصد"/>
-		<timing id="4" start="3.136145" end="3.3211791383219955" text="او"/>
-		<timing id="5" start="3.337142857142857" end="3.668027210884354" text="روی"/>
-		<timing id="6" start="3.70068" end="4.234739229024943" text="زمین"/>
-		<timing id="7" start="4.374058" end="4.843537414965986" text="بالا"/>
-		<timing id="8" start="4.853696" end="5.072108843537415" text="و"/>
-		<timing id="9" start="5.112018" end="5.487891156462585" text="پایین"/>
-		<timing id="10" start="5.529977" end="6.293333333333333" text="می‌پرد"/>
+	<timings text="اسبِ‌آبی می‌خواهد برقصد. او روی زمین، بالا و پایین می‌پرد.">
+		<timing id="0" start="0" end="0.8185034013605442" text="New"/>
+		<timing id="1" start="0.821531" end="1.5267120181405895" text="New"/>
+		<timing id="2" start="1.539643" end="2.455510204081633" text="New"/>
+		<timing id="3" start="3.070839" end="3.2798185941043085" text="New"/>
+		<timing id="4" start="3.300848" end="3.6745578231292515" text="New"/>
+		<timing id="5" start="3.692896" end="4.3769614512471655" text="New"/>
+		<timing id="6" start="4.387895" end="4.887895" text="New"/>
+		<timing id="7" start="4.898906" end="5.125804988662131" text="New"/>
+		<timing id="8" start="5.130033" end="5.630033" text="New"/>
+		<timing id="9" start="5.657368" end="6.3100226757369615" text="New"/>
 	</timings>
 </xml>
