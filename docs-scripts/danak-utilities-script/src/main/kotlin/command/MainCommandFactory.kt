@@ -35,7 +35,8 @@ class MainCommandFactory : GenericCommandFactory() {
                 "Push All Assets",
                 "Setup Database",
                 "Push All Assets + Setup Database",
-                "Push A Directory"
+                "Push A Directory",
+                "Create Thumbnail"
             ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())
