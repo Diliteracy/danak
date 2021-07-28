@@ -1,10 +1,14 @@
 package org.onebillion.onecourse.core.manager.unit;
 
-import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.core.Single;
-import io.reactivex.rxjava3.schedulers.Schedulers;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
-import org.onebillion.onecourse.core.database.entity.*;
+import org.onebillion.onecourse.core.database.entity.ListEntity;
+import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
+import org.onebillion.onecourse.core.database.entity.ListTypeEntity;
+import org.onebillion.onecourse.core.database.entity.OccurrenceEntity;
+import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UnitListEntity;
+import org.onebillion.onecourse.core.database.entity.UnitWithUnitListEntity;
+import org.onebillion.onecourse.core.database.entity.UnitsWithLevelEntity;
 import org.onebillion.onecourse.core.database.mapper.UnitMapper;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
@@ -14,8 +18,16 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Callable;
+
+import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Single;
+import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class UnitManager {
 
@@ -127,7 +139,8 @@ public class UnitManager {
     }
 
     private ListEntity extractListEntityFromMotherNode(ListTypeEntity type, File listDirectory, int i, OBXMLNode motherNode) {
-        return new ListEntity(Objects.requireNonNull(listDirectory.listFiles())[i].getName(), motherNode.attributes.get("token"), type);
+        return new ListEntity(Objects.requireNonNull(listDirectory.listFiles())[i].getName(),
+                motherNode.attributes.get("name"), motherNode.attributes.get("token"), type);
     }
 
     private UnitWithUnitListEntity makeFlatUnitListWithUnit(Long listId, ArrayList<UnitsWithLevelEntity> unitWithLevelList) {

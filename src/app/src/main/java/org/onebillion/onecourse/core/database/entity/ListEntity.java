@@ -10,11 +10,13 @@ public class ListEntity {
     @PrimaryKey(autoGenerate = true)
     public long id;
     public String name;
+    public String persianName;
     public String token;
     public ListTypeEntity type;
 
-    public ListEntity(String name, String token, ListTypeEntity type) {
+    public ListEntity(String name, String persianName, String token, ListTypeEntity type) {
         this.name = name;
+        this.persianName = persianName;
         this.token = token;
         this.type = type;
     }
@@ -33,6 +35,14 @@ public class ListEntity {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getPersianName() {
+        return persianName;
+    }
+
+    public void setPersianName(String persianName) {
+        this.persianName = persianName;
     }
 
     public String getToken() {
