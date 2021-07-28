@@ -3,8 +3,10 @@ package scripts
 import io.OpenFileDialog
 import org.w3c.dom.NodeList
 import utils.ConsoleColors
+import utils.SystemUtils
 import utils.colorPrint
 import java.io.*
+import javax.swing.filechooser.FileNameExtensionFilter
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.Transformer
 import javax.xml.xpath.XPathConstants
@@ -22,10 +24,10 @@ class PushAppAssets {
 
     init {
         contentDirectory = OpenFileDialog().checkAndOpen(
-            OpenFileDialog.DefAddressEnum.CONTENT,
-            "Select Content Directory",
-            true,
-            null
+                OpenFileDialog.DefAddressEnum.CONTENT,
+                "Select Content Directory",
+                true,
+                null
         )
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
@@ -60,8 +62,8 @@ class PushAppAssets {
         return object : Executable {
             override fun entryPoint() {
                 var directory = OpenFileDialog().open(
-                    "Select Directory",
-                    true, null, File(contentDirectory!!)
+                        "Select Directory",
+                        true, null, File(contentDirectory!!)
                 )
                 if (directory.isNullOrBlank()) {
                     exitProcess(0)
@@ -82,54 +84,54 @@ class PushAppAssets {
     private fun removeAssetsFromTempDirectory(directoryToBeRemoved: String? = null) {
         colorPrint("Removing assets from temp directory...", ConsoleColors.RED)
         if (directoryToBeRemoved.isNullOrBlank())
-            runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
+            SystemUtils().runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
         else
-            runCommand(
-                System.getenv("adb") +
-                        " shell rm -rf /data/local/tmp/assets/$directoryToBeRemoved"
+            SystemUtils().runCommand(
+                    System.getenv("adb") +
+                            " shell rm -rf /data/local/tmp/assets/$directoryToBeRemoved"
             )
     }
 
     private fun removeAssetsFromInternalStorage(directoryToBeRemoved: String? = null) {
         colorPrint("Removing assets from internal storage...", ConsoleColors.RED)
         if (directoryToBeRemoved.isNullOrBlank())
-            runCommand(
-                System.getenv("adb") +
-                        " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets"
+            SystemUtils().runCommand(
+                    System.getenv("adb") +
+                            " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets"
             )
         else
-            runCommand(
-                System.getenv("adb") +
-                        " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets/$directoryToBeRemoved"
+            SystemUtils().runCommand(
+                    System.getenv("adb") +
+                            " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets/$directoryToBeRemoved"
             )
     }
 
     private fun pushAssetsToTempDirectory(directoryToBePushed: String? = null) {
         colorPrint("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
         if (directoryToBePushed.isNullOrBlank())
-            runCommand(
-                System.getenv("adb") +
-                        " push -p $contentDirectory /data/local/tmp/assets"
+            SystemUtils().runCommand(
+                    System.getenv("adb") +
+                            " push -p $contentDirectory /data/local/tmp/assets"
             )
         else
-            runCommand(
-                System.getenv("adb") +
-                        " push -p $contentDirectory/$directoryToBePushed /data/local/tmp/assets/$directoryToBePushed"
+            SystemUtils().runCommand(
+                    System.getenv("adb") +
+                            " push -p $contentDirectory/$directoryToBePushed /data/local/tmp/assets/$directoryToBePushed"
             )
     }
 
     private fun copyAssetsToInternalStorage(directoryToBeCopied: String? = null) {
         colorPrint("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
-        runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p files")
+        SystemUtils().runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p files")
         if (directoryToBeCopied.isNullOrBlank())
-            runCommand(
-                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                        "cp -r /data/local/tmp/assets files/assets"
+            SystemUtils().runCommand(
+                    System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                            "cp -r /data/local/tmp/assets files/assets"
             )
         else
-            runCommand(
-                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                        "cp -r /data/local/tmp/assets/$directoryToBeCopied files/assets/$directoryToBeCopied"
+            SystemUtils().runCommand(
+                    System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                            "cp -r /data/local/tmp/assets/$directoryToBeCopied files/assets/$directoryToBeCopied"
             )
     }
 
@@ -138,12 +140,12 @@ class PushAppAssets {
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val xformer: Transformer = TransformerFactory.newInstance().newTransformer()
 
-        runCommand(
-            System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                    "cp -r shared_prefs/unit_extra_data.xml /sdcard/unit_extra_data.xml"
+        SystemUtils().runCommand(
+                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                        "cp -r shared_prefs/unit_extra_data.xml /sdcard/unit_extra_data.xml"
         )
-        runCommand(System.getenv("adb") + " pull /sdcard/unit_extra_data.xml unit_extra_data.xml")
-        runCommand(System.getenv("adb") + " shell rm /sdcard/unit_extra_data.xml")
+        SystemUtils().runCommand(System.getenv("adb") + " pull /sdcard/unit_extra_data.xml unit_extra_data.xml")
+        SystemUtils().runCommand(System.getenv("adb") + " shell rm /sdcard/unit_extra_data.xml")
 
         val preferencesFile = File("unit_extra_data.xml")
         var document = documentBuilder.newDocument()
@@ -156,8 +158,8 @@ class PushAppAssets {
 
         val xpath = XPathFactory.newInstance().newXPath()
         val nodes = xpath.evaluate(
-            "//*[contains(@name, 'should_update_units_in_db')]",
-            document, XPathConstants.NODESET
+                "//*[contains(@name, 'should_update_units_in_db')]",
+                document, XPathConstants.NODESET
         ) as NodeList
         if (nodes.length > 0) {
             val node = nodes.item(0)
@@ -170,17 +172,13 @@ class PushAppAssets {
         }
         xformer.transform(DOMSource(document), StreamResult(File("unit_extra_data.xml")))
 
-        runCommand(System.getenv("adb") + " push -p unit_extra_data.xml /data/local/tmp")
-        runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p shared_prefs")
-        runCommand(
-            System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                    "cp -r /data/local/tmp/unit_extra_data.xml shared_prefs/unit_extra_data.xml"
+        SystemUtils().runCommand(System.getenv("adb") + " push -p unit_extra_data.xml /data/local/tmp")
+        SystemUtils().runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p shared_prefs")
+        SystemUtils().runCommand(
+                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
+                        "cp -r /data/local/tmp/unit_extra_data.xml shared_prefs/unit_extra_data.xml"
         )
         File("unit_extra_data.xml").delete()
     }
 
-    private fun runCommand(command: String) {
-        val process = ProcessBuilder(command.split(" ")).start()
-        process.waitFor()
-    }
 }
