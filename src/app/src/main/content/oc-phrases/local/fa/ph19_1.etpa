@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک شتر پشت در است">
+		<timing id="0" start="0.064824" end="0.43537414965986393" text="یک" />
+		<timing id="1" start="0.451471" end="1.486077097505669" text="شتر" />
+		<timing id="2" start="1.532517" end="2.124625850340136" text="پشت" />
+		<timing id="3" start="2.139011" end="2.885079365079365" text="در" />
+		<timing id="4" start="2.966349" end="3.7384126984126986" text="است" />
+	</timings>
+</xml>

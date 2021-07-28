@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="سمانه حیاط را جاور کرد">
+		<timing id="0" start="0.342415" end="1.6137868480725623" text="سمانه" />
+		<timing id="1" start="1.62838" end="2.2175056689342405" text="حیاط" />
+		<timing id="2" start="2.236116" end="2.736116" text="را" />
+		<timing id="3" start="2.914104" end="3.877732426303855" text="جاور" />
+		<timing id="4" start="3.896831" end="4.940045351473923" text="کرد" />
+	</timings>
+</xml>

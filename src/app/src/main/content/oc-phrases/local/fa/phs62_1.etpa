@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ روی نیمکت نشسته است">
+		<timing id="0" start="0" end="2.7689795918367346" text="مادربزرگ" />
+		<timing id="1" start="3.320453" end="5.218684807256236" text="روی" />
+		<timing id="2" start="5.973333" end="7.9412244897959186" text="نیمکت" />
+		<timing id="3" start="8.968707" end="11.064308390022676" text="نشسته" />
+		<timing id="4" start="11.406802" end="12.480725623582767" text="است" />
+	</timings>
+</xml>

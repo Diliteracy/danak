@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دانا صدای غورغور شنید. قورباغه جهید و روی تنه‌ی درخت نشست.">
+		<timing id="0" start="0.551473" end="2.0433710170204695" text="دانا" />
+		<timing id="1" start="3.657142" end="5.282539682539682" text="صدای" />
+		<timing id="2" start="6.013968" end="7.854149659863945" text="غورغور" />
+		<timing id="3" start="9.520181" end="10.768253968253969" text="شنید." />
+		<timing id="4" start="12.47492" end="14.390566893424037" text="قورباغه" />
+		<timing id="5" start="15.615419" end="17.03183673469388" text="جهید" />
+		<timing id="6" start="17.844535" end="18.94748299319728" text="و" />
+		<timing id="7" start="19.667301" end="20.990839002267574" text="روی" />
+		<timing id="8" start="21.739682" end="23.173514739229024" text="تنه‌ی" />
+		<timing id="9" start="24.891791" end="26.197913832199546" text="درخت" />
+		<timing id="10" start="27.347301" end="28.612789115646258" text="نشست." />
+	</timings>
+</xml>

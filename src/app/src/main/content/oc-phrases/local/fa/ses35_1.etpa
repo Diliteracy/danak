@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گربه‌ی مَن یک کلاه قرمز و چهار چکمه‌ی آبی دارد">
+		<timing id="0" start="0" end="2.2291156462585033" text="گربه‌ی" />
+		<timing id="1" start="3.570068" end="5.369614512471656" text="مَن" />
+		<timing id="2" start="7.134331" end="8.463673469387755" text="یک" />
+		<timing id="3" start="10.588299" end="12.422675736961452" text="کلاه" />
+		<timing id="4" start="13.850702" end="15.946303854875284" text="قرمز" />
+		<timing id="5" start="17.716825" end="19.266757369614513" text="و" />
+		<timing id="6" start="20.334875" end="22.349206349206348" text="چهار" />
+		<timing id="7" start="23.817868" end="25.971519274376416" text="چکمه‌ی" />
+		<timing id="8" start="27.498231" end="29.18748299319728" text="آبی" />
+		<timing id="9" start="31.166984" end="33.059410430839" text="دارد" />
+	</timings>
+</xml>

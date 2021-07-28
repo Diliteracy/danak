@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="غذای اسب‌آبی گیاه و علف و میوه است">
+		<timing id="0" start="0.220589" end="0.8997732426303855" text="غذای" />
+		<timing id="1" start="0.9104" end="2.705124716553288" text="اسب‌آبی" />
+		<timing id="2" start="2.713903" end="3.7209977324263037" text="گیاه" />
+		<timing id="3" start="3.737086" end="4.237086" text="و" />
+		<timing id="4" start="4.562721" end="5.42766439909297" text="علف" />
+		<timing id="5" start="5.428294" end="6.275192743764173" text="و" />
+		<timing id="6" start="6.290348" end="7.471020408163265" text="میوه" />
+		<timing id="7" start="7.498085" end="8.475283446712018" text="است" />
+	</timings>
+</xml>

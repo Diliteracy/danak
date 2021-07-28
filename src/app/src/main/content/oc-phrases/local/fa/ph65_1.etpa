@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نقاش نرده‌ها را رنگ می‌زد">
+		<timing id="0" start="0.044073" end="1.1668027210884353" text="نقاش" />
+		<timing id="1" start="1.187504" end="2.066575963718821" text="نرده‌ها" />
+		<timing id="2" start="2.089795918367347" end="2.6296598639455784" text="را" />
+		<timing id="3" start="2.639071" end="3.3494784580498864" text="رنگ" />
+		<timing id="4" start="3.35713" end="4.400181405895691" text="می‌زد" />
+	</timings>
+</xml>

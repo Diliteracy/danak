@@ -1,28 +1,27 @@
-<?xml version='1.0' encoding='utf8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
-	<timings text="وقتی آمنه بیدار شد، صبح شده بود. یک پرنده‌ی کوچکی داشت برای‌اش آواز می‌خواند. پرهای آن پرنده شبیه رنگ‌های حصیر آمنه بود.">
-		<timing id="0" start="0" end="0.38820861678004537" text="وقتی" />
-		<timing id="1" start="0.40182" end="0.8163265306122449" text="آمنه" />
-		<timing id="2" start="0.827936" end="1.1994557823129253" text="بیدار" />
-		<timing id="3" start="1.220498" end="1.613061224489796" text="شد" />
-		<timing id="4" start="1.76907" end="2.247981859410431" text="صبح" />
-		<timing id="5" start="2.272653" end="2.636916099773243" text="شده" />
-		<timing id="6" start="2.657233" end="3.157233" text="بود" />
-		<timing id="7" start="3.368344" end="3.5918367346938775" text="یک" />
-		<timing id="8" start="3.610702" end="4.178140589569161" text="پرنده‌ی" />
-		<timing id="9" start="4.199209" end="4.728888888888889" text="کوچکی" />
-		<timing id="10" start="4.754799" end="5.2411791383219954" text="داشت" />
-		<timing id="11" start="5.306485260770975" end="5.814421768707483" text="برای‌اش" />
-		<timing id="12" start="5.871746" end="6.4130612244897955" text="آواز" />
-		<timing id="13" start="6.426122" end="7.004444444444444" text="می‌خواند" />
-		<timing id="14" start="7.779410430839002" end="8.177052154195012" text="پرهای" />
-		<timing id="15" start="8.202448979591837" end="8.367891156462585" text="آن" />
-		<timing id="16" start="8.3795" end="8.901950113378685" text="پرنده" />
-		<timing id="17" start="9.08916" end="9.630476190476191" text="شبیه" />
-		<timing id="18" start="9.644263" end="10.267573696145124" text="رنگ‌های" />
-		<timing id="19" start="10.298775" end="10.811065759637188" text="حصیر" />
-		<timing id="20" start="10.824852" end="11.352380952380953" text="آمنه" />
-		<timing id="21" start="11.371972789115647" end="11.91043" text="بود" />
+	<creator program="KCIS-SavadD"/>
+	<timings text="وقتی آمنه بیدار شد، صبح شده بود. پرنده‌ی کوچکی داشت برای‌اش آواز می‌خواند. پرهای آن پرنده شبیه رنگ‌های حصیر آمنه بود.">
+		<timing id="0" start="0.354104" end="0.854104" text="New"/>
+		<timing id="1" start="0.86367" end="1.6950566893424037" text="New"/>
+		<timing id="2" start="1.703023" end="2.203023" text="New"/>
+		<timing id="3" start="2.215123" end="2.715123" text="New"/>
+		<timing id="4" start="2.729179" end="3.407528344671202" text="New"/>
+		<timing id="5" start="3.410484" end="3.910484" text="New"/>
+		<timing id="6" start="3.923257" end="4.4232569999999996" text="New"/>
+		<timing id="7" start="4.79492" end="5.497324263038549" text="New"/>
+		<timing id="8" start="5.503575" end="6.240362811791384" text="New"/>
+		<timing id="9" start="6.255464" end="6.755464" text="New"/>
+		<timing id="10" start="6.777744" end="7.650975056689342" text="New"/>
+		<timing id="11" start="7.668390022675737" end="8.202448979591837" text="New"/>
+		<timing id="12" start="8.217039" end="9.177687074829931" text="New"/>
+		<timing id="13" start="9.79882" end="10.29882" text="New"/>
+		<timing id="14" start="10.362312" end="10.65795918367347" text="New"/>
+		<timing id="15" start="10.679639" end="11.42421768707483" text="New"/>
+		<timing id="16" start="11.461685" end="11.961685" text="New"/>
+		<timing id="17" start="11.989991" end="12.921904761904761" text="New"/>
+		<timing id="18" start="12.924865" end="13.786848072562359" text="New"/>
+		<timing id="19" start="13.791798" end="14.291798" text="New"/>
+		<timing id="20" start="14.300522" end="15.13360544217687" text="New"/>
 	</timings>
 </xml>

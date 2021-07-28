@@ -245,7 +245,7 @@ public class OBMainViewController extends OBViewController {
             if (but == topLeftButton) {
                 OBSectionController previousSection = topController();
                 topController().goBack();
-                AppController.getInstance().onBackButtonClicked(previousSection, topController());
+                SessionController.getInstance().onBackButtonClicked(previousSection, topController());
             } else if (but == topRightButton) {
                 // todo-rewrite
 //                MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
@@ -262,7 +262,7 @@ public class OBMainViewController extends OBViewController {
     public void prepare() {
         addButtons();
         glView().setOnTouchListener(this::onTouch);
-        AppController.getInstance().initialize();
+        SessionController.getInstance().initialize();
     }
 
     public OBGLView glView() {
@@ -384,8 +384,8 @@ public class OBMainViewController extends OBViewController {
         }
         if (controller.requiresOpenGL) {
             enterGLMode();
-            showButtons(controller.buttonFlagsWithAppController());
-            showHideButtons(controller.buttonFlagsWithAppController());
+            showButtons(controller.buttonFlagsWithSessionController());
+            showHideButtons(controller.buttonFlagsWithSessionController());
         } else {
             ViewGroup vg = (ViewGroup) glView().getParent();
             if (vg != null) {
@@ -393,7 +393,7 @@ public class OBMainViewController extends OBViewController {
             }
         }
         final OBSectionController vc = controller;
-        AppController.getInstance().onSectionStarted(controller);
+        SessionController.getInstance().onSectionStarted(controller);
         setBottomLeftLabelVisibility(controller instanceof ISplashScreenMenu
                 || controller instanceof IStudyMenu
                 || controller instanceof IGridMenu
@@ -478,8 +478,8 @@ public class OBMainViewController extends OBViewController {
         } else
             transition(nextvc, topvc, false, 0.5);
         viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithAppController());
-        showHideButtons(nextvc.buttonFlagsWithAppController());
+        showButtons(nextvc.buttonFlagsWithSessionController());
+        showHideButtons(nextvc.buttonFlagsWithSessionController());
         setBottomLeftLabelVisibility(nextvc instanceof ISplashScreenMenu
                 || nextvc instanceof IStudyMenu
                 || nextvc instanceof IGridMenu
@@ -493,8 +493,8 @@ public class OBMainViewController extends OBViewController {
         nextvc.viewWillAppear(false);
         transitionZoom(nextvc, topvc, false, zoomRect, 0.4);
         viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithAppController());
-        showHideButtons(nextvc.buttonFlagsWithAppController());
+        showButtons(nextvc.buttonFlagsWithSessionController());
+        showHideButtons(nextvc.buttonFlagsWithSessionController());
         setBottomLeftLabelVisibility(nextvc instanceof ISplashScreenMenu
                 || nextvc instanceof IStudyMenu
                 || nextvc instanceof IGridMenu
@@ -555,7 +555,7 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void onBatteryStatusReceived() {
-        AppController.getInstance().onBatteryStatusReceived();
+        SessionController.getInstance().onBatteryStatusReceived();
 //        if (viewControllers != null && viewControllers.size() > 0) {
 //            OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
 //            if (controller != null) {

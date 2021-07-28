@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آن‌ها به سفر رفتند">
+		<timing id="0" start="0.214784" end="0.9113832199546485" text="آن‌ها" />
+		<timing id="1" start="1.0158730158730158" end="1.654421768707483" text="به" />
+		<timing id="2" start="1.8808163265306121" end="3.030204081632653" text="سفر" />
+		<timing id="3" start="3.065034" end="4.458231292517007" text="رفتند" />
+	</timings>
+</xml>

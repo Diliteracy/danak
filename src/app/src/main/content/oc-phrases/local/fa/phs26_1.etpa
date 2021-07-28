@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک مرغ زیر میز بزرگ است">
+		<timing id="0" start="0" end="1.4048072562358276" text="یک" />
+		<timing id="1" start="1.979501" end="3.2682086167800453" text="مرغ" />
+		<timing id="2" start="3.587482" end="5.154829931972789" text="زیر" />
+		<timing id="3" start="5.462494" end="7.093696145124716" text="میز" />
+		<timing id="4" start="7.709024" end="9.36344671201814" text="بزرگ" />
+		<timing id="5" start="9.723356" end="10.7740589569161" text="است" />
+	</timings>
+</xml>

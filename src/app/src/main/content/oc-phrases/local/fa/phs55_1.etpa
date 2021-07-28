@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مینا اسب‌سواری را دوست دارد">
+		<timing id="0" start="0" end="1.7647165532879818" text="مینا" />
+		<timing id="1" start="2.38585" end="5.04453514739229" text="اسب‌سواری" />
+		<timing id="2" start="6.039631" end="7.616145124716553" text="را" />
+		<timing id="3" start="8.161814" end="9.798820861678005" text="دوست" />
+		<timing id="4" start="10.257414" end="11.911836734693878" text="دارد" />
+	</timings>
+</xml>

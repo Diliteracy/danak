@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="نوید و نیما با هم مسابقه می‌دهند. نوید جلوتر است">
+		<timing id="0" start="0" end="1.8169614512471655" text="نوید" />
+		<timing id="1" start="2.919909" end="4.580136054421769" text="و" />
+		<timing id="2" start="5.642448" end="7.650975056689342" text="نیما" />
+		<timing id="3" start="8.573968" end="10.205170068027211" text="با" />
+		<timing id="4" start="10.983038" end="12.788390022675737" text="هم" />
+		<timing id="5" start="13.752018" end="16.16108843537415" text="مسابقه" />
+		<timing id="6" start="17.8039" end="20.17814058956916" text="می‌دهند." />
+		<timing id="7" start="24.183582" end="25.959909297052153" text="نوید" />
+		<timing id="8" start="26.656507" end="28.688253968253967" text="جلوتر" />
+		<timing id="9" start="29.907301" end="31.201814058956916" text="است" />
+	</timings>
+</xml>

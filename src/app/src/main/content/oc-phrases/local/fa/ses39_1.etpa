@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="هومان در حیاط دنبالِ گربه‌اش می‌گردد. گربه در اتاق است">
+		<timing id="0" start="0" end="2.2291156462585033" text="هومان" />
+		<timing id="1" start="3.053424" end="4.760090702947846" text="در" />
+		<timing id="2" start="6.402902" end="8.144399092970522" text="حیاط" />
+		<timing id="3" start="10.756643" end="12.968344671201814" text="دنبالِ" />
+		<timing id="4" start="15.005895" end="16.99700680272109" text="گربه‌اش" />
+		<timing id="5" start="18.779138" end="21.182403628117914" text="می‌گردد." />
+		<timing id="6" start="23.858503" end="25.687074829931973" text="گربه" />
+		<timing id="7" start="27.445986" end="29.18748299319728" text="در" />
+		<timing id="8" start="30.104671" end="31.834557823129252" text="اتاق" />
+		<timing id="9" start="32.9317" end="34.23201814058957" text="است" />
+	</timings>
+</xml>
