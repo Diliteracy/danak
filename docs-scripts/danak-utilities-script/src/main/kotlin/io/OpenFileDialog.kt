@@ -14,7 +14,9 @@ class OpenFileDialog {
             DefAddressEnum.DANAK1 to "./../../src/app/src/main/content/masterlists/community_fa/lists/danak1.xml",
             DefAddressEnum.DANAK2 to "./../../src/app/src/main/content/masterlists/community_fa/lists/danak2.xml",
             DefAddressEnum.CSV to "./../kcis-fc-let-creator/words.csv",
-            DefAddressEnum.ROOT to "./../../"
+            DefAddressEnum.ROOT to "./../../",
+            DefAddressEnum.VID to "./../../src/app/src/main/content/"
+
     )
 
 
@@ -24,7 +26,8 @@ class OpenFileDialog {
         DANAK2,
         LIBRARY,
         CSV,
-        ROOT
+        ROOT,
+        VID
     }
 
     fun checkAndOpen(
