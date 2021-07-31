@@ -13,12 +13,14 @@ public class ListEntity {
     public String persianName;
     public String token;
     public ListTypeEntity type;
+    public int order;
 
-    public ListEntity(String name, String persianName, String token, ListTypeEntity type) {
+    public ListEntity(String name, String persianName, String token, ListTypeEntity type, int order) {
         this.name = name;
         this.persianName = persianName;
         this.token = token;
         this.type = type;
+        this.order = order;
     }
 
     public long getId() {

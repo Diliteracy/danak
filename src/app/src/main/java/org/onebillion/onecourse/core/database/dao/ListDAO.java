@@ -31,14 +31,10 @@ interface ListDAO {
 
     @Query("SELECT persianName FROM ListEntity WHERE id = :id")
     String getListPersianNameById(long id);
-//    @Insert
-//    void createList();
-//    @Delete
-//    void deleteList();
-//    @Update
-//    void updateList();
-//    @Query("")
-//    void getList();
-//    @Query("")
-//    void getAllList();
+
+    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
+    Long getListIdByOrder(int order);
+
+    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
+    Integer getMaxListOrder();
 }
