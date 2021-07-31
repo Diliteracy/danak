@@ -142,10 +142,10 @@ class PushAppAssets {
 
         SystemUtils().runCommand(
                 System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                        "cp -r shared_prefs/unit_extra_data.xml /sdcard/unit_extra_data.xml"
+                        "cp -r shared_prefs/unit_extra_data.xml /data/local/tmp/unit_extra_data.xml"
         )
-        SystemUtils().runCommand(System.getenv("adb") + " pull /sdcard/unit_extra_data.xml unit_extra_data.xml")
-        SystemUtils().runCommand(System.getenv("adb") + " shell rm /sdcard/unit_extra_data.xml")
+        SystemUtils().runCommand(System.getenv("adb") + " pull /data/local/tmp/unit_extra_data.xml unit_extra_data.xml")
+        SystemUtils().runCommand(System.getenv("adb") + " shell rm /data/local/tmp/unit_extra_data.xml")
 
         val preferencesFile = File("unit_extra_data.xml")
         var document = documentBuilder.newDocument()
