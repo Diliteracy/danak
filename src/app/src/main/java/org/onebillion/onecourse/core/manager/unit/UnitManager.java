@@ -64,6 +64,7 @@ public class UnitManager {
 
     public void updateUnits() {
         try {
+            Completable.fromRunnable(() -> database.unitDAO().deleteAllUnits()).subscribeOn(Schedulers.io()).blockingSubscribe();
             updateList(STUDY_PREFIX, ListTypeEntity.STUDY);
             updateList(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
             updateList(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
@@ -141,7 +142,7 @@ public class UnitManager {
 
             if (!itemsToUpdate.isEmpty())
                 doOnIOThread(() -> database.unitListDAO().insertUnitLists(itemsToUpdate)).subscribe();
-            Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitWithUnitListEntities.getUnitEntity())).subscribeOn(Schedulers.io()).subscribe();
+            Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitWithUnitListEntities.getUnitEntity())).subscribeOn(Schedulers.io()).blockingSubscribe();
         }
 
     }

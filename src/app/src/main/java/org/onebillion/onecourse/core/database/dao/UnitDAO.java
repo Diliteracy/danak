@@ -1,10 +1,7 @@
 package org.onebillion.onecourse.core.database.dao;
 
-import androidx.room.Dao;
-import androidx.room.Insert;
-import androidx.room.OnConflictStrategy;
+import androidx.room.*;
 
-import androidx.room.Query;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
 
 import java.util.List;
@@ -19,6 +16,9 @@ public interface UnitDAO {
 
     @Query("SELECT COUNT(id) FROM UnitEntity")
     long countUnits();
+
+    @Query("DELETE FROM unitentity")
+    void deleteAllUnits();
 
 
 //    @Insert
