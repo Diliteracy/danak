@@ -178,6 +178,7 @@ class PushAppAssets {
                 System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
                         "cp -r /data/local/tmp/unit_extra_data.xml shared_prefs/unit_extra_data.xml"
         )
+        SystemUtils().runCommand(System.getenv("adb") + " shell rm /data/local/tmp/unit_extra_data.xml")
         File("unit_extra_data.xml").delete()
     }
 
