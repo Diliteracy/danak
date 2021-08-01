@@ -18,7 +18,7 @@ import org.onebillion.onecourse.core.database.converter.EnumConverter;
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 1)
+        version = 2)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";

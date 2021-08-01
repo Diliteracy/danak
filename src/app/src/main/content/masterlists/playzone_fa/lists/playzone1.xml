@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<content token="54">
+<content token="54" name="بخش بازی‌ها" order="1">
     <level id="1">
         <unit id="yDZ.OC_BedtimeStory" target="OC_BedtimeStory" config="oc-reading/books/xr-choopandrooghgoo,oc-playzone" params="bedtimestories" targetDuration="2400" passThreshold="0.5" lang="fa" icon="icon_story" type="2" showBack="1" />
         <unit id="nnT.OC_BedtimeStory" target="OC_BedtimeStory" config="oc-reading/books/xr-hayoolajangal,oc-playzone" params="bedtimestories" targetDuration="2400" passThreshold="0.5" lang="fa" icon="icon_story" type="2" showBack="1" />
