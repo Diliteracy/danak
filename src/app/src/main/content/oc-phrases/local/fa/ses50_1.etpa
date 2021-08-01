@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="روی این رود یک پل ساخته شده است. بچه‌ها روی پل ایستاده‌اند">
+		<timing id="0" start="0" end="1.9969160997732427" text="روی" />
+		<timing id="1" start="3.006984" end="4.667210884353741" text="این" />
+		<timing id="2" start="5.288344" end="6.745396825396825" text="رود" />
+		<timing id="3" start="7.58712" end="8.881632653061224" text="یک" />
+		<timing id="4" start="10.431564" end="11.859591836734694" text="پل" />
+		<timing id="5" start="12.74195" end="14.814331065759637" text="ساخته" />
+		<timing id="6" start="16.044988" end="17.57750566893424" text="شده" />
+		<timing id="7" start="18.854603" end="20.28843537414966" text="است." />
+		<timing id="8" start="22.343401" end="24.171972789115646" text="بچه‌ها" />
+		<timing id="9" start="25.47229" end="27.451791383219955" text="روی" />
+		<timing id="10" start="28.647619" end="30.197551020408163" text="پل" />
+		<timing id="11" start="31.631383" end="34.05206349206349" text="ایستاده‌اند" />
+	</timings>
+</xml>

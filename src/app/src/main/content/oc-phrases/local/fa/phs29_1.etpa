@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها با یک حلقه و یک چوب بازی می‌کنند">
+		<timing id="0" start="0" end="1.7937414965986394" text="بچه‌ها" />
+		<timing id="1" start="1.956281" end="3.21015873015873" text="با" />
+		<timing id="2" start="3.477188" end="4.794920634920635" text="یک" />
+		<timing id="3" start="5.03873" end="6.507392290249433" text="حلقه" />
+		<timing id="4" start="6.826666" end="8.486893424036282" text="و" />
+		<timing id="5" start="8.695873" end="9.978775510204082" text="یک" />
+		<timing id="6" start="10.501224" end="12.06857142857143" text="چوب" />
+		<timing id="7" start="12.225306" end="14.181587301587301" text="بازی" />
+		<timing id="8" start="14.448616" end="16.08562358276644" text="می‌کنند" />
+	</timings>
+</xml>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدرم یک قفل به درِ انباری زد و کلیدش را توی جعبه گذاشت">
+		<timing id="0" start="0.149442" end="1.2190476190476192" text="پدرم" />
+		<timing id="1" start="1.237814" end="1.8750113378684807" text="یک" />
+		<timing id="2" start="1.899687" end="2.8676643990929707" text="قفل" />
+		<timing id="3" start="2.883209" end="3.082448979591837" text="به" />
+		<timing id="4" start="3.111678" end="3.611678" text="درِ" />
+		<timing id="5" start="3.62354" end="4.626575963718821" text="انباری" />
+		<timing id="6" start="4.646919" end="5.146919" text="زد" />
+		<timing id="7" start="5.173696" end="5.683083900226757" text="و" />
+		<timing id="8" start="5.693113" end="6.513197278911565" text="کلیدش" />
+		<timing id="9" start="6.519002267573696" end="7.012426303854875" text="را" />
+		<timing id="10" start="7.174965" end="7.7496598639455785" text="توی" />
+		<timing id="11" start="7.771205" end="8.933877551020409" text="جعبه" />
+		<timing id="12" start="9.044172" end="10.060045351473923" text="گذاشت" />
+	</timings>
+</xml>

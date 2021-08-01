@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عقربه‌ی بزرگ ساعت عدد دو را نشان می‌دهد.">
+		<timing id="0" start="0.284444" end="1.172607709750567" text="عقربه‌ی" />
+		<timing id="1" start="1.207437" end="1.8285714285714285" text="بزرگ" />
+		<timing id="2" start="1.84716" end="2.7457596371882085" text="ساعت" />
+		<timing id="3" start="3.082448" end="3.8080725623582765" text="عدد" />
+		<timing id="4" start="3.871927" end="4.324716553287982" text="دو" />
+		<timing id="5" start="4.349765" end="4.800725623582767" text="را" />
+		<timing id="6" start="4.868255" end="5.491519274376417" text="نشان" />
+		<timing id="7" start="5.510842" end="6.431927437641724" text="می‌دهد." />
+	</timings>
+</xml>

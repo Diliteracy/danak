@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها دارند بازی می‌کنند. خورشید توپ را پرتاب می‌کند.">
+		<timing id="0" start="0.470204" end="1.5267204436564774" text="بچه‌ها" />
+		<timing id="1" start="2.850249" end="4.516281179138322" text="دارند" />
+		<timing id="2" start="5.288344" end="6.681541950113378" text="بازی" />
+		<timing id="3" start="7.952834" end="9.491172172661532" text="می‌کنند." />
+		<timing id="4" start="12.54458" end="14.158367346938775" text="خورشید" />
+		<timing id="5" start="15.563174" end="16.57325035377505" text="توپ" />
+		<timing id="6" start="17.693605" end="18.860408163265305" text="را" />
+		<timing id="7" start="19.99238" end="21.710676027187887" text="پرتاب" />
+		<timing id="8" start="22.71492" end="24.02684807256236" text="می‌کند." />
+	</timings>
+</xml>

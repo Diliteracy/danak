@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="یک لیوان و یک فنجان و یک قاشق و یک چنگال روی میز است.">
+		<timing id="0" start="0.319274" end="0.603718820861678" text="یک" />
+		<timing id="1" start="0.644353" end="2.1188208616780044" text="لیوان" />
+		<timing id="2" start="2.51356" end="2.7921995464852607" text="و" />
+		<timing id="3" start="2.803809" end="3.2682086167800453" text="یک" />
+		<timing id="4" start="3.30179" end="4.789115646258503" text="فنجان" />
+		<timing id="5" start="4.928435" end="5.2128798185941045" text="و" />
+		<timing id="6" start="5.236099" end="5.6656689342403626" text="یک" />
+		<timing id="7" start="5.758548" end="7.215600907029478" text="قاشق" />
+		<timing id="8" start="7.337505" end="7.587120181405895" text="و" />
+		<timing id="9" start="7.616145" end="7.970249433106576" text="یک" />
+		<timing id="10" start="8.028299" end="9.142857142857142" text="چنگال" />
+		<timing id="11" start="9.375056" end="9.810430839002267" text="روی" />
+		<timing id="12" start="9.84526" end="10.692789115646258" text="میز" />
+		<timing id="13" start="10.959818" end="11.720272108843538" text="است." />
+	</timings>
+</xml>

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="اسب آبی یک دوست پیدا کرده است. آن‌ها همه‌ی روز با هم می‌رقصند.">
-		<timing id="0" start="0" end="0.3620861678004535" text="اسب"/>
-		<timing id="1" start="0.4034467120181406" end="0.880907029478458" text="آبی"/>
-		<timing id="2" start="1.041269" end="1.3866666666666667" text="یک"/>
-		<timing id="3" start="1.44907" end="1.9076643990929705" text="دوست"/>
-		<timing id="4" start="1.934512" end="2.330702947845805" text="پیداد"/>
-		<timing id="5" start="2.3923809523809525" end="2.7254421768707484" text="کرده"/>
-		<timing id="6" start="2.750113" end="3.2631292517006805" text="است"/>
-		<timing id="7" start="4.968344" end="5.383401360544218" text="آن‌ها"/>
-		<timing id="8" start="5.459591" end="6.0633106575963716" text="همه‌ی"/>
-		<timing id="9" start="6.091609" end="6.591609" text="روز"/>
-		<timing id="10" start="6.706938" end="6.914467120181406" text="با"/>
-		<timing id="11" start="6.941315192743764" end="7.280907029478458" text="هم"/>
-		<timing id="12" start="7.306303" end="8.416507936507937" text="می‌رقصند"/>
+	<timings text="اسبِ‌آبی یک دوست پیدا کرده است. آن‌ها همه‌ی روز با هم می‌رقصند.">
+		<timing id="0" start="0" end="0.7198185941043084" text="New"/>
+		<timing id="1" start="0.721968" end="1.221968" text="New"/>
+		<timing id="2" start="1.223349" end="1.9620861678004535" text="New"/>
+		<timing id="3" start="1.976988" end="2.476988" text="New"/>
+		<timing id="4" start="2.495078" end="2.7689795918367346" text="New"/>
+		<timing id="5" start="2.780339" end="3.280339" text="New"/>
+		<timing id="6" start="4.893605" end="5.393605" text="New"/>
+		<timing id="7" start="5.397622" end="5.897622" text="New"/>
+		<timing id="8" start="5.913868" end="6.413868" text="New"/>
+		<timing id="9" start="6.441156" end="6.8789115646258505" text="New"/>
+		<timing id="10" start="6.897175" end="7.302675736961452" text="New"/>
+		<timing id="11" start="7.334853" end="8.33015873015873" text="New"/>
 	</timings>
 </xml>

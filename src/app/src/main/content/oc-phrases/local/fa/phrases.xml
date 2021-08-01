@@ -1,8 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phrases>
-    <phrase id="ph1" type="phrases" imagename="ph_cat_in_hat">a cat in a hat</phrase>
-    <phrase id="ph2" type="phrases" imagename="ph_boy_with_dog_in_bag">the boy and his dog</phrase>
-    <phrase id="ph3" type="phrases" imagename="ph_duck_in_grass">a duck in the grass</phrase>
-    <phrase id="ph4" type="phrases" imagename="ph_camel_at_door">a cam/el at the door</phrase>
-    <phrase id="ph5" type="phrases" imagename="ph_carrot_and_mushroom">a car/rot and a mush/room</phrase>
+    <phrase id="ph1" type="phrases" imagename="ph_ant_on_leaf">برگ سَبز است</phrase>
+    <phrase id="ph2" type="phrases" imagename="ph_balloon_in_air">یک بادکنکِ آبی و سه ابر در آسمان است</phrase>
+    <phrase id="ph3" type="phrases" imagename="ph_bee_on_leaf">زنبور رویِ برگ است</phrase>
+    <phrase id="ph4" type="phrases" imagename="ph_bird_and_worm">پرنده دنبالِ کرم است</phrase>
+    <phrase id="ph5" type="phrases" imagename="ph_bird_flying_in_sky">عقاب در آسمان پرواز می‌کند</phrase>
+    <phrase id="ph6" type="phrases" imagename="ph_birthday_present">او هدیه گرفته است</phrase>
+    <phrase id="ph7" type="phrases" imagename="ph_boat_on_lake">قایق‌ران پارو می‌زند</phrase>
+    <phrase id="ph8" type="phrases" imagename="ph_books_on_shelf">چند کتاب رویِ قفسه است</phrase>
+    <phrase id="ph9" type="phrases" imagename="ph_bottle_with_flower">یک گلِ زرد در بطری سبز است</phrase>
+    <phrase id="ph10" type="phrases" imagename="ph_bowl_with_sweets">شُماری شکلات در کاسه‌ی نارنجی است</phrase>
+    <phrase id="ph11" type="phrases" imagename="ph_boy_and_two_girls">پونه و دانا و خورشید دوستان من هستند</phrase>
+    <phrase id="ph12" type="phrases" imagename="ph_boy_in_rain">آن پسر شاد است</phrase>
+    <phrase id="ph13" type="phrases" imagename="ph_boy_in_rain">باران می‌بارد</phrase>
+    <phrase id="ph14" type="phrases" imagename="ph_boy_with_dog_in_bag">سگِ سیاه در کیف قرمز است</phrase>
+    <phrase id="ph15" type="phrases" imagename="ph_bread_and_jam">یک شیشه‌ی مربا و چند تکه نان روی میز است</phrase>
+    <phrase id="ph16" type="phrases" imagename="ph_bride_and_groom">عروس یک دسته گل در دست‌اش دارد</phrase>
+    <phrase id="ph17" type="phrases" imagename="ph_builder_and_wall">او می‌خواهد یک خانه بسازد</phrase>
+    <phrase id="ph18" type="phrases" imagename="ph_bus_car">مینی‌بوس مدرسه‌ی ما قرمز است</phrase>
+    <phrase id="ph19" type="phrases" imagename="ph_camel_at_door">یک شتر پشت در است</phrase>
+    <phrase id="ph20" type="phrases" imagename="ph_carrot_and_mushroom">یک هویج و یک قارچ باقی مانده است</phrase>
+    <phrase id="ph21" type="phrases" imagename="ph_cat_in_hat">یک گربه با کلاه قرمز روی دیوار است</phrase>
+    <phrase id="ph22" type="phrases" imagename="ph_cat_in_hat_and_boots">گربه‌ی مَن یک کلاه قرمز و چهار چکمه‌ی آبی دارد</phrase>
+    <phrase id="ph23" type="phrases" imagename="ph_cat_on_sofa">گربه روی مبل خوابیده است</phrase>
+    <phrase id="ph24" type="phrases" imagename="ph_cat_under_table">یک گربه‌ی سیاه زیر میز چوبی است</phrase>
+    <phrase id="ph25" type="phrases" imagename="ph_chicken_under_chair">یک مرغِ چاق زیر صندلی است</phrase>
+    <phrase id="ph26" type="phrases" imagename="ph_chicken_under_table">یک مرغ زیر میز بزرگ است</phrase>
+    <phrase id="ph27" type="phrases" imagename="ph_children_at_desk">دو دانش‌آموز پشتِ نیمکتِ چوبی نشسته‌اند</phrase>
+    <phrase id="ph28" type="phrases" imagename="ph_children_on_bridge">بچه‌ها روی پل ایستاده‌اند</phrase>
+    <phrase id="ph29" type="phrases" imagename="ph_children_playing">بچه‌ها با یک حلقه و یک چوب بازی می‌کنند</phrase>
+    <phrase id="ph30" type="phrases" imagename="ph_children_on_path">بچه‌ها به مدرسه می‌روند</phrase>
+    <phrase id="ph31" type="phrases" imagename="ph_clock_on_wall">مادربزرگ یک ساعت دیواری بزرگ دارد</phrase>
+    <phrase id="ph32" type="phrases" imagename="ph_coconut_cashewapple_beans">یک نارگیل یک فلفل و شماری لوبیا در آشپزخانه است</phrase>
+    <phrase id="ph33" type="phrases" imagename="ph_crocodile_at_lake">یک تمساح در دریاچه است</phrase>
+    <phrase id="ph34" type="phrases" imagename="ph_cup_fork_glass_spoon">آن فنجانِ قرمز مالِ من است</phrase>
+    <phrase id="ph35" type="phrases" imagename="ph_cup_fork_spoon">من با قاشق و چنگال غذا می‌خورم</phrase>
+    <phrase id="ph36" type="phrases" imagename="ph_cycling_to_work">نوید با دوچرخه به مدرسه می‌رود</phrase>
+    <phrase id="ph37" type="phrases" imagename="ph_dad_with_jerrycan_and_bucket">پدرِ من می‌خواهد خانه را رنگ کند</phrase>
+    <phrase id="ph38" type="phrases" imagename="ph_dad_with_torch">هوا تاریک شده بود</phrase>
+    <phrase id="ph39" type="phrases" imagename="ph_doll_in_box">این عروسک مال من است</phrase>
+    <phrase id="ph40" type="phrases" imagename="ph_drinking_water">من برای مامان یک لیوان آب خنک آوردم</phrase>
+    <phrase id="ph41" type="phrases" imagename="ph_driving_to_work">صدای بوق آن ماشین بلند بود</phrase>
+    <phrase id="ph42" type="phrases" imagename="ph_duck_and_chicken">مرغ ما هر روز تخم می‌گذارد</phrase>
+    <phrase id="ph43" type="phrases" imagename="ph_duck_chicken_tortoise">لاک‌پشت جانوری خزنده و گیاه‌خوار است</phrase>
+    <phrase id="ph44" type="phrases" imagename="ph_duck_in_grass">اردک جوجه‌های‌اش را گم کرده است</phrase>
+    <phrase id="ph45" type="phrases" imagename="ph_duck_on_lake">پرهای اردک در آب خیس نمی‌شود</phrase>
+    <phrase id="ph46" type="phrases" imagename="ph_eggs_in_nest">سه تخم در این آشیانه هست</phrase>
+    <phrase id="ph47" type="phrases" imagename="ph_elephant_and_hippo">غذای اسب‌آبی گیاه و علف و میوه است</phrase>
+    <phrase id="ph48" type="phrases" imagename="ph_exercise_book_and_books">احسان یک دفترچه‌ی خاطرات دارد</phrase>
+    <phrase id="ph49" type="phrases" imagename="ph_farmer_in_garden">این باغچه‌ پر از گیاه است</phrase>
+    <phrase id="ph50" type="phrases" imagename="ph_football_shirt_and_sneakers">کفش‌های‌ام را به برادرم دادم</phrase>
+    <phrase id="ph51" type="phrases" imagename="ph_fork_and_three_knives">دوتا از چنگال‌ها گم شده‌اند</phrase>
+    <phrase id="ph52" type="phrases" imagename="ph_frog_on_log">قورباغه در آب و خشکی زندگی می‌کند</phrase>
+    <phrase id="ph53" type="phrases" imagename="ph_frog_on_plate">یک قورباغه‌ سبز توی بشقاب‌ است</phrase>
+    <phrase id="ph54" type="phrases" imagename="ph_getting_water_from_pump">هانا با تلمبه توی سطل آب می‌ریزد</phrase>
+    <phrase id="ph55" type="phrases" imagename="ph_girl_on_horse">مینا اسب‌سواری را دوست دارد</phrase>
+    <phrase id="ph56" type="phrases" imagename="ph_goal_for_team">هومان دروازه‌بان بود</phrase>
+    <phrase id="ph57" type="phrases" imagename="ph_goat_and_dog">بز جانوری گیاه‌خوار است</phrase>
+    <phrase id="ph58" type="phrases" imagename="ph_goat_with_balloon">بز خوش‌حال است</phrase>
+    <phrase id="ph59" type="phrases" imagename="ph_going_on_holiday">آن‌ها به سفر رفتند</phrase>
+    <phrase id="ph60" type="phrases" imagename="ph_going_to_farm">خانم گل‌بو یک مزرعه‌ی ذرت دارد</phrase>
+    <phrase id="ph61" type="phrases" imagename="ph_grandma_ironing">مادربزرگ لباس من را اتو کرد</phrase>
+    <phrase id="ph62" type="phrases" imagename="ph_grandma_on_bench">مادربزرگ روی نیمکت نشسته است</phrase>
+    <phrase id="ph63" type="phrases" imagename="ph_grandma_with_charcoal_iron">اُتو داغ نشده است</phrase>
+    <phrase id="ph64" type="phrases" imagename="ph_having_a_row">خورشید و دانا با هم دعوا می‌کردند</phrase>
+    <phrase id="ph65" type="phrases" imagename="ph_having_a_snooze">نقاش نرده‌ها را رنگ می‌زد</phrase>
+    <phrase id="ph66" type="phrases" imagename="ph_hen_and_eggs">مرغ چند تخم گذاشت و روی آن‌ها خوابید</phrase>
+    <phrase id="ph67" type="phrases" imagename="ph_in_the_classroom">من درس خواندن را دوست دارم</phrase>
+    <phrase id="ph68" type="phrases" imagename="ph_jug_on_table">مادر پارچ را روی میز گذاشت</phrase>
+    <phrase id="ph69" type="phrases" imagename="ph_lizard_on_chair">مارمولک یک جانور خزنده است</phrase>
+    <phrase id="ph70" type="phrases" imagename="ph_lock_and_key">قفل و کلید از آهن ساخته شده‌اند</phrase>
+    <phrase id="ph71" type="phrases" imagename="ph_lorry_with_sacks">کامیون یک خودروی بزرگ است</phrase>
+    <phrase id="ph72" type="phrases" imagename="ph_monkey_in_minibus">یک میمون در ماشین آقای پویان است</phrase>
+    <phrase id="ph73" type="phrases" imagename="ph_mosquito_on_skin">پشه یک حشره‌ی دوبال است</phrase>
+    <phrase id="ph74" type="phrases" imagename="ph_mouse_on_shelf">یک موش روی طاقچه است</phrase>
+    <phrase id="ph75" type="phrases" imagename="ph_mud_on_boots">چکمه‌ها گِلی شده‌اند</phrase>
+    <phrase id="ph76" type="phrases" imagename="ph_mum_outside_house">مادر هانا جلوی در خانه منتظر بود</phrase>
+    <phrase id="ph77" type="phrases" imagename="ph_parrot_in_tree">من یک طوطی روی درخت دیدم</phrase>
+    <phrase id="ph78" type="phrases" imagename="ph_pineapple_and_apple">آناناس میوه است</phrase>
+    <phrase id="ph79" type="phrases" imagename="ph_playing_ball_game">ما با هم بازی می‌کنیم</phrase>
+    <phrase id="ph80" type="phrases" imagename="ph_policeman_with_torch">او نگهبان ساختمان ما است</phrase>
+    <phrase id="ph81" type="phrases" imagename="ph_playing_ball_game">بچه‌ها دارند بازی می‌کنند</phrase>
+    <phrase id="ph82" type="phrases" imagename="ph_rabbit_on_wall">خرگوش جانوری گیاه‌خوار است</phrase>
+    <phrase id="ph83" type="phrases" imagename="ph_red_chillies_on_table">فلفل‌ها خیلی تند بودند</phrase>
+    <phrase id="ph84" type="phrases" imagename="ph_seated_baby_crying">کودک گرسنه‌اش بود</phrase>
+    <phrase id="ph85" type="phrases" imagename="ph_secret_for_friend">سمیرا رازی را به دوست‌اش گفت</phrase>
+    <phrase id="ph86" type="phrases" imagename="ph_snatching_a_bag">آن مرد می‌خواست کیف زن را از او بدزدد</phrase>
+    <phrase id="ph87" type="phrases" imagename="ph_stain_on_cap">کلاه پژمان کثیف شده بود</phrase>
+    <phrase id="ph88" type="phrases" imagename="ph_sweeping_the_yard">سمانه حیاط را جاور کرد</phrase>
+    <phrase id="ph89" type="phrases" imagename="ph_talking_on_phone">پدرم به عمو فرشاد تلفن کرد</phrase>
+    <phrase id="ph90" type="phrases" imagename="ph_tomato_onion_and_potato">گوجه و پیاز و سیب‌زمینی از سبزی‌ها هستند</phrase>
+    <phrase id="ph91" type="phrases" imagename="ph_toothbrush_and_toothpaste">هر شب پیش از خواب مسواک می‌زنم</phrase>
+    <phrase id="ph92" type="phrases" imagename="ph_t-shirt_and_shorts">من یک بلوز قرمز و یک شلوارک‌ آبی دارم</phrase>
+    <phrase id="ph93" type="phrases" imagename="ph_visitors_at_door">میترا و مادرش همسایه‌ی ما هستند</phrase>
+    <phrase id="ph94" type="phrases" imagename="ph_ant_on_leaf">مورچه روی برگ است</phrase>
+    <phrase id="ph95" type="phrases" imagename="ph_water_in_pot">کوزه‌ی سفالی آب را خنک نگه می‌دارد</phrase>
+    <phrase id="ph96" type="phrases" imagename="ph_wild_animals">فیل بزرگ‌ترین جانور گیاه‌خوار روی خاک است</phrase>
 </phrases>

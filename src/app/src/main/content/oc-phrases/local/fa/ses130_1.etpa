@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پشه یک حشره‌ی دوبال است و شش پا و یک نیش دارد.">
+		<timing id="0" start="0.493424" end="1.6021768707482993" text="پشه" />
+		<timing id="1" start="3.024399" end="3.976417233560091" text="یک" />
+		<timing id="2" start="6.205532" end="7.865759637188209" text="حشره‌ی" />
+		<timing id="3" start="9.166077" end="10.646349206349207" text="دوبال" />
+		<timing id="4" start="12.376235" end="13.339863945578232" text="است" />
+		<timing id="5" start="14.611156" end="15.754739229024944" text="و" />
+		<timing id="6" start="16.962176" end="17.902585034013605" text="شش" />
+		<timing id="7" start="19.156462" end="20.01560634850849" text="پا" />
+		<timing id="8" start="21.083718" end="21.948662131519274" text="و" />
+		<timing id="9" start="23.208344" end="23.99201814058957" text="یک" />
+		<timing id="10" start="25.739319" end="26.82485260770975" text="نیش" />
+		<timing id="11" start="28.548934" end="29.91310657596372" text="دارد." />
+	</timings>
+</xml>

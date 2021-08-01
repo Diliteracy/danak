@@ -23,7 +23,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,7 +75,7 @@ public class UserMenu extends DialogFragment implements IUserMenu {
         // back button
         backButton = root.findViewById(R.id.back_button);
         backButton.setOnClickListener((view) ->
-                AppController.getInstance().onBackButtonClicked(ClassName));
+                SessionController.getInstance().onBackButtonClicked(ClassName));
 
         // form title
         AppCompatTextView formTitle = root.findViewById(R.id.form_title);
@@ -134,7 +134,7 @@ public class UserMenu extends DialogFragment implements IUserMenu {
         recyclerView.setAdapter(adapter);
         adapter.submitList(users);
 
-        AppController.getInstance().onSectionStarted(ClassName);
+        SessionController.getInstance().onSectionStarted(ClassName);
 
         return root;
     }

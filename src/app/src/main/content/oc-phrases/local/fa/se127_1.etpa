@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم گل‌بو کیسه‌های سیب‌زمینی را توی کامیون گذاشت و برای فروش به شهر فرستاد">
+		<timing id="0" start="0.278639" end="1.2887074829931973" text="خانم" />
+		<timing id="1" start="1.304869" end="2.618049886621315" text="گل‌بو" />
+		<timing id="2" start="2.628956" end="3.8312925170068026" text="کیسه‌های" />
+		<timing id="3" start="3.843037" end="4.911020408163266" text="سیب‌زمینی" />
+		<timing id="4" start="4.935337" end="5.677278911564626" text="را" />
+		<timing id="5" start="5.845623" end="6.5712471655328795" text="توی" />
+		<timing id="6" start="6.579676" end="7.662585034013605" text="کامیون" />
+		<timing id="7" start="7.691609" end="8.690068027210884" text="گذاشت" />
+		<timing id="8" start="8.695445" end="9.096417233560091" text="و" />
+		<timing id="9" start="9.121121" end="10.031020408163265" text="برای" />
+		<timing id="10" start="10.047168" end="10.820498866213152" text="فروش" />
+		<timing id="11" start="10.930793" end="11.099138321995465" text="به" />
+		<timing id="12" start="11.105834" end="11.981496598639456" text="شهر" />
+		<timing id="13" start="12.126621" end="13.931972789115646" text="فرستاد" />
+	</timings>
+</xml>

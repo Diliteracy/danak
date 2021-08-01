@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خورشید و دانا با هم دعوا می‌کردند">
+		<timing id="0" start="0.040409" end="1.2654875283446712" text="خورشید" />
+		<timing id="1" start="1.274167" end="2.281360544217687" text="و" />
+		<timing id="2" start="2.36263" end="3.7848526077097504" text="دانا" />
+		<timing id="3" start="3.812457" end="4.08671201814059" text="با" />
+		<timing id="4" start="4.087317" end="5.108390022675737" text="هم" />
+		<timing id="5" start="5.128398" end="6.368072562358277" text="دعوا" />
+		<timing id="6" start="6.396264" end="8.02249433106576" text="می‌کردند" />
+	</timings>
+</xml>

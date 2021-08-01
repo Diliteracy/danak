@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="من ویژه هستم.">
-		<timing id="0" start="0" end="0.37804988662131517" text="من"/>
-		<timing id="1" start="0.446258" end="0.8707482993197279" text="ویژه"/>
-		<timing id="2" start="0.9222675736961451" end="1.6812698412698412" text="هستم"/>
+	<timings text="من یگانه هستم">
+		<timing id="0" start="0.046439" end="0.546439" text="New"/>
+		<timing id="1" start="0.555779" end="1.4280272108843537" text="New"/>
+		<timing id="2" start="1.461985" end="2.838639455782313" text="New"/>
 	</timings>
 </xml>

@@ -44,7 +44,12 @@ class WordChecker : Executable {
             val letM4aFile = File(literacyGenFolder!!.path, "$letWord.m4a")
             if (!letM4aFile.exists()) result.add("There was no let m4a for $word")
             val letETPAFile = File(literacyGenFolder!!.path, "$letWord.etpa")
-            if (!letETPAFile.exists()) result.add("There was no etpa for $word")
+            if (!letETPAFile.exists()) result.add("There was no let etpa for $word")
+            val sylWord = word.replace("fc_n_", "fc_syl_n_")
+            val sylM4aFile = File(literacyGenFolder!!.path, "$sylWord.m4a")
+            if (!sylM4aFile.exists()) result.add("There was no syl m4a for $word")
+            val sylETPAFile = File(literacyGenFolder!!.path, "$sylWord.etpa")
+            if (!sylETPAFile.exists()) result.add("There was no syl etpa for $word")
         } else {
             val m4aFile = File(literacyGenFolder!!.path, "$word.m4a")
             if (!m4aFile.exists()) result.add("There was no m4a for $word")

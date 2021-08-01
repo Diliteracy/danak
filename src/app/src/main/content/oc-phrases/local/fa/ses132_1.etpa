@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="آقای دیبا چکمه‌های گِلی‌اش را از پاهای‌اش درآورد.">
+		<timing id="0" start="0.406349" end="1.9330769858309809" text="آقای" />
+		<timing id="1" start="3.059229" end="4.702040816326531" text="دیبا" />
+		<timing id="2" start="6.118458" end="8.005100341103294" text="چکمه‌های" />
+		<timing id="3" start="9.322811" end="10.971428571428572" text="گِلی‌اش" />
+		<timing id="4" start="12.654875" end="13.798458049886621" text="را" />
+		<timing id="5" start="15.30195" end="16.15528880042524" text="از" />
+		<timing id="6" start="17.362721" end="19.208707482993198" text="پاهای‌اش" />
+		<timing id="7" start="21.211428" end="23.295443461194594" text="درآورد." />
+	</timings>
+</xml>

@@ -16,7 +16,7 @@ import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
@@ -380,7 +380,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             if (finger(0, 1, Arrays.asList(backButton), pt) != null) {
                 playAudio(null);
                 goBack();
-                AppController.getInstance().onBackButtonClicked(this,
+                SessionController.getInstance().onBackButtonClicked(this,
                         OBMainViewController.MainViewController().topController());
                 return true;
 

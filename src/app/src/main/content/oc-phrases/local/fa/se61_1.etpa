@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="تمساح یک خزنده‌ی بزرگ است. تمساح می‌تواند در خشکی و در آب زندگی کند.">
+		<timing id="0" start="0.452789" end="1.5731519274376418" text="تمساح" />
+		<timing id="1" start="1.933061" end="2.3103854875283445" text="یک" />
+		<timing id="2" start="2.380045351473923" end="3.5816780045351475" text="خزنده‌ی" />
+		<timing id="3" start="3.697777" end="4.614965986394558" text="بزرگ" />
+		<timing id="4" start="4.658529" end="5.375419501133787" text="است." />
+		<timing id="5" start="6.588662" end="7.75546485260771" text="تمساح" />
+		<timing id="6" start="7.993469" end="9.351836734693878" text="می‌تواند" />
+		<timing id="7" start="9.491156" end="9.85687074829932" text="در" />
+		<timing id="8" start="9.885895" end="10.919183673469387" text="خشکی" />
+		<timing id="9" start="10.994648" end="11.215238095238096" text="و" />
+		<timing id="10" start="11.226848" end="11.58095238095238" text="در" />
+		<timing id="11" start="11.607282" end="12.283356009070294" text="آب" />
+		<timing id="12" start="12.387845" end="13.25859410430839" text="زندگی" />
+		<timing id="13" start="13.299229" end="14.065487528344672" text="کند." />
+	</timings>
+</xml>

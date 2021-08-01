@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="من صدای ویزویز شنیدم. یک مگس در پارچ افتاده بود">
+		<timing id="0" start="0" end="0.9404081632653061" text="من" />
+		<timing id="1" start="0.940912" end="1.8634013605442177" text="صدای" />
+		<timing id="2" start="1.8692063492063493" end="3.1346938775510202" text="ویزویز" />
+		<timing id="3" start="3.145887" end="4.789115646258503" text="شنیدم." />
+		<timing id="4" start="5.644185" end="6.144185" text="یک" />
+		<timing id="5" start="6.15728" end="7.116916099773243" text="مگس" />
+		<timing id="6" start="7.256235" end="7.627755102040816" text="در" />
+		<timing id="7" start="7.634611" end="8.562358276643991" text="پارچ" />
+		<timing id="8" start="8.724897" end="9.601451247165533" text="افتاده" />
+		<timing id="9" start="9.628244" end="10.454784580498867" text="بود" />
+	</timings>
+</xml>

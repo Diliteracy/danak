@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پاهای اردک مانند پارو است. او در آب و خشکی زندگی می‌کند.">
+		<timing id="0" start="0.290249" end="1.2887074829931973" text="پاهای" />
+		<timing id="1" start="1.3198" end="2.258140589569161" text="اردک" />
+		<timing id="2" start="2.49034" end="3.7151927437641725" text="مانند" />
+		<timing id="3" start="3.784852" end="4.800725623582767" text="پارو" />
+		<timing id="4" start="4.940045" end="5.630839002267574" text="است." />
+		<timing id="5" start="6.855691" end="7.070476190476191" text="او" />
+		<timing id="6" start="7.099501" end="7.418775510204082" text="در" />
+		<timing id="7" start="7.461962" end="7.848344671201814" text="آب" />
+		<timing id="8" start="7.947029" end="8.2140589569161" text="و" />
+		<timing id="9" start="8.237278" end="8.986122448979591" text="خشکی" />
+		<timing id="10" start="9.270566" end="10.083265306122449" text="زندگی" />
+		<timing id="11" start="10.10068" end="11.139773242630385" text="می‌کند." />
+	</timings>
+</xml>

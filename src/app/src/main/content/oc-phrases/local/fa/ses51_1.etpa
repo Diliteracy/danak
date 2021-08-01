@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="بچه‌ها به مدرسه می‌روند. آن‌ها برای رفتن به مدرسه از میان جنگل می‌گذرند">
+		<timing id="0" start="0" end="2.049160997732426" text="بچه‌ها" />
+		<timing id="1" start="2.821224" end="4.243446712018141" text="به" />
+		<timing id="2" start="5.474104" end="7.517460317460317" text="مدرسه" />
+		<timing id="3" start="9.009342" end="11.250068027210885" text="می‌روند." />
+		<timing id="4" start="16.399092" end="18.099954648526076" text="آن‌ها" />
+		<timing id="5" start="19.237732" end="21.478458049886623" text="برای" />
+		<timing id="6" start="22.343401" end="24.33451247165533" text="رفتن" />
+		<timing id="7" start="25.443265" end="26.82485260770975" text="به" />
+		<timing id="8" start="27.76526" end="29.750566893424036" text="مدرسه" />
+		<timing id="9" start="30.870929" end="32.19446712018141" text="از" />
+		<timing id="10" start="35.201451" end="37.5524716553288" text="میان" />
+		<timing id="11" start="38.26068" end="40.30403628117914" text="جنگل" />
+		<timing id="12" start="42.051337" end="44.23981859410431" text="می‌گذرند" />
+	</timings>
+</xml>

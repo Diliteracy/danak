@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کودک گرسنه‌اش بود">
+		<timing id="0" start="0.19622" end="1.2132426303854875" text="کودک" />
+		<timing id="1" start="1.288707" end="2.6877097505668934" text="گرسنه‌اش" />
+		<timing id="2" start="2.7631746031746034" end="3.622312925170068" text="بود" />
+	</timings>
+</xml>

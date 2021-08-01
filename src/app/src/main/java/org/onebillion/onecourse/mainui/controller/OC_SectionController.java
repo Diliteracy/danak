@@ -259,7 +259,7 @@ public class OC_SectionController extends OBSectionController {
             playAudioQueuedScene("finale", "DEMO", true);
             //displayAward();
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -523,7 +523,7 @@ public class OC_SectionController extends OBSectionController {
     @Override
     public void exitEvent() {
         super.exitEvent();
-        AppController.getInstance().onSectionExited(this);
+        SessionController.getInstance().onSectionExited(this);
     }
 
     @Override

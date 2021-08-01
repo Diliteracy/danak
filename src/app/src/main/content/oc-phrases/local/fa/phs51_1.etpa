@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="دوتا از چنگال‌ها گم شده‌اند">
+		<timing id="0" start="0" end="1.6950566893424037" text="دوتا" />
+		<timing id="1" start="2.629659" end="3.767437641723356" text="از" />
+		<timing id="2" start="4.498866" end="6.995011337868481" text="چنگال‌ها" />
+		<timing id="3" start="7.36653" end="9.247346938775511" text="گم" />
+		<timing id="4" start="10.292244" end="12.120816326530612" text="شده‌اند" />
+	</timings>
+</xml>

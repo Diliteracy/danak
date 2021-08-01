@@ -12,7 +12,7 @@ import org.onebillion.onecourse.core.model.OBFont;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.word.OBPhoneme;
 import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 
@@ -191,7 +191,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
             waitForSecs(0.3f);
             playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {
