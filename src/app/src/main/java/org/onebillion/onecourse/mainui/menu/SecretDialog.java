@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.text.InputType;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -71,6 +72,7 @@ public class SecretDialog {
     private void showPasswordCheckDialog() {
         final AlertDialog.Builder alert = new AlertDialog.Builder(MainActivity.mainActivity);
         final EditText input = new EditText(MainActivity.mainActivity);
+        input.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         alert.setView(input);
         alert.setTitle("کلمه عبور نیاز است");
