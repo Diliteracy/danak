@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="عقربه‌‌ی کوچک‌ ساعت عدد ده را نشان می‌دهد.">
+		<timing id="0" start="0.243809" end="1.1377777777777778" text="عقربه‌‌ی" />
+		<timing id="1" start="1.195827" end="1.956281179138322" text="کوچک‌" />
+		<timing id="2" start="1.996916" end="2.9257142857142857" text="ساعت" />
+		<timing id="3" start="3.459773" end="4.092517006802721" text="عدد" />
+		<timing id="4" start="4.162175" end="4.440816326530612" text="ده" />
+		<timing id="5" start="4.475646" end="4.975646" text="را" />
+		<timing id="6" start="5.12" end="5.868843537414966" text="نشان" />
+		<timing id="7" start="5.915283446712018" end="6.8382766439909295" text="می‌دهد." />
+	</timings>
+</xml>

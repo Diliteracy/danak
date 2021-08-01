@@ -9,7 +9,7 @@ import org.onebillion.onecourse.core.media.OBAudioManager;
 import org.onebillion.onecourse.core.model.OBFont;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
@@ -315,7 +315,7 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
             Map<String, List> eventd = (Map<String, List>) audioScenes.get(String.format("finale%d",standalone?1:2));
             playAudioQueued(eventd.get(String.format("DEMO%s",isPlus?"":"2")),true);
 
-            AppController.getInstance().unitCompleted(this);
+            SessionController.getInstance().unitCompleted(this);
         }
         catch(Exception exception)
         {

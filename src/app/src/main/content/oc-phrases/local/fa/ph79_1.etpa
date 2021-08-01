@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ما با هم بازی می‌کنیم">
+		<timing id="0" start="0.052244" end="0.626938775510204" text="ما" />
+		<timing id="1" start="0.673378" end="0.9926530612244898" text="با" />
+		<timing id="2" start="1.0565079365079366" end="1.7763265306122449" text="هم" />
+		<timing id="3" start="1.892426" end="3.0882539682539685" text="بازی" />
+		<timing id="4" start="3.152108" end="4.556916099773242" text="می‌کنیم" />
+	</timings>
+</xml>

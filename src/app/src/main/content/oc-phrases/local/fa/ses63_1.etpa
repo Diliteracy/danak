@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="گلدان‌ من هر هفته به یک لیوان آب نیاز دارد">
+		<timing id="0" start="0" end="2.3103854875283445" text="گلدان‌" />
+		<timing id="1" start="3.587482" end="5.16063492063492" text="من" />
+		<timing id="2" start="5.932698" end="7.389750566893424" text="هر" />
+		<timing id="3" start="8.277913" end="10.32126984126984" text="هفته" />
+		<timing id="4" start="11.162993" end="12.30077097505669" text="به" />
+		<timing id="5" start="13.618503" end="14.94204081632653" text="یک" />
+		<timing id="6" start="16.091428" end="18.18702947845805" text="لیوان" />
+		<timing id="7" start="19.452517" end="21.112743764172336" text="آب" />
+		<timing id="8" start="21.693242" end="23.510204081632654" text="نیاز" />
+		<timing id="9" start="24.183582" end="25.97732426303855" text="دارد" />
+	</timings>
+</xml>

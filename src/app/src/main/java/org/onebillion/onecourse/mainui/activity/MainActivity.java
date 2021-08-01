@@ -3,7 +3,6 @@ package org.onebillion.onecourse.mainui.activity;
 import android.Manifest;
 import android.app.ActivityManager;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -140,16 +139,6 @@ public class MainActivity extends AppCompatActivity {
         getBaseContext().getResources().updateConfiguration(config, getBaseContext().getResources().getDisplayMetrics());
     }
 
-    //    joker: set to Left-To-Right
-    private void setToLTRAndRestart() {
-        Configuration config = getBaseContext().getResources().getConfiguration();
-        if (config.getLayoutDirection() == LayoutDirection.RTL) {
-            setActivityLanguage();
-            restartApplication();
-//            recreate();
-        }
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -265,7 +254,12 @@ public class MainActivity extends AppCompatActivity {
                         UnitManager manager = new UnitManager(database, assetPath);
                         manager.loadOrUpdateUnits();
                     }
-                    OBUtils.runOnMainThread(this::setToLTRAndRestart);
+                    OBUtils.runOnMainThread(() -> {
+                        Configuration config = getBaseContext().getResources().getConfiguration();
+                        if (config.getLayoutDirection() == LayoutDirection.RTL) {
+                            setActivityLanguage();
+                        }
+                    });
                     loadMainViewController();
                 };
 
@@ -362,7 +356,12 @@ public class MainActivity extends AppCompatActivity {
         OBSystemsManager.sharedManager.onResume();
         super.onResume();
         // set locale to english after resume
-        setActivityLanguage();
+        OBUtils.runOnMainThread(() -> {
+            Configuration config = getBaseContext().getResources().getConfiguration();
+            if (config.getLayoutDirection() == LayoutDirection.RTL) {
+                setActivityLanguage();
+            }
+        });
 
         if (mainViewController != null)
             mainViewController.onResume();
@@ -454,15 +453,6 @@ public class MainActivity extends AppCompatActivity {
 
     public static boolean isSDKCompatible() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && targetSdkVersion >= Build.VERSION_CODES.M;
-    }
-
-    public void restartApplication() {
-        OBUtils.runOnMainThread(() -> {
-            Intent i = getBaseContext().getPackageManager().getLaunchIntentForPackage(getBaseContext().getPackageName());
-            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            finish();
-            startActivity(i);
-        });
     }
 }
 

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خانم گل‌بو در مزرعه‌اش جانورانی مانند سگ و بز دارد.">
+		<timing id="0" start="0.406349" end="1.9853061224489796" text="خانم" />
+		<timing id="1" start="3.767437" end="5.183854875283447" text="گل‌بو" />
+		<timing id="2" start="6.513197" end="7.743865933773049" text="در" />
+		<timing id="3" start="9.357641" end="11.012063492063492" text="مزرعه‌اش" />
+		<timing id="4" start="12.933514" end="15.214875283446712" text="جانورانی" />
+		<timing id="5" start="16.579047" end="18.355374149659863" text="مانند" />
+		<timing id="6" start="19.568616" end="20.799274376417234" text="سگ" />
+		<timing id="7" start="21.751292868069967" end="22.77877551020408" text="و" />
+		<timing id="8" start="23.823673" end="24.961451247165535" text="بز" />
+		<timing id="9" start="25.936689" end="27.26604429653979" text="دارد." />
+	</timings>
+</xml>

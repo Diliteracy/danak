@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="خرگوش جانوری گیاه‌خوار است و گوش‌های بلند دارد.">
+		<timing id="0" start="0.423764" end="1.9156462585034013" text="خرگوش" />
+		<timing id="1" start="3.436553" end="5.178049886621316" text="جانوری" />
+		<timing id="2" start="6.147482" end="8.144399092970522" text="گیاه‌خوار" />
+		<timing id="3" start="9.595646" end="10.472205251261643" text="است" />
+		<timing id="4" start="11.743492" end="12.724542431952901" text="و" />
+		<timing id="5" start="13.653333" end="15.505124716553288" text="گوش‌های" />
+		<timing id="6" start="16.753197" end="18.04191669805227" text="بلند" />
+		<timing id="7" start="18.773333" end="20.06204081632653" text="دارد." />
+	</timings>
+</xml>

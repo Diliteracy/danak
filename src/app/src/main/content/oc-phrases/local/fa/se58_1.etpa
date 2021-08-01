@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدرم با نارگیل شیرینی پخت و مادرم سوپ لوبیا درست کرد.">
+		<timing id="0" start="0.104489" end="0.8649433106575963" text="پدرم" />
+		<timing id="1" start="1.352562" end="1.8169614512471655" text="با" />
+		<timing id="2" start="1.854511" end="3.0998639455782313" text="نارگیل" />
+		<timing id="3" start="3.361088" end="4.435011337868481" text="شیرینی" />
+		<timing id="4" start="4.661405" end="5.491519274376417" text="پخت" />
+		<timing id="5" start="6.048798" end="6.315827664399093" text="و" />
+		<timing id="6" start="6.344603" end="7.302675736961452" text="مادرم" />
+		<timing id="7" start="7.569705" end="8.562358276643991" text="سوپ" />
+		<timing id="8" start="8.748117" end="9.758185941043084" text="لوبیا" />
+		<timing id="9" start="10.0078" end="10.936598639455783" text="درست" />
+		<timing id="10" start="11.046893" end="11.749297052154194" text="کرد." />
+	</timings>
+</xml>

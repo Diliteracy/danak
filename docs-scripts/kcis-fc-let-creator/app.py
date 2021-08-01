@@ -12,6 +12,9 @@ import errno
 silence_lenght = 1000
 
 def create_audio_file(phonemes, target_filename, target_phonemes):
+    for (i, t) in enumerate(target_phonemes):
+        if target_phonemes[i].isupper():
+            target_phonemes[i] = target_phonemes[i] + "_"
     infiles = [phonemes[f] for f in target_phonemes]
 
     durations = []

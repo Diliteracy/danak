@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="کیفِ خانم همسایه را دزدیدند. او به پلیس شکایت کرد.">
+		<timing id="0" start="0.563083" end="1.6486256443901917" text="کیفِ" />
+		<timing id="1" start="2.763174" end="4.121554939450372" text="خانم" />
+		<timing id="2" start="5.549569" end="7.4826303854875285" text="همسایه" />
+		<timing id="3" start="8.916462" end="10.060045351473923" text="را" />
+		<timing id="4" start="10.704399" end="12.561995464852608" text="دزدیدند." />
+		<timing id="5" start="15.10458" end="16.08562358276644" text="او" />
+		<timing id="6" start="16.875102" end="17.57750566893424" text="به" />
+		<timing id="7" start="18.773333" end="20.021417217478582" text="پلیس" />
+		<timing id="8" start="21.054693" end="22.598820861678004" text="شکایت" />
+		<timing id="9" start="24.282267" end="25.48390022675737" text="کرد." />
+	</timings>
+</xml>

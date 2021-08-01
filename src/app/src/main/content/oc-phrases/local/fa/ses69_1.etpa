@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدرِ من می‌خواهد خانه را رنگ کند">
+		<timing id="0" start="0" end="2.0027210884353743" text="پدرِ" />
+		<timing id="1" start="2.896689" end="4.85297052154195" text="من" />
+		<timing id="2" start="5.979138" end="8.36498866213152" text="می‌خواهد" />
+		<timing id="3" start="9.967165" end="11.929251700680272" text="خانه" />
+		<timing id="4" start="12.887074" end="14.698231292517006" text="را" />
+		<timing id="5" start="15.452879" end="17.327891156462584" text="رنگ" />
+		<timing id="6" start="18.564353" end="19.91111111111111" text="کند" />
+	</timings>
+</xml>

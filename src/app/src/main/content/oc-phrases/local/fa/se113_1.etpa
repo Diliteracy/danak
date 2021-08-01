@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مادربزرگ روی نیمکت نشسته است و به آوای پرندگان گوش می‌دهد.">
+		<timing id="0" start="0.284444" end="1.9272562358276644" text="مادربزرگ" />
+		<timing id="1" start="2.07238" end="2.7457596371882085" text="روی" />
+		<timing id="2" start="2.773206" end="3.7732426303854876" text="نیمکت" />
+		<timing id="3" start="4.011247" end="5.201269841269841" text="نشسته" />
+		<timing id="4" start="5.340589" end="5.955918367346939" text="است" />
+		<timing id="5" start="6.402902" end="6.693151927437642" text="و" />
+		<timing id="6" start="6.716371" end="6.884716553287982" text="به" />
+		<timing id="7" start="6.936961" end="8.13859410430839" text="آوای" />
+		<timing id="8" start="8.382403" end="9.584036281179138" text="پرندگان" />
+		<timing id="9" start="9.74077" end="10.50702947845805" text="گوش" />
+		<timing id="10" start="10.657959" end="11.697052154195012" text="می‌دهد." />
+	</timings>
+</xml>

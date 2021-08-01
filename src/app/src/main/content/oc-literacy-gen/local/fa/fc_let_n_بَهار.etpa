@@ -4,7 +4,7 @@
     <timing id="0" start="0" end="2.1408958333333334" text="ب"/>
     <timing id="1" start="3.1408958333333334" end="4.249791666666667" text="اَ"/>
     <timing id="2" start="5.249791666666667" end="6.3426875" text="ه"/>
-    <timing id="3" start="7.3426875" end="8.451583333333334" text="آ"/>
-    <timing id="4" start="9.451583333333334" end="10.532479166666667" text="ر"/>
+    <timing id="3" start="7.3426875" end="8.7079375" text="آ"/>
+    <timing id="4" start="9.7079375" end="10.788833333333333" text="ر"/>
   </timings>
 </xml>

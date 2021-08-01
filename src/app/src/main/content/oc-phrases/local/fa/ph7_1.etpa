@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="قایق‌ران پارو می‌زند">
+		<timing id="0" start="0.023219" end="1.4918820861678004" text="قایق‌ران" />
+		<timing id="1" start="1.501757" end="2.281360544217687" text="پارو" />
+		<timing id="2" start="2.302981" end="3.378503401360544" text="می‌زند" />
+	</timings>
+</xml>

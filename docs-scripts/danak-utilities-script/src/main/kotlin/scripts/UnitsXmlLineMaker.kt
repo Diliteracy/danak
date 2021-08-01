@@ -2,6 +2,8 @@ import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
 import scripts.XmlLineMaker
+import utils.ConsoleColors
+import utils.colorPrint
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class UnitsXmlLineMaker : Executable {
@@ -18,6 +20,7 @@ class UnitsXmlLineMaker : Executable {
             FileNameExtensionFilter("TEXT FILES", "txt"))
 
         val maker = XmlLineMaker(FileRW(pathToCSV!!).readFileAsLines())
+        colorPrint("Please enter line numbers in this order: firstNumber secondNumber",ConsoleColors.GREEN_BOLD)
         while (true) {
             val (beginIndex, endIndex) = readInts()
             val textLines = FileRW(pathToText!!).readFileAsLines()
@@ -26,7 +29,4 @@ class UnitsXmlLineMaker : Executable {
 
         }
     }
-
-
-
 }

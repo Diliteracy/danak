@@ -1,15 +1,5 @@
 package org.onebillion.onecourse.unit.oc_segblend;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
@@ -20,8 +10,21 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.media.OBAudioManager;
+import org.onebillion.onecourse.core.model.OBFont;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.onecourse.core.word.OBSyllable;
+import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBImage;
+import org.onebillion.onecourse.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -244,7 +247,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
         currReadingWord = (OBWord) wordDict.get(wordid);
         currWord = currReadingWord.text;
         if(syllableMode)
-            components = (List)currReadingWord.syllables();
+            components = (List)currReadingWord.syllablesPersian();
         else
             components = currReadingWord.phonemesPersian();
 
@@ -447,7 +450,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
         playSfxAudio("wordon",true);
         waitForSecs(0.4f);
         highlightAndSpeakWord();
-        waitForSecs(0.7f);
+        waitForSecs(1f);
         //Shaheen: we need to hide main label and show each letter instead
         mainLabel.hide();
         for(OBLabel item: tempLabels){
@@ -473,7 +476,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
         joinComponents(wordLabels,leftOffsets,mainLabel);
         waitForSecs(0.6f);
         highlightAndSpeakWord();
-        waitForSecs(0.8f);
+        waitForSecs(1f);
     }
 
 

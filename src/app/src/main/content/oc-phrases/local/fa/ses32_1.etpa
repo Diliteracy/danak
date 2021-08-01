@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="ما هویج و قارچ را روی این تخته خُرد می‌کنیم">
+		<timing id="0" start="0" end="2.10140589569161" text="ما" />
+		<timing id="1" start="3.262403" end="5.4741043083900225" text="هویج" />
+		<timing id="2" start="6.234557" end="7.9760544217687075" text="و" />
+		<timing id="3" start="9.276371" end="10.895963718820862" text="قارچ" />
+		<timing id="4" start="12.35882" end="14.036462585034014" text="را" />
+		<timing id="5" start="14.95365" end="16.985396825396826" text="روی" />
+		<timing id="6" start="18.308934" end="20.276825396825398" text="این" />
+		<timing id="7" start="21.408798" end="23.858503401360544" text="تخته" />
+		<timing id="8" start="24.578321" end="26.5578231292517" text="خُرد" />
+		<timing id="9" start="27.852335" end="29.855056689342405" text="می‌کنیم" />
+	</timings>
+</xml>

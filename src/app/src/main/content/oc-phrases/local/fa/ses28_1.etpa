@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="شتر خار می‌خورد و در بیابان زندگی می‌کند">
+		<timing id="0" start="0" end="2.0317460317460316" text="شتر" />
+		<timing id="1" start="3.506213" end="5.305759637188209" text="خار" />
+		<timing id="2" start="6.339047" end="8.481088435374149" text="می‌خورد" />
+		<timing id="3" start="9.943945" end="11.511292517006803" text="و" />
+		<timing id="4" start="12.32399" end="14.158367346938775" text="در" />
+		<timing id="5" start="15.075555" end="17.327891156462584" text="بیابان" />
+		<timing id="6" start="18.738503" end="20.805079365079365" text="زندگی" />
+		<timing id="7" start="22.697505" end="24.502857142857142" text="می‌کند" />
+	</timings>
+</xml>

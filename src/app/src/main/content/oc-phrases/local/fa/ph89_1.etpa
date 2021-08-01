@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="پدرم به عمو فرشاد تلفن کرد">
+		<timing id="0" start="0.370414" end="1.3873922902494331" text="پدرم" />
+		<timing id="1" start="1.410418" end="2.2175056689342405" text="به" />
+		<timing id="2" start="2.228923" end="2.9315192743764173" text="عمو" />
+		<timing id="3" start="2.931676" end="4.167981859410431" text="فرشاد" />
+		<timing id="4" start="4.149076" end="5.3231746031746034" text="تلفن" />
+		<timing id="5" start="5.236102" end="6.397097505668934" text="کرد" />
+	</timings>
+</xml>

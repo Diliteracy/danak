@@ -23,7 +23,7 @@ import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.mainui.controller.AppController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.opengl.OBRenderer;
@@ -597,7 +597,7 @@ public class OC_Doodle extends OC_SectionController {
         if (!_aborting)
             OBUtils.runOnOtherThread(this::exitEvent);
 
-        AppController.getInstance().onBackToPlayZoneMenu(thumbnail);
+        SessionController.getInstance().onBackToPlayZoneMenu(thumbnail);
     }
 
     public void touchDownAtPoint(PointF pt, View v) {

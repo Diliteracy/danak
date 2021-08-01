@@ -2,6 +2,7 @@ package command
 
 import scripts.Executable
 import scripts.PushAppAssets
+import scripts.VideoThumbnailHelper
 
 class AssetCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
@@ -15,6 +16,7 @@ class AssetCommandFactory : GenericCommandFactory() {
                 execute(pushAppAssets.setupDatabase())
             }
             addCommand(4) { execute(pushAppAssets.pushDirectory()) }
+            addCommand(5) { execute(VideoThumbnailHelper()) }
         }
     }
 

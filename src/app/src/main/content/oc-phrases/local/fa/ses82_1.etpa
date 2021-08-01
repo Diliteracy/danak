@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xml>
+	<creator program="KCIS-SavadD" />
+	<timings text="مرغ و لاک‌پشت و اردک برای آب‌تنی به دریاچه رفتند.">
+		<timing id="0" start="0.592108" end="1.7705318105476018" text="مرغ" />
+		<timing id="1" start="3.030204" end="3.8893478451071286" text="و" />
+		<timing id="2" start="5.468299" end="7.4071655328798185" text="لاک‌پشت" />
+		<timing id="3" start="8.974512" end="9.804630852990195" text="و" />
+		<timing id="4" start="11.174603" end="12.486542899455566" text="اردک" />
+		<timing id="5" start="14.274467" end="15.928906354281198" text="برای" />
+		<timing id="6" start="17.159546" end="18.930087247919005" text="آب‌تنی" />
+		<timing id="7" start="20.056235" end="21.002455737557707" text="به" />
+		<timing id="8" start="21.931247" end="23.817889456749555" text="دریاچه" />
+		<timing id="9" start="25.24009" end="26.86550455490803" text="رفتند." />
+	</timings>
+</xml>
