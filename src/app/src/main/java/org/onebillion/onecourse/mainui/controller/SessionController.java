@@ -47,6 +47,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -665,18 +666,17 @@ public class SessionController {
     private void onListMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        for (Map.Entry<Long, ListStatusEntity> entry : studyLists.entrySet()) {
-            long listId = entry.getKey();
-            // TODO list name is hard coded
-            String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
-            if (listName.equals("danak1.xml")) {
-                listName = "داناک ۱";
-            } else if (listName.equals("danak2.xml")) {
-                listName = "داناک ۲";
-            }
-            // end
+        int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
+        for (int i = maxOrder ; i > 0 ; i--) {
+            int order = i;
+            long listId = doOnIOThread(() -> database.listDAO().getListIdByOrder(order));
+            if (listId == 0)
+                continue;
+            ListStatusEntity status = studyLists.get(listId);
+            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameById(listId));
+
             listMenu.createGroup(listId, listName);
-            switch (entry.getValue()) {
+            switch (Objects.requireNonNull(status)) {
                 case NOT_YET_STARTED:
                     listMenu.createButton(listId, IListMenu.Command.START);
                     break;
