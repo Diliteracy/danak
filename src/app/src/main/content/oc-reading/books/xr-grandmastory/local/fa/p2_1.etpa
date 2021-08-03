@@ -1,21 +1,22 @@
-<?xml version='1.0' encoding='utf8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
-	<timings text="مادربزرگ گفت: «روزی روزگاری دختری بود به‌نام نغمه که در کلبه‌ای کنار جنگل زندگی می‌کرد.">
-		<timing id="0" start="0" end="0.8830839002267574" text="مادربزرگ" />
-		<timing id="1" start="0.906303" end="1.4063029999999999" text="گفت" />
-		<timing id="2" start="2.026666" end="2.5346031746031747" text="روزی" />
-		<timing id="3" start="2.565804" end="3.3044897959183674" text="روزگاری" />
-		<timing id="4" start="3.387936" end="4.046802721088436" text="دختری" />
-		<timing id="5" start="4.0547845804988665" end="4.392925170068027" text="بود" />
-		<timing id="6" start="4.410340136054422" end="4.955283446712018" text="به‌نام" />
-		<timing id="7" start="4.963265306122449" end="5.552471655328798" text="نغمه" />
-		<timing id="8" start="5.828208" end="5.96172335600907" text="که" />
-		<timing id="9" start="5.982766" end="6.226575963718821" text="در" />
-		<timing id="10" start="6.265034" end="7.0095238095238095" text="کلبه‌ای" />
-		<timing id="11" start="7.033469" end="7.533469" text="کنار" />
-		<timing id="12" start="7.550839" end="8.24453514739229" text="جنگل" />
-		<timing id="13" start="8.31492" end="9.034013605442176" text="زندگی" />
-		<timing id="14" start="9.047074829931972" end="9.74875283446712" text="می‌کرد" />
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ گفت: «روزی روزگاری دختری بود  به نام  نغمه که در کلبه‌ای کنار جنگل زندگی می‌کرد.">
+		<timing id="0" start="0" end="0.8830839002267574" text="مادربزرگ"/>
+		<timing id="1" start="0.906303" end="1.4063029999999999" text="گفت"/>
+		<timing id="2" start="2.026666" end="2.5346031746031747" text="روزی"/>
+		<timing id="3" start="2.565804" end="3.3044897959183674" text="روزگاری"/>
+		<timing id="4" start="3.387936" end="4.046802721088436" text="دختری"/>
+		<timing id="5" start="4.0547845804988665" end="4.392925170068027" text="بود"/>
+		<timing id="6" start="4.400743" end="4.568526077097506" text="New"/>
+		<timing id="7" start="4.581622" end="5.0213151927437645" text="New"/>
+		<timing id="8" start="5.041045" end="5.541045" text="New"/>
+		<timing id="9" start="5.719575" end="5.96172335600907" text="New"/>
+		<timing id="10" start="5.972629" end="6.280997732426304" text="New"/>
+		<timing id="11" start="6.302947" end="6.802947" text="New"/>
+		<timing id="12" start="6.8267" end="7.3267" text="New"/>
+		<timing id="13" start="7.347507" end="7.999274376417233" text="New"/>
+		<timing id="14" start="8.002068" end="8.840997732426304" text="New"/>
+		<timing id="15" start="8.846595" end="9.7059410430839" text="New"/>
 	</timings>
 </xml>
