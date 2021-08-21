@@ -106,7 +106,7 @@ public class OC_Th7 extends OC_TalkingHead
             OBPhoneme word = (OBPhoneme) set.get(i - 1);
             OBLabel label = action_setupLabel(word.text);
             labels.add(label);
-            OBControl marker = objectDict.get(String.format("pos_%d_%d", wordsPerSet, i));
+            OBControl marker = objectDict.get(String.format("pos_%s_%s", wordsPerSet, i));
             label.setPosition(new PointF(midWayX, marker.position().y));
         }
     }

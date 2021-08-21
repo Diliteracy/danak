@@ -153,7 +153,7 @@ public class OBVideoRecorder
         {
             long currentTime = System.currentTimeMillis();
             int val = getAverangePower();
-            // Log.d(this.getClass().getName(), String.format("Power: %d",val));
+            // Log.d(this.getClass().getName(), String.format("Power: %s",val));
             if(val > voiceThreshold)
             {
                 recordCount++;

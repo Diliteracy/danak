@@ -83,7 +83,7 @@ public class OC_PlayZoneTrace1 extends OC_PlayZoneTrace
             String l = "_" + (character);
             for(int ii = 0;ii < 8;ii++)
             {
-                OBGroup g = letterGroup(l,String.format("letterrect%d",ii));
+                OBGroup g = letterGroup(l,String.format("letterrect%s",ii));
                 groupList.add(g);
                 attachControl(g);
                 hideControls("xbox.*");

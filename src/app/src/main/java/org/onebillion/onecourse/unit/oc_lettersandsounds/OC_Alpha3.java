@@ -78,8 +78,8 @@ public class OC_Alpha3 extends OC_Alpha
         }
         else
         {
-            audio = currentAudio(String.format("PROMPT%d", phase + 1));
-            replayAudio = currentAudio(String.format("REPEAT%d", phase + 1));
+            audio = currentAudio(String.format("PROMPT%s", phase + 1));
+            replayAudio = currentAudio(String.format("REPEAT%s", phase + 1));
         }
         setReplayAudio(replayAudio);
         playAudioQueued(audio, false);

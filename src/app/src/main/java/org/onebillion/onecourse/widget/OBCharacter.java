@@ -23,7 +23,7 @@ public class OBCharacter
 
     public void showAnatomy(String parent,String chp,int idx)
     {
-        String targetId = String.format("%s%d",chp,idx);
+        String targetId = String.format("%s%s",chp,idx);
         showOnly(targetId, (OBGroup) control.objectDict.get(parent));
         control.needsRetexture = true;
         control.invalidate();

@@ -73,7 +73,7 @@ public class OC_Count20_S3 extends OC_SectionController
                 box.setBackgroundColor(Color.WHITE);
                 boxes.add(box);
                 int n = i * 10 + j + 1;
-                OBLabel txt = new OBLabel(String.format("%d",n),tf,textSize);
+                OBLabel txt = new OBLabel(String.format("%s",n),tf,textSize);
                 txt.setColour(Color.BLACK);
                 txt.setPosition(box.position());
                 numbers.add(txt);
@@ -152,7 +152,7 @@ public class OC_Count20_S3 extends OC_SectionController
         targetNo = objs.size();
         targets = numbers;
         OBLabel label = (OBLabel)objectDict.get("label");
-        label.setString(String.format("%d", targetNo));
+        label.setString(String.format("%s", targetNo));
         label.hide();
     }
 

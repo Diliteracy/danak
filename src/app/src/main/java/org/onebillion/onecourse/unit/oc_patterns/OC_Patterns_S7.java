@@ -60,9 +60,9 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         //
         for (int i = 1; i <= filterControls("obj.*").size(); i++)
         {
-            String key = String.format("button_%d", i);
+            String key = String.format("button_%s", i);
             OBGroup button = (OBGroup) objectDict.get(key);
-            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%d", i));
+            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
             control.setPosition(OC_Generic.copyPoint(button.position()));
             control.setScale(0.9f);
             //

@@ -40,7 +40,7 @@ public class OC_Twrd5 extends OC_Twrd_Text
         {
             String letter = letters[i];
             Map<String, Object> data = new ArrayMap<>();
-            String eventName = String.format("%d", index);
+            String eventName = String.format("%s", index);
             data.put("text", letter);
             data.put("audio", String.format("alph_%s", letter.toLowerCase()));
             data.put("hidden", true);

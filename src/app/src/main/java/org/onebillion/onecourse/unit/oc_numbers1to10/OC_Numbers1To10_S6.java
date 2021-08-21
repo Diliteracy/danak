@@ -112,7 +112,7 @@ public class OC_Numbers1To10_S6 extends OC_Generic_AddRemoveObjects_SelectCorrec
         //
         for (int i = 1; i <= 4; i++)
         {
-            String objectName = String.format("obj_%d", i);
+            String objectName = String.format("obj_%s", i);
             float rotation = -25 + i * 5;
             float time = (i == 1 ? 0.6f : 0.3f);
             OC_Generic.pointer_moveToObjectByName(objectName, rotation, time, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);

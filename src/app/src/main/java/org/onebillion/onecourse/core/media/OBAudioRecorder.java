@@ -205,7 +205,7 @@ public class OBAudioRecorder {
         if (recording && !sectionControllerWeakReference.get()._aborting) {
             long currentTime = System.currentTimeMillis();
             int val = getAverangePower();
-            // Log.d(this.getClass().getName(), String.format("Power: %d",val));
+            // Log.d(this.getClass().getName(), String.format("Power: %s",val));
             if (val > passThreshold) {
                 recordCount++;
                 timeLastSound = currentTime;

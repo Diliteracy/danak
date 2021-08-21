@@ -301,7 +301,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
         for(int i=0; i<objs.size(); i++)
         {
             objs.get(i).show();
-            playSfxAudio(String.format(objs.size()>5? "note2_%d" : "note_%d",i+1),true);
+            playSfxAudio(String.format(objs.size()>5? "note2_%s" : "note_%s",i+1),true);
             waitForSecs(0.2f);
         }
     }

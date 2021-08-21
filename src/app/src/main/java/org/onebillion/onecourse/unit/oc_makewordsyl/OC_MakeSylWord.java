@@ -442,7 +442,7 @@ public class OC_MakeSylWord extends OC_SectionController
             }
             else
             {
-                scene = String.format("BUTTON%d",currentPart+1);
+                scene = String.format("BUTTON%s",currentPart+1);
             }
             List<Object> repeatAudio = scene == null ? null : getSceneAudio(String.format("%s.REPEAT",scene));
             if(repeatAudio == null)
@@ -640,7 +640,7 @@ public class OC_MakeSylWord extends OC_SectionController
     {
         if(audio == null)
             return null;
-        String currentScene = String.format("%d%d",currentWord + 1, currentRepeat + 1);
+        String currentScene = String.format("%s%s",currentWord + 1, currentRepeat + 1);
 
 
         List<String> list = audioForScene(currentScene,audio);

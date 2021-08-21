@@ -226,7 +226,7 @@ public class OC_ReadingAudioRec extends OC_Reading
     {
         List<String> audios = new ArrayList<>();
         for(int i=0; i<paragraphs.size(); i++)
-            audios.add(String.format("p%d_%d",pageNo,i+1));
+            audios.add(String.format("p%s_%s",pageNo,i+1));
         return audios;
     }
 
@@ -426,7 +426,7 @@ public class OC_ReadingAudioRec extends OC_Reading
             }
         }
 
-        performSel("demoPage",String.format("%d",pageNo));
+        performSel("demoPage",String.format("%s",pageNo));
     }
 
     public void demoExample() throws Exception
@@ -533,14 +533,14 @@ public class OC_ReadingAudioRec extends OC_Reading
 
     public List<String> getPageAudio(String audio)
     {
-        String currentPage = String.format("%d_%d",pageNo, 1);
+        String currentPage = String.format("%s_%s",pageNo, 1);
         if(audioScenes.containsKey(currentPage))
         {
             return getAudioForScene(currentPage,audio);
         }
         else
         {
-            currentPage = String.format("%d_default",pageNo);
+            currentPage = String.format("%s_default",pageNo);
             if(audioScenes.get(currentPage) != null)
             {
                 return getAudioForScene(currentPage,audio);

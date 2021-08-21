@@ -59,7 +59,7 @@ public class OC_CapsMore extends OC_Wordcontroller
             labs.add(lab);
             OBLabel caplab = new OBLabel(s.toUpperCase(),font);
             caplabs.add(caplab);
-            OBControl homebox = objectDict.get(String.format("box%d",i));
+            OBControl homebox = objectDict.get(String.format("box%s",i));
             positionLabel(lab,caplab,homebox);
             i++;
         }

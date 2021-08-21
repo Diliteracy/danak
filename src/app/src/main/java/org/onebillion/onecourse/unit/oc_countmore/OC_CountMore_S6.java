@@ -146,10 +146,10 @@ public class OC_CountMore_S6 extends OC_SectionController
     {
         for(int i=1; i<11; i++)
         {
-            OBPath circle = (OBPath)objectDict.get(String.format("obj_%d", i));
+            OBPath circle = (OBPath)objectDict.get(String.format("obj_%s", i));
             circle.sizeToBoundingBoxIncludingStroke();
             OBControl copy = circle.copy();
-            OBLabel label = new OBLabel(String.format("%d", start+i-1), OBUtils.standardTypeFace(),60.0f* circle.height()/84.0f);
+            OBLabel label = new OBLabel(String.format("%s", start+i-1), OBUtils.standardTypeFace(),60.0f* circle.height()/84.0f);
             label.setColour(eventColours.get("num"));
             OBGroup numGroup =  new OBGroup(Arrays.asList((OBControl)label));
             numGroup.sizeToTightBoundingBox();
