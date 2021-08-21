@@ -804,7 +804,7 @@ public class SessionController {
      */
     private void onPasswordEnter(String password) {
         switch (password) {
-            case "مرور":
+            case "moroor":
                 if (!(currentSection instanceof IGridMenu)
                         && !(currentSection instanceof IDisallowHourMenu)) {
                     long currentUserId = preferencesManager.getUnitExtraDataManager()
@@ -817,11 +817,11 @@ public class SessionController {
                     new GridMenu().open();
                 }
                 break;
-            case "داناک":
+            case "danak":
                 if (!(currentSection instanceof IDisallowHourMenu))
                     new ListMenu().open();
                 break;
-            case "زمان":
+            case "zaman":
                 if (disallowHourObservable != null) {
                     disallowHourObservable.dispose();
                     if (currentSection instanceof IDisallowHourMenu) {
@@ -833,7 +833,7 @@ public class SessionController {
                             Toast.LENGTH_SHORT).show();
                 }
                 break;
-            case "کاربر":
+            case "karbar":
                 if (!(currentSection instanceof IDisallowHourMenu))
                     UserMenu.getInstance().open();
                 break;
