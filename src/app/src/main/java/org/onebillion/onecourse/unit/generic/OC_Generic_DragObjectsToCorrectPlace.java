@@ -51,7 +51,7 @@ public class OC_Generic_DragObjectsToCorrectPlace extends OC_Generic_Event
         playAudioQueuedSceneIndex(currentEvent(), "CORRECT", number, false);
         waitForSecs(0.1);
         //
-        OBControl platform = objectDict.get(String.format("platform_%d", number));
+        OBControl platform = objectDict.get(String.format("platform_%s", number));
         action_animatePlatform(platform, false);
     }
 

@@ -81,7 +81,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         numbers = new ArrayList();
         for (int i = 0; i < 10; i++)
         {
-            String number = String.format("%d", (i + 1) * 100);
+            String number = String.format("%s", (i + 1) * 100);
             numbers.add(number);
 
         }
@@ -499,7 +499,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         {
             titleBox.show();
             titleBoxLabel.show();
-            titleBoxLabel.setString(String.format("%d", totalBlocks));
+            titleBoxLabel.setString(String.format("%s", totalBlocks));
         }
         else
         {
@@ -510,7 +510,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         unlockScreen();
         if (playAudio)
         {
-            playAudio(String.format("n_%d", totalBlocks));
+            playAudio(String.format("n_%s", totalBlocks));
             waitAudio();
         }
     }

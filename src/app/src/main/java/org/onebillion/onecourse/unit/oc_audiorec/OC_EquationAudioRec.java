@@ -221,7 +221,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
         List<String> eventsList = new ArrayList<>();
         for(int i=0; i<eventsData.size(); i++)
         {
-            String eventName = String.format("%d",i+1);
+            String eventName = String.format("%s",i+1);
             if(audioScenes.get(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
@@ -261,7 +261,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
             detachControl(currentEquation);
         int result = addition ? num1 + num2 : num1 - num2;
         String sign = addition ? "+" : "–";
-        OC_Numberlines_Additions.loadEquation(String.format("%d %s %d = %d",num1,sign,num2,result) ,"equation",objectDict.get("eq_box") , Color.BLACK,false,this);
+        OC_Numberlines_Additions.loadEquation(String.format("%s %s %s = %s",num1,sign,num2,result) ,"equation",objectDict.get("eq_box") , Color.BLACK,false,this);
         currentEquation =(OBGroup)objectDict.get("equation");
 
         OC_Numberlines_Additions.showEquation(currentEquation,1,5,this);
@@ -269,8 +269,8 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
         currentEquation.hide();
         targetLabel = OC_Numberlines_Additions.getLabelForEquation(5, currentEquation);
         targetLabel.hide();
-        String audioId = String.format("n_%d",result);
-        currentPhoneme = new OBPhoneme(String.format("%d",result), audioId);
+        String audioId = String.format("n_%s",result);
+        currentPhoneme = new OBPhoneme(String.format("%s",result), audioId);
         RectF part3Frame = currentEquation.objectDict.get("part3").getWorldFrame();
         RectF part4Frame = currentEquation.objectDict.get("part4").getWorldFrame();
         float leftDist = part4Frame.left -(part3Frame.left + part3Frame.width());

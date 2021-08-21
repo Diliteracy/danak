@@ -78,7 +78,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
             {
                 MainActivity.log("Running Diagnostics");
                 //
-                String params = String.format("diagnostics/debug=true/questions=10/week=%d", week_slider.getProgress());
+                String params = String.format("diagnostics/debug=true/questions=10/week=%s", week_slider.getProgress());
                 MainActivity.mainViewController.pushViewControllerWithNameConfig("OC_DiagnosticsIntro", "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true, true, params);
             }
         });

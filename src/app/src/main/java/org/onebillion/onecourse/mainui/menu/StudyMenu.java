@@ -169,7 +169,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         OBControl box = objectDict.get("text_box");
         OBGroup star = (OBGroup) objectDict.get("top_bar_star_1").copy();
         box.setFrame(box.left(), star.height(), box.right(), box.bottom() + star.height());
-        @SuppressLint("DefaultLocale") String dayName = this.localisations.get(String.format("day_%d", dayNum));
+        @SuppressLint("DefaultLocale") String dayName = this.localisations.get(String.format("day_%s", dayNum));
         OBLabel label = new OBLabel(dayName, OBUtils.standardTypeFace(), box.height() / 82.0f * 80);
         label.setColour(Color.BLACK);
         label.setPosition(box.position());

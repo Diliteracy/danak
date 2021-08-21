@@ -446,7 +446,7 @@ public class OC_WordVideoRec extends OC_SectionController
 
     public List<String> getSceneAudio(String audio)
     {
-        String currentScene = String.format("%d%s",currentWord, currentMode == MODE_WORD ? "w" : "c");
+        String currentScene = String.format("%s%s",currentWord, currentMode == MODE_WORD ? "w" : "c");
         if(audioScenes.get(currentScene) != null)
         {
             return getAudioForScene(currentScene,audio);

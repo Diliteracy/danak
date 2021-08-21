@@ -123,7 +123,7 @@ public class OC_AddSubtract_S5k extends OC_SectionController
             if(targetNumber == 6)
                 movePreviousEquations();
             gotItRight();
-            OBGroup equation = (OBGroup)objectDict.get(String.format("equation_%d",targetNumber));
+            OBGroup equation = (OBGroup)objectDict.get(String.format("equation_%s",targetNumber));
             OC_Numberlines_Additions.colourEquation(equation,1,5,Color.RED,this);
             equation.show();
             playAudioQueuedScene("FINAL",0.3f,true);
@@ -148,7 +148,7 @@ public class OC_AddSubtract_S5k extends OC_SectionController
 
     public void setCircle(int num,int colour)
     {
-        OBPath control = (OBPath)objectDict.get(String.format("num_%d",num));
+        OBPath control = (OBPath)objectDict.get(String.format("num_%s",num));
         control.setFillColor(colour);
 
     }
@@ -163,7 +163,7 @@ public class OC_AddSubtract_S5k extends OC_SectionController
         List<OBAnim> anims = new ArrayList<>();
         for(int i=1; i<6; i++)
         {
-            OBGroup eq = (OBGroup)objectDict.get(String.format("equation_%d",i));
+            OBGroup eq = (OBGroup)objectDict.get(String.format("equation_%s",i));
             PointF loc = OBMisc.copyPoint(eq.position());
             loc.x -= bounds().width();
             anims.add(OBAnim.moveAnim(loc,eq));

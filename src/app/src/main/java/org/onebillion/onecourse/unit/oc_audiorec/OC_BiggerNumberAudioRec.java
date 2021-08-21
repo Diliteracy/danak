@@ -64,7 +64,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
         for(int i=0; i<nums.size(); i++)
         {
             int num = nums.get(i).intValue();
-            OBLabel label = new OBLabel(String.format("%d",num) ,font);
+            OBLabel label = new OBLabel(String.format("%s",num) ,font);
             label.setZPosition(10);
             label.setPosition(OB_Maths.locationForRect(0.25f + i*0.5f,0.5f,objectDict.get("work_rect") .frame()));
             label.setColour(Color.BLACK);
@@ -77,7 +77,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
             }
             attachControl(label);
             numLabels.add(label);
-            label.setProperty("audio",String.format("n_%d",num));
+            label.setProperty("audio",String.format("n_%s",num));
             label.setProperty("num_val",num);
             float curDist = 0;
             if(i == 0)
@@ -195,7 +195,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
             dict.put("numbers",arr);
             index++;
             eventsData.add(dict);
-            String eventName = String.format("%d",i+1);
+            String eventName = String.format("%s",i+1);
             if(audioScenes.get(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);

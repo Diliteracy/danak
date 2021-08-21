@@ -863,7 +863,7 @@ public class OC_Generic_Event extends OC_SectionController
                 List<String> sfx_array = (List<String>) sfx_map.get(soundEffectOnFloorCollision);
                 String soundEffect = sfx_array.get(0);
 //                MainActivity.log("OC_Generic_Event:physics:bounceObjectsWithPlacements:soundEffect:" + soundEffect);
-                OBAudioManager.audioManager.prepareForChannel(soundEffect, String.format("bounce_%d", i));
+                OBAudioManager.audioManager.prepareForChannel(soundEffect, String.format("bounce_%s", i));
             }
             //
             boolean animationComplete = false;
@@ -900,7 +900,7 @@ public class OC_Generic_Event extends OC_SectionController
                             control.setProperty("floorCollision", true);
                             newPosition = OC_Generic.copyPoint(midway);
                             //
-                            OBGeneralAudioPlayer player = OBAudioManager.audioManager.playerForChannel(String.format("bounce_%d", i));
+                            OBGeneralAudioPlayer player = OBAudioManager.audioManager.playerForChannel(String.format("bounce_%s", i));
                             player.play();
                         }
                     }

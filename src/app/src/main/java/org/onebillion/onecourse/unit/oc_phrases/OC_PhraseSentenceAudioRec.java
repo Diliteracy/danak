@@ -118,7 +118,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         {
             if(componentDict.containsKey(component))
             {
-                String indexString = String.format("%d", index);
+                String indexString = String.format("%s", index);
                 if(audioScenes.containsKey(indexString))
                 {
                     eventsArray.add(indexString);
@@ -181,9 +181,9 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         currentAudios = new ArrayList<>();
         for(OBReadingPara para : paragraphs)
         {
-            loadTimingsPara(para, getLocalPath(String.format("%s_%d.etpa",currComponentKey,i)),false);
-            loadTimingsPara(para, getLocalPath(String.format("%s_%d.etpa",SlowVersion(currComponentKey,true) ,i)),true);
-            String audioName = String.format("%s_%d",currComponentKey,i);
+            loadTimingsPara(para, getLocalPath(String.format("%s_%s.etpa",currComponentKey,i)),false);
+            loadTimingsPara(para, getLocalPath(String.format("%s_%s.etpa",SlowVersion(currComponentKey,true) ,i)),true);
+            String audioName = String.format("%s_%s",currComponentKey,i);
             currentAudios.add(audioName);
             OBAudioManager.audioManager.prepareForChannel(audioName,"special");
             recordDuration += OBAudioManager.audioManager.durationForChannel("special");

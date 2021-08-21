@@ -121,7 +121,7 @@ public class OC_CountingTo3_S7 extends OC_Generic_Tracing
         }
         for (int i = 0; i <= sequenceIndex; i++)
         {
-            OBControl control = objectDict.get(String.format("progress_%d", i));
+            OBControl control = objectDict.get(String.format("progress_%s", i));
             OC_Generic.colourObject(control, OBUtils.colorFromRGBString(eventAttributes.get("progress_on")));
         }
         unlockScreen();

@@ -500,7 +500,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
 
         if (sound) {
             OBUtils.runOnOtherThread(() -> {
-                @SuppressLint("DefaultLocale") String channel = String.format("special_%d", currentTapIndex);
+                @SuppressLint("DefaultLocale") String channel = String.format("special_%s", currentTapIndex);
                 OBAudioManager.audioManager.startPlaying("keyboard_click", channel);
                 /*OBAudioManager.audioManager.pausePlayingOnChannel(channel);
                 OBAudioManager.audioManager.setCurrentTime(0.15 onChannel:channel);

@@ -240,7 +240,7 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
             tablet.hideMembers("level_.*");
             if (status >= 0)
                 //noinspection ConstantConditions
-                tablet.objectDict.get(String.format("level_%d", status)).show();
+                tablet.objectDict.get(String.format("level_%s", status)).show();
             unlockScreen();
         }
     }

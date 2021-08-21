@@ -49,7 +49,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         List<String> eventsList = new ArrayList<>();
         for(int i=1; i<=currPassage.sentences.size(); i++)
         {
-            String eventName = String.format("%d",i);
+            String eventName = String.format("%s",i);
             if(audioScenes.get(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
@@ -106,7 +106,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
 
     public String audioForSentence(int sno)
     {
-        return String.format("comp_%s_p_p_%d",currPassage.passageID,sno + 1);
+        return String.format("comp_%s_p_p_%s",currPassage.passageID,sno + 1);
     }
 
     public void setUpPassage()

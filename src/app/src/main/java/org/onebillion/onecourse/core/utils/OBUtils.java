@@ -993,10 +993,10 @@ public class OBUtils {
         List<String> list = new ArrayList<>();
         if (from < to) {
             for (int i = from; i <= to; i++)
-                list.add(String.format("%s%d", prefix, i));
+                list.add(String.format("%s%s", prefix, i));
         } else {
             for (int i = from; i >= to; i--)
-                list.add(String.format("%s%d", prefix, i));
+                list.add(String.format("%s%s", prefix, i));
         }
 
         return list;

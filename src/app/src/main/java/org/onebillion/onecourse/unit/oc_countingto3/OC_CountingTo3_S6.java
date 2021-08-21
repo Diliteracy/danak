@@ -25,7 +25,7 @@ public class OC_CountingTo3_S6 extends OC_Generic_Tracing
         OBGroup orangeBowl = (OBGroup) objectDict.get("orange_bowl");
         for (int i = 1 ; i <= 3; i++)
         {
-            OBGroup orange = (OBGroup) orangeBowl.objectDict.get(String.format("orange_%d", i));
+            OBGroup orange = (OBGroup) orangeBowl.objectDict.get(String.format("orange_%s", i));
             orange.setHidden(i > Integer.parseInt(eventAttributes.get("oranges")));
         }
     }

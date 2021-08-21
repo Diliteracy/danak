@@ -156,8 +156,8 @@ public class OC_2dShapes_S2 extends OC_SectionController
         for(int i=1; i<= filterControls("line_.*").size(); i++)
         {
             lockScreen();
-            objectDict.get(String.format("line_%d",i)).show();
-            playSfxAudio(String.format("note_%d",i),false);
+            objectDict.get(String.format("line_%s",i)).show();
+            playSfxAudio(String.format("note_%s",i),false);
             unlockScreen();
             waitForSecs(0.4f);
         }

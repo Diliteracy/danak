@@ -411,7 +411,7 @@ public class OC_PrepM1 extends OC_SectionController
 
     public OBLabel mainLabelForNumber(int n,PointF pt)
     {
-        String s = String.format("%d",n);
+        String s = String.format("%s",n);
         OBLabel l = new OBLabel(s,font);
         l.setZPosition(10);
         l.setPosition(pt);
@@ -711,8 +711,8 @@ public class OC_PrepM1 extends OC_SectionController
 
     public void playNumber(int n) throws Exception
     {
-        //String fn = String.format("nums/n_%d",n);
-        String fn = String.format("n_%d",n);
+        //String fn = String.format("nums/n_%s",n);
+        String fn = String.format("n_%s",n);
         playAudioQueued(Arrays.asList((Object)fn),true);
     }
 
@@ -822,7 +822,7 @@ public class OC_PrepM1 extends OC_SectionController
 
     public OBLabel smallLabelForNumber(int n,OBControl bg,OBFont fnt)
     {
-        String s = String.format("%d",n);
+        String s = String.format("%s",n);
         OBLabel l = new OBLabel(s,fnt);
         l.setZPosition(bg.zPosition() +1);
         l.setPosition(bg.position());
@@ -850,11 +850,11 @@ public class OC_PrepM1 extends OC_SectionController
         int greycol = swatch.fillColor();
         for(int i = 1;i <= 10;i++)
         {
-            OBControl sq = machine.objectDict.get(String.format("squ_%d",i));
+            OBControl sq = machine.objectDict.get(String.format("squ_%s",i));
             smallLabelForNumber(i,sq,fnt);
             sq.setProperty("origcol",sq.fillColor());
             sq.setFillColor(greycol);
-            OBControl star = machine.objectDict.get(String.format("star_%d",i));
+            OBControl star = machine.objectDict.get(String.format("star_%s",i));
             star.setProperty("origcol",star.fillColor());
             star.setFillColor(greycol);
         }

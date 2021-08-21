@@ -76,7 +76,7 @@ public class OC_Count20_S6 extends OC_SectionController
                 box.setBackgroundColor(cols[j % 2]);
                 boxes.add(box);
                 int n = i * 10 + j + 1;
-                OBLabel txt = new OBLabel(String.format("%d",n),tf,textSize);
+                OBLabel txt = new OBLabel(String.format("%s",n),tf,textSize);
                 txt.setColour(Color.BLACK);
                 txt.setPosition(box.position());
                 numbers.add(txt);
@@ -145,7 +145,7 @@ public class OC_Count20_S6 extends OC_SectionController
         {
             int n = Integer.parseInt(str);
             OBLabel txt = (OBLabel) numbers.get(n-1);
-            OBControl pos = objectDict.get(String.format("pos%d",i));
+            OBControl pos = objectDict.get(String.format("pos%s",i));
             txt.setPosition(OB_Maths.RoundPoint(pos.position()));
             PointF npt = new PointF();
             npt.set(txt.position());
