@@ -74,7 +74,7 @@ public class OC_2dShapes_S6 extends OC_SectionController
             int i = 1, j = 1;
             while(true)
             {
-                OBControl cont = objectDict.get(String.format("obj_%d_%d", i,j));
+                OBControl cont = objectDict.get(String.format("obj_%s_%s", i,j));
                 if(cont instanceof OBPath)
                     ((OBPath)cont).sizeToBoundingBoxIncludingStroke();
                 if(cont == null)

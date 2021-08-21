@@ -314,14 +314,14 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         if (atRestObjects != null)
         {
-            MainActivity.log("Starting at rest objects in jar: %d", atRestObjects.size());
+            MainActivity.log("Starting at rest objects in jar: %s", atRestObjects.size());
         }
         else
         {
             MainActivity.log("No objects starting in the jar");
         }
         //
-        jarLabel.setString(String.format("%d", startingObjectsInContainer));
+        jarLabel.setString(String.format("%s", startingObjectsInContainer));
         //
         hideControls("clump.*");
         hideControls("colour.*");
@@ -511,7 +511,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                     atRestObjects.removeAll(objectsToBeRemoved);
                 }
                 //
-                jarLabel.setString(String.format("%d", (int) physicsControls.size()));
+                jarLabel.setString(String.format("%s", (int) physicsControls.size()));
                 jarLabel.setColour(colourTextNormal);
                 //
                 unlockScreen();
@@ -633,7 +633,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         }
         else
         {
-            MainActivity.log("ERROR --> Unable to process clumpOfObjectsForUnit %d", clumpOfObjectsForUnit);
+            MainActivity.log("ERROR --> Unable to process clumpOfObjectsForUnit %s", clumpOfObjectsForUnit);
             return null;
         }
         List<Integer> randomAnswers = (List<Integer>) OBUtils.randomlySortedArray(allValues).subList(0, 2);
@@ -749,7 +749,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         {
             return;
         }
-        clumpTemplate = (OBGroup) objectDict.get(String.format("clump_%d", clumpOfObjectsForUnit));
+        clumpTemplate = (OBGroup) objectDict.get(String.format("clump_%s", clumpOfObjectsForUnit));
         double safeRadius = 1.3f * Math.max(clumpTemplate.width(), clumpTemplate.height());
         //
         List<OBControl> newControls = new ArrayList<>();
@@ -884,7 +884,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                                         playNumberAudio();
                                         //
                                         lockScreen();
-                                        jarLabel.setString(String.format("%d", counter_final));
+                                        jarLabel.setString(String.format("%s", counter_final));
                                         jarLabel.setColour(colourTextHilite);
                                         unlockScreen();
                                         //
@@ -938,7 +938,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                                 playSfxAudio("number_decrement", false);
                                 //
                                 lockScreen();
-                                jarLabel.setString(String.format("%d", (int) physicsControls.size()));
+                                jarLabel.setString(String.format("%s", (int) physicsControls.size()));
                                 unlockScreen();
                             }
                         }
@@ -1803,7 +1803,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             playSfxAudio("ping", false);
             //
             lockScreen();
-            jarLabel.setString(String.format("%d", (int) physicsControls.size()));
+            jarLabel.setString(String.format("%s", (int) physicsControls.size()));
             jarLabel.setColour(colourTextNormal);
             jarLabel.show();
             jarLabelContainer.show();
@@ -1811,7 +1811,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             //
             waitSFX();
             //
-            playAudio(String.format("n_%d", (int) physicsControls.size()));
+            playAudio(String.format("n_%s", (int) physicsControls.size()));
             waitAudio();
             //
             gotItRightBigTick(true);
@@ -1978,7 +1978,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         populatePeasWithAnimation();
         //
         lockScreen();
-        jarLabel.setString(String.format("%d", physicsControls.size()));
+        jarLabel.setString(String.format("%s", physicsControls.size()));
         unlockScreen();
         waitForSecs(0.3f);
         //
@@ -1987,7 +1987,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         waitForAudio();
         waitForSecs(0.3f);
         //
-        playAudio(String.format("n_%d", physicsControls.size()));
+        playAudio(String.format("n_%s", physicsControls.size()));
         lockScreen();
         jarLabel.setColour(colourTextHilite);
         unlockScreen();
@@ -2045,7 +2045,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         playNumberIncrement();
         //
         lockScreen();
-        jarLabel.setString(String.format("%d", (int) physicsControls.size()));
+        jarLabel.setString(String.format("%s", (int) physicsControls.size()));
         jarLabel.setColour(colourTextHilite);
         unlockScreen();
         //
@@ -2078,7 +2078,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         playNumberIncrement();
         //
         lockScreen();
-        jarLabel.setString(String.format("%d", (int) physicsControls.size()));
+        jarLabel.setString(String.format("%s", (int) physicsControls.size()));
         jarLabel.setColour(colourTextHilite);
         unlockScreen();
         //
@@ -2198,7 +2198,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        playAudio(String.format("n_%d", physicsControls.size()));
+        playAudio(String.format("n_%s", physicsControls.size()));
         lockScreen();
         jarLabel.setColour(colourTextHilite);
         unlockScreen();
@@ -2237,11 +2237,11 @@ public class OC_CountingPractice extends OC_Generic_Event
             playSfxAudio("number_increment", false);
             //
             lockScreen();
-            jarLabel.setString(String.format("%d", (int) (startingCounter + groupCounter * clumpOfObjectsForUnit)));
+            jarLabel.setString(String.format("%s", (int) (startingCounter + groupCounter * clumpOfObjectsForUnit)));
             jarLabel.setColour(colourTextHilite);
             unlockScreen();
             //
-            playAudio(String.format("n_%d", (startingCounter + groupCounter * clumpOfObjectsForUnit)));
+            playAudio(String.format("n_%s", (startingCounter + groupCounter * clumpOfObjectsForUnit)));
             waitAudio();
             //
             lockScreen();
@@ -2281,7 +2281,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        playAudio(String.format("n_%d", physicsControls.size()));
+        playAudio(String.format("n_%s", physicsControls.size()));
         //
         lockScreen();
         correctLabel.setColour(colourTextHilite);
@@ -2339,7 +2339,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        playAudio(String.format("n_%d", physicsControls.size()));
+        playAudio(String.format("n_%s", physicsControls.size()));
         //
         lockScreen();
         jarLabel.setColour(colourTextHilite);
@@ -2452,7 +2452,7 @@ public class OC_CountingPractice extends OC_Generic_Event
 
     public void prepareNumberAudio (int number)
     {
-        preparedAudio = String.format("n_%d", number);
+        preparedAudio = String.format("n_%s", number);
         OBAudioManager.audioManager.prepareForChannel(preparedAudio, AM_MAIN_CHANNEL);
     }
 

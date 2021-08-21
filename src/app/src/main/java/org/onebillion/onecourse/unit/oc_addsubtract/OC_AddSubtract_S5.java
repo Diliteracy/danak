@@ -227,7 +227,7 @@ public class OC_AddSubtract_S5 extends OC_SectionController
     public void startPhase() throws Exception
     {
         OBMisc.doSceneAudio(4,currentEvent(),setStatus(STATUS_AWAITING_CLICK)
-                ,phase == 1? "": String.format("%d",phase),this);
+                ,phase == 1? "": String.format("%s",phase),this);
 
     }
 

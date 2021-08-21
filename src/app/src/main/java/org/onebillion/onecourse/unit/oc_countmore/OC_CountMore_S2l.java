@@ -128,7 +128,7 @@ public class OC_CountMore_S2l extends OC_SectionController
     public void checkPot(OBGroup pot, int num) throws Exception
     {
         playAudio(null);
-        if (num == 0 || pot == objectDict.get(String.format("pot_%d", num)))
+        if (num == 0 || pot == objectDict.get(String.format("pot_%s", num)))
         {
             if (num != 0)
                 gotItRight();

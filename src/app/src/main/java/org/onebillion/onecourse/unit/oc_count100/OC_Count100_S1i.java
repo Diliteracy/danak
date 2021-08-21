@@ -59,8 +59,8 @@ public class OC_Count100_S1i extends OC_SectionController
             int lastnum = 10*(i+1);
 
 
-            OBControl box = objectDict.get(String.format("box_%d",lastnum));
-            OBLabel numLabelLarge = new OBLabel(String.format("%d",lastnum),font,fontSize);
+            OBControl box = objectDict.get(String.format("box_%s",lastnum));
+            OBLabel numLabelLarge = new OBLabel(String.format("%s",lastnum),font,fontSize);
 
             numLabelLarge.setColour(hilitecolour);
 
@@ -69,7 +69,7 @@ public class OC_Count100_S1i extends OC_SectionController
             largenum.sizeToTightBoundingBox();
 
 
-            OBGroup testGroup = new OBGroup(Collections.singletonList(objectDict.get(String.format("num_%d",lastnum)).copy()));
+            OBGroup testGroup = new OBGroup(Collections.singletonList(objectDict.get(String.format("num_%s",lastnum)).copy()));
             testGroup.sizeToTightBoundingBox();
 
             largenum.setProperty("dest_scale", testGroup.height()*1.0f/largenum.height());
@@ -168,8 +168,8 @@ public class OC_Count100_S1i extends OC_SectionController
                     List<OBAnim> offAnims = new ArrayList<>();
                     for(int boxNum : getDiagonals(i))
                     {
-                        onAnims.add(OBAnim.colourAnim("backgroundColor", Color.YELLOW,objectDict.get(String.format("box_%d",boxNum))));
-                        offAnims.add(OBAnim.colourAnim("backgroundColor",Color.WHITE,objectDict.get(String.format("box_%d",boxNum))));
+                        onAnims.add(OBAnim.colourAnim("backgroundColor", Color.YELLOW,objectDict.get(String.format("box_%s",boxNum))));
+                        offAnims.add(OBAnim.colourAnim("backgroundColor",Color.WHITE,objectDict.get(String.format("box_%s",boxNum))));
                     }
                     OBAnimationGroup.chainAnimations(Arrays.asList(onAnims, offAnims),Arrays.asList(0.12f,0.12f),false,Arrays.asList(OBAnim.ANIM_LINEAR, OBAnim.ANIM_LINEAR),1, this);
                     waitForSecs(0.05f);
@@ -214,10 +214,10 @@ public class OC_Count100_S1i extends OC_SectionController
 
         lockScreen();
         for(int i = (rowNum-1)*10; i<rowNum*10; i++)
-            objectDict.get(String.format("box_%d",i+1)).show();
+            objectDict.get(String.format("box_%s",i+1)).show();
 
         unlockScreen();
-        playSfxAudio(String.format("note%d",rowNum),true);
+        playSfxAudio(String.format("note%s",rowNum),true);
 
     }
 
@@ -247,7 +247,7 @@ public class OC_Count100_S1i extends OC_SectionController
         OBGroup largenum = (OBGroup)largenums.get(currentrow-1);
         for(int i = (currentrow-1)*10; i<currentrow*10; i++)
         {
-            OBLabel num = (OBLabel)objectDict.get(String.format("num_%d",i+1));
+            OBLabel num = (OBLabel)objectDict.get(String.format("num_%s",i+1));
 
 
             if((i+1)%10==0){

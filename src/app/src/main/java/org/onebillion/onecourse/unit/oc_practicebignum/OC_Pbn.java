@@ -123,7 +123,7 @@ public class OC_Pbn extends OC_SectionController
         for(int i=0; i<2; i++)
         {
             int currentMode = nums.get(i).intValue();
-            loadNum(currentMode,String.format("num_%d",i+1),feedbackMode,correct==currentMode);
+            loadNum(currentMode,String.format("num_%s",i+1),feedbackMode,correct==currentMode);
         }
 
     }
@@ -210,7 +210,7 @@ public class OC_Pbn extends OC_SectionController
         String eventName = null;
         if(audioScenes.get(eventName) == null)
         {
-            eventName = String.format("%s%d",prefix,num);
+            eventName = String.format("%s%s",prefix,num);
 
         }
         if(audioScenes.get(eventName) != null)
@@ -224,7 +224,7 @@ public class OC_Pbn extends OC_SectionController
     public void loadNum(int num,String box,boolean feedback,boolean correct)
     {
         OBControl boxControl = objectDict.get(box);
-        OBLabel label = new OBLabel(String.format("%d",num),OBUtils.StandardReadingFontOfSize(150));
+        OBLabel label = new OBLabel(String.format("%s",num),OBUtils.StandardReadingFontOfSize(150));
         label.setColour(Color.BLACK);
         label.setProperty("num_val",num);
         label.setProperty("correct",correct);
@@ -286,7 +286,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
     int currentNum = (int)label.propertyValue("num_val");
     if(currentNum == 0)        return;
     label.setColour(Color.RED);
-    playAudio(String.format("n_%d",currentNum));
+    playAudio(String.format("n_%s",currentNum));
     waitAudio();
     waitForSecs(0.3f);
     label.setColour(Color.BLACK);
@@ -310,7 +310,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
                 int val = Integer.valueOf(num);
                 label.setHighRange(i,i+1,Color.RED);
                 int place = (int)Math.pow(10,(label.text().length()-i-1));
-                playAudio(String.format("plc%d_%d",place,val));
+                playAudio(String.format("plc%s_%s",place,val));
                 waitAudio();
                 waitForSecs(0.3f);
                 label.setColour(Color.BLACK);
@@ -416,7 +416,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
                 OC_Cwys_Additions.highlightBlock(block,true);
 
             unlockScreen();
-            playAudio(String.format("plc100_%d",hundredBlocks.size()));
+            playAudio(String.format("plc100_%s",hundredBlocks.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();
@@ -445,7 +445,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
                 OC_Cwys_Additions.highlightColumn(column,true);
 
             unlockScreen();
-            playAudio(String.format("plc10_%d",tenColumns.size()));
+            playAudio(String.format("plc10_%s",tenColumns.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();
@@ -486,7 +486,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
                 OC_Cwys_Additions.highlightUnit(unit,true);
 
             unlockScreen();
-            playAudio(String.format("plc1_%d",units.size()));
+            playAudio(String.format("plc1_%s",units.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();

@@ -122,13 +122,13 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
     public OBLabel layOutEquation(ocasc_equation equ,float left,float top)
     {
         StringBuilder str = new StringBuilder();
-        str.append(String.format("%d ",equ.lh));
+        str.append(String.format("%s ",equ.lh));
         str.append(equ.isPlus?"+":"–");
-        str.append(String.format(" %d",equ.rh));
+        str.append(String.format(" %s",equ.rh));
         str.append(" = ");
         int val = equ.lh;
         val +=(equ.isPlus?1:-1) * equ.rh;
-        str.append(String.format("%d",val));
+        str.append(String.format("%s",val));
         OBLabel equLabel = new OBLabel(str.toString(),font);
         equLabel.setLeft(left);
         equLabel.setTop(top);
@@ -312,7 +312,7 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
         try
         {
             waitForSecs(0.3f);
-            Map<String, List> eventd = (Map<String, List>) audioScenes.get(String.format("finale%d",standalone?1:2));
+            Map<String, List> eventd = (Map<String, List>) audioScenes.get(String.format("finale%s",standalone?1:2));
             playAudioQueued(eventd.get(String.format("DEMO%s",isPlus?"":"2")),true);
 
             SessionController.getInstance().unitCompleted(this);

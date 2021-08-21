@@ -75,7 +75,7 @@ public class OC_Count20_S2 extends OC_SectionController
                 box.setBackgroundColor(cols[j % 2]);
                 boxes.add(box);
                 int n = i * 10 + j + 1;
-                OBLabel txt = new OBLabel(String.format("%d",n),tf,textSize);
+                OBLabel txt = new OBLabel(String.format("%s",n),tf,textSize);
                 txt.setColour(Color.BLACK);
                 txt.setPosition(box.position());
                 numbers.add(txt);

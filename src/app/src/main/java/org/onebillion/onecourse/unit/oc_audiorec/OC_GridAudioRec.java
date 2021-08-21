@@ -190,8 +190,8 @@ public class OC_GridAudioRec extends OC_AudioRecSection
                     if(j%numList.size() == 0)
                         randNumList = OBUtils.randomlySortedArray(numList);
                     int number =randNumList.get(j%randNumList.size()).intValue();
-                    String audioId = String.format("n_%d",number);
-                    OBPhoneme pho = new OBPhoneme(String.format("%d",number),audioId);
+                    String audioId = String.format("n_%s",number);
+                    OBPhoneme pho = new OBPhoneme(String.format("%s",number),audioId);
                     phonemes.add(pho);
                 }
             }
@@ -229,7 +229,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
                 label.setZPosition(10);
                 label.hide();
                 eventLabels.add(label);
-                String eventName = String.format("%d",index);
+                String eventName = String.format("%s",index);
                 if(audioScenes.get(eventName) == null)
                     eventName = "default";
                 eventsList.add(eventName);

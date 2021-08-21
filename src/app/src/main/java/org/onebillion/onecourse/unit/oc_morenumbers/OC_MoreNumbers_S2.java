@@ -250,13 +250,13 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
             newMask.setProperty("correct",false);
             if(maskNum == targetNums.get(0))
             {
-                ((OBLabel)objectDict.get(String.format("num_%d",maskNum))).setColour(Color.RED);
-                objectDict.get(String.format("box_%d",maskNum)).setBackgroundColor(hilitecolour);
+                ((OBLabel)objectDict.get(String.format("num_%s",maskNum))).setColour(Color.RED);
+                objectDict.get(String.format("box_%s",maskNum)).setBackgroundColor(hilitecolour);
                 newMask.setProperty("correct",true);
                 newMask.setProperty("value",maskNum);
 
             }
-            OBControl alingBox = objectDict.get(String.format("box_%d", maskNum));
+            OBControl alingBox = objectDict.get(String.format("box_%s", maskNum));
             RectF frame = new RectF(alingBox.getWorldFrame());
             frame.inset(alingBox.borderWidth/2.0f, alingBox.borderWidth/2.0f);
             newMask.setFrame(frame);
@@ -271,7 +271,7 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
 
     public String getPhase()
     {
-        return String.format("%s%d", currentEvent(), currentPhase);
+        return String.format("%s%s", currentEvent(), currentPhase);
     }
 
     public void nextPhase() throws Exception
@@ -298,10 +298,10 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
     public void hiliteBox(int num, int colour, boolean audio) throws Exception
     {
         lockScreen();
-        OBControl cont = objectDict.get(String.format("box_%d", num));
+        OBControl cont = objectDict.get(String.format("box_%s", num));
         cont.setBackgroundColor ( hilitecolour);
         cont.disable();
-        ((OBLabel)objectDict.get(String.format("num_%d", num))).setColour(colour);
+        ((OBLabel)objectDict.get(String.format("num_%s", num))).setColour(colour);
 
         unlockScreen();
         if(audio)
@@ -312,7 +312,7 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
     {
         for(int num : nums)
         {
-            OBControl cont = objectDict.get(String.format("box_%d", num));
+            OBControl cont = objectDict.get(String.format("box_%s", num));
             cont.setBackgroundColor(Color.WHITE);
             cont.enable();
             ((OBLabel)objectDict.get(String.format("num_%s", num))).setColour(textcolour);
@@ -334,10 +334,10 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
             lockScreen();
             for(int j=0; j<10; j++)
             {
-                objectDict.get(String.format("num_%d",i+j*10)).show();
+                objectDict.get(String.format("num_%s",i+j*10)).show();
 
             }
-            playSFX(String.format("note_%d",i));
+            playSFX(String.format("note_%s",i));
 
             unlockScreen();
             waitForSecs(0.35f);
@@ -357,10 +357,10 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
         List<String> demoAudio = getAudioForScene(getPhase(),"DEMO");
 
         moveScenePointer(OB_Maths.locationForRect(1f,1f,objectDict.get("box_45").getWorldFrame()),0.5f,demoAudio.get(0),0.3f);
-        moveScenePointer(OB_Maths.locationForRect(0.75f,1f,objectDict.get(String.format("box_%d",hiliteNums.get(0))).getWorldFrame()),0.5f,demoAudio.get(1),0f);
+        moveScenePointer(OB_Maths.locationForRect(0.75f,1f,objectDict.get(String.format("box_%s",hiliteNums.get(0))).getWorldFrame()),0.5f,demoAudio.get(1),0f);
         hiliteBox(hiliteNums.get(0),textcolour2,true);
         waitForSecs(0.3f);
-        moveScenePointer(OB_Maths.locationForRect(0.75f,1f,objectDict.get(String.format("box_%d",targetNums.get(0))).getWorldFrame()),0.5f,demoAudio.get(2),0f);
+        moveScenePointer(OB_Maths.locationForRect(0.75f,1f,objectDict.get(String.format("box_%s",targetNums.get(0))).getWorldFrame()),0.5f,demoAudio.get(2),0f);
         hiliteBox(targetNums.get(0),Color.RED,true);
     }
 

@@ -83,7 +83,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             sentenceMode = true;
             components.putAll(loadComponent("sentence",getLocalPath("sentences.xml")));
         }
-        loadAudioXML(getConfigPath(String.format(sentenceMode ? "tst%daudio.xml" : "tph%daudio.xml",currentMode)));
+        loadAudioXML(getConfigPath(String.format(sentenceMode ? "tst%saudio.xml" : "tph%saudio.xml",currentMode)));
         componentDict = components;
 
 
@@ -131,8 +131,8 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         int i=1;
         for(OBReadingPara parag : paragraphs)
         {
-            loadTimingsPara(parag, getLocalPath(String.format("%s_%d.etpa",currComponentKey,i)),false);
-            String audioName = String.format("%s_%d",currComponentKey,i);
+            loadTimingsPara(parag, getLocalPath(String.format("%s_%s.etpa",currComponentKey,i)),false);
+            String audioName = String.format("%s_%s",currComponentKey,i);
             curAudios.add(audioName);
             i++;
         }
@@ -458,7 +458,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             String phid = idList.get(i);
             if(componentDict.get(phid) != null)
             {
-                String eventName = String.format("%d", i+1);
+                String eventName = String.format("%s", i+1);
                 if(i == idList.size()-1)
                     eventName = "last";
                 addEvent(eventName,phid);
@@ -472,7 +472,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         {
             for(int i=1; i<3; i++)
             {
-                String subEventName = String.format("%s_%d",eventName,i);
+                String subEventName = String.format("%s_%s",eventName,i);
                 addEventDataForTarget(target,i==2);
                 if(audioScenes.containsKey(subEventName))
                 {
@@ -480,7 +480,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
                 }
                 else
                 {
-                    events.add(String.format("default_%d",i));
+                    events.add(String.format("default_%s",i));
                 }
             }
         }

@@ -43,7 +43,7 @@ public class OC_Counting5and10_S1f extends OC_Generic_SelectCorrectObject
         for (int i = 1;  i <= 10; i++)
         {
             action_playNextDemoSentence(false); // TEN. TWENTY. THIRTY. FORTY. FIFTY. SIXTY. SEVENTY. EIGHTY. NINETY. ONE HUNDRED.
-            OBControl control = objectDict.get(String.format("number_%d", i));
+            OBControl control = objectDict.get(String.format("number_%s", i));
             control.show();
             //
             OBLabel label = (OBLabel) control.propertyValue("label");

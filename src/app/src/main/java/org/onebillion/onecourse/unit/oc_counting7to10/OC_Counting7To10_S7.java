@@ -198,7 +198,7 @@ public class OC_Counting7To10_S7 extends OC_Generic_Tracing
         {
             public void ex ()
             {
-                loadEvent(String.format("%d", number));
+                loadEvent(String.format("%s", number));
                 path1 = (OBGroup) objectDict.get("trace_p1");
                 path2 = (OBGroup) objectDict.get("trace_p2");
                 //

@@ -348,7 +348,7 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
 
     public void action_hiliteCurrentBox()
     {
-        OBControl box = objectDict.get(String.format("number_%d", correctNumber));
+        OBControl box = objectDict.get(String.format("number_%s", correctNumber));
         lockScreen();
         for (OBControl number : filterControls("number.*"))
         {
@@ -382,7 +382,7 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
             gotItRightBigTick(false);
             //
             number.disable();
-            OBControl slot = objectDict.get(String.format("number_%d", correctNumber));
+            OBControl slot = objectDict.get(String.format("number_%s", correctNumber));
             number.moveToPoint(slot.getWorldPosition(), 0.3f, true);
             number.setColour(Color.BLACK);
             correctNumber--;

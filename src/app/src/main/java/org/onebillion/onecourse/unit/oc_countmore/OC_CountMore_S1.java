@@ -187,7 +187,7 @@ public class OC_CountMore_S1 extends OC_SectionController
         List<OBAnim> anims = new ArrayList<>();
         for(int i = 1; i<=filterControls("child_.*").size(); i++)
         {
-            final OBGroup child = (OBGroup)objectDict.get(String.format("child_%d", i));
+            final OBGroup child = (OBGroup)objectDict.get(String.format("child_%s", i));
             float duration =  Float.valueOf((String)child.attributes().get("duration"));
             float end = 0.72f + 0.06f*(i-1);
 
@@ -429,7 +429,7 @@ public class OC_CountMore_S1 extends OC_SectionController
             OBGroup shield = (OBGroup)orgShield.copy();
             shield.setScale(scale);
             OBPath path = (OBPath)shield.objectDict.get("place");
-            path.setFillColor(eventColours.get(String.format("place%d",place)));
+            path.setFillColor(eventColours.get(String.format("place%s",place)));
             shield.show();
             attachControl(shield);
             OBMisc.insertLabelIntoGroup(shield,place,75.0f*shield.height()/95.0f, Color.BLACK,shield.getWorldPosition(),this);
@@ -476,7 +476,7 @@ public class OC_CountMore_S1 extends OC_SectionController
     {
         for(int i=0; i<nums.size(); i++)
         {
-            OBGroup child= (OBGroup)objectDict.get(String.format("place_child_%d", nums.get(i)));
+            OBGroup child= (OBGroup)objectDict.get(String.format("place_child_%s", nums.get(i)));
             hiliteClothes(child,true,this);
             playAudioScene("DEMO",i,true);
             waitForSecs(0.3f);

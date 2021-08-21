@@ -971,7 +971,7 @@ public class OC_EchoBox extends OC_SectionController
             MainActivity.log("%g",val);
             if(val > AUDIBLE_THRESHOLD)
             {
-                MainActivity.log("currenttime %d",recordingDuration);
+                MainActivity.log("currenttime %s",recordingDuration);
                 timeLastSound = currentTime;
                 if(timeFirstSound == 0)
                     timeFirstSound = timeLastSound;

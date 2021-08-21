@@ -521,7 +521,7 @@ public class OC_Hw extends OC_SectionController {
                 OBPath p = paths.get(j);
 
                 Map<String, Object> dict = new HashMap<String, Object>(p.attributes());
-                dict.put("id", String.format("Path%d_%d", i + 1, j + 1));
+                dict.put("id", String.format("Path%s_%s", i + 1, j + 1));
                 p.setProperty("attrs", dict);
                 p.setProperty("name", p.attributes().get("id"));
                 letterGrp.objectDict.put((String) p.attributes().get("id"), p);
@@ -531,7 +531,7 @@ public class OC_Hw extends OC_SectionController {
         for (int i = 0; i < xboxes.size(); i++) {
             OBControl x = xboxes.get(i);
             Map<String, Object> dict = new HashMap<String, Object>(x.attributes());
-            dict.put("id", String.format("xbox%d", i + 1));
+            dict.put("id", String.format("xbox%s", i + 1));
             x.setProperty("attrs", dict);
             x.setProperty("name", x.attributes().get("id"));
             letterGrp.objectDict.put((String) x.attributes().get("id"), x);
@@ -593,7 +593,7 @@ public class OC_Hw extends OC_SectionController {
                 OBPath p = paths.get(j);
 
                 Map<String, Object> dict = new HashMap<String, Object>(p.attributes());
-                dict.put("id", String.format("Path%d_%d", i + 1, j + 1));
+                dict.put("id", String.format("Path%s_%s", i + 1, j + 1));
                 p.setProperty("attrs", dict);
                 p.setProperty("name", p.attributes().get("id"));
                 letterGrp.objectDict.put((String) p.attributes().get("id"), p);
@@ -603,7 +603,7 @@ public class OC_Hw extends OC_SectionController {
         for (int i = 0; i < xboxes.size(); i++) {
             OBControl x = xboxes.get(i);
             Map<String, Object> dict = new HashMap<String, Object>(x.attributes());
-            dict.put("id", String.format("xbox%d", i + 1));
+            dict.put("id", String.format("xbox%s", i + 1));
             x.setProperty("attrs", dict);
             x.setProperty("name", x.attributes().get("id"));
             letterGrp.objectDict.put((String) x.attributes().get("id"), x);

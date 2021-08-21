@@ -497,7 +497,7 @@ public class OBSystemsManager {
             String output = log.toString();
             MainActivity.log("OBSystemsManager.output from toggleNavigationBar: " + output);
             //
-            if (output.contains(String.format("%d", value))) {
+            if (output.contains(String.format("%s", value))) {
                 MainActivity.log("OBSystemsManager.toggleNavigationBar. the system value is the same. nothing to do here");
                 return;
             }

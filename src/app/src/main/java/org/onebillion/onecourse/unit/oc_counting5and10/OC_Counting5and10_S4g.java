@@ -146,7 +146,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
         //
         for (int i = 1; i <= 10; i++)
         {
-            OBLabel label = (OBLabel) objectDict.get(String.format("label_%d", i));
+            OBLabel label = (OBLabel) objectDict.get(String.format("label_%s", i));
             //
             action_highlight(label);
             playSceneAudioIndex("DEMO2", i, true); // FIVE. TEN. FIFTEEN. TWENTY. TWENTY-FIVE. THIRTY. THIRTY-FIVE. FORTY. FORTY-FIVE. FIFTY.
@@ -165,7 +165,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
             OBPath frame = (OBPath) group.objectDict.get("frame");
             frame.setFillColor(Color.WHITE);
         }
-        OBGroup group = (OBGroup) objectDict.get(String.format("number_%d", correctAnswer));
+        OBGroup group = (OBGroup) objectDict.get(String.format("number_%s", correctAnswer));
         if (group != null)
         {
             OBPath frame = (OBPath) group.objectDict.get("frame");
@@ -207,7 +207,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
         for (int i = 1; i <= totalCount; i++)
         {
             OBControl object = labels.get(i - 1);
-            OBControl placement = objectDict.get(String.format("place_%d", i));
+            OBControl placement = objectDict.get(String.format("place_%s", i));
             PointF initialPosition = new PointF(object.position().x, object.position().y);
             PointF destination = new PointF(placement.position().x, placement.position().y);
 //            PointF destination = new PointF(object.position().x, placement.position().y);
@@ -240,7 +240,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
             object.setProperty("midway", midWay);
             object.setProperty("destination", destination);
             //
-//            [OBAudioManager.sharedAudioManager() prepare:audioScenes"sfx".()"bounce".()0.() onChannel:String.format("bounce_%d", i)];
+//            [OBAudioManager.sharedAudioManager() prepare:audioScenes"sfx".()"bounce".()0.() onChannel:String.format("bounce_%s", i)];
         }
         //
         Boolean animationComplete = false;
@@ -283,7 +283,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
                         object.setProperty("floorCollision", true);
                         newPosition.set(midWay);
                         //
-                        OBAudioManager.audioManager.startPlaying(sfx, String.format("bounce_%d", i));
+                        OBAudioManager.audioManager.startPlaying(sfx, String.format("bounce_%s", i));
                     }
                 }
                 else
@@ -325,7 +325,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
         try
         {
             final OBLabel label = (OBLabel) targ;
-            OBLabel correctLabel = (OBLabel) objectDict.get(String.format("label_%d", correctAnswer));
+            OBLabel correctLabel = (OBLabel) objectDict.get(String.format("label_%s", correctAnswer));
             //
             if (label.equals(correctLabel))
             {
@@ -333,7 +333,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
                 //
                 gotItRightBigTick(false);
                 //
-                OBControl slot = objectDict.get(String.format("number_%d", correctAnswer));
+                OBControl slot = objectDict.get(String.format("number_%s", correctAnswer));
                 final OBAnim moveAnim = OBAnim.moveAnim(slot.getWorldPosition(), label);
                 final OBSectionController sc = this;
                 //

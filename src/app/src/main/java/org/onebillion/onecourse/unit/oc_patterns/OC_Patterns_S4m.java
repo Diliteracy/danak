@@ -91,7 +91,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         String strokeColour = strokeColours.get(randomInt(0, strokeColours.size() - 1));
         strokeColours.remove(strokeColour);
         //
-        line = (OBPath) objectDict.get(String.format("path_%d", currentLine));
+        line = (OBPath) objectDict.get(String.format("path_%s", currentLine));
         line.sizeToBox(boundsf());
         start.setPosition(line.firstPoint());
         //
@@ -208,8 +208,8 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         {
             action_setupCurrentLine();
             //
-            List audio = audioForScene(String.format("PROMPT%d", currentLine));
-            setReplayAudio(audioForScene(String.format("REPEAT%d", currentLine)));
+            List audio = audioForScene(String.format("PROMPT%s", currentLine));
+            setReplayAudio(audioForScene(String.format("REPEAT%s", currentLine)));
             //
             playAudioQueued(audio, false);
             //
