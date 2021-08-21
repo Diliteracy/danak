@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
+import android.util.Log;
 import android.widget.Toast;
 
 import org.onebillion.onecourse.core.cache.PreferencesManager;
@@ -113,11 +114,17 @@ public class SessionController {
     }
 
     private <T> T doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
+        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingGet();
     }
 
     private void doOnIOThread(Runnable runnable) {
-        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).blockingSubscribe();
+        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingSubscribe();
+    }
+
+    // TODO: rewrite this
+    private long checkNotNull(int order) {
+        Long id = database.listDAO().getListIdByOrder(order);
+        return id == null ? 0 : id;
     }
 
     public void initialize() {
@@ -669,7 +676,7 @@ public class SessionController {
         int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
         for (int i = maxOrder ; i > 0 ; i--) {
             int order = i;
-            long listId = doOnIOThread(() -> database.listDAO().getListIdByOrder(order));
+            long listId = doOnIOThread(() -> checkNotNull(order));
             if (listId == 0)
                 continue;
             ListStatusEntity status = studyLists.get(listId);
