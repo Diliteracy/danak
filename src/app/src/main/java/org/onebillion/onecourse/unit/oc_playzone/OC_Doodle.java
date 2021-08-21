@@ -456,7 +456,7 @@ public class OC_Doodle extends OC_SectionController {
     }
 
     public void drawPath(List<PointF> points) {
-        //MainActivity.log(String.format("drawPath %d",points.size()));
+        //MainActivity.log(String.format("drawPath %s",points.size()));
         if (points.size() < 2)
             return;
         if (points.size() == 2) {

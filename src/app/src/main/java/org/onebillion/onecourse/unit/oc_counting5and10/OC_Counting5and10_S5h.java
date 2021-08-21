@@ -50,7 +50,7 @@ public class OC_Counting5and10_S5h extends OC_Generic_Event
             OBLabel label = action_createLabelForControl(control, 1.2f, false);
             control.hide();
             //
-            objectDict.put(String.format("label_%d", count), label);
+            objectDict.put(String.format("label_%s", count), label);
             OC_Generic.sendObjectToTop(label, this);
             count++;
         }
@@ -85,7 +85,7 @@ public class OC_Counting5and10_S5h extends OC_Generic_Event
         for (int i = 1; i <= 3; i++)
         {
             action_playNextDemoSentence(false); // Five.Ten.Fifteen.
-            group = (OBGroup) objectDict.get(String.format("group_%d", i));
+            group = (OBGroup) objectDict.get(String.format("group_%s", i));
             OC_Generic.pointer_moveToObject(group, -5f, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
             waitAudio();
             waitForSecs(0.3f);

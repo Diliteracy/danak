@@ -48,7 +48,7 @@ public class OC_Hw2 extends OC_Hw
             if(componentDict.get(wordIds[i]) != null)
             {
                 words.add((OBWord)componentDict.get(wordIds[i]));
-                String eventName = String.format("trace_%d",index);
+                String eventName = String.format("trace_%s",index);
                 if(index == wordIds.length)
                 {
                     events.add("trace_last");

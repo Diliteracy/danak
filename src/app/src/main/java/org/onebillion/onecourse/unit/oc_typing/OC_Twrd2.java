@@ -46,7 +46,7 @@ public class OC_Twrd2 extends OC_Twrd_Text
                     if(withDemo && index == 1 && j>1)
                         continue;
                     Map<String, Object> data = new ArrayMap();
-                    String eventName = String.format("%d%d",index,j);
+                    String eventName = String.format("%s%s",index,j);
                     data.put("text",word.text);
                     data.put("audio",word.audio());
                     if(imageMode && word.imageName != null)
@@ -56,7 +56,7 @@ public class OC_Twrd2 extends OC_Twrd_Text
                     data.put("feedback",j==2?FEEDBACK_TICK:FEEDBACK_NONE);
                     if(i == words.length-1 && words.length > 2)
                     {
-                        data.put("event",String.format("last%d",j));
+                        data.put("event",String.format("last%s",j));
                     }
                     else if(audioScenes.get(eventName) != null)
                     {
@@ -64,7 +64,7 @@ public class OC_Twrd2 extends OC_Twrd_Text
                     }
                     else
                     {
-                        data.put("event",String.format("default%d",j));
+                        data.put("event",String.format("default%s",j));
                     }
                     eventsData.add(data);
                 }

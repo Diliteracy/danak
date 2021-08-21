@@ -106,7 +106,7 @@ public class OC_Lg extends OC_SectionController
             controlsGrid.add(new ArrayList<OBGroup>());
             for(int j=0; j<columns; j++)
             {
-                OBControl control =  objectDict.get(String.format("top_%d_%d",i,j));
+                OBControl control =  objectDict.get(String.format("top_%s_%s",i,j));
 
                 OBGroup shutter = null;
                 if(control.getClass() == OBGroup.class)

@@ -123,7 +123,7 @@ public class OC_FlappyWord extends OC_SectionController
         for(int i=0; i<4; i++)
         {
             List<OBControl> landscapes = new ArrayList<>();
-            for(OBControl landscape : filterControls(String.format("landscape_%d_.*",i)))
+            for(OBControl landscape : filterControls(String.format("landscape_%s_.*",i)))
             {
                 landscape.show();
                 OBControl renderedImage = landscape.copy();
@@ -972,7 +972,7 @@ public class OC_FlappyWord extends OC_SectionController
 
     public void setCurrentScore(int count)
     {
-        letterBoxCounter.setString ( String.format("%d",count));
+        letterBoxCounter.setString ( String.format("%s",count));
         currentScore = count;
     }
 

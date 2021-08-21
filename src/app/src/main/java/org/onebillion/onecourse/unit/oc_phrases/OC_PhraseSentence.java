@@ -291,7 +291,7 @@ public class OC_PhraseSentence extends OC_Reading
 
     public void speakWordAsPartial(OBReadingWord w,String key,boolean wait) throws Exception
     {
-        String fn = String.format("%s_%d",key,w.paraNo);
+        String fn = String.format("%s_%s",key,w.paraNo);
         double ts = w.timeStart,te = w.timeEnd;
         if(slowWordsAvailable)
         {
@@ -424,7 +424,7 @@ public class OC_PhraseSentence extends OC_Reading
 
     public void readParagraph(int pidx,long token,boolean canInterrupt) throws Exception
     {
-        String fn = String.format("%s_%d",currComponentKey,pidx+1);
+        String fn = String.format("%s_%s",currComponentKey,pidx+1);
         readParagraph(pidx,fn,token,canInterrupt);
     }
 
@@ -458,7 +458,7 @@ public class OC_PhraseSentence extends OC_Reading
 
     public void readParagraph(int pidx,long timestamp) throws Exception
     {
-        String fn = String.format("%s_%d",currComponentKey,pidx+1);
+        String fn = String.format("%s_%s",currComponentKey,pidx+1);
         readParagraph(pidx,fn,timestamp);
     }
 
@@ -491,7 +491,7 @@ public class OC_PhraseSentence extends OC_Reading
 
     public boolean syllableAudioExistsForWord(OBReadingWord rw,String key)
     {
-        String localPath = OBAudioManager.audioManager.getAudioPath(String.format("%s_%d",key,rw.paraNo));
+        String localPath = OBAudioManager.audioManager.getAudioPath(String.format("%s_%s",key,rw.paraNo));
         if(localPath != null)
         {
             String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);

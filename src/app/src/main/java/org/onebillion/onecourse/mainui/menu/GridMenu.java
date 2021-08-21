@@ -489,7 +489,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             List<List<OBAnim>> gemAnimsOn = new ArrayList<>();
             List<List<OBAnim>> gemAnimsOff = new ArrayList<>();
             for (int i = 1; i < 6; i++) {
-                OBGroup gem = (OBGroup) box.objectDict.get(String.format("gem_%d", i));
+                OBGroup gem = (OBGroup) box.objectDict.get(String.format("gem_%s", i));
                 List<OBAnim> onAnim = new ArrayList<>();
                 List<OBAnim> offAnim = new ArrayList<>();
                 for (OBControl cont : gem.filterMembers("glow.*")) {
@@ -603,14 +603,14 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             OBControl blockCopy = rectBarBlock.copy();
             blockCopy.show();
             blockCopy.setPosition(OB_Maths.locationForRect(startX + i * blockDist, 0.5f, workRect.frame()));
-            blocks.put(String.format("rect_%d", i), blockCopy);
+            blocks.put(String.format("rect_%s", i), blockCopy);
         }
         rectBar = new OBGroup(new ArrayList<>(blocks.values()));
         rectBar.objectDict = blocks;
     }
 
     private void colorRect(int index, int color) {
-        OBControl rect = rectBar.objectDict.get(String.format("rect_%d", index));
+        OBControl rect = rectBar.objectDict.get(String.format("rect_%s", index));
         if (rect != null) {
             rect.setProperty("fill", color);
             rect.setFillColor(color);
@@ -621,7 +621,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         try {
             final List<OBControl> animSquares = new ArrayList<>();
             for (int i = 0; i < colors.size(); i++) {
-                OBControl square = rectBar.objectDict.get(String.format("rect_%d", i));
+                OBControl square = rectBar.objectDict.get(String.format("rect_%s", i));
                 OBControl squareCopy = new OBControl();
                 squareCopy.setFrame(square.getWorldFrame());
                 squareCopy.setScale(2);
@@ -702,8 +702,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     int level = rectBarColors.size();
 
                     if (level < 3) {
-                        weekAudio1 = getAudioForScene(String.format("week_%d", level), "DEMO");
-                        weekAudio2 = getAudioForScene(String.format("week_%d", level), "DEMO2");
+                        weekAudio1 = getAudioForScene(String.format("week_%s", level), "DEMO");
+                        weekAudio2 = getAudioForScene(String.format("week_%s", level), "DEMO2");
                     } else if (level == totalRectCount / 2) {
                         weekAudio1 = getAudioForScene("week_35", "DEMO");
                         weekAudio2 = getAudioForScene("week_35", "DEMO2");

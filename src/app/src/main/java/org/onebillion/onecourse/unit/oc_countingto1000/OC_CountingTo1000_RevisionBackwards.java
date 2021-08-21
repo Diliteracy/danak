@@ -16,7 +16,7 @@ public class OC_CountingTo1000_RevisionBackwards extends OC_CountingTo1000_Revis
         numbers = new ArrayList();
         for (int i = 0; i < 10; i++)
         {
-            String number = String.format("%d", (10 - i) * 100);
+            String number = String.format("%s", (10 - i) * 100);
             numbers.add(number);
         }
     }

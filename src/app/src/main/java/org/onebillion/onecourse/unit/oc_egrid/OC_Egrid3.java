@@ -55,7 +55,7 @@ public class OC_Egrid3 extends OC_Egrid
             labelsOrder.addAll(labels);
             for(OBLabel lab : labels)
             {
-                String eventName = String.format("%d", index);
+                String eventName = String.format("%s", index);
                 if(audioScenes.get(eventName) != null)
                 {
                     eventsArray.add(eventName);

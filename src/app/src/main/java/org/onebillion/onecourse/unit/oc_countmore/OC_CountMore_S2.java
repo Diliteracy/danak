@@ -177,7 +177,7 @@ public class OC_CountMore_S2 extends OC_SectionController
             i<11;
             i++)
         {
-            house = (OBGroup)objectDict.get(String.format("house_%d",i));
+            house = (OBGroup)objectDict.get(String.format("house_%s",i));
             house.highlight();
             playAudioScene("DEMO",i-1,true);
             house.lowlight();

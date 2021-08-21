@@ -280,7 +280,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
         {
             for (int column = 0; column < cellsPerRow; column++)
             {
-                String number = String.format("%d", numberValue);
+                String number = String.format("%s", numberValue);
                 numbers.add(number);
                 //
                 OBPath box = (OBPath) numberBox.copy();
@@ -813,7 +813,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
         int positionIndex = 1;
         for (OBLabel label : draggableLabelsForPhase3)
         {
-            OBControl placement = objectDict.get(String.format("position%d", positionIndex));
+            OBControl placement = objectDict.get(String.format("position%s", positionIndex));
             PointF destination = OC_Generic.copyPoint(placement.position());
             Path animationPath = OC_Generic.generateBezierPathForControl(label, destination);
             label.setProperty("original_position", destination);

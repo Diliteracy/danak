@@ -109,8 +109,8 @@ public class OC_Count100_Additions
                 box.setMasksToBounds(true);
                 box.setProperty("num_value", n);
 
-                controller.objectDict.put(String.format("box_%d",n), box);
-                controller.objectDict.put(String.format("num_%d",n), txt);
+                controller.objectDict.put(String.format("box_%s",n), box);
+                controller.objectDict.put(String.format("num_%s",n), txt);
 
                 controller.attachControl(box);
                 controller.attachControl(txt);
@@ -159,7 +159,7 @@ public class OC_Count100_Additions
             frame.setFrame(r);
             frame.setBorderWidth(lineSize *1.5f);
             frame.setBorderColor(borderColour);
-            controller.objectDict.put(String.format("frame_%d",count), frame);
+            controller.objectDict.put(String.format("frame_%s",count), frame);
             controller.attachControl(frame);
         }
 
@@ -186,7 +186,7 @@ public class OC_Count100_Additions
             }
             OBGroup groupNums = new OBGroup(numberControls);
             controller.attachControl(groupNums);
-            controller.objectDict.put(String.format("grid_row_%d",i+1), groupNums);
+            controller.objectDict.put(String.format("grid_row_%s",i+1), groupNums);
         }*/
        /* OBGroup group2 = new OBGroup(numbers);
         controller.attachControl(group2);
@@ -221,7 +221,7 @@ public class OC_Count100_Additions
     {
         Map<String,Object> colourEventDict =  (Map<String,Object>)controller.eventsDict.get("colours");
         Map<String,Object> eventAttrs =  (Map<String,Object>)colourEventDict.get("attrs");
-        return OBUtils.colorFromRGBString((String)eventAttrs.get(String.format("col%d",index)));
+        return OBUtils.colorFromRGBString((String)eventAttrs.get(String.format("col%s",index)));
     }
 
 }

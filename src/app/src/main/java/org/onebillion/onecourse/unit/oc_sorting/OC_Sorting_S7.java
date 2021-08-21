@@ -80,7 +80,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         List<OBControl> crds = new ArrayList<>();
         for (int i = 0;i < 6;i++)
         {
-            String nm = String.format("group%d",i);
+            String nm = String.format("group%s",i);
             OBControl c = objectDict.get(nm);
             crds.add(c);
             c.setProperty("tag",i);
