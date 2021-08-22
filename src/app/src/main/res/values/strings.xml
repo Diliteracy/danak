@@ -1,4 +1,5 @@
 <resources>
     <string name="device_admin_label">onebillion</string>
     <string name="device_admin_description">Admin Device Policies Description</string>
+    <string name="acra_toast_text">متاسفانه برنامه متوقف شد. لطفا یک گزارش برای ما ارسال کنید.</string>
 </resources>
