@@ -48,7 +48,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -119,12 +118,6 @@ public class SessionController {
 
     private void doOnIOThread(Runnable runnable) {
         Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingSubscribe();
-    }
-
-    // TODO: rewrite this
-    private long checkNotNull(int order) {
-        Long id = database.listDAO().getListIdByOrder(order);
-        return id == null ? 0 : id;
     }
 
     public void initialize() {
@@ -673,17 +666,20 @@ public class SessionController {
     private void onListMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
-        for (int i = maxOrder ; i > 0 ; i--) {
-            int order = i;
-            long listId = doOnIOThread(() -> checkNotNull(order));
-            if (listId == 0)
-                continue;
-            ListStatusEntity status = studyLists.get(listId);
-            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameById(listId));
-
+        for (Map.Entry<Long, ListStatusEntity> entry : studyLists.entrySet()) {
+            long listId = entry.getKey();
+            // TODO list name is hard coded
+            String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
+            if (listName.equals("danak1.xml")) {
+                listName = "داناک ۱";
+            } else if (listName.equals("danak2.xml")) {
+                listName = "داناک ۲";
+            } else if (listName.equals("danak3.xml")) {
+                listName = "داناک ۳";
+            }
+            // end
             listMenu.createGroup(listId, listName);
-            switch (Objects.requireNonNull(status)) {
+            switch (entry.getValue()) {
                 case NOT_YET_STARTED:
                     listMenu.createButton(listId, IListMenu.Command.START);
                     break;
