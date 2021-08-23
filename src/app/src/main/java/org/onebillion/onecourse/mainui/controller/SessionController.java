@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
+import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -20,8 +21,10 @@ import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.menu.AboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
+import org.onebillion.onecourse.mainui.menu.IAboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.IDisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
@@ -97,6 +100,7 @@ public class SessionController {
     private ILibraryMenu libraryMenu;
     private IListMenu listMenu;
     private IUserMenu userMenu;
+    private IAboutUsMenu aboutUsMenu;
     private OBSectionController currentSection;
 
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
@@ -127,6 +131,17 @@ public class SessionController {
         // now we are initialized
         initialized.set(true);
 
+        // show about us menu
+        if (preferencesManager.getUnitExtraDataManager().shouldShowAboutUs()) {
+            new AboutUsMenu().open();
+            preferencesManager.getUnitExtraDataManager().setShouldShowAboutUs(false);
+            return;
+        }
+
+        setupSession();
+    }
+
+    private void setupSession() {
         // choose star colors
         Collections.shuffle(KCIS_ConfigManager.getInstance().getStarColors());
         for (String s : KCIS_ConfigManager.getInstance().getStarColors()
@@ -227,6 +242,9 @@ public class SessionController {
             listMenu = (IListMenu) section;
             listMenu.setOnButtonClickListener(this::listOnButtonClick);
             onListMenuOpened();
+        } else if (section instanceof IAboutUsMenu) {
+            aboutUsMenu = (IAboutUsMenu) section;
+            onAboutUsMenuOpened();
         } else if (section instanceof IDisallowHourMenu) {
             disallowHourMenu = (IDisallowHourMenu) section;
             disallowHourMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
@@ -263,6 +281,8 @@ public class SessionController {
             onLibraryMenuClosed(true);
         } else if (listMenu != null && listMenu.equals(section)) {
             onListMenuClosed(true);
+        } else if (aboutUsMenu != null && aboutUsMenu.equals(section)) {
+            onAboutUsMenuClosed(true);
         } else if (disallowHourMenu != null && disallowHourMenu.equals(section)) {
             onDisallowHourMenuClosed(true);
         } else if (lowBatteryMenu != null && lowBatteryMenu.equals(section)) {
@@ -719,6 +739,26 @@ public class SessionController {
      */
     private void onListMenuClosed(boolean sectionExited) {
         listMenu = null;
+    }
+
+    ////////////////////// About Us ////////////////////////////
+
+    /**
+     * زمانی که AboutUsMenu باز میشود این متد کال میشود
+     */
+    private void onAboutUsMenuOpened() {
+        new Handler().postDelayed(() -> onAboutUsMenuClosed(false), 15000);
+    }
+
+    /**
+     * زمانی که AboutUsMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onAboutUsMenuClosed(boolean sectionExited) {
+        aboutUsMenu = null;
+
+        if (!sectionExited)
+            setupSession();
     }
 
     ////////////////////// User ////////////////////////////
