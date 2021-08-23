@@ -13,6 +13,7 @@ public class UnitExtraDataManager {
     private final String IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER = "is_work_day_completed_of_list_of_user_";
     private final String CURRENT_USER = "current_user";
     private final String LAST_REACHED_LEVEL_OF_LIST_OF_USER_ = "last_reached_level_of_list_of_user_";
+    private final String SHOULD_SHOW_ABOUT_US = "should_show_about_us";
     private final SharedPreferences prefs;
 
     protected UnitExtraDataManager(Activity activity) {
@@ -76,5 +77,13 @@ public class UnitExtraDataManager {
 
     public int getLastReachedLevel(long userId, long listId) {
         return prefs.getInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, 0);
+    }
+
+    public void setShouldShowAboutUs(boolean shouldShowAboutUs) {
+        prefs.edit().putBoolean(SHOULD_SHOW_ABOUT_US, shouldShowAboutUs).apply();
+    }
+
+    public boolean shouldShowAboutUs() {
+        return prefs.getBoolean(SHOULD_SHOW_ABOUT_US, true);
     }
 }
