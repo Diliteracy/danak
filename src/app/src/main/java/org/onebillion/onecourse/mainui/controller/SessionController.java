@@ -49,6 +49,7 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -686,16 +687,29 @@ public class SessionController {
     private void onListMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        for (Map.Entry<Long, ListStatusEntity> entry : studyLists.entrySet()) {
+
+        // TODO this is hardcoded
+        Map<Long, ListStatusEntity> sortedLists = new LinkedHashMap<>();
+        long danak3id = doOnIOThread(() -> database.listDAO().getListIdByName("danak3.xml"));
+        long danak2id = doOnIOThread(() -> database.listDAO().getListIdByName("danak2.xml"));
+        long danak1id = doOnIOThread(() -> database.listDAO().getListIdByName("danak1.xml"));
+        sortedLists.put(danak3id, studyLists.get(danak3id));
+        sortedLists.put(danak2id, studyLists.get(danak2id));
+        sortedLists.put(danak1id, studyLists.get(danak1id));
+        for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
             long listId = entry.getKey();
             // TODO list name is hard coded
             String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
-            if (listName.equals("danak1.xml")) {
-                listName = "داناک ۱";
-            } else if (listName.equals("danak2.xml")) {
-                listName = "داناک ۲";
-            } else if (listName.equals("danak3.xml")) {
-                listName = "داناک ۳";
+            switch (listName) {
+                case "danak1.xml":
+                    listName = "داناک ۱";
+                    break;
+                case "danak2.xml":
+                    listName = "داناک ۲";
+                    break;
+                case "danak3.xml":
+                    listName = "داناک ۳";
+                    break;
             }
             // end
             listMenu.createGroup(listId, listName);
