@@ -47,7 +47,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         List<String> sequence = (List<String>) currentQuestion.additionalInformation.get("sequence");
         for (int i = 0; i < totalParameters; i++)
         {
-            OBControl numberBox = objectDict.get(String.format("label%d", i + 1));
+            OBControl numberBox = objectDict.get(String.format("label%s", i + 1));
             String number = currentQuestion.distractors.get(i);
             OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
             numberLabel.setProperty("number", number);
@@ -62,7 +62,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         OBPath missingBox = (OBPath) objectDict.get("box");
         for (int i = 0; i < totalSequenceElements; i++)
         {
-            OBControl numberBox = objectDict.get(String.format("sequence%d", i + 1));
+            OBControl numberBox = objectDict.get(String.format("sequence%s", i + 1));
             String number = sequence.get(i);
             //
             if (correctAnswer.equals(number))
@@ -95,7 +95,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         List allParameters = new ArrayList<>();
         for (int i = min; i <= max; i++)
         {
-            allParameters.add(String.format("%d", i));
+            allParameters.add(String.format("%s", i));
         }
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
         int possibleAnswerCount = Integer.parseInt((String) exerciseData.get(kTotalAvailableOptions));

@@ -285,7 +285,7 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
             try {
                 OBControl icon = objectDict.get("icon");
                 int locIndex = 0;
-                @SuppressLint("DefaultLocale") OBControl levelControl = objectDict.get(String.format("level_%d", level));
+                @SuppressLint("DefaultLocale") OBControl levelControl = objectDict.get(String.format("level_%s", level));
                 PointF startPoint = OBMisc.copyPoint(levelControl.position());
                 startPoint.x = icon.position().x;
                 List<OBControl> bookIcons = new ArrayList<>();

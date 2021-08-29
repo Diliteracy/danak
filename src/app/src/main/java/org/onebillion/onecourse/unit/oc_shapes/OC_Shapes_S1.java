@@ -63,7 +63,7 @@ public class OC_Shapes_S1 extends OC_Generic_Event
             bottom = Math.max(control.bottom(), bottom);
         }
         bottom += bounds().height() * 0.04;
-        OBControl place = objectDict.get(String.format("place_%d", currentPlace));
+        OBControl place = objectDict.get(String.format("place_%s", currentPlace));
         OBControl dash = objectDict.get("dash");
         PointF destination = OC_Generic.copyPoint(place.getWorldPosition());
         destination.y = bottom;
@@ -126,7 +126,7 @@ public class OC_Shapes_S1 extends OC_Generic_Event
     {
         setStatus(STATUS_BUSY);
         OBControl control = (OBControl) target;
-        OBControl correctPlaceControl = objectDict.get(String.format("place_%d", currentPlace));
+        OBControl correctPlaceControl = objectDict.get(String.format("place_%s", currentPlace));
         OBControl bottomBar = objectDict.get("bottom_bar");
         if (!bottomBar.frame.contains(pt.x, pt.y)) // outside resting position;
         {

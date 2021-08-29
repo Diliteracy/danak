@@ -178,7 +178,7 @@ public class OC_Generic_DragMultipleObjectsToSameContainer extends OC_Generic_Dr
                 List<OBAnim> animations = new ArrayList<OBAnim>();
                 for (int i = 0; i < contained.size(); i++)
                 {
-                    OBControl subPlacement = objectDict.get(String.format("%s_%d", placement.attributes().get("id"), usedPlacements.get(i)));
+                    OBControl subPlacement = objectDict.get(String.format("%s_%s", placement.attributes().get("id"), usedPlacements.get(i)));
                     PointF newPosition = OC_Generic.copyPoint(subPlacement.getWorldPosition());
                     //
                     OBControl placedObject = contained.get(i);

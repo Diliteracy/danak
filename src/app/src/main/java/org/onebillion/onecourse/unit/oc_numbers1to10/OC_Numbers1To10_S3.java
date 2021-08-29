@@ -336,7 +336,7 @@ public class OC_Numbers1To10_S3 extends OC_Generic_Event
     public void checkDot (OBControl selectedDot) throws Exception
     {
         setStatus(STATUS_CHECKING);
-        OBControl correctDot = objectDict.get(String.format("obj_%d", currentDot));
+        OBControl correctDot = objectDict.get(String.format("obj_%s", currentDot));
         if (selectedDot.equals(correctDot))
         {
             correctDot.disable();

@@ -202,7 +202,7 @@ public class OBVideoPlayer extends OBControl
 
         int cameraWidth = previewSize.getWidth();
         int cameraHeight = previewSize.getHeight();
-        //MainActivity.log(String.format("video size %d %d",cameraWidth,cameraHeight));
+        //MainActivity.log(String.format("video size %s %s",cameraWidth,cameraHeight));
         float wratio = cameraWidth/boundsWidth;
         float hratio = cameraHeight/boundsHeight;
 
@@ -554,7 +554,7 @@ public class OBVideoPlayer extends OBControl
     @Override
     public boolean onError(MediaPlayer mp, int what, int extra)
     {
-        Log.i("mediaplayer",String.format("%d %d",what,extra));
+        Log.i("mediaplayer",String.format("%s %s",what,extra));
         return false;
     }
 

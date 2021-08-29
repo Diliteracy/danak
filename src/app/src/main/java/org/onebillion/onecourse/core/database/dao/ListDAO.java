@@ -24,17 +24,17 @@ interface ListDAO {
     List<Long> getStudyList();
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
-    long getListIdByName(String name);
+    Long getListIdByName(String name);
 
     @Query("SELECT name FROM ListEntity WHERE id = :id")
     String getListNameById(long id);
 
-    @Query("SELECT persianName FROM ListEntity WHERE id = :id")
-    String getListPersianNameById(long id);
-
-    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
-    Long getListIdByOrder(int order);
-
-    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
-    Integer getMaxListOrder();
+//    @Query("SELECT persianName FROM ListEntity WHERE id = :id")
+//    String getListPersianNameById(long id);
+//
+//    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
+//    Long getListIdByOrder(int order);
+//
+//    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
+//    Integer getMaxListOrder();
 }

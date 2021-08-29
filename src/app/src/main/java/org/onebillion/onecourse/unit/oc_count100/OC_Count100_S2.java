@@ -100,7 +100,7 @@ public class OC_Count100_S2 extends OC_SectionController
 
     public String currentPhase()
     {
-        return String.format("%s-%d",currentEvent(), currentIndex);
+        return String.format("%s-%s",currentEvent(), currentIndex);
     }
 
 
@@ -256,7 +256,7 @@ public class OC_Count100_S2 extends OC_SectionController
     private void checkObject(OBControl obj) throws Exception
     {
         int targetNum = Integer.valueOf(nums.get(currentIndex-1));
-        if(obj == objectDict.get(String.format("box_%d",targetNum)))
+        if(obj == objectDict.get(String.format("box_%s",targetNum)))
         {
             animateSelection(targetNum);
             nextPhase();
@@ -279,11 +279,11 @@ public class OC_Count100_S2 extends OC_SectionController
     public void animateSelection(int targetNum) throws Exception
     {
         gotItRightBigTick(false);
-        OBControl obj = objectDict.get(String.format("box_%d",targetNum));
+        OBControl obj = objectDict.get(String.format("box_%s",targetNum));
         obj.setBackgroundColor ( hiliteColour);
         waitSFX();
 
-        OBLabel boxNum = (OBLabel)objectDict.get(String.format("num_%d",targetNum));
+        OBLabel boxNum = (OBLabel)objectDict.get(String.format("num_%s",targetNum));
 
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.colourAnim("backgroundColor",Color.WHITE,obj),OBAnim.colourAnim("colour",numPaintColour,boxNum)),0.25,true,OBAnim.ANIM_LINEAR,this);
 

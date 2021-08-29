@@ -125,7 +125,7 @@ public class OC_Hw3 extends OC_Hw
                     }
                     else
                     {
-                        String eventName = String.format("menu_%d",i+1);
+                        String eventName = String.format("menu_%s",i+1);
                         if(audioScenes.get(eventName) != null)
                         {
                             events.add(eventName);
@@ -384,14 +384,14 @@ public class OC_Hw3 extends OC_Hw
     {
         String prefix = currentPhase < 3 ? "trace" : "write";
         int currentCount = currentPhase < 3 ? currentPhase + 1 : currentPhase - 2;
-        String scene = String.format("%s_%d_%d", prefix, eventIndex, currentCount);
+        String scene = String.format("%s_%s_%s", prefix, eventIndex, currentCount);
         if(audioScenes.get(scene) != null)
         {
             return scene;
         }
         else
         {
-            return String.format("%s_default_%d", prefix, currentCount);
+            return String.format("%s_default_%s", prefix, currentCount);
         }
     }
 
@@ -484,9 +484,9 @@ public class OC_Hw3 extends OC_Hw
     {
         int index = 1;
         boolean playSeparate = (boolean)currentMenuItem.propertyValue("play_separate");
-        while(exampleGroup.objectDict.get(String.format("xbox%d",index)) != null)
+        while(exampleGroup.objectDict.get(String.format("xbox%s",index)) != null)
         {
-            List<OBControl> paths = exampleGroup.filterMembers(String.format("Path%d.*",index),true);
+            List<OBControl> paths = exampleGroup.filterMembers(String.format("Path%s.*",index),true);
             if(paths.size() > 0)
             {
                 for(OBControl p : paths)
@@ -503,7 +503,7 @@ public class OC_Hw3 extends OC_Hw
                 }
             }
             index++;
-            //paths = exampleGroup.filterMembers(String.format("Path%d.*",index),true);
+            //paths = exampleGroup.filterMembers(String.format("Path%s.*",index),true);
 
         }
         if(!playSeparate)

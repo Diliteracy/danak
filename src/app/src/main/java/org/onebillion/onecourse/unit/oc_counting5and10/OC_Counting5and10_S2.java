@@ -56,7 +56,7 @@ public class OC_Counting5and10_S2 extends OC_Generic_Event
                 label.hide();
                 number.show();
                 //
-                objectDict.put(String.format("label_%d", count), label);
+                objectDict.put(String.format("label_%s", count), label);
                 count++;
             }
             //
@@ -206,7 +206,7 @@ public class OC_Counting5and10_S2 extends OC_Generic_Event
         {
             gotItRightBigTick(false);
             //
-            OBControl slot = objectDict.get(String.format("number_%d", correctNumber));
+            OBControl slot = objectDict.get(String.format("number_%s", correctNumber));
             OBAnim moveAnim = OBAnim.moveAnim(slot.getWorldPosition(), number);
             //
             List animations = new ArrayList();

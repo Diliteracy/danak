@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.core.manager.unit;
 
+import android.util.Log;
+
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
@@ -64,7 +66,7 @@ public class UnitManager {
 
     public void updateUnits() {
         try {
-            Completable.fromRunnable(() -> database.unitDAO().deleteAllUnits()).subscribeOn(Schedulers.io()).blockingSubscribe();
+//            Completable.fromRunnable(() -> database.unitDAO().deleteAllUnits()).subscribeOn(Schedulers.io()).blockingSubscribe();
             updateList(STUDY_PREFIX, ListTypeEntity.STUDY);
             updateList(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
             updateList(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
@@ -119,7 +121,7 @@ public class UnitManager {
         for (int i = 0, fileListsSize = xmlFiles.size(); i < fileListsSize; i++) {
             OBXMLNode motherNode = xmlFiles.get(i);
             ListEntity listEntity = extractListEntityFromMotherNode(type, listDirectory, i, motherNode);
-            long listId = doOnIOThread(() -> database.listDAO().getListIdByName(listEntity.name)).blockingGet();
+            long listId = doOnIOThread(() -> checkNotNull(listEntity)).blockingGet();
             if (listId == 0) {
                 insertXMLNode(type, listDirectory, i, motherNode);
                 continue;
@@ -147,10 +149,16 @@ public class UnitManager {
 
     }
 
+    // TODO: rewrite this
+    private long checkNotNull(ListEntity listEntity) {
+        Long id = database.listDAO().getListIdByName(listEntity.name);
+        return id == null ? 0 : id;
+    }
+
     private ListEntity extractListEntityFromMotherNode(ListTypeEntity type, File listDirectory, int i, OBXMLNode motherNode) {
         return new ListEntity(Objects.requireNonNull(listDirectory.listFiles())[i].getName(),
-                motherNode.attributes.get("name"), motherNode.attributes.get("token"), type,
-                Integer.parseInt(motherNode.attributes.get("order")));
+                /*motherNode.attributes.get("name"),*/ motherNode.attributes.get("token"), type
+                /*Integer.parseInt(motherNode.attributes.get("order"))*/);
     }
 
     private UnitWithUnitListEntity makeFlatUnitListWithUnit(Long listId, ArrayList<UnitsWithLevelEntity> unitWithLevelList) {
@@ -202,7 +210,7 @@ public class UnitManager {
 
 
     private <T> Single<T> doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io());
+        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage()));
     }
 
 }

@@ -505,7 +505,7 @@ public class OC_LTrace extends OC_Wordcontroller
         preTrace(i);
         waitForSecs(0.4f);
         movePointerToPoint(dot.position(),-1,true);
-        String demoN = String.format("DEMO%d",i+2);
+        String demoN = String.format("DEMO%s",i+2);
         if (currentAudio(demoN) != null)
         {
             playAudioQueuedSceneIndex(currentEvent(),demoN,0,true);
