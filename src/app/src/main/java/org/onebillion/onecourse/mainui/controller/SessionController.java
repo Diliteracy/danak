@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
+import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -20,8 +21,10 @@ import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.mainui.menu.AboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
+import org.onebillion.onecourse.mainui.menu.IAboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.IDisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
@@ -46,9 +49,9 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -98,6 +101,7 @@ public class SessionController {
     private ILibraryMenu libraryMenu;
     private IListMenu listMenu;
     private IUserMenu userMenu;
+    private IAboutUsMenu aboutUsMenu;
     private OBSectionController currentSection;
 
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
@@ -121,12 +125,6 @@ public class SessionController {
         Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingSubscribe();
     }
 
-    // TODO: rewrite this
-    private long checkNotNull(int order) {
-        Long id = database.listDAO().getListIdByOrder(order);
-        return id == null ? 0 : id;
-    }
-
     public void initialize() {
         if (initialized.get())
             return;
@@ -134,6 +132,17 @@ public class SessionController {
         // now we are initialized
         initialized.set(true);
 
+        // show about us menu
+        if (preferencesManager.getUnitExtraDataManager().shouldShowAboutUs()) {
+            new AboutUsMenu().open();
+            preferencesManager.getUnitExtraDataManager().setShouldShowAboutUs(false);
+            return;
+        }
+
+        setupSession();
+    }
+
+    private void setupSession() {
         // choose star colors
         Collections.shuffle(KCIS_ConfigManager.getInstance().getStarColors());
         for (String s : KCIS_ConfigManager.getInstance().getStarColors()
@@ -234,6 +243,9 @@ public class SessionController {
             listMenu = (IListMenu) section;
             listMenu.setOnButtonClickListener(this::listOnButtonClick);
             onListMenuOpened();
+        } else if (section instanceof IAboutUsMenu) {
+            aboutUsMenu = (IAboutUsMenu) section;
+            onAboutUsMenuOpened();
         } else if (section instanceof IDisallowHourMenu) {
             disallowHourMenu = (IDisallowHourMenu) section;
             disallowHourMenu.getSecretDialog().setOnPasswordEnterListener(this::onPasswordEnter);
@@ -270,6 +282,8 @@ public class SessionController {
             onLibraryMenuClosed(true);
         } else if (listMenu != null && listMenu.equals(section)) {
             onListMenuClosed(true);
+        } else if (aboutUsMenu != null && aboutUsMenu.equals(section)) {
+            onAboutUsMenuClosed(true);
         } else if (disallowHourMenu != null && disallowHourMenu.equals(section)) {
             onDisallowHourMenuClosed(true);
         } else if (lowBatteryMenu != null && lowBatteryMenu.equals(section)) {
@@ -673,17 +687,33 @@ public class SessionController {
     private void onListMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
-        for (int i = maxOrder ; i > 0 ; i--) {
-            int order = i;
-            long listId = doOnIOThread(() -> checkNotNull(order));
-            if (listId == 0)
-                continue;
-            ListStatusEntity status = studyLists.get(listId);
-            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameById(listId));
 
+        // TODO this is hardcoded
+        Map<Long, ListStatusEntity> sortedLists = new LinkedHashMap<>();
+        long danak3id = doOnIOThread(() -> database.listDAO().getListIdByName("danak3.xml"));
+        long danak2id = doOnIOThread(() -> database.listDAO().getListIdByName("danak2.xml"));
+        long danak1id = doOnIOThread(() -> database.listDAO().getListIdByName("danak1.xml"));
+        sortedLists.put(danak3id, studyLists.get(danak3id));
+        sortedLists.put(danak2id, studyLists.get(danak2id));
+        sortedLists.put(danak1id, studyLists.get(danak1id));
+        for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
+            long listId = entry.getKey();
+            // TODO list name is hard coded
+            String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
+            switch (listName) {
+                case "danak1.xml":
+                    listName = "داناک ۱";
+                    break;
+                case "danak2.xml":
+                    listName = "داناک ۲";
+                    break;
+                case "danak3.xml":
+                    listName = "داناک ۳";
+                    break;
+            }
+            // end
             listMenu.createGroup(listId, listName);
-            switch (Objects.requireNonNull(status)) {
+            switch (entry.getValue()) {
                 case NOT_YET_STARTED:
                     listMenu.createButton(listId, IListMenu.Command.START);
                     break;
@@ -723,6 +753,26 @@ public class SessionController {
      */
     private void onListMenuClosed(boolean sectionExited) {
         listMenu = null;
+    }
+
+    ////////////////////// About Us ////////////////////////////
+
+    /**
+     * زمانی که AboutUsMenu باز میشود این متد کال میشود
+     */
+    private void onAboutUsMenuOpened() {
+        new Handler().postDelayed(() -> onAboutUsMenuClosed(false), 15000);
+    }
+
+    /**
+     * زمانی که AboutUsMenu بسته میشود این متد کال میشود
+     * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
+     */
+    private void onAboutUsMenuClosed(boolean sectionExited) {
+        aboutUsMenu = null;
+
+        if (!sectionExited)
+            setupSession();
     }
 
     ////////////////////// User ////////////////////////////
