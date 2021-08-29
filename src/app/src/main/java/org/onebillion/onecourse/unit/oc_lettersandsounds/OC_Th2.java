@@ -366,7 +366,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
         //
         for (int i = 1; i <= touchables.size(); i++)
         {
-            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%d", i));
+            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
             action_showState(control, "normal");
             action_showMouthFrame(control, "mouth_0");
             control.setProperty("value", sets.get(currNo).get(i - 1));
@@ -605,7 +605,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
                     //
                     for (int i = 1; i <= touchables.size(); i++)
                     {
-                        OBGroup head = (OBGroup) objectDict.get(String.format("obj_%d", i));
+                        OBGroup head = (OBGroup) objectDict.get(String.format("obj_%s", i));
                         String value = (String) head.propertyValue("value");
                         //
                         if (!value.equals(correctAnswer)) continue;
@@ -622,7 +622,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
         }
         for (int i = 1; i <= touchables.size(); i++)
         {
-            OBGroup head = (OBGroup) objectDict.get(String.format("obj_%d", i));
+            OBGroup head = (OBGroup) objectDict.get(String.format("obj_%s", i));
             //
             if (statusChanged(timestamp)) break;
             action_playSound(head, timestamp, highlight);

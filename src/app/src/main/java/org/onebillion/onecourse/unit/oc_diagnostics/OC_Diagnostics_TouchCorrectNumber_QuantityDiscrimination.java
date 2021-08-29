@@ -43,7 +43,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         List allParameters = new ArrayList<>();
         for (int i = min; i <= max; i++)
         {
-            allParameters.add(String.format("%d", i));
+            allParameters.add(String.format("%s", i));
         }
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
         int possibleAnswerCount = Integer.parseInt((String) exerciseData.get(kTotalAvailableOptions));
@@ -66,7 +66,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
                 {
                     maxValue = Math.max(Integer.parseInt(value), maxValue);
                 }
-                correctAnswer = String.format("%d", maxValue);
+                correctAnswer = String.format("%s", maxValue);
             }
             else if (comparison.equals(kNumberComparisonSmaller))
             {
@@ -75,7 +75,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
                 {
                     minValue = Math.min(Integer.parseInt(value), minValue);
                 }
-                correctAnswer = String.format("%d", minValue);
+                correctAnswer = String.format("%s", minValue);
             }
             //
             List distractors = selectedParameters;

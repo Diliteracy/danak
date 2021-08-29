@@ -476,7 +476,7 @@ public class OC_Pws extends OC_SectionController
                         targetLabel.setProperty("image",imageName);
 
                 }
-                OBControl locControl = objectDict.get(String.format("loc_%d",index));
+                OBControl locControl = objectDict.get(String.format("loc_%s",index));
                 if(locControl.width() < targetLabel.width())
                     targetLabel.setScale(locControl.width()/targetLabel.width());
                 OBLabel screenLabel = (OBLabel)targetLabel.copy();
@@ -522,14 +522,14 @@ public class OC_Pws extends OC_SectionController
         for(int i=0; i<targetLabels.size(); i++)
         {
             OBControl con = targetLabels.get(i);
-            String matchEvent = String.format("match_%d",i+1);
+            String matchEvent = String.format("match_%s",i+1);
             if(audioScenes.get(matchEvent) != null)
                 matchEvents.add(matchEvent);
             else
                 matchEvents.add("match_default");
             if(withFind)
             {
-                String findEvent = String.format("find_%d",i+1);
+                String findEvent = String.format("find_%s",i+1);
                 if(audioScenes.get(findEvent) != null)
                     findEvents.add(findEvent);
                 else

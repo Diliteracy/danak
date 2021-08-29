@@ -112,7 +112,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     public void readParagraph(int pidx,long token,boolean canInterrupt) throws Exception
     {
-        List<Object> l = (List<Object>)(Object)Collections.singletonList(String.format("p%d_%d",pageNo,pidx+1,true));
+        List<Object> l = (List<Object>)(Object)Collections.singletonList(String.format("p%s_%s",pageNo,pidx+1,true));
         playAudioQueued(l,true);
     }
 
@@ -296,7 +296,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     public String pageName()
     {
-        return String.format("p%d",pageNo);
+        return String.format("p%s",pageNo);
     }
 
     public boolean considerComprehensionQuestions() throws Exception
@@ -641,7 +641,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
         ec.green = 216.0f/255.0f;
         ec.blue = 0.0f;
         ec.contents = im;
-        ec.name = String.format("star%d",i);
+        ec.name = String.format("star%s",i);
         ec.velocity = 0;
         ec.velocityRange = 2;
         ec.emissionRange = (float)(Math.PI * 2.0);

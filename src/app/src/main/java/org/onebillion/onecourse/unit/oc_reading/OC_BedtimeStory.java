@@ -56,9 +56,9 @@ public class OC_BedtimeStory extends OC_SectionController
         for (int i = 0;i < rects.size();i++)
         {
             int j = i + 1;
-            OBPath bar = (OBPath) objectDict.get(String.format("bar%d",j));
-            OBPath rect = (OBPath) objectDict.get(String.format("rect%d",j));
-            OBPath circle = (OBPath) objectDict.get(String.format("obj%d",j));
+            OBPath bar = (OBPath) objectDict.get(String.format("bar%s",j));
+            OBPath rect = (OBPath) objectDict.get(String.format("rect%s",j));
+            OBPath circle = (OBPath) objectDict.get(String.format("obj%s",j));
             bar.setStrokeColor(circle.fillColor());
             bar.setFrame(rect.frame());
             bar.setLineWidth(bar.width()/2f);
@@ -98,7 +98,7 @@ public class OC_BedtimeStory extends OC_SectionController
 
     String fileNameForIndex(int idx)
     {
-        return String.format("para%d_1",idx);
+        return String.format("para%s_1",idx);
     }
 
     void startReading()
@@ -208,7 +208,7 @@ public class OC_BedtimeStory extends OC_SectionController
         lockScreen();
         for (int i = 0;i < 4;i++)
         {
-            OBControl c = objectDict.get(String.format("bar%d",4-i));
+            OBControl c = objectDict.get(String.format("bar%s",4-i));
             setObjectVal(c,0f);
         }
         unlockScreen();
@@ -228,7 +228,7 @@ public class OC_BedtimeStory extends OC_SectionController
         int noBuckets = outBuckets.length;
         for (int i = 0;i < noBuckets;i++)
         {
-            OBControl c = objectDict.get(String.format("bar%d",noBuckets-i));
+            OBControl c = objectDict.get(String.format("bar%s",noBuckets-i));
             float val = (float)Math.log10(outBuckets[i] + 1);
             //float val = (outBuckets[i]);
             //MainActivity.log(String.format("%g",val));

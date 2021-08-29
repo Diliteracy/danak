@@ -116,7 +116,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
             }
         }
         for(Integer num : nums)
-            eventTargets.add(objectDict.get(String.format("circle_%d",num)));
+            eventTargets.add(objectDict.get(String.format("circle_%s",num)));
 
         if(currentMode == MODE_DRAG)
         {
@@ -534,7 +534,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
     }
     public String getPhase()
     {
-        return String.format("%s%d", currentEvent(), currentIndex+1);
+        return String.format("%s%s", currentEvent(), currentIndex+1);
 
     }
 
@@ -635,7 +635,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
                 attachControl(circleCopy);
                 circleCopy.show();
                 circleCopy.setZPosition ( 1);
-                OBLabel label = new OBLabel(String.format("%d",num),OBUtils.standardTypeFace(),fontSize);
+                OBLabel label = new OBLabel(String.format("%s",num),OBUtils.standardTypeFace(),fontSize);
                 label.setColour ( textcolour);
                 OBGroup groupNum = new OBGroup(Arrays.asList((OBControl)label));
                 groupNum.sizeToTightBoundingBox();
@@ -664,7 +664,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
                 fullGroup.setProperty("num_value",num);
                 fullGroup.hide();
                 attachControl(fullGroup);
-                objectDict.put(String.format("circle_%d",num),fullGroup);
+                objectDict.put(String.format("circle_%s",num),fullGroup);
             }
         }
     }
@@ -674,7 +674,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
         List<OBAnim> anims = new ArrayList<>();
         for(int i=1; i<=10; i++)
         {
-            OBGroup circle = (OBGroup)objectDict.get(String.format("circle_%d",80+(row*10) +i));
+            OBGroup circle = (OBGroup)objectDict.get(String.format("circle_%s",80+(row*10) +i));
             circle.setLeft(circle.left()- bounds().width());
             circle.show();
             colourCircle(circle, colour);

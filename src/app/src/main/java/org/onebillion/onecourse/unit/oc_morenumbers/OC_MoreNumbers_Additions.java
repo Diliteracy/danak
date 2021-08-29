@@ -20,7 +20,7 @@ public class OC_MoreNumbers_Additions
     public static void insertIntoGroup(OBGroup group, int num, float size, int colour, PointF position, OC_SectionController sectionController)
     {
         Typeface typeface = OBUtils.standardTypeFace();
-        OBLabel label = new OBLabel(String.format("%d",num),typeface,size);
+        OBLabel label = new OBLabel(String.format("%s",num),typeface,size);
         label.setColour(colour);
         label.setScale(1.0f/group.scale());
         OBGroup numGroup = new OBGroup(Arrays.asList((OBControl)label));

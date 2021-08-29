@@ -270,7 +270,7 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
         int noInts = ib.limit();
         if (noInts == 0)
             return;
-        //MainActivity.log(String.format("Writing buffers for f %d",frameNo));
+        //MainActivity.log(String.format("Writing buffers for f %s",frameNo));
         ib.rewind();
         long bufferDurationus = 1024 * 1000000 / sampleRate;
         long framesInBuffer = 1024;
@@ -285,7 +285,7 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
             sb.sequence = bufferSequenceNo++;
             sb.presentationTimeus = prestimeus + (long)(i * bufferDurationus);
             sb.frameNo = frameNo + i * framesInBuffer;
-            //MainActivity.log(String.format("  writing to buffer %d, us - %d",idx,sb.frameNo));
+            //MainActivity.log(String.format("  writing to buffer %s, us - %s",idx,sb.frameNo));
             sb.stopWriting();
             noInts -= wamt;
             nextBufIdx = (nextBufIdx + 1) % NO_BUFFERS;
@@ -345,12 +345,12 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
         int attempts = 0;
         while (attempts < 3)
         {
-            //MainActivity.log(String.format("Looking for buffer %d",frameNo));
+            //MainActivity.log(String.format("Looking for buffer %s",frameNo));
             int idx = closestBufferToFrameNo(frameNo);
             SimpleBuffer sb = buffers[idx];
             if (sb.startReading())
             {
-                //MainActivity.log(String.format("  reading from buffer %d, f - %d",idx,sb.frameNo));
+                //MainActivity.log(String.format("  reading from buffer %s, f - %s",idx,sb.frameNo));
 
                 short d[] = sb.data;
                 int sz = Math.min(of.length,sb.data.length);
@@ -433,7 +433,7 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
                     {
                         ByteBuffer inputBuffer = codec.getInputBuffer(inputBufferId);
                         boolean fin = fillBuffer(inputBuffer);
-                        //MainActivity.log(String.format("%d bytes read",inputBuffer.limit()));
+                        //MainActivity.log(String.format("%s bytes read",inputBuffer.limit()));
                         if (fin)
                             codec.queueInputBuffer(inputBufferId,0,0,presentationTimeus,BUFFER_FLAG_END_OF_STREAM);
                         else
@@ -445,7 +445,7 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
                     }
                     catch (Exception e)
                     {
-                        MainActivity.log("codec.onInputBufferAvailable player state %d",state);
+                        MainActivity.log("codec.onInputBufferAvailable player state %s",state);
                         if (state < OBAP_FINISHED)
                             e.printStackTrace();
                     }
@@ -468,7 +468,7 @@ public class OBAudioBufferPlayer extends OBGeneralAudioPlayer
                         if (endOfStream)
                         {
                             int framesEnd = (int)(amtWritten + bytesInBuffer) / 2;
-                            MainActivity.log("endofstream %d %d",state,framesEnd);
+                            MainActivity.log("endofstream %s %s",state,framesEnd);
                             if (state != OBAP_FINISHED)
                                 audioTrack.setNotificationMarkerPosition(framesEnd);
                         }

@@ -50,7 +50,7 @@ public class OC_Cwys extends OC_SectionController
         }
         if(!last || audioScenes.get(eventName) == null)
         {
-            eventName = String.format("%s%d",prefix,num);
+            eventName = String.format("%s%s",prefix,num);
         }
         if(audioScenes.get(eventName) != null)
         {
@@ -72,7 +72,7 @@ public class OC_Cwys extends OC_SectionController
                 OC_Cwys_Additions.highlightBlock(block,true);
 
             unlockScreen();
-            playAudio(String.format("plc100_%d",hundredBlocks.size()));
+            playAudio(String.format("plc100_%s",hundredBlocks.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();
@@ -92,7 +92,7 @@ public class OC_Cwys extends OC_SectionController
                 OC_Cwys_Additions.highlightColumn(column,true);
 
             unlockScreen();
-            playAudio(String.format("plc10_%d",tenColumns.size()));
+            playAudio(String.format("plc10_%s",tenColumns.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();
@@ -121,7 +121,7 @@ public class OC_Cwys extends OC_SectionController
                 OC_Cwys_Additions.highlightUnit(unit,true);
 
             unlockScreen();
-            playAudio(String.format("plc1_%d",units.size()));
+            playAudio(String.format("plc1_%s",units.size()));
             waitAudio();
             waitForSecs(0.3f);
             lockScreen();

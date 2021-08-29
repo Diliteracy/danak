@@ -157,7 +157,7 @@ public class OBPresenter extends OBCharacter
                     while (audioMan.isPlaying() || audioMan.isPreparing())
                     {
                         controller.lockScreen();
-                        showOnly(String.format("mouth_%d", mframe), mouth);
+                        showOnly(String.format("mouth_%s", mframe), mouth);
                         nframe = OB_Maths.randomInt(1, 6);
                         if (mframe == nframe)
                         {
@@ -213,7 +213,7 @@ public class OBPresenter extends OBCharacter
                     while (audioMan.isPlaying() || audioMan.isPreparing())
                     {
                         controller.lockScreen();
-                        showOnly(String.format("mouth_%d", mframe), mouth);
+                        showOnly(String.format("mouth_%s", mframe), mouth);
                         controller.unlockScreen();
                         nframe = OB_Maths.randomInt(1, 6);
                         if (mframe == nframe)

@@ -93,8 +93,8 @@ public class OC_PhraseSentenceRead extends OC_PhraseSentence
         int i = 1;
         for(OBReadingPara p : paragraphs)
         {
-            loadTimingsPara(p,getLocalPath(String.format("%s_%d.etpa",currComponentKey,i)),false);
-            loadTimingsPara(p,getLocalPath(String.format("%s_%d.etpa",SlowVersion(currComponentKey,true),i)),true);
+            loadTimingsPara(p,getLocalPath(String.format("%s_%s.etpa",currComponentKey,i)),false);
+            loadTimingsPara(p,getLocalPath(String.format("%s_%s.etpa",SlowVersion(currComponentKey,true),i)),true);
             i++;
         }
 

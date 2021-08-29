@@ -217,7 +217,7 @@ public class OC_Sharing_S4 extends OC_Generic_Event
         lockScreen();
         for (int i = 1; i <= filterControls("group.*").size(); i++)
         {
-            objectDict.get(String.format("place_%d", i + 1)).show();
+            objectDict.get(String.format("place_%s", i + 1)).show();
         }
         unlockScreen();
         //
@@ -235,7 +235,7 @@ public class OC_Sharing_S4 extends OC_Generic_Event
                 lockScreen();
                 for (int i = 1; i <= filterControls("group.*").size(); i++)
                 {
-                    objectDict.get(String.format("place_%d", i + 1)).hide();
+                    objectDict.get(String.format("place_%s", i + 1)).hide();
                 }
                 unlockScreen();
             }

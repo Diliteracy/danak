@@ -167,7 +167,7 @@ public class OC_Counting5and10_S5 extends OC_Generic_Event
         saveStatusClearReplayAudioSetChecking();
         //
         OBControl container = objectDict.get("container");
-        OBGroup group = (OBGroup) objectDict.get(String.format("group_%d", visibleObjectCount));
+        OBGroup group = (OBGroup) objectDict.get(String.format("group_%s", visibleObjectCount));
         if (action_isPositionValid(pt))
         {
             playSfxAudio("cake_show", false);
@@ -196,7 +196,7 @@ public class OC_Counting5and10_S5 extends OC_Generic_Event
                 //
                 for (int i = 1; i <= visibleObjectCount; i++)
                 {
-                    group = (OBGroup) objectDict.get(String.format("group_%d", i));
+                    group = (OBGroup) objectDict.get(String.format("group_%s", i));
                     OBAnim moveAnim = OBAnim.moveAnim((OC_Generic.copyPoint((PointF) group.propertyValue("originalPosition"))), group);
                     animations.add(moveAnim);
 

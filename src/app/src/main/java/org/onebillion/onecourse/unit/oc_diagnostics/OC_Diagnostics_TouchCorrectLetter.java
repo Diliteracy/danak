@@ -57,7 +57,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         String letterCase = (String) exerciseData.get(kLetterCase);
         for (int i = 0; i < totalParameters; i++)
         {
-            OBControl labelBox = objectDict.get(String.format("label%d", i + 1));
+            OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
             String letterName = currentQuestion.distractors.get(i);
             if (letterCase.equals(kUppercase))
             {

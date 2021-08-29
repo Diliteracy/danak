@@ -263,7 +263,7 @@ public class OC_Counting5and10_S6 extends OC_Generic_Event
 
     public void action_tracePath (int pathNumber) throws Exception
     {
-        final OBPath line = (OBPath) objectDict.get(String.format("path_%d", pathNumber));
+        final OBPath line = (OBPath) objectDict.get(String.format("path_%s", pathNumber));
         if (line == null) return;
         //
         lockScreen();
@@ -308,10 +308,10 @@ public class OC_Counting5and10_S6 extends OC_Generic_Event
         setStatus(STATUS_CHECKING);
         //saveStatusClearReplayAudioSetChecking();
         //
-        OBControl correctDot = objectDict.get(String.format("dot_%d", currentAnswer));
+        OBControl correctDot = objectDict.get(String.format("dot_%s", currentAnswer));
         String dotID = (String) dot.attributes().get("id");
         OBLabel selectedNumber = (OBLabel) objectDict.get(dotID.replace("dot", "label"));
-        OBLabel previousNumber = (OBLabel) objectDict.get(String.format("label_%d", currentAnswer - 1));
+        OBLabel previousNumber = (OBLabel) objectDict.get(String.format("label_%s", currentAnswer - 1));
         //
         try
         {

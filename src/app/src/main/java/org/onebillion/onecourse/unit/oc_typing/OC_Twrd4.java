@@ -43,7 +43,7 @@ public class OC_Twrd4 extends OC_Twrd_Text
             {
                 OBWord word = (OBWord)wordComponents.get(wordid);
                 Map<String,Object> data = new ArrayMap();
-                String eventName = String.format("%d",index);
+                String eventName = String.format("%s",index);
                 data.put("text",word.text);
                 data.put("audio",word.audio());
                 if(imageMode && word.imageName != null)

@@ -163,7 +163,7 @@ public class OC_Pws3 extends OC_Pws {
 
         for (int i = 0; i < columnCount; i++) {
             String pattern = keys.get(i);
-            int colour = eventColours.get(String.format("column_%d", i + 1));
+            int colour = eventColours.get(String.format("column_%s", i + 1));
             OBControl columnBox = new OBControl();
             columnBox.setFrame(new RectF(0, 0, columnWidth, columnHeight));
             columnBox.setBackgroundColor(colour);

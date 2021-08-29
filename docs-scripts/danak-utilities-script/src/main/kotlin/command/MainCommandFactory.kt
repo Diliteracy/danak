@@ -20,7 +20,8 @@ class MainCommandFactory : GenericCommandFactory() {
                 "UnitsXmlLineMaker",
                 "UnitsXmlMaker",
                 "WordChecker",
-                "WordReplacer"
+                "WordReplacer",
+                "KCISFcLetCreator"
             ), false
         )
         command.executeCommand(Scanner(System.`in`).nextInt())

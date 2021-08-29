@@ -54,7 +54,7 @@ public class OC_BubbleWrap extends OC_SectionController
             currentObjectId = OB_Maths.randomInt(1, 51);
 
         /*for(int i=1; i<4; i++)
-            OBAudioManager.audioManager.prepare("bubblewrap_pop",String.format("special%d",i));*/
+            OBAudioManager.audioManager.prepare("bubblewrap_pop",String.format("special%s",i));*/
         OBControl imageBox = objectDict.get("image_box");
         RectF fitRect = loadBubblesInBox(imageBox,10,6,imgBubbles);
         imageBox.setFrame(fitRect);
@@ -657,7 +657,7 @@ public class OC_BubbleWrap extends OC_SectionController
                 animateEarthAndPin();
             OBLabel label = textLabels.get(i);
             label.setColour(Color.RED);
-            playAudio(String.format("%d_%d",currentObjectId,i+1));
+            playAudio(String.format("%s_%s",currentObjectId,i+1));
             waitAudio();
             if(!first && statusChanged(time))
                 break;

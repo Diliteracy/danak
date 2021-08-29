@@ -363,7 +363,7 @@ public class OC_CountingTo1000_Revision extends OC_CountingTo1000
         for (int i = 1; i <= 10; i++)
         {
             OBLabel label = (OBLabel) randomLabels.get(i - 1);
-            OBControl placement = objectDict.get(String.format("position%d", i));
+            OBControl placement = objectDict.get(String.format("position%s", i));
             PointF destination = OC_Generic.copyPoint(placement.position());
             Path animationPath = generateBezierPathForControl(label, destination);
             label.setProperty("original_position", destination);

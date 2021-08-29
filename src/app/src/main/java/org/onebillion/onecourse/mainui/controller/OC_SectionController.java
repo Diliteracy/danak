@@ -54,7 +54,7 @@ public class OC_SectionController extends OBSectionController {
     public static String StrAndNo(String s, int n) {
         if (n == 1)
             return s;
-        return String.format("%s%d", s, n);
+        return String.format("%s%s", s, n);
     }
 
     public void setSceneXX(String scene) {
@@ -572,7 +572,7 @@ public class OC_SectionController extends OBSectionController {
     public void showScoreHammerScore(int scoreOutOfTen, boolean questionMode) {
         String script = questionMode ? "scorehammer1" : "scorehammer2";
         Class cls = OBMainViewController.MainViewController().controllerClass("OC_ScoreHammer", "oc-playzone");
-        goToCard(cls, String.format("scorehammer;%s/score=%d", script, scoreOutOfTen), false, "oc-playzone");
+        goToCard(cls, String.format("scorehammer;%s/score=%s", script, scoreOutOfTen), false, "oc-playzone");
     }
 
     @Override

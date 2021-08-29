@@ -45,7 +45,7 @@ public class OC_CountMore_S4h extends OC_SectionController
         targets = new ArrayList<>();
         for (int i = 1; i <= 10; i++)
         {
-            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%d", i));
+            OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
             //OBControl img = control.renderedImageControl();
             //control.setPosition(OBMisc.copyPoint(control.position()));
             OBLabel label = new OBLabel((String) control.attributes().get("num"), OBUtils.standardTypeFace(), 65.0f * control.height() / 131.0f);
@@ -261,7 +261,7 @@ public class OC_CountMore_S4h extends OC_SectionController
                     try
                     {
                         if(!statusChanged(time))
-                            playSFX(String.format("note%d", 10 - targets.size()));
+                            playSFX(String.format("note%s", 10 - targets.size()));
                         if(!statusChanged(time))
                             waitSFX();
                         if(!statusChanged(time))
