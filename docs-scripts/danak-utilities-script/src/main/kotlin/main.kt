@@ -7,7 +7,6 @@ import java.util.*
 fun main(args: Array<String>) {
     showBanner()
     val command = MainCommandFactory().initialize()
-    while (true) {
         try {
             command.listCommands(
                 "Main Menu",
@@ -23,7 +22,7 @@ fun main(args: Array<String>) {
         }
     }
 
-}
+
 
 fun showBanner() {
     colorPrint(File("src/main/resources/banner.txt").readText(),ConsoleColors.YELLOW)

@@ -206,6 +206,7 @@ public class SessionController {
     /**
      * با اجرای هر منو و یا یونیت بلافاصله این متد کال میشود.
      * در این متد میتوانیم مطمعن باشیم که منو و یا یونیت ما در حال اجرا است.
+     *
      * @param section منو یا یونیتی که اجرا شده است
      */
     public void onSectionStarted(OBSectionController section) {
@@ -267,6 +268,7 @@ public class SessionController {
 
     /**
      * به محض خارج شدن از یک منو یا یونیت این متد کال میشود
+     *
      * @param section منو یا یونیتی که از آن خارج شده ایم
      */
     public void onSectionExited(OBSectionController section) {
@@ -293,6 +295,7 @@ public class SessionController {
 
     /**
      * با تغییر وضعیت باتری این متد کال میشود
+     *
      * @return true به معنی این است که باتری از حد مجاز کمتر است
      */
     public boolean onBatteryStatusReceived() {
@@ -323,8 +326,9 @@ public class SessionController {
 
     /**
      * وقتی بر روی دکمه back زده میشود این متد کال میشود
+     *
      * @param previousSection منو یا یونیتی که با استفاده از دکمه بازگشت از آن خارج شدیم
-     * @param currentSection منو یا یونیتی فعلی
+     * @param currentSection  منو یا یونیتی فعلی
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
@@ -356,6 +360,7 @@ public class SessionController {
 
     /**
      * زمانی که SplashScreenMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onSplashScreenMenuClosed(boolean sectionExited) {
@@ -373,6 +378,7 @@ public class SessionController {
 
     /**
      * زمانی که LowBatteryMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onLowBatteryMenuClosed(boolean sectionExited) {
@@ -390,6 +396,7 @@ public class SessionController {
 
     /**
      * زمانی که DisallowHourMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onDisallowHourMenuClosed(boolean sectionExited) {
@@ -426,6 +433,7 @@ public class SessionController {
 
     /**
      * زمانی که StudyMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onStudyMenuClosed(boolean sectionExited) {
@@ -489,7 +497,7 @@ public class SessionController {
         }
         Random random = new Random();
         List<Integer> rectBarColors = new ArrayList<>();
-        for (int i = 0 ; i < currentReachedLevel ; i++) {
+        for (int i = 0; i < currentReachedLevel; i++) {
             rectBarColors.add(rectColors.get(random.nextInt(rectColors.size())));
         }
         gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true,
@@ -548,6 +556,7 @@ public class SessionController {
 
     /**
      * زمانی که GridMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onGridMenuClosed(boolean sectionExited) {
@@ -610,7 +619,7 @@ public class SessionController {
     }
 
     /**
-     *  وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
+     * وقتی بر روی دکمه x مدیا ها در playZoneMenu کلیک میشود، این متد کال میشود
      */
     private void playZoneMenuOnMediaDeleteButtonClick(int index) {
         List<HashMap<String, String>> playZoneMedias = preferencesManager.getPlayZoneMediaManager()
@@ -633,6 +642,7 @@ public class SessionController {
 
     /**
      * زمانی که PlayZoneMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onPlayZoneMenuClosed(boolean sectionExited) {
@@ -673,6 +683,7 @@ public class SessionController {
 
     /**
      * زمانی که LibraryMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onLibraryMenuClosed(boolean sectionExited) {
@@ -688,29 +699,37 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
 
-        // TODO this is hardcoded
         Map<Long, ListStatusEntity> sortedLists = new LinkedHashMap<>();
-        long danak3id = doOnIOThread(() -> database.listDAO().getListIdByName("danak3.xml"));
-        long danak2id = doOnIOThread(() -> database.listDAO().getListIdByName("danak2.xml"));
-        long danak1id = doOnIOThread(() -> database.listDAO().getListIdByName("danak1.xml"));
-        sortedLists.put(danak3id, studyLists.get(danak3id));
-        sortedLists.put(danak2id, studyLists.get(danak2id));
-        sortedLists.put(danak1id, studyLists.get(danak1id));
+
+        ArrayList<Integer> orders = new ArrayList<>();
+        ArrayList<String> names = new ArrayList<>();
+        ArrayList<Long> danakIds = new ArrayList<>();
+
+        List<ListEntity> list = doOnIOThread(() -> database.listDAO().getStudyList());
+
+        for (int j = 0; j < list.size(); j++) {
+            orders.add(j, list.get(j).getOrder());
+            names.add(j, list.get(j).getPersianName());
+            int finalJ = j;
+            danakIds.add(j, doOnIOThread(() -> database.listDAO().getListIdByName(list.get(finalJ).getName())));
+            sortedLists.put(danakIds.get(j), studyLists.get(danakIds.get(j)));
+
+        }
+
         for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
             long listId = entry.getKey();
-            // TODO list name is hard coded
+            Collections.sort(orders);
+
             String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
-            switch (listName) {
-                case "danak1.xml":
-                    listName = "داناک ۱";
-                    break;
-                case "danak2.xml":
-                    listName = "داناک ۲";
-                    break;
-                case "danak3.xml":
-                    listName = "داناک ۳";
-                    break;
+            for (int i = 0; i < list.size(); i++) {
+                for(int j = 0; j < list.size(); j++){
+                    if (list.get(i).getOrder() == orders.get(j)) {
+                        if(listName.equals(list.get(i).getName()))
+                            listName = list.get(i).getPersianName();
+                    }
+                }
             }
+
             // end
             listMenu.createGroup(listId, listName);
             switch (entry.getValue()) {
@@ -747,8 +766,9 @@ public class SessionController {
         listMenu.close(() -> onListMenuClosed(false));
     }
 
-     /**
+    /**
      * زمانی که ListMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onListMenuClosed(boolean sectionExited) {
@@ -766,6 +786,7 @@ public class SessionController {
 
     /**
      * زمانی که AboutUsMenu بسته میشود این متد کال میشود
+     *
      * @param sectionExited true نشان دهنده این است که منو توسط OC_SectionController بسته شده است
      */
     private void onAboutUsMenuClosed(boolean sectionExited) {
@@ -794,7 +815,8 @@ public class SessionController {
         MainViewController().setBottomLeftLabel(userEntity.toString());
     }
 
-    private void userMenuOnSaveButtonClicked(long userId, String firstName, String lastName) {
+    private void userMenuOnSaveButtonClicked(long userId, String firstName, String
+            lastName) {
         if (firstName.length() == 0 || lastName.length() == 0) {
             Toast.makeText(MainActivity.mainActivity,
                     "نام و نام خانوادگی نباید خالی باشند.", Toast.LENGTH_LONG).show();
@@ -850,6 +872,7 @@ public class SessionController {
 
     /**
      * زمانی که کاربر پسوردی را در secret dialog وارد میکند این متد کال میشود
+     *
      * @param password پسوردی که کاربر وارد کرده است
      */
     private void onPasswordEnter(String password) {
@@ -904,7 +927,7 @@ public class SessionController {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            if(!sectionController._aborting)
+            if (!sectionController._aborting)
                 sectionController.exitEvent();
             return;
         }
@@ -915,7 +938,7 @@ public class SessionController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if(!sectionController._aborting)
+        if (!sectionController._aborting)
             sectionController.exitEvent();
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
@@ -948,11 +971,9 @@ public class SessionController {
 
     private void startUnit(final UnitEntity unit, boolean hideBackButton) {
         final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
-        new OBRunnableSyncUI()
-        {
+        new OBRunnableSyncUI() {
             @Override
-            public void ex ()
-            {
+            public void ex() {
                 String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
 
                 try {
@@ -961,9 +982,9 @@ public class SessionController {
                     if (hideBackButton) {
                         buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
                     }
-                    if(MainViewController().pushViewControllerWithNameConfig(
+                    if (MainViewController().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
-                            true,true,unit.getParams())) {
+                            true, true, unit.getParams())) {
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                             OBSystemsManager.sharedManager.setCurrentUnit(
                                     unit.getId());
@@ -971,9 +992,7 @@ public class SessionController {
                         // todo
 //                        startUnitInstanceTimeout(currentUnitInstance);
 //                        openingCallback.run(currentUnitInstance, true);
-                    }
-                    else
-                    {
+                    } else {
                         if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                             Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " hasn't been converted to Android yet.", Toast.LENGTH_LONG).show();
                         }
@@ -984,9 +1003,7 @@ public class SessionController {
 //                        signalUnitSucceeded();
 //                        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
                     }
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
                         Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " failed to open.", Toast.LENGTH_LONG).show();
                     }
@@ -1154,7 +1171,7 @@ public class SessionController {
             } catch (Exception e) {
                 e.printStackTrace();
             } finally {
-                if(db != null)
+                if (db != null)
                     db.commitTransaction();
             }
 
@@ -1187,7 +1204,7 @@ public class SessionController {
         int startStep = Math.max(lastCompletedStep - (currentStudyUnitIndex - 2), 1);
         List<Boolean> unitsSkipped = doOnIOThread(() -> database.userActivityDAO()
                 .isUnitsSkipped(currentUserId, activeListId, startStep, lastCompletedStep));
-        for (int i = 0 ; i < unitsSkipped.size() ; i++) {
+        for (int i = 0; i < unitsSkipped.size(); i++) {
             if (unitsSkipped.get(i)) {
                 correctStarColors.add(null);
                 continue;
