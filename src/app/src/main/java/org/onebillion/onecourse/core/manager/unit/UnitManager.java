@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 
+import io.reactivex.rxjava3.annotations.NonNull;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
@@ -36,15 +37,18 @@ public class UnitManager {
     public static final String PLAY_ZONE_PREFIX = "playzone_fa";
     public static final String LIBRARY_PREFIX = "library_fa";
     public static final String STUDY_PREFIX = "community_fa";
+
     File masterList;
     ApplicationDatabase database;
+
 
     public UnitManager(ApplicationDatabase database, File parentDirectory) {
         this.masterList = new File(parentDirectory, "masterlists");
         this.database = database;
     }
 
-    public void loadOrUpdateUnits() {
+    public void loadOrUpdateUnits() throws IOException, XmlPullParserException {
+        //insertNameAndOrder();
         if (unitsAreEmpty()) loadUnits();
         else updateUnits();
     }
@@ -75,7 +79,6 @@ public class UnitManager {
         }
     }
 
-
     public Map<Long, ListStatusEntity> getStudyListsWithProgress(Long userId) {
         List<Long> listIDs = doOnIOThread(() -> database.unitListDAO().getStudyLists()).blockingGet();
         List<OccurrenceEntity> occurrences = doOnIOThread(() -> database.userActivityDAO().getHowManyOfEachListExistInUserActivity(userId)).blockingGet();
@@ -92,7 +95,6 @@ public class UnitManager {
         }
         return result;
     }
-
 
     private ListStatusEntity getStatusWithUnitCountOccurrence(long unitCount, int occurrence) {
         if (unitCount == occurrence) return ListStatusEntity.COMPLETED;
@@ -157,8 +159,9 @@ public class UnitManager {
 
     private ListEntity extractListEntityFromMotherNode(ListTypeEntity type, File listDirectory, int i, OBXMLNode motherNode) {
         return new ListEntity(Objects.requireNonNull(listDirectory.listFiles())[i].getName(),
-                /*motherNode.attributes.get("name"),*/ motherNode.attributes.get("token"), type
-                /*Integer.parseInt(motherNode.attributes.get("order"))*/);
+                motherNode.attributes.get("token"),
+                type, motherNode.attributes.get("name"),
+                Integer.parseInt(motherNode.attributes.get("order")));
     }
 
     private UnitWithUnitListEntity makeFlatUnitListWithUnit(Long listId, ArrayList<UnitsWithLevelEntity> unitWithLevelList) {
@@ -181,7 +184,8 @@ public class UnitManager {
 
     private ArrayList<OBXMLNode> extractXmlFilesFromListDirectory(File listDirectory) throws IOException, XmlPullParserException {
         ArrayList<OBXMLNode> result = new ArrayList<>();
-        for (File file : Objects.requireNonNull(listDirectory.listFiles())) result.add(processNode(file));
+        for (File file : Objects.requireNonNull(listDirectory.listFiles()))
+            result.add(processNode(file));
         return result;
     }
 
@@ -191,7 +195,6 @@ public class UnitManager {
         List<OBXMLNode> nodes = obxmlManager.parseFile(targetStream);
         return nodes.get(0);
     }
-
 
     private ArrayList<UnitsWithLevelEntity> getUnitsFromNode(OBXMLNode mother) {
         ArrayList<UnitsWithLevelEntity> result = new ArrayList<>();
@@ -208,9 +211,45 @@ public class UnitManager {
         return result;
     }
 
-
     private <T> Single<T> doOnIOThread(Callable<T> callable) {
         return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage()));
+    }
+
+    private void insertNameAndOrder() throws IOException, XmlPullParserException {
+
+        List<ListEntity> playZoneLists = doOnIOThread(() -> database.listDAO().getPlayZoneLists()).blockingGet();
+        File listDirectoryPlay = new File(masterList, PLAY_ZONE_PREFIX + "/lists");
+        ArrayList<OBXMLNode> xmlFilesPlay = extractXmlFilesFromListDirectory(listDirectoryPlay);
+        for (int i = 0; i < playZoneLists.size(); i++) {
+            OBXMLNode motherNode = xmlFilesPlay.get(i);
+            playZoneLists.get(i).setPersianName(motherNode.attributes.get("name"));
+            playZoneLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
+            playZoneLists.get(i).setName(motherNode.nodeName);
+        }
+
+
+        List<ListEntity> libraryLists = doOnIOThread(() -> database.listDAO().getLibraryLists()).blockingGet();
+        File listDirectoryLibrary = new File(masterList, LIBRARY_PREFIX + "/lists");
+        ArrayList<OBXMLNode> xmlFilesLibrary = extractXmlFilesFromListDirectory(listDirectoryLibrary);
+        for (int i = 0; i < libraryLists.size(); i++) {
+            OBXMLNode motherNode = xmlFilesLibrary.get(i);
+            libraryLists.get(i).setPersianName(motherNode.attributes.get("name"));
+            libraryLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
+            libraryLists.get(i).setName(motherNode.nodeName);
+
+        }
+
+
+        File listDirectory = new File(masterList, STUDY_PREFIX + "/lists");
+        ArrayList<OBXMLNode> xmlFiles = extractXmlFilesFromListDirectory(listDirectory);
+        List<ListEntity> studyLists = doOnIOThread(() -> database.listDAO().getStudyList()).blockingGet();
+        for (int i = 0; i < libraryLists.size(); i++) {
+            OBXMLNode motherNode = xmlFiles.get(i);
+            studyLists.get(i).setPersianName(motherNode.attributes.get("name"));
+            studyLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
+            studyLists.get(i).setName(motherNode.nodeName);
+
+        }
     }
 
 }

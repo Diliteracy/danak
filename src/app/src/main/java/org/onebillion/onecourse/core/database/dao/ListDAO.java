@@ -20,21 +20,21 @@ interface ListDAO {
     @Query("SELECT * FROM ListEntity WHERE type = 'PLAY_ZONE'")
     List<ListEntity> getPlayZoneLists();
 
-    @Query("SELECT id FROM ListEntity WHERE type='STUDY'")
-    List<Long> getStudyList();
+    @Query("SELECT * FROM ListEntity WHERE type='STUDY'")
+    List<ListEntity> getStudyList();
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
-    Long getListIdByName(String name);
+    long getListIdByName(String name);
 
     @Query("SELECT name FROM ListEntity WHERE id = :id")
     String getListNameById(long id);
 
-//    @Query("SELECT persianName FROM ListEntity WHERE id = :id")
-//    String getListPersianNameById(long id);
-//
-//    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
-//    Long getListIdByOrder(int order);
-//
-//    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
-//    Integer getMaxListOrder();
+    @Query("SELECT persianName FROM ListEntity WHERE `order` = :order")
+    String getListPersianNameByOrder(int order);
+
+    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
+    Long getListIdByOrder(int order);
+
+    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
+    Integer getMaxListOrder();
 }
