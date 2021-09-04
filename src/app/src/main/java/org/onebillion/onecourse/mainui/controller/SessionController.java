@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
+import android.os.Build;
 import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
@@ -48,6 +49,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -58,6 +60,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
@@ -65,7 +68,12 @@ import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
+import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.NOT_YET_STARTED;
+import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.STARTED;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
+
+import androidx.annotation.RequiresApi;
 
 public class SessionController {
 
@@ -698,13 +706,14 @@ public class SessionController {
     private void onListMenuOpened() {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-
         Map<Long, ListStatusEntity> sortedLists = new LinkedHashMap<>();
+        Map<Integer, String> a = new LinkedHashMap<>();
 
         ArrayList<Integer> orders = new ArrayList<>();
         ArrayList<String> names = new ArrayList<>();
+        ArrayList<ListStatusEntity> status = new ArrayList<>();
         ArrayList<Long> danakIds = new ArrayList<>();
-
+        Map<Integer, Long> mainId = new LinkedHashMap<>();
         List<ListEntity> list = doOnIOThread(() -> database.listDAO().getStudyList());
 
         for (int j = 0; j < list.size(); j++) {
@@ -713,38 +722,61 @@ public class SessionController {
             int finalJ = j;
             danakIds.add(j, doOnIOThread(() -> database.listDAO().getListIdByName(list.get(finalJ).getName())));
             sortedLists.put(danakIds.get(j), studyLists.get(danakIds.get(j)));
-
         }
+
+        Collections.sort(orders);
 
         for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
             long listId = entry.getKey();
-            Collections.sort(orders);
+            int listOrder = doOnIOThread(() -> database.listDAO().getOrderById(listId));
+            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameByOrder(listOrder));
+            a.put(listOrder, listName);
+            mainId.put(listOrder,doOnIOThread(() -> database.listDAO().getListIdByOrder(listOrder)));
+            status.add(entry.getValue());
+        }
 
-            String listName = doOnIOThread(() -> database.listDAO().getListNameById(listId));
-            for (int i = 0; i < list.size(); i++) {
-                for(int j = 0; j < list.size(); j++){
-                    if (list.get(i).getOrder() == orders.get(j)) {
-                        if(listName.equals(list.get(i).getName()))
-                            listName = list.get(i).getPersianName();
-                    }
-                }
-            }
+        LinkedHashMap<Integer, String> sortedMap = new LinkedHashMap<>();
 
-            // end
-            listMenu.createGroup(listId, listName);
-            switch (entry.getValue()) {
-                case NOT_YET_STARTED:
-                    listMenu.createButton(listId, IListMenu.Command.START);
-                    break;
-                case STARTED:
-                    listMenu.createButton(listId, IListMenu.Command.START_OVER);
-                    listMenu.createButton(listId, IListMenu.Command.CONTINUE);
-                    break;
-                case COMPLETED:
-                    listMenu.createButton(listId, IListMenu.Command.START_OVER);
-                    break;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            a.entrySet()
+                    .stream()
+                    .sorted(Map.Entry.comparingByKey(Comparator.reverseOrder()))
+                    .forEachOrdered(x -> sortedMap.put(x.getKey(), x.getValue()));
+        }
+
+        for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
+            for (int i = 0; i < mainId.size(); i++) {
+                if (entry.getKey() == mainId.get(i))
+                    status.add(i, entry.getValue());
             }
         }
+
+
+        for (Map.Entry<Integer, String> entry : sortedMap.entrySet()) {
+            Collections.sort(orders, Collections.reverseOrder());
+            int order = entry.getKey();
+            int c = 0;
+            for (int i = 0; i < orders.size(); i++) {
+                if (order == orders.get(i))
+                    c = i;
+            }
+            long id = mainId.get(order);
+            listMenu.createGroup(id, sortedMap.get(order));
+            switch (status.get(c)) {
+                case NOT_YET_STARTED:
+                    listMenu.createButton(id, IListMenu.Command.START);
+                    break;
+                case STARTED:
+                    listMenu.createButton(id, IListMenu.Command.START_OVER);
+                    listMenu.createButton(id, IListMenu.Command.CONTINUE);
+                    break;
+                case COMPLETED:
+                    listMenu.createButton(id, IListMenu.Command.START_OVER);
+                    break;
+
+            }
+        }
+
         listMenu.refreshGroups();
     }
 
@@ -1101,7 +1133,7 @@ public class SessionController {
         if (DayHelper.getCurrentDay() > preferencesManager
                 .getUnitExtraDataManager().getLastWorkDay(currentUserId, activeListId)) {
             Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-            if (studyLists.get(activeListId) == ListStatusEntity.COMPLETED) {
+            if (studyLists.get(activeListId) == COMPLETED) {
                 preferencesManager.getUnitExtraDataManager().setActiveStudyList(currentUserId, -1);
                 new ListMenu().open();
                 return;
