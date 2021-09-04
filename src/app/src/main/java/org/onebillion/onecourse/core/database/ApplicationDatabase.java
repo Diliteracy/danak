@@ -5,6 +5,9 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+
 import org.onebillion.onecourse.core.database.dao.*;
 import org.onebillion.onecourse.core.database.entity.*;
 import org.onebillion.onecourse.core.database.converter.EnumConverter;
@@ -18,7 +21,7 @@ import org.onebillion.onecourse.core.database.converter.EnumConverter;
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 1)
+        version = 2)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";
@@ -39,7 +42,15 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
+                    .addMigrations(MIGRATION_1_2)
                     .build();
         return instance;
     }
+
+    static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            // Since we didn't alter the table, there's nothing else to do here.
+        }
+    };
 }
