@@ -45,7 +45,7 @@ public class OC_Grid33S extends OC_Wordcontroller
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
-        sounds = Arrays.asList(parameters.get("sounds").split(","));
+        sounds = Arrays.asList(parameters.get("sounds").replaceAll("\\s","").split(","));
         setUpLabels(Color.WHITE);
         currNo = 0;
         int noscenes =(int)words.size()  + 1;
