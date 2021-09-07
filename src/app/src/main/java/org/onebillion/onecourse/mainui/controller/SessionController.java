@@ -469,7 +469,7 @@ public class SessionController {
         // grid
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
-            unitIcons.add(getStudyUnitIconPath(unitEntity.getIcon()));
+            unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
         }
         gridMenu.resetGrid(unitIcons);
 
@@ -502,7 +502,7 @@ public class SessionController {
     private void onGridMenuOpenedByRemus() {
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
-            unitIcons.add(getStudyUnitIconPath(unitEntity.getIcon()));
+            unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
         }
         gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
@@ -1202,12 +1202,16 @@ public class SessionController {
         return "masterlists/community_fa/icons/" + icon + ".png";
     }
 
+    private String getStudyUnitSmallIconPath(String icon) {
+        return "masterlists/community_fa/icons/" + icon + "_small.png";
+    }
+
     private String getPlayZoneUnitIconPath(String icon) {
         return "masterlists/playzone_fa/icons/" + icon + ".png";
     }
 
     private String getLibraryUnitIconPath(String icon) {
-        return "masterlists/library_fa/icons/" + icon + ".png";
+        return "masterlists/library_fa/icons/" + icon + "_small.png";
     }
 
     //////////////////// SECTIONS /////////////////////////////////
