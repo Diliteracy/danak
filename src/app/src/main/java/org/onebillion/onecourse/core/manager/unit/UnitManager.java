@@ -48,7 +48,7 @@ public class UnitManager {
     }
 
     public void loadOrUpdateUnits() throws IOException, XmlPullParserException {
-        //insertNameAndOrder();
+        insertNameAndOrder();
         if (unitsAreEmpty()) loadUnits();
         else updateUnits();
     }
@@ -236,9 +236,7 @@ public class UnitManager {
             libraryLists.get(i).setPersianName(motherNode.attributes.get("name"));
             libraryLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
             libraryLists.get(i).setName(motherNode.nodeName);
-
         }
-
 
         File listDirectory = new File(masterList, STUDY_PREFIX + "/lists");
         ArrayList<OBXMLNode> xmlFiles = extractXmlFilesFromListDirectory(listDirectory);

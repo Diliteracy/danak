@@ -26,9 +26,6 @@ interface ListDAO {
     @Query("SELECT id FROM ListEntity WHERE name = :name")
     long getListIdByName(String name);
 
-    @Query("SELECT name FROM ListEntity WHERE id = :id")
-    String getListNameById(long id);
-
     @Query("SELECT persianName FROM ListEntity WHERE `order` = :order")
     String getListPersianNameByOrder(int order);
 
@@ -38,6 +35,5 @@ interface ListDAO {
     @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
     Integer getMaxListOrder();
 
-    @Query("SELECT `order` FROM ListEntity WHERE id = :id")
-    Integer getOrderById(long id);
+
 }
