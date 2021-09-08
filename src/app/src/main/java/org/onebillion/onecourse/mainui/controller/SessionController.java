@@ -54,6 +54,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
@@ -704,79 +705,32 @@ public class SessionController {
      * زمانی که ListMenu باز میشود این متد کال میشود
      */
     private void onListMenuOpened() {
+
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        Map<Long, ListStatusEntity> sortedLists = new LinkedHashMap<>();
-        Map<Integer, String> a = new LinkedHashMap<>();
+        int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
+        for (int i = maxOrder ; i > 0 ; i--) {
+            int order = i;
+            long listId = doOnIOThread(() -> database.listDAO().getListIdByOrder(order));
+            if (listId == 0)
+                continue;
+            ListStatusEntity status = studyLists.get(listId);
+            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameByOrder(order));
 
-        ArrayList<Integer> orders = new ArrayList<>();
-        ArrayList<String> names = new ArrayList<>();
-        ArrayList<ListStatusEntity> status = new ArrayList<>();
-        ArrayList<Long> danakIds = new ArrayList<>();
-        Map<Integer, Long> mainId = new LinkedHashMap<>();
-        List<ListEntity> list = doOnIOThread(() -> database.listDAO().getStudyList());
-
-        for (int j = 0; j < list.size(); j++) {
-            orders.add(j, list.get(j).getOrder());
-            names.add(j, list.get(j).getPersianName());
-            int finalJ = j;
-            danakIds.add(j, doOnIOThread(() -> database.listDAO().getListIdByName(list.get(finalJ).getName())));
-            sortedLists.put(danakIds.get(j), studyLists.get(danakIds.get(j)));
-        }
-
-        Collections.sort(orders);
-
-        for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
-            long listId = entry.getKey();
-            int listOrder = doOnIOThread(() -> database.listDAO().getOrderById(listId));
-            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameByOrder(listOrder));
-            a.put(listOrder, listName);
-            mainId.put(listOrder,doOnIOThread(() -> database.listDAO().getListIdByOrder(listOrder)));
-            status.add(entry.getValue());
-        }
-
-        LinkedHashMap<Integer, String> sortedMap = new LinkedHashMap<>();
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            a.entrySet()
-                    .stream()
-                    .sorted(Map.Entry.comparingByKey(Comparator.reverseOrder()))
-                    .forEachOrdered(x -> sortedMap.put(x.getKey(), x.getValue()));
-        }
-
-        for (Map.Entry<Long, ListStatusEntity> entry : sortedLists.entrySet()) {
-            for (int i = 0; i < mainId.size(); i++) {
-                if (entry.getKey() == mainId.get(i))
-                    status.add(i, entry.getValue());
-            }
-        }
-
-
-        for (Map.Entry<Integer, String> entry : sortedMap.entrySet()) {
-            Collections.sort(orders, Collections.reverseOrder());
-            int order = entry.getKey();
-            int c = 0;
-            for (int i = 0; i < orders.size(); i++) {
-                if (order == orders.get(i))
-                    c = i;
-            }
-            long id = mainId.get(order);
-            listMenu.createGroup(id, sortedMap.get(order));
-            switch (status.get(c)) {
+            listMenu.createGroup(listId, listName);
+            switch (Objects.requireNonNull(status)) {
                 case NOT_YET_STARTED:
-                    listMenu.createButton(id, IListMenu.Command.START);
+                    listMenu.createButton(listId, IListMenu.Command.START);
                     break;
                 case STARTED:
-                    listMenu.createButton(id, IListMenu.Command.START_OVER);
-                    listMenu.createButton(id, IListMenu.Command.CONTINUE);
+                    listMenu.createButton(listId, IListMenu.Command.START_OVER);
+                    listMenu.createButton(listId, IListMenu.Command.CONTINUE);
                     break;
                 case COMPLETED:
-                    listMenu.createButton(id, IListMenu.Command.START_OVER);
+                    listMenu.createButton(listId, IListMenu.Command.START_OVER);
                     break;
-
             }
         }
-
         listMenu.refreshGroups();
     }
 
