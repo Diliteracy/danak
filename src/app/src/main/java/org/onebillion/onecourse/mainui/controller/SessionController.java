@@ -1,7 +1,6 @@
 package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
-import android.os.Build;
 import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
@@ -49,9 +48,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -61,7 +58,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.stream.Stream;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
@@ -70,11 +66,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
-import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.NOT_YET_STARTED;
-import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.STARTED;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
-
-import androidx.annotation.RequiresApi;
 
 public class SessionController {
 
@@ -711,7 +703,7 @@ public class SessionController {
         int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
         for (int i = maxOrder ; i > 0 ; i--) {
             int order = i;
-            long listId = doOnIOThread(() -> database.listDAO().getListIdByOrder(order));
+            long listId = doOnIOThread(() -> database.listDAO().getStudyListIdByOrder(order));
             if (listId == 0)
                 continue;
             ListStatusEntity status = studyLists.get(listId);
