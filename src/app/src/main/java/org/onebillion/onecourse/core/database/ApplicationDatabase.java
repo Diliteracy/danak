@@ -54,7 +54,7 @@ public abstract class ApplicationDatabase extends RoomDatabase {
             database.execSQL("ALTER TABLE ListEntity "
                     + " ADD COLUMN persianName TEXT");
             database.execSQL("ALTER TABLE ListEntity "
-                    + " ADD COLUMN 'order' INTEGER");
+                    + " ADD COLUMN 'order' INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

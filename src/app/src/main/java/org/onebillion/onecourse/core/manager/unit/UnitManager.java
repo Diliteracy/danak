@@ -27,8 +27,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 
-import io.reactivex.rxjava3.annotations.NonNull;
 import io.reactivex.rxjava3.core.Completable;
+import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
@@ -127,6 +127,8 @@ public class UnitManager {
                 insertXMLNode(type, listDirectory, i, motherNode);
                 continue;
             }
+            listEntity.setId(listId);
+            doOnIOThread(() -> database.listDAO().update(listEntity));
             List<UnitListEntity> databaseItems = doOnIOThread(() -> database.unitListDAO().getUnitsByListId(listId)).blockingGet();
             ArrayList<UnitsWithLevelEntity> unitWithLevelList = getUnitsFromNode(motherNode);
             UnitWithUnitListEntity unitWithUnitListEntities = makeFlatUnitListWithUnit(listId, unitWithLevelList);
@@ -214,4 +216,7 @@ public class UnitManager {
         return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage()));
     }
 
+    private void doOnIOThread(Runnable runnable) {
+        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage())).blockingSubscribe();
+    }
 }

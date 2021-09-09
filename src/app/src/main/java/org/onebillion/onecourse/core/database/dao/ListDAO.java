@@ -4,6 +4,8 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
+
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 
 import java.util.List;
@@ -13,6 +15,9 @@ public
 interface ListDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     Long insert(ListEntity entity);
+
+    @Update
+    void update(ListEntity entity);
 
     @Query("SELECT * FROM ListEntity WHERE type = 'LIBRARY'")
     List<ListEntity> getLibraryLists();
