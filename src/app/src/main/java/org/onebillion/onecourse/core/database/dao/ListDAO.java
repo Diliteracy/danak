@@ -30,7 +30,7 @@ interface ListDAO {
     String getListPersianNameByOrder(int order);
 
     @Query("SELECT id FROM ListEntity WHERE type='STUDY' and `order` = :order")
-    Long getStudyListIdByOrder(int order);
+    long getStudyListIdByOrder(int order);
 
     @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
     Integer getMaxListOrder();
