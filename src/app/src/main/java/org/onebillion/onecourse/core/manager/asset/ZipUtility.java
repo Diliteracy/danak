@@ -52,9 +52,6 @@ public class ZipUtility implements IZip{
         }
 
         while (!progressMonitor.getState().equals(ProgressMonitor.State.READY)) {
-            int p = progressMonitor.getPercentDone();
-            listener.onWork(p);
-
             try {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
