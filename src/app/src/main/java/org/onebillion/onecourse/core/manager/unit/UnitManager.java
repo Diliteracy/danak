@@ -48,7 +48,6 @@ public class UnitManager {
     }
 
     public void loadOrUpdateUnits() throws IOException, XmlPullParserException {
-        insertNameAndOrder();
         if (unitsAreEmpty()) loadUnits();
         else updateUnits();
     }
@@ -213,41 +212,6 @@ public class UnitManager {
 
     private <T> Single<T> doOnIOThread(Callable<T> callable) {
         return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage()));
-    }
-
-    private void insertNameAndOrder() throws IOException, XmlPullParserException {
-
-        List<ListEntity> playZoneLists = doOnIOThread(() -> database.listDAO().getPlayZoneLists()).blockingGet();
-        File listDirectoryPlay = new File(masterList, PLAY_ZONE_PREFIX + "/lists");
-        ArrayList<OBXMLNode> xmlFilesPlay = extractXmlFilesFromListDirectory(listDirectoryPlay);
-        for (int i = 0; i < playZoneLists.size(); i++) {
-            OBXMLNode motherNode = xmlFilesPlay.get(i);
-            playZoneLists.get(i).setPersianName(motherNode.attributes.get("name"));
-            playZoneLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
-            playZoneLists.get(i).setName(motherNode.nodeName);
-        }
-
-
-        List<ListEntity> libraryLists = doOnIOThread(() -> database.listDAO().getLibraryLists()).blockingGet();
-        File listDirectoryLibrary = new File(masterList, LIBRARY_PREFIX + "/lists");
-        ArrayList<OBXMLNode> xmlFilesLibrary = extractXmlFilesFromListDirectory(listDirectoryLibrary);
-        for (int i = 0; i < libraryLists.size(); i++) {
-            OBXMLNode motherNode = xmlFilesLibrary.get(i);
-            libraryLists.get(i).setPersianName(motherNode.attributes.get("name"));
-            libraryLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
-            libraryLists.get(i).setName(motherNode.nodeName);
-        }
-
-        File listDirectory = new File(masterList, STUDY_PREFIX + "/lists");
-        ArrayList<OBXMLNode> xmlFiles = extractXmlFilesFromListDirectory(listDirectory);
-        List<ListEntity> studyLists = doOnIOThread(() -> database.listDAO().getStudyList()).blockingGet();
-        for (int i = 0; i < libraryLists.size(); i++) {
-            OBXMLNode motherNode = xmlFiles.get(i);
-            studyLists.get(i).setPersianName(motherNode.attributes.get("name"));
-            studyLists.get(i).setOrder(Integer.parseInt(motherNode.attributes.get("order")));
-            studyLists.get(i).setName(motherNode.nodeName);
-
-        }
     }
 
 }
