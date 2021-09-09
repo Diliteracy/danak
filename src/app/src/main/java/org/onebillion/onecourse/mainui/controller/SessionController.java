@@ -707,7 +707,7 @@ public class SessionController {
             if (listId == 0)
                 continue;
             ListStatusEntity status = studyLists.get(listId);
-            String listName = doOnIOThread(() -> database.listDAO().getListPersianNameByOrder(order));
+            String listName = doOnIOThread(() -> database.listDAO().getStudyListPersianNameByOrder(order));
 
             listMenu.createGroup(listId, listName);
             switch (Objects.requireNonNull(status)) {
