@@ -4,6 +4,8 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Update;
+
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 
 import java.util.List;
@@ -14,27 +16,29 @@ interface ListDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     Long insert(ListEntity entity);
 
+    @Update
+    void update(ListEntity entity);
+
     @Query("SELECT * FROM ListEntity WHERE type = 'LIBRARY'")
     List<ListEntity> getLibraryLists();
 
     @Query("SELECT * FROM ListEntity WHERE type = 'PLAY_ZONE'")
     List<ListEntity> getPlayZoneLists();
 
-    @Query("SELECT id FROM ListEntity WHERE type='STUDY'")
-    List<Long> getStudyList();
+    @Query("SELECT * FROM ListEntity WHERE type='STUDY'")
+    List<ListEntity> getStudyList();
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
-    Long getListIdByName(String name);
+    long getListIdByName(String name);
 
-    @Query("SELECT name FROM ListEntity WHERE id = :id")
-    String getListNameById(long id);
+    @Query("SELECT persianName FROM ListEntity WHERE type='STUDY' and `order` = :order")
+    String getStudyListPersianNameByOrder(int order);
 
-//    @Query("SELECT persianName FROM ListEntity WHERE id = :id")
-//    String getListPersianNameById(long id);
-//
-//    @Query("SELECT id FROM ListEntity WHERE `order` = :order")
-//    Long getListIdByOrder(int order);
-//
-//    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
-//    Integer getMaxListOrder();
+    @Query("SELECT id FROM ListEntity WHERE type='STUDY' and `order` = :order")
+    long getStudyListIdByOrder(int order);
+
+    @Query("SELECT `order` FROM ListEntity ORDER BY `order` DESC LIMIT 1")
+    Integer getMaxListOrder();
+
+
 }
