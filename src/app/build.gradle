@@ -193,5 +193,7 @@ dependencies {
     implementation "ch.acra:acra-mail:5.8.4"
     implementation "ch.acra:acra-toast:5.8.4"
 
+    implementation 'net.lingala.zip4j:zip4j:2.9.0'
+
     implementation "androidx.tonyodev.fetch2rx:xfetch2rx:3.1.6"
 }
