@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.core.manager.asset;
+package org.onebillion.onecourse.core.manager.asset.zip;
 import net.lingala.zip4j.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import net.lingala.zip4j.progress.ProgressMonitor;
