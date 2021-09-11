@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.core.manager.asset;
+package org.onebillion.onecourse.core.manager.asset.zip;
 
 public interface IZip {
     /**
