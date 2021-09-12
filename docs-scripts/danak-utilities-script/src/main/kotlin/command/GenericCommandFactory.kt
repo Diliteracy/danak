@@ -21,4 +21,14 @@ abstract class GenericCommandFactory {
     }
 
     fun executeCommand(name: Int) = commands[name]?.execute()
+
+    fun setupCommandMenu(menu: () -> Unit) {
+        while (true) {
+            menu()
+            val commandNumber = Scanner(System.`in`).nextInt()
+            if (commandNumber == 0)
+                break
+            executeCommand(commandNumber)
+        }
+    }
 }
