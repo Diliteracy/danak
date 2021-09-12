@@ -34,6 +34,8 @@ class PushAppAssets {
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
         }
+        if (!contentDirectory?.endsWith("/")!!)
+            contentDirectory += "/"
     }
 
     fun pushAllAssets(): Executable {
@@ -62,18 +64,21 @@ class PushAppAssets {
         }
     }
 
-    fun pushDirectory(): Executable {
+    fun pushDirectory(directoryToBePushed: String? = null): Executable {
         return object : Executable {
             override fun entryPoint() {
                 createTempFolder()
-                var directory = OpenFileDialog().open(
+                var directory = directoryToBePushed
+                if (directory.isNullOrBlank()) {
+                    directory = OpenFileDialog().open(
                         "Select Directory",
                         true, null, File(contentDirectory!!)
-                )
-                if (directory.isNullOrBlank()) {
-                    exitProcess(0)
+                    )
+                    if (directory.isNullOrBlank()) {
+                        exitProcess(0)
+                    }
+                    directory = directory.substringAfter("src/app/src/main/content/")
                 }
-                directory = directory.substringAfter("src/app/src/main/content/")
 
                 removeAssetsFromInternalStorage(directory)
                 removeAssetsFromTempDirectory()
@@ -109,7 +114,7 @@ class PushAppAssets {
             SystemUtils().runAdbCommand("push -p $contentDirectory $tempFilePath/assets")
         else
             SystemUtils().runAdbCommand(
-                "push -p $contentDirectory/$directoryToBePushed $tempFilePath/assets/$directoryToBePushed")
+                "push -p $contentDirectory$directoryToBePushed $tempFilePath/assets/$directoryToBePushed")
     }
 
     private fun copyAssetsToInternalStorage(directoryToBeCopied: String? = null) {
