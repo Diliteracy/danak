@@ -39,6 +39,7 @@ class MainCommandFactory : GenericCommandFactory() {
                     "Setup Database",
                     "Push All Assets + Setup Database",
                     "Push A Directory",
+                    "Update Lists",
                     "Create Thumbnail"
                 ), false
             )
