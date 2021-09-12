@@ -14,33 +14,35 @@ class MainCommandFactory : GenericCommandFactory() {
 
     private fun wordCommands() {
         val command = WordCommandFactory().initialize()
-        command.listCommands(
-            "Word Menu",
-            listOf(
-                "UnitsXmlLineMaker",
-                "UnitsXmlMaker",
-                "WordChecker",
-                "WordReplacer",
-                "KCISFcLetCreator"
-            ), false
-        )
-        command.executeCommand(Scanner(System.`in`).nextInt())
+        command.setupCommandMenu {
+            command.listCommands(
+                "Word Menu",
+                listOf(
+                    "UnitsXmlLineMaker",
+                    "UnitsXmlMaker",
+                    "WordChecker",
+                    "WordReplacer",
+                    "KCISFcLetCreator"
+                ), false
+            )
+        }
     }
 
 
     private fun assetCommands() {
         val command = AssetCommandFactory().initialize()
-        command.listCommands(
-            "Assets Menu",
-            listOf(
-                "Push All Assets",
-                "Setup Database",
-                "Push All Assets + Setup Database",
-                "Push A Directory",
-                "Create Thumbnail"
-            ), false
-        )
-        command.executeCommand(Scanner(System.`in`).nextInt())
+        command.setupCommandMenu {
+            command.listCommands(
+                "Assets Menu",
+                listOf(
+                    "Push All Assets",
+                    "Setup Database",
+                    "Push All Assets + Setup Database",
+                    "Push A Directory",
+                    "Create Thumbnail"
+                ), false
+            )
+        }
     }
 
 }

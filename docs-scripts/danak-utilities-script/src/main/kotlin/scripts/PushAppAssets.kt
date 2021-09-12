@@ -34,12 +34,12 @@ class PushAppAssets {
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
         }
-        SystemUtils().runAdbCommand("shell mkdir $tempFilePath")
     }
 
     fun pushAllAssets(): Executable {
         return object : Executable {
             override fun entryPoint() {
+                createTempFolder()
                 removeAssetsFromInternalStorage()
                 removeAssetsFromTempDirectory()
                 pushAssetsToTempDirectory()
@@ -54,6 +54,7 @@ class PushAppAssets {
     fun setupDatabase(): Executable {
         return object : Executable {
             override fun entryPoint() {
+                createTempFolder()
                 setShouldSetupDbInSharedPreferences()
 
                 colorPrint("Done!", ConsoleColors.BLUE_BOLD)
@@ -64,6 +65,7 @@ class PushAppAssets {
     fun pushDirectory(): Executable {
         return object : Executable {
             override fun entryPoint() {
+                createTempFolder()
                 var directory = OpenFileDialog().open(
                         "Select Directory",
                         true, null, File(contentDirectory!!)
@@ -82,6 +84,10 @@ class PushAppAssets {
                 colorPrint("Done!", ConsoleColors.BLUE_BOLD)
             }
         }
+    }
+
+    private fun createTempFolder() {
+        SystemUtils().runAdbCommand("shell mkdir $tempFilePath")
     }
 
     private fun removeAssetsFromTempDirectory() {
