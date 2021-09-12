@@ -21,6 +21,8 @@ import kotlin.system.exitProcess
 
 class PushAppAssets {
     private var contentDirectory: String? = null
+    private val packageName = "org.kcis.savadd.child_dev_fa"
+    private val tempFilePath = "/sdcard/Android/data/$packageName"
 
     init {
         contentDirectory = OpenFileDialog().checkAndOpen(
@@ -32,6 +34,7 @@ class PushAppAssets {
         if (contentDirectory.isNullOrBlank()) {
             exitProcess(0)
         }
+        SystemUtils().runAdbCommand("shell mkdir $tempFilePath")
     }
 
     fun pushAllAssets(): Executable {
@@ -71,68 +74,46 @@ class PushAppAssets {
                 directory = directory.substringAfter("src/app/src/main/content/")
 
                 removeAssetsFromInternalStorage(directory)
-                removeAssetsFromTempDirectory(directory)
+                removeAssetsFromTempDirectory()
                 pushAssetsToTempDirectory(directory)
                 copyAssetsToInternalStorage(directory)
-                removeAssetsFromTempDirectory(directory)
+                removeAssetsFromTempDirectory()
 
                 colorPrint("Done!", ConsoleColors.BLUE_BOLD)
             }
         }
     }
 
-    private fun removeAssetsFromTempDirectory(directoryToBeRemoved: String? = null) {
+    private fun removeAssetsFromTempDirectory() {
         colorPrint("Removing assets from temp directory...", ConsoleColors.RED)
-        if (directoryToBeRemoved.isNullOrBlank())
-            SystemUtils().runCommand(System.getenv("adb") + " shell rm -rf /data/local/tmp/assets")
-        else
-            SystemUtils().runCommand(
-                    System.getenv("adb") +
-                            " shell rm -rf /data/local/tmp/assets/$directoryToBeRemoved"
-            )
+        SystemUtils().runAdbCommand( "shell rm -rf $tempFilePath")
     }
 
     private fun removeAssetsFromInternalStorage(directoryToBeRemoved: String? = null) {
         colorPrint("Removing assets from internal storage...", ConsoleColors.RED)
         if (directoryToBeRemoved.isNullOrBlank())
-            SystemUtils().runCommand(
-                    System.getenv("adb") +
-                            " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets"
-            )
+            SystemUtils().runAdbCommand("shell run-as $packageName rm -rf files/assets")
         else
-            SystemUtils().runCommand(
-                    System.getenv("adb") +
-                            " shell run-as org.kcis.savadd.child_dev_fa rm -rf files/assets/$directoryToBeRemoved"
-            )
+            SystemUtils().runAdbCommand("shell run-as $packageName rm -rf files/assets/$directoryToBeRemoved")
     }
 
     private fun pushAssetsToTempDirectory(directoryToBePushed: String? = null) {
         colorPrint("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
         if (directoryToBePushed.isNullOrBlank())
-            SystemUtils().runCommand(
-                    System.getenv("adb") +
-                            " push -p $contentDirectory /data/local/tmp/assets"
-            )
+            SystemUtils().runAdbCommand("push -p $contentDirectory $tempFilePath/assets")
         else
-            SystemUtils().runCommand(
-                    System.getenv("adb") +
-                            " push -p $contentDirectory/$directoryToBePushed /data/local/tmp/assets/$directoryToBePushed"
-            )
+            SystemUtils().runAdbCommand(
+                "push -p $contentDirectory/$directoryToBePushed $tempFilePath/assets/$directoryToBePushed")
     }
 
     private fun copyAssetsToInternalStorage(directoryToBeCopied: String? = null) {
         colorPrint("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
-        SystemUtils().runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p files")
+        SystemUtils().runAdbCommand( "shell run-as $packageName mkdir -p files")
         if (directoryToBeCopied.isNullOrBlank())
-            SystemUtils().runCommand(
-                    System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                            "cp -r /data/local/tmp/assets files/assets"
-            )
+            SystemUtils().runAdbCommand("shell run-as $packageName cp -r $tempFilePath/assets files/assets")
         else
-            SystemUtils().runCommand(
-                    System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                            "cp -r /data/local/tmp/assets/$directoryToBeCopied files/assets/$directoryToBeCopied"
-            )
+            SystemUtils().runAdbCommand("shell run-as $packageName " +
+                    "cp -r $tempFilePath/assets/$directoryToBeCopied files/assets/$directoryToBeCopied")
     }
 
     private fun setShouldSetupDbInSharedPreferences() {
@@ -140,12 +121,10 @@ class PushAppAssets {
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val xformer: Transformer = TransformerFactory.newInstance().newTransformer()
 
-        SystemUtils().runCommand(
-                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                        "cp -r shared_prefs/unit_extra_data.xml /data/local/tmp/unit_extra_data.xml"
-        )
-        SystemUtils().runCommand(System.getenv("adb") + " pull /data/local/tmp/unit_extra_data.xml unit_extra_data.xml")
-        SystemUtils().runCommand(System.getenv("adb") + " shell rm /data/local/tmp/unit_extra_data.xml")
+        SystemUtils().runAdbCommand(
+            "shell run-as $packageName cp -r shared_prefs/unit_extra_data.xml $tempFilePath/unit_extra_data.xml")
+        SystemUtils().runAdbCommand("pull $tempFilePath/unit_extra_data.xml unit_extra_data.xml")
+        SystemUtils().runAdbCommand("shell rm $tempFilePath/unit_extra_data.xml")
 
         val preferencesFile = File("unit_extra_data.xml")
         var document = documentBuilder.newDocument()
@@ -172,13 +151,11 @@ class PushAppAssets {
         }
         xformer.transform(DOMSource(document), StreamResult(File("unit_extra_data.xml")))
 
-        SystemUtils().runCommand(System.getenv("adb") + " push -p unit_extra_data.xml /data/local/tmp")
-        SystemUtils().runCommand(System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa mkdir -p shared_prefs")
-        SystemUtils().runCommand(
-                System.getenv("adb") + " shell run-as org.kcis.savadd.child_dev_fa " +
-                        "cp -r /data/local/tmp/unit_extra_data.xml shared_prefs/unit_extra_data.xml"
-        )
-        SystemUtils().runCommand(System.getenv("adb") + " shell rm /data/local/tmp/unit_extra_data.xml")
+        SystemUtils().runAdbCommand("push -p unit_extra_data.xml $tempFilePath")
+        SystemUtils().runAdbCommand("shell run-as $packageName mkdir -p shared_prefs")
+        SystemUtils().runAdbCommand(
+            "shell run-as $packageName cp -r $tempFilePath/unit_extra_data.xml shared_prefs/unit_extra_data.xml")
+        SystemUtils().runAdbCommand( "shell rm -rf $tempFilePath")
         File("unit_extra_data.xml").delete()
     }
 

@@ -25,5 +25,5 @@ fun main(args: Array<String>) {
 
 
 fun showBanner() {
-    colorPrint(File("src/main/resources/banner.txt").readText(),ConsoleColors.YELLOW)
+    colorPrint({}.javaClass.getResource("banner.txt").readText(),ConsoleColors.YELLOW)
 }
