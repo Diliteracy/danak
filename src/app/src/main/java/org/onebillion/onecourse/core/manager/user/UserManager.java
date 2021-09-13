@@ -7,10 +7,8 @@ import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
 
-import io.reactivex.rxjava3.core.Single;
-import io.reactivex.rxjava3.schedulers.Schedulers;
+import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 
 public class UserManager {
     private final PreferencesManager preferencesManager;
@@ -22,7 +20,7 @@ public class UserManager {
     }
 
     public List<UserWithActivenessEntity> getUsersWithActivness() {
-        List<UserEntity> userEntities = doOnIOThread(() -> database.userDAO().getUsers());
+        List<UserEntity> userEntities = doOnIoThread(() -> database.userDAO().getUsers());
         long activeUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         List<UserWithActivenessEntity> userWithActivenessEntities = new ArrayList<>();
         for (UserEntity userEntity : userEntities) {
@@ -31,9 +29,5 @@ public class UserManager {
             userWithActivenessEntities.add(user);
         }
         return userWithActivenessEntities;
-    }
-
-    private <T> T doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).blockingGet();
     }
 }

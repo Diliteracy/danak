@@ -1,7 +1,5 @@
 package org.onebillion.onecourse.core.manager.unit;
 
-import android.util.Log;
-
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
@@ -12,6 +10,7 @@ import org.onebillion.onecourse.core.database.entity.UnitListEntity;
 import org.onebillion.onecourse.core.database.entity.UnitWithUnitListEntity;
 import org.onebillion.onecourse.core.database.entity.UnitsWithLevelEntity;
 import org.onebillion.onecourse.core.database.mapper.UnitMapper;
+import org.onebillion.onecourse.core.thread.RxThreadUtils;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 import org.xmlpull.v1.XmlPullParserException;
@@ -25,12 +24,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.Callable;
 
 import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+
+import static org.onebillion.onecourse.core.thread.RxThreadUtils.getSingleOnIoThread;
 
 public class UnitManager {
 
@@ -53,7 +51,7 @@ public class UnitManager {
     }
 
     private boolean unitsAreEmpty() {
-        long countUnits = doOnIOThread(() -> database.unitDAO().countUnits()).blockingGet();
+        long countUnits = getSingleOnIoThread(() -> database.unitDAO().countUnits()).blockingGet();
         return countUnits == 0;
     }
 
@@ -79,11 +77,11 @@ public class UnitManager {
     }
 
     public Map<Long, ListStatusEntity> getStudyListsWithProgress(Long userId) {
-        List<Long> listIDs = doOnIOThread(() -> database.unitListDAO().getStudyLists()).blockingGet();
-        List<OccurrenceEntity> occurrences = doOnIOThread(() -> database.userActivityDAO().getHowManyOfEachListExistInUserActivity(userId)).blockingGet();
+        List<Long> listIDs = getSingleOnIoThread(() -> database.unitListDAO().getStudyLists()).blockingGet();
+        List<OccurrenceEntity> occurrences = getSingleOnIoThread(() -> database.userActivityDAO().getHowManyOfEachListExistInUserActivity(userId)).blockingGet();
         HashMap<Long, ListStatusEntity> result = new HashMap<>();
         for (OccurrenceEntity occurrence : occurrences) {
-            long unitCount = doOnIOThread(() -> database.unitListDAO().getUnitDistinctCountByListId(occurrence.listId)).blockingGet();
+            long unitCount = getSingleOnIoThread(() -> database.unitListDAO().getUnitDistinctCountByListId(occurrence.listId)).blockingGet();
             result.put(occurrence.listId, getStatusWithUnitCountOccurrence(unitCount, occurrence.occurrence));
         }
         for (Long listId : listIDs)
@@ -111,7 +109,7 @@ public class UnitManager {
 
     private void insertXMLNode(ListTypeEntity type, File listDirectory, int i, OBXMLNode motherNode) {
         ListEntity listEntity = extractListEntityFromMotherNode(type, listDirectory, i, motherNode);
-        long listId = doOnIOThread(() -> database.listDAO().insert(listEntity)).blockingGet();
+        long listId = getSingleOnIoThread(() -> database.listDAO().insert(listEntity)).blockingGet();
         ArrayList<UnitsWithLevelEntity> unitWithLevelList = getUnitsFromNode(motherNode);
         addUnitsWithListToDB(makeFlatUnitListWithUnit(listId, unitWithLevelList));
     }
@@ -122,14 +120,14 @@ public class UnitManager {
         for (int i = 0, fileListsSize = xmlFiles.size(); i < fileListsSize; i++) {
             OBXMLNode motherNode = xmlFiles.get(i);
             ListEntity listEntity = extractListEntityFromMotherNode(type, listDirectory, i, motherNode);
-            long listId = doOnIOThread(() -> checkNotNull(listEntity)).blockingGet();
+            long listId = getSingleOnIoThread(() -> checkNotNull(listEntity)).blockingGet();
             if (listId == 0) {
                 insertXMLNode(type, listDirectory, i, motherNode);
                 continue;
             }
             listEntity.setId(listId);
-            doOnIOThread(() -> database.listDAO().update(listEntity));
-            List<UnitListEntity> databaseItems = doOnIOThread(() -> database.unitListDAO().getUnitsByListId(listId)).blockingGet();
+            RxThreadUtils.doOnIoThread(() -> database.listDAO().update(listEntity));
+            List<UnitListEntity> databaseItems = getSingleOnIoThread(() -> database.unitListDAO().getUnitsByListId(listId)).blockingGet();
             ArrayList<UnitsWithLevelEntity> unitWithLevelList = getUnitsFromNode(motherNode);
             UnitWithUnitListEntity unitWithUnitListEntities = makeFlatUnitListWithUnit(listId, unitWithLevelList);
             List<UnitListEntity> xmlItems = unitWithUnitListEntities.getUnitListEntity();
@@ -146,7 +144,7 @@ public class UnitManager {
             }
 
             if (!itemsToUpdate.isEmpty())
-                doOnIOThread(() -> database.unitListDAO().insertUnitLists(itemsToUpdate)).subscribe();
+                getSingleOnIoThread(() -> database.unitListDAO().insertUnitLists(itemsToUpdate)).subscribe();
             Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitWithUnitListEntities.getUnitEntity())).subscribeOn(Schedulers.io()).blockingSubscribe();
         }
 
@@ -180,7 +178,7 @@ public class UnitManager {
 
     private void addUnitsWithListToDB(UnitWithUnitListEntity unitWithUnitListEntities) {
         Completable.fromRunnable(() -> database.unitDAO().insertUnits(unitWithUnitListEntities.getUnitEntity())).subscribeOn(Schedulers.io()).subscribe();
-        doOnIOThread(() -> database.unitListDAO().insertUnitLists(unitWithUnitListEntities.getUnitListEntity())).subscribe();
+        getSingleOnIoThread(() -> database.unitListDAO().insertUnitLists(unitWithUnitListEntities.getUnitListEntity())).subscribe();
     }
 
     private ArrayList<OBXMLNode> extractXmlFilesFromListDirectory(File listDirectory) throws IOException, XmlPullParserException {
@@ -210,13 +208,5 @@ public class UnitManager {
             ));
         }
         return result;
-    }
-
-    private <T> Single<T> doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage()));
-    }
-
-    private void doOnIOThread(Runnable runnable) {
-        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("UnitManager", e.getMessage())).blockingSubscribe();
     }
 }
