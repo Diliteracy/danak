@@ -60,6 +60,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Maybe;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -120,6 +121,12 @@ public class SessionController {
 
     private <T> T doOnIOThread(Callable<T> callable) {
         return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingGet();
+    }
+
+    private <T> T doOnIOThread(Callable<T> callable, boolean nullable) {
+        if (!nullable)
+            return doOnIOThread(callable);
+        return Maybe.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingGet();
     }
 
     private void doOnIOThread(Runnable runnable) {
@@ -854,6 +861,17 @@ public class SessionController {
      * @param password پسوردی که کاربر وارد کرده است
      */
     private void onPasswordEnter(String password) {
+        if (password.startsWith("@") && !(currentSection instanceof IDisallowHourMenu)) {
+            UnitEntity unit = doOnIOThread(() ->
+                    database.unitDAO().getUnit(password.substring(1)),true);
+            if (unit == null) {
+                Toast.makeText(MainActivity.mainActivity,
+                        "یکانه‌ی مورد نظر یافت نشد.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            startUnit(unit, false);
+            return;
+        }
         switch (password) {
             case "moroor":
                 if (!(currentSection instanceof IGridMenu)
