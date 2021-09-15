@@ -668,6 +668,8 @@ public class SessionController {
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
+        // set currentUnit to null so that unitCompleted()
+        // only show a default color star and do nothing more.
         currentUnit = null;
         startUnit(libraryUnits.get(level - 1).get(iconIndex), false);
     }
@@ -852,6 +854,9 @@ public class SessionController {
                         "یکانه‌ی مورد نظر یافت نشد.", Toast.LENGTH_LONG).show();
                 return;
             }
+            // set currentUnit to null so that unitCompleted()
+            // only show a default color star and do nothing more.
+            currentUnit = null;
             startUnit(unit, false);
             return;
         }
