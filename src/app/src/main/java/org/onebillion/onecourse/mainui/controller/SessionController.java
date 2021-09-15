@@ -967,6 +967,8 @@ public class SessionController {
 
                 studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
 
+                updateListStatusLabel();
+
                 goToNextStudyUnit();
             }
         }
