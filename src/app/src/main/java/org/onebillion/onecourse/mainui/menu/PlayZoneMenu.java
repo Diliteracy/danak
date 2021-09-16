@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
+import android.util.DisplayMetrics;
 import android.view.View;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
@@ -16,9 +17,9 @@ import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
@@ -1164,10 +1165,16 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                         "masterlists/playzone_fa/icons/icon_trace.png");
             }
 
-            // TODO: اندازه ی دکمه باید بر طبق رزولیشن دستگاه باشد
-//            icon.setScale(0.5f);
+            DisplayMetrics displayMetrics = new DisplayMetrics();
+            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+            int height = displayMetrics.heightPixels;
+            int width = displayMetrics.widthPixels;
+
+            float x = 20f;
 
             circleButtons.add(icon);
+            icon.setWidth((float) Math.sqrt(width*height/x));
+            icon.setHeight((float) Math.sqrt(width*height/x));
             prepareForSpeedMeasure(icon);
             icon.setProperty("start_scale", icon.scale());
             icon.setProperty("radius", icon.width() * 0.5f);
@@ -1203,7 +1210,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             List<String> thumbnails = new ArrayList<>();
             List<Integer> borderColors = new ArrayList<>();
             mediaThumbnails.add(0, createMediaThumbnail(thumbnailFileName, borderColor));
-            for (int i = 0; i < mediaThumbnails.size() ; i++) {
+            for (int i = 0; i < mediaThumbnails.size(); i++) {
                 thumbnails.add(mediaThumbnails.get(i).propertyValue("thumbnailFileName").toString());
                 borderColors.add((int) mediaThumbnails.get(i).propertyValue("borderColor"));
             }
@@ -1215,25 +1222,24 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             mediaThumbnails.get(0).hide();
             unlockScreen();
 
-            if(mediaThumbnails.size() > 0)
-            {
+            if (mediaThumbnails.size() > 0) {
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.propertyAnim("left",
                         objectDict.get("bottom_bar_gradient_left").right(), mediaThumbnailsGroup)),
-                        0.5,true, OBAnim.ANIM_EASE_IN_EASE_OUT,this);
+                        0.5, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
             }
             OBGroup newIcon = createMediaThumbnail(thumbnailFileName, borderColor);
-            newIcon.setPosition(OB_Maths.locationForRect(0.5f,0.5f,this.bounds()));
+            newIcon.setPosition(OB_Maths.locationForRect(0.5f, 0.5f, this.bounds()));
             newIcon.setScale(1.5f);
             newIcon.setZPosition(100);
             newIcon.setLeft(bounds().width());
             attachControl(newIcon);
             OBControl vidFrame = mediaThumbnails.get(0);
             float distance = OB_Maths.PointDistance(newIcon.position(), vidFrame.getWorldPosition());
-            Path bezPath = OBUtils.SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance/5);
+            Path bezPath = OBUtils.SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance / 5);
 
-            OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(newIcon,bezPath,false,0),
-                    OBAnim.scaleAnim(1f,newIcon),
-                    OBAnim.rotationAnim((float)Math.toRadians(-360),newIcon)),1.2,true, OBAnim.ANIM_EASE_IN,this);
+            OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(newIcon, bezPath, false, 0),
+                    OBAnim.scaleAnim(1f, newIcon),
+                    OBAnim.rotationAnim((float) Math.toRadians(-360), newIcon)), 1.2, true, OBAnim.ANIM_EASE_IN, this);
             vidFrame.show();
             detachControl(newIcon);
 
@@ -1250,7 +1256,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         }
         mediaThumbnails.clear();
         OBControl mrect = objectDict.get("media_bg");
-        for (int i = 0 ; i < thumbnails.size() ; i++) {
+        for (int i = 0; i < thumbnails.size(); i++) {
             String thumbnailFileName = thumbnails.get(i);
             int borderColor = borderColors.get(new Random().nextInt(borderColors.size()));
 

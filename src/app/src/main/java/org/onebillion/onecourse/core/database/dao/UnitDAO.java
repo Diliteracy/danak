@@ -20,19 +20,6 @@ public interface UnitDAO {
     @Query("DELETE FROM unitentity")
     void deleteAllUnits();
 
-
-//    @Insert
-//    void insertUnit(Unit unit);
-//
-//    @Delete
-//    void deleteUnit(Unit unit);
-//
-//    @Query("SELECT * FROM UnitEntity")
-//    void getAllUnits();
-//
-//    @Update
-//    void updateUnit();
-//
-//    @Query("SELECT * FROM UnitEntity")
-//    void getUnit();
+    @Query("SELECT * FROM UnitEntity WHERE id = :id")
+    UnitEntity getUnit(String id);
 }

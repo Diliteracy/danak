@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.core.utils;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.admin.DevicePolicyManager;
 import android.content.BroadcastReceiver;
@@ -61,6 +62,9 @@ public class OBSystemsManager {
     private String currentUnit;
     private String currentWeek;
     private String currentDay;
+    private String currentList;
+    private String currentListProgress;
+    private String currentListProgressPercentage;
 
     private OBSystemsManager(Activity activity) {
         batteryReceiver = new OBBatteryReceiver();
@@ -343,9 +347,12 @@ public class OBSystemsManager {
 
     public void refreshStatus() {
         if (statusLabel != null) {
-            String info = String.format("نسخه: %s   میزان باتری: %s   %s%s%s",
+            String info = String.format("نسخه: %s   میزان باتری: %s   %s%s%s%s%s%s",
                     BuildConfig.VERSION_NAME,
                     batteryReceiver.printStatus(),
+                    currentList != null ? String.format("|   %s   ", currentList) : "",
+                    currentListProgressPercentage != null ? String.format("%s   ", currentListProgressPercentage) : "",
+                    currentListProgress != null ? String.format("%s   ", currentListProgress) : "",
                     currentUnit != null ? String.format("یکانه: %s   ", currentUnit) : "",
                     currentWeek != null ? String.format("هفته: %s   ", currentWeek) : "",
                     currentDay != null ? String.format("روز: %s   ", currentDay) : "");
@@ -368,11 +375,23 @@ public class OBSystemsManager {
         refreshStatus();
     }
 
-    public void setStatusLabel(OBLabel label) {
-        // todo-rewrite
-//        Dependencies.getInstance().getEventEmitter()
-//                .publish(new RegisterPageTitleMenuPartEvent(OBSystemsManager.sharedManager));
+    public void setCurrentList(String listName) {
+        this.currentList = listName;
+        refreshStatus();
+    }
 
+    public void setCurrentListProgress(int completedUnitsCount, int totalUnitsCount) {
+        this.currentListProgress = String.format("%s از %s", completedUnitsCount, totalUnitsCount);
+        refreshStatus();
+    }
+
+    @SuppressLint("DefaultLocale")
+    public void setCurrentListProgressPercentage(int completedUnitsCount, int totalUnitsCount) {
+        this.currentListProgressPercentage = String.format("%%%.2f", completedUnitsCount * 100f / totalUnitsCount);
+        refreshStatus();
+    }
+
+    public void setStatusLabel(OBLabel label) {
         statusLabel = label;
         refreshStatus();
     }

@@ -5,4 +5,8 @@ class SystemUtils {
         val process = ProcessBuilder(command.split(" ")).inheritIO().start()
         process.waitFor()
     }
+
+    fun runAdbCommand(command: String) {
+        runCommand(System.getenv("adb") + " $command")
+    }
 }
