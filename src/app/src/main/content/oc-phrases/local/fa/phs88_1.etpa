@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="سمانه حیاط را جاور کرد">
+	<timings text="سمانه حیاط را جارو کرد">
 		<timing id="0" start="0" end="2.345215419501134" text="سمانه" />
 		<timing id="1" start="3.030204" end="4.85297052154195" text="حیاط" />
 		<timing id="2" start="5.445079" end="7.024036281179138" text="را" />
-		<timing id="3" start="7.383945" end="9.549206349206349" text="جاور" />
+		<timing id="3" start="7.383945" end="9.549206349206349" text="جارو" />
 		<timing id="4" start="9.920725" end="11.139773242630385" text="کرد" />
 	</timings>
 </xml>
