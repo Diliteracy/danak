@@ -2,7 +2,6 @@ package org.onebillion.onecourse.mainui.controller;
 
 import android.database.Cursor;
 import android.os.Handler;
-import android.util.Log;
 import android.widget.Toast;
 
 import org.onebillion.onecourse.core.cache.PreferencesManager;
@@ -53,7 +52,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
-import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
@@ -61,11 +59,11 @@ import java.util.logging.Logger;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
+import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
 
 public class SessionController {
@@ -116,14 +114,6 @@ public class SessionController {
         preferencesManager = new PreferencesManager(MainActivity.mainActivity);
         this.database = ApplicationDatabase.getInstance(MainActivity.mainActivity);
         this.userManager = new UserManager(preferencesManager, database);
-    }
-
-    private <T> T doOnIOThread(Callable<T> callable) {
-        return Single.fromCallable(callable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingGet();
-    }
-
-    private void doOnIOThread(Runnable runnable) {
-        Observable.fromRunnable(runnable).subscribeOn(Schedulers.io()).doOnError(e -> Log.e("SessionController", e.getMessage())).blockingSubscribe();
     }
 
     public void initialize() {
@@ -177,20 +167,20 @@ public class SessionController {
         // choose user
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (currentUserId == -1) {
-            currentUserId = doOnIOThread(() ->
+            currentUserId = doOnIoThread(() ->
                     database.userDAO().createUser(new UserEntity("کاربر", "پیش‌فرض")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
 
             setUserActivityFromOldDatabase();
         }
         long finalCurrentUserId = currentUserId;
-        UserEntity userEntity = doOnIOThread(() ->
+        UserEntity userEntity = doOnIoThread(() ->
                 database.userDAO().getUser(finalCurrentUserId));
         if (userEntity.getFirstName().equals("danak") &&
                 userEntity.getLastName().equals("user")) {
             userEntity.setFirstName("کاربر");
             userEntity.setLastName("پیش‌فرض");
-            doOnIOThread(() -> database.userDAO().updateUser(userEntity));
+            doOnIoThread(() -> database.userDAO().updateUser(userEntity));
         }
         MainViewController().setBottomLeftLabel(userEntity.toString());
 
@@ -467,7 +457,7 @@ public class SessionController {
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUserId);
-        int lastCompletedStep = doOnIOThread(() -> database.userActivityDAO()
+        int lastCompletedStep = doOnIoThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
 
         // starbar
@@ -483,7 +473,7 @@ public class SessionController {
         gridMenu.resetGrid(unitIcons);
 
         // rectbar
-        int totalUnitsCount = doOnIOThread(() -> database.unitListDAO()
+        int totalUnitsCount = doOnIoThread(() -> database.unitListDAO()
                 .getUnitCountByListId(activeListId)).intValue();
         int rectCount = totalUnitsCount / (sessionUnitCount * 7);
         gridMenu.resetRectBar(rectCount);
@@ -577,8 +567,8 @@ public class SessionController {
      * زمانی که PlayZoneMenu باز میشود این متد کال میشود
      */
     private void onPlayZoneMenuOpened() {
-        List<ListEntity> playZoneLists = doOnIOThread(() -> database.listDAO().getPlayZoneLists());
-        playZoneUnits = doOnIOThread(() -> database.unitListDAO().getPlayZoneUnits(playZoneLists.get(0).getId()));
+        List<ListEntity> playZoneLists = doOnIoThread(() -> database.listDAO().getPlayZoneLists());
+        playZoneUnits = doOnIoThread(() -> database.unitListDAO().getPlayZoneUnits(playZoneLists.get(0).getId()));
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unit : playZoneUnits) {
             unitIcons.add(getPlayZoneUnitIconPath(unit.getIcon()));
@@ -656,12 +646,12 @@ public class SessionController {
      * زمانی که LibraryMenu باز میشود این متد کال میشود
      */
     private void onLibraryMenuOpened() {
-        List<ListEntity> libraryLists = doOnIOThread(() -> database.listDAO().getLibraryLists());
-        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+        List<ListEntity> libraryLists = doOnIoThread(() -> database.listDAO().getLibraryLists());
+        libraryUnits.add(doOnIoThread(() -> database.unitListDAO()
                 .getLibraryUnits(libraryLists.get(0).getId(), 1)));
-        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+        libraryUnits.add(doOnIoThread(() -> database.unitListDAO()
                 .getLibraryUnits(libraryLists.get(0).getId(), 2)));
-        libraryUnits.add(doOnIOThread(() -> database.unitListDAO()
+        libraryUnits.add(doOnIoThread(() -> database.unitListDAO()
                 .getLibraryUnits(libraryLists.get(0).getId(), 3)));
         List<List<String>> libraryUnitsIcons = new ArrayList<>();
         for (List<UnitEntity> level : libraryUnits) {
@@ -678,6 +668,8 @@ public class SessionController {
     }
 
     private void libraryOnBookIconClick(int level, int iconIndex) {
+        // set currentUnit to null so that unitCompleted()
+        // only show a default color star and do nothing more.
         currentUnit = null;
         startUnit(libraryUnits.get(level - 1).get(iconIndex), false);
     }
@@ -700,14 +692,14 @@ public class SessionController {
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
-        int maxOrder = doOnIOThread(() -> database.listDAO().getMaxListOrder());
+        int maxOrder = doOnIoThread(() -> database.listDAO().getMaxListOrder());
         for (int i = maxOrder ; i > 0 ; i--) {
             int order = i;
-            long listId = doOnIOThread(() -> database.listDAO().getStudyListIdByOrder(order));
+            long listId = doOnIoThread(() -> database.listDAO().getStudyListIdByOrder(order));
             if (listId == 0)
                 continue;
             ListStatusEntity status = studyLists.get(listId);
-            String listName = doOnIOThread(() -> database.listDAO().getStudyListPersianNameByOrder(order));
+            String listName = doOnIoThread(() -> database.listDAO().getStudyListPersianNameByOrder(order));
 
             listMenu.createGroup(listId, listName);
             switch (Objects.requireNonNull(status)) {
@@ -732,7 +724,7 @@ public class SessionController {
 
         if (command == IListMenu.Command.START_OVER) {
             // TODO: confirmation dialog?
-            doOnIOThread(() -> database.userActivityDAO().clearUserActivity(currentUserId, listId));
+            doOnIoThread(() -> database.userActivityDAO().clearUserActivity(currentUserId, listId));
             preferencesManager.getUnitExtraDataManager()
                     .setCurrentStudyUnitIndex(currentUserId, listId, 1);
             preferencesManager.getUnitExtraDataManager()
@@ -789,7 +781,7 @@ public class SessionController {
     private void userMenuOnUserSelected(long userId) {
         preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
         userMenu.setUsers(userManager.getUsersWithActivness());
-        UserEntity userEntity = doOnIOThread(() -> database.userDAO().getUser(userId));
+        UserEntity userEntity = doOnIoThread(() -> database.userDAO().getUser(userId));
         MainViewController().setBottomLeftLabel(userEntity.toString());
     }
 
@@ -802,7 +794,7 @@ public class SessionController {
         }
 
         boolean isUserExists =
-                doOnIOThread(() -> database.userDAO().isUserExists(firstName, lastName));
+                doOnIoThread(() -> database.userDAO().isUserExists(firstName, lastName));
         if (isUserExists) {
             Toast.makeText(MainActivity.mainActivity,
                     "نام و نام خانوادگی تکراری است.", Toast.LENGTH_LONG).show();
@@ -811,7 +803,7 @@ public class SessionController {
 
         if (userId == -1) {
             UserEntity userEntity = new UserEntity(firstName, lastName);
-            long createdUserId = doOnIOThread(() ->
+            long createdUserId = doOnIoThread(() ->
                     database.userDAO().createUser(userEntity));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(createdUserId);
             userMenu.setUsers(userManager.getUsersWithActivness());
@@ -820,7 +812,7 @@ public class SessionController {
             MainViewController().setBottomLeftLabel(userEntity.toString());
         } else {
             UserEntity userEntity = new UserEntity(userId, firstName, lastName);
-            doOnIOThread(() -> database.userDAO()
+            doOnIoThread(() -> database.userDAO()
                     .updateUser(userEntity));
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
@@ -854,6 +846,20 @@ public class SessionController {
      * @param password پسوردی که کاربر وارد کرده است
      */
     private void onPasswordEnter(String password) {
+        if (password.startsWith("@") && !(currentSection instanceof IDisallowHourMenu)) {
+            UnitEntity unit = doOnIoThread(() ->
+                    database.unitDAO().getUnit(password.substring(1)), true);
+            if (unit == null) {
+                Toast.makeText(MainActivity.mainActivity,
+                        "یکانه‌ی مورد نظر یافت نشد.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            // set currentUnit to null so that unitCompleted()
+            // only show a default color star and do nothing more.
+            currentUnit = null;
+            startUnit(unit, false);
+            return;
+        }
         switch (password) {
             case "moroor":
                 if (!(currentSection instanceof IGridMenu)
@@ -931,12 +937,12 @@ public class SessionController {
             }
         } else {
             if (studyMenu != null) {
-                long lastStep = Math.max(doOnIOThread(() -> database.userActivityDAO()
+                long lastStep = Math.max(doOnIoThread(() -> database.userActivityDAO()
                         .getLastUserActivityStepInList(currentUserId, activeList)), 0);
-                long unitListId = doOnIOThread(() -> database.unitListDAO()
+                long unitListId = doOnIoThread(() -> database.unitListDAO()
                         .getUnitList(activeList, lastStep + 1).getId());
 
-                doOnIOThread(() -> database.userActivityDAO().setUserActivity(
+                doOnIoThread(() -> database.userActivityDAO().setUserActivity(
                         new UserActivityEntity(currentUserId, unitListId,
                                 System.currentTimeMillis(), false)));
 
@@ -1042,7 +1048,7 @@ public class SessionController {
         currentUnit = currentUnits.get(currentStudyUnitIndex - 1);
         String unitIcon = getStudyUnitIconPath(currentUnit.getIcon());
 
-        int completedUnitsCount = doOnIOThread(() -> database.userActivityDAO()
+        int completedUnitsCount = doOnIoThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
         if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
             studyMenu.sayGreetingAndDay(unitIcon);
@@ -1072,7 +1078,7 @@ public class SessionController {
                 .getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
                 .getCurrentStudyUnitIndex(currentUserId, activeListId);
-        int lastCompletedUnitStep = doOnIOThread(() ->
+        int lastCompletedUnitStep = doOnIoThread(() ->
                 database.userActivityDAO()
                         .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
 
@@ -1085,7 +1091,7 @@ public class SessionController {
                 return;
             }
 
-            currentUnits = doOnIOThread(() -> database.unitListDAO()
+            currentUnits = doOnIoThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
             preferencesManager.getUnitExtraDataManager()
                     .setCurrentStudyUnitIndex(currentUserId, activeListId, 1);
@@ -1095,7 +1101,7 @@ public class SessionController {
                     .setLastWorkDay(currentUserId, activeListId, DayHelper.getCurrentDay());
         } else {
             int startStep = Math.max(lastCompletedUnitStep - (currentStudyUnitIndex - 2), 1);
-            currentUnits = doOnIOThread(() -> database.unitListDAO()
+            currentUnits = doOnIoThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, startStep, sessionUnitCount));
         }
 
@@ -1109,7 +1115,7 @@ public class SessionController {
                 .getActiveStudyList(currentUserId);
 
         if (currentUserId == -1) {
-            currentUserId = doOnIOThread(() ->
+            currentUserId = doOnIoThread(() ->
                     database.userDAO().createUser(new UserEntity("کاربر", "پیش‌فرض")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
         }
@@ -1133,7 +1139,7 @@ public class SessionController {
     }
 
     private void setUserActivityFromOldDatabase() {
-        doOnIOThread(() -> {
+        doOnIoThread(() -> {
             DBSQL db = null;
             int lastVersionUnitStep = -1;
             String key = "";
@@ -1175,12 +1181,12 @@ public class SessionController {
                 .getActiveStudyList(currentUserId);
         int currentStudyUnitIndex = preferencesManager.getUnitExtraDataManager()
                 .getCurrentStudyUnitIndex(currentUserId, activeListId);
-        int lastCompletedStep = doOnIOThread(() -> database.userActivityDAO()
+        int lastCompletedStep = doOnIoThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
 
         List<Integer> correctStarColors = new ArrayList<>();
         int startStep = Math.max(lastCompletedStep - (currentStudyUnitIndex - 2), 1);
-        List<Boolean> unitsSkipped = doOnIOThread(() -> database.userActivityDAO()
+        List<Boolean> unitsSkipped = doOnIoThread(() -> database.userActivityDAO()
                 .isUnitsSkipped(currentUserId, activeListId, startStep, lastCompletedStep));
         for (int i = 0; i < unitsSkipped.size(); i++) {
             if (unitsSkipped.get(i)) {
