@@ -191,6 +191,9 @@ public class SessionController {
             return;
         }
 
+        // set list information in status label
+        updateListStatusLabel();
+
         chooseUnits();
     }
 
@@ -721,6 +724,7 @@ public class SessionController {
     private void listOnButtonClick(long listId, IListMenu.Command command) {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         preferencesManager.getUnitExtraDataManager().setActiveStudyList(currentUserId, listId);
+        updateListStatusLabel();
 
         if (command == IListMenu.Command.START_OVER) {
             // TODO: confirmation dialog?
@@ -743,6 +747,27 @@ public class SessionController {
      */
     private void onListMenuClosed(boolean sectionExited) {
         listMenu = null;
+    }
+
+    /**
+     * Update list information in status label.
+     */
+    private void updateListStatusLabel() {
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+
+        int completedUnitsCount =
+                doOnIOThread(() -> database.userActivityDAO()
+                        .getUserCompletedUnitsCountInList(currentUserId, listId)).intValue();
+        int totalUnitsCount =
+                doOnIOThread(() -> database.unitListDAO()
+                        .getUnitDistinctCountByListId(listId)).intValue();
+        OBSystemsManager.sharedManager.setCurrentList(
+                doOnIOThread(() -> database.listDAO().getStudyListPersianNameById(listId)));
+        OBSystemsManager.sharedManager
+                .setCurrentListProgress(completedUnitsCount, totalUnitsCount);
+        OBSystemsManager.sharedManager
+                .setCurrentListProgressPercentage(completedUnitsCount, totalUnitsCount);
     }
 
     ////////////////////// About Us ////////////////////////////
@@ -957,6 +982,8 @@ public class SessionController {
                                 System.currentTimeMillis(), false)));
 
                 studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
+
+                updateListStatusLabel();
 
                 goToNextStudyUnit();
             }
