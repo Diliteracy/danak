@@ -1173,9 +1173,11 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             int height = displayMetrics.heightPixels;
             int width = displayMetrics.widthPixels;
 
+            float x = 35f;
+
             circleButtons.add(icon);
-            icon.setWidth(width/15);
-            icon.setHeight(height/15);
+            icon.setWidth((float) Math.sqrt(width*height/x));
+            icon.setHeight((float) Math.sqrt(width*height/x));
             prepareForSpeedMeasure(icon);
             icon.setProperty("start_scale", icon.scale());
             icon.setProperty("radius", icon.width() * 0.5f);
