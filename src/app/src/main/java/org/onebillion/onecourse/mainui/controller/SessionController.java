@@ -827,12 +827,11 @@ public class SessionController {
     private void onUserMenuClosed() {
         userMenu = null;
 
-        // reinitialize session if user changed
+        // reset session if user changed
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (lastActiveUserId != currentUserId) {
             cleanUpAllSections();
-            initialized.set(false);
-            initialize();
+            setupSession();
         }
     }
 
@@ -872,6 +871,17 @@ public class SessionController {
                             .setWorkDayCompleted(currentUserId, activeListId, true);
                     gridOpenedByRemus = true;
                     new GridMenu().open();
+                }
+                break;
+            case "bazgasht":
+                if (currentSection instanceof IGridMenu) {
+                    long currentUserId = preferencesManager.getUnitExtraDataManager()
+                            .getCurrentUser();
+                    long activeListId = preferencesManager.getUnitExtraDataManager()
+                            .getActiveStudyList(currentUserId);
+                    preferencesManager.getUnitExtraDataManager()
+                            .setWorkDayCompleted(currentUserId, activeListId, false);
+                    new SplashScreenMenu().open();
                 }
                 break;
             case "danak":
