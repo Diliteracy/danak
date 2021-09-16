@@ -1,8 +1,5 @@
 package org.onebillion.onecourse.mainui.menu;
 
-import static java.security.AccessController.getContext;
-
-import android.app.Activity;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Path;
@@ -20,9 +17,9 @@ import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
@@ -1173,7 +1170,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             int height = displayMetrics.heightPixels;
             int width = displayMetrics.widthPixels;
 
-            float x = 30f;
+            float x = 20f;
 
             circleButtons.add(icon);
             icon.setWidth((float) Math.sqrt(width*height/x));
