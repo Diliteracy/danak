@@ -757,13 +757,13 @@ public class SessionController {
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
 
         int completedUnitsCount =
-                doOnIOThread(() -> database.userActivityDAO()
+                doOnIoThread(() -> database.userActivityDAO()
                         .getUserCompletedUnitsCountInList(currentUserId, listId)).intValue();
         int totalUnitsCount =
-                doOnIOThread(() -> database.unitListDAO()
+                doOnIoThread(() -> database.unitListDAO()
                         .getUnitDistinctCountByListId(listId)).intValue();
         OBSystemsManager.sharedManager.setCurrentList(
-                doOnIOThread(() -> database.listDAO().getStudyListPersianNameById(listId)));
+                doOnIoThread(() -> database.listDAO().getStudyListPersianNameById(listId)));
         OBSystemsManager.sharedManager
                 .setCurrentListProgress(completedUnitsCount, totalUnitsCount);
         OBSystemsManager.sharedManager
