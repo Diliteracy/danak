@@ -46,22 +46,6 @@ public class OBImageManager
 
     public String getImgPath (String imageName)
     {
-        // check if it's icon for masterlist
-        // TODO: it's missing the playzone and library masterlists here
-        String mlname = KCIS_ConfigManager.getInstance().getAppMasterlist();
-        if (mlname != null)
-        {
-            for (String imageSuffix : KCIS_ConfigManager.getInstance().getImageExtensions())
-            {
-                String fullPath = String.format("masterlists/%s/icons/%s.%s", mlname, imageName, imageSuffix);
-                if (OBUtils.fileExistsAtPath(fullPath))
-                {
-                    MainActivity.log("Found masterlist icon " + fullPath);
-                    return fullPath;
-                }
-            }
-        }
-        //
         for (String imageSuffix : KCIS_ConfigManager.getInstance().getImageExtensions())
         {
             for (String path : KCIS_ConfigManager.getInstance().getInternalImageSearchPaths())
@@ -70,7 +54,6 @@ public class OBImageManager
                 if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
             }
         }
-        //
         return null;
     }
 

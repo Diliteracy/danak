@@ -16,7 +16,13 @@ class AssetCommandFactory : GenericCommandFactory() {
                 execute(pushAppAssets.setupDatabase())
             }
             addCommand(4) { execute(pushAppAssets.pushDirectory()) }
-            addCommand(5) { execute(VideoThumbnailHelper()) }
+            addCommand(5) {
+                execute(pushAppAssets.pushDirectory("masterlists/community_fa/lists"))
+                execute(pushAppAssets.pushDirectory("masterlists/library_fa/lists"))
+                execute(pushAppAssets.pushDirectory("masterlists/playzone_fa/lists"))
+                execute(pushAppAssets.setupDatabase())
+            }
+            addCommand(6) { execute(VideoThumbnailHelper()) }
         }
     }
 
