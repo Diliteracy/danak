@@ -2,28 +2,21 @@ package org.onebillion.onecourse;
 
 import android.app.Application;
 import android.content.Context;
-
-import org.acra.ACRA;
-import org.acra.config.CoreConfigurationBuilder;
-import org.acra.config.MailSenderConfigurationBuilder;
-import org.acra.config.ToastConfigurationBuilder;
-import org.acra.data.StringFormat;
+import com.yandex.metrica.YandexMetrica;
+import com.yandex.metrica.YandexMetricaConfig;
 
 public class MyApplication extends Application {
     @Override
-    protected void attachBaseContext(Context base) {
-        super.attachBaseContext(base);
+    public void onCreate() {
+        super.onCreate();
 
-        CoreConfigurationBuilder builder = new CoreConfigurationBuilder(this);
-        builder
-                .withBuildConfigClass(BuildConfig.class)
-                .withReportFormat(StringFormat.JSON);
-        builder.getPluginConfigurationBuilder(ToastConfigurationBuilder.class)
-                .withResText(R.string.acra_toast_text)
-                .withEnabled(true);
-        builder.getPluginConfigurationBuilder(MailSenderConfigurationBuilder.class)
-                .withMailTo("danakreport1400@gmail.com")
-                .withEnabled(true);
-        ACRA.init(this, builder);
+        //Initialize the AppMetrica library in the app
+        YandexMetricaConfig config = YandexMetricaConfig.newConfigBuilder("9076f262-4048-4e99-93e3-7e665205ecaa")
+                .withNativeCrashReporting(false)
+                .withLocationTracking(false)
+                .withAppVersion(BuildConfig.VERSION_NAME)
+                .build();
+        YandexMetrica.activate(getApplicationContext(), config);
+        YandexMetrica.enableActivityAutoTracking(this);
     }
 }
