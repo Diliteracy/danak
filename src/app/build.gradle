@@ -5,6 +5,22 @@ repositories {
 }
 
 apply plugin: 'com.android.application'
+apply plugin: 'appmetrica-plugin'
+
+
+appmetrica {
+    postApiKey = { applicationVariant -> "5c9bece0-3d2d-42df-804e-5e37789a0874" }
+    // or postApiKey = "Post Api key"
+    enable = { applicationVariant -> true }    // Optional.
+    mappingBuildTypes = ['release']            // Optional.
+    offline = false                            // Optional.
+    enableAnalytics = true                     // Optional.
+    ndk {    // Optional.
+        enable = { applicationVariant -> true }
+        soFiles = { applicationVariant -> listOfSoFiles }             // Optional.
+        additionalSoFiles = { applicationVariant -> listOfSoFiles }   // Optional.
+    }
+}
 
 
 android {
@@ -193,6 +209,6 @@ dependencies {
     implementation 'net.lingala.zip4j:zip4j:2.9.0'
 
     implementation "androidx.tonyodev.fetch2rx:xfetch2rx:3.1.6"
+    implementation 'com.yandex.android:mobmetricalib:3.21.0'
 
-    implementation "com.yandex.android:mobmetricapushlib:1.13.0"
 }
