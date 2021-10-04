@@ -72,28 +72,26 @@ public class DefaultAssetRunner implements IAssetRunner {
             return;
         }
 
-        // mohammad
-//        // check item type
-//        if (x.item.getType().equals("remove")) {
-//
-//            // delete the file
-//            boolean result = storage.delete(x.item.getFile());
-//            if (!result) {
-//
-//                // there was a problem when deleting the file, so add the file again to the queue
-//                q.add(x);
-//
-//            } else {
-//
-//                // raise event
-//                asyncer.execute(() -> {
-//                    itemDone.run(x.item);
-//                });
-//
-//            }
-//
-//        } else
-        if (x.item.getType().equals("download")) {
+        // check item type
+        if (x.item.getType().equals("remove")) {
+
+            // delete the file
+            boolean result = storage.delete(x.item.getFile());
+            if (!result) {
+
+                // there was a problem when deleting the file, so add the file again to the queue
+                q.add(x);
+
+            } else {
+
+                // raise event
+                asyncer.execute(() -> {
+                    itemDone.run(x.item);
+                });
+
+            }
+
+        } else if (x.item.getType().equals("download")) {
 
             // connect to file on server
             String fileUrl = "/" + x.item.getFile();
