@@ -13,7 +13,7 @@ appmetrica {
     // or postApiKey = "Post Api key"
     enable = { applicationVariant -> true }    // Optional.
     mappingBuildTypes = ['release']            // Optional.
-    offline = false                            // Optional.
+    offline = true                            // Optional.
     enableAnalytics = true                     // Optional.
     ndk {    // Optional.
         enable = { applicationVariant -> true }
