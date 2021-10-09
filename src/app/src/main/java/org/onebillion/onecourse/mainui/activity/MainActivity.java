@@ -151,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         OBSystemsManager.init(this);
         //
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+     /*   Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(Thread paramThread, Throwable paramThrowable) {
                 MainActivity.log("Details of unhandled exception:");
@@ -167,7 +167,7 @@ public class MainActivity extends AppCompatActivity {
                 OBSystemsManager.sharedManager.shutdownProcedures();
                 System.exit(0);
             }
-        });
+        });*/
 
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
