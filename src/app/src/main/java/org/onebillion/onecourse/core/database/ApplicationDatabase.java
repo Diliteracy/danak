@@ -22,7 +22,7 @@ import org.onebillion.onecourse.core.database.converter.EnumConverter;
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 2)
+        version = 3)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";
@@ -43,7 +43,7 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build();
         return instance;
     }
@@ -55,6 +55,14 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                     + " ADD COLUMN persianName TEXT");
             database.execSQL("ALTER TABLE ListEntity "
                     + " ADD COLUMN 'order' INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
+    static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE ListEntity "
+                    + " ADD COLUMN presenterName TEXT");
         }
     };
 }

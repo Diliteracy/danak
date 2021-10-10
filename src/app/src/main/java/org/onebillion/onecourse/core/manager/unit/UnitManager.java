@@ -159,8 +159,10 @@ public class UnitManager {
     private ListEntity extractListEntityFromMotherNode(ListTypeEntity type, File listDirectory, int i, OBXMLNode motherNode) {
         return new ListEntity(Objects.requireNonNull(listDirectory.listFiles())[i].getName(),
                 motherNode.attributes.get("token"),
-                type, motherNode.attributes.get("name"),
-                Integer.parseInt(motherNode.attributes.get("order")));
+                type,
+                motherNode.attributes.get("name"),
+                Integer.parseInt(motherNode.attributes.get("order")),
+                motherNode.attributes.get("presenterName"));
     }
 
     private UnitWithUnitListEntity makeFlatUnitListWithUnit(Long listId, ArrayList<UnitsWithLevelEntity> unitWithLevelList) {
