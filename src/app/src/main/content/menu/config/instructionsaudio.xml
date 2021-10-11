@@ -7,6 +7,12 @@
         <phrasegroup id="REMIND">
             <phrase>sz_touchthebutton</phrase>
         </phrasegroup>
+        <phrasegroup id="SAM_DEMO">
+            <phrase>sam_sz_whenyouarereadytouchthisbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="SAM_REMIND">
+            <phrase>sam_sz_touchthebutton</phrase>
+        </phrasegroup>
     </event>
     <event id="greeting">
         <phrasegroup id="DEMO">

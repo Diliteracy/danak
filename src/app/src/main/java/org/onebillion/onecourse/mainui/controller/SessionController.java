@@ -345,6 +345,12 @@ public class SessionController {
      * زمانی که SplashScreenMenu باز میشود این متد کال میشود
      */
     private void onSplashScreenMenuOpened() {
+        long currentUser = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUser);
+        String presenterName = database.listDAO().getListPresenterNameById(activeList);
+        splashScreenMenu.sayTouchTheBigButton(presenterName);
     }
 
     private void onSplashScreenClick() {

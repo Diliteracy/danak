@@ -67,15 +67,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     }
 
     @Override
-    public void start() {
-        try {
-            OBUtils.runOnOtherThread(this::demo_button);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
     public void open() {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
@@ -121,40 +112,51 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
         return secretDialog;
     }
 
-    private void demo_button() throws Exception {
-        waitForSecs(0.5f);
+    @Override
+    public void sayTouchTheBigButton(String presenterName) {
+        try {
+            OBUtils.runOnOtherThread(() -> {
+                String presenterPrefix = presenterName == null
+                        || presenterName.isEmpty() ? "" : presenterName.toUpperCase() + "_";
 
-        // animate logo
-        playSFX("ting");
-        OBControl button = objectDict.get("button_start");
-        float startScale = button.scale();
-        button.setScale(button.scale() * 1.2f);
-        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.scaleAnim(startScale, button),
-                OBAnim.opacityAnim(1, button)), 0.5, true, OBAnim.ANIM_EASE_OUT, this);
+                waitForSecs(0.5f);
 
+                // animate logo
+                playSFX("ting");
+                OBControl button = objectDict.get("button_start");
+                float startScale = button.scale();
+                button.setScale(button.scale() * 1.2f);
+                OBAnimationGroup.runAnims(Arrays.asList(OBAnim.scaleAnim(startScale, button),
+                        OBAnim.opacityAnim(1, button)), 0.5, true, OBAnim.ANIM_EASE_OUT, this);
 
-        // show the finger on screen
-        waitForSecs(0.5f);
-        loadPointer(POINTER_LEFT);
-        movePointerToPoint(OB_Maths.locationForRect(0.7f, 1.1f, objectDict.get("button_start").frame()), 0.3f, true);
+                // show the finger on screen
+                waitForSecs(0.5f);
+                loadPointer(POINTER_LEFT);
+                movePointerToPoint(OB_Maths.locationForRect(0.7f, 1.1f, objectDict.get("button_start").frame()), 0.3f, true);
 
-        // make sara say something
-        List<String> audios = getAudioForScene("button", "DEMO");
-        playAudio(audios.get(0));
-        long time = setStatus(STATUS_AWAITING_CLICK);
-        if (!statusChanged(time)) {
-            waitAudio();
-        }
+                // make presenter say something
+                List<String> audios = getAudioForScene("button", String.format("%sDEMO", presenterPrefix));
+                playAudio(audios.get(0));
+                long time = setStatus(STATUS_AWAITING_CLICK);
+                if (!statusChanged(time)) {
+                    waitAudio();
+                }
 
-        // hide the finger
-        detachControl(thePointer);
-        thePointer = null;
-        //thePointer.hide();
-        if (!statusChanged(time)) {
-            waitForSecs(4f);
-        }
-        if (!statusChanged(time)) {
-            playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene("button", "REMIND"), 300), true);
+                // hide the finger
+                detachControl(thePointer);
+                thePointer = null;
+                //thePointer.hide();
+                if (!statusChanged(time)) {
+                    waitForSecs(4f);
+                }
+                if (!statusChanged(time)) {
+                    playAudioQueued(OBUtils.insertAudioInterval(
+                            getAudioForScene("button",
+                                    String.format("%sREMIND", presenterPrefix)), 300), true);
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
