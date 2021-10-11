@@ -21,6 +21,7 @@ import java.util.List;
 
 public class OC_Patterns_S6 extends OC_Generic_Event
 {
+
     int totalObjects;
     int placedObjects;
 

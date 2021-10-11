@@ -22,6 +22,13 @@ import java.util.Map;
 
 public class OC_Patterns_S7 extends OC_Generic_Event
 {
+    String presenter;
+    @Override
+    public void prepare() {
+
+        presenter = parameters.get("presenter");
+    }
+
     Map items, types;
     Map <String, String> sounds;
     List<OBControl> createdObjects;
@@ -277,18 +284,18 @@ public class OC_Patterns_S7 extends OC_Generic_Event
     {
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
-        action_playNextDemoSentence(false,"sam");  // Look at the boxes.
+        action_playNextDemoSentence(false,presenter);  // Look at the boxes.
         OC_Generic.pointer_moveToObjectByName("box_1", -25, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_LEFT), true, this);
         OC_Generic.pointer_moveToObjectByName("box_8", -5, 1.2f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_RIGHT), true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,"sam"); // I will put a raindrop in each green box.
+        action_playNextDemoSentence(false,presenter); // I will put a raindrop in each green box.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.5f, 0.6f, -10, 0.6f, true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,"sam"); // Like this.
+        action_playNextDemoSentence(false,presenter); // Like this.
         OC_Generic.pointer_moveToObjectByName("button_1", -15, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_1"));
         waitForSecs(0.3f);
@@ -308,8 +315,8 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         OC_Generic.pointer_moveToObjectByName("box_7", -10, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitForSecs(0.6f);
 //        joker: we must wait for audio to be finished
-//        action_playNextDemoSentence(false,"sam"); // Next, a drum for the blue boxes.
-        action_playNextDemoSentence(false,"sam"); // Next, a drum for the blue boxes.
+//        action_playNextDemoSentence(false,presenter); // Next, a drum for the blue boxes.
+        action_playNextDemoSentence(false,presenter); // Next, a drum for the blue boxes.
         OC_Generic.pointer_moveToObjectByName("button_3", -15, 0.9f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_3"));
         waitForSecs(0.3f);
