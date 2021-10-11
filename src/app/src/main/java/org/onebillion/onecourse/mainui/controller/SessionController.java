@@ -330,6 +330,9 @@ public class SessionController {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
             gridMenu.backToGridMenu();
+        } else if (currentSection instanceof ISplashScreenMenu) {
+            String presenterName = getPresenterNameOfActiveList();
+            splashScreenMenu.sayTouchTheBigButton(presenterName);
         }
     }
 
@@ -345,12 +348,7 @@ public class SessionController {
      * زمانی که SplashScreenMenu باز میشود این متد کال میشود
      */
     private void onSplashScreenMenuOpened() {
-        long currentUser = preferencesManager.getUnitExtraDataManager()
-                .getCurrentUser();
-        long activeList = preferencesManager.getUnitExtraDataManager()
-                .getActiveStudyList(currentUser);
-        String presenterName = doOnIoThread(() ->
-                database.listDAO().getListPresenterNameById(activeList), true);
+        String presenterName = getPresenterNameOfActiveList();
         splashScreenMenu.sayTouchTheBigButton(presenterName);
     }
 
@@ -1269,5 +1267,20 @@ public class SessionController {
         MainViewController().cleanUpAll();
         if (userMenu != null)
             userMenu.close(this::onUserMenuClosed);
+    }
+
+    //////////////////// DATA /////////////////////////////////
+
+    /**
+     * Provide Presenter name of active list of current user.
+     * @return The Presenter name. This can be null.
+     */
+    private String getPresenterNameOfActiveList() {
+        long currentUser = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUser);
+        return doOnIoThread(() ->
+                database.listDAO().getListPresenterNameById(activeList), true);
     }
 }
