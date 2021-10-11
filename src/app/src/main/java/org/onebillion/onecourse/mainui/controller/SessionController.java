@@ -1092,24 +1092,25 @@ public class SessionController {
 
         int completedUnitsCount = doOnIoThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
+        String presenterName = getPresenterNameOfActiveList();
         if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
-            studyMenu.sayGreetingAndDay(unitIcon);
+            studyMenu.sayGreetingAndDay(presenterName, unitIcon);
         } else if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex > 1) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayTouchTheBigButton();
+            studyMenu.sayTouchTheBigButton(presenterName);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
-            studyMenu.sayIntroDialog(unitIcon);
+            studyMenu.sayIntroduction(presenterName, unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 2) {
-            studyMenu.sayNowTouchThisBigButton(unitIcon);
+            studyMenu.sayNowTouchThisBigButton(presenterName, unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 3) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayLetsSeeWhatsNext();
+            studyMenu.sayLetsSeeWhatsNext(presenterName);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 4) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayYouKnowWhatToDo();
+            studyMenu.sayYouKnowWhatToDo(presenterName);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex > 4) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayTouchTheBigButton();
+            studyMenu.sayTouchTheBigButton(presenterName);
         }
     }
 
