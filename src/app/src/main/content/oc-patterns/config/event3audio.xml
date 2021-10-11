@@ -14,6 +14,20 @@
 			<phrase>3_shoe</phrase>
 			<phrase>3_sock</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_DEMO">
+			<phrase>sam_3_look</phrase>
+			<phrase>sam_3_somethingismissingfromthepattern</phrase>
+			<phrase>sam_3_thatsit</phrase>
+			<phrase>sam_3_shoe</phrase>
+			<phrase>sam_3_sock</phrase>
+			<phrase>sam_3_shoe</phrase>
+			<phrase>sam_3_sock</phrase>
+			<phrase>sam_3_shoe</phrase>
+			<phrase>sam_3_sock</phrase>
+			<phrase>sam_3_shoe</phrase>
+			<phrase>sam_3_sock</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3b">
 		<phrasegroup id="PROMPT">
@@ -24,6 +38,15 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthing</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_somethingismissingfromthepattern</phrase>
+			<phrase>sam_3_fillitin</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthing</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3c">
 		<phrasegroup id="PROMPT">
@@ -33,6 +56,14 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthing_3c</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_whatismissingfromthispattern</phrase>
+			<phrase>sam_3_fillitin</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthing_3c</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3d">
 		<phrasegroup id="PROMPT">
@@ -40,6 +71,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthing_3d</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_fillinthemissingthing_3d</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthing_3d</phrase>
 		</phrasegroup>
 	</event>
 	<event id="3e">
@@ -49,6 +87,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_thistimetwothingsaremissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3f">
 		<phrasegroup id="PROMPT">
@@ -56,6 +101,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3f</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3f</phrase>
 		</phrasegroup>
 	</event>
 	<event id="3g">
@@ -65,6 +117,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3g</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_dothisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3g</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3h">
 		<phrasegroup id="PROMPT">
@@ -72,6 +131,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3h</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_nowtrythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3h</phrase>
 		</phrasegroup>
 	</event>
 	<event id="3i">
@@ -81,6 +147,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3i</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_trythis</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3i</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3j">
 		<phrasegroup id="PROMPT">
@@ -88,6 +161,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3j</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_dothis</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3j</phrase>
 		</phrasegroup>
 	</event>
 	<event id="3k">
@@ -97,6 +177,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3k</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_herethreethingsaremissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3k</phrase>
+		</phrasegroup>
 	</event>
 	<event id="3l">
 		<phrasegroup id="PROMPT">
@@ -104,6 +191,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>3_fillinthemissingthings_3l</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3l</phrase>
 		</phrasegroup>
 	</event>
 	<event id="3m">
@@ -115,6 +209,16 @@
 		</phrasegroup>
 		<phrasegroup id="FINAL">
 			<phrase>3_goodyoufilledinwhatwasmissinginthepatterns</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_3_nowtrythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_3_fillinthemissingthings_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_FINAL">
+			<phrase>sam_3_goodyoufilledinwhatwasmissinginthepatterns</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sfx">
