@@ -5,6 +5,11 @@
 			<phrase>2_letscopythepatternofcolours</phrase>
 			<phrase>2_likethis</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_DEMO">
+			<phrase>sam_2_letscopythepatternofcolours</phrase>
+			<phrase>sam_2_likethis</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2b">
 		<phrasegroup id="PROMPT">
@@ -14,6 +19,14 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2c">
 		<phrasegroup id="PROMPT">
@@ -21,6 +34,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
 	</event>
 	<event id="2d">
@@ -30,6 +50,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_nowmatchthiscolourpattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2e">
 		<phrasegroup id="PROMPT">
@@ -37,6 +64,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_matchthisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
 	</event>
 	<event id="2f">
@@ -46,6 +80,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2g">
 		<phrasegroup id="PROMPT">
@@ -53,6 +94,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_hereisanotherone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
 	</event>
 	<event id="2h">
@@ -62,6 +110,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhitesquarestomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_matchthisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhitesquarestomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2i">
 		<phrasegroup id="PROMPT">
@@ -70,6 +125,13 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhiteshapestomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhiteshapestomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2j">
 		<phrasegroup id="PROMPT">
@@ -77,6 +139,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhiteshapestomatchthecolourpattern</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_nowdothisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhiteshapestomatchthecolourpattern</phrase>
 		</phrasegroup>
 	</event>
 	<event id="2k">
@@ -87,6 +156,14 @@
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinallthewhiteshapesinbothrowstomatchthecolourpattern</phrase>
 		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_acolourpatternhasbeenstartedhere</phrase>
+			<phrase>sam_2_colourinallthewhiteshapesinbothrowstomatchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinallthewhiteshapesinbothrowstomatchthecolourpattern</phrase>
+		</phrasegroup>
 	</event>
 	<event id="2l">
 		<phrasegroup id="PROMPT">
@@ -94,6 +171,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>2_colourinthewhiteshapestomatchthecolourpattern</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_dothesamehere</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_colourinthewhiteshapestomatchthecolourpattern</phrase>
 		</phrasegroup>
 	</event>
 	<event id="2m">
@@ -105,6 +189,16 @@
 		</phrasegroup>
 		<phrasegroup id="FINAL">
 			<phrase>2_verygoodyoucompletedthecolourpatterns</phrase>
+		</phrasegroup>
+
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_2_nowyoucanchooseyourownthreecolourstocolourinthispattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_2_usethreecolourstocolourinthepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_FINAL">
+			<phrase>sam_2_verygoodyoucompletedthecolourpatterns</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sfx">
