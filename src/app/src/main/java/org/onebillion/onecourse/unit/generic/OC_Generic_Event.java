@@ -330,6 +330,17 @@ public class OC_Generic_Event extends OC_SectionController
         waitForSecs(0.05);
     }
 
+    public void action_playNextDemoSentence (Boolean waitAudio , String presenter) throws Exception
+    {
+        if (presenter == null)
+            action_playNextDemoSentence(waitAudio);
+        else {
+            playAudioQueuedSceneIndex(currentEvent(), presenter + "_DEMO", currentDemoAudioIndex, waitAudio);
+            currentDemoAudioIndex++;
+            waitForSecs(0.05);
+        }
+    }
+
 
     public PointF closestDestinationForPosition (PointF origin, List<PointF> destinations)
     {
