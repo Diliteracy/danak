@@ -3,223 +3,209 @@ package org.onebillion.onecourse.mainui.menu;
 import java.util.List;
 
 public interface IGridMenu extends IMenu {
+
     /**
-     * ابتدا starbar قبلی را حذف و سپس
-     * به تعداد مشخص ستاره میسازد. چینش ستاره ها یک به یک و بر اساس موقعیت آنهاست.
-     * پس در صورت گذاشتن break point اطراف و یا داخل این متد
-     * باید انتظار مشکلاتی از قبیل ساخته نشدن تمامی ستاره ها را داشته باشید.
-     * توجه کنید که این متد فقط ستاره ها را در جای مناسب میسازد و آن ها را نمایش نمیدهد.
-     * @param count تعداد ستاره هایی که میخوایم در starbar داشته باشید
+     * Remove the previous StarBar and then create another StarBar with specific star count.
+     * Note that this method does not show the newly created StarBar.
+     * @param count The amount of stars that will added to the new StarBar.
      */
     void resetStarBar(int count);
 
     /**
-     * از این متد برای نمایش تمامی ستاره ها استفاده کنید
+     * Show the StarBar.
      */
     void showStarBar();
 
     /**
-     *این متد تمام ستاره ها را مخفی میکند.
-     *  توجه کنید که ستاره ها با این متد حذف نمیشوند و فقط مخفی میشوند.
+     * Hide the StarBar.
      */
     void hideStarBar();
 
     /**
-     * ستاره ها را به ترتیب از اول رنگ میکند.
-     * به این شکل که ستاره اول اولین رنگ را میگیرد، ستاره دوم رنگ دوم را و ...
-     * @param colors ستاره ها به ترتیب به رنگ های داخل این لیست در می آیند. رنگ ها rgb و به این صورت است: 255,0,0
+     * Colorize the stars in the StarBar in an order.
+     * @param colors A list of star colors. Stars will colorize in order of this list.
      */
     void setStarBarColors(List<Integer> colors);
 
     /**
-     * جعبه ی بخش بازی ها را نمایش میدهد.
-     * بخش بازی ها نیازی به ساخته شدن ندارد و فقط لازم است که در صورت نیاز نمایش اش دهید.
+     * Show the PlayZone Box.
      */
     void showPlayZoneBox();
 
     /**
-     * جعبه ی بخش بازی ها را مخفی میکند
+     * Hide the PlayZoneBox.
      */
     void hidePlayZoneBox();
 
     /**
-     * جعبه ی بخش بازی ها را فعال میکند
+     * Enable the PlayZone Box.
      */
     void enablePlayZoneBox();
 
     /**
-     * جعبه ی بخش بازی ها را عیر فعال میکند
+     * Disable the PlayZone Box.
      */
     void disablePlayZoneBox();
 
     /**
-     * با هر بار صدا کردن این متد جعبه ی بخش بازی ها یک بار تکان میخورد
+     * Shake the PlayZone Box.
      */
     void shakePlayZoneBox();
 
     /**
-     * یک کال بک، برای کنترل کلیک بر روی جعبه ی بخش بازی ها، ست میکند
-     * @param action
+     * Register a callback to be invoked when the "PlayZone Box" is clicked.
+     * @param action The callback that will run
      */
     void setPlayZoneBoxClickListener(OnPlayZoneBoxClickEvent action);
 
     /**
-     * ابتدا rectbar فعلی را حذف و سپس
-     * به تعداد مشخص مستطیل برای نمایش در بالای صفحه میسازد.
-     *  توجه کنید که این متد فقط مستطیل ها را در جای مناسب میسازد و آن ها را نمایش نمیدهد.
-     * @param count تعداد مستطیل های که میخواهید در بالای صفحه داشته باشید
+     * Remove the previous RectBar and then create another RectBar with specific rect count.
+     * Note that this method does not show the newly created RectBar.
+     * @param count The amount of rects that will added to the new RectBar.
      */
     void resetRectBar(int count);
 
     /**
-     * مستطیل های بالای صفحه را نمایش میدهد
+     * Show the RectBar.
      */
     void showRectBar();
 
     /**
-     * مستطیل های بالای صفحه را مخفی میکند.
-     *  توجه کنید که مستطیل ها با این متد حذف نمیشوند و فقط مخفی میشوند.
+     * Hide the RectBar.
      */
     void hideRectBar();
 
     /**
-     * مستطیل های بالای صفحه را به ترتیب از اول رنگ میکند.
-     * به این شکل که مستطیل اول اولین رنگ را میگیرد، مستطیل دوم رنگ دوم را و ...
-     * @param colors
+     * Colorize the rects in the RectBar in an order.
+     * @param colors A list of rect colors. Rects will colorize in order of this list.
      */
     void setRectBarColors(List<Integer> colors);
 
     /**
-     * مجموعه ای از انیمیشن ها و دستورات presenter ای است که با ترتیب مشخص اجرا میشوند.
-     * مورد استفاده ی این متد برای وقتی است که برای اولین بار
-     * و از طریق تمام شدن StudyMenu وارد GridMenu شده باشید.
-     * این متد برای اجرا به element هایی از منو نیاز دارد که باید از قبل ساخته شده باشند.
-     *سپس در زمان مناسب این element ها را نمایش میدهد.
-     * * نکته مهم: برای نمایش انیمیشن جابه‌جایی ستاره ها از starbar به آیکن ها، حتما باید
-     * تعداد ستاره ها با تعداد آیکن ها برابر باشد.
-     * @param newLevelReached
-     * @param isPlayZoneActive
-     * @param totalRectCount
-     * @param rectBarColors
+     * Make Presenter say proper instructions. This can have some animations too.
+     * This method needs some external elements which must have been created before.
+     * @param presenterName Indicates that which Presenter should interact with user
+     *                      within this method.
+     * @param newLevelReached Pass true if user reached to a new level.
+     * @param isPlayZoneActive Pass true if play zone box should be active.
+     * @param totalRectCount The total count of rects ie levels.
+     * @param rectBarColors A list of rect colors. Rects will colorize in order of this list.
      */
-    void movedToGridMenuForFirstTimeWithoutRemus(boolean newLevelReached,
-                                                 boolean isPlayZoneActive,
-                                                 int totalRectCount,
-                                                 List<Integer> rectBarColors);
+    void sayWorkDayCompleted(String presenterName,
+                             boolean newLevelReached,
+                             boolean isPlayZoneActive,
+                             int totalRectCount,
+                             List<Integer> rectBarColors);
 
     /**
-     * مجموعه ای از انیمیشن ها و دستورات presenter ای است که با ترتیب مشخص اجرا میشوند.
-     *     مورد استفاده ی این متد برای وقتی است که از بخش بازی ها به گرید منو برگشته باشید.
+     * Make Presenter say proper instructions. This can have some animations too.
+     * @param presenterName Indicates that which Presenter should interact with user
+     *                      within this method.
      */
-    void returnedFromPlayZoneMenu();
-
-    void backToGridMenu();
+    void sayReturnedFromPlayZoneMenu(String presenterName);
 
     /**
-     * ابتدا گرید فعلی را حذف و سپس
-     * گریدی از آیکن بر اساس اندازه ی صفحه دستگاه کاربر میسازد.
-     * آیکن ها انذازه ی مشخصی دارند که با ("objectDict.get("icon_small میتوان این اندازه را پیدا کرد.
-     * اول تعداد آیکن هایی که در یک سطر جا میشوند را پیدا میکند
-     * سپس تعداد ستون ها را بر اساس تعداد آیکن های باقی مانده محاسبه میکند
-     * و در آخر آیکن ها را به ترتیب در جای مناسب قرار میدهد.
-     * دقت کنید که این متد آیکن ها را نمایش نمیدهد و فقط جای آن ها را مشخص میکند.
-     * @param iconPaths آدرس آیکن هایی که میخواهید در گرید داشته باشید. نام آیکن ها باید همراه با پسوند فایل باشد. مقدار null در لیست به معنی آیکن پیشفرض است.
+     * Make elements in menu (such as buttons) clickable.
+     */
+    void makeMenuClickable();
+
+    /**
+     * Remove the previous Grid and then create another Grid with specific icons.
+     * Note that this method does not show the newly created Grid.
+     * @param iconPaths The icon paths (including file extension) of the icons which will show
+     *                  in this method. For default icon use {@code null}.
      */
     void resetGrid(List<String> iconPaths);
 
     /**
-     * تمام آیکن های گرید را نمایش میدهد
+     * Show the Grid.
      */
     void showGrid();
 
     /**
-     * تمام آیکن های گرید را مخفی میکند
+     * Hide the Grid.
      */
     void hideGrid();
 
     /**
-     * به مدت مشخصی یک آیکن را تکان میدهد
-     * @param index ایندکس آیکنی که میخواهید تکان دهید
-     * @param duration مدت زمانی که میخوایذ آیکن را تکان دهید به میلی ثانیه
+     * Shake an icon for specific amount of time.
+     * @param index The index of the icon.
+     * @param duration The amount of time which the icon should shake in milliseconds.
      */
     void shakeSmallIcon(int index, long duration);
 
     /**
-     * ستاره ای از بالا سمت راست بر روی یک آیکن مشخص قرار میگیرد.
-     * @param smallIconIndex ایندکس آیکنی که میخواهید ستاره را بر روی آن قرار دهید
-     * @param color رنگ ستاره
+     * Place an star from outside of the screen on the star of an icon with an animation.
+     * @param smallIconIndex Index of the icon which the animating star will place on.
+     * @param color The color of the animation star.
      */
     void animateStarToSmallIcon(int smallIconIndex, int color);
 
     /**
-     * یک کال بک، برای کنترل کلیک بر روی آیکن های گرید، ست میکند
-     * @param action
+     * Register a callback to be invoked when an icon is clicked.
+     * @param action The callback that will run
      */
     void setOnSmallIconClickListener(OnSmallIconClickEvent action);
 
     /**
-     * دکمه گرید بعدی را نمایش میدهد
+     * Show a green button next to PlayZoneBox.
      */
     void showNextGridButton();
 
     /**
-     *دکمه گرید بعدی را مخفی میکند
+     * Hide a green button which is next to the PlayZoneBox.
      */
     void hideNextGridButton();
 
     /**
-     * دکمه گرید بعدی را فعال میکند
+     * Enable a green button which is next to the PlayZoneBox.
      */
     void enableNextGridButton();
 
     /**
-     * دکمه گرید بعدی را غیر فعال میکند
+     * Disable a green button which is next to the PlayZoneBox.
      */
     void disableNextGridButton();
 
     /**
-     * یک کال بک، برای کنترل کلیک بر روی دکمه گرید بعدی، ست میکند
-     * @param action
+     * Register a callback to be invoked when the "Next Grid Button" is clicked.
+     * @param action The callback that will run
      */
     void setOnNextGridButtonClickListener(OnNextGridButtonClickEvent action);
 
     /**
-     * دکمه گرید قبلی را نمایش میدهد
+     * Show a green button next to PlayZone Box.
      */
     void showPreviousGridButton();
 
     /**
-     * دکمه گرید قبلی را مخفی میکند
+     * Hide a green button which is next to the PlayZoneBox.
      */
     void hidePreviousGridButton();
 
     /**
-     * دکمه گرید قبلی را فعال میکند
+     * Enable a green button which is next to the PlayZoneBox.
      */
     void enablePreviousGridButton();
 
     /**
-     * دکمه گرید قبلی را غیر فعال میکند
+     * Disable a green button which is next to the PlayZoneBox.
      */
     void disablePreviousGridButton();
 
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
-     * @return
-     */
-    SecretDialog getSecretDialog();
-
-    /**
-     * یک کال بک، برای کنترل کلیک بر روی دکمه گرید بعدی، ست میکند
-     * @param action
+     * Register a callback to be invoked when the "Previous Grid Button" is clicked.
+     * @param action The callback that will run
      */
     void setOnPreviousGridButtonClickListener(OnPreviousGridButtonClickEvent action);
 
     /**
-     * متن لیبل سمت راست پایین صفحه را تغییر میدهد
-     * @param text متنی که میخواهید در لیبل قرار دهید
+     * Set a text in bottom right label.
+     * @param text The text that will set to the label.
      */
     void setBottomRightLabel(String text);
+
+    SecretDialog getSecretDialog();
 
     interface OnPreviousGridButtonClickEvent {
         void onPreviousGridButtonClick();
