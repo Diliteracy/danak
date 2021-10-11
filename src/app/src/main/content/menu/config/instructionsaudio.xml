@@ -210,6 +210,88 @@
             <phrase>sz_ihopeyouvelearnedlots</phrase>
         </phrasegroup>
     </event>
+    <event id="sam_greeting">
+        <phrasegroup id="DEMO">
+            <phrase>sam_sz_hello</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO2">
+            <phrase>sam_sz_todayismonday</phrase>
+            <phrase>sam_sz_todayistuesday</phrase>
+            <phrase>sam_sz_todayiswednesday</phrase>
+            <phrase>sam_sz_todayisthursday</phrase>
+            <phrase>sam_sz_todayisfriday</phrase>
+            <phrase>sam_sz_todayissaturday</phrase>
+            <phrase>sam_sz_todayissunday</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO3">
+            <phrase>sam_sz_letsseewhatihaveforyoutoday</phrase>
+            <phrase>sam_sz_ihavelotsofnicethingsforyoutoday</phrase>
+            <phrase>sam_sz_andyouarelearninggreat</phrase>
+            <phrase>sam_sz_whatwillyoulearntodayletssee</phrase>
+            <phrase>sam_sz_areyoureadytobegin</phrase>
+            <phrase>sam_sz_andyouarelearningtoreadandwriteanddomaths</phrase>
+            <phrase>sam_sz_enjoyyourworktoday</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO4">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_introduction">
+        <phrasegroup id="DEMO">
+            <phrase>sam_sz_hellomynameisanna</phrase>
+            <phrase>sam_sz_youaregoingtodosomethingamazing</phrase>
+            <phrase>sam_sz_youwilllearntoreadandwriteanddomaths</phrase>
+            <phrase>sam_sz_andiwillhelpyou</phrase>
+            <phrase>sam_sz_soletsgetgoing</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO2">
+            <phrase>sam_sz_touchthisbigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_sz_yougottodaysfirststar</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_now_touch_this_big_button">
+        <phrasegroup id="DEMO">
+            <phrase>sam_sz_nowtouchthisbigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_sz_anotherstar</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_lets_see_whats_next">
+        <phrasegroup id="DEMO">
+            <phrase>sam_sz_letsseewhatsnext</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO2">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_you_know_what_to_do">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_sz_greatyouknowwhattodo</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_default">
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebigbutton</phrase>
+        </phrasegroup>
+    </event>
     <event id="sfx">
         <phrasegroup id="allstar">
             <phrase>ping_4</phrase>
