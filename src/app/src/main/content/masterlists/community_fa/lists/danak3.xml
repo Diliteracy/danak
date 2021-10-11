@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<content token="58" name="داناک ۳" order="3" presenterName="sara">
+<content token="58" name="داناک ۳" order="3">
     <level id="1">
         <unit id="7WN.OC_Pws1" target="OC_Pws1" config="oc-patternwordsyl,oc-literacy-gen" params="pws/images=false/demo=true/words=fc_n_حَشَره,fc_n_حَلقه,fc_n_حَرف,fc_n_حِصار,fc_n_حوله" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0368" ub_index="402" awardStar="-1" />
         <unit id="ghL.OC_Lg1" target="OC_Lg1" config="oc-listeninggame,oc-literacy-gen" params="lg/type=small/presenter=false/mode1b=fc_n_تُرشی;fc_n_تیله;fc_n_تیرکَمان;fc_n_تَخته;fc_n_توفان/size=3/trials=10" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_39041" ub_index="1074" awardStar="-1" />

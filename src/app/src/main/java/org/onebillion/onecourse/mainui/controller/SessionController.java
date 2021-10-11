@@ -349,7 +349,8 @@ public class SessionController {
                 .getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUser);
-        String presenterName = database.listDAO().getListPresenterNameById(activeList);
+        String presenterName = doOnIoThread(() ->
+                database.listDAO().getListPresenterNameById(activeList), true);
         splashScreenMenu.sayTouchTheBigButton(presenterName);
     }
 
