@@ -329,7 +329,7 @@ public class SessionController {
         if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
-            gridMenu.backToGridMenu();
+            gridMenu.makeMenuClickable();
         } else if (currentSection instanceof ISplashScreenMenu) {
             String presenterName = getPresenterNameOfActiveList();
             splashScreenMenu.sayTouchTheBigButton(presenterName);
@@ -499,7 +499,8 @@ public class SessionController {
         for (int i = 0; i < currentReachedLevel; i++) {
             rectBarColors.add(rectColors.get(random.nextInt(rectColors.size())));
         }
-        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true,
+        String presenterName = getPresenterNameOfActiveList();
+        gridMenu.sayWorkDayCompleted(presenterName, newLevelReached, true,
                 rectCount, rectBarColors);
     }
 
@@ -550,7 +551,8 @@ public class SessionController {
      * وقتی از بخش بازی ها با استفاده از دکمه ی بازگشت به گرید منو برمیگردیم، این متد کال میشود
      */
     private void onBackToGridMenuFromPlayZoneMenu() {
-        gridMenu.returnedFromPlayZoneMenu();
+        String presenterName = getPresenterNameOfActiveList();
+        gridMenu.sayReturnedFromPlayZoneMenu(presenterName);
     }
 
     /**
@@ -973,7 +975,7 @@ public class SessionController {
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
                 gridMenu.animateStarToSmallIcon(currentUnits.indexOf(currentUnit), starColor);
-                gridMenu.backToGridMenu();
+                gridMenu.makeMenuClickable();
             }
         } else {
             if (studyMenu != null) {
