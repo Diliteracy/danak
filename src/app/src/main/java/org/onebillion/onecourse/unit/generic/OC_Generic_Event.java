@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -335,7 +336,7 @@ public class OC_Generic_Event extends OC_SectionController
         if (presenter == null)
             action_playNextDemoSentence(waitAudio);
         else {
-            playAudioQueuedSceneIndex(currentEvent(), presenter + "_DEMO", currentDemoAudioIndex, waitAudio);
+            playAudioQueuedSceneIndex(currentEvent(), presenter.toUpperCase() + "_DEMO", currentDemoAudioIndex, waitAudio);
             currentDemoAudioIndex++;
             waitForSecs(0.05);
         }

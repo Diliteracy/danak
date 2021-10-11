@@ -29,6 +29,13 @@ import java.util.List;
 
 public class OC_Patterns_S5 extends OC_Generic_Event
 {
+    String presenter;
+    @Override
+    public void prepare() {
+
+        presenter = parameters.get("presenter");
+    }
+
     int totalLines;
     int placedLines;
     List<OBControl> availablePlacements;
@@ -67,12 +74,12 @@ public class OC_Patterns_S5 extends OC_Generic_Event
         //
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false,"sam"); // Now let 's make a shape.
+        action_playNextDemoSentence(false,presenter); // Now let 's make a shape.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.6f, 0.6f, -10, 0.6f, true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,"sam"); // Like this.
+        action_playNextDemoSentence(false,presenter); // Like this.
         OBControl control = objectDict.get("obj_1");
         OC_Generic.pointer_moveToObject(control, 5, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         waitForSecs(0.3f);
@@ -117,7 +124,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
 
         }
         OBAnimationGroup.runAnims(animations, 0.5, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
-        action_playNextDemoSentence(false,"sam"); // This shape is called a TRIANGLE.
+        action_playNextDemoSentence(false,presenter); // This shape is called a TRIANGLE.
         //
         OC_Generic.pointer_moveToObjectByName("complete_1", -20, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
@@ -125,7 +132,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
         //
         thePointer.hide();
         //
-        action_playNextDemoSentence(false,"sam"); // It has three straight sides.
+        action_playNextDemoSentence(false,presenter); // It has three straight sides.
         waitAudio();
         waitForSecs(0.3f);
         //
@@ -151,7 +158,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
             OBGroup group = new OBGroup((List<OBControl>) (Object) Arrays.asList(clone, path));
             group.setMaskControl(clone);
             //
-            action_playNextDemoSentence(false,"sam"); // One. Two. Three.
+            action_playNextDemoSentence(false,presenter); // One. Two. Three.
             //
             lockScreen();
             attachControl(group);

@@ -77,7 +77,7 @@ public class OC_Patterns_S4 extends OC_Generic_Event
         //
         movePointerToPoint(OB_Maths.locationForRect(new PointF(0.2f, 0.6f), bounds()), -15, 0.6f, true);
         List<OBPath> lines = (List<OBPath>) (Object) sortedFilteredControls("line_straight.*");
-        action_playNextDemoSentence(false,"sam"); // Look at these lines.
+        action_playNextDemoSentence(false); // Look at these lines.
         for (final OBPath line : lines)
         {
             PointF firstPoint = convertPointFromControl(line.firstPoint(), line);
@@ -99,14 +99,14 @@ public class OC_Patterns_S4 extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,"sam"); // They are all STRAIGHT lines.
+        action_playNextDemoSentence(false); // They are all STRAIGHT lines.
         //
         movePointerToPoint(OB_Maths.locationForRect(new PointF(0.6f, 0.6f), bounds()), -15, 0.6f, true);
         waitAudio();
         waitForSecs(0.3f);
         //
         lines = (List<OBPath>) (Object) sortedFilteredControls("line_curved.*");
-        action_playNextDemoSentence(false,"sam"); // Now look at these lines …
+        action_playNextDemoSentence(false); // Now look at these lines …
         for (final OBPath line : lines)
         {
             PointF firstPoint = convertPointFromControl(line.firstPoint(), line);
@@ -128,7 +128,7 @@ public class OC_Patterns_S4 extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,"sam"); // They are CURVED.
+        action_playNextDemoSentence(false); // They are CURVED.
         movePointerToPoint(OB_Maths.locationForRect(new PointF(0.6f, 0.8f), bounds()), -15, 0.6f, true);
         waitAudio();
         waitForSecs(0.3f);
