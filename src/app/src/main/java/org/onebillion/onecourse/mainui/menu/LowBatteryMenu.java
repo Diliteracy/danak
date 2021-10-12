@@ -74,19 +74,6 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     }
 
     @Override
-    public void start() {
-        OBUtils.runOnOtherThread(() -> demo(true));
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (status() == STATUS_IDLE) {
-            OBUtils.runOnOtherThread(() -> demo(false));
-        }
-    }
-
-    @Override
     public void open() {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
@@ -109,18 +96,18 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     }
 
     @Override
-    public void refresh() {
-        OBUtils.runOnOtherThread(() -> demo(false));
+    public void refresh(String presenterName, boolean isFirstTime) {
+        OBUtils.runOnOtherThread(() -> demo(presenterName, isFirstTime));
     }
 
-    private void demo(boolean firstTime) throws Exception {
+    private void demo(String presenterName, boolean firstTime) throws Exception {
         ChargingAction action = updateChargingState(firstTime);
         if (action == ChargingAction.NoAction) return;
         waitForSecs(1);
         if (OBSystemsManager.sharedManager.isBatteryCharging()) {
             demo_battery(action);
         } else {
-            demo_presenter_battery();
+            demo_presenter_battery(presenterName);
         }
     }
 
@@ -186,16 +173,23 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         }
     }
 
-    private void demo_presenter_battery() throws Exception {
+    private void demo_presenter_battery(String presenterName) throws Exception {
         setStatus(STATUS_BUSY);
+
+        String presenterPrefix = presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
 
         walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
         waitForSecs(0.3f);
-        presenter.speak((List<Object>) (Object) getAudioForScene("battery", "DEMO"), this);
+        presenter.speak(
+                (List<Object>) (Object) getAudioForScene(
+                        presenterPrefix + "battery", "DEMO"), this);
         waitForSecs(0.3f);
         presenter.moveHandfromIndex(0, 4, 0.5);
         final OBSectionController controller = this;
-        OBUtils.runOnOtherThread(() -> presenter.speak((List<Object>) (Object) getAudioForScene("battery", "DEMO2"), controller));
+        OBUtils.runOnOtherThread(() -> presenter.speak(
+                (List<Object>) (Object) getAudioForScene(
+                        presenterPrefix + "battery", "DEMO2"), controller));
 
         animateCable();
 
@@ -204,7 +198,7 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
             if (!this._aborting)
                 OBSystemsManager.sharedManager.screenLock();
         } catch (Exception e) {
-
+            e.printStackTrace();
         }
         setTabletStatus(-1);
         setStatus(STATUS_IDLE);
