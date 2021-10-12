@@ -21,8 +21,11 @@ import java.util.Map;
  */
 public class OC_SectionIT extends OC_SectionController
 {
+    String presenter;
     public void prepare()
     {
+        presenter = parameters.get("presenter");
+
         super.prepare();
         lockScreen();
         loadFingers();
