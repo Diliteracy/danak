@@ -5,6 +5,11 @@
 			<phrase>sz_goodbutitsgettinglatenowourtimeisupfortodayseeyoutomorrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_lock">
+		<phrasegroup id="DEMO">
+			<phrase>sam_sz_goodbutitsgettinglatenowourtimeisupfortodayseeyoutomorrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="battery">
 		<phrasegroup id="DEMO">
 			<phrase>sz_yourtabletisrunningoutofcharge</phrase>

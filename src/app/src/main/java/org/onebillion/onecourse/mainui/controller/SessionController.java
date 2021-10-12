@@ -390,7 +390,8 @@ public class SessionController {
      * زمانی که DisallowHourMenu باز میشود این متد کال میشود
      */
     private void onDisallowHourMenuOpened() {
-
+        String presenterName = getPresenterNameOfActiveList();
+        disallowHourMenu.sayItsGettingLate(presenterName);
     }
 
     /**
