@@ -622,7 +622,8 @@ public class SessionController {
         }
         playZoneMenu.loadMediaThumbnails(mediaThumbnails, rectColors);
 
-        playZoneMenu.intro();
+        String presenterName = getPresenterNameOfActiveList();
+        playZoneMenu.intro(presenterName);
     }
 
     /**

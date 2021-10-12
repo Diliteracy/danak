@@ -1039,13 +1039,17 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     ////////////////////// DEMOS //////////////////////////////
 
     @Override
-    public void intro() {
+    public void intro(String presenterName) {
         OBUtils.runOnOtherThread(() -> {
             try {
                 viewLock.lock();
 
+                String presenterPrefix = presenterName == null
+                        || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
                 boolean firstEnter = OBUtils.getBooleanValue(parameters.get("first"));
                 String scene = firstEnter ? "playzone_1" : "playzone_default";
+                scene = presenterPrefix + scene;
 
                 final OBGroup box = (OBGroup) objectDict.get("box");
                 box.setZPosition(9);

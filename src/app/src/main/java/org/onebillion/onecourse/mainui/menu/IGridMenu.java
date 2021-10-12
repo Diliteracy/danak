@@ -112,7 +112,7 @@ public interface IGridMenu extends IMenu {
     /**
      * Remove the previous Grid and then create another Grid with specific icons.
      * Note that this method does not show the newly created Grid.
-     * @param iconPaths The icon paths (including file extension) of the icons which will show
+     * @param iconPaths The icon paths (including file extension) of the icons which will be used
      *                  in this method. For default icon use {@code null}.
      */
     void resetGrid(List<String> iconPaths);
