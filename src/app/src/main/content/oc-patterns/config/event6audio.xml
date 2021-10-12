@@ -10,14 +10,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>6_itsaflowergrowinginaflowerpot</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_6a">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_6_seeifyoucandragtheshapesintoplacetomakeapicture</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_6_dragtheshapesintoplacetomakeapicture</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_6_itsaflowergrowinginaflowerpot</phrase>
 		</phrasegroup>
 	</event>
@@ -31,14 +32,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>6_itsahorse</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_6_nowtrythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_6_dragtheshapesintoplacetomakeapicture</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_6_itsahorse</phrase>
 		</phrasegroup>
 	</event>
@@ -52,14 +54,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>6_itsapenguinsittingontheice</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_6_trythis</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_6_dragtheshapesintoplacetomakeapicture</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_6_itsapenguinsittingontheice</phrase>
 		</phrasegroup>
 	</event>
@@ -76,17 +79,18 @@
 		<phrasegroup id="FINAL">
 			<phrase>6_welldoneyoudraggedshapesintoplacetomakepictures</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_6_thisisthelastone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_6_dragtheshapesintoplacetomakeapicture</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_6_itsabus</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_6_welldoneyoudraggedshapesintoplacetomakepictures</phrase>
 		</phrasegroup>
 	</event>

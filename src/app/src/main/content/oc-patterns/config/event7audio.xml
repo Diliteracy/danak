@@ -7,8 +7,9 @@
 			<phrase>7_likethis</phrase>
 			<phrase>7_nextadrumfortheblueboxes</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_DEMO">
+	</event>
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
 			<phrase>sam_7_lookattheboxes</phrase>
 			<phrase>sam_7_iwillputaraindropineachgreenbox</phrase>
 			<phrase>sam_7_likethis</phrase>
@@ -47,36 +48,37 @@
 		<phrasegroup id="REPEAT5">
 			<phrase>7_touchthearrow</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_yourturn</phrase>
 			<phrase>sam_7_chooseonethingandputitinallthegreenboxes</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonethingforallthegreenboxes</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_7_chooseadifferentthingfortheblueboxes</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT2">
+		<phrasegroup id="REPEAT2">
 			<phrase>sam_7_chooseonethingforalltheblueboxes</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT3">
+		<phrasegroup id="PROMPT3">
 			<phrase>sam_7_nowtouchthearrow</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT3">
+		<phrasegroup id="REPEAT3">
 			<phrase>sam_7_nowtouchthearrow</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_7_youhavemadeapatternofsounds</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT4">
+		<phrasegroup id="REPEAT4">
 			<phrase>sam_7_youhavemadeapatternofsounds</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REMINDER">
+		<phrasegroup id="REMINDER">
 			<phrase>sam_7_touchthearrow</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT5">
+		<phrasegroup id="REPEAT5">
 			<phrase>sam_7_touchthearrow</phrase>
 		</phrasegroup>
 	</event>
@@ -87,11 +89,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -102,11 +105,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7d">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_trythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -117,11 +121,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7e">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_nowtrythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -132,11 +137,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7f">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_choosethesoundsforthispattern</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -147,11 +153,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7g">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_trythispattern</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -162,11 +169,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7h">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_whichtwosoundswillyouchoosethistime</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -176,12 +184,13 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+		</phrasegroup>>
+	</event>
+	<event id="sam_7i">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_trythispattern</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -192,11 +201,12 @@
 		<phrasegroup id="REPEAT">
 			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7j">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_nowdothisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
@@ -210,14 +220,15 @@
 		<phrasegroup id="FINAL">
 			<phrase>7_welldoneyoumadedifferentpatternsofsounds</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_7k">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_7_makeonemorepattern</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_7_welldoneyoumadedifferentpatternsofsounds</phrase>
 		</phrasegroup>
 	</event>
