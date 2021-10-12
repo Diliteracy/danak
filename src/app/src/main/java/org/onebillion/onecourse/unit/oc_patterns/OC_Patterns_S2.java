@@ -13,24 +13,24 @@ import java.util.EnumSet;
 
 public class OC_Patterns_S2 extends OC_Generic_ColourObjectsFollowingPattern
 {
-    String presenter;
+    String presenterPrefix;
     @Override
     public void prepare() {
 
-        presenter = parameters.get("presenter");
+        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
+                parameters.get("presenter") + "_";
     }
-
     public void demo2a() throws Exception
     {
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false,presenter); // Let's copy the pattern of colours.
+        action_playNextDemoSentence(false,presenterPrefix); // Let's copy the pattern of colours.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.5f, 0.5f, -15, 0.9f, false, this);
         waitAudio();
         waitForSecs(0.3);
         //
-        action_playNextDemoSentence(false,presenter); // Like this.
+        action_playNextDemoSentence(false,presenterPrefix); // Like this.
         OBControl paintpot = objectDict.get("paint_2");
         OC_Generic.pointer_moveToObject(paintpot, -5, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_playSelectPaintpotSoundEffect(false);
