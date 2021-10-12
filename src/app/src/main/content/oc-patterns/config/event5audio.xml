@@ -10,8 +10,9 @@
 			<phrase>5_two</phrase>
 			<phrase>5_three</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_DEMO">
+	</event>
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
 			<phrase>sam_5_nowletsmakeashape</phrase>
 			<phrase>sam_5_likethis</phrase>
 			<phrase>sam_5_thisshapeiscalledatriangle</phrase>
@@ -32,15 +33,16 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_atriangle</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_yourturn</phrase>
 			<phrase>sam_5_makeatriangle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_makeatriangle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_5_atriangle</phrase>
 		</phrasegroup>
 	</event>
@@ -54,14 +56,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_twotriangles</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_thistimeseeifyoucanmaketwotriangles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketwotriangles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_5_twotriangles</phrase>
 		</phrasegroup>
 	</event>
@@ -81,14 +84,15 @@
 			<phrase>5_four</phrase>
 			<phrase>5_theyareallthesamelength</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_makeanothershape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketheshape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_5_thisshapeiscalledasquare</phrase>
 			<phrase>sam_5_ithasfourstraightsides</phrase>
 			<phrase>sam_5_one</phrase>
@@ -108,14 +112,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_twosquares</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nowmaketwosquares</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketwosquares</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_5_twosquares</phrase>
 		</phrasegroup>
 	</event>
@@ -136,14 +141,15 @@
 			<phrase>5_thesetwosidesarelonger</phrase>
 			<phrase>5_thanthesetwo</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_makeanewshape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketheshape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_5_thisshapeiscalledarectangle</phrase>
 			<phrase>sam_5_ithasfourstraightsides</phrase>
 			<phrase>sam_5_one</phrase>
@@ -164,14 +170,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_tworectangles</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nowmaketworectangles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketworectangles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_5_tworectangles</phrase>
 		</phrasegroup>
 	</event>
@@ -186,14 +193,15 @@
 			<phrase>5_thisshapeiscalledacircle</phrase>
 			<phrase>5_itisround</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_tryanothershape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_maketheshape</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_5_thisshapeiscalledacircle</phrase>
 			<phrase>sam_5_itisround</phrase>
 		</phrasegroup>
@@ -208,14 +216,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_threecircles</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_makethreecircles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_makethreecircles</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_5_threecircles</phrase>
 		</phrasegroup>
 	</event>
@@ -232,17 +241,18 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>5_choosethetriangle</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_DEMO">
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="DEMO">
 			<phrase>sam_5_nowlookattheseshapes</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_choosethetriangle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_whichoneisthetriangle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_5_choosethetriangle</phrase>
 		</phrasegroup>
 	</event>
@@ -256,14 +266,15 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>5_choosethesquare</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_thistimechoosethesquare</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_choosethesquare</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_5_choosethesquare</phrase>
 		</phrasegroup>
 	</event>
@@ -277,14 +288,15 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>5_choosethecircle</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_5_choosethecircle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_5_choosethecircle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_5_choosethecircle</phrase>
 		</phrasegroup>
 	</event>
@@ -301,20 +313,21 @@
 		<phrasegroup id="FINAL">
 			<phrase>5_goodyoumadeshapesandyouchosethemwhenisaidtheirnames</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
-			<phrase>sam_5_whichoneistherectangle</phrase>
-		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
-			<phrase>sam_5_choosetherectangle</phrase>
-		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
-			<phrase>sam_5_choosetherectangle</phrase>
-		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
-			<phrase>sam_5_goodyoumadeshapesandyouchosethemwhenisaidtheirnames</phrase>
-		</phrasegroup>
 	</event>
+	<event id="sam_5m">
+	<phrasegroup id="PROMPT">
+		<phrase>sam_5_whichoneistherectangle</phrase>
+	</phrasegroup>
+	<phrasegroup id="REPEAT">
+		<phrase>sam_5_choosetherectangle</phrase>
+	</phrasegroup>
+	<phrasegroup id="INCORRECT">
+		<phrase>sam_5_choosetherectangle</phrase>
+	</phrasegroup>
+	<phrasegroup id="FINAL">
+		<phrase>sam_5_goodyoumadeshapesandyouchosethemwhenisaidtheirnames</phrase>
+	</phrasegroup>
+</event>
 	<event id="sfx">
 		<phrasegroup id="wrong">
 			<phrase>wrong</phrase>

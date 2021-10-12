@@ -7,8 +7,9 @@
 			<phrase>4_nowlookattheselines</phrase>
 			<phrase>4_theyarecurved</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_DEMO">
+	</event>
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
 			<phrase>sam_4_lookattheselines</phrase>
 			<phrase>sam_4_theyareallstraightlines</phrase>
 			<phrase>sam_4_nowlookattheselines</phrase>
@@ -26,15 +27,16 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>4_choosethestraightline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_yourturn</phrase>
 			<phrase>sam_4_choosethestraightline</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_choosethestraightline</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_4_choosethestraightline</phrase>
 		</phrasegroup>
 	</event>
@@ -48,14 +50,15 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>4_choosethecurvedline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_choosethecurvedline</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_choosethecurvedline</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_4_choosethecurvedline</phrase>
 		</phrasegroup>
 	</event>
@@ -69,14 +72,15 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>4_chooseonlystraightlines</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_chooseallthestraightlines</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_chooseallthestraightlines</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_4_chooseonlystraightlines</phrase>
 		</phrasegroup>
 	</event>
@@ -90,14 +94,15 @@
 		<phrasegroup id="INCORRECT">
 			<phrase>4_chooseonlycurvedlines</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_chooseallthecurvedlines</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_chooseallthecurvedlines</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_INCORRECT">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_4_chooseonlycurvedlines</phrase>
 		</phrasegroup>
 	</event>
@@ -107,8 +112,9 @@
 			<phrase>4_iamfollowingtheredcirclewithmyfinger</phrase>
 			<phrase>4_itsastraightline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_DEMO">
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="DEMO">
 			<phrase>sam_4_nowlook</phrase>
 			<phrase>sam_4_iamfollowingtheredcirclewithmyfinger</phrase>
 			<phrase>sam_4_itsastraightline</phrase>
@@ -125,15 +131,16 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_astraightline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_yourturn</phrase>
 			<phrase>sam_4_followthegreencirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_astraightline</phrase>
 		</phrasegroup>
 	</event>
@@ -147,14 +154,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_anotherstraightline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_followtheorangecircle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_anotherstraightline</phrase>
 		</phrasegroup>
 	</event>
@@ -169,15 +177,16 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_acurvedline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_followthebluecircle</phrase>
 			<phrase>sam_4_becareful</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_acurvedline</phrase>
 		</phrasegroup>
 	</event>
@@ -191,14 +200,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_anothercurvedline</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_trythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_anothercurvedline</phrase>
 		</phrasegroup>
 	</event>
@@ -213,15 +223,16 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_thisisazigzaglineitismadeupofstraightlines</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_trythisone</phrase>
 			<phrase>sam_4_takecare</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_thisisazigzaglineitismadeupofstraightlines</phrase>
 		</phrasegroup>
 	</event>
@@ -235,14 +246,15 @@
 		<phrasegroup id="CORRECT">
 			<phrase>4_thisisawavylinemadeupofcurves</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4l">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_trythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_thisisawavylinemadeupofcurves</phrase>
 		</phrasegroup>
 	</event>
@@ -283,41 +295,42 @@
 		<phrasegroup id="FINAL">
 			<phrase>4_verygoodyoumetstraightandcurvedlinesandyoumadeapicture</phrase>
 		</phrasegroup>
-
-		<phrasegroup id="SAM_PROMPT">
+	</event>
+	<event id="sam_4m">
+		<phrasegroup id="PROMPT">
 			<phrase>sam_4_nowfollowthiscircle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT">
+		<phrasegroup id="REPEAT">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT2">
+		<phrasegroup id="PROMPT2">
 			<phrase>sam_4_trythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT2">
+		<phrasegroup id="REPEAT2">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT3">
+		<phrasegroup id="PROMPT3">
 			<phrase>sam_4_followthisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT3">
+		<phrasegroup id="REPEAT3">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT4">
+		<phrasegroup id="PROMPT4">
 			<phrase>sam_4_trythisone</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT4">
+		<phrasegroup id="REPEAT4">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_PROMPT5">
+		<phrasegroup id="PROMPT5">
 			<phrase>sam_4_onelastcircle</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_REPEAT5">
+		<phrasegroup id="REPEAT5">
 			<phrase>sam_4_followthecirclewithyourfinger</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_CORRECT">
+		<phrasegroup id="CORRECT">
 			<phrase>sam_4_itisadinosaur</phrase>
 		</phrasegroup>
-		<phrasegroup id="SAM_FINAL">
+		<phrasegroup id="FINAL">
 			<phrase>sam_4_verygoodyoumetstraightandcurvedlinesandyoumadeapicture</phrase>
 		</phrasegroup>
 	</event>

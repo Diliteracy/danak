@@ -4,8 +4,9 @@
         <phrasegroup id="DEMO">
             <phrase>1_rememberyoucantouchthistohearmeagain</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_DEMO">
+    </event>
+    <event id="sam_intro">
+        <phrasegroup id="DEMO">
             <phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
         </phrasegroup>
     </event>
@@ -21,8 +22,9 @@
             <phrase>1_soaleafcomesnext</phrase>
             <phrase>1_likethis</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_DEMO">
+    </event>
+    <event id="sam_1a">
+        <phrasegroup id="DEMO">
             <phrase>sam_1_nowlookatthispattern</phrase>
             <phrase>sam_1_leaf</phrase>
             <phrase>sam_1_flower</phrase>
@@ -46,16 +48,17 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1b">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_yourturn</phrase>
             <phrase>sam_1_whichcomesnextinthepatternthistime</phrase>
             <phrase>sam_1_dragitintoplace</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichonecomesnextinthepattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern</phrase>
         </phrasegroup>
     </event>
@@ -69,14 +72,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1c</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1c">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whichonecomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichonecomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1c</phrase>
         </phrasegroup>
     </event>
@@ -90,14 +94,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1d</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1d">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_completethispattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_completethispattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1d</phrase>
         </phrasegroup>
     </event>
@@ -111,14 +116,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1e</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1e">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_fillinthemissingone</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_fillinthemissingone</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1e</phrase>
         </phrasegroup>
     </event>
@@ -142,8 +148,9 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1e</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_DEMO">
+    </event>
+    <event id="sam_1f">
+        <phrasegroup id="DEMO">
             <phrase>sam_1_nowlookatthispattern</phrase>
             <phrase>sam_1_shoe</phrase>
             <phrase>sam_1_shoe</phrase>
@@ -153,13 +160,13 @@
             <phrase>sam_1_shoe</phrase>
             <phrase>sam_1_sock</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_PROMPT">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whichcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1e</phrase>
         </phrasegroup>
     </event>
@@ -173,14 +180,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1g</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1g">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whichcomesnextthistime</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichcomesnextthistime</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1g</phrase>
         </phrasegroup>
     </event>
@@ -194,14 +202,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1h</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1h">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_completethispattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_completethispattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1h</phrase>
         </phrasegroup>
     </event>
@@ -215,14 +224,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1i</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1i">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whichcomesnext_1i</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichcomesnext_1i</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1i</phrase>
         </phrasegroup>
     </event>
@@ -236,14 +246,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1j</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1j">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_nowwhichcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichcomesnext_1j</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1j</phrase>
         </phrasegroup>
     </event>
@@ -257,14 +268,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1k</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1k">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_fillinthemissingone_1k</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_fillinthemissingone_1k</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1k</phrase>
         </phrasegroup>
 
@@ -280,15 +292,16 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1l</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1l">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_lookatthispatternwithhousesandtrees</phrase>
             <phrase>sam_1_choosewhatcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_choosewhatcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1l</phrase>
         </phrasegroup>
     </event>
@@ -302,14 +315,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1m</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1m">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whatcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whatcomesnext</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1m</phrase>
         </phrasegroup>
     </event>
@@ -323,14 +337,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1n</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1n">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whatcomesnextthistime</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whatcomesnext_1n</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1n</phrase>
         </phrasegroup>
     </event>
@@ -344,14 +359,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1o</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1o">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_completethisone</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_completethispattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1o</phrase>
         </phrasegroup>
     </event>
@@ -367,16 +383,17 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1p</phrase>
         </phrasegroup>
-
-        <phrasegrousamp id="SAM_PROMPT">
+    </event>
+    <event id="sam_1p">
+        <phrasegrousamp id="PROMPT">
             <phrase>sam_1_thispatternhasthreethings</phrase>
             <phrase>sam_1_bananaapplelemon</phrase>
             <phrase>sam_1_choosewhatcomesnextinthepattern</phrase>
         </phrasegrousamp>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_choosewhatcomesnextinthepattern</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1p</phrase>
         </phrasegroup>
     </event>
@@ -390,14 +407,15 @@
         <phrasegroup id="INCORRECT">
             <phrase>1_whichonecomesnextinthepattern_1q</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1q">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whatcomesnextthistime_1q</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whatcomesnext_1q</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1q</phrase>
         </phrasegroup>
     </event>
@@ -414,17 +432,18 @@
         <phrasegroup id="FINAL">
             <phrase>1_welldoneyouchosewhatcamenextinthepatterns</phrase>
         </phrasegroup>
-
-        <phrasegroup id="SAM_PROMPT">
+    </event>
+    <event id="sam_1r">
+        <phrasegroup id="PROMPT">
             <phrase>sam_1_whichonecomesnext_1r</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_REPEAT">
+        <phrasegroup id="REPEAT">
             <phrase>sam_1_whichonecomesnext_1r</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_INCORRECT">
+        <phrasegroup id="INCORRECT">
             <phrase>sam_1_whichonecomesnextinthepattern_1r</phrase>
         </phrasegroup>
-        <phrasegroup id="SAM_FINAL">
+        <phrasegroup id="FINAL">
             <phrase>sam_1_welldoneyouchosewhatcamenextinthepatterns</phrase>
         </phrasegroup>
     </event>
@@ -509,89 +528,6 @@
         </phrasegroup>
         <phrasegroup id="tiger">
             <phrase>tiger</phrase>
-        </phrasegroup>
-
-
-        <phrasegroup id="SAM_wrong">
-            <phrase>sam_wrong</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_correct">
-            <phrase>sam_correct</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_paint_select">
-            <phrase>sam_click_hard_single</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_paint_object">
-            <phrase>sam_click_hard_single</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_dinosaur">
-            <phrase>sam_dinosaurroar</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_water">
-            <phrase>sam_waterfilling</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_reveal">
-            <phrase>sam_plop2</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_drum">
-            <phrase>sam_africandrum</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_bell">
-            <phrase>sam_bicyclebell</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_bird">
-            <phrase>sam_bird</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_trumpet">
-            <phrase>sam_carhorn</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_cough">
-            <phrase>sam_cough</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_foot">
-            <phrase>sam_footstamp</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_frog">
-            <phrase>sam_frogcroak</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_smile">
-            <phrase>sam_giggletoddler</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_glass">
-            <phrase>sam_glassshatter</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_hammer">
-            <phrase>sam_hammeroncement</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_clap">
-            <phrase>sam_handclap</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_chicken">
-            <phrase>sam_hen</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_hippo">
-            <phrase>sam_hippo</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_lion">
-            <phrase>sam_lion</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_monkey">
-            <phrase>sam_monkey</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_parrot">
-            <phrase>sam_parrot</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_mobile">
-            <phrase>sam_phone</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_raindrop">
-            <phrase>sam_raindrop</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_sheep">
-            <phrase>sam_sheepbaa</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_tiger">
-            <phrase>sam_tiger</phrase>
         </phrasegroup>
 
     </event>
