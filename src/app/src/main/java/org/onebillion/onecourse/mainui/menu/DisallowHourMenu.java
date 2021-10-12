@@ -243,7 +243,7 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
         try {
             OBUtils.runOnOtherThread(() -> {
                 String presenterPrefix = presenterName == null
-                        || presenterName.isEmpty() ? "" : presenterName.toUpperCase() + "_";
+                        || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
 
                 waitForSecs(1);
                 setStatus(STATUS_BUSY);

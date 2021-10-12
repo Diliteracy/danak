@@ -198,10 +198,8 @@ public class SessionController {
     }
 
     /**
-     * با اجرای هر منو و یا یونیت بلافاصله این متد کال میشود.
-     * در این متد میتوانیم مطمعن باشیم که منو و یا یونیت ما در حال اجرا است.
-     *
-     * @param section منو یا یونیتی که اجرا شده است
+     * Called whenever a sectionController such as menus or units starts.
+     * @param section The sectionController that just started.
      */
     public void onSectionStarted(OBSectionController section) {
         currentSection = section;
@@ -251,6 +249,10 @@ public class SessionController {
         }
     }
 
+    /**
+     * Called whenever a sectionController such as menus or units starts.
+     * @param sectionName Name of the sectionController that just started.
+     */
     public void onSectionStarted(String sectionName) {
         if (sectionName.equals(UserMenu.ClassName)) {
             userMenu = UserMenu.getInstance();
@@ -261,9 +263,28 @@ public class SessionController {
     }
 
     /**
-     * به محض خارج شدن از یک منو یا یونیت این متد کال میشود
-     *
-     * @param section منو یا یونیتی که از آن خارج شده ایم
+     * Called whenever a sectionController such as menus or units resumes.
+     * @param section The sectionController that just resumed.
+     */
+    public void onSectionResumed(OBSectionController section) {
+        currentSection = section;
+        if (section instanceof ILowBatteryMenu) {
+            String presenterName = getPresenterNameOfActiveList();
+            lowBatteryMenu.refresh(presenterName, false);
+        }
+    }
+
+    /**
+     * Called whenever a sectionController such as menus or units pauses.
+     * @param section The sectionController that just paused.
+     */
+    public void onSectionPaused(OBSectionController section) {
+
+    }
+
+    /**
+     * Called whenever a sectionController such as menus or units closes.
+     * @param section The sectionController that just closed.
      */
     public void onSectionExited(OBSectionController section) {
         if (studyMenu != null && studyMenu.equals(section)) {
@@ -288,9 +309,8 @@ public class SessionController {
     }
 
     /**
-     * با تغییر وضعیت باتری این متد کال میشود
-     *
-     * @return true به معنی این است که باتری از حد مجاز کمتر است
+     * Called whenever battery status changes.
+     * @return true if current battery percentage is lower than what it should be.
      */
     public boolean onBatteryStatusReceived() {
         // don't do anything if we are not initialized
@@ -314,15 +334,16 @@ public class SessionController {
             new LowBatteryMenu().open();
             return true;
         }
-        lowBatteryMenu.refresh();
+        String presenterName = getPresenterNameOfActiveList();
+        lowBatteryMenu.refresh(presenterName, false);
         return true;
     }
 
     /**
-     * وقتی بر روی دکمه back زده میشود این متد کال میشود
+     * Called whenever on back button clicked.
      *
-     * @param previousSection منو یا یونیتی که با استفاده از دکمه بازگشت از آن خارج شدیم
-     * @param currentSection  منو یا یونیتی فعلی
+     * @param previousSection The sectionController which app just left.
+     * @param currentSection The current sectionController.
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
@@ -336,6 +357,11 @@ public class SessionController {
         }
     }
 
+    /**
+     * Called whenever on back button clicked.
+     *
+     * @param previousSectionName The name of the sectionController which app just left.
+     */
     public void onBackButtonClicked(String previousSectionName) {
         if (previousSectionName.equals(UserMenu.ClassName)) {
             userMenu.close(this::onUserMenuClosed);
@@ -372,7 +398,8 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-
+        String presenterName = getPresenterNameOfActiveList();
+        lowBatteryMenu.refresh(presenterName, true);
     }
 
     /**

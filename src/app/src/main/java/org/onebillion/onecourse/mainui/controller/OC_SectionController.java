@@ -578,14 +578,12 @@ public class OC_SectionController extends OBSectionController {
     @Override
     public void onPause() {
         super.onPause();
-        // todo-rewrite
-//        MainActivity.mainActivity.fatController.onPause(this);
+        SessionController.getInstance().onSectionPaused(this);
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        // todo-rewrite
-//        MainActivity.mainActivity.fatController.onResume(this);
+        SessionController.getInstance().onSectionResumed(this);
     }
 }
