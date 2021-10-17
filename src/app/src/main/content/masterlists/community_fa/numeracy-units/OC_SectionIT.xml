@@ -1,5 +1,7 @@
 <content token="1533111586000">
     <level id="1">
         <unit id="rje.OC_SectionIT" target="OC_SectionIT" config="oc-introduction" params="eventit" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0002" ub_index="4" awardStar="-1" />
+
+        <unit id="brA.OC_SectionIT" target="OC_SectionIT" config="oc-introduction" params="eventit/presenter=sam" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_0002" ub_index="4" awardStar="-1" />
     </level>
 </content>
