@@ -24,7 +24,7 @@ public class OC_SectionIT extends OC_SectionController {
 
     public void prepare() {
         presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter") + "_";
+                parameters.get("presenter").toLowerCase() + "_";
 
         super.prepare();
         lockScreen();
