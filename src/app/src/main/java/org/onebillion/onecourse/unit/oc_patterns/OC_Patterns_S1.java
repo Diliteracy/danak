@@ -16,7 +16,7 @@ public class OC_Patterns_S1 extends OC_Generic_CompleteSequence
     public void prepare() {
 
         presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter") + "_";
+                parameters.get("presenter").toLowerCase() + "_";
     }
 
     public void demo1a () throws Exception
