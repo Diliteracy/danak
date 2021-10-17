@@ -29,11 +29,15 @@ public class OC_Sorting_S3 extends OC_SectionController
     List<OBControl> smallObjectsHalf;
     List<OBControl> dropBoxArray;
 
+    private String presenterPrefix;
+
     public void prepare()
     {
         super.prepare();
         loadFingers();
         loadEvent("mastera");
+        presenterPrefix = parameters.get("presenter") == null
+                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
         doVisual(currentEvent());
@@ -207,7 +211,7 @@ public class OC_Sorting_S3 extends OC_SectionController
         PointF startPt = OB_Maths.locationForRect(1.2f, 1.01f, new RectF(bounds()));
         loadPointerStartPoint(startPt, restPt);
         waitForSecs(0.01f);
-        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
         waitForSecs(0.5f);
     }
 
@@ -227,7 +231,7 @@ public class OC_Sorting_S3 extends OC_SectionController
         List<OBControl>objs = Arrays.asList(redShirt,thePointer);
         moveObjects(objs,OB_Maths.locationForRect(0.5f,0.53f,smallboy.frame()),-1, OBAnim.ANIM_EASE_IN_EASE_OUT);
 
-        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 1, true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 1, true);
         waitForSecs(0.5f);
 
         movePointerToPoint(restPt,-1,true);
@@ -239,7 +243,7 @@ public class OC_Sorting_S3 extends OC_SectionController
 
         showSmile("a");
 
-        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 2, true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 2, true);
         waitForSecs(0.5f);
 
         thePointer.hide();
@@ -263,8 +267,8 @@ public class OC_Sorting_S3 extends OC_SectionController
 
     public void doMainXX() throws Exception
     {
-        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(currentEvent(), "PROMPT", false);
+        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(presenterPrefix + currentEvent(), "PROMPT", false);
     }
     void setDropBoxCount()
     {

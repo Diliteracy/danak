@@ -29,6 +29,35 @@
 			<phrase>7_welldoneyoupickedoutthematchingpairsofpictures</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_look</phrase>
+			<phrase>sam_7_atable</phrase>
+			<phrase>sam_7_atable</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_findthematchingcards</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_findthematchingcards</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_seehowquicklyyoucanfindthematchingcardsthistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_seehowquicklyyoucanfindthematchingcardsthistime</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_welldoneyoupickedoutthematchingpairsofpictures</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>
