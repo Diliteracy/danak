@@ -31,7 +31,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
     public void prepare() {
 
         presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter") + "_";
+                parameters.get("presenter").toLowerCase() + "_";
     }
     OBGroup dinosaur;
     int currentLine, totalLines;

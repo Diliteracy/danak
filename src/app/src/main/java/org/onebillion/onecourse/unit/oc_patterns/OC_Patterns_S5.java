@@ -34,7 +34,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
     public void prepare() {
 
         presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter") + "_";
+                parameters.get("presenter").toLowerCase() + "_";
     }
 
     int totalLines;
