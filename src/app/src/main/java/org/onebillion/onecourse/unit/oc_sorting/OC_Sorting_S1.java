@@ -33,6 +33,8 @@ public class OC_Sorting_S1 extends OC_SectionController
     List<OBControl> objectsLeftToPlace,intersectingObjects;
     List<OBGroup> boxes;
 
+    private String presenterPrefix;
+
     void resetIntervalsForBox(OBControl box)
     {
         List<SortInterval> intervals = new ArrayList<>();
@@ -62,6 +64,8 @@ public class OC_Sorting_S1 extends OC_SectionController
         lockScreen();
         loadFingers();
         loadEvent("mastera");
+        presenterPrefix = parameters.get("presenter") == null
+                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
         setUpBoxes();
@@ -204,8 +208,8 @@ public class OC_Sorting_S1 extends OC_SectionController
 
     public void doMainXX() throws Exception
     {
-        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(currentEvent(), "PROMPT", false);
+        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(presenterPrefix + currentEvent(), "PROMPT", false);
     }
 
     public void demo1a() throws Exception
@@ -224,7 +228,7 @@ public class OC_Sorting_S1 extends OC_SectionController
         PointF firstPt = objectDict.get("obj2").position();
         movePointerToPoint(firstPt,-25,-1,true);
 
-        playAudioQueuedSceneIndex(currentEvent(),"DEMO",0,true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",0,true);
         waitForSecs(0.5);
         waitForSecs(0.4);
 
@@ -235,12 +239,12 @@ public class OC_Sorting_S1 extends OC_SectionController
 
         PointF thirdPt = objectDict.get("obj1").position();
         movePointerToPoint(thirdPt,-1,true);
-        playAudioQueuedSceneIndex(currentEvent(),"DEMO",1,true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",1,true);
 
         waitForSecs(0.5);
 
         movePointerToPoint(OB_Maths.locationForRect(0.7f,0.5f,secondPointBoxOne.frame()),-1,true);
-        playAudioQueuedSceneIndex(currentEvent(),"DEMO",2,true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",2,true);
         waitForSecs(0.5);
         waitForSecs(0.4);
 
