@@ -2269,3 +2269,4 @@ TpA.OC_SentenceRead|phrs;sentread/mode=caps/optdemo=false/intro=false/lrdemo=fal
 M3d.OC_SentenceRead|phrs;sentread/mode=caps/optdemo=false/intro=false/lrdemo=false/sentences=se154,se155,se156|oc-phrases,oc-literacy-gen
 Tw6.OC_SentenceRead|phrs;sentread/mode=caps/optdemo=false/intro=false/lrdemo=false/sentences=se157,se158,se159|oc-phrases,oc-literacy-gen
 Rwx.OC_SentenceRead|phrs;sentread/mode=caps/optdemo=false/intro=false/lrdemo=false/sentences=se160,se161,se162|oc-phrases,oc-literacy-gen
+brA.OC_SectionIT|eventit/presenter=sam|oc-introduction
