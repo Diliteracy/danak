@@ -44,7 +44,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         try
         {
             waitForSecs(0.3);
-            playAudioQueuedScene("finale", "DEMO", true);
+            playAudioQueuedScene(presenterPrefix + currentEvent(), "DEMO", true);
 
             SessionController.getInstance().unitCompleted(this);
         }
@@ -217,8 +217,8 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         {
             action_setupCurrentLine();
             //
-            List audio = audioForScene(String.format("PROMPT%s", currentLine));
-            setReplayAudio(audioForScene(String.format("REPEAT%s", currentLine)));
+            List audio = audioForScene(String.format("PROMPT%s", currentLine),presenterPrefix);
+            setReplayAudio(audioForScene(String.format("REPEAT%s", currentLine),presenterPrefix));
             //
             playAudioQueued(audio, false);
             //
