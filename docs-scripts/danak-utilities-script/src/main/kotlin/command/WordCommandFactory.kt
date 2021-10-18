@@ -11,11 +11,15 @@ class WordCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
     fun initialize(): AssetCommandFactory =
         AssetCommandFactory().apply {
-            addCommand(1) { execute(UnitsXmlLineMaker()) }
-            addCommand(2) { execute(UnitsXMLMaker()) }
-            addCommand(3) { execute(WordChecker()) }
-            addCommand(4) { execute(WordReplacer()) }
-            addCommand(5) { execute(KCISFcLetCreator()) }
+            addCommand(BackCommand) {}
+            addCommand("UnitsXmlLineMaker") { execute(UnitsXmlLineMaker()) }
+            addCommand("UnitsXmlMaker") { execute(UnitsXMLMaker()) }
+            addCommand("WordChecker") { execute(WordChecker()) }
+            addCommand("WordReplacer") { execute(WordReplacer()) }
+            addCommand("FcLetCreator") { execute(KCISFcLetCreator()) }
+            setupCommandMenu {
+                showCommandsList("Word Menu")
+            }
         }
 
     private fun execute(executor: Executable) = executor.entryPoint()
