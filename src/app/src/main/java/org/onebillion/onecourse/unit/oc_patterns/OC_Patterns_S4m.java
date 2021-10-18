@@ -44,7 +44,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         try
         {
             waitForSecs(0.3);
-            playAudioQueuedScene(presenterPrefix + currentEvent(), "DEMO", true);
+            playAudioQueuedScene(presenterPrefix + "finale", "DEMO", true);
 
             SessionController.getInstance().unitCompleted(this);
         }
