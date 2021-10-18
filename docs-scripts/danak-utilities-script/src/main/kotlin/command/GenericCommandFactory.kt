@@ -6,27 +6,33 @@ import java.util.*
 
 
 abstract class GenericCommandFactory {
-    private val commands: HashMap<Int, Command> = HashMap<Int, Command>()
-    fun listCommands(title: String?, menu: List<String>, isMain: Boolean) {
+    val BackCommand = "Back"
+    private val commands = mutableListOf<CommandItem>()
+
+    fun showCommandsList(title: String) {
         colorPrint("\uD83D\uDCDC $title", ConsoleColors.YELLOW)
-        if (!isMain) colorPrint("0 => Back", ConsoleColors.BLUE_BOLD)
-        menu.withIndex().forEach { (index, x) ->
-            colorPrint("${isMain.let { if (it) index else index + 1 }} => $x", ConsoleColors.BLUE_BOLD)
+        commands.withIndex().forEach { (index, commandItem) ->
+            colorPrint("$index => ${commandItem.name}",
+                ConsoleColors.BLUE_BOLD)
         }
         print("Enter number: ")
     }
 
-    fun addCommand(name: Int, command: Command) {
-        commands[name] = command
+    fun addCommand(name: String, command: Command) {
+        commands.add(CommandItem(name, command))
     }
 
-    fun executeCommand(name: Int) = commands[name]?.execute()
+    fun executeCommand(commandNumber: Int) = commands[commandNumber].command.execute()
 
     fun setupCommandMenu(menu: () -> Unit) {
         while (true) {
             menu()
             val commandNumber = Scanner(System.`in`).nextInt()
-            if (commandNumber == 0)
+            if (commandNumber > commands.size - 1) {
+                colorPrint("Select an available option.", ConsoleColors.RED)
+                continue
+            }
+            if (commands[commandNumber].name.equals(BackCommand))
                 break
             executeCommand(commandNumber)
         }
