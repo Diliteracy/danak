@@ -78,6 +78,84 @@
 			<phrase>6_excellentyoumatchedthethingsthatgotogether</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_shoe</phrase>
+			<phrase>sam_6_sock</phrase>
+			<phrase>sam_6_theygotogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_pairuptheotherthingsthatgotogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_pairuptheotherthingsthatgotogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_notebookandpencil</phrase>
+			<phrase>sam_6_rainandumbrella</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowpairtheseupintheboxes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_nowpairtheseupintheboxes</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_clockandwatch</phrase>
+			<phrase>sam_6_hairbrushandcomb</phrase>
+			<phrase>sam_6_saucepanandlid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_eachboxshouldhavetwothingsthatgotogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_eachboxshouldhavetwothingsthatgotogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_birdandnest</phrase>
+			<phrase>sam_6_coinsandpurse</phrase>
+			<phrase>sam_6_orangeandbanana</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_pairtheseupintheboxes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_pairtheseupintheboxes</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_toothbrushandtoothpaste</phrase>
+			<phrase>sam_6_cupandplate</phrase>
+			<phrase>sam_6_tshirtandshorts</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowpairtheseup</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_nowpairtheseup</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_sunandsunglasses</phrase>
+			<phrase>sam_6_batandball</phrase>
+			<phrase>sam_6_knifeandfork</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_excellentyoumatchedthethingsthatgotogether</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>

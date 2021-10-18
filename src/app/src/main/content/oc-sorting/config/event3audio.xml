@@ -69,6 +69,75 @@
 			<phrase>3_verygoodyouchosetherightsizesforthedifferentthings</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_look</phrase>
+			<phrase>sam_3_itistoobigforhim</phrase>
+			<phrase>sam_3_itfitshim</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_putthetshirtsontheboys</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthetshirtsontheboys</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowputtheseshortsontheboys</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowputtheseshortsontheboys</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thistimegivetheboystrousersthatfit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_thistimegivetheboystrousersthatfit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_givethegirlsdressesthatfit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_givethegirlsdressesthatfit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowgivethegirlshandbagstocarry</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowgivethegirlshandbagstocarry</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nextputthemissingwheelontheboysbike</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nextputthemissingwheelontheboysbike</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowputtheseframesonthechildrensphotos</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowputtheseframesonthechildrensphotos</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyouchosetherightsizesforthedifferentthings</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>

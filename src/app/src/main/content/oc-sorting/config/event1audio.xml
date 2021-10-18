@@ -82,6 +82,88 @@
 			<phrase>1_verygoodyoumatchedshapesandcolours</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowlook</phrase>
+			<phrase>sam_1_yellowsock</phrase>
+			<phrase>sam_1_yellowsock_1b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_dragtheothersocksintotheboxestomatchthem</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_dragtheothersocksintotheboxestomatchthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowdragtheshoesintotheboxestomatchthem</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_nowdragtheshoesintotheboxestomatchthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nextmatchthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_nextmatchthese</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_dragthesetotheboxestomatchthem</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_dragthesetotheboxestomatchthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowmatchthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_nowmatchthese</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_matchthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_matchthese</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_thistimeeverythingintheboxshouldbethesamecolour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_thistimeeverythingintheboxshouldbethesamecolour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_dragtheseintotheboxestomatchbycolour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_dragtheseintotheboxestomatchbycolour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_verygoodyoumatchedshapesandcolours</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>
