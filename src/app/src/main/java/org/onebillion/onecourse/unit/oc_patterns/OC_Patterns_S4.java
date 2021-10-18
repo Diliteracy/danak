@@ -24,6 +24,15 @@ import java.util.List;
 
 public class OC_Patterns_S4 extends OC_Generic_Event
 {
+    String presenterPrefix;
+
+    @Override
+    public void prepare() {
+
+        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
+                parameters.get("presenter").toLowerCase() + "_";
+    }
+
     List correctAnswers;
     int correctCount;
 
@@ -160,10 +169,10 @@ public class OC_Patterns_S4 extends OC_Generic_Event
                 gotItRightBigTick(true);
                 waitForSecs(0.3f);
                 //
-                playAudioQueuedScene("CORRECT", 0.3f, true);
+                playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", 0.3f, true);
                 waitForSecs(0.3f);
                 //
-                playAudioQueuedScene("FINAL", 0.3f, true);
+                playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", 0.3f, true);
                 //
                 lockScreen();
                 for (OBPath path : (List<OBPath>) (Object) filterControls("line.*"))
@@ -181,7 +190,7 @@ public class OC_Patterns_S4 extends OC_Generic_Event
             gotItWrongWithSfx();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene("INCORRECT", 0.3f, false);
+            playAudioQueuedScene(presenterPrefix + currentEvent(),"INCORRECT", 0.3f, false);
             action_lowlightPath(line);
         }
         //
