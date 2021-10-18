@@ -592,6 +592,16 @@ public class OC_Generic_Event extends OC_SectionController {
         return (List<Object>) (Object) sc.get(audioScene);
     }
 
+    public List<Object> audioForScene(String audioScene, String presenterPrefix) {
+        if (audioScenes == null) return null;
+        //
+        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + currentEvent());
+        //
+        if (sc == null) return null;
+        //
+        return (List<Object>) (Object) sc.get(audioScene);
+    }
+
 
     // Miscelaneous Functions
     public OBConditionLock playSceneAudio(String scene, Boolean wait) throws Exception {
@@ -599,6 +609,13 @@ public class OC_Generic_Event extends OC_SectionController {
         if (!wait) waitForSecs(0.01);
         return lock;
     }
+
+    public OBConditionLock playSceneAudio(String scene, Boolean wait, String presenterPrefix) throws Exception {
+        OBConditionLock lock = playAudioQueuedScene(presenterPrefix + currentEvent(), scene, wait);
+        if (!wait) waitForSecs(0.01);
+        return lock;
+    }
+
 
     public void playSceneAudioIndex(String scene, int index, Boolean wait) throws Exception {
         playAudioQueuedSceneIndex(currentEvent(), scene, index, wait);
