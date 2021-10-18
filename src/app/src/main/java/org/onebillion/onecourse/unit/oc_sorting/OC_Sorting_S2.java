@@ -25,11 +25,16 @@ public class OC_Sorting_S2 extends OC_SectionController
 {
     int currentCount;
     List<OBControl> validObjects;
+
+    private String presenterPrefix;
+
     public void prepare()
     {
         super.prepare();
         loadFingers();
         loadEvent("mastera");
+        presenterPrefix = parameters.get("presenter") == null
+                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         //String[] eva = "2k,2l,2m".split(",");
         events = Arrays.asList(eva);
@@ -69,8 +74,8 @@ public class OC_Sorting_S2 extends OC_SectionController
 
     public void doAudio(String scene) throws Exception
     {
-        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(scene, "PROMPT", false);
+        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(presenterPrefix + scene, "PROMPT", false);
     }
 
     public void doMainXX() throws Exception
@@ -156,7 +161,7 @@ public class OC_Sorting_S2 extends OC_SectionController
         loadPointerStartPoint(startPt, restPt);
         movePointerToPoint(OB_Maths.tPointAlongLine(0.5f, startPt, restPt),-1,true);
         waitForSecs(0.01f);
-        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
         waitAudio();
         waitForSecs(0.05f);
     }
@@ -168,13 +173,13 @@ public class OC_Sorting_S2 extends OC_SectionController
         PointF firstPt = objectDict.get("obja2").position();
         movePointerToPoint(firstPt,-1,true);
 
-        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 1, true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 1, true);
         waitForSecs(0.5f);
 
         OBControl redSock = objectDict.get("obja1");
         movePointerToPoint(OB_Maths.locationForRect(0.6f,0.7f,redSock.frame()),-50,-1,true);
 
-        playAudioQueuedSceneIndex(currentEvent(),"DEMO",2,true);
+        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",2,true);
         waitForSecs(0.5f);
 
         thePointer.hide();

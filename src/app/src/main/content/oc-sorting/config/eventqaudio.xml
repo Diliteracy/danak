@@ -100,6 +100,106 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_Q1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_crossouttheoddoneout</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q4">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosethepinksock</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_choosethepinksock</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q5">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichshapeisgrey</phrase>
+			<phrase>sam_q_touchitthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_whichshapeisgrey</phrase>
+			<phrase>sam_q_touchitthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q6">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichshapeisbrown</phrase>
+			<phrase>sam_q_touchitthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_whichshapeisbrown</phrase>
+			<phrase>sam_q_touchitthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q7">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichtwothingsgotogether</phrase>
+			<phrase>sam_q_touchthemthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_whichtwothingsgotogether</phrase>
+			<phrase>sam_q_touchthemthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q8">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichtwothingsgotogether</phrase>
+			<phrase>sam_q_touchthemthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_whichtwothingsgotogether</phrase>
+			<phrase>sam_q_touchthemthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q9">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_dragthematchingthingintotheboxtomakeapair</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_dragthematchingthingintotheboxtomakeapair</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q10">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_dragthematchingthingintotheboxtomakeapair</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_q_dragthematchingthingintotheboxtomakeapair</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>
