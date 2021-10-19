@@ -1,5 +1,6 @@
 package command
 
+import scripts.Executable
 import utils.ConsoleColors
 import utils.colorPrint
 import java.util.*
@@ -21,6 +22,8 @@ abstract class GenericCommandFactory {
     fun addCommand(name: String, command: Command) {
         commands.add(CommandItem(name, command))
     }
+
+    fun execute(executor: Executable) = executor.entryPoint()
 
     fun executeCommand(commandNumber: Int) = commands[commandNumber].command.execute()
 

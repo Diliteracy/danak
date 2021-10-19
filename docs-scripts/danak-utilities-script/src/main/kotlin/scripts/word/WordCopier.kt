@@ -1,6 +1,7 @@
-package scripts
+package scripts.word
 
 import io.OpenFileDialog
+import scripts.Executable
 import utils.ConsoleColors
 import java.io.File
 import java.io.FileNotFoundException
