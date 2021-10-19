@@ -1,13 +1,12 @@
 package command
 
 import io.getContentDirectory
-import io.getRootDirectory
 import io.getSrcDirectory
 import scripts.asset.AssetCommands
 import scripts.asset.PushAllAssets
 import scripts.asset.SetupDatabase
 import scripts.qa.GitCheckout
-import scripts.qa.GitPull
+import scripts.qa.GitUpdate
 import scripts.qa.InstallApk
 
 class QaCommandFactory : GenericCommandFactory() {
@@ -19,7 +18,7 @@ class QaCommandFactory : GenericCommandFactory() {
             addCommand(BackCommand) { }
             addCommand("Update App") {
                 execute(GitCheckout(srcDirectory, "develop"))
-                execute(GitPull(srcDirectory))
+                execute(GitUpdate(srcDirectory, "origin/develop"))
                 execute(InstallApk(srcDirectory))
                 execute(PushAllAssets(assetCommands))
                 execute(SetupDatabase(assetCommands))
