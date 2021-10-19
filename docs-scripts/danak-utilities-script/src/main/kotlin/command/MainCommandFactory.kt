@@ -8,6 +8,7 @@ class MainCommandFactory : GenericCommandFactory() {
             addCommand("Quit \uD83D\uDC4B") { exitProcess(0) }
             addCommand("Word Menu \uD83D\uDD24") { WordCommandFactory().initialize() }
             addCommand("Asset Menu \uD83D\uDDBC") { AssetCommandFactory().initialize() }
+            addCommand("QA Menu \u2705") { QaCommandFactory().initialize() }
             setupCommandMenu {
                 showCommandsList("Main Menu")
             }

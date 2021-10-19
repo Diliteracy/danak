@@ -1,7 +1,8 @@
+package scripts.word
+
 import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
-import scripts.XmlLineMaker
 import utils.ConsoleColors
 import utils.colorPrint
 import javax.swing.filechooser.FileNameExtensionFilter

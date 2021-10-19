@@ -1,11 +1,11 @@
 package command
 
-import UnitsXMLMaker
-import UnitsXmlLineMaker
-import WordChecker
-import WordReplacer
+import scripts.word.UnitsXMLMaker
+import scripts.word.UnitsXmlLineMaker
+import scripts.word.WordChecker
+import scripts.word.WordReplacer
 import scripts.Executable
-import scripts.KCISFcLetCreator
+import scripts.word.FcLetCreator
 
 class WordCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
@@ -16,11 +16,9 @@ class WordCommandFactory : GenericCommandFactory() {
             addCommand("UnitsXmlMaker") { execute(UnitsXMLMaker()) }
             addCommand("WordChecker") { execute(WordChecker()) }
             addCommand("WordReplacer") { execute(WordReplacer()) }
-            addCommand("FcLetCreator") { execute(KCISFcLetCreator()) }
+            addCommand("FcLetCreator") { execute(FcLetCreator()) }
             setupCommandMenu {
                 showCommandsList("Word Menu")
             }
         }
-
-    private fun execute(executor: Executable) = executor.entryPoint()
 }

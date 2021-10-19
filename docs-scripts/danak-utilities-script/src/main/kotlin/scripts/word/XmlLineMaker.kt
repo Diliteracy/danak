@@ -1,4 +1,4 @@
-package scripts
+package scripts.word
 
 class XmlLineMaker(private val csvLines: List<String>) {
     fun makeLine(line: String): String {
