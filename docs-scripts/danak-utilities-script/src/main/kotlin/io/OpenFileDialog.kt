@@ -7,6 +7,7 @@ import java.io.FileNotFoundException
 import java.util.*
 import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.system.exitProcess
 
 class OpenFileDialog {
     var defaultAddresses: Map<DefAddressEnum, String> = mutableMapOf(
@@ -15,6 +16,7 @@ class OpenFileDialog {
             DefAddressEnum.DANAK2 to "./../../src/app/src/main/content/masterlists/community_fa/lists/danak2.xml",
             DefAddressEnum.CSV to "./../kcis-fc-let-creator/words.csv",
             DefAddressEnum.ROOT to "./../../",
+            DefAddressEnum.SRC to "./../../src/",
             DefAddressEnum.VID to "./../../src/app/src/main/content/"
 
     )
@@ -27,6 +29,7 @@ class OpenFileDialog {
         LIBRARY,
         CSV,
         ROOT,
+        SRC,
         VID
     }
 
@@ -74,4 +77,49 @@ class OpenFileDialog {
             }
         }
     }
+}
+
+fun getRootDirectory(): String {
+    var rootDirectory = OpenFileDialog().checkAndOpen(
+        OpenFileDialog.DefAddressEnum.ROOT,
+        "Select Root Directory",
+        true,
+        null
+    )
+    if (rootDirectory.isNullOrBlank()) {
+        exitProcess(0)
+    }
+    if (!rootDirectory.endsWith("/"))
+        rootDirectory += "/"
+    return rootDirectory
+}
+
+fun getSrcDirectory(): String {
+    var srcDirectory = OpenFileDialog().checkAndOpen(
+        OpenFileDialog.DefAddressEnum.SRC,
+        "Select Src Directory",
+        true,
+        null
+    )
+    if (srcDirectory.isNullOrBlank()) {
+        exitProcess(0)
+    }
+    if (!srcDirectory.endsWith("/"))
+        srcDirectory += "/"
+    return srcDirectory
+}
+
+fun getContentDirectory(): String {
+    var contentDirectory = OpenFileDialog().checkAndOpen(
+        OpenFileDialog.DefAddressEnum.CONTENT,
+        "Select Content Directory",
+        true,
+        null
+    )
+    if (contentDirectory.isNullOrBlank()) {
+        exitProcess(0)
+    }
+    if (!contentDirectory.endsWith("/"))
+        contentDirectory += "/"
+    return contentDirectory
 }

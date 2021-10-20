@@ -1,3 +1,5 @@
+package scripts.word
+
 import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
