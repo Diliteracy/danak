@@ -1,11 +1,11 @@
-package scripts
+package scripts.asset
 
 import io.OpenFileDialog
+import scripts.Executable
 import utils.SystemUtils
-import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
-class VideoThumbnailHelper : Executable  {
+class VideoThumbnailHelper : Executable {
     
     override fun entryPoint() {
 
@@ -22,7 +22,7 @@ class VideoThumbnailHelper : Executable  {
         val b: String? = a?.dropLast(4)
 
 
-        SystemUtils().runCommand(
+        SystemUtils.runCommand(
                 "ffmpeg -itsoffset -0 -i $vid -vcodec mjpeg -vframes 1 -an -f rawvideo -s 640x360 $img/$b.jpg"
         )
 

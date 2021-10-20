@@ -1,31 +1,32 @@
 package command
 
+import io.getContentDirectory
 import scripts.Executable
-import scripts.PushAppAssets
-import scripts.VideoThumbnailHelper
+import scripts.asset.*
 
 class AssetCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
     fun initialize(): AssetCommandFactory {
-        val pushAppAssets = PushAppAssets()
+        val assetCommands = AssetCommands(getContentDirectory())
         return AssetCommandFactory().apply {
-            addCommand(1) { execute(pushAppAssets.pushAllAssets()) }
-            addCommand(2) { execute(pushAppAssets.setupDatabase()) }
-            addCommand(3) {
-                execute(pushAppAssets.pushAllAssets())
-                execute(pushAppAssets.setupDatabase())
+            addCommand(BackCommand) {}
+            addCommand("Push All Assets") { execute(PushAllAssets(assetCommands)) }
+            addCommand("Setup Database") { execute(SetupDatabase(assetCommands)) }
+            addCommand("Push All Assets + Setup Database") {
+                execute(PushAllAssets(assetCommands))
+                execute(SetupDatabase(assetCommands))
             }
-            addCommand(4) { execute(pushAppAssets.pushDirectory()) }
-            addCommand(5) {
-                execute(pushAppAssets.pushDirectory("masterlists/community_fa/lists"))
-                execute(pushAppAssets.pushDirectory("masterlists/library_fa/lists"))
-                execute(pushAppAssets.pushDirectory("masterlists/playzone_fa/lists"))
-                execute(pushAppAssets.setupDatabase())
+            addCommand("Push A Directory") { execute(PushDirectory(assetCommands)) }
+            addCommand("Update Lists") {
+                execute(PushDirectory(assetCommands, "masterlists/community_fa/lists"))
+                execute(PushDirectory(assetCommands, "masterlists/library_fa/lists"))
+                execute(PushDirectory(assetCommands, "masterlists/playzone_fa/lists"))
+                execute(SetupDatabase(assetCommands))
             }
-            addCommand(6) { execute(VideoThumbnailHelper()) }
+            addCommand("Create Thumbnail") { execute(VideoThumbnailHelper()) }
+            setupCommandMenu {
+                showCommandsList("Assets Menu")
+            }
         }
     }
-
-    private fun execute(executor: Executable) = executor.entryPoint()
-
 }

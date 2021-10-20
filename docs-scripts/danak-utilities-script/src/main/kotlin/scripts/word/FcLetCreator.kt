@@ -1,14 +1,12 @@
-package scripts
+package scripts.word
 
 import io.FileRW
 import io.OpenFileDialog
+import scripts.Executable
 import java.io.File
-import java.io.FileOutputStream
-import java.nio.file.Files
-import java.nio.file.StandardOpenOption
 import javax.swing.filechooser.FileNameExtensionFilter
 
-class KCISFcLetCreator : Executable {
+class FcLetCreator : Executable {
     override fun entryPoint() {
 
         val q = "\""
