@@ -45,6 +45,7 @@ import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -65,6 +66,9 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 public class SessionController {
 
@@ -502,12 +506,22 @@ public class SessionController {
      * زمانی که GridMenu با استفاده از remus باز میشود این متد کال میشود
      */
     private void onGridMenuOpenedByRemus() {
+
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
             unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
         }
         gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
+
+        List<Integer> unitIndexes = new ArrayList<>();
+        String json = preferencesManager.getUnitExtraDataManager().getUnitIndexInGridMenu();
+        Gson gson = new Gson();
+        Type type = new TypeToken<ArrayList<Integer>>() {}.getType();
+        unitIndexes = gson.fromJson(json, type);
+
+        if (unitIndexes != null)
+        gridMenu.colorStarsInGrid(unitIndexes);
 
         gridMenu.showPlayZoneBox();
     }
@@ -696,7 +710,7 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
         int maxOrder = doOnIoThread(() -> database.listDAO().getMaxListOrder());
-        for (int i = maxOrder ; i > 0 ; i--) {
+        for (int i = maxOrder; i > 0; i--) {
             int order = i;
             long listId = doOnIoThread(() -> database.listDAO().getStudyListIdByOrder(order));
             if (listId == 0)
@@ -967,7 +981,9 @@ public class SessionController {
                 .isWorkDayCompleted(currentUserId, activeList);
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
-                gridMenu.animateStarToSmallIcon(currentUnits.indexOf(currentUnit), starColor);
+                int unitIndex = currentUnits.indexOf(currentUnit);
+                preferencesManager.getUnitExtraDataManager().setUnitIndexInGridMenu(unitIndex);
+                gridMenu.animateStarToSmallIcon(unitIndex, starColor);
                 gridMenu.backToGridMenu();
             }
         } else {

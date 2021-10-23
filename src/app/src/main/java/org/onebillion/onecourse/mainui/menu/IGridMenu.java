@@ -215,6 +215,13 @@ public interface IGridMenu extends IMenu {
      */
     void setOnPreviousGridButtonClickListener(OnPreviousGridButtonClickEvent action);
 
+
+    /**
+     *ستاره یونیت های کامل شده را در گرید منو رنگی می کند
+     * @param completedUnits یونیت های کامل شده
+     */
+    void colorStarsInGrid(List<Integer> completedUnits);
+
     /**
      * متن لیبل سمت راست پایین صفحه را تغییر میدهد
      * @param text متنی که میخواهید در لیبل قرار دهید
