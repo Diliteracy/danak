@@ -45,7 +45,6 @@ import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -66,9 +65,6 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
-
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
 public class SessionController {
 
@@ -514,14 +510,13 @@ public class SessionController {
         gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
 
-        List<Integer> unitIndexes = new ArrayList<>();
-        String json = preferencesManager.getUnitExtraDataManager().getUnitIndexInGridMenu();
-        Gson gson = new Gson();
-        Type type = new TypeToken<ArrayList<Integer>>() {}.getType();
-        unitIndexes = gson.fromJson(json, type);
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
 
-        if (unitIndexes != null)
-        gridMenu.colorStarsInGrid(unitIndexes);
+        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedUnitIndexesList(currentUserId,activeList);
+
+        if (completedUnitIndexes != null)
+        gridMenu.colorStarsInGrid(completedUnitIndexes);
 
         gridMenu.showPlayZoneBox();
     }
@@ -982,7 +977,7 @@ public class SessionController {
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
                 int unitIndex = currentUnits.indexOf(currentUnit);
-                preferencesManager.getUnitExtraDataManager().setUnitIndexInGridMenu(unitIndex);
+                preferencesManager.getUnitExtraDataManager().addCompletedUnitIndexesToList(unitIndex,currentUserId,activeList);
                 gridMenu.animateStarToSmallIcon(unitIndex, starColor);
                 gridMenu.backToGridMenu();
             }
