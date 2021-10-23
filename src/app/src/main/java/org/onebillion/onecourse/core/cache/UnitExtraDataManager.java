@@ -4,6 +4,13 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+
 public class UnitExtraDataManager {
     private final String SHARED_PREFERENCES_NAME = "unit_extra_data";
     private final String ACTIVE_STUDY_LIST_OF_USER = "active_study_list_of_user_";
@@ -14,6 +21,7 @@ public class UnitExtraDataManager {
     private final String CURRENT_USER = "current_user";
     private final String LAST_REACHED_LEVEL_OF_LIST_OF_USER_ = "last_reached_level_of_list_of_user_";
     private final String SHOULD_SHOW_ABOUT_US = "should_show_about_us";
+    private final String UNIT_INDEX_IN_GRID_MENU = "unit_index_in_grid_menu";
     private final SharedPreferences prefs;
 
     protected UnitExtraDataManager(Activity activity) {
@@ -85,5 +93,22 @@ public class UnitExtraDataManager {
 
     public boolean shouldShowAboutUs() {
         return prefs.getBoolean(SHOULD_SHOW_ABOUT_US, true);
+    }
+
+    public void setUnitIndexInGridMenu(int unitIndex) {
+        List<Integer> unitIndexes = new ArrayList<>();
+        Gson gson = new Gson();
+        String json = getUnitIndexInGridMenu();
+        if (json != "") {
+            Type type = new TypeToken<ArrayList<Integer>>() {}.getType();
+            unitIndexes = gson.fromJson(json, type);
+        }
+        unitIndexes.add(unitIndex);
+        json = gson.toJson(unitIndexes);
+        prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU, json).apply();
+    }
+
+    public String getUnitIndexInGridMenu() {
+        return prefs.getString(UNIT_INDEX_IN_GRID_MENU, "");
     }
 }

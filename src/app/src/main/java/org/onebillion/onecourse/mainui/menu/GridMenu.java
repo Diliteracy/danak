@@ -1122,6 +1122,33 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         return icon;
     }
 
+    public void colorStarsInGrid(List<Integer> completedUnits) {
+
+        for (int i = 0; i < completedUnits.size(); i++){
+
+            int starColor = OBUtils.colorFromRGBString(
+                    KCIS_ConfigManager.getInstance().getDefaultStarColor());
+
+            OBGroup button = smallIcons.get(completedUnits.get(i));
+            OBGroup target = (OBGroup) button.objectDict.get("star");
+            button.setProperty("completed", true);
+            PointF targetLoc = target.getWorldPosition();
+            OBGroup star = (OBGroup) target.copy();
+            star.setShadowOpacity(0);
+            star.setZPosition(50);
+            star.setRotation(0);
+            star.setScale(star.scale() * 5);
+            star.setPosition(targetLoc);
+            star.setLeft(bounds().width());
+            star.setShadowOpacity(0);
+            colorStar(star, starColor);
+            attachControl(star);
+            colorStar(target, starColor);
+            detachControl(star);
+
+        }
+    }
+
     //////////////////////  GRID BUTTONS  ////////////////////////
 
     @Override

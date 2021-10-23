@@ -698,7 +698,7 @@ public class OBUtils {
         new AsyncTask<Void, Void, Void>() {
             protected Void doInBackground(Void... params) {
                 try {
-                    lamb.run();
+                 lamb.run();
                 } catch (OBUserPressedBackException e) {
                     OBAudioManager.audioManager.stopAllAudio();
                 } catch (Exception exception) {
