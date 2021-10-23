@@ -16,9 +16,7 @@ class QaCommandFactory : GenericCommandFactory() {
         val assetCommands = AssetCommands(getContentDirectory())
         return QaCommandFactory().apply {
             addCommand(BackCommand) { }
-            addCommand("Update App") {
-                execute(GitCheckout(srcDirectory, "develop"))
-                execute(GitUpdate(srcDirectory, "origin/develop"))
+            addCommand("Install App") {
                 execute(InstallApk(srcDirectory))
                 execute(PushAllAssets(assetCommands))
                 execute(SetupDatabase(assetCommands))
