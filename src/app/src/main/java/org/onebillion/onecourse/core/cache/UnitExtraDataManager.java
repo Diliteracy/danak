@@ -95,20 +95,18 @@ public class UnitExtraDataManager {
         return prefs.getBoolean(SHOULD_SHOW_ABOUT_US, true);
     }
 
-    public void setUnitIndexInGridMenu(int unitIndex) {
-        List<Integer> unitIndexes = new ArrayList<>();
+    public void addCompletedUnitIndexesToList(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();
-        String json = getUnitIndexInGridMenu();
-        if (json != "") {
-            Type type = new TypeToken<ArrayList<Integer>>() {}.getType();
-            unitIndexes = gson.fromJson(json, type);
-        }
+        List<Integer> unitIndexes  = getCompletedUnitIndexesList(userId, listId);
         unitIndexes.add(unitIndex);
-        json = gson.toJson(unitIndexes);
-        prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU, json).apply();
+        String json = gson.toJson(unitIndexes);
+        prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();
     }
 
-    public String getUnitIndexInGridMenu() {
-        return prefs.getString(UNIT_INDEX_IN_GRID_MENU, "");
+    public List<Integer> getCompletedUnitIndexesList(long userId, long listId) {
+        String json = prefs.getString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, "");
+        Gson gson = new Gson();
+        Type type = new TypeToken<ArrayList<Integer>>() {}.getType();
+        return gson.fromJson(json, type);
     }
 }
