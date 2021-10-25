@@ -1,7 +1,8 @@
 package command
 
 import io.getUnitsDirectory
-import scripts.list.UpdateStudyList
+import scripts.list.ConvertXmlListToJsonList
+import scripts.list.UpdateListFromCsv
 
 class ListCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
@@ -10,7 +11,10 @@ class ListCommandFactory : GenericCommandFactory() {
         return ListCommandFactory().apply {
             addCommand(BackCommand) { }
             addCommand("Update List From CSV") {
-                execute(UpdateStudyList(unitsDirectory))
+                execute(UpdateListFromCsv(unitsDirectory))
+            }
+            addCommand("Convert XML List To JSON") {
+                execute(ConvertXmlListToJsonList())
             }
             setupCommandMenu {
                 showCommandsList("List Menu")
