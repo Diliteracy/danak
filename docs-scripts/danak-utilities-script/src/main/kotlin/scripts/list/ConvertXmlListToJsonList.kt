@@ -1,27 +1,29 @@
 package scripts.list
 
-import io.FileRW
 import io.OpenFileDialog
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.w3c.dom.Node.ELEMENT_NODE
+import org.w3c.dom.NodeList
 import scripts.Executable
 import utils.ConsoleColors
 import utils.colorPrint
 import java.io.File
 import java.util.*
 import javax.swing.filechooser.FileNameExtensionFilter
+import javax.xml.parsers.DocumentBuilderFactory
+import javax.xml.xpath.XPathConstants
+import javax.xml.xpath.XPathFactory
 
-class UpdateStudyList(private val unitsDirectory: String) : Executable {
-    private val units = mutableListOf<String>()
-
+class ConvertXmlListToJsonList : Executable {
     override fun entryPoint() {
-        val csvFile = OpenFileDialog().open(
-            "Select a csv file.",
+        val xmlFile = OpenFileDialog().open(
+            "Select an xml file.",
             false,
-            FileNameExtensionFilter("CSV", "csv")
+            FileNameExtensionFilter("XML", "xml")
         )
-        if (csvFile.isNullOrBlank()) {
-            colorPrint("Please select a csv file.", ConsoleColors.RED)
+        if (xmlFile.isNullOrBlank()) {
+            colorPrint("Please select an xml file.", ConsoleColors.RED)
             return
         }
         val listDirectory = OpenFileDialog().open(
@@ -44,27 +46,32 @@ class UpdateStudyList(private val unitsDirectory: String) : Executable {
         colorPrint("Enter list order: ", ConsoleColors.BLUE_BOLD)
         val order = Scanner(System.`in`).nextInt()
 
-        loadUnits()
+
+        val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        val document = documentBuilder.parse(File(xmlFile))
+        document.getDocumentElement().normalize()
+
+        val xpath = XPathFactory.newInstance().newXPath()
+        val nodes = xpath.compile("/content/level").evaluate(
+            document.documentElement, XPathConstants.NODESET
+        ) as NodeList
 
         val level = mutableListOf<List<String>>()
         var units = mutableListOf<String>()
-        var counter = 0
-        FileRW(csvFile).readFileAsLines().forEach { row ->
-            val columns = row.split(",")
-            if (!columns[0].isBlank()) {
-                val unitId = columns[0].substring(0, 3)
-                if (isUnitAvailable(unitId)) {
-                    counter += 1
-                    if (counter > 105) {
-                        counter = 0
-                        level.add(units)
-                        units = mutableListOf()
-                    }
+
+        for (i in 0..nodes.length) {
+            val node = nodes.item(i)
+            if (node == null)
+                continue
+            val children = node.childNodes
+            for (j in 0..children.length) {
+                if (children.item(j) != null && children.item(j).nodeType == ELEMENT_NODE) {
+                    val unitId = children.item(j).attributes.getNamedItem("id").nodeValue.substring(0, 3)
                     units.add(unitId)
-                } else {
-                    colorPrint("Unit not found: $unitId", ConsoleColors.YELLOW)
                 }
             }
+            level.add(units)
+            units = mutableListOf()
         }
 
         val list = ListModel(listName, presenterName, token, order, level)
@@ -77,22 +84,5 @@ class UpdateStudyList(private val unitsDirectory: String) : Executable {
         }
 
         colorPrint("Done!", ConsoleColors.GREEN_BOLD)
-    }
-
-    private fun loadUnits() {
-        File(unitsDirectory).canonicalFile.walk().filter { it.isFile }.forEach { file ->
-            file.readLines().forEach {
-                if (it.contains("id")) {
-                    val unitId = "\"id\": \"(.*)\",".toRegex().find(it)?.groups?.get(1)?.value
-                    if (unitId != null) {
-                        units.add(unitId)
-                    }
-                }
-            }
-        }
-    }
-
-    private fun isUnitAvailable(unitId: String): Boolean {
-        return units.contains(unitId)
     }
 }
