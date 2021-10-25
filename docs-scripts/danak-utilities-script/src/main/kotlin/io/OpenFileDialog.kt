@@ -17,8 +17,8 @@ class OpenFileDialog {
             DefAddressEnum.CSV to "./../kcis-fc-let-creator/words.csv",
             DefAddressEnum.ROOT to "./../../",
             DefAddressEnum.SRC to "./../../src/",
-            DefAddressEnum.VID to "./../../src/app/src/main/content/"
-
+            DefAddressEnum.VID to "./../../src/app/src/main/content/",
+            DefAddressEnum.UNITS to "./../../src/app/src/main/content/masterlists/units"
     )
 
 
@@ -30,7 +30,8 @@ class OpenFileDialog {
         CSV,
         ROOT,
         SRC,
-        VID
+        VID,
+        UNITS
     }
 
     fun checkAndOpen(
@@ -122,4 +123,19 @@ fun getContentDirectory(): String {
     if (!contentDirectory.endsWith("/"))
         contentDirectory += "/"
     return contentDirectory
+}
+
+fun getUnitsDirectory(): String {
+    var unitsDirectory = OpenFileDialog().checkAndOpen(
+        OpenFileDialog.DefAddressEnum.UNITS,
+        "Select Units Directory",
+        true,
+        null
+    )
+    if (unitsDirectory.isNullOrBlank()) {
+        exitProcess(0)
+    }
+    if (!unitsDirectory.endsWith("/"))
+        unitsDirectory += "/"
+    return unitsDirectory
 }
