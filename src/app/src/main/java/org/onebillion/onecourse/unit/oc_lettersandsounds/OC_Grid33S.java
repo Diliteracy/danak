@@ -102,8 +102,9 @@ public class OC_Grid33S extends OC_Wordcontroller {
             PointF pos = convertPointFromControl(s.position(), s.parent);
             if (sound.equals("ح") || sound.equals("خ") || sound.equals("چ") || sound.equals("ج") || sound.equals("ع") || sound.equals("غ"))
                 l.setPosition(pos.x, pos.y - 20);
-            else
-                l.setPosition(pos);
+            else if (sound.equals("اَ") || sound.equals("آ"))
+                l.setPosition(pos.x, pos.y + 20);
+            else l.setPosition(pos);
             attachControl(l);
             l.hide();
             l.setProperty("sound", sound);
