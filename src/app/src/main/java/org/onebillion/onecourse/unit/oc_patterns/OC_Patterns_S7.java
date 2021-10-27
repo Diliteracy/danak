@@ -20,17 +20,24 @@ import java.util.Map;
  * Created by pedroloureiro on 16/03/2017.
  */
 
-public class OC_Patterns_S7 extends OC_Generic_Event
-{
+public class OC_Patterns_S7 extends OC_Generic_Event {
+    String presenterPrefix;
+
+    @Override
+    public void prepare() {
+
+        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
+                parameters.get("presenter").toLowerCase() + "_";
+    }
+
     Map items, types;
-    Map <String, String> sounds;
+    Map<String, String> sounds;
     List<OBControl> createdObjects;
     OBGroup selectedItem;
     int colourPhase;
 
     @Override
-    public void action_prepareScene (String scene, Boolean redraw)
-    {
+    public void action_prepareScene(String scene, Boolean redraw) {
         super.action_prepareScene(scene, redraw);
         //
         items = new HashMap();
@@ -38,28 +45,23 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         types = new HashMap();
         colourPhase = 1;
         //
-        if (createdObjects != null)
-        {
-            for (OBControl control : createdObjects)
-            {
+        if (createdObjects != null) {
+            for (OBControl control : createdObjects) {
                 detachControl(control);
             }
         }
         //
         createdObjects = new ArrayList<>();
-        for (OBGroup control : (List<OBGroup>) (Object) filterControls("obj.*"))
-        {
+        for (OBGroup control : (List<OBGroup>) (Object) filterControls("obj.*")) {
             control.objectDict.get("hidden").hide();
         }
         //
-        for (OBGroup control : (List<OBGroup>) (Object) filterControls("button.*"))
-        {
+        for (OBGroup control : (List<OBGroup>) (Object) filterControls("button.*")) {
             control.objectDict.get("hidden").hide();
             control.objectDict.get("selector").hide();
         }
         //
-        for (int i = 1; i <= filterControls("obj.*").size(); i++)
-        {
+        for (int i = 1; i <= filterControls("obj.*").size(); i++) {
             String key = String.format("button_%s", i);
             OBGroup button = (OBGroup) objectDict.get(key);
             OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
@@ -75,54 +77,42 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         selectedItem = null;
     }
 
-    public void action_selectButton (OBGroup control) throws Exception
-    {
+    public void action_selectButton(OBGroup control) throws Exception {
         selectedItem = control;
         String soundEffect = sounds.get(selectedItem.attributes().get("id"));
         playSfxAudio(soundEffect, false);
         //
         lockScreen();
-        for (OBGroup button : (List<OBGroup>) (Object) filterControls("button_.*"))
-        {
-            if (button.equals(control))
-            {
+        for (OBGroup button : (List<OBGroup>) (Object) filterControls("button_.*")) {
+            if (button.equals(control)) {
                 button.objectDict.get("selector").show();
-            }
-            else
-            {
+            } else {
                 button.objectDict.get("selector").hide();
             }
         }
         unlockScreen();
     }
 
-    public boolean action_updateTypeInformation (OBControl box) throws Exception
-    {
+    public boolean action_updateTypeInformation(OBControl box) throws Exception {
         String soundEffect = sounds.get(selectedItem.attributes().get("id"));
         String selectedType = (String) selectedItem.attributes().get("type");
         String boxType = (String) box.attributes().get("type");
-        if (currentEvent().equals("7b") && !boxType.equals("1") && !action_areAllBoxesFilledForType("1"))
-        {
+        if (currentEvent().equals("7b") && !boxType.equals("1") && !action_areAllBoxesFilledForType("1")) {
             gotItWrongWithSfx();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene("REPEAT", false);
+            playAudioQueuedScene(presenterPrefix + currentEvent(), "REPEAT", false);
             //
             return false;
-        }
-        else if (types.get(boxType) == null)
-        {
-            for (Object type : types.values())
-            {
-                if (type.equals(selectedType))
-                {
-                    if (currentEvent().equals("7b"))
-                    {
+        } else if (types.get(boxType) == null) {
+            for (Object type : types.values()) {
+                if (type.equals(selectedType)) {
+                    if (currentEvent().equals("7b")) {
                         gotItWrongWithSfx();
                         waitSFX();
                         waitForSecs(0.3f);
                         //
-                        playAudioQueuedScene("INCORRECT", false);
+                        playAudioQueuedScene(presenterPrefix + currentEvent(),"INCORRECT", false);
                     }
                     return false;
                 }
@@ -130,29 +120,23 @@ public class OC_Patterns_S7 extends OC_Generic_Event
             types.put(boxType, selectedType);
             box.setProperty("sound", soundEffect);
             return true;
-        }
-        else if (types.get(boxType).equals(selectedType))
-        {
+        } else if (types.get(boxType).equals(selectedType)) {
             box.setProperty("sound", soundEffect);
             return true;
-        }
-        else
-        {
+        } else {
             gotItWrongWithSfx();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene("REPEAT", false);
+            playAudioQueuedScene(presenterPrefix + currentEvent(),"REPEAT", false);
             return false;
         }
     }
 
 
-    public void action_checkBox (OBControl target) throws Exception
-    {
+    public void action_checkBox(OBControl target) throws Exception {
         saveStatusClearReplayAudioSetChecking();
         //
-        if (selectedItem != null)
-        {
+        if (selectedItem != null) {
             OBGroup item = (OBGroup) items.get(selectedItem.attributes().get("id"));
             OBGroup clone = (OBGroup) item.copy();
             //
@@ -160,8 +144,7 @@ public class OC_Patterns_S7 extends OC_Generic_Event
             //
             clone.setScale(item.scale() * selectedItem.scale());
             //
-            if (action_updateTypeInformation(target))
-            {
+            if (action_updateTypeInformation(target)) {
                 String soundEffect = sounds.get(selectedItem.attributes().get("id"));
                 playSfxAudio(soundEffect, false);
                 //
@@ -175,21 +158,16 @@ public class OC_Patterns_S7 extends OC_Generic_Event
                 //
                 target.disable();
                 //
-                if (action_isFirstPhaseOver() && !currentEvent().equals("7a"))
-                {
+                if (action_isFirstPhaseOver() && !currentEvent().equals("7a")) {
                     waitForSecs(0.3f);
                     //
                     showControls("playButton");
                     final long stat = setStatus(STATUS_AWAITING_CLICK);
-                    if (currentEvent().equals("7b"))
-                    {
-                        OBUtils.runOnOtherThreadDelayed(7, new OBUtils.RunLambda()
-                        {
-                            public void run () throws Exception
-                            {
-                                if (!statusChanged(stat))
-                                {
-                                    playAudioQueuedScene("REMINDER", false);
+                    if (currentEvent().equals("7b")) {
+                        OBUtils.runOnOtherThreadDelayed(7, new OBUtils.RunLambda() {
+                            public void run() throws Exception {
+                                if (!statusChanged(stat)) {
+                                    playAudioQueuedScene(presenterPrefix + currentEvent(),"REMINDER", false);
                                 }
                             }
                         });
@@ -197,28 +175,20 @@ public class OC_Patterns_S7 extends OC_Generic_Event
                         setReplayAudio((List) ((Map) audioScenes.get(currentEvent())).get("REPEAT3"));
                         playAudioQueued(audio, false);
                     }
-                }
-                else
-                {
+                } else {
                     revertStatusAndReplayAudio();
                 }
-            }
-            else
-            {
+            } else {
                 revertStatusAndReplayAudio();
             }
-        }
-        else
-        {
+        } else {
             revertStatusAndReplayAudio();
         }
     }
 
 
-    public boolean action_areAllBoxesFilledForType (String type)
-    {
-        for (OBControl box : filterControls("box.*"))
-        {
+    public boolean action_areAllBoxesFilledForType(String type) {
+        for (OBControl box : filterControls("box.*")) {
             if (box.attributes().get("type").equals(type) && box.isEnabled()) return false;
 
         }
@@ -226,10 +196,8 @@ public class OC_Patterns_S7 extends OC_Generic_Event
 
     }
 
-    public boolean action_isFirstPhaseOver ()
-    {
-        for (OBControl box : filterControls("box.*"))
-        {
+    public boolean action_isFirstPhaseOver() {
+        for (OBControl box : filterControls("box.*")) {
             if (box.isEnabled()) return false;
 
         }
@@ -237,12 +205,10 @@ public class OC_Patterns_S7 extends OC_Generic_Event
 
     }
 
-    public void action_playSequence () throws Exception
-    {
+    public void action_playSequence() throws Exception {
         saveStatusClearReplayAudioSetChecking();
         //
-        for (OBControl control : sortedFilteredControls("box.*"))
-        {
+        for (OBControl control : sortedFilteredControls("box.*")) {
             String soundEffect = (String) control.propertyValue("sound");
             playSfxAudio(soundEffect, false);
             //
@@ -265,38 +231,36 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         gotItRightBigTick(true);
         waitForSecs(0.3f);
         //
-        playAudioQueuedScene("CORRECT", true);
-        playAudioQueuedScene("FINAL", true);
+        playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
+        playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
         waitForSecs(0.7f);
         //
         nextScene();
     }
 
 
-    public void demo7a () throws Exception
-    {
+    public void demo7a() throws Exception {
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
-        action_playNextDemoSentence(false);  // Look at the boxes.
+        action_playNextDemoSentence(false, presenterPrefix);  // Look at the boxes.
         OC_Generic.pointer_moveToObjectByName("box_1", -25, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_LEFT), true, this);
         OC_Generic.pointer_moveToObjectByName("box_8", -5, 1.2f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_RIGHT), true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false); // I will put a raindrop in each green box.
+        action_playNextDemoSentence(false, presenterPrefix); // I will put a raindrop in each green box.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.5f, 0.6f, -10, 0.6f, true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false); // Like this.
+        action_playNextDemoSentence(false, presenterPrefix); // Like this.
         OC_Generic.pointer_moveToObjectByName("button_1", -15, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_1"));
         waitForSecs(0.3f);
         //
         List<String> boxes = Arrays.asList("box_1", "box_3", "box_5", "box_7");
         int count = 0;
-        for (String boxName : boxes)
-        {
+        for (String boxName : boxes) {
             OBControl box = objectDict.get(boxName);
             OC_Generic.pointer_moveToObject(box, -25 + 5 * count, (count == 0 ? 0.6f : 0.3f), EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
             action_checkBox(box);
@@ -308,16 +272,15 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         OC_Generic.pointer_moveToObjectByName("box_7", -10, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitForSecs(0.6f);
 //        joker: we must wait for audio to be finished
-//        action_playNextDemoSentence(false); // Next, a drum for the blue boxes.
-        action_playNextDemoSentence(true); // Next, a drum for the blue boxes.
+//        action_playNextDemoSentence(false,presenter); // Next, a drum for the blue boxes.
+        action_playNextDemoSentence(false, presenterPrefix); // Next, a drum for the blue boxes.
         OC_Generic.pointer_moveToObjectByName("button_3", -15, 0.9f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_3"));
         waitForSecs(0.3f);
         //
         boxes = Arrays.asList("box_2", "box_4", "box_6", "box_8");
         count = 0;
-        for (String boxName : boxes)
-        {
+        for (String boxName : boxes) {
             OBControl box = objectDict.get(boxName);
             OC_Generic.pointer_moveToObject(box, -25 + 5 * count, (count == 0 ? 0.6f : 0.3f), EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
             action_checkBox(box);
@@ -334,61 +297,43 @@ public class OC_Patterns_S7 extends OC_Generic_Event
         nextScene();
     }
 
-    public Object findButton (PointF pt)
-    {
+    public Object findButton(PointF pt) {
         return finger(0, 2, filterControls("button.*"), pt, true);
 
     }
 
-    public Object findBox (PointF pt)
-    {
+    public Object findBox(PointF pt) {
         return finger(0, 2, filterControls("box.*"), pt, true);
 
     }
 
-    public Object findPlayButton (PointF pt)
-    {
+    public Object findPlayButton(PointF pt) {
         return finger(0, 2, filterControls("playButton"), pt);
 
     }
 
-    public void touchDownAtPoint (PointF pt, View v)
-    {
-        if (status() == STATUS_AWAITING_CLICK)
-        {
+    public void touchDownAtPoint(PointF pt, View v) {
+        if (status() == STATUS_AWAITING_CLICK) {
             final OBGroup obj = (OBGroup) findButton(pt);
-            if (obj != null)
-            {
-                OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                {
-                    public void run () throws Exception
-                    {
+            if (obj != null) {
+                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                    public void run() throws Exception {
                         action_selectButton(obj);
                     }
                 });
-            }
-            else
-            {
+            } else {
                 final OBControl obj1 = (OBControl) findBox(pt);
-                if (obj1 != null)
-                {
-                    OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                    {
-                        public void run () throws Exception
-                        {
+                if (obj1 != null) {
+                    OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                        public void run() throws Exception {
                             action_checkBox(obj1);
                         }
                     });
-                }
-                else
-                {
+                } else {
                     final OBGroup obj2 = (OBGroup) findPlayButton(pt);
-                    if (obj2 != null)
-                    {
-                        OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                        {
-                            public void run () throws Exception
-                            {
+                    if (obj2 != null) {
+                        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                            public void run() throws Exception {
                                 action_playSequence();
                             }
                         });
@@ -397,7 +342,6 @@ public class OC_Patterns_S7 extends OC_Generic_Event
             }
         }
     }
-
 
 
 }

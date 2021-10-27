@@ -29,6 +29,14 @@ import java.util.List;
 
 public class OC_Patterns_S5 extends OC_Generic_Event
 {
+    String presenterPrefix;
+    @Override
+    public void prepare() {
+
+        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
+                parameters.get("presenter").toLowerCase() + "_";
+    }
+
     int totalLines;
     int placedLines;
     List<OBControl> availablePlacements;
@@ -67,12 +75,12 @@ public class OC_Patterns_S5 extends OC_Generic_Event
         //
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false); // Now let 's make a shape.
+        action_playNextDemoSentence(false,presenterPrefix); // Now let 's make a shape.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.6f, 0.6f, -10, 0.6f, true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false); // Like this.
+        action_playNextDemoSentence(false,presenterPrefix); // Like this.
         OBControl control = objectDict.get("obj_1");
         OC_Generic.pointer_moveToObject(control, 5, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         waitForSecs(0.3f);
@@ -117,7 +125,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
 
         }
         OBAnimationGroup.runAnims(animations, 0.5, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
-        action_playNextDemoSentence(false); // This shape is called a TRIANGLE.
+        action_playNextDemoSentence(false,presenterPrefix); // This shape is called a TRIANGLE.
         //
         OC_Generic.pointer_moveToObjectByName("complete_1", -20, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
@@ -125,7 +133,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
         //
         thePointer.hide();
         //
-        action_playNextDemoSentence(false); // It has three straight sides.
+        action_playNextDemoSentence(false,presenterPrefix); // It has three straight sides.
         waitAudio();
         waitForSecs(0.3f);
         //
@@ -151,7 +159,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
             OBGroup group = new OBGroup((List<OBControl>) (Object) Arrays.asList(clone, path));
             group.setMaskControl(clone);
             //
-            action_playNextDemoSentence(false); // One. Two. Three.
+            action_playNextDemoSentence(false,presenterPrefix); // One. Two. Three.
             //
             lockScreen();
             attachControl(group);
@@ -437,12 +445,12 @@ public class OC_Patterns_S5 extends OC_Generic_Event
                             animations.add(anim);
                         }
                         OBAnimationGroup.runAnims(animations, 0.5, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
-                        playAudioQueuedScene("CORRECT", true);
+                        playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
                         waitForSecs(0.3f);
                         //
                         if (!performSel("finalDemo", currentEvent()))
                         {
-                            playAudioQueuedScene("FINAL", true);
+                            playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
                         }
                         nextScene();
                     }
