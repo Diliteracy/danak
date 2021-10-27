@@ -377,12 +377,18 @@ public class MainActivity extends AppCompatActivity {
         super.onStop();
     }
 
+    @Override
+    public void onBackPressed() {
+        moveTaskToBack(true);
+    }
+
     public void onBatteryStatusReceived() {
         if (mainViewController != null)
             mainViewController.onBatteryStatusReceived();
     }
 
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_ALL) {
             if (isAllPermissionGranted()) {
                 // TODO
