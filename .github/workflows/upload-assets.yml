@@ -20,6 +20,9 @@ jobs:
       - uses: actions/checkout@v2
         with:
           fetch-depth: '0'
+          
+      - name: Config git
+        run: git config core.quotepath off
 
       - name: Create necessary files
         uses: actions/setup-python@v2
