@@ -151,23 +151,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         OBSystemsManager.init(this);
         //
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-            @Override
-            public void uncaughtException(Thread paramThread, Throwable paramThrowable) {
-                MainActivity.log("Details of unhandled exception:");
-
-                paramThrowable.printStackTrace();
-
-//                if (KCIS_ConfigManager.getInstance().shouldAppRestartAfterCrash()) {
-//                    MainActivity.log("Caught unhandled exception. Restarting App");
-//                    // TODO: restart?
-//                } else {
-//                    Toast.makeText(MainActivity.mainActivity, "Application has crashed due to uncaught exception", Toast.LENGTH_LONG).show();
-//                }
-                OBSystemsManager.sharedManager.shutdownProcedures();
-                System.exit(0);
-            }
-        });
 
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 

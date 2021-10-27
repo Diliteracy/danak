@@ -12,6 +12,18 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8a">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichcomesnextinthispattern</phrase>
+			<phrase>sam_q_dragitintoplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whichcomesnextinthispattern</phrase>
+			<phrase>sam_q_dragitintoplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8b">
 		<phrasegroup id="PROMPT">
 			<phrase>q_whichcomesnextinthispattern</phrase>
@@ -24,6 +36,18 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whichcomesnextinthispattern</phrase>
+			<phrase>sam_q_dragitintoplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whichcomesnextinthispattern</phrase>
+			<phrase>sam_q_dragitintoplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8c">
 		<phrasegroup id="PROMPT">
 			<phrase>q_fillinthegapsinthepattern</phrase>
@@ -32,6 +56,16 @@
 		<phrasegroup id="REPEAT">
 			<phrase>q_fillinthegapsinthepattern</phrase>
 			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_8c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
 	<event id="8d">
@@ -44,6 +78,16 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8e">
 		<phrasegroup id="PROMPT">
 			<phrase>q_fillinthegapsinthepattern</phrase>
@@ -52,6 +96,16 @@
 		<phrasegroup id="REPEAT">
 			<phrase>q_fillinthegapsinthepattern</phrase>
 			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_8e">
+		<phrasegroup id="SAM_PROMPT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="SAM_REPEAT">
+			<phrase>sam_q_fillinthegapsinthepattern</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
 	<event id="8f">
@@ -64,6 +118,16 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosethestraightlines</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethestraightlines</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8g">
 		<phrasegroup id="PROMPT">
 			<phrase>q_choosethecurvedlines</phrase>
@@ -72,6 +136,16 @@
 		<phrasegroup id="REPEAT">
 			<phrase>q_choosethecurvedlines</phrase>
 			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_8g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosethecurvedlines</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethecurvedlines</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
 	<event id="8h">
@@ -84,6 +158,16 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosethetriangleandthesquare</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethetriangleandthesquare</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8i">
 		<phrasegroup id="PROMPT">
 			<phrase>q_choosethetworectangles</phrase>
@@ -94,6 +178,16 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_8i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosethetworectangles</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethetworectangles</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="8j">
 		<phrasegroup id="PROMPT">
 			<phrase>q_choosetheshapethatisnotacircle</phrase>
@@ -102,6 +196,16 @@
 		<phrasegroup id="REPEAT">
 			<phrase>q_choosetheshapethatisnotacircle</phrase>
 			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_8j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_choosetheshapethatisnotacircle</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosetheshapethatisnotacircle</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sfx">

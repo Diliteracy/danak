@@ -50,19 +50,19 @@ public class ServerFilesHelper {
         try {
             List<AssetItem> items = new ArrayList<>();
             JSONObject root = new JSONObject(json);
-            //mohammad
-//            if (root.has("removedFiles")) {
-//                JSONArray removedFiles = root.getJSONArray("removedFiles");
-//                for (int i = 0; i < removedFiles.length(); i++) {
-//                    items.add(
-//                            new AssetItem()
-//                                    .setVersion(versionCode)
-//                                    .setType("remove")
-//                                    .setDone(false)
-//                                    .setFile(removedFiles.getString(i))
-//                    );
-//                }
-//            }
+
+            if (root.has("removedFiles")) {
+                JSONArray removedFiles = root.getJSONArray("removedFiles");
+                for (int i = 0; i < removedFiles.length(); i++) {
+                    items.add(
+                            new AssetItem()
+                                    .setVersion(versionCode)
+                                    .setType("remove")
+                                    .setDone(false)
+                                    .setFile(removedFiles.getString(i))
+                    );
+                }
+            }
             if (root.has("batches")) {
                 JSONArray batches = root.getJSONArray("batches");
                 for (int i = 0; i < batches.length(); i++) {

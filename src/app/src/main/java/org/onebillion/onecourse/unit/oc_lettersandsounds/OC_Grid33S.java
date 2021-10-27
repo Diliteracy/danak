@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.onebillion.onecourse.core.media.OBImageManager;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.onecourse.core.word.OBWord;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -46,6 +46,13 @@ public class OC_Grid33S extends OC_Wordcontroller
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
         sounds = Arrays.asList(parameters.get("sounds").replaceAll("\\s","").split(","));
+        // mohammad: fix words starts with خوا
+        for (int i = 0 ; i < words.size() ; i++) {
+            String sound = sounds.get(i);
+            sound = sound.equals("خوا") ? "خ" : sound;
+            sounds.set(i, sound);
+        }
+        // end
         setUpLabels(Color.WHITE);
         currNo = 0;
         int noscenes =(int)words.size()  + 1;
@@ -142,8 +149,7 @@ public class OC_Grid33S extends OC_Wordcontroller
             playAudioQueued(audio,true);
             if(stt == statusTime)
             {
-                OBWord crw = (OBWord) wordDict.get(words.get(currNo));
-                playFirstSoundOfWordId(words.get(currNo),crw);
+                playFirstSound();
             }
         }
         catch(Exception exception)
@@ -165,8 +171,7 @@ public class OC_Grid33S extends OC_Wordcontroller
     public void doMainXX() throws Exception
     {
         doAudio(currentEvent());
-        OBWord crw = (OBWord) wordDict.get(words.get(currNo));
-        playFirstSoundOfWordId(words.get(currNo),crw);
+        playFirstSound();
     }
 
     public void endBody()
@@ -187,8 +192,7 @@ public class OC_Grid33S extends OC_Wordcontroller
                         {
                             if(sttime == statusTime)
                             {
-                                OBWord crw = (OBWord) wordDict.get(words.get(currNo));
-                                playFirstSoundOfWordId(words.get(currNo),crw);
+                                playFirstSound();
                             }
                         }
                     });
@@ -233,8 +237,7 @@ public class OC_Grid33S extends OC_Wordcontroller
                 objectDict.get("im").show();
                 waitForSecs(0.4f);
                 targ.lowlight();
-                OBWord crw = (OBWord) wordDict.get(words.get(currNo));
-                playFirstSoundOfWordId(words.get(currNo),crw);
+                playFirstSound();
                 waitForSecs(0.6f);
                 playAudioQueued((List<Object>)(Object)Arrays.asList(words.get(currNo)),true);
                 waitForSecs(1f);
@@ -293,4 +296,12 @@ public class OC_Grid33S extends OC_Wordcontroller
         }
     }
 
+    private void playFirstSound() {
+        String wordId = words.get(currNo);
+        OBWord crw = (OBWord) wordDict.get(wordId);
+        if (crw.text.startsWith("ع"))
+            playAudio("is_ع");
+        else
+            playFirstSoundOfWordId(wordId, crw);
+    }
 }
