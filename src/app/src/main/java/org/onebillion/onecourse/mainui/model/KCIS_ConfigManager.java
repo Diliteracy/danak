@@ -179,7 +179,7 @@ public class KCIS_ConfigManager {
         sfxVolumes.put("ripple_click_1", 0.4f);
         return new Builder()
                 .setImageExtensions(new ArrayList<>(Arrays.asList("png", "jpg")))
-                .setAudioExtensions(new ArrayList<>(Arrays.asList("m4a")))
+                .setAudioExtensions(new ArrayList<>(Arrays.asList("ogg")))
                 .setVideoExtensions(new ArrayList<>(Arrays.asList("mp4")))
                 .setVectorExtensions(new ArrayList<>(Arrays.asList("svg")))
                 .setSkinColours(new ArrayList<>(Arrays.asList(
