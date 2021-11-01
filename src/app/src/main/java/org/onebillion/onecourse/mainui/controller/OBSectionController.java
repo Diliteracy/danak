@@ -133,6 +133,8 @@ public class OBSectionController extends OBViewController {
     private String saveConfig;
     private String saveLanguage;
 
+    String presenterPrefix = "";
+
     public float topColour[] = {1, 1, 1, 1};
     float bottomColour[] = {1, 1, 1, 1};
     protected List<Integer> busyStatuses = Arrays.asList(STATUS_BUSY, STATUS_DOING_DEMO, STATUS_DRAGGING, STATUS_CHECKING);
@@ -357,6 +359,11 @@ public class OBSectionController extends OBViewController {
         //
         saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+
+        String presenterName = parameters.get("presenter");
+        presenterPrefix = presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
         //
         theMoveSpeed = bounds().width();
         inited = true;

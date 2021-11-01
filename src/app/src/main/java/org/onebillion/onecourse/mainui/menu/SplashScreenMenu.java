@@ -27,11 +27,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     }
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -67,25 +62,15 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithNameConfig(SplashScreenMenu.ClassName, appCode,
-                            false, true, null, true);
+                            false, true, parameters, true);
         }
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -113,12 +98,9 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     }
 
     @Override
-    public void sayTouchTheBigButton(String presenterName) {
+    public void sayTouchTheBigButton() {
         try {
             OBUtils.runOnOtherThread(() -> {
-                String presenterPrefix = presenterName == null
-                        || presenterName.isEmpty() ? "" : presenterName.toUpperCase() + "_";
-
                 waitForSecs(0.5f);
 
                 // animate logo
@@ -135,7 +117,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                 movePointerToPoint(OB_Maths.locationForRect(0.7f, 1.1f, objectDict.get("button_start").frame()), 0.3f, true);
 
                 // make presenter say something
-                List<String> audios = getAudioForScene("button", String.format("%sDEMO", presenterPrefix));
+                List<String> audios = getAudioForScene("button", "DEMO");
                 playAudio(audios.get(0));
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time)) {
@@ -152,7 +134,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                 if (!statusChanged(time)) {
                     playAudioQueued(OBUtils.insertAudioInterval(
                             getAudioForScene("button",
-                                    String.format("%sREMIND", presenterPrefix)), 300), true);
+                                    "REMIND"), 300), true);
                 }
             });
         } catch (Exception e) {

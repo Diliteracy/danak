@@ -25,11 +25,6 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     private SecretDialog secretDialog;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu_lock";
     }
@@ -71,25 +66,15 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithNameConfig(DisallowHourMenu.ClassName, appCode,
-                            false, true, null, true);
+                            false, true, parameters, true);
         }
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -239,19 +224,16 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     //////////////// PRESENTER ///////////////////
 
     @Override
-    public void sayItsGettingLate(String presenterName) {
+    public void sayItsGettingLate() {
         try {
             OBUtils.runOnOtherThread(() -> {
-                String presenterPrefix = presenterName == null
-                        || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
-
                 waitForSecs(1);
                 setStatus(STATUS_BUSY);
                 playSfxAudio("chime", true);
                 walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), false);
                 waitForSecs(0.3f);
                 presenter.speak(
-                        (List<Object>) (Object) getAudioForScene(presenterPrefix + "lock",
+                        (List<Object>) (Object) getAudioForScene("lock",
                                 "DEMO"), this);
                 waitForSecs(0.3f);
                 walkPresenterOut();
