@@ -1,0 +1,16 @@
+[
+  {
+    "id": "CxV",
+    "target": "OC_VideoPlayback",
+    "config": "oc-video",
+    "params": "menu/playlist=playlist_fa",
+    "targetDuration": "1800",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_video",
+    "awardStar": "",
+    "showBack": "1",
+    "catAudio": "",
+    "ubIndex": ""
+  }
+]

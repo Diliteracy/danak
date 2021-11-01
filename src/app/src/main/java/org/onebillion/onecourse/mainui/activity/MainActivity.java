@@ -235,7 +235,7 @@ public class MainActivity extends AppCompatActivity {
                         File assetPath = getFilesDir();
                         assetPath = new File(assetPath, "assets");
                         UnitManager manager = new UnitManager(database, assetPath);
-                        manager.loadOrUpdateUnits();
+                        manager.updateListsAndUnits();
                     }
                     OBUtils.runOnMainThread(() -> {
                         Configuration config = getBaseContext().getResources().getConfiguration();

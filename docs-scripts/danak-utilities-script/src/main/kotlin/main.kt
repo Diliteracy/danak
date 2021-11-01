@@ -7,7 +7,7 @@ fun main(args: Array<String>) {
     try {
         MainCommandFactory().initialize()
     } catch (e: Exception) {
-        print(e.cause)
+        print(e.printStackTrace())
     }
 }
 
