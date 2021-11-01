@@ -573,16 +573,4 @@ public class OC_SectionController extends OBSectionController {
         Class cls = OBMainViewController.MainViewController().controllerClass("OC_ScoreHammer", "oc-playzone");
         goToCard(cls, String.format("scorehammer;%s/score=%s", script, scoreOutOfTen), false, "oc-playzone");
     }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        SessionController.getInstance().onSectionPaused(this);
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        SessionController.getInstance().onSectionResumed(this);
-    }
 }
