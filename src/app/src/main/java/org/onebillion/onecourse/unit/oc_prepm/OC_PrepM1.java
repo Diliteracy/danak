@@ -586,8 +586,8 @@ public class OC_PrepM1 extends OC_SectionController
 
     public void showHundreds(String infix,int n) throws Exception
     {
-        //List spquantities = audioScenes.get("1") .get("POWER");
-        List spnumbers = ((Map<String,List>)audioScenes.get("1")).get("COUNT");
+        //List spquantities = getAudioScene("1") .get("POWER");
+        List spnumbers = ((Map<String,List>)getAudioScene("1")).get("COUNT");
         List<OBControl>nrects = sortedFilteredControls(String.format("rectnum%s_.",infix));
         boolean mustdo = false;
         int digit = digitof(n, 2);
@@ -627,8 +627,8 @@ public class OC_PrepM1 extends OC_SectionController
 
     public void showTens(String infix,int n) throws Exception
     {
-        //List spquantities = audioScenes.get("1") .get("POWER");
-        List spnumbers = ((Map<String,List>)audioScenes.get("1")).get("COUNT");
+        //List spquantities = getAudioScene("1") .get("POWER");
+        List spnumbers = ((Map<String,List>)getAudioScene("1")).get("COUNT");
         List<OBControl>nrects = sortedFilteredControls(String.format("rectnum%s_.",infix));
         boolean mustdo = false;
         int digit = digitof(n, 1);
@@ -667,8 +667,8 @@ public class OC_PrepM1 extends OC_SectionController
 
     public void showUnits(String infix,int n) throws Exception
     {
-        //List spquantities = audioScenes.get("1") .get("POWER");
-        List spnumbers = ((Map<String,List>)audioScenes.get("1")).get("COUNT");
+        //List spquantities = getAudioScene("1") .get("POWER");
+        List spnumbers = ((Map<String,List>)getAudioScene("1")).get("COUNT");
         List<OBControl>nrects = sortedFilteredControls(String.format("rectnum%s_.",infix));
         boolean mustdo = false;
         int digit = digitof(n, 0);

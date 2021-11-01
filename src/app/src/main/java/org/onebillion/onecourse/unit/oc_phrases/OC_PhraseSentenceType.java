@@ -362,11 +362,11 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         waitForSecs(0.f);
         int curAud = eventIndex%3;
         boolean isDefault = currentEvent().equals("default");
-        if(isDefault && curAud == 1 && audioScenes.get("PROMPT2") != null)
+        if(isDefault && curAud == 1 && getAudioScene("PROMPT2") != null)
         {
             playAudioQueuedScene("PROMPT2",0.3f,true);
         }
-        else if(isDefault && curAud == 2 && audioScenes.get("PROMPT3") != null)
+        else if(isDefault && curAud == 2 && getAudioScene("PROMPT3") != null)
         {
             playAudioQueuedScene("PROMPT3",0.3f,true);
         }

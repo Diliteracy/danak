@@ -171,8 +171,8 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
                                 }
                             }
                         });
-                        List audio = (List) ((Map) audioScenes.get(currentEvent())).get("PROMPT3");
-                        setReplayAudio((List) ((Map) audioScenes.get(currentEvent())).get("REPEAT3"));
+                        List audio = (List) ((Map) getAudioScene(currentEvent())).get("PROMPT3");
+                        setReplayAudio((List) ((Map) getAudioScene(currentEvent())).get("REPEAT3"));
                         playAudioQueued(audio, false);
                     }
                 } else {

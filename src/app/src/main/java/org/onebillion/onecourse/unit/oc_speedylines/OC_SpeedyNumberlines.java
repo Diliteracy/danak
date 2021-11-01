@@ -342,7 +342,7 @@ public class OC_SpeedyNumberlines extends OC_SectionController
                 String eventName = String.format("%s_%s",i+1,j+1);
                 if(i == selectedNumbers.size()-1)
                     eventName = String.format("last_%s",j+1);
-                if(audioScenes.get(eventName) == null)
+                if(getAudioScene(eventName) == null)
                 {
                     eventName = String.format("default_%s",j+1);
                 }

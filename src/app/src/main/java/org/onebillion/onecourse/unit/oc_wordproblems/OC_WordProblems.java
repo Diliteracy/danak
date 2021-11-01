@@ -82,7 +82,7 @@ public class OC_WordProblems extends OC_SectionController
                 String eventName = String.format("%s", audioSceneList.size()+1);
                 if(i == questionGroups.length-1)
                     eventName = "last";
-                else if(audioScenes.get(eventName) == null)
+                else if(getAudioScene(eventName) == null)
                     eventName = "default";
                 audioSceneList.add(eventName);
             }
@@ -389,7 +389,7 @@ public class OC_WordProblems extends OC_SectionController
 
     public List<String> getAudioForCategory(String cat)
     {
-        if(audioScenes.get(audioSceneList.get(eventIndex)) != null)
+        if(getAudioScene(audioSceneList.get(eventIndex)) != null)
         {
             return getAudioForScene(audioSceneList.get(eventIndex) ,cat);
         }

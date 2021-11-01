@@ -56,7 +56,7 @@ public class OC_Egrid3 extends OC_Egrid
             for(OBLabel lab : labels)
             {
                 String eventName = String.format("%s", index);
-                if(audioScenes.get(eventName) != null)
+                if(getAudioScene(eventName) != null)
                 {
                     eventsArray.add(eventName);
                 }
