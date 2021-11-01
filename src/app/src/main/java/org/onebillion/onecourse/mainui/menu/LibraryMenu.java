@@ -42,33 +42,18 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
     private OnBookIconClickEvent onBookIconClickEvent;
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
                 KCIS_ConfigManager.getInstance().updateConfigPaths("menu",
                         false, "fa");
                 MainViewController().pushViewControllerWithNameConfig(LibraryMenu.ClassName,
-                        "menu", true, true, "library");
+                        "menu", true, true, parameters);
             }
         }.run();
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
-    }
-
-    @Override
-    public int buttonFlags() {
-        return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
     }
 
     @Override

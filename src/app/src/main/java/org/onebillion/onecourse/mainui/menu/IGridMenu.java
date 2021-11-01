@@ -84,25 +84,20 @@ public interface IGridMenu extends IMenu {
     /**
      * Make Presenter say proper instructions. This can have some animations too.
      * This method needs some external elements which must have been created before.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      * @param newLevelReached Pass true if user reached to a new level.
      * @param isPlayZoneActive Pass true if play zone box should be active.
      * @param totalRectCount The total count of rects ie levels.
      * @param rectBarColors A list of rect colors. Rects will colorize in order of this list.
      */
-    void sayWorkDayCompleted(String presenterName,
-                             boolean newLevelReached,
+    void sayWorkDayCompleted(boolean newLevelReached,
                              boolean isPlayZoneActive,
                              int totalRectCount,
                              List<Integer> rectBarColors);
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      */
-    void sayReturnedFromPlayZoneMenu(String presenterName);
+    void sayReturnedFromPlayZoneMenu();
 
     /**
      * Make elements in menu (such as buttons) clickable.

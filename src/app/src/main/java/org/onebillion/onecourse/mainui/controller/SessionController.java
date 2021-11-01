@@ -587,7 +587,7 @@ public class SessionController {
         }
         playZoneMenu.loadMediaThumbnails(mediaThumbnails, rectColors);
 
-        playZoneMenu.intro();
+        playZoneMenu.sayIntroduction();
     }
 
     /**
@@ -1093,7 +1093,7 @@ public class SessionController {
             studyMenu.animateBigIcon(unitIcon, true);
             studyMenu.sayTouchTheBigButton();
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
-            studyMenu.sayIntroDialog(unitIcon);
+            studyMenu.sayIntroduction(unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 2) {
             studyMenu.sayNowTouchThisBigButton(unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 3) {

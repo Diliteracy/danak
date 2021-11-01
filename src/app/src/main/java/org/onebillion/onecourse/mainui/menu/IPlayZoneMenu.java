@@ -7,10 +7,8 @@ public interface IPlayZoneMenu extends IMenu {
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      */
-    void intro(String presenterName);
+    void sayIntroduction();
 
     /**
      * Create some circle buttons.

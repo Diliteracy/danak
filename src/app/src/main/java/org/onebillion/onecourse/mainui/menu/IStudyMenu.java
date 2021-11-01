@@ -36,51 +36,39 @@ public interface IStudyMenu extends IMenu {
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      */
-    void sayYouKnowWhatToDo(String presenterName);
+    void sayYouKnowWhatToDo();
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      * @param iconPath The icon path (including file extension) of the Big Button which will show
      *                 in this method. For default icon use {@code null}.
      */
-    void sayNowTouchThisBigButton(String presenterName, String iconPath);
+    void sayNowTouchThisBigButton(String iconPath);
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      */
-    void sayLetsSeeWhatsNext(String presenterName);
+    void sayLetsSeeWhatsNext();
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      * @param iconPath The icon path (including file extension) of the Big Button which will show
      *                 in this method. For default icon use {@code null}.
      */
-    void sayIntroduction(String presenterName, String iconPath);
+    void sayIntroduction(String iconPath);
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      * @param iconPath The icon path (including file extension) of the Big Button which will show
      *                 in this method. For default icon use {@code null}.
      */
-    void sayGreetingAndDay(String presenterName, String iconPath);
+    void sayGreetingAndDay(String iconPath);
 
     /**
      * Make Presenter say proper instructions. This can have some animations too.
-     * @param presenterName Indicates that which Presenter should interact with user
-     *                      within this method.
      */
-    void sayTouchTheBigButton(String presenterName);
+    void sayTouchTheBigButton();
 
     /**
      * Replace the previous big unit icon with a new one with some animations.

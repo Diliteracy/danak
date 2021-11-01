@@ -64,7 +64,7 @@ public class OC_SectionController extends OBSectionController {
     public OBConditionLock playAudioQueuedScene(String scene, String event, boolean wait) throws Exception {
         if (audioScenes == null)
             return new OBConditionLock(PROCESS_DONE);
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + scene);
         if (sc != null) {
             List<Object> arr = (List<Object>) (Object) sc.get(event); //yuk!
             if (arr != null)
@@ -82,7 +82,7 @@ public class OC_SectionController extends OBSectionController {
         if (audioScenes == null)
             return new OBConditionLock(PROCESS_DONE);
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + scene);
         if (sc != null) {
             List<Object> arr = OBUtils.insertAudioInterval((List<Object>) (Object) sc.get(event), Math.round(intervalSecs * 1000)); //yuk!
             if (arr != null)
@@ -100,7 +100,7 @@ public class OC_SectionController extends OBSectionController {
     }
 
     public void playAudioScene(String scene, String event, int idx) throws Exception {
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + scene);
         if (sc != null) {
             List<String> arr = sc.get(event); //yuk!
             if (arr != null && arr.size() > idx)
@@ -115,7 +115,7 @@ public class OC_SectionController extends OBSectionController {
     }
 
     public void playAudioQueuedSceneIndex(String scene, String event, int idx, boolean wait) throws Exception {
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + scene);
         if (sc != null) {
             List<String> arr = sc.get(event); //yuk!
             if (arr != null)
@@ -550,7 +550,7 @@ public class OC_SectionController extends OBSectionController {
 
 
     public List<String> getAudioForScene(String scene, String category) {
-        Map<String, Object> aud1 = (Map<String, Object>) (audioScenes.get(scene));
+        Map<String, Object> aud1 = (Map<String, Object>) (audioScenes.get(presenterPrefix + scene));
         if (aud1 == null)
             return null;
 

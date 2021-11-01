@@ -54,11 +54,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private OnPreviousGridButtonClickEvent onPreviousGridButtonClickEvent;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -124,12 +119,14 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithNameConfig(GridMenu.ClassName, appCode,
-                            false, true, null, true);
+                            false, true, parameters, true);
         }
     }
 
@@ -137,18 +134,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     public void start() {
         super.start();
         setStatus(STATUS_AWAITING_CLICK);
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -679,8 +664,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     //////////////////////  PRESENTER  /////////////////////////////////
 
     @Override
-    public void sayWorkDayCompleted(String presenterName,
-                                    boolean newLevelReached,
+    public void sayWorkDayCompleted(boolean newLevelReached,
                                     boolean isPlayZoneActive,
                                     int totalRectCount,
                                     List<Integer> rectBarColors) {
@@ -688,9 +672,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             setStatus(STATUS_BUSY);
             OBUtils.runOnOtherThread(() -> {
                 presenterLock.lock();
-
-                String presenterPrefix = presenterName == null
-                        || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
 
                 animateStarBar();
                 animateGridIconsIn();
@@ -708,27 +689,23 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
                     if (level < 3) {
                         weekAudio1 = getAudioForScene(String.format(
-                                "%sweek_%s", presenterPrefix, level), "DEMO");
+                                "week_%s", level), "DEMO");
                         weekAudio2 = getAudioForScene(String.format(
-                                "%sweek_%s", presenterPrefix, level), "DEMO2");
+                                "week_%s", level), "DEMO2");
                     } else if (level == totalRectCount / 2) {
-                        weekAudio1 = getAudioForScene(
-                                presenterPrefix + "week_35", "DEMO");
-                        weekAudio2 = getAudioForScene(
-                                presenterPrefix + "week_35", "DEMO2");
+                        weekAudio1 = getAudioForScene("week_35", "DEMO");
+                        weekAudio2 = getAudioForScene("week_35", "DEMO2");
                     } else if (level == totalRectCount) {
-                        weekAudio1 = getAudioForScene(
-                                presenterPrefix + "week_68", "DEMO");
-                        weekAudio2 = getAudioForScene(
-                                presenterPrefix + "week_68", "DEMO2");
+                        weekAudio1 = getAudioForScene("week_68", "DEMO");
+                        weekAudio2 = getAudioForScene("week_68", "DEMO2");
                     } else {
                         String scene;
                         if (level < totalRectCount / 2)
-                            scene = presenterPrefix + "week_default";
+                            scene = "week_default";
                         else if (level < totalRectCount)
-                            scene = presenterPrefix + "week_default2";
+                            scene = "week_default2";
                         else
-                            scene = presenterPrefix + "week_default3";
+                            scene = "week_default3";
                         weekAudio1 = getAudioForScene(scene, "DEMO");
                         List<String> audioArr = getAudioForScene(scene, "DEMO2");
                         weekAudio2 = Collections.singletonList(
@@ -752,7 +729,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 presenter.moveHandfromIndex(0, 4, 0.4);
                 presenter.speak(
                         (List<Object>) (Object) getAudioForScene(
-                                presenterPrefix + "grid", "DEMO"), this);
+                                "grid", "DEMO"), this);
                 waitForSecs(0.3f);
                 OBControl box = objectDict.get("box");
                 float startScale = box.scale();
@@ -770,20 +747,18 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 if (rectBarColors.size() < 1) {
                     presenter.speak(
                             (List<Object>) (Object) getAudioForScene(
-                                    presenterPrefix + "grid_for_first_time",
-                                    "DEMO2"), this);
+                                    "grid_for_first_time", "DEMO2"), this);
                 } else {
                     presenter.speak(
                             (List<Object>) (Object) getAudioForScene(
-                                    presenterPrefix + "grid",
-                                    "DEMO2"), this);
+                                    "grid", "DEMO2"), this);
                 }
                 waitForSecs(0.3f);
                 if (!isPlayZoneActive) {
                     disablePlayZoneBox();
                     presenter.speak(
                             (List<Object>) (Object) getAudioForScene(
-                                    presenterPrefix + "grid", "DEMO3"), this);
+                                    "grid", "DEMO3"), this);
                 }
                 presenter.moveHandfromIndex(2, 0, 0.3);
                 waitForSecs(0.3f);
@@ -797,14 +772,10 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void sayReturnedFromPlayZoneMenu(String presenterName) {
+    public void sayReturnedFromPlayZoneMenu() {
         try {
             OBUtils.runOnOtherThread(() -> {
-                String presenterPrefix = presenterName == null
-                        || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
-
-                List<String> audio = getAudioForScene(
-                        presenterPrefix + "grid", "PROMPT2");
+                List<String> audio = getAudioForScene("grid", "PROMPT2");
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time)) {
                     playAudio(audio.get(0));

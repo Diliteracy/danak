@@ -7,7 +7,7 @@ import java.util.List;
 public interface IUserMenu extends IMenu {
     /**
      * Set users which will shown in recycler view.
-     * @param users
+     * @param users The users which will shown in recycler view.
      */
     void setUsers(List<UserWithActivenessEntity> users);
 

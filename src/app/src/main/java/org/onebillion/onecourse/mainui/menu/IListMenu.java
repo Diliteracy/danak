@@ -2,21 +2,21 @@ package org.onebillion.onecourse.mainui.menu;
 
 public interface IListMenu extends IMenu {
     /**
-     * Create a button group
-     * @param id
-     * @param name
+     * Create a button group.
+     * @param id The id that will assign to this group.
+     * @param name The name of the group.
      */
     void createGroup(long id, String name);
 
     /**
-     * Create a button in a group
-     * @param groupId
-     * @param buttonCommand
+     * Create a button in a group.
+     * @param groupId The id of the group.
+     * @param buttonCommand The command of the newly created button.
      */
     void createButton(long groupId, Command buttonCommand);
 
     /**
-     * Refreshes the groups, buttons and groupNames positions
+     * Refresh the groups, buttons and groupNames positions.
      */
     void refreshGroups();
 
