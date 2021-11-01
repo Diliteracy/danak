@@ -1,0 +1,44 @@
+[
+  {
+    "id": "Gk6",
+    "target": "OC_Sharing_S1",
+    "config": "oc-sharing",
+    "params": "event1",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_0613",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "670"
+  },
+  {
+    "id": "MrK",
+    "target": "OC_Sharing_S2",
+    "config": "oc-sharing",
+    "params": "event2",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_0614",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "671"
+  },
+  {
+    "id": "qwt",
+    "target": "OC_Sharing_S3",
+    "config": "oc-sharing",
+    "params": "event3",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_0628",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "686"
+  }
+]

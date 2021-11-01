@@ -35,6 +35,10 @@ public class UnitListEntity {
         return level;
     }
 
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
     public long getId() {
         return id;
     }
