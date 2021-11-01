@@ -198,8 +198,10 @@ public class SessionController {
     }
 
     /**
-     * Called whenever a sectionController such as menus or units starts.
-     * @param section The sectionController that just started.
+     * با اجرای هر منو و یا یونیت بلافاصله این متد کال میشود.
+     * در این متد میتوانیم مطمعن باشیم که منو و یا یونیت ما در حال اجرا است.
+     *
+     * @param section منو یا یونیتی که اجرا شده است
      */
     public void onSectionStarted(OBSectionController section) {
         currentSection = section;
@@ -249,10 +251,6 @@ public class SessionController {
         }
     }
 
-    /**
-     * Called whenever a sectionController such as menus or units starts.
-     * @param sectionName Name of the sectionController that just started.
-     */
     public void onSectionStarted(String sectionName) {
         if (sectionName.equals(UserMenu.ClassName)) {
             userMenu = UserMenu.getInstance();
@@ -263,28 +261,9 @@ public class SessionController {
     }
 
     /**
-     * Called whenever a sectionController such as menus or units resumes.
-     * @param section The sectionController that just resumed.
-     */
-    public void onSectionResumed(OBSectionController section) {
-        currentSection = section;
-        if (section instanceof ILowBatteryMenu) {
-            String presenterName = getPresenterNameOfActiveList();
-            lowBatteryMenu.refresh(presenterName, false);
-        }
-    }
-
-    /**
-     * Called whenever a sectionController such as menus or units pauses.
-     * @param section The sectionController that just paused.
-     */
-    public void onSectionPaused(OBSectionController section) {
-
-    }
-
-    /**
-     * Called whenever a sectionController such as menus or units closes.
-     * @param section The sectionController that just closed.
+     * به محض خارج شدن از یک منو یا یونیت این متد کال میشود
+     *
+     * @param section منو یا یونیتی که از آن خارج شده ایم
      */
     public void onSectionExited(OBSectionController section) {
         if (studyMenu != null && studyMenu.equals(section)) {
@@ -309,8 +288,9 @@ public class SessionController {
     }
 
     /**
-     * Called whenever battery status changes.
-     * @return true if current battery percentage is lower than what it should be.
+     * با تغییر وضعیت باتری این متد کال میشود
+     *
+     * @return true به معنی این است که باتری از حد مجاز کمتر است
      */
     public boolean onBatteryStatusReceived() {
         // don't do anything if we are not initialized
@@ -334,34 +314,25 @@ public class SessionController {
             new LowBatteryMenu().open();
             return true;
         }
-        String presenterName = getPresenterNameOfActiveList();
-        lowBatteryMenu.refresh(presenterName, false);
+        lowBatteryMenu.refresh();
         return true;
     }
 
     /**
-     * Called whenever on back button clicked.
+     * وقتی بر روی دکمه back زده میشود این متد کال میشود
      *
-     * @param previousSection The sectionController which app just left.
-     * @param currentSection The current sectionController.
+     * @param previousSection منو یا یونیتی که با استفاده از دکمه بازگشت از آن خارج شدیم
+     * @param currentSection  منو یا یونیتی فعلی
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
         if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
         } else if (currentSection instanceof IGridMenu) {
-            gridMenu.makeMenuClickable();
-        } else if (currentSection instanceof ISplashScreenMenu) {
-            String presenterName = getPresenterNameOfActiveList();
-            splashScreenMenu.sayTouchTheBigButton(presenterName);
+            gridMenu.backToGridMenu();
         }
     }
 
-    /**
-     * Called whenever on back button clicked.
-     *
-     * @param previousSectionName The name of the sectionController which app just left.
-     */
     public void onBackButtonClicked(String previousSectionName) {
         if (previousSectionName.equals(UserMenu.ClassName)) {
             userMenu.close(this::onUserMenuClosed);
@@ -374,8 +345,6 @@ public class SessionController {
      * زمانی که SplashScreenMenu باز میشود این متد کال میشود
      */
     private void onSplashScreenMenuOpened() {
-        String presenterName = getPresenterNameOfActiveList();
-        splashScreenMenu.sayTouchTheBigButton(presenterName);
     }
 
     private void onSplashScreenClick() {
@@ -398,8 +367,7 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-        String presenterName = getPresenterNameOfActiveList();
-        lowBatteryMenu.refresh(presenterName, true);
+
     }
 
     /**
@@ -417,8 +385,7 @@ public class SessionController {
      * زمانی که DisallowHourMenu باز میشود این متد کال میشود
      */
     private void onDisallowHourMenuOpened() {
-        String presenterName = getPresenterNameOfActiveList();
-        disallowHourMenu.sayItsGettingLate(presenterName);
+
     }
 
     /**
@@ -527,8 +494,7 @@ public class SessionController {
         for (int i = 0; i < currentReachedLevel; i++) {
             rectBarColors.add(rectColors.get(random.nextInt(rectColors.size())));
         }
-        String presenterName = getPresenterNameOfActiveList();
-        gridMenu.sayWorkDayCompleted(presenterName, newLevelReached, true,
+        gridMenu.movedToGridMenuForFirstTimeWithoutRemus(newLevelReached, true,
                 rectCount, rectBarColors);
     }
 
@@ -579,8 +545,7 @@ public class SessionController {
      * وقتی از بخش بازی ها با استفاده از دکمه ی بازگشت به گرید منو برمیگردیم، این متد کال میشود
      */
     private void onBackToGridMenuFromPlayZoneMenu() {
-        String presenterName = getPresenterNameOfActiveList();
-        gridMenu.sayReturnedFromPlayZoneMenu(presenterName);
+        gridMenu.returnedFromPlayZoneMenu();
     }
 
     /**
@@ -622,8 +587,7 @@ public class SessionController {
         }
         playZoneMenu.loadMediaThumbnails(mediaThumbnails, rectColors);
 
-        String presenterName = getPresenterNameOfActiveList();
-        playZoneMenu.intro(presenterName);
+        playZoneMenu.intro();
     }
 
     /**
@@ -1004,7 +968,7 @@ public class SessionController {
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
                 gridMenu.animateStarToSmallIcon(currentUnits.indexOf(currentUnit), starColor);
-                gridMenu.makeMenuClickable();
+                gridMenu.backToGridMenu();
             }
         } else {
             if (studyMenu != null) {
@@ -1123,25 +1087,24 @@ public class SessionController {
 
         int completedUnitsCount = doOnIoThread(() -> database.userActivityDAO()
                 .getLastUserActivityStepInList(currentUserId, activeListId)).intValue();
-        String presenterName = getPresenterNameOfActiveList();
         if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
-            studyMenu.sayGreetingAndDay(presenterName, unitIcon);
+            studyMenu.sayGreetingAndDay(unitIcon);
         } else if (completedUnitsCount >= sessionUnitCount * 4 && currentStudyUnitIndex > 1) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayTouchTheBigButton(presenterName);
+            studyMenu.sayTouchTheBigButton();
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 1) {
-            studyMenu.sayIntroduction(presenterName, unitIcon);
+            studyMenu.sayIntroDialog(unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 2) {
-            studyMenu.sayNowTouchThisBigButton(presenterName, unitIcon);
+            studyMenu.sayNowTouchThisBigButton(unitIcon);
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 3) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayLetsSeeWhatsNext(presenterName);
+            studyMenu.sayLetsSeeWhatsNext();
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex == 4) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayYouKnowWhatToDo(presenterName);
+            studyMenu.sayYouKnowWhatToDo();
         } else if (completedUnitsCount < sessionUnitCount * 4 && currentStudyUnitIndex > 4) {
             studyMenu.animateBigIcon(unitIcon, true);
-            studyMenu.sayTouchTheBigButton(presenterName);
+            studyMenu.sayTouchTheBigButton();
         }
     }
 
@@ -1299,20 +1262,5 @@ public class SessionController {
         MainViewController().cleanUpAll();
         if (userMenu != null)
             userMenu.close(this::onUserMenuClosed);
-    }
-
-    //////////////////// DATA /////////////////////////////////
-
-    /**
-     * Provide Presenter name of active list of current user.
-     * @return The Presenter name. This can be null.
-     */
-    private String getPresenterNameOfActiveList() {
-        long currentUser = preferencesManager.getUnitExtraDataManager()
-                .getCurrentUser();
-        long activeList = preferencesManager.getUnitExtraDataManager()
-                .getActiveStudyList(currentUser);
-        return doOnIoThread(() ->
-                database.listDAO().getListPresenterNameById(activeList), true);
     }
 }

@@ -23,8 +23,10 @@
     <video id="temsah" frame="temsah" file="temsah.mp4" subtitles="temsah.srt" title="ت"/>
     <video id="joghd" frame="joghd" file="joghd.mp4" subtitles="joghd.srt" title="ج"/>
     <video id="darkob" frame="darkob" file="darkob.mp4" subtitles="darkob.srt" title="د"/>
+    <video id="robah" frame="robah" file="robah.mp4" subtitles="robah.srt" title="ر"/>
     <video id="shotor" frame="shotor" file="shotor.mp4" subtitles="shotor.srt" title="ش"/>
     <video id="sadaf" frame="sadaf" file="sadaf.mp4" subtitles="sadaf.srt" title="ص"/>
+    <video id="tavos" frame="tavos" file="tavos.mp4" subtitles="tavos.srt" title="ط"/>
     <video id="F" frame="F" file="F.mp4" subtitles="F.srt" title="ف"/>
     <video id="gorbeh" frame="gorbeh" file="gorbeh.mp4" subtitles="gorbeh.srt" title="گ"/>
     <video id="lak_plan_11_1" frame="lak_plan_11_1" file="lak_plan_11_1.mp4" subtitles="lak_plan_11_1.srt" title="ل"/>

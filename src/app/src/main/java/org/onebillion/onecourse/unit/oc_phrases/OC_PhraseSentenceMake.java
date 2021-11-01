@@ -138,10 +138,10 @@ public class OC_PhraseSentenceMake extends OC_PhraseSentence
         OBLabel l = words.get(wordIdx).label;
         PointF pt = words.get(wordIdx).homePosition;
         RectF hf = new RectF(l.bounds());
-        float left = pt.x - hf.width() / 2;
+        float right = pt.x + hf.width() / 2;
         float bottom = pt.y + hf.height() / 2;
         lockScreen();
-        ul.setLeft(left);
+        ul.setRight(right);
         ul.setBottom(bottom);
         ul.show();
         unlockScreen();
