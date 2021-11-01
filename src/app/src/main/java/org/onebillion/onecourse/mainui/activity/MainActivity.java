@@ -151,23 +151,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         OBSystemsManager.init(this);
         //
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-            @Override
-            public void uncaughtException(Thread paramThread, Throwable paramThrowable) {
-                MainActivity.log("Details of unhandled exception:");
-
-                paramThrowable.printStackTrace();
-
-//                if (KCIS_ConfigManager.getInstance().shouldAppRestartAfterCrash()) {
-//                    MainActivity.log("Caught unhandled exception. Restarting App");
-//                    // TODO: restart?
-//                } else {
-//                    Toast.makeText(MainActivity.mainActivity, "Application has crashed due to uncaught exception", Toast.LENGTH_LONG).show();
-//                }
-                OBSystemsManager.sharedManager.shutdownProcedures();
-                System.exit(0);
-            }
-        });
 
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
@@ -252,7 +235,7 @@ public class MainActivity extends AppCompatActivity {
                         File assetPath = getFilesDir();
                         assetPath = new File(assetPath, "assets");
                         UnitManager manager = new UnitManager(database, assetPath);
-                        manager.loadOrUpdateUnits();
+                        manager.updateListsAndUnits();
                     }
                     OBUtils.runOnMainThread(() -> {
                         Configuration config = getBaseContext().getResources().getConfiguration();
@@ -394,12 +377,18 @@ public class MainActivity extends AppCompatActivity {
         super.onStop();
     }
 
+    @Override
+    public void onBackPressed() {
+        moveTaskToBack(true);
+    }
+
     public void onBatteryStatusReceived() {
         if (mainViewController != null)
             mainViewController.onBatteryStatusReceived();
     }
 
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_ALL) {
             if (isAllPermissionGranted()) {
                 // TODO

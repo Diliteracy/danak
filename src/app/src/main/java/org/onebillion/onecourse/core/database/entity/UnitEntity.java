@@ -4,6 +4,8 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.google.gson.annotations.SerializedName;
+
 @Entity
 public class UnitEntity {
     @PrimaryKey
@@ -13,6 +15,7 @@ public class UnitEntity {
     public String config;
     public String params;
     public String icon;
+    @SerializedName("targetDuration")
     public String duration;
     public String passThreshold;
     public String catAudio;

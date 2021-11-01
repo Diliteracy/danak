@@ -1,6 +1,0 @@
-<content token="1533111586000">
-    <level id="1">
-        <unit id="f84.OC_AddSubtract_S1" target="OC_AddSubtract_S1" config="oc-addsubtract" params="event1" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1046" ub_index="1140" awardStar="-1" />
-        <unit id="Miz.OC_AddSubtract_S1" target="OC_AddSubtract_S1" config="oc-addsubtract" params="event2" targetDuration="900" passThreshold="0.5" catAudio="" lang="fa" icon="icon_1076" ub_index="1172" awardStar="-1" />
-    </level>
-</content>

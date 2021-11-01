@@ -1,0 +1,30 @@
+[
+  {
+    "id": "f84",
+    "target": "OC_AddSubtract_S1",
+    "config": "oc-addsubtract",
+    "params": "event1",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_1046",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "1140"
+  },
+  {
+    "id": "Miz",
+    "target": "OC_AddSubtract_S1",
+    "config": "oc-addsubtract",
+    "params": "event2",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_1076",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "1172"
+  }
+]
