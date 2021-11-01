@@ -323,7 +323,7 @@ public class OBMisc
         List<String> audio = sectionController.getAudioForScene(finaleScene, "DEMO");
         if(audio != null)
         {
-            sectionController.audioScenes.put("finale", sectionController.audioScenes.get(finaleScene));
+            sectionController.audioScenes.put("finale", sectionController.getAudioScene(finaleScene));
         }
 
     }

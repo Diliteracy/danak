@@ -56,7 +56,7 @@ public class OC_Sm3 extends OC_Sm2
     public List otherEvents()
     {
         List<String> sc = new ArrayList<>();
-        sc.addAll((Collection<? extends String>) audioScenes.get("__events"));
+        sc.addAll((Collection<? extends String>) getAudioScene("__events"));
         sc.removeAll(Arrays.asList("sfx","finale","a"));
         return sc;
     }

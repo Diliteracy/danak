@@ -312,7 +312,7 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
         try
         {
             waitForSecs(0.3f);
-            Map<String, List> eventd = (Map<String, List>) audioScenes.get(String.format("finale%s",standalone?1:2));
+            Map<String, List> eventd = (Map<String, List>) getAudioScene(String.format("finale%s",standalone?1:2));
             playAudioQueued(eventd.get(String.format("DEMO%s",isPlus?"":"2")),true);
 
             SessionController.getInstance().unitCompleted(this);

@@ -523,14 +523,14 @@ public class OC_Pws extends OC_SectionController
         {
             OBControl con = targetLabels.get(i);
             String matchEvent = String.format("match_%s",i+1);
-            if(audioScenes.get(matchEvent) != null)
+            if(getAudioScene(matchEvent) != null)
                 matchEvents.add(matchEvent);
             else
                 matchEvents.add("match_default");
             if(withFind)
             {
                 String findEvent = String.format("find_%s",i+1);
-                if(audioScenes.get(findEvent) != null)
+                if(getAudioScene(findEvent) != null)
                     findEvents.add(findEvent);
                 else
                     findEvents.add("find_default");

@@ -222,7 +222,7 @@ public class OC_Mgp extends OC_SectionController
 
             box.closeLid("lid_open");
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.insertAudioInterval(((Map<String,List<String>>)audioScenes.get("finale")).get(targetPhoneme.text.length() == 1 ? "DEMO" : "ALT.DEMO"),300), true);
+            playAudioQueued(OBUtils.insertAudioInterval(((Map<String,List<String>>)getAudioScene("finale")).get(targetPhoneme.text.length() == 1 ? "DEMO" : "ALT.DEMO"),300), true);
             waitForSecs(0.3f);
             playTargetLetter();
             waitForSecs(0.3f);
@@ -694,7 +694,7 @@ public class OC_Mgp extends OC_SectionController
     public List<String> getCurrentAudio(String audio)
     {
         String scene = (String)(eventsData.get(currentEvent)).get("scene");
-        if(audioScenes.get(scene) == null)
+        if(getAudioScene(scene) == null)
         {
             scene = String.format("%sdefault", phaseDict.get(currentPhase));
         }

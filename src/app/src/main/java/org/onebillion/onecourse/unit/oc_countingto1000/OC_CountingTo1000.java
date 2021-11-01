@@ -539,7 +539,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         String number = String.format("n_%s", questionsForThirdPhase.get(questionIndexForThirdPhase));
         playAudio(number);
         List replayAudio = new ArrayList();
-        replayAudio.addAll(((Map<String, List>) audioScenes.get(currentEvent())).get("REPEAT"));
+        replayAudio.addAll(((Map<String, List>) getAudioScene(currentEvent())).get("REPEAT"));
         replayAudio.add(number);
         setReplayAudio(OBUtils.insertAudioInterval(replayAudio, 300));
     }

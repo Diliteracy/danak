@@ -56,7 +56,7 @@ public class OC_Twrd3 extends OC_Twrd_Text
                 {
                     data.put("event","last");
                 }
-                else if(audioScenes.get(eventName) != null)
+                else if(getAudioScene(eventName) != null)
                 {
                     data.put("event",eventName);
                 }

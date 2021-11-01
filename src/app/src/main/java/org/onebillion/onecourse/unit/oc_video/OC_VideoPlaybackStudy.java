@@ -94,7 +94,7 @@ public class OC_VideoPlaybackStudy extends OC_SectionController
         String presenterIntro = parameters.get("presenterIntro");
         boolean usesPresenter = presenterIntro != null;
         //
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(presenterIntro);
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(presenterIntro);
         if(eventd == null)
         {
             usesPresenter = false;

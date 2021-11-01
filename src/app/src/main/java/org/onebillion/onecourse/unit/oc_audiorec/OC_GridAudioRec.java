@@ -230,7 +230,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
                 label.hide();
                 eventLabels.add(label);
                 String eventName = String.format("%s",index);
-                if(audioScenes.get(eventName) == null)
+                if(getAudioScene(eventName) == null)
                     eventName = "default";
                 eventsList.add(eventName);
                 if(scale > label.scale())

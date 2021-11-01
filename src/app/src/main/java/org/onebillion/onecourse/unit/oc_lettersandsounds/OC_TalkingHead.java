@@ -176,17 +176,17 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         List audio, replayAudio;
         if (phase2)
         {
-            audio = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("PROMPT2");
-            replayAudio = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REPEAT2");
+            audio = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("PROMPT2");
+            replayAudio = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REPEAT2");
             if (replayAudio == null)
             {
-                replayAudio = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REPEAT");
+                replayAudio = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REPEAT");
             }
         }
         else
         {
-            audio = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("PROMPT");
-            replayAudio = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REPEAT");
+            audio = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("PROMPT");
+            replayAudio = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REPEAT");
         }
         setReplayAudio(replayAudio);
         playAudioQueued(audio, false);
@@ -385,9 +385,9 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         {
             List<Object> reminder;
             if (phase2)
-                reminder = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REMINDER2");
+                reminder = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REMINDER2");
             else
-                reminder = (List<Object>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REMINDER");
+                reminder = (List<Object>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REMINDER");
             //
             if (reminder != null)
             {

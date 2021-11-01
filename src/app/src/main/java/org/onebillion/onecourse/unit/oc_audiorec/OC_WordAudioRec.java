@@ -393,7 +393,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
     public String eventForSceneNum(int sceneNum)
     {
         String currentScene = String.format("%s",sceneNum);
-        if(audioScenes.get(currentScene) != null)
+        if(getAudioScene(currentScene) != null)
         {
             return currentScene;
         }
