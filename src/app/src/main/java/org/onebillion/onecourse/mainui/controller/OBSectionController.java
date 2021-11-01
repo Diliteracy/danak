@@ -362,15 +362,15 @@ public class OBSectionController extends OBViewController {
         //
         saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+        //
+        theMoveSpeed = bounds().width();
+        inited = true;
+        processParams();
 
         String presenterName = parameters.get("presenter");
         presenterPrefix = presenterName == null
                 || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
 
-        //
-        theMoveSpeed = bounds().width();
-        inited = true;
-        processParams();
         eventsDict = loadXML(getConfigPath(sectionName() + ".xml"));
         loadAudioXML(getConfigPath(sectionAudioName() + "audio.xml"));
     }
