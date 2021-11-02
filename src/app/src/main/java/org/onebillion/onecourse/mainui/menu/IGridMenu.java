@@ -137,6 +137,13 @@ public interface IGridMenu extends IMenu {
     void animateStarToSmallIcon(int smallIconIndex, int color);
 
     /**
+     * Colorize stars of given icons.
+     * @param iconIndexes List of completed units' index.
+     * @param starColors List of colors that will use to colorize the stars.
+     */
+    void setIconsStarColor(List<Integer> iconIndexes, List<Integer> starColors);
+
+    /**
      * Register a callback to be invoked when an icon is clicked.
      * @param action The callback that will run
      */

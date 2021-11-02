@@ -512,6 +512,14 @@ public class SessionController {
         gridMenu.resetGrid(unitIcons);
         gridMenu.showGrid();
 
+        long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
+
+        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedUnitIndexesList(currentUserId,activeList);
+
+        if (completedUnitIndexes != null)
+            gridMenu.setIconsStarColor(completedUnitIndexes,starColors);
+
         gridMenu.showPlayZoneBox();
     }
 
@@ -701,7 +709,7 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         Map<Long, ListStatusEntity> studyLists = unitManager.getStudyListsWithProgress(currentUserId);
         int maxOrder = doOnIoThread(() -> database.listDAO().getMaxListOrder());
-        for (int i = maxOrder ; i > 0 ; i--) {
+        for (int i = maxOrder; i > 0; i--) {
             int order = i;
             long listId = doOnIoThread(() -> database.listDAO().getStudyListIdByOrder(order));
             if (listId == 0)
@@ -984,7 +992,10 @@ public class SessionController {
                 .isWorkDayCompleted(currentUserId, activeList);
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
-                gridMenu.animateStarToSmallIcon(currentUnits.indexOf(currentUnit), starColor);
+                int unitIndex = currentUnits.indexOf(currentUnit);
+                preferencesManager.getUnitExtraDataManager().addCompletedUnitIndexesToList(unitIndex,currentUserId,activeList);
+                
+                gridMenu.animateStarToSmallIcon(unitIndex, starColor);
                 gridMenu.makeMenuClickable();
             }
         } else {
@@ -1144,6 +1155,8 @@ public class SessionController {
                 new ListMenu().open(0, null);
                 return;
             }
+
+            preferencesManager.getUnitExtraDataManager().clearList(currentUserId,activeListId);
 
             currentUnits = doOnIoThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
