@@ -1,0 +1,30 @@
+[
+    {
+        "id": "rje",
+        "target": "OC_SectionIT",
+        "config": "oc-introduction",
+        "params": "eventit",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0002",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "4"
+    },
+    {
+        "id": "brA",
+        "target": "OC_SectionIT",
+        "config": "oc-introduction",
+        "params": "eventit/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0002",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "4"
+    }
+]

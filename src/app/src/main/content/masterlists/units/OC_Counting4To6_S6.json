@@ -1,0 +1,16 @@
+[
+    {
+        "id": "6dC",
+        "target": "OC_Counting4To6_S6",
+        "config": "oc-counting4to6",
+        "params": "event6",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0195",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "212"
+    }
+]

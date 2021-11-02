@@ -1,0 +1,30 @@
+[
+    {
+        "id": "yNm",
+        "target": "OC_Patterns_S2",
+        "config": "oc-patterns",
+        "params": "event2",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0104",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "113"
+    },
+    {
+        "id": "FqP",
+        "target": "OC_Patterns_S2",
+        "config": "oc-patterns",
+        "params": "event2/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0104",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "113"
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "ldW",
+        "target": "OC_Counting7To10_S2",
+        "config": "oc-counting7to10",
+        "params": "event2",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0225",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "244"
+    }
+]

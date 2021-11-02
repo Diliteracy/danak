@@ -1,0 +1,16 @@
+[
+    {
+        "id": "zGM",
+        "target": "OC_Numbers1To10_S5",
+        "config": "oc-numbers1to10",
+        "params": "event5",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0330",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "358"
+    }
+]
