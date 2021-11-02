@@ -1,10 +1,11 @@
-package scripts.list
+package scripts.unit
 
 import io.FileRW
 import io.OpenFileDialog
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import scripts.Executable
+import scripts.unit.model.ListModel
 import utils.ConsoleColors
 import utils.colorPrint
 import java.io.File

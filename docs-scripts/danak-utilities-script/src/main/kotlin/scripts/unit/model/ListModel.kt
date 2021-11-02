@@ -1,4 +1,4 @@
-package scripts.list
+package scripts.unit.model
 
 import kotlinx.serialization.Serializable
 
