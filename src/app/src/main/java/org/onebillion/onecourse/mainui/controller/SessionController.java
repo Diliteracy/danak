@@ -1139,6 +1139,8 @@ public class SessionController {
                 return;
             }
 
+            preferencesManager.getUnitExtraDataManager().clearList(currentUserId,activeListId);
+
             currentUnits = doOnIoThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
             preferencesManager.getUnitExtraDataManager()
