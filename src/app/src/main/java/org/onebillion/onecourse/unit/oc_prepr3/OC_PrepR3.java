@@ -505,7 +505,7 @@ public class OC_PrepR3 extends OC_Reading
                     setStatus(STATUS_AWAITING_ARROW_CLICK);
                     objectDict.get("arrow").show();
                     setReplayAudio((List)getAudioForScene("arrow","PROMPT"));
-                    reprompt(statusTime(),(List)((Map)audioScenes.get("arrow")).get("PROMPT"),50);
+                    reprompt(statusTime(),(List)((Map)getAudioScene("arrow")).get("PROMPT"),50);
                 }
             }
         });
@@ -589,7 +589,7 @@ public class OC_PrepR3 extends OC_Reading
 
     public void preQuestion() throws Exception
     {
-        playAudioQueued((List)((Map)audioScenes.get("prequestion")).get("DEMO"),true);
+        playAudioQueued((List)((Map)getAudioScene("prequestion")).get("DEMO"),true);
     }
 
     public void playAudioForQuestion(int qno) throws Exception

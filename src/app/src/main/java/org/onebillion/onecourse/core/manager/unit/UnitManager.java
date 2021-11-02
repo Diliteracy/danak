@@ -12,18 +12,9 @@ import org.onebillion.onecourse.core.database.entity.ListTypeEntity;
 import org.onebillion.onecourse.core.database.entity.OccurrenceEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
 import org.onebillion.onecourse.core.database.entity.UnitListEntity;
-import org.onebillion.onecourse.core.database.entity.UnitWithUnitListEntity;
-import org.onebillion.onecourse.core.database.entity.UnitsWithLevelEntity;
-import org.onebillion.onecourse.core.database.mapper.UnitMapper;
-import org.onebillion.onecourse.core.thread.RxThreadUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.xmlpull.v1.XmlPullParserException;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -31,10 +22,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-
-import io.reactivex.rxjava3.core.Completable;
-import io.reactivex.rxjava3.schedulers.Schedulers;
 
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.getSingleOnIoThread;
@@ -131,7 +118,8 @@ public class UnitManager {
                 String.valueOf(jsonListEntity.getToken()),
                 type,
                 jsonListEntity.getName(),
-                jsonListEntity.getOrder());
+                jsonListEntity.getOrder(),
+                jsonListEntity.getPresenterName());
 
         long listId = doOnIoThread(() -> database.listDAO().insert(listEntity));
 
@@ -154,7 +142,8 @@ public class UnitManager {
                 String.valueOf(jsonListEntity.getToken()),
                 type,
                 jsonListEntity.getName(),
-                jsonListEntity.getOrder());
+                jsonListEntity.getOrder(),
+                jsonListEntity.getPresenterName());
         listEntity.setId(listId);
         doOnIoThread(() -> database.listDAO().update(listEntity));
 

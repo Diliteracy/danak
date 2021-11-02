@@ -35,8 +35,8 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
         int number1 = Integer.parseInt((String) currentQuestion.additionalInformation.get("number1"));
         int number2 = Integer.parseInt((String) currentQuestion.additionalInformation.get("number2"));
         //
-        String introAudio = ((List<String>) ((Map<String, Object>) audioScenes.get(eventUUID)).get("DEMO")).get(0);
-        Map sceneAudio = (Map<String, Object>) audioScenes.get(String.format("%s%s", eventUUID, currNo + 1));
+        String introAudio = ((List<String>) ((Map<String, Object>) getAudioScene(eventUUID)).get("DEMO")).get(0);
+        Map sceneAudio = (Map<String, Object>) getAudioScene(String.format("%s%s", eventUUID, currNo + 1));
         //
         String promptPart1 = ((List<String>) sceneAudio.get("PROMPT")).get(number1 + audioOffsetNumber1);
         String promptPart2 = ((List<String>) sceneAudio.get("PROMPT2")).get(number2 + audioOffsetNumber2);

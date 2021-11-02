@@ -18,6 +18,24 @@
 			<phrase>pz_choosewhatyoudliketodo</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sam_playzone_1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_pz_thisistheplayarea</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_pz_thearrowwilltakeyoubacktothestudyarea</phrase>
+			<phrase>sam_pz_choosewhatyoudliketodo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_playzone_default">
+		<phrasegroup id="DEMO">
+			<phrase>sam_pz_thisistheplayarea</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_pz_thearrowwilltakeyoubacktothestudyarea</phrase>
+			<phrase>sam_pz_choosewhatyoudliketodo</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sfx">
 		<phrasegroup id="lid_open">
 			<phrase>cf_door_creak_short</phrase>

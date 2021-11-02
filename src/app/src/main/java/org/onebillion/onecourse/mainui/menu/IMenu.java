@@ -2,15 +2,15 @@ package org.onebillion.onecourse.mainui.menu;
 
 public interface IMenu {
     /**
-     * برای باز کردن یک منو از این متد استفاده میشود
-     * هر منو ممکن است به روش خاصی باز شود
+     * Open a menu.
+     * @param buttonFlags ButtonFlags which will use with this menu.
+     * @param parameters Parameters for opening this menu.
      */
-    void open();
+    void open(int buttonFlags, String parameters);
 
     /**
-     * برای بستن یک منو از این متد استفاده میشود
-     * هر منو ممکن است به روش خاصی بسته شود
-     * @param success کال بکی که بعد از بسته شدن منو اجرا میشود
+     * Close a menu.
+     * @param success A callback that will run when the menu closed successfully.
      */
     void close(Runnable success);
 }

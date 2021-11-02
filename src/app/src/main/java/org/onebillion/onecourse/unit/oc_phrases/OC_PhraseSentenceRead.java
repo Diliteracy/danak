@@ -216,7 +216,7 @@ public class OC_PhraseSentenceRead extends OC_PhraseSentence
         PointF startpt = pointForDestPoint(destpoint,30);
         loadPointerStartPoint(startpt,destpoint);
         movePointerToPoint(destpoint,-1,true);
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(scene);
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(scene);
         List aud = eventd.get("DEMO");
         playAudioQueued(Arrays.asList(aud.get(0)),true);
         waitForSecs(0.4f);

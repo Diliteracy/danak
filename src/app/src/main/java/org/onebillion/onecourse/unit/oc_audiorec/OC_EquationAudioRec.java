@@ -222,7 +222,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
         for(int i=0; i<eventsData.size(); i++)
         {
             String eventName = String.format("%s",i+1);
-            if(audioScenes.get(eventName) == null)
+            if(getAudioScene(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
         }

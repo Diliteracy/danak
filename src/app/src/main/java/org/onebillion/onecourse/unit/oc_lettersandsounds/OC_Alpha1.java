@@ -253,7 +253,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
     public void showLetters()throws Exception
     {
         float dur;
-        Map<String,Object> sfx = (Map<String,Object>) audioScenes.get("sfx");
+        Map<String,Object> sfx = (Map<String,Object>) getAudioScene("sfx");
         List<String> fn = (List<String>) sfx.get("fullalphin");
         OBAudioManager.audioManager.prepareForChannel(fn.get(0),OBAudioManager.AM_MAIN_CHANNEL);
         dur = (float) OBAudioManager.audioManager.durationForChannel(OBAudioManager.AM_MAIN_CHANNEL);

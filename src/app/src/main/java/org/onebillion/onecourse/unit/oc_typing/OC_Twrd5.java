@@ -46,7 +46,7 @@ public class OC_Twrd5 extends OC_Twrd_Text
             data.put("hidden", true);
             data.put("replayWrong", true);
             data.put("feedback", FEEDBACK_SFX);
-            if (audioScenes.get(eventName) != null) {
+            if (getAudioScene(eventName) != null) {
                 data.put("event", eventName);
 
             } else {

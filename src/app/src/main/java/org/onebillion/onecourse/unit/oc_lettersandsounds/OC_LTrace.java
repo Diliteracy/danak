@@ -385,7 +385,7 @@ public class OC_LTrace extends OC_Wordcontroller
         List reminderAudio = currentAudio("PROMPT.REMINDER");
         if(reminderAudio != null)
         {
-            Map<String,Object> asc = (Map<String, Object>) audioScenes.get(currentEvent());
+            Map<String,Object> asc = (Map<String, Object>) getAudioScene(currentEvent());
             asc.remove("PROMPT.REMINDER");
             long sttime = statusTime;
             promptAudioLock.lockWhenCondition(PROCESS_DONE);

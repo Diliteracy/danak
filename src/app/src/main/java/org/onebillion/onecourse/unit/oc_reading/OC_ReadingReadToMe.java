@@ -86,7 +86,7 @@ public class OC_ReadingReadToMe extends OC_Reading
         presenter.walk((PointF) presenter.control.propertyValue("restpos"));
         presenter.faceFront();
         waitForSecs(0.2f);
-        Map<String,List> eventd = (Map<String, List>) audioScenes.get("a");
+        Map<String,List> eventd = (Map<String, List>) getAudioScene("a");
 
         List<Object> aud = eventd.get("DEMO");
         presenter.speak(aud,this);
@@ -108,7 +108,7 @@ public class OC_ReadingReadToMe extends OC_Reading
         PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, MainViewController().bottomRightButton .frame());
         loadPointerStartPoint(OB_Maths.locationForRect(0.5f, 1.1f, bounds()),destPoint);
         movePointerToPoint(destPoint,-1,true);
-        List aud = (List) ((Map<String,Object>)audioScenes.get("c")).get("DEMO");
+        List aud = (List) ((Map<String,Object>)getAudioScene("c")).get("DEMO");
         playAudioQueued(aud ,true);
         waitForSecs(0.5f);
         thePointer.hide();

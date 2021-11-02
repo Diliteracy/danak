@@ -164,7 +164,7 @@ public class OC_IdenticalOnset extends OC_Onset
             setScenefinale();
             unlockScreen();
             waitForSecs(0.3f);
-            Map fnl = (Map) audioScenes.get("finale");
+            Map fnl = (Map) getAudioScene("finale");
             playAudioQueued((List)fnl.get("DEMO"),true);
             waitForSecs(0.1f);
             for (int i = 0;i < 3;i++)
