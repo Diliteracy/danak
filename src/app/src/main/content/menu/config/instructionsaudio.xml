@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20170731.115757428">
+    <!--    sara (default)    -->
+
     <event id="button">
         <phrasegroup id="DEMO">
             <phrase>sz_whenyouarereadytouchthisbutton</phrase>
         </phrasegroup>
         <phrasegroup id="REMIND">
             <phrase>sz_touchthebutton</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_DEMO">
-            <phrase>sam_sz_whenyouarereadytouchthisbutton</phrase>
-        </phrasegroup>
-        <phrasegroup id="SAM_REMIND">
-            <phrase>sam_sz_touchthebutton</phrase>
         </phrasegroup>
     </event>
     <event id="greeting">
@@ -210,6 +206,91 @@
             <phrase>sz_ihopeyouvelearnedlots</phrase>
         </phrasegroup>
     </event>
+    <event id="sfx">
+        <phrasegroup id="allstar">
+            <phrase>ping_4</phrase>
+        </phrasegroup>
+        <phrasegroup id="arrowon">
+            <phrase>ping_5</phrase>
+        </phrasegroup>
+        <phrasegroup id="bigbutton">
+            <phrase>ripple_click_1</phrase>
+        </phrasegroup>
+        <phrasegroup id="chime">
+            <phrase>magic_harp_3</phrase>
+        </phrasegroup>
+        <phrasegroup id="dayoff">
+            <phrase>spatter_pop_5</phrase>
+        </phrasegroup>
+        <phrasegroup id="dayon">
+            <phrase>pop_water_droplet_1</phrase>
+        </phrasegroup>
+        <phrasegroup id="finale">
+            <phrase>trumpet_announcement</phrase>
+        </phrasegroup>
+        <phrasegroup id="musical_sting">
+            <phrase>kalimba_short </phrase>
+        </phrasegroup>
+        <phrasegroup id="onestar">
+            <phrase>chime_4</phrase>
+        </phrasegroup>
+        <phrasegroup id="onestar2">
+            <phrase>bright_bell_chime2</phrase>
+        </phrasegroup>
+        <phrasegroup id="prog_sq_on">
+            <phrase>click_hard_single</phrase>
+        </phrasegroup>
+        <phrasegroup id="pzicon">
+            <phrase>click_chink</phrase>
+        </phrasegroup>
+        <phrasegroup id="rowin">
+            <phrase>paper_flip_longer</phrase>
+        </phrasegroup>
+        <phrasegroup id="starblank">
+            <phrase>click_plastic_single</phrase>
+        </phrasegroup>
+        <phrasegroup id="starfill">
+            <phrase>ping_4</phrase>
+        </phrasegroup>
+        <phrasegroup id="starflash">
+            <phrase>magic_harp_2</phrase>
+        </phrasegroup>
+        <phrasegroup id="starflip">
+            <phrase>light_click_1</phrase>
+        </phrasegroup>
+        <phrasegroup id="starflow">
+            <phrase>numbers_fly_out</phrase>
+        </phrasegroup>
+        <phrasegroup id="progress_note_1">
+            <phrase>week_note_1</phrase>
+        </phrasegroup>
+        <phrasegroup id="progress_note_2">
+            <phrase>week_note_2</phrase>
+        </phrasegroup>
+        <phrasegroup id="progress_note_3">
+            <phrase>week_note_3</phrase>
+        </phrasegroup>
+        <phrasegroup id="progress_note_4">
+            <phrase>week_note_4</phrase>
+        </phrasegroup>
+        <phrasegroup id="progress">
+            <phrase>week_progress</phrase>
+        </phrasegroup>
+        <phrasegroup id="starsettle">
+            <phrase>light_click_1</phrase>
+        </phrasegroup>
+    </event>
+
+    <!--    sam    -->
+
+    <event id="sam_button">
+        <phrasegroup id="DEMO">
+            <phrase>sam_sz_whenyouarereadytouchthisbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_sz_touchthebutton</phrase>
+        </phrasegroup>
+    </event>
     <event id="sam_greeting">
         <phrasegroup id="DEMO">
             <phrase>sam_sz_hello</phrase>
@@ -406,7 +487,7 @@
             <phrase>sam_sz_ihopeyouvelearnedlots</phrase>
         </phrasegroup>
     </event>
-    <event id="sfx">
+    <event id="sam_sfx">
         <phrasegroup id="allstar">
             <phrase>ping_4</phrase>
         </phrasegroup>
