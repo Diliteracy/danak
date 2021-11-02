@@ -1,0 +1,44 @@
+[
+    {
+        "id": "EJ8",
+        "target": "OC_MoreAddSubtract_S2",
+        "config": "oc-moreaddsubtract",
+        "params": "event2/start=2a",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1060",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1155"
+    },
+    {
+        "id": "Gdr",
+        "target": "OC_MoreAddSubtract_S2",
+        "config": "oc-moreaddsubtract",
+        "params": "event2/start=2k",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1061",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1156"
+    },
+    {
+        "id": "FSy",
+        "target": "OC_MoreAddSubtract_S2",
+        "config": "oc-moreaddsubtract",
+        "params": "event3/start=3a",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1077",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1173"
+    }
+]

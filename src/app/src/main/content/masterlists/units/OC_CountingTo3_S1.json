@@ -1,0 +1,16 @@
+[
+    {
+        "id": "wir",
+        "target": "OC_CountingTo3_S1",
+        "config": "oc-countingto3",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0044",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "48"
+    }
+]

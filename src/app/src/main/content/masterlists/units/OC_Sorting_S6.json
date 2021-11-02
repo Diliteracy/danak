@@ -1,0 +1,30 @@
+[
+    {
+        "id": "cK6",
+        "target": "OC_Sorting_S6",
+        "config": "oc-sorting",
+        "params": "event6",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0072",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "79"
+    },
+    {
+        "id": "uio",
+        "target": "OC_Sorting_S6",
+        "config": "oc-sorting",
+        "params": "event6/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0072",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "79"
+    }
+]

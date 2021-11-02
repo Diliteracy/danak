@@ -1,0 +1,16 @@
+[
+    {
+        "id": "FLC",
+        "target": "OC_Count20_S4",
+        "config": "oc-count20",
+        "params": "event4",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0523",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "570"
+    }
+]

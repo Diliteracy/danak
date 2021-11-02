@@ -1,0 +1,16 @@
+[
+    {
+        "id": "A3Z",
+        "target": "OC_MoreAddSubtract_S1",
+        "config": "oc-moreaddsubtract",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1047",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1141"
+    }
+]
