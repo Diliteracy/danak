@@ -42,4 +42,7 @@ interface ListDAO {
 
     @Query("SELECT persianName FROM ListEntity WHERE type='STUDY' and id = :id")
     String getStudyListPersianNameById(long id);
+
+    @Query("SELECT presenterName FROM ListEntity WHERE id = :id")
+    String getListPresenterNameById(long id);
 }

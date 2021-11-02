@@ -422,7 +422,7 @@ public class OC_MakeSylWord extends OC_SectionController
             List<Object> repeatAudio = getSceneAudio("BOX.REPEAT");
             if(repeatAudio == null)
             {
-                Map<String,List> eventd = (Map<String, List>) audioScenes.get("default");
+                Map<String,List> eventd = (Map<String, List>) getAudioScene("default");
                 repeatAudio = eventd.get("BOX.REPEAT");
             }
             setReplayAudio(repeatAudio);
@@ -447,7 +447,7 @@ public class OC_MakeSylWord extends OC_SectionController
             List<Object> repeatAudio = scene == null ? null : getSceneAudio(String.format("%s.REPEAT",scene));
             if(repeatAudio == null)
             {
-                Map<String,List> eventd = (Map<String, List>) audioScenes.get("default");
+                Map<String,List> eventd = (Map<String, List>) getAudioScene("default");
                 repeatAudio = eventd.get("BUTTON.REPEAT");
             }
 
@@ -654,13 +654,13 @@ public class OC_MakeSylWord extends OC_SectionController
     {
         if(scene == null || audio == null)
             return null;
-        if(audioScenes.get(scene) != null && ((Map<String,Object>)audioScenes.get(scene)).get(audio) != null)
+        if(getAudioScene(scene) != null && ((Map<String,Object>)getAudioScene(scene)).get(audio) != null)
         {
-            List<String> arr = (List<String>)((Map<String,Object>)audioScenes.get(scene)).get(String.format("ALT.%s",audio));
+            List<String> arr = (List<String>)((Map<String,Object>)getAudioScene(scene)).get(String.format("ALT.%s",audio));
             if(currentMode == MODE_WORD && arr != null)
                 return arr;
             else
-                return (List<String>)((Map<String,Object>)audioScenes.get(scene)).get(audio);
+                return (List<String>)((Map<String,Object>)getAudioScene(scene)).get(audio);
         }
         return null;
     }

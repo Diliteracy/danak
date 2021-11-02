@@ -202,7 +202,7 @@ public class OC_Count100_Additions
     }
     public static void playNumberAudio(int num, boolean wait, OBSectionController controller) throws Exception
     {
-        Map<String,Object> map = (Map<String,Object>)controller.audioScenes.get("extra");
+        Map<String,Object> map = (Map<String,Object>)controller.getAudioScene("extra");
         if(map == null)
             return;
 

@@ -1,9 +1,11 @@
 package org.onebillion.onecourse.mainui.menu;
 
 public interface IDisallowHourMenu extends IMenu {
+
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
-     * @return
+     * Make Presenter say proper instructions. This can have some animations too.
      */
+    void sayItsGettingLate();
+
     SecretDialog getSecretDialog();
 }

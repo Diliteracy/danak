@@ -45,7 +45,7 @@ public class OC_SentenceRead extends OC_PhraseSentenceRead
         String dpref = bpref + "fw";
         events.set(events.indexOf("d"),dpref);
         String finaleprefix = "finale" + infix;
-        audioScenes.put("finale",audioScenes.get(finaleprefix));
+        audioScenes.put("finale",getAudioScene(finaleprefix));
     }
 
     public void miscSetUp()

@@ -126,7 +126,7 @@ public class OC_Hw3 extends OC_Hw
                     else
                     {
                         String eventName = String.format("menu_%s",i+1);
-                        if(audioScenes.get(eventName) != null)
+                        if(getAudioScene(eventName) != null)
                         {
                             events.add(eventName);
                         }
@@ -385,7 +385,7 @@ public class OC_Hw3 extends OC_Hw
         String prefix = currentPhase < 3 ? "trace" : "write";
         int currentCount = currentPhase < 3 ? currentPhase + 1 : currentPhase - 2;
         String scene = String.format("%s_%s_%s", prefix, eventIndex, currentCount);
-        if(audioScenes.get(scene) != null)
+        if(getAudioScene(scene) != null)
         {
             return scene;
         }

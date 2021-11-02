@@ -545,8 +545,8 @@ public class OC_EgmaSubTest1 extends OC_SectionController
 
     public void showCountObjects(String infix,int n) throws Exception
     {
-        List spquantities = (List<Object>) ((Map<String,Object>)audioScenes.get("1")).get("POWER");;
-        List spnumbers = (List<Object>) ((Map<String,Object>)audioScenes.get("1")).get("COUNT");;
+        List spquantities = (List<Object>) ((Map<String,Object>)getAudioScene("1")).get("POWER");;
+        List spnumbers = (List<Object>) ((Map<String,Object>)getAudioScene("1")).get("COUNT");;
         List<OBControl>nrects = sortedFilteredControls(String.format("rectnum%s_.",infix));
         boolean mustdo = false;
         int digit = digitof(n, 2);
@@ -612,7 +612,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
 
     public void doTheWrongThing()throws Exception
     {
-        Map<String,List> aud1 = (Map<String, List>) audioScenes.get("1");
+        Map<String,List> aud1 = (Map<String, List>) getAudioScene("1");
         playAudioQueued(aud1.get("INCORRECT"),true);
         lockScreen();
         leftLabs = layOutString(leftLabel.text(),leftLabel,font,sortedFilteredControls("rectnuml.*"));
@@ -713,7 +713,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
             waitForSecs(0.5f);
             setUpFinale();
             waitForSecs(0.5f);
-            playAudioQueued(((Map<String,List<Object>>)(audioScenes.get("finale"))).get("DEMO") ,true);
+            playAudioQueued(((Map<String,List<Object>>)(getAudioScene("finale"))).get("DEMO") ,true);
             waitForSecs(0.5f);
             animateFinale();
             waitForSecs(0.5f);
@@ -768,7 +768,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         }
         waitForSecs(0.5f);
         String cat = CatNameForIdx("SUMMARY",score + 1);
-        OBConditionLock audioLock = playAudioQueued(((Map<String,List<Object>>)(audioScenes.get("finale"))).get(cat) ,false);
+        OBConditionLock audioLock = playAudioQueued(((Map<String,List<Object>>)(getAudioScene("finale"))).get(cat) ,false);
         if(score > 0)
         {
             OBControl swatch = objectDict.get("swatch");

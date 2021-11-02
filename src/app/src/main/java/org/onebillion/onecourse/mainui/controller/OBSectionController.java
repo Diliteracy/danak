@@ -133,6 +133,8 @@ public class OBSectionController extends OBViewController {
     private String saveConfig;
     private String saveLanguage;
 
+    String presenterPrefix = "";
+
     public float topColour[] = {1, 1, 1, 1};
     float bottomColour[] = {1, 1, 1, 1};
     protected List<Integer> busyStatuses = Arrays.asList(STATUS_BUSY, STATUS_DOING_DEMO, STATUS_DRAGGING, STATUS_CHECKING);
@@ -160,6 +162,9 @@ public class OBSectionController extends OBViewController {
         popAnimationZoom = false;
     }
 
+    public Object getAudioScene(String scene) {
+        return audioScenes.get(presenterPrefix + scene);
+    }
 
     public static Map<String, Object> dictForObject(OBXMLNode e) {
         Map<String, Object> objectDict = new HashMap<>();
@@ -361,6 +366,11 @@ public class OBSectionController extends OBViewController {
         theMoveSpeed = bounds().width();
         inited = true;
         processParams();
+
+        String presenterName = parameters.get("presenter");
+        presenterPrefix = presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
         eventsDict = loadXML(getConfigPath(sectionName() + ".xml"));
         loadAudioXML(getConfigPath(sectionAudioName() + "audio.xml"));
     }
@@ -1593,7 +1603,7 @@ public class OBSectionController extends OBViewController {
         if (sectionSfxVolumes == null) {
             Map<String, Float> sfxVolumes = MainActivity.mainActivity.sfxVolumes;
             sectionSfxVolumes = new HashMap<>(KCIS_ConfigManager.getInstance().getInternalSfxVolumes());
-            Map<String, Float> d = (Map<String, Float>) audioScenes.get("__sfxvols");
+            Map<String, Float> d = (Map<String, Float>) getAudioScene("__sfxvols");
             if (d != null)
                 sectionSfxVolumes.putAll(d);
         }
@@ -1646,7 +1656,7 @@ public class OBSectionController extends OBViewController {
             return;
         }
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get("sfx");
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene("sfx");
         if (sc != null) {
             List<Object> evl = (List<Object>) (Object) sc.get(audioName); //yuk!
             if (evl != null && evl.size() > 0) {
@@ -1664,14 +1674,14 @@ public class OBSectionController extends OBViewController {
     }
 
     public List<String> currentAudio(String audioCategory) {
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(currentEvent());
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(currentEvent());
         if (eventd == null)
             return null;
         return eventd.get(audioCategory);
     }
 
     public List<Object> audioForEvent(String event, String audioCategory) {
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(event);
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(event);
         if (eventd == null)
             return null;
         return eventd.get(audioCategory);
@@ -1798,7 +1808,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public void setReplayAudioScene(String scene, String event) {
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
         if (sc != null) {
             List<Object> arr = (List<Object>) (Object) sc.get(event); //yuk!
             if (arr != null)
@@ -2119,7 +2129,7 @@ public class OBSectionController extends OBViewController {
             if (ksc.startsWith("_"))
                 continue;
 
-            Map<String, List> scene = (Map<String, List>) audioScenes.get(ksc);
+            Map<String, List> scene = (Map<String, List>) getAudioScene(ksc);
             Set<String> ks = new HashSet<>();
             ks.addAll(scene.keySet());
             //

@@ -395,7 +395,7 @@ public class OC_Count100_S5 extends OC_SectionController
 
     public void setSecondAudio(long startStatusTime)
     {
-        Map<String,Object> audio = (Map<String,Object>)audioScenes.get(currentEvent());
+        Map<String,Object> audio = (Map<String,Object>)getAudioScene(currentEvent());
         setReplayAudio(OBUtils.insertAudioInterval(audio.get("REPEAT2"),300));
         reprompt(startStatusTime, OBUtils.insertAudioInterval(audio.get("PROMPT2"),300),4);
     }

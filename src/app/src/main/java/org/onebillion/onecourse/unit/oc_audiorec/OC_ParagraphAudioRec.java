@@ -50,7 +50,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         for(int i=1; i<=currPassage.sentences.size(); i++)
         {
             String eventName = String.format("%s",i);
-            if(audioScenes.get(eventName) == null)
+            if(getAudioScene(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
         }

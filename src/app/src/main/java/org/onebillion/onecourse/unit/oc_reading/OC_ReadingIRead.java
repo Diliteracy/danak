@@ -159,7 +159,7 @@ public class OC_ReadingIRead extends OC_Reading
         presenter.walk((PointF) presenter.control.propertyValue("restpos"));
         presenter.faceFront();
         waitForSecs(0.2f);
-        Map<String,List> eventd = (Map<String, List>) audioScenes.get("a");
+        Map<String,List> eventd = (Map<String, List>) getAudioScene("a");
 
         List<Object> aud = eventd.get("DEMO");
         presenter.speak(aud.subList(0,1),this);

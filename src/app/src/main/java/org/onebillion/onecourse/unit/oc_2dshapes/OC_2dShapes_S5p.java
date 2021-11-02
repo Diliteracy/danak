@@ -39,7 +39,7 @@ public class OC_2dShapes_S5p extends OC_SectionController
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         startScene = true;
         lastCard = null;
-        //OBAudioManager.sharedAudioManager().prepare(audioScenes.get("sfx") .get("card_turn") .get(0) onChannel:"special");
+        //OBAudioManager.sharedAudioManager().prepare(getAudioScene("sfx") .get("card_turn") .get(0) onChannel:"special");
         loadCards();
         setSceneXX(currentEvent());
     }

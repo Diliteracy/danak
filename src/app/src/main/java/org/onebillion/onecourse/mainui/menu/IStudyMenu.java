@@ -5,129 +5,107 @@ import java.util.List;
 public interface IStudyMenu extends IMenu {
 
     /**
-     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
-     * @return
-     */
-    SecretDialog getSecretDialog();
-
-    /**
-     * ابتدا starbar قبلی را حذف و سپس
-     * به تعداد مشخص ستاره میسازد. چینش ستاره ها یک به یک و بر اساس موقعیت آنهاست.
-     * پس در صورت گذاشتن break point اطراف و یا داخل این متد
-     * باید انتظار مشکلاتی از قبیل ساخته نشدن تمامی ستاره ها را داشته باشید.
-     * توجه کنید که این متد فقط ستاره ها را در جای مناسب میسازد و آن ها را نمایش نمیدهد.
-     * @param count تعداد ستاره هایی که میخوایم در starbar داشته باشید
+     * Remove the previous StarBar and then create another StarBar with specific star count.
+     * Note that this method does not show the newly created StarBar.
+     * @param count The amount of stars that will added to the new StarBar.
      */
     void resetStarBar(int count);
 
     /**
-     * از این متد برای نمایش تمامی ستاره ها استفاده کنید
+     * Show the StarBar.
      */
     void showStarBar();
 
     /**
-     *این متد تمام ستاره ها را مخفی میکند.
-     *  توجه کنید که ستاره ها با این متد حذف نمیشوند و فقط مخفی میشوند.
+     * Hide the StarBar.
      */
     void hideStarBar();
 
     /**
-     * ستاره ها را به ترتیب از اول رنگ میکند.
-     * به این شکل که ستاره اول اولین رنگ را میگیرد، ستاره دوم رنگ دوم را و ...
-     * @param colors
+     * Colorize the stars in the StarBar in an order.
+     * @param colors A list of star colors. Stars will colorize in order of this list.
      */
     void setStarBarColors(List<Integer> colors);
 
     /**
-     * یک ستاره از سمت چپ صفحه با انیمیشن بر روی ستاره ای در Starbar قرار میدهد
-     * @param color رنگ ستاره
-     * @param index ایندکس ستاره ای در starbar که ستاره ی رنگی قرار است روی آن قرار بگیرد
+     * An star from outside of the screen will place on an star in the StarBar with an animation.
+     * @param color The color of the animating star.
+     * @param index The index of the star in StarBar which the animating star will place on it.
      */
     void animateStarToPosition(int index, int color);
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
-     * در این متد مهم ترین دستوری که پرزنتر میدهد این است:
-     * «میدانی باید چه کار کنی»
+     * Make Presenter say proper instructions. This can have some animations too.
      */
     void sayYouKnowWhatToDo();
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
-     * در این متد مهم ترین دستوری که پرزنتر میدهد این است:
-     * «حالا رو این دکمه ی بزرگ بزن»
-     * @param iconPath آدرس آیکن دکمه ی بزرگی که در این متد نمایش داده میشود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
+     * Make Presenter say proper instructions. This can have some animations too.
+     * @param iconPath The icon path (including file extension) of the Big Button which will show
+     *                 in this method. For default icon use {@code null}.
      */
     void sayNowTouchThisBigButton(String iconPath);
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
-     * در این متد مهم ترین دستوری که پرزنتر میدهد این است:
-     * «ببینیم بعد چی داریم»
+     * Make Presenter say proper instructions. This can have some animations too.
      */
     void sayLetsSeeWhatsNext();
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
-     * در این متد مهم ترین دستوری که پرزنتر میدهد این است:
-     * «سلام اسم من ساراست...»
-     * @param iconPath آدرس آیکن دکمه ی بزرگی که در این متد نمایش داده میشود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
+     * Make Presenter say proper instructions. This can have some animations too.
+     * @param iconPath The icon path (including file extension) of the Big Button which will show
+     *                 in this method. For default icon use {@code null}.
      */
-    void sayIntroDialog(String iconPath);
+    void sayIntroduction(String iconPath);
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
-     * در این متد مهم ترین دستوری که پرزنتر میدهد این است:
-     * «سلام امروز شنبه/یکشنبه/دوشنبه/سه شنبه/چهارشنبه/پنجشنبه/جمعه است...»
-     * @param iconPath آدرس آیکن دکمه ی بزرگی که در این متد نمایش داده میشود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
+     * Make Presenter say proper instructions. This can have some animations too.
+     * @param iconPath The icon path (including file extension) of the Big Button which will show
+     *                 in this method. For default icon use {@code null}.
      */
     void sayGreetingAndDay(String iconPath);
 
     /**
-     * با اجرا شدن متد های say، پرزنتر دستور و یا دستوراتی را به کاربر میدهد.
-     * این دستورات میتوانند با انیمیشن هایی نیز همراه باشند.
+     * Make Presenter say proper instructions. This can have some animations too.
      */
     void sayTouchTheBigButton();
 
     /**
-     * آیکن بزرگی جدید از سمت راست وارد صفحه و جایگزین آیکن بزرگ قبلی (اگر وجود داشته باشد) میکند
-     * @param iconPath آدرس آیکن جدیدی که قرار هست وارد صفحه شود. نام آیکن باید همراه با پسوند فایل باشد. مقدار null به معنی آیکن پیشفرض است.
-     * @param shouldBeReadyForClick اگر true باشد کاربر میتواند بر روی آیکن کلیک کند
+     * Replace the previous big unit icon with a new one with some animations.
+     * @param iconPath The icon path (including file extension) of the Big Button which will show
+     *                 in this method. For default icon use {@code null}.
+     * @param shouldBeReadyForClick If {@code true} user can touch the icon right away.
      */
     void animateBigIcon(String iconPath, boolean shouldBeReadyForClick);
 
     /**
-     * آیکن بزرگ را از سمت چپ به بیرون از صفحه میبرد
+     * Animate out the big icon.
      */
     void animateBigIconOut();
 
     /**
-     * آیکن بزرگ فعلی را نمایش میدهد
+     * Show the current big icon.
      */
     void showBigIcon();
 
     /**
-     * آیکن بزرگ فعلی را مخفی میکند
-     *  توجه کنید که آیکن بزرگ فعلی با این متد حذف نمیشود و فقط مخفی میشود.
+     * Hide the current big icon.
      */
     void hideBigIcon();
 
     /**
-     * یک کال بک، برای کنترل کلیک بر روی آیکن بزرگ، ست میکند
-     * @param action
+     * Register a callback to be invoked when the "Big Icon" is clicked.
+     * @param action The callback that will run
      */
     void setOnBigIconClickListener(OnBigIconClickEvent action);
 
     /**
-     * متن لیبل سمت راست پایین صفحه را تغییر میدهد
-     * @param text متنی که میخواهید در لیبل قرار دهید
+     * Set a text in bottom right label.
+     * @param text The text that will set to the label.
      */
     void setBottomRightLabel(String text);
+
+    SecretDialog getSecretDialog();
 
     interface OnBigIconClickEvent {
         void onBigIconClick();

@@ -2,15 +2,16 @@ package org.onebillion.onecourse.mainui.menu;
 
 public interface ISplashScreenMenu extends IMenu {
     /**
-     * یک کال بک، برای کنترل کلیک بر روی دکمه ی بزرگ، ست میکند
-     * @param action
+     * Make Presenter say proper instructions. This can have some animations too.
+     */
+    void sayTouchTheBigButton();
+
+    /**
+     * Register a callback to be invoked when the "Big Button" is clicked.
+     * @param action The callback that will run
      */
     void setOnClickListener(OnClickEvent action);
 
-    /**
-     * یک رفرنس از آبجکت SecretDialog منو به SessionController برمیگرداند
-     * @return
-     */
     SecretDialog getSecretDialog();
 
     interface OnClickEvent {

@@ -228,7 +228,7 @@ public class OC_MissingNumberAudioRec extends OC_AudioRecSection
             index++;
             eventsData.add(dict);
             String eventName = String.format("%s",i+1);
-            if(audioScenes.get(eventName) == null)
+            if(getAudioScene(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
         }

@@ -14,13 +14,15 @@ public class ListEntity {
     public ListTypeEntity type;
     public String persianName;
     public int order;
+    public String presenterName;
 
-    public ListEntity(String name, String token, ListTypeEntity type, String persianName, int order) {
+    public ListEntity(String name, String token, ListTypeEntity type, String persianName, int order, String presenterName) {
         this.name = name;
         this.token = token;
         this.type = type;
         this.persianName = persianName;
         this.order = order;
+        this.presenterName = presenterName;
     }
 
     public long getId() {
@@ -69,5 +71,13 @@ public class ListEntity {
 
     public void setOrder(int order) {
         this.order = order;
+    }
+
+    public String getPresenterName() {
+        return presenterName;
+    }
+
+    public void setPresenterName(String presenterName) {
+        this.presenterName = presenterName;
     }
 }

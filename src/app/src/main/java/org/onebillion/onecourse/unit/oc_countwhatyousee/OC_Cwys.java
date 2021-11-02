@@ -48,11 +48,11 @@ public class OC_Cwys extends OC_SectionController
         {
             eventName = String.format("%slast",prefix);
         }
-        if(!last || audioScenes.get(eventName) == null)
+        if(!last || getAudioScene(eventName) == null)
         {
             eventName = String.format("%s%s",prefix,num);
         }
-        if(audioScenes.get(eventName) != null)
+        if(getAudioScene(eventName) != null)
         {
             return eventName;
         }

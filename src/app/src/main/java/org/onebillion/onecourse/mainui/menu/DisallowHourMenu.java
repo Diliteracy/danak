@@ -25,11 +25,6 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     private SecretDialog secretDialog;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu_lock";
     }
@@ -59,14 +54,6 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     }
 
     @Override
-    public void start() {
-        OBUtils.runOnOtherThread(() -> {
-            waitForSecs(1);
-            demo_presenter_locked();
-        });
-    }
-
-    @Override
     public void onResume() {
         super.onResume();
         if (status() == STATUS_IDLE) {
@@ -79,25 +66,15 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithNameConfig(DisallowHourMenu.ClassName, appCode,
-                            false, true, null, true);
+                            false, true, parameters, true);
         }
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -232,25 +209,6 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
 
     }
 
-    private void demo_presenter_locked() throws Exception {
-        setStatus(STATUS_BUSY);
-        playSfxAudio("chime", true);
-        walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), false);
-        waitForSecs(0.3f);
-        presenter.speak((List<Object>) (Object) getAudioForScene("lock", "DEMO"), this);
-        waitForSecs(0.3f);
-        walkPresenterOut();
-        animateNightSkyOn();
-        animateNightSky();
-        try {
-            if (!this._aborting)
-                OBSystemsManager.sharedManager.screenLock();
-        } catch (Exception e) {
-
-        }
-        setStatus(STATUS_IDLE);
-    }
-
     private void demo_locked() {
         setStatus(STATUS_BUSY);
         animateNightSky();
@@ -261,5 +219,36 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
 
         }
         setStatus(STATUS_IDLE);
+    }
+
+    //////////////// PRESENTER ///////////////////
+
+    @Override
+    public void sayItsGettingLate() {
+        try {
+            OBUtils.runOnOtherThread(() -> {
+                waitForSecs(1);
+                setStatus(STATUS_BUSY);
+                playSfxAudio("chime", true);
+                walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), false);
+                waitForSecs(0.3f);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene("lock",
+                                "DEMO"), this);
+                waitForSecs(0.3f);
+                walkPresenterOut();
+                animateNightSkyOn();
+                animateNightSky();
+                try {
+                    if (!this._aborting)
+                        OBSystemsManager.sharedManager.screenLock();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                setStatus(STATUS_IDLE);
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
