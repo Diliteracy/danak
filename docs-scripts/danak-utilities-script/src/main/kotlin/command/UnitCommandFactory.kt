@@ -1,15 +1,19 @@
 package command
 
 import io.getUnitsDirectory
-import scripts.list.ConvertXmlListToJsonList
-import scripts.list.UpdateListFromCsv
+import scripts.unit.AddNewUnits
+import scripts.unit.ConvertXmlListToJsonList
+import scripts.unit.UpdateListFromCsv
 
-class ListCommandFactory : GenericCommandFactory() {
+class UnitCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
-    fun initialize(): ListCommandFactory {
+    fun initialize(): UnitCommandFactory {
         val unitsDirectory = getUnitsDirectory()
-        return ListCommandFactory().apply {
+        return UnitCommandFactory().apply {
             addCommand(BackCommand) { }
+            addCommand("Add New Units") {
+                execute(AddNewUnits(unitsDirectory))
+            }
             addCommand("Update List From CSV") {
                 execute(UpdateListFromCsv(unitsDirectory))
             }
@@ -17,7 +21,7 @@ class ListCommandFactory : GenericCommandFactory() {
                 execute(ConvertXmlListToJsonList())
             }
             setupCommandMenu {
-                showCommandsList("List Menu")
+                showCommandsList("Unit Menu")
             }
         }
     }
