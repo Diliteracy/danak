@@ -516,7 +516,7 @@ public class SessionController {
         List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedUnitIndexesList(currentUserId,activeList);
 
         if (completedUnitIndexes != null)
-        gridMenu.colorStarsInGrid(completedUnitIndexes);
+        gridMenu.colorStarsInGrid(completedUnitIndexes,starColors);
 
         gridMenu.showPlayZoneBox();
     }

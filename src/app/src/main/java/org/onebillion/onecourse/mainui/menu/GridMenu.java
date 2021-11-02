@@ -1122,13 +1122,11 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         return icon;
     }
 
-    public void colorStarsInGrid(List<Integer> completedUnits) {
+    public void colorStarsInGrid(List<Integer> completedUnits, List<Integer> starColors) {
 
-        for (int i = 0; i < completedUnits.size(); i++){
+        for (int i = 0; i < completedUnits.size(); i++) {
 
-            ArrayList<String> starsColor = KCIS_ConfigManager.getInstance().getStarColors();
-            int color = OBUtils.colorFromRGBString(starsColor.get(i));
-
+            int color =starColors.get(i);
             OBGroup button = smallIcons.get(completedUnits.get(i));
             OBGroup target = (OBGroup) button.objectDict.get("star");
             button.setProperty("completed", true);
