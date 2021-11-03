@@ -1,0 +1,16 @@
+[
+    {
+        "id": "xFf",
+        "target": "OC_Count20_S1",
+        "config": "oc-count20",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0493",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "537"
+    }
+]

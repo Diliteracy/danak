@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Ar1",
+        "target": "OC_Hw3",
+        "config": "oc-handwriting,oc-numeracy-gen",
+        "params": "hw/mode=numbers/demo=false/targets=7;9;13;18",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0719",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "784"
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Afx",
+        "target": "OC_Counting5and10_S3",
+        "config": "oc-counting5and10",
+        "params": "event3",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0777",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "848"
+    }
+]

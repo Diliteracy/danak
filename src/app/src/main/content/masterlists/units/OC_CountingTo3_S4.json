@@ -1,0 +1,16 @@
+[
+    {
+        "id": "l4J",
+        "target": "OC_CountingTo3_S4",
+        "config": "oc-countingto3",
+        "params": "event4",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0060",
+        "awardStar": "3",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1"
+    }
+]
