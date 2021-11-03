@@ -1,0 +1,16 @@
+[
+    {
+        "id": "hFh",
+        "target": "OC_CountMore_S6",
+        "config": "oc-countmore",
+        "params": "event6",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0703",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "767"
+    }
+]

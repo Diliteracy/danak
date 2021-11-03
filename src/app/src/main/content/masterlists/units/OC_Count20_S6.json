@@ -1,0 +1,16 @@
+[
+    {
+        "id": "S5u",
+        "target": "OC_Count20_S6",
+        "config": "oc-count20",
+        "params": "event6",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0554",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "605"
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "R9J",
+        "target": "OC_Counting5and10_S2",
+        "config": "oc-counting5and10",
+        "params": "event2",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0749",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "818"
+    }
+]

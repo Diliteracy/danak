@@ -1,0 +1,16 @@
+[
+    {
+        "id": "AQz",
+        "target": "OC_Shapes_S2",
+        "config": "oc-shapes",
+        "params": "event2",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1029",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1122"
+    }
+]

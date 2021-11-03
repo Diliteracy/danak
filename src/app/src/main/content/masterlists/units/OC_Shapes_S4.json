@@ -1,0 +1,16 @@
+[
+    {
+        "id": "jIb",
+        "target": "OC_Shapes_S4",
+        "config": "oc-shapes",
+        "params": "event4",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1031",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1124"
+    }
+]

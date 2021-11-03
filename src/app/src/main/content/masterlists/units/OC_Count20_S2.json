@@ -1,0 +1,16 @@
+[
+    {
+        "id": "cPN",
+        "target": "OC_Count20_S2",
+        "config": "oc-count20",
+        "params": "event2",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0494",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "538"
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "tlG",
+        "target": "OC_Counting4To6_S1",
+        "config": "oc-counting4to6",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0149",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]
