@@ -577,6 +577,11 @@ public class OBSectionController extends OBViewController {
         OBControl im = null;
         String nodeType = (String) image.get("nodetype");
         String srcname = (String) attrs.get("src");
+
+        if (imageID.equals("presenter")) {
+            srcname = presenterPrefix + srcname;
+        }
+
         if (nodeType.equals("image"))
             im = loadImageWithName(srcname, pos, r, false);
         else if (nodeType.equals("vector")) {
@@ -1351,7 +1356,7 @@ public class OBSectionController extends OBViewController {
         final OBSectionController vc = this;
         lockScreen();
         if (thePointer == null) {
-            OBGroup arm = MainActivity.mainActivity.armPointer();
+            OBGroup arm = armPointer();
             arm.setZPosition(POINTER_ZPOS);
             float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
             arm.scaleX = arm.scaleY = graphicScale;
@@ -1397,6 +1402,22 @@ public class OBSectionController extends OBViewController {
         targetPoint = OB_Maths.locationForRect(targetPoint, bounds());
         loadPointerStartPoint(startPoint, targetPoint);
 
+    }
+
+    public OBGroup armPointer() {
+        OBGroup arm = OBImageManager.sharedImageManager().vectorForName(presenterPrefix + "arm_sleeve");
+        OBControl anchor = arm.objectDict.get("anchor");
+        if (anchor != null) {
+            PointF pt = arm.convertPointFromControl(anchor.position(), anchor.parent);
+            PointF rpt = OB_Maths.relativePointInRectForLocation(pt, arm.bounds());
+            arm.anchorPoint = rpt;
+        } else
+            arm.anchorPoint = new PointF(0.64f, 0);
+        //
+        int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
+        arm.substituteFillForAllMembers("skin.*", skincol);
+        arm.setRasterScale(KCIS_ConfigManager.getInstance().getInternalGraphicScale());
+        return arm;
     }
 
     void _playAudio(String fileName) {
