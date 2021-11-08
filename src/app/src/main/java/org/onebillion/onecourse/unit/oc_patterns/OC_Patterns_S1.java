@@ -11,27 +11,19 @@ import java.util.EnumSet;
  */
 public class OC_Patterns_S1 extends OC_Generic_CompleteSequence
 {
-    String presenterPrefix;
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
-
     public void demo1a () throws Exception
     {
         setStatus(STATUS_DOING_DEMO);
         demoButtons();
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Now look at this pattern.
+        action_playNextDemoSentence(false); // Now look at this pattern.
         OC_Generic.pointer_moveToObjectByName("obj_1", -25, 1.2f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
         waitForSecs(0.3);
         //
         for (int i = 1; i < 7; i++)
         {
-            action_playNextDemoSentence(true,presenterPrefix); // Leaf. Flower. Leaf. Flower. Leaf. Flower.
+            action_playNextDemoSentence(true); // Leaf. Flower. Leaf. Flower. Leaf. Flower.
             if (i < 6)
             {
                 OC_Generic.pointer_moveToObjectByName(String.format("obj_%s", i + 1), -25 + i * 5, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
@@ -39,12 +31,12 @@ public class OC_Patterns_S1 extends OC_Generic_CompleteSequence
         }
         waitForSecs(0.3);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // So a leaf comes next;
+        action_playNextDemoSentence(false); // So a leaf comes next;
         OC_Generic.pointer_moveToObjectByName("obj_7", -15, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
         waitForSecs(0.3);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Like this
+        action_playNextDemoSentence(false); // Like this
         OC_Generic.pointer_moveToObjectByName("obj_7", -15, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         //
         OBControl place = objectDict.get("place_1");
@@ -69,14 +61,14 @@ public class OC_Patterns_S1 extends OC_Generic_CompleteSequence
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Now look at this pattern;
+        action_playNextDemoSentence(false); // Now look at this pattern;
         OC_Generic.pointer_moveToObjectByName("obj_1", -25, 1.2f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
         waitForSecs(0.3);
         //
         for (int i = 1; i < 8; i++)
         {
-            action_playNextDemoSentence(true,presenterPrefix); // Shoe. Shoe. Sock. Sock. Shoe. Shoe. Sock.
+            action_playNextDemoSentence(true); // Shoe. Shoe. Sock. Sock. Shoe. Shoe. Sock.
             if (i < 7)
             {
                 OC_Generic.pointer_moveToObjectByName(String.format("obj_%s", i + 1), -25 + i * 5, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
