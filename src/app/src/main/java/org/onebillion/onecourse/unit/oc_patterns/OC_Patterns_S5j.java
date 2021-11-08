@@ -10,15 +10,6 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 
 public class OC_Patterns_S5j extends OC_Generic_SelectCorrectObject {
 
-    String presenterPrefix;
-
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
-
     @Override
     public String action_getScenesProperty() {
         return "scenes2";
@@ -35,10 +26,10 @@ public class OC_Patterns_S5j extends OC_Generic_SelectCorrectObject {
         gotItRightBigTick(true);
         waitForSecs(0.3);
         //
-        playSceneAudio("CORRECT", true, presenterPrefix);
+        playSceneAudio("CORRECT", true);
         waitForSecs(0.3);
         //
-        playSceneAudio("FINAL", true, presenterPrefix);
+        playSceneAudio("FINAL", true);
         //
         nextScene();
     }
@@ -54,7 +45,7 @@ public class OC_Patterns_S5j extends OC_Generic_SelectCorrectObject {
                 //
                 action_lowlight(target);
                 //
-                playSceneAudio("INCORRECT", false, presenterPrefix);
+                playSceneAudio("INCORRECT", false);
             }
         });
     }
