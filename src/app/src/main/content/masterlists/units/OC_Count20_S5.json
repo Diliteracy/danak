@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "586"
+    },
+    {
+        "id": "RcE",
+        "target": "OC_Count20_S5",
+        "config": "oc-count20",
+        "params": "event5/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0538",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "586"
     }
 ]

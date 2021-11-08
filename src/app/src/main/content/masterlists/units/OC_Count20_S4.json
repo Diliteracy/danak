@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "570"
+    },
+    {
+        "id": "W59",
+        "target": "OC_Count20_S4",
+        "config": "oc-count20",
+        "params": "event4/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0523",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "570"
     }
 ]
