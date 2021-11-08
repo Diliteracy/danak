@@ -160,4 +160,165 @@
 			<phrase>click_snap_1</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_therearetwelvecounters</phrase>
+			<phrase>sam_3_twelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_howmanycountersarethere</phrase>
+			<phrase>sam_3_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_howmanycountersarethere</phrase>
+			<phrase>sam_3_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearetencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_thereareelevencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanystarsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanystarsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearethirteenstars</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3d</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanystarsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanystarsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearefifteenstars</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3d</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyapplesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanyapplesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearetwentyapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3f</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearethirteenapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3f</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanychocolatesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanychocolatesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearesixteenchocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3h</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanychocolatesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanychocolatesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_thereareelevenchocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3h</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanybiscuitsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanybiscuitsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_thereareseventeenbiscuits</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanybiscuitsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanybiscuitsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_therearesevenbiscuits</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain_3j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyoucountedupto20things</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="tap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
 </audio>
