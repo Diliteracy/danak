@@ -20,11 +20,8 @@ import java.util.Map;
  * Created by alan on 17/06/16.
  */
 public class OC_SectionIT extends OC_SectionController {
-    String presenterPrefix;
 
     public void prepare() {
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
 
         super.prepare();
         lockScreen();
@@ -88,8 +85,8 @@ public class OC_SectionIT extends OC_SectionController {
     }
 
     public void doMainXX() throws Exception {
-        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(presenterPrefix + currentEvent(), "PROMPT", false);
+        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(currentEvent(), "PROMPT", false);
     }
 
     public void setUpDragObjectsForEvent(String ev) {
@@ -120,7 +117,7 @@ public class OC_SectionIT extends OC_SectionController {
 
         movePointerToPoint(restPt, -1, true);
         waitForSecs(0.1f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",0,true);
         waitForSecs(0.5f);
 
         PointF butPt = OB_Maths.locationForRect(0.5f, 1.1f, MainViewController().topRightButton.frame);
@@ -129,7 +126,7 @@ public class OC_SectionIT extends OC_SectionController {
         float angle2 = angle - (float) Math.toRadians(5);
         movePointerToPoint(butPt, 0, -1, true);
 
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 1, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 1, true);
         waitForSecs(0.5f);
 
         movePointerToPoint(restPt, (float) Math.toDegrees(angle2), -1, true);
@@ -145,7 +142,7 @@ public class OC_SectionIT extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3);
 
-        playAudioQueuedScene(presenterPrefix + currentEvent(), "DEMO2", true);
+        playAudioQueuedScene(currentEvent(), "DEMO2", true);
         waitAudio();
 
         waitForSecs(0.2);
@@ -179,7 +176,7 @@ public class OC_SectionIT extends OC_SectionController {
 
         movePointerToPoint(restPt, -1, true);
         waitForSecs(0.01f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 0, true);
         waitAudio();
 
         movePointerToPoint(OB_Maths.locationForRect(0.6f, 0.6f, obj.frame()), -1, true);
@@ -202,7 +199,7 @@ public class OC_SectionIT extends OC_SectionController {
         moveObjects(Arrays.asList(obj), (PointF) obj.propertyValue("origpos"), 0.3f, OBAnim.ANIM_EASE_IN_EASE_OUT);
 
         waitForSecs(0.6f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 1, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 1, true);
         waitAudio();
 
         nextScene();
@@ -212,7 +209,7 @@ public class OC_SectionIT extends OC_SectionController {
         PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, objectDict.get("confirm").frame());
         loadPointerStartPoint(OB_Maths.locationForRect(0.5f, 1.1f, new RectF(bounds())), destPoint);
         movePointerToPoint(destPoint, -1, true);
-        playAudioQueuedScene(presenterPrefix + currentEvent(),"DEMO", true);
+        playAudioQueuedScene("DEMO", true);
         waitForSecs(0.5f);
         thePointer.hide();
         nextScene();
