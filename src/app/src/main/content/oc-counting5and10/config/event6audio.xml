@@ -104,4 +104,109 @@
 			<phrase>correct</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_zero</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_touchthenumbersinorder</phrase>
+			<phrase>sam_6_startatzero</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_touchthenumbersinorder</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_zero</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_twenty</phrase>
+			<phrase>sam_6_thirty</phrase>
+			<phrase>sam_6_forty</phrase>
+			<phrase>sam_6_fifty</phrase>
+			<phrase>sam_6_sixty</phrase>
+			<phrase>sam_6_seventy</phrase>
+			<phrase>sam_6_eighty</phrase>
+			<phrase>sam_6_ninety</phrase>
+			<phrase>sam_6_onehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_touchthenumbersinorder</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_startatzero</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_good</phrase>
+			<phrase>sam_6_nowcolourinallthewhitepartsofthepicture</phrase>
+			<phrase>sam_6_choosecoloursfromhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhitepartsofthepicture</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowtouchthesenumbersinorder</phrase>
+			<phrase>sam_6_startatzero</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_touchthenumbersinorder</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_zero</phrase>
+			<phrase>sam_6_five</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_fifteen</phrase>
+			<phrase>sam_6_twenty</phrase>
+			<phrase>sam_6_twentyfive</phrase>
+			<phrase>sam_6_thirty</phrase>
+			<phrase>sam_6_thirtyfive</phrase>
+			<phrase>sam_6_forty</phrase>
+			<phrase>sam_6_fortyfive</phrase>
+			<phrase>sam_6_fifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_startatzero</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowcolourinyourpicture</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhitepartsofthepicture</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_welldoneyoupickedoutthenumbersinorderandcolouredinthepictures</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="draw_line">
+			<phrase>buzz_hissy_medium</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_colour">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="colour_object">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="owl">
+			<phrase>chipmonk</phrase>
+		</phrasegroup>
+		<phrasegroup id="frog">
+			<phrase>frog_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+	</event>
 </audio>
