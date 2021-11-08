@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "801"
+    },
+    {
+        "id": "KEv",
+        "target": "OC_Counting5and10_S1",
+        "config": "oc-counting5and10",
+        "params": "event1/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0733",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "801"
     }
 ]
