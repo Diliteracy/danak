@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_lookfourchildren</phrase>
@@ -458,6 +460,549 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="place_object">
+			<phrase>plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="separate_objects">
+			<phrase>4_redbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="return_objects">
+			<phrase>objectsflyhome</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_box">
+			<phrase>putinbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_toggle">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_food">
+			<phrase>foodbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_gone">
+			<phrase>foodgone</phrase>
+		</phrasegroup>
+		<phrasegroup id="dragon_open">
+			<phrase>dragonopening</phrase>
+		</phrasegroup>
+		<phrasegroup id="dragon_close">
+			<phrase>dragonclosing</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cabbage">
+			<phrase>fallingcabbage</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cake">
+			<phrase>fallingcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_carrots">
+			<phrase>falling_carrots</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cucumber">
+			<phrase>fallingcucumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_onion">
+			<phrase>fallingonions</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_orange">
+			<phrase>fallingoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_potato">
+			<phrase>fallingpotatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_turnip">
+			<phrase>fallingturnips</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_open">
+			<phrase>6_redbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="positive">
+			<phrase>6_pos</phrase>
+		</phrasegroup>
+		<phrasegroup id="negative">
+			<phrase>6_neg</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_1">
+			<phrase>burp2</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_2">
+			<phrase>burp3</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_3">
+			<phrase>burp4</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_4">
+			<phrase>burp5</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_5">
+			<phrase>burp6</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_lookfourchildren</phrase>
+			<phrase>sam_4_touchthebuttontoputthemingroupsoftwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_twogroupswithtwochildrenineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nextfoursheep</phrase>
+			<phrase>sam_4_touchthebuttontoputthemingroupsoftwo_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4b</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4b</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twogroupswithtwosheepineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowfourcamels</phrase>
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twogroupswithtwocamelsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixgiraffes</phrase>
+			<phrase>sam_4_putthemingroupsoftwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4d</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4d</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4d</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4d</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswithtwogiraffesineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixparrots</phrase>
+			<phrase>sam_4_putthemingroupsoftwo_4e</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4e</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4e</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4e</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswithtwoparrotsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixducks</phrase>
+			<phrase>sam_4_putthemintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4f</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4f</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4f</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4f</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswithtwoducksineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_eightflowers</phrase>
+			<phrase>sam_4_putthemintwos_4g</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4g</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4g</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4g</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4g</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourgroupswithtwoflowersineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_eightumbrellas</phrase>
+			<phrase>sam_4_putthemingroupsoftwo_4h</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4h</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4h</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4h</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4h</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourgroupswithtwoumbrellasineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_eightglassesoforangejuice</phrase>
+			<phrase>sam_4_makegroupsoftwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4i</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4i</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4i</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4i</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourgroupswithtwoglassesineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_tencandles</phrase>
+			<phrase>sam_4_touchthebuttontoputthemingroupsoftwo_4j</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4j</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4j</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4j</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4j</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fivegroupswithtwocandlesineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nexttenspoons</phrase>
+			<phrase>sam_4_putthemingroupsoftwo_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fivegroupswithtwospoonsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_tencombs</phrase>
+			<phrase>sam_4_putthemintwos_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsoftwo_4c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fivegroupswithtwocombsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowletstrythreestherearesixsheep</phrase>
+			<phrase>sam_4_touchthebuttontoputthemingroupsofthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twogroupswiththreesheepineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixparrots_4n</phrase>
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4l</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twogroupswiththreeparrotsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixflowerpots</phrase>
+			<phrase>sam_4_putthemingroupsofthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twogroupswiththreeflowerpotsineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nineumbrellas</phrase>
+			<phrase>sam_4_putthemingroupsofthree_4p</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswiththreeumbrellasineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nineforks</phrase>
+			<phrase>sam_4_puttheminthrees</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain_4q</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswiththreeforksineachgroup</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_ninecandles</phrase>
+			<phrase>sam_4_touchthebuttontoputtheminthrees</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_touchthebuttontomakegroupsofthree_4n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain_4q</phrase>
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_4_howmanygroupshaveyoumade_4q</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threegroupswiththreecandlesineachgroup</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_goodyouputthingsingroupsoftwoandthreethenyoucountedthegroups</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

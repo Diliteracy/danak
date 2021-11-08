@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="DEMO">
 			<phrase>5_looksixcups</phrase>
@@ -287,6 +289,378 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="place_object">
+			<phrase>plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="separate_objects">
+			<phrase>4_redbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="return_objects">
+			<phrase>objectsflyhome</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_box">
+			<phrase>putinbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_toggle">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_food">
+			<phrase>foodbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_gone">
+			<phrase>foodgone</phrase>
+		</phrasegroup>
+		<phrasegroup id="dragon_open">
+			<phrase>dragonopening</phrase>
+		</phrasegroup>
+		<phrasegroup id="dragon_close">
+			<phrase>dragonclosing</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cabbage">
+			<phrase>fallingcabbage</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cake">
+			<phrase>fallingcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_carrots">
+			<phrase>falling_carrots</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_cucumber">
+			<phrase>fallingcucumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_onion">
+			<phrase>fallingonions</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_orange">
+			<phrase>fallingoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_potato">
+			<phrase>fallingpotatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="food_turnip">
+			<phrase>fallingturnips</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_open">
+			<phrase>6_redbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="positive">
+			<phrase>6_pos</phrase>
+		</phrasegroup>
+		<phrasegroup id="negative">
+			<phrase>6_neg</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_1">
+			<phrase>burp2</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_2">
+			<phrase>burp3</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_3">
+			<phrase>burp4</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_4">
+			<phrase>burp5</phrase>
+		</phrasegroup>
+		<phrasegroup id="burp_5">
+			<phrase>burp6</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_looksixcups</phrase>
+			<phrase>sam_5_letsputthemintoboxesinsetsofthree</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_theboxisfullineedanotherbox</phrase>
+			<phrase>sam_5_soitouchthisbutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_putallthecupsintoboxesinthrees</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putallthecupsintoboxesinthrees</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthecupsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK">
+			<phrase>sam_5_nowtouchthebuttontogetanotherbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER2">
+			<phrase>sam_5_puttherestofthecupsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twoboxeswiththreecupsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_thistimeputthecupsintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthecupsintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthecupsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK">
+			<phrase>sam_5_youneedanotherbox</phrase>
+			<phrase>sam_5_touchthebutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK2">
+			<phrase>sam_5_andnowyouneedanother</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_threeboxeswithtwocupsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_eightbottlesputthemintoboxesinsetsoffour</phrase>
+			<phrase>sam_5_whenyouneedanotherbox</phrase>
+			<phrase>sam_5_touchthebutton_5d</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthebottlesintoboxesinsetsoffour</phrase>
+			<phrase>sam_5_whenyouneedanotherbox</phrase>
+			<phrase>sam_5_touchthebutton_5d</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthebottlesintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK">
+			<phrase>sam_5_youneedanotherbox</phrase>
+			<phrase>sam_5_touchthebutton_5d</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twoboxeswithfourbottlesineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowputthemintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthebottlesintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthebottlesintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fourboxeswithtwobottlesineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_therearetenjarsofjamputthemintoboxesinsetsoffive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthejarsintoboxesinsetsoffive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthejarsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twoboxeswithfivejarsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowputthemintoboxesintwos_5g</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthejarsintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthejarsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fiveboxeswithtwojarsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_therearetwelvechocolateeggsputthemintoboxesinsetsofsix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthechocolateeggsintoboxesinsetsofsix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twoboxeswithsixchocolateeggsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_thistimeputthemintoboxesinsetsoffour</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthechocolateeggsintoboxesinsetsoffour</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_threeboxeswithfourchocolateeggsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nextputthemintoboxesinthrees</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthechocolateeggsintoboxesinsetsofthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fourboxeswiththreechocolateeggsineachbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowputthemintoboxesintwos_5k</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_putthechocolateeggsintoboxesintwos</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_sixboxeswithtwochocolateeggsineachbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_excellentyousharedthingsouttofillboxesofdifferentsizes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
