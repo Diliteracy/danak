@@ -8,14 +8,6 @@
 			<phrase>7_nextadrumfortheblueboxes</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_7a">
-		<phrasegroup id="DEMO">
-			<phrase>sam_7_lookattheboxes</phrase>
-			<phrase>sam_7_iwillputaraindropineachgreenbox</phrase>
-			<phrase>sam_7_likethis</phrase>
-			<phrase>sam_7_nextadrumfortheblueboxes</phrase>
-		</phrasegroup>
-	</event>
 	<event id="7b">
 		<phrasegroup id="PROMPT">
 			<phrase>7_yourturn</phrase>
@@ -47,6 +39,173 @@
 		</phrasegroup>
 		<phrasegroup id="REPEAT5">
 			<phrase>7_touchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7c">
+		<phrasegroup id="PROMPT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7d">
+		<phrasegroup id="PROMPT">
+			<phrase>7_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7e">
+		<phrasegroup id="PROMPT">
+			<phrase>7_nowtrythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7f">
+		<phrasegroup id="PROMPT">
+			<phrase>7_choosethesoundsforthispattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7g">
+		<phrasegroup id="PROMPT">
+			<phrase>7_trythispattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7h">
+		<phrasegroup id="PROMPT">
+			<phrase>7_whichtwosoundswillyouchoosethistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7i">
+		<phrasegroup id="PROMPT">
+			<phrase>7_trythispattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>>
+	</event>
+	<event id="7j">
+		<phrasegroup id="PROMPT">
+			<phrase>7_nowdothisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="7k">
+		<phrasegroup id="PROMPT">
+			<phrase>7_makeonemorepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>7_welldoneyoumadedifferentpatternsofsounds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="paint_select">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="paint_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="dinosaur">
+			<phrase>dinosaurroar</phrase>
+		</phrasegroup>
+		<phrasegroup id="water">
+			<phrase>waterfilling</phrase>
+		</phrasegroup>
+		<phrasegroup id="reveal">
+			<phrase>plop2</phrase>
+		</phrasegroup>
+		<phrasegroup id="drum">
+			<phrase>africandrum</phrase>
+		</phrasegroup>
+		<phrasegroup id="bell">
+			<phrase>bicyclebell</phrase>
+		</phrasegroup>
+		<phrasegroup id="bird">
+			<phrase>bird</phrase>
+		</phrasegroup>
+		<phrasegroup id="trumpet">
+			<phrase>carhorn</phrase>
+		</phrasegroup>
+		<phrasegroup id="cough">
+			<phrase>cough</phrase>
+		</phrasegroup>
+		<phrasegroup id="foot">
+			<phrase>footstamp</phrase>
+		</phrasegroup>
+		<phrasegroup id="frog">
+			<phrase>frogcroak</phrase>
+		</phrasegroup>
+		<phrasegroup id="smile">
+			<phrase>giggletoddler</phrase>
+		</phrasegroup>
+		<phrasegroup id="glass">
+			<phrase>glassshatter</phrase>
+		</phrasegroup>
+		<phrasegroup id="hammer">
+			<phrase>hammeroncement</phrase>
+		</phrasegroup>
+		<phrasegroup id="clap">
+			<phrase>handclap</phrase>
+		</phrasegroup>
+		<phrasegroup id="chicken">
+			<phrase>hen</phrase>
+		</phrasegroup>
+		<phrasegroup id="hippo">
+			<phrase>hippo</phrase>
+		</phrasegroup>
+		<phrasegroup id="lion">
+			<phrase>lion</phrase>
+		</phrasegroup>
+		<phrasegroup id="monkey">
+			<phrase>monkey</phrase>
+		</phrasegroup>
+		<phrasegroup id="parrot">
+			<phrase>parrot</phrase>
+		</phrasegroup>
+		<phrasegroup id="mobile">
+			<phrase>phone</phrase>
+		</phrasegroup>
+		<phrasegroup id="raindrop">
+			<phrase>raindrop</phrase>
+		</phrasegroup>
+		<phrasegroup id="sheep">
+			<phrase>sheepbaa</phrase>
+		</phrasegroup>
+		<phrasegroup id="tiger">
+			<phrase>tiger</phrase>
+		</phrasegroup>
+	</event>
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_lookattheboxes</phrase>
+			<phrase>sam_7_iwillputaraindropineachgreenbox</phrase>
+			<phrase>sam_7_likethis</phrase>
+			<phrase>sam_7_nextadrumfortheblueboxes</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_7b">
@@ -82,28 +241,12 @@
 			<phrase>sam_7_touchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="7c">
-		<phrasegroup id="PROMPT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
 	<event id="sam_7c">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
-	<event id="7d">
-		<phrasegroup id="PROMPT">
-			<phrase>7_trythisone</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_7d">
@@ -114,28 +257,12 @@
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
-	<event id="7e">
-		<phrasegroup id="PROMPT">
-			<phrase>7_nowtrythisone</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
 	<event id="sam_7e">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_7_nowtrythisone</phrase>
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
-	<event id="7f">
-		<phrasegroup id="PROMPT">
-			<phrase>7_choosethesoundsforthispattern</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_7f">
@@ -146,28 +273,12 @@
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
-	<event id="7g">
-		<phrasegroup id="PROMPT">
-			<phrase>7_trythispattern</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
 	<event id="sam_7g">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_7_trythispattern</phrase>
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
-	<event id="7h">
-		<phrasegroup id="PROMPT">
-			<phrase>7_whichtwosoundswillyouchoosethistime</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_7h">
@@ -178,14 +289,6 @@
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
-	<event id="7i">
-		<phrasegroup id="PROMPT">
-			<phrase>7_trythispattern</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>>
-	</event>
 	<event id="sam_7i">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_7_trythispattern</phrase>
@@ -194,31 +297,12 @@
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
 		</phrasegroup>
 	</event>
-	<event id="7j">
-		<phrasegroup id="PROMPT">
-			<phrase>7_nowdothisone</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
 	<event id="sam_7j">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_7_nowdothisone</phrase>
 		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>sam_7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-	</event>
-	<event id="7k">
-		<phrasegroup id="PROMPT">
-			<phrase>7_makeonemorepattern</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>7_chooseonesoundforeachcolourofbox</phrase>
-		</phrasegroup>
-		<phrasegroup id="FINAL">
-			<phrase>7_welldoneyoumadedifferentpatternsofsounds</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_7k">
@@ -232,7 +316,7 @@
 			<phrase>sam_7_welldoneyoumadedifferentpatternsofsounds</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sam_sfx">
 		<phrasegroup id="wrong">
 			<phrase>wrong</phrase>
 		</phrasegroup>
