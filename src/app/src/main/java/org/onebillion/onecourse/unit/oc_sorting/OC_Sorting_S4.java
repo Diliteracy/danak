@@ -32,16 +32,12 @@ public class OC_Sorting_S4 extends OC_SectionController
     List<OBControl> girlObj;
     OBPath collar = null;
 
-    private String presenterPrefix;
-
     public void prepare()
     {
         super.prepare();
         lockScreen();
         loadFingers();
         loadEvent("mastera");
-        presenterPrefix = parameters.get("presenter") == null
-                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         //eva[0] = "4n";
         events = Arrays.asList(eva);
@@ -136,8 +132,8 @@ public class OC_Sorting_S4 extends OC_SectionController
 
     public void doMainXX() throws Exception
     {
-        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(presenterPrefix + currentEvent(), "PROMPT", false);
+        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(currentEvent(), "PROMPT", false);
     }
 
     void demoPointer() throws Exception
@@ -147,7 +143,7 @@ public class OC_Sorting_S4 extends OC_SectionController
         loadPointerStartPoint(startPt, restPt);
         movePointerToPoint(restPt, -1, true);
         waitForSecs(0.01f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 0, true);
         waitForSecs(0.5f);
     }
 
@@ -163,7 +159,7 @@ public class OC_Sorting_S4 extends OC_SectionController
 
         selectPaintPot(yellowPot);
 
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 1, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 1, true);
         waitForSecs(0.5f);
 
         OBGroup sockOne = (OBGroup)objectDict.get("objja1");
