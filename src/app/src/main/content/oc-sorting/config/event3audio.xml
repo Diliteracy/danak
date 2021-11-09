@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="3a">
 		<phrasegroup id="DEMO">
 			<phrase>3_look</phrase>
@@ -69,6 +71,14 @@
 			<phrase>3_verygoodyouchosetherightsizesforthedifferentthings</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sfx">
+		<phrasegroup id="click">
+			<phrase>click</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
 	<event id="sam_3a">
 		<phrasegroup id="DEMO">
 			<phrase>sam_3_look</phrase>
@@ -138,7 +148,7 @@
 			<phrase>sam_3_verygoodyouchosetherightsizesforthedifferentthings</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sam_sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>
 		</phrasegroup>
