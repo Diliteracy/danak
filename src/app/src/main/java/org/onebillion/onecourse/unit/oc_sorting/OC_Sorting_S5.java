@@ -24,7 +24,6 @@ public class OC_Sorting_S5 extends OC_SectionController
 {
     OBPath drawingSurface;
 
-    private String presenterPrefix;
 
     public long switchStatus(String scene)
     {
@@ -45,8 +44,6 @@ public class OC_Sorting_S5 extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("mastera");
-        presenterPrefix = parameters.get("presenter") == null
-                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
         doVisual(currentEvent());
@@ -99,8 +96,8 @@ public class OC_Sorting_S5 extends OC_SectionController
 
     public void doAudio(String scene) throws Exception
     {
-        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(presenterPrefix + scene, "PROMPT", false);
+        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(scene, "PROMPT", false);
     }
 
     public void doMainXX() throws Exception
@@ -143,7 +140,7 @@ public class OC_Sorting_S5 extends OC_SectionController
         PointF restPt = OB_Maths.tPointAlongLine(0.3f, startpt, targPt);
         movePointerToPoint(restPt, -1, true);
 
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 0, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 0, true);
         waitForSecs(0.3f);
         float angs[] = {0,0,0,0};
         angs[0] = (float)Math.toRadians(thePointer.rotation());
@@ -154,18 +151,18 @@ public class OC_Sorting_S5 extends OC_SectionController
         {
             PointF pt = OB_Maths.locationForRect(0.5f, 0.8f, objs.get(i).frame());
             movePointerToPoint(pt,angs[i],-1,true);
-            playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", i+1, true);
+            playAudioQueuedSceneIndex(currentEvent(), "DEMO", i+1, true);
         }
         waitForSecs(0.4f);
         movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, frog.frame()), -1, true);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 5, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 5, true);
         waitForSecs(0.3f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 6, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 6, true);
 
         PointF outVec = new PointF();
         PointF spt = drawingSurface.sAlongPath(0,outVec);
         movePointerToPoint(spt, -30, -1, true);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(), "DEMO", 7, true);
+        playAudioQueuedSceneIndex(currentEvent(), "DEMO", 7, true);
         waitForSecs(0.1f);
 
         tracePointerAlongPath(drawingSurface, 3);
@@ -233,7 +230,7 @@ public class OC_Sorting_S5 extends OC_SectionController
                         {
                             gotItWrongWithSfx();
                             waitSFX();
-                            playAudioQueuedScene(presenterPrefix + currentEvent(), "INCORRECT", false);
+                            playAudioQueuedScene(currentEvent(), "INCORRECT", false);
                             setStatus(STATUS_AWAITING_CLICK);
                         }
                         catch(Exception e)
