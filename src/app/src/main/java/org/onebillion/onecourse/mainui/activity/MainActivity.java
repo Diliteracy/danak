@@ -113,22 +113,6 @@ public class MainActivity extends AppCompatActivity {
     public float sfxMasterVolume = 1.0f;
     public Map<String, Float> sfxVolumes = new HashMap<>();
 
-    public static OBGroup armPointer() {
-        OBGroup arm = OBImageManager.sharedImageManager().vectorForName("arm_sleeve");
-        OBControl anchor = arm.objectDict.get("anchor");
-        if (anchor != null) {
-            PointF pt = arm.convertPointFromControl(anchor.position(), anchor.parent);
-            PointF rpt = OB_Maths.relativePointInRectForLocation(pt, arm.bounds());
-            arm.anchorPoint = rpt;
-        } else
-            arm.anchorPoint = new PointF(0.64f, 0);
-        //
-        int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
-        arm.substituteFillForAllMembers("skin.*", skincol);
-        arm.setRasterScale(KCIS_ConfigManager.getInstance().getInternalGraphicScale());
-        return arm;
-    }
-
     //    joker: set language
     private void setActivityLanguage() {
         Locale locale = new Locale("en_US");
