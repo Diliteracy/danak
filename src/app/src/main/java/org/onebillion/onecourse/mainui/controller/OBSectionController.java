@@ -1412,7 +1412,7 @@ public class OBSectionController extends OBViewController {
             PointF rpt = OB_Maths.relativePointInRectForLocation(pt, arm.bounds());
             arm.anchorPoint = rpt;
         } else
-            arm.anchorPoint = new PointF(0.64f, 0);
+            arm.anchorPoint = new PointF(0.4f, 0);
         //
         int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
         arm.substituteFillForAllMembers("skin.*", skincol);
