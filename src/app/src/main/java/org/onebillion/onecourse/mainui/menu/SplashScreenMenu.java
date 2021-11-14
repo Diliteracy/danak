@@ -75,7 +75,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (status() != STATUS_AWAITING_CLICK) return;
+        if (status() != STATUS_AWAITING_CLICK && status() != STATUS_IDLE) return;
 
         final OBControl button = finger(0, 1, Arrays.asList(objectDict.get("button_start")), pt);
         if (button != null) {
