@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "671"
+    },
+    {
+        "id": "Dex",
+        "target": "OC_Sharing_S2",
+        "config": "oc-sharing",
+        "params": "event2/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0614",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "671"
     }
 ]
