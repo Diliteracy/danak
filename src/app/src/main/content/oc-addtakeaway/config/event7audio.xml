@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="7a">
 		<phrasegroup id="DEMO">
 			<phrase>7_lookatthiscounter</phrase>
@@ -44,6 +46,84 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="tumbler_shake">
+			<phrase>diceShake</phrase>
+		</phrasegroup>
+		<phrasegroup id="tumbler_drop">
+			<phrase>diceRoll</phrase>
+		</phrasegroup>
+		<phrasegroup id="snake">
+			<phrase>snake</phrase>
+		</phrasegroup>
+		<phrasegroup id="ladder">
+			<phrase>ladder</phrase>
+		</phrasegroup>
+		<phrasegroup id="counter_move">
+			<phrase>moveCounter</phrase>
+		</phrasegroup>
+		<phrasegroup id="game_complete">
+			<phrase>gameComplete</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_lookatthiscounter</phrase>
+			<phrase>sam_7_youmustmoveittohere</phrase>
+			<phrase>sam_7_sotouchthecuptoshakeit</phrase>
+			<phrase>sam_7_countthespotsonthedice</phrase>
+			<phrase>sam_7_one</phrase>
+			<phrase>sam_7_two</phrase>
+			<phrase>sam_7_three_end</phrase>
+			<phrase>sam_7_movethecounterthreeplaces</phrase>
+			<phrase>sam_7_one</phrase>
+			<phrase>sam_7_two</phrase>
+			<phrase>sam_7_three_end</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowyourturn</phrase>
+			<phrase>sam_7_shakethecuptogetstarted</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_shakethecuptogetstarted</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_7_countthespotsthenmovethecounterthatnumberofplaces</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_7_shakethecupagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_7_shakethecupagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_7_continueinthesamewayshakingthecupandmovingthecounter</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT4">
+			<phrase>sam_7_continueinthesamewayshakingthecupandmovingthecounter</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_7_excellentyoumovedthecounterallthewayfromthestarttotheend</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

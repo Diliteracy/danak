@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="DEMO">
 			<phrase>5_look</phrase>
@@ -348,6 +350,370 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_look</phrase>
+			<phrase>sam_5_threeapples</phrase>
+			<phrase>sam_5_takeawayoneapple</phrase>
+			<phrase>sam_5_thatleavestwoapples</phrase>
+			<phrase>sam_5_touchtwo</phrase>
+			<phrase>sam_5_lookhowweshowit</phrase>
+			<phrase>sam_5_thissignmeanstakeaway</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_one</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_two_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_fourapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_touchthreeapplestotakethemaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_touchthreeapplestotakethemaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyapplesareleft</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyapplesareleft</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_howmanyapplesareleft</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_four</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_one_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_fiveapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawaytwoapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawaytwoapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyapplesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyapplesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanyapplesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_two</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_three_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_fivesweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfoursweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfoursweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanysweetsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanysweetsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagainhowmanyareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_four</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_one_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_threesweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawaythreesweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawaythreesweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanysweetsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanysweetsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagainhowmanysweetsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_zero_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_sixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawaythreecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawaythreecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanyareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_six</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_three_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_sixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfivecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfivecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagainhowmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_six</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_one_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_sevenoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfiveoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfiveoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagainhowmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_seven</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_two_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_sevenoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawaytwooranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawaytwooranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanyorangesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_seven</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_two</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_five_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_eightbananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfourbananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfourbananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_eight</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_four</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_four_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_eightbananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfivebananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfivebananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanybananasareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_eight</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_three_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_ninebottlesofjuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawaythreebottles</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawaythreebottles</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_nine</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_three</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_six_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_tenbottlesofjuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_takeawayfivebottles</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_takeawayfivebottles</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_5_howmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainhowmanybottlesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_ten</phrase>
+			<phrase>sam_5_takeaway</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_five_end</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_verygoodyoupractisedtakingawayandyoumetthesignthatmeanstakeaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

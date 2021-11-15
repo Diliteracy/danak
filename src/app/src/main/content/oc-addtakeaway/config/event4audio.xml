@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_look</phrase>
@@ -229,6 +231,251 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_twofrogs</phrase>
+			<phrase>sam_4_touchthelinetoaddonemorefrog</phrase>
+			<phrase>sam_4_nowtherearethreefrogs</phrase>
+			<phrase>sam_4_touchthree</phrase>
+			<phrase>sam_4_twoaddoneequalsthree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_twofrogs</phrase>
+			<phrase>sam_4_addthreefrogsonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addthreefrogsonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanyfrogsaretherenow</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanyfrogsaretherenow</phrase>
+			<phrase>sam_4_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_twoaddthreeequalsfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_threebirds</phrase>
+			<phrase>sam_4_addtwobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addtwobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threeaddtwoequalsfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_onefish</phrase>
+			<phrase>sam_4_addfourfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addfourfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_oneaddfourequalsfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_fourballoons</phrase>
+			<phrase>sam_4_addtwoballoons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addtwoballoons</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanyballoonsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanyballoonsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fouraddtwoequalssix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_fourflowers</phrase>
+			<phrase>sam_4_addthreeflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addthreeflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanyflowersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanyflowersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fouraddthreeequalsseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_threecandles</phrase>
+			<phrase>sam_4_addfourcandles</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addfourcandles</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanycandlesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanycandlesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_threeaddfourequalsseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_fivestars</phrase>
+			<phrase>sam_4_addtwostars</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addtwostars</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanystarsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanystarsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fiveaddtwoequalsseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_onecounter</phrase>
+			<phrase>sam_4_addsixcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addsixcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_oneaddsixequalsseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_fivediamonds</phrase>
+			<phrase>sam_4_addfourdiamonds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addfourdiamonds</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanydiamondsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanydiamondsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fiveaddfourequalsnine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sixsquares</phrase>
+			<phrase>sam_4_addfoursquares</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_addfoursquares</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_howmanysquaresaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_howmanysquaresaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_sixaddfourequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_welldoneyoupracticedadding</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
