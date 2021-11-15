@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="Q1">
 		<phrasegroup id="PROMPT">
 			<phrase>q_crossouttheoddoneout</phrase>
@@ -100,6 +102,14 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sfx">
+		<phrasegroup id="click">
+			<phrase>click</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
 	<event id="sam_Q1">
 		<phrasegroup id="PROMPT">
 			<phrase>sam_q_crossouttheoddoneout</phrase>
@@ -200,7 +210,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sam_sfx">
 		<phrasegroup id="click">
 			<phrase>click</phrase>
 		</phrasegroup>
