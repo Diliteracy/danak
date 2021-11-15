@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -205,6 +207,227 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowletscountthespotsonthedomino</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_touchsix</phrase>
+			<phrase>sam_1_therearesixspotsaltogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_countallthespotsonthedomino</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespotsonthedomino</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearefourspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowcountthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearefivespots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_countthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearesevenspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_howmanyspotsaretherethistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_thereareeightspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_countthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearesevenspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowcountthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearesixspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_countthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_thereareeightspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowtherearetwodominoes</phrase>
+			<phrase>sam_1_letscountthespots</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_touchseven</phrase>
+			<phrase>sam_1_therearesevenspotsaltogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_countallthespotsonthedominoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearefivespots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_countthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearesevenspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_countthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_thereareninespots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_howmanyspotsaretherethistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_countallthespots</phrase>
+			<phrase>sam_1_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_therearetenspots</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_welldoneyoucountedallthespotsononedominoandontwodominoes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

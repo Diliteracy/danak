@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="3a">
 		<phrasegroup id="DEMO">
 			<phrase>3_look</phrase>
@@ -253,6 +255,275 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_look</phrase>
+			<phrase>sam_3_twocakes</phrase>
+			<phrase>sam_3_addonecake</phrase>
+			<phrase>sam_3_nowtherearethreecakes</phrase>
+			<phrase>sam_3_one</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_three_end</phrase>
+			<phrase>sam_3_touchthree</phrase>
+			<phrase>sam_3_lookhowweshowit</phrase>
+			<phrase>sam_3_thismeansadd</phrase>
+			<phrase>sam_3_thismeansgivesorequals</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_one</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_three_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_nowyourturn</phrase>
+			<phrase>sam_3_twocakes</phrase>
+			<phrase>sam_3_addtwocakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanycakesaretherenow</phrase>
+			<phrase>sam_3_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanycakesaretherenow</phrase>
+			<phrase>sam_3_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_four_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_twocakes</phrase>
+			<phrase>sam_3_addthreecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanycakesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanycakesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_five_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_threesweets</phrase>
+			<phrase>sam_3_addthreesweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanysweetsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanysweetsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_six_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_twosweets</phrase>
+			<phrase>sam_3_addfoursweets</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanysweetsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanysweetsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_four</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_six_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_fourapples</phrase>
+			<phrase>sam_3_addoneapple</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_four</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_one</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_five_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_fourapples</phrase>
+			<phrase>sam_3_addthreeapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_four</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_seven_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_threeoranges</phrase>
+			<phrase>sam_3_addfiveoranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyorangesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanyorangesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_five</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_eight_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_fiveoranges</phrase>
+			<phrase>sam_3_addtwooranges</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyorangesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanyorangesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_five</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_seven_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_twobananas</phrase>
+			<phrase>sam_3_addonebanana</phrase>
+			<phrase>sam_3_thenaddtwomorebananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanybananasaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanybananasaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_one</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_five_end</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_onebanana</phrase>
+			<phrase>sam_3_addthreebananas</phrase>
+			<phrase>sam_3_thenaddthreemorebananas</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanybananasaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_howmanybananasaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_one</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_add</phrase>
+			<phrase>sam_3_three</phrase>
+			<phrase>sam_3_equals</phrase>
+			<phrase>sam_3_seven_end</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_goodyouaddedthingsandyoumetthesignsthatmeanaddandequals</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
