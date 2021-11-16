@@ -122,10 +122,10 @@
 
 	<event id="sam_6a">
 		<phrasegroup id="DEMO">
-			<phrase>6_look</phrase>
-			<phrase>6_youcancolourinallthewhiteshapeslikethis</phrase>
-			<phrase>6_greenforthetriangles</phrase>
-			<phrase>6_pinkforthecircles</phrase>
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_youcancolourinallthewhiteshapeslikethis</phrase>
+			<phrase>sam_6_greenforthetriangles</phrase>
+			<phrase>sam_6_pinkforthecircles</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sam_6b">
