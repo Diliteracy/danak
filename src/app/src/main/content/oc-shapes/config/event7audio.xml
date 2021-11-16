@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="7a">
 		<phrasegroup id="DEMO">
 			<phrase>7_lookattheduckanditseggsyoucancolourinthepicture</phrase>
@@ -37,6 +39,92 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="select">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="snap_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_1">
+			<phrase>1_a</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_2">
+			<phrase>1_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_3">
+			<phrase>1_c</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_4">
+			<phrase>1_d</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_5">
+			<phrase>1_e</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_6">
+			<phrase>1_f</phrase>
+		</phrasegroup>
+		<phrasegroup id="quack">
+			<phrase>7a_quack</phrase>
+		</phrasegroup>
+		<phrasegroup id="train">
+			<phrase>whistle</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_lookattheduckanditseggsyoucancolourinthepicture</phrase>
+			<phrase>sam_7_likethis</phrase>
+			<phrase>sam_7_triangle</phrase>
+			<phrase>sam_7_triangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_colourinallthewhiteshapesinthepicture</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_lookatthesteamtraincolourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_thereisahouseamongthetreescolourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_7_welldoneyoucolouredinthreepictures</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

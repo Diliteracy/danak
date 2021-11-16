@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "1108"
+    },
+    {
+        "id": "4zs",
+        "target": "OC_Shapes_S1",
+        "config": "oc-shapes",
+        "params": "event1/presenter=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1017",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1108"
     }
 ]
