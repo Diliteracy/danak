@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="6a">
 		<phrasegroup id="DEMO">
 			<phrase>6_look</phrase>
@@ -75,6 +77,124 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="select">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="snap_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_1">
+			<phrase>1_a</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_2">
+			<phrase>1_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_3">
+			<phrase>1_c</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_4">
+			<phrase>1_d</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_5">
+			<phrase>1_e</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_6">
+			<phrase>1_f</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_youcancolourinallthewhiteshapeslikethis</phrase>
+			<phrase>sam_6_greenforthetriangles</phrase>
+			<phrase>sam_6_pinkforthecircles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowyourturn</phrase>
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_usethecolourfortriangles</phrase>
+			<phrase>sam_6_usethecolourforcircles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowcolourinallthesewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_usethecolourfortriangles</phrase>
+			<phrase>sam_6_usethecolourforrectangles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_usethecolourforsquares</phrase>
+			<phrase>sam_6_usethecolourforcircles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_colourinthesewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_usethecolourforcircles</phrase>
+			<phrase>sam_6_usethecolourforsquares</phrase>
+			<phrase>sam_6_usethecolourforovals</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowdothese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_colourinallthewhiteshapes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_usethecolourfortriangles</phrase>
+			<phrase>sam_6_usethecolourforcircles</phrase>
+			<phrase>sam_6_usethecolourforovals</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_verygoodyoucolouredinalltheshapescorrectly</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

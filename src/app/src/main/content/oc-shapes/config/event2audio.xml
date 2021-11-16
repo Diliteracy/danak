@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="2a">
 		<phrasegroup id="DEMO">
 			<phrase>2_toucheachshapetohearitsname</phrase>
@@ -261,6 +263,310 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="select">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="snap_object">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_1">
+			<phrase>1_a</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_2">
+			<phrase>1_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_3">
+			<phrase>1_c</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_4">
+			<phrase>1_d</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_5">
+			<phrase>1_e</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_6">
+			<phrase>1_f</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_2a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_toucheachshapetohearitsname</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_toucheachshapetohearitsname</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_acircleitisround</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_2_acircleitisround</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_2_anovalitislikeastretchedcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_2_anovalitislikeastretchedcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_2_atriangleithasthreesides</phrase>
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+			<phrase>sam_2_three_end</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT4">
+			<phrase>sam_2_atriangleithasthreesides</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO5">
+			<phrase>sam_2_arectangleithasfoursides</phrase>
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+			<phrase>sam_2_three</phrase>
+			<phrase>sam_2_four</phrase>
+			<phrase>sam_2_thesetwoarethesamelength</phrase>
+			<phrase>sam_2_andthesetwoarethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT5">
+			<phrase>sam_2_arectangleithasfoursidestheoppositesidesarethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO6">
+			<phrase>sam_2_asquareithasfoursides</phrase>
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+			<phrase>sam_2_three</phrase>
+			<phrase>sam_2_four</phrase>
+			<phrase>sam_2_theyareallthesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT6">
+			<phrase>sam_2_asquareithasfoursidestheyareallthesamelength</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_choosethecircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosethecircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_acircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_choosethecircle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_choosetheoval</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosetheoval</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_anoval</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_choosetheoval</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_choosethetriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosethetriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_atriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_choosethetriangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_choosethesquare</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosethesquare</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_asquare</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_choosethesquare</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowchoosetherectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosetherectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_arectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_choosetherectangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowwhichshapehereisasquare</phrase>
+			<phrase>sam_2_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichshapeisasquare</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_whichshapeisasquare</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichshapeisanoval</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichshapeisanoval</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_whichshapeisanoval</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichshapeisatriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichshapeisatriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_whichshapeisatriangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichshapeisarectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichshapeisarectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_whichshapeisarectangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichshapeisacircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichshapeisacircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_whichshapeisacircle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_nowlookatthispicture</phrase>
+			<phrase>sam_2_thesunislikeacircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_findtwomorecirclesinthepicture</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_lookfortwocircles</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT2">
+			<phrase>sam_2_tworoundwheels</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookforadifferentcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookfortwocircles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowfindtwothingsshapedlikesquares</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_nowfindtwothingsshapedlikesquares</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT2">
+			<phrase>sam_2_twosquarewindows</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookfortwosquares</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findonethingshapedlikearectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findonethingshapedlikearectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_yesthedoorislikearectangle</phrase>
+			<phrase>sam_2_yesthehouseislikearectangle</phrase>
+			<phrase>sam_2_yesthetreetrunklookslikearectangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookforarectangle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findtwothingsshapedliketriangles</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findtwothingsshapedliketriangles</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_2_one</phrase>
+			<phrase>sam_2_two</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT2">
+			<phrase>sam_2_thosetreesareliketriangles</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookforatriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_welldoneyoupickedoutfivedifferentshapesinthissection</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
