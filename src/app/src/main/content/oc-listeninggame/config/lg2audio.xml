@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20171204.113934600">
+
+	<!--    sara (default)    -->
+
 	<event id="a">
 		<phrasegroup id="DEMO">
 			<phrase>lg2_nowwelllistentoletternames</phrase>
@@ -34,4 +37,42 @@
 			<phrase>magic_harp_2</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_lg2_nowwelllistentoletternames</phrase>
+			<phrase>sam_lg2_youwillchooseletterstomatchwhatyouhear</phrase>
+			<phrase>sam_lg2_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_lg2_listenthenchooseletterstomatchthenames</phrase>
+			<phrase>sam_lg2_thismighthelp</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_c">
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sam_lg2_listenthenchoose</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_lg2_welldoneyoumatchedletterstotheirnames</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="shutter_open">
+			<phrase>cf_jawbone_shorter3</phrase>
+		</phrasegroup>
+		<phrasegroup id="shutter_close">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="stars">
+			<phrase>magic_harp_2</phrase>
+		</phrasegroup>
+	</event>
+
 </audio>
