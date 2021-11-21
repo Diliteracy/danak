@@ -22,6 +22,7 @@ import android.text.TextPaint;
 import android.util.ArrayMap;
 import android.util.Log;
 
+import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGradientPath;
@@ -1422,7 +1423,10 @@ public class OBSectionController extends OBViewController {
 
     void _playAudio(String fileName) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            OBAudioManager.audioManager.startPlaying(fileName);
+            boolean numeric = StringUtils.isNumeric(StringUtils.substring(fileName,2));
+            if (numeric)
+            OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+            else OBAudioManager.audioManager.startPlaying(fileName);
         } else {
             if (fileName != null)
                 fileName = fileName;
