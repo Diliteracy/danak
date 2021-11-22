@@ -1423,9 +1423,8 @@ public class OBSectionController extends OBViewController {
 
     void _playAudio(String fileName) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            boolean numeric = StringUtils.isNumeric(StringUtils.substring(fileName,2));
-            if (numeric)
-            OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+            if (fileName.startsWith("n_") || fileName.startsWith("plc"))
+                OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
             else OBAudioManager.audioManager.startPlaying(fileName);
         } else {
             if (fileName != null)
