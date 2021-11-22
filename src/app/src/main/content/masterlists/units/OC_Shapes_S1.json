@@ -17,7 +17,7 @@
         "id": "4zs",
         "target": "OC_Shapes_S1",
         "config": "oc-shapes",
-        "params": "event1/presenter=sam",
+        "params": "event1/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

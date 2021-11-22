@@ -17,7 +17,7 @@
         "id": "uio",
         "target": "OC_Sorting_S6",
         "config": "oc-sorting",
-        "params": "event6/presenter=sam",
+        "params": "event6/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
