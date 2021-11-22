@@ -17,7 +17,7 @@
         "id": "Xgj",
         "target": "OC_Count20_S1",
         "config": "oc-count20",
-        "params": "event1/presenter=sam",
+        "params": "event1/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

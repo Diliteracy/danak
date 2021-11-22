@@ -17,7 +17,7 @@
         "id": "8Ox",
         "target": "OC_Counting5and10_S5",
         "config": "oc-counting5and10",
-        "params": "event5/presenter=sam",
+        "params": "event5/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

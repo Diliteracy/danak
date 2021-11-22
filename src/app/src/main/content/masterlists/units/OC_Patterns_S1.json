@@ -17,7 +17,7 @@
         "id": "T5R",
         "target": "OC_Patterns_S1",
         "config": "oc-patterns",
-        "params": "event1/presenter=sam",
+        "params": "event1/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

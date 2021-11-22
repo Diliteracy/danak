@@ -17,7 +17,7 @@
         "id": "UFt",
         "target": "OC_Sharing_S1",
         "config": "oc-sharing",
-        "params": "event1/presenter=sam",
+        "params": "event1/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
