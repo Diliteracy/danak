@@ -17,7 +17,7 @@
         "id": "KEv",
         "target": "OC_Counting5and10_S1",
         "config": "oc-counting5and10",
-        "params": "event1/presenter=sam",
+        "params": "event1/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

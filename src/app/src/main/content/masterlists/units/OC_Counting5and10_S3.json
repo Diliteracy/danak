@@ -17,7 +17,7 @@
         "id": "hEw",
         "target": "OC_Counting5and10_S3",
         "config": "oc-counting5and10",
-        "params": "event3/presenter=sam",
+        "params": "event3/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

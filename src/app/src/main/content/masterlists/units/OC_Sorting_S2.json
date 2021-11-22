@@ -17,7 +17,7 @@
         "id": "wnh",
         "target": "OC_Sorting_S2",
         "config": "oc-sorting",
-        "params": "event2/presenter=sam",
+        "params": "event2/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

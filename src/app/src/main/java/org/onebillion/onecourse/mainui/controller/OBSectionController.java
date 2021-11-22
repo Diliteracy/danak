@@ -367,7 +367,7 @@ public class OBSectionController extends OBViewController {
         inited = true;
         processParams();
 
-        String presenterName = parameters.get("presenter");
+        String presenterName = parameters.get("presenterName");
         presenterPrefix = presenterName == null
                 || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
 

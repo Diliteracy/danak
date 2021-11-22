@@ -157,7 +157,7 @@ public class SessionController {
                             && !(currentSection instanceof IDisallowHourMenu)) {
                         cleanUpAllSections();
                         new DisallowHourMenu().open(0,
-                                "presenter=" + getPresenterNameOfActiveList());
+                                "presenterName=" + getPresenterNameOfActiveList());
                     } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
                             && currentSection instanceof IDisallowHourMenu) {
                         cleanUpAllSections();
@@ -314,7 +314,7 @@ public class SessionController {
 
             // نمایش منو
             new LowBatteryMenu().open(0,
-                    "presenter=" + getPresenterNameOfActiveList());
+                    "presenterName=" + getPresenterNameOfActiveList());
             return true;
         }
         return true;
@@ -352,7 +352,7 @@ public class SessionController {
 
     private void onSplashScreenClick() {
         splashScreenMenu.close(() -> onSplashScreenMenuClosed(false));
-        new StudyMenu().open(0, "presenter=" + getPresenterNameOfActiveList());
+        new StudyMenu().open(0, "presenterName=" + getPresenterNameOfActiveList());
     }
 
     /**
@@ -438,7 +438,7 @@ public class SessionController {
 
         if (!sectionExited) {
             new GridMenu().open(0,
-                    "presenter=" + getPresenterNameOfActiveList());
+                    "presenterName=" + getPresenterNameOfActiveList());
         }
     }
 
@@ -536,7 +536,7 @@ public class SessionController {
      */
     private void gridMenuOnPlayZoneBoxClick() {
         String parameters =
-                "menu_playzone/intro=true/first=true/presenter=" + getPresenterNameOfActiveList();
+                "menu_playzone/intro=true/first=true/presenterName=" + getPresenterNameOfActiveList();
         new PlayZoneMenu().open(0, parameters);
     }
 
@@ -909,7 +909,7 @@ public class SessionController {
                             .setWorkDayCompleted(currentUserId, activeListId, true);
                     gridOpenedByRemus = true;
                     new GridMenu().open(0,
-                            "presenter=" + getPresenterNameOfActiveList());
+                            "presenterName=" + getPresenterNameOfActiveList());
                 }
                 break;
             case "bazgasht":
@@ -921,7 +921,7 @@ public class SessionController {
                     preferencesManager.getUnitExtraDataManager()
                             .setWorkDayCompleted(currentUserId, activeListId, false);
                     new SplashScreenMenu().open(0,
-                            "presenter=" + getPresenterNameOfActiveList());
+                            "presenterName=" + getPresenterNameOfActiveList());
                 }
                 break;
             case "danak":
@@ -1200,10 +1200,10 @@ public class SessionController {
                 .isWorkDayCompleted(currentUserId, activeListId)) {
             gridOpenedByRemus = true;
             new GridMenu().open(0,
-                    "presenter=" + getPresenterNameOfActiveList());
+                    "presenterName=" + getPresenterNameOfActiveList());
         } else {
             new SplashScreenMenu().open(0,
-                    "presenter=" + getPresenterNameOfActiveList());
+                    "presenterName=" + getPresenterNameOfActiveList());
         }
     }
 
