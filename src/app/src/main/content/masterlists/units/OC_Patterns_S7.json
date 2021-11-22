@@ -17,7 +17,7 @@
         "id": "Gtq",
         "target": "OC_Patterns_S7",
         "config": "oc-patterns",
-        "params": "event7/presenter=sam",
+        "params": "event7/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

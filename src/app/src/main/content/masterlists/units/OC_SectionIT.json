@@ -17,7 +17,7 @@
         "id": "brA",
         "target": "OC_SectionIT",
         "config": "oc-introduction",
-        "params": "eventit/presenter=sam",
+        "params": "eventit/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
