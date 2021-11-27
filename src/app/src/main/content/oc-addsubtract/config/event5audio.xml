@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="DEMO">
 			<phrase>5_lookonedinosaur</phrase>
@@ -301,6 +304,314 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="equation">
+			<phrase>equation</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_lookonedinosaur</phrase>
+			<phrase>sam_5_one</phrase>
+			<phrase>sam_5_itouchthelinetoaddthesameagain</phrase>
+			<phrase>sam_5_nowtherearetwodinosaurs</phrase>
+			<phrase>sam_5_oneplusoneequalstwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_twogiraffes</phrase>
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanygiraffesaretherenow</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanygiraffesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain</phrase>
+			<phrase>sam_5_howmanygiraffesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_twoplustwoequalsfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_threelions</phrase>
+			<phrase>sam_5_addthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanylionsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanylionsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_5_countagain_5c</phrase>
+			<phrase>sam_5_howmanylionsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_threeplusthreeequalssix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_fourmonkeys</phrase>
+			<phrase>sam_5_addthesameagain_5d</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanymonkeysaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanymonkeysaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT" >
+			<phrase>sam_5_countagain_5d</phrase>
+			<phrase>sam_5_howmanymonkeysaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fourplusfourequalseight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_fiveparrots</phrase>
+			<phrase>sam_5_addthesameagain_5e</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyparrotsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanyparrotsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5e</phrase>
+			<phrase>sam_5_howmanyparrotsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fiveplusfiveequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_sixducks</phrase>
+			<phrase>sam_5_addthesameagain_5f</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyducksaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanyducksaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5f</phrase>
+			<phrase>sam_5_howmanyducksaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sixplussixequalstwelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_sevenfish</phrase>
+			<phrase>sam_5_addthesameagain_5g</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5f</phrase>
+			<phrase>sam_5_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sevenplussevenequalsfourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_eightbirds</phrase>
+			<phrase>sam_5_addthesameagain_5h</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5f</phrase>
+			<phrase>sam_5_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_eightpluseightequalssixteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_ninebutterflies</phrase>
+			<phrase>sam_5_addthesameagain_5i</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanybutterfliesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanybutterfliesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5i</phrase>
+			<phrase>sam_5_howmanybutterfliesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_nineplusnineequalseighteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_tenladybirds</phrase>
+			<phrase>sam_5_addthesameagain_5j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchthelinetoaddthesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_5_howmanyladybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_howmanyladybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagain_5j</phrase>
+			<phrase>sam_5_howmanyladybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_tenplustenequalstwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowletshaveallthosenumbersagain</phrase>
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sayitwithme</phrase>
+			<phrase>sam_5_oneplusoneequalstwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_saythemallwithme</phrase>
+			<phrase>sam_5_twoplustwoequalsfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5m">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_threeplusthreeequalssix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5n">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fourplusfourequalseight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5o">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fiveplusfiveequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5p">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sixplussixequalstwelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5q">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sevenplussevenequalsfourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5r">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_eightpluseightequalssixteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5s">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_nineplusnineequalseighteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5t">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_touchtheyellowcircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_tenplustenequalstwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_greatyouaddedthesameagainuptotenplustenequalstwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="equation">
 			<phrase>equation</phrase>
 		</phrasegroup>
