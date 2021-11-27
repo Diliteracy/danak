@@ -17,7 +17,7 @@
         "id": "pPu",
         "target": "OC_Patterns_S3",
         "config": "oc-patterns",
-        "params": "event3/presenter=sam",
+        "params": "event3/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
