@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localisation>
+  <phrase id="t_square">mraba</phrase>
+  <phrase id="t_circle">duara</phrase>
+  <phrase id="t_rectangle">mstatili</phrase>
+  <phrase id="t_triangle">pembetatu</phrase>
+  <phrase id="t_hexagon">pembesita</phrase>
+  <phrase id="t_pentagon">pembetano</phrase>
+</localisation>
