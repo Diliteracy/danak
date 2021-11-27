@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180109.093401893">
+
+	<!--    sara (default)    -->
+
 	<event id="6a">
 		<phrasegroup id="DEMO">
 			<phrase>6_letsdosomeaddingandsubtracting</phrase>
@@ -647,6 +650,675 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="numpopon">
+			<phrase>note_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="mcnumpopon">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="objpopon">
+			<phrase>slap</phrase>
+		</phrasegroup>
+		<phrasegroup id="objpopoff">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>wall_slide_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="snapin">
+			<phrase>thud_2_loud</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_letsdosomeaddingandsubtracting</phrase>
+			<phrase>sam_6_lookthreebirds</phrase>
+			<phrase>sam_6_touchinsidetheboxtoaddtwomore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidetheboxtoaddtwomore</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanybirdsaretherealtogether</phrase>
+			<phrase>sam_6_choosethenumberfromhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanybirdsaretherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+			<phrase>sam_6_howmanybirdsaretherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanybirdsaretherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_therearefivebirds</phrase>
+			<phrase>sam_6_letstakeawayyourtwobirdsagain</phrase>
+			<phrase>sam_6_watchme</phrase>
+			<phrase>sam_6_howmanyareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanybirdsareleft</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_threeplustwoequalsfive</phrase>
+			<phrase>sam_6_fiveminustwoequalsthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_countagain</phrase>
+			<phrase>sam_6_howmanybirdsareleft</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_thistimefourfish</phrase>
+			<phrase>sam_6_touchinheretoaddthreemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanyfisharetherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanyfisharetherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+			<phrase>sam_6_howmanyfisharetherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanyfisharetherealtogether</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_therearesevenfish</phrase>
+			<phrase>sam_6_takeawayyourthreefishagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND3">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6b</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanyfishareleft</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fourplusthreeequalsseven</phrase>
+			<phrase>sam_6_sevenminusthreeequalsfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_countagain</phrase>
+			<phrase>sam_6_howmanyfishareleft</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanyfishareleft</phrase>
+			<phrase>sam_6_choosethenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_fiveflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addfourmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_6_touchinsidetheboxtoaddfourmoreflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanyflowersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanyflowersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+			<phrase>sam_6_howmanyflowersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanyflowersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_therearenineflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyourfourflowersagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanyflowersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fiveplusfourequalsnine</phrase>
+			<phrase>sam_6_nineminusfourequalsfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_countagain</phrase>
+			<phrase>sam_6_howmanyflowersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanyflowersareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_sixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addthreemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanycakesaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanycakesaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanycakesaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_ninecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyourthreecakesagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6d</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanycakesareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_sixplusthreeequalsnine</phrase>
+			<phrase>sam_6_nineminusthreeequalssix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanycakesareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_eightdiamonds</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addthreemore_6e</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanydiamondsaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanydiamondsaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanydiamondsaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_elevendiamonds</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyourthreediamondsagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6e</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanydiamondsareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_eightplusthreeequalseleven</phrase>
+			<phrase>sam_6_elevenminusthreeequalseight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanydiamondsareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_fourcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addsixmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_therearetencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyoursixcountersagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6f</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fourplussixequalsten</phrase>
+			<phrase>sam_6_tenminussixequalsfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_threecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addninemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_countagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_twelvecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyourninecountersagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_threeplusnineequalstwelve</phrase>
+			<phrase>sam_6_twelveminusnineequalsthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_thistimenocounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_addthreecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchinsidethebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_lookagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_6_howmanycountersaretherealtogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_therearethreecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_takeawayyourcountersagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_6_touchinsidetheboxagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_howmanyareleft_6f</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_zeroplusthreeequalsthree</phrase>
+			<phrase>sam_6_threeminusthreeequalszero</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sam_6_howmanycountersareleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale6h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_welldoneyousawhowaddingandsubtractingarelinked</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_letsdosomeaddingandsubtracting</phrase>
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_whatisfourplusthree</phrase>
+			<phrase>sam_6_ichoosetheanswerfromhere</phrase>
+			<phrase>sam_6_nowwhatgoeshere</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fourplusthreeequalsseven_6i</phrase>
+			<phrase>sam_6_sevenminusthreeequalsfour_6i</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fiveplusfour</phrase>
+			<phrase>sam_6_whatstheanswer</phrase>
+			<phrase>sam_6_dragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_whatsthemissingnumberthistime</phrase>
+			<phrase>sam_6_dragitintoplace_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fiveplusfourequalsnine_6j</phrase>
+			<phrase>sam_6_nineminusfourequalsfive_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_whatsthemissingnumberthistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_tenplustwoequalstwelve</phrase>
+			<phrase>sam_6_twelveminustwoequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowthisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheanswerintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_eightplusfiveequalsthirteen</phrase>
+			<phrase>sam_6_thirteenminusfiveequalseight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fillinthemissingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_andagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fourteenplusthreeequalsseventeen</phrase>
+			<phrase>sam_6_seventeenminusthreeequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_anotheroneforyou</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_fifteenplusfiveequalstwenty</phrase>
+			<phrase>sam_6_twentyminusfiveequalsfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythisone_6o</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_twelveplusfourequalssixteen</phrase>
+			<phrase>sam_6_sixteenminusfourequalstwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6p">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_ninepluszeroequalsnine</phrase>
+			<phrase>sam_6_nineminuszeroequalsnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6q">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_zeroplustwelveequalstwelve</phrase>
+			<phrase>sam_6_twelveminustwelveequalszero</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6r">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_nineplusfiveequalsfourteen</phrase>
+			<phrase>sam_6_fourteenminusfiveequalsnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6s">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_6_dragthemissingnumberintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_sevenpluseightequalsfifteen</phrase>
+			<phrase>sam_6_fifteenminuseightequalsseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_tryagain_6j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_welldoneyousawhowaddingandsubtractingarelinked</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="numpopon">
 			<phrase>note_1</phrase>
 		</phrasegroup>

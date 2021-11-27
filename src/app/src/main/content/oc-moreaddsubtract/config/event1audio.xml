@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -345,6 +348,403 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="rowon">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="gridon">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="equon">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="inbox">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="repeatequon">
+			<phrase>clack_can_opening</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_0">
+			<phrase>note_beepy_0</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_1">
+			<phrase>note_beepy_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_2">
+			<phrase>note_beepy_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_3">
+			<phrase>note_beepy_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_4">
+			<phrase>note_beepy_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_5">
+			<phrase>note_beepy_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_6">
+			<phrase>note_beepy_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_7">
+			<phrase>note_beepy_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_8">
+			<phrase>note_beepy_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_9">
+			<phrase>note_beepy_9</phrase>
+		</phrasegroup>
+		<phrasegroup id="note_10">
+			<phrase>note_beepy_10</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowlook</phrase>
+			<phrase>sam_1_tencountersineachrow</phrase>
+			<phrase>sam_1_thisrowhastenbluecounters</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_whichrowhasninebluecountersandonegreenone</phrase>
+			<phrase>sam_1_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichrowhasninebluecountersandonegreenone</phrase>
+			<phrase>sam_1_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_lookagain</phrase>
+			<phrase>sam_1_whichrowhasninebluecountersandonegreenone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichrowhassevenbluecountersandthreegreenones</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichrowhassevenbluecountersandthreegreenones</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+			<phrase>sam_1_whichrowhassevenbluecountersandthreegreenones</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichrowhaseightbluecountersandtwogreenones</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichrowhaseightbluecountersandtwogreenones</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+			<phrase>sam_1_whichrowhaseightbluecountersandtwogreenones</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowletsputthenumbersin</phrase>
+			<phrase>sam_1_anumberismissing</phrase>
+			<phrase>sam_1_iwillfillitin</phrase>
+			<phrase>sam_1_therearenogreencountershere</phrase>
+			<phrase>sam_1_soichoosezero</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_plus</phrase>
+			<phrase>sam_1_zero</phrase>
+			<phrase>sam_1_equals</phrase>
+			<phrase>sam_1_ten_1f</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+			<phrase>sam_1_whichnumberismissingthistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_plus_1g</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_equals_1g</phrase>
+			<phrase>sam_1_ten_1g</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+			<phrase>sam_1_fillitin</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_eightplustwoequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichnumberismissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sevenplusthreeequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowforsomemorerows</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_fillinthemissingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sixplusfourequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fiveplusfiveequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fourplussixequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_threeplussevenequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_countagain</phrase>
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1n">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_andthelastthreerows</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_twopluseightequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_thinkagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1o">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_oneplusnineequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_thinkagain</phrase>
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1p">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichnumbershouldgointhebox</phrase>
+			<phrase>sam_1_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_zeroplustenequalsten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_thinkagain</phrase>
+			<phrase>sam_1_whatsthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1q">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_andagaintencountersineachrow</phrase>
+			<phrase>sam_1_lookatthepattern</phrase>
+			<phrase>sam_1_touchthisredbutton</phrase>
+			<phrase>sam_1_andsaythesumwithme</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1r">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_tenpluszeroequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_touchtheredbuttonagain</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_nineplusoneequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_eightplustwoequalsten_1t</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1u">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sevenplusthreeequalsten_1u</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1v">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sixplusfourequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1w">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fiveplusfiveequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1x">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fourplussixequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1y">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_threeplussevenequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1z">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_twopluseightequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1za">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_oneplusnineequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1zb">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchtheredbutton</phrase>
+			<phrase>sam_1_thensaythesumwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_zeroplustenequalsten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_welldoneyoulookedatthewaystomaketen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="rowon">
 			<phrase>click_chink</phrase>
 		</phrasegroup>
