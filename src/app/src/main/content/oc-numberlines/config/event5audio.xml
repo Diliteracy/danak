@@ -1,0 +1,1347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180102.093532515">
+
+	<!--    sara (default)    -->
+
+	<event id="5a">
+		<phrasegroup id="DEMO">
+			<phrase>5_lookatthetomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_howmanyarethere</phrase>
+			<phrase>5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_countthetomatoes</phrase>
+			<phrase>5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_countthetomatoes</phrase>
+			<phrase>5_thentouchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5c">
+		<phrasegroup id="DEMO">
+			<phrase>5_nowtakeawaytwotomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_dragthemtothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_dragtwotomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_draganothertomatotothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_dragtwotomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_draganothertomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5d">
+		<phrasegroup id="PROMPT">
+			<phrase>5_howmanytomatoesareleftontheplate</phrase>
+			<phrase>5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_countthetomatoes</phrase>
+			<phrase>5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_countthetomatoes</phrase>
+			<phrase>5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yesthreetomatoes</phrase>
+			<phrase>5_five</phrase>
+			<phrase>5_minus</phrase>
+			<phrase>5_two</phrase>
+			<phrase>5_equals</phrase>
+			<phrase>5_three</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5e">
+		<phrasegroup id="DEMO">
+			<phrase>5_letsshowitonthenumberline</phrase>
+			<phrase>5_thisstartswithfive</phrase>
+			<phrase>5_butthistimewearetakingawaysoweputfiveattheendoftheline</phrase>
+			<phrase>5_iwanttotakeawaytwo</phrase>
+			<phrase>5_soimaketwojumpsback</phrase>
+			<phrase>5_likethis</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5g">
+		<phrasegroup id="PROMPT">
+			<phrase>5_yourturn</phrase>
+			<phrase>5_maketwojumpsbackstartingatfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_maketwojumpsbackstartingatfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_makeanotherjumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_touchthelineatfivetomakeyourfirstjump</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_touchthelineatfourforyoursecondjump</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5h">
+		<phrasegroup id="PROMPT">
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_lookagain</phrase>
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5i">
+		<phrasegroup id="DEMO">
+			<phrase>5_youstartedatfive</phrase>
+			<phrase>5_thenyoumadetwojumpsback</phrase>
+			<phrase>5_totakeawaytwo</phrase>
+			<phrase>5_youendedatthree</phrase>
+			<phrase>5_soyougottheanswer</phrase>
+			<phrase>5_five_5i</phrase>
+			<phrase>5_minus_5i</phrase>
+			<phrase>5_two_5i</phrase>
+			<phrase>5_equals_5i</phrase>
+			<phrase>5_three_5i</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5j">
+		<phrasegroup id="DEMO">
+			<phrase>5_thistimethereareseventomatoes</phrase>
+			<phrase>5_wewilltakesomeaway</phrase>
+			<phrase>5_sosevengoesattheendofthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_nowtakeawaythreetomatoes</phrase>
+			<phrase>5_dragthemtothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_dragthreetomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_dragthreetomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5l">
+		<phrasegroup id="DEMO">
+			<phrase>5_youtookawaythreetomatoes</phrase>
+			<phrase>5_somakethreejumpsback</phrase>
+			<phrase>5_starthere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_makethreejumpsbackstartingatseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_touchthelineatseventomakeyourfirstjump</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5m">
+		<phrasegroup id="DEMO">
+			<phrase>5_youstartedatseventhenyoumadethreejumpsback</phrase>
+			<phrase>5_one</phrase>
+			<phrase>5_two_5m</phrase>
+			<phrase>5_three_5m</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_youmadethreejumpsback</phrase>
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_youmadethreejumpsback</phrase>
+			<phrase>5_whichnumberdidyoureach</phrase>
+			<phrase>5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yougottheanswer</phrase>
+			<phrase>5_seven</phrase>
+			<phrase>5_minus_5m</phrase>
+			<phrase>5_three_5m2</phrase>
+			<phrase>5_equals_5m</phrase>
+			<phrase>5_four</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5n">
+		<phrasegroup id="DEMO">
+			<phrase>5_therearefourtomatoesontheplate</phrase>
+			<phrase>5_wewanttotakeaway</phrase>
+			<phrase>5_sofourgoeshere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5o">
+		<phrasegroup id="PROMPT">
+			<phrase>5_nowtakeawaythefourtomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_dragfourtomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_dragfourtomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_dragthreemoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5p">
+		<phrasegroup id="DEMO">
+			<phrase>5_youtookawayfourtomatoesso</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_makethreemorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_makethreemorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5q">
+		<phrasegroup id="DEMO">
+			<phrase>5_whatisfourminusfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_touchtheansweronthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_whatisfourminusfour</phrase>
+			<phrase>5_touchtheansweronthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yes</phrase>
+			<phrase>5_four_5q</phrase>
+			<phrase>5_minus_5q</phrase>
+			<phrase>5_four_5q2</phrase>
+			<phrase>5_equals_5q</phrase>
+			<phrase>5_zero</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5r">
+		<phrasegroup id="DEMO">
+			<phrase>5_nextfindtheanswertothis</phrase>
+			<phrase>5_ten</phrase>
+			<phrase>5_minus_5r</phrase>
+			<phrase>5_two_5r</phrase>
+			<phrase>5_itstartswithten</phrase>
+			<phrase>5_sotengoeshere</phrase>
+			<phrase>5_nowyoumusttakeawaytwoso</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>5_whatistenminustwo</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_whatistenminustwo</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_thatsright</phrase>
+			<phrase>5_ten_5r</phrase>
+			<phrase>5_minus_5r2</phrase>
+			<phrase>5_two_5r2</phrase>
+			<phrase>5_equals_5r</phrase>
+			<phrase>5_eight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5s">
+		<phrasegroup id="DEMO">
+			<phrase>5_trythisone</phrase>
+			<phrase>5_thirteen</phrase>
+			<phrase>5_minus_5s</phrase>
+			<phrase>5_four_5s</phrase>
+			<phrase>5_itstartswiththirteen</phrase>
+			<phrase>5_sothirteengoeshere</phrase>
+			<phrase>5_takeawayfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_somakefourjumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_youneedfourjumpsbackfromthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_youneedfourjumpsbackfromthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>5_whatisthirteenminusfour</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_whatisthirteenminusfour</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yes_5s</phrase>
+			<phrase>5_thirteen_5s</phrase>
+			<phrase>5_minus_5s2</phrase>
+			<phrase>5_four_5s2</phrase>
+			<phrase>5_equals_5s</phrase>
+			<phrase>5_nine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5t">
+		<phrasegroup id="DEMO">
+			<phrase>5_heresanotherforyou</phrase>
+			<phrase>5_twenty</phrase>
+			<phrase>5_minus_5t</phrase>
+			<phrase>5_six</phrase>
+			<phrase>5_itstartswithtwenty</phrase>
+			<phrase>5_sotwentygoeshere</phrase>
+			<phrase>5_nowmakethejumpstoshowthispart</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_makejumpsbackfromtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_youneedsixjumpsbackfromtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>5_whatistwentyminussix</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_whatistwentyminussix</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_good</phrase>
+			<phrase>5_twenty_5t</phrase>
+			<phrase>5_minus_5t2</phrase>
+			<phrase>5_six_5t</phrase>
+			<phrase>5_equals_5t</phrase>
+			<phrase>5_fourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5u">
+		<phrasegroup id="DEMO">
+			<phrase>5_nowtrythisone</phrase>
+			<phrase>5_eight_5u</phrase>
+			<phrase>5_minus_5u</phrase>
+			<phrase>5_eight_5u2</phrase>
+			<phrase>5_itstartswitheight</phrase>
+			<phrase>5_soiputeighthere</phrase>
+			<phrase>5_makethejumpsforthispart</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_youneedeightjumpsbackfromeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>5_whatiseightminuseight</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_whatiseightminuseight</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_welldone</phrase>
+			<phrase>5_eight_5u3</phrase>
+			<phrase>5_minus_5u2</phrase>
+			<phrase>5_eight_5u4</phrase>
+			<phrase>5_equals_5u</phrase>
+			<phrase>5_zero_5u</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5v">
+		<phrasegroup id="DEMO">
+			<phrase>5_onemore</phrase>
+			<phrase>5_sixteen</phrase>
+			<phrase>5_minus_5v</phrase>
+			<phrase>5_seven_5v</phrase>
+			<phrase>5_weputsixteenhere</phrase>
+			<phrase>5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_youneedsevenjumpsbackfromsixteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>5_whatissixteenminusseven</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>5_whatissixteenminusseven</phrase>
+			<phrase>5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_thatsright</phrase>
+			<phrase>5_sixteen_5v</phrase>
+			<phrase>5_minus_5v2</phrase>
+			<phrase>5_seven_5v2</phrase>
+			<phrase>5_equals_5v</phrase>
+			<phrase>5_nine_5v</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale5v">
+		<phrasegroup id="DEMO">
+			<phrase>5_excellentyouusednumberlinestosubtract</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5w">
+		<phrasegroup id="DEMO">
+			<phrase>5_letsdomoreworkwithnumberlines</phrase>
+			<phrase>5_ithastenattheend</phrase>
+			<phrase>5_andthreejumpsback</phrase>
+			<phrase>5_one_5w</phrase>
+			<phrase>5_two_5w</phrase>
+			<phrase>5_three_5w</phrase>
+			<phrase>5_thelastjumpendsatseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_whichoftheseboxesmatchesthenumberline</phrase>
+			<phrase>5_touchit_5w</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_youreright</phrase>
+			<phrase>5_ten_5w</phrase>
+			<phrase>5_minus_5w</phrase>
+			<phrase>5_one_5w2</phrase>
+			<phrase>5_two_5w2</phrase>
+			<phrase>5_three_5w2</phrase>
+			<phrase>5_equals_5w</phrase>
+			<phrase>5_seven_5w</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_tryagain</phrase>
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5x">
+		<phrasegroup id="DEMO">
+			<phrase>5_anothernumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_choosetheboxthatmatchesit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yes_5s</phrase>
+			<phrase>5_fifteen</phrase>
+			<phrase>5_minus_5w</phrase>
+			<phrase>5_one_5w2</phrase>
+			<phrase>5_two_5w2</phrase>
+			<phrase>5_three_5w2</phrase>
+			<phrase>5_four_5x</phrase>
+			<phrase>5_five_5x</phrase>
+			<phrase>5_equals_5w</phrase>
+			<phrase>5_ten_5x</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_tryagain</phrase>
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5y">
+		<phrasegroup id="DEMO">
+			<phrase>5_anewnumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_whichboxmatchesit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_thatsright</phrase>
+			<phrase>5_seventeen</phrase>
+			<phrase>5_minus_5w</phrase>
+			<phrase>5_one_5w2</phrase>
+			<phrase>5_two_5w2</phrase>
+			<phrase>5_three_5w2</phrase>
+			<phrase>5_four_5x</phrase>
+			<phrase>5_equals_5w</phrase>
+			<phrase>5_thirteen_5y</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_tryagain</phrase>
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="5z">
+		<phrasegroup id="DEMO">
+			<phrase>5_nowtrythis</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>5_choosethematch</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>5_yes_5s</phrase>
+			<phrase>5_nineteen</phrase>
+			<phrase>5_minus_5w</phrase>
+			<phrase>5_one_5w2</phrase>
+			<phrase>5_two_5w2</phrase>
+			<phrase>5_three_5w2</phrase>
+			<phrase>5_four_5x</phrase>
+			<phrase>5_five_5x</phrase>
+			<phrase>5_six_5z</phrase>
+			<phrase>5_seven_5z</phrase>
+			<phrase>5_eight_5z</phrase>
+			<phrase>5_equals_5w</phrase>
+			<phrase>5_eleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>5_tryagain</phrase>
+			<phrase>5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>5_greatwecanusenumberlinestoshowsubtraction</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="pop">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="stack_appear">
+			<phrase>kalimba_scale</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale0">
+			<phrase>first_number</phrase>
+		</phrasegroup>
+		<phrasegroup id="egg_pop">
+			<phrase>egg_pop_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="cross_fade">
+			<phrase>magic_harp_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale1">
+			<phrase>xylo_scale_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale2">
+			<phrase>xylo_scale_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale3">
+			<phrase>xylo_scale_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale4">
+			<phrase>xylo_scale_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale5">
+			<phrase>xylo_scale_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale6">
+			<phrase>xylo_scale_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale7">
+			<phrase>xylo_scale_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale8">
+			<phrase>xylo_scale_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_on">
+			<phrase>single_beep_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="number_line_on">
+			<phrase>number_line_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="div_line">
+			<phrase>div_line</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop_on">
+			<phrase>pop_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop_off">
+			<phrase>inhaler_puff</phrase>
+		</phrasegroup>
+		<phrasegroup id="sum_appear">
+			<phrase>sum_appears</phrase>
+		</phrasegroup>
+		<phrasegroup id="bag_shiver">
+			<phrase>paper_scrunch_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="drag">
+			<phrase>drag</phrase>
+		</phrasegroup>
+		<phrasegroup id="arc_reduce">
+			<phrase>arc_reduce_short</phrase>
+		</phrasegroup>
+		<phrasegroup id="arc_reduce2">
+			<phrase>arc_reduce_short2</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_lookatthetomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanyarethere</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_countthetomatoes</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countthetomatoes</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_nowtakeawaytwotomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_dragthemtothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_dragtwotomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_draganothertomatotothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dragtwotomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_draganothertomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanytomatoesareleftontheplate</phrase>
+			<phrase>sam_5_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_countthetomatoes</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countthetomatoes</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yesthreetomatoes</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_minus</phrase>
+			<phrase>sam_5_two</phrase>
+			<phrase>sam_5_equals</phrase>
+			<phrase>sam_5_three</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_letsshowitonthenumberline</phrase>
+			<phrase>sam_5_thisstartswithfive</phrase>
+			<phrase>sam_5_butthistimewearetakingawaysoweputfiveattheendoftheline</phrase>
+			<phrase>sam_5_iwanttotakeawaytwo</phrase>
+			<phrase>sam_5_soimaketwojumpsback</phrase>
+			<phrase>sam_5_likethis</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_maketwojumpsbackstartingatfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_maketwojumpsbackstartingatfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_makeanotherjumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_touchthelineatfivetomakeyourfirstjump</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_touchthelineatfourforyoursecondjump</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_youstartedatfive</phrase>
+			<phrase>sam_5_thenyoumadetwojumpsback</phrase>
+			<phrase>sam_5_totakeawaytwo</phrase>
+			<phrase>sam_5_youendedatthree</phrase>
+			<phrase>sam_5_soyougottheanswer</phrase>
+			<phrase>sam_5_five_5i</phrase>
+			<phrase>sam_5_minus_5i</phrase>
+			<phrase>sam_5_two_5i</phrase>
+			<phrase>sam_5_equals_5i</phrase>
+			<phrase>sam_5_three_5i</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_thistimethereareseventomatoes</phrase>
+			<phrase>sam_5_wewilltakesomeaway</phrase>
+			<phrase>sam_5_sosevengoesattheendofthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowtakeawaythreetomatoes</phrase>
+			<phrase>sam_5_dragthemtothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_dragthreetomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dragthreetomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_youtookawaythreetomatoes</phrase>
+			<phrase>sam_5_somakethreejumpsback</phrase>
+			<phrase>sam_5_starthere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_makethreejumpsbackstartingatseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_touchthelineatseventomakeyourfirstjump</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_youstartedatseventhenyoumadethreejumpsback</phrase>
+			<phrase>sam_5_one</phrase>
+			<phrase>sam_5_two_5m</phrase>
+			<phrase>sam_5_three_5m</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_youmadethreejumpsback</phrase>
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_youmadethreejumpsback</phrase>
+			<phrase>sam_5_whichnumberdidyoureach</phrase>
+			<phrase>sam_5_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yougottheanswer</phrase>
+			<phrase>sam_5_seven</phrase>
+			<phrase>sam_5_minus_5m</phrase>
+			<phrase>sam_5_three_5m2</phrase>
+			<phrase>sam_5_equals_5m</phrase>
+			<phrase>sam_5_four</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5n">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_therearefourtomatoesontheplate</phrase>
+			<phrase>sam_5_wewanttotakeaway</phrase>
+			<phrase>sam_5_sofourgoeshere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowtakeawaythefourtomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_dragfourtomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dragfourtomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_dragthreemoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_5_dragtwomoretomatoestothebag</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_dragonemoretomatotothebag</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5p">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_youtookawayfourtomatoesso</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_makethreemorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_makefourjumpsbackstartingatfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_makethreemorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_5_maketwomorejumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5q">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_whatisfourminusfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_touchtheansweronthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_whatisfourminusfour</phrase>
+			<phrase>sam_5_touchtheansweronthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yes</phrase>
+			<phrase>sam_5_four_5q</phrase>
+			<phrase>sam_5_minus_5q</phrase>
+			<phrase>sam_5_four_5q2</phrase>
+			<phrase>sam_5_equals_5q</phrase>
+			<phrase>sam_5_zero</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5r">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_nextfindtheanswertothis</phrase>
+			<phrase>sam_5_ten</phrase>
+			<phrase>sam_5_minus_5r</phrase>
+			<phrase>sam_5_two_5r</phrase>
+			<phrase>sam_5_itstartswithten</phrase>
+			<phrase>sam_5_sotengoeshere</phrase>
+			<phrase>sam_5_nowyoumusttakeawaytwoso</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_maketwojumpsbackstartingatten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_makeonemorejumpback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_5_whatistenminustwo</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_whatistenminustwo</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_thatsright</phrase>
+			<phrase>sam_5_ten_5r</phrase>
+			<phrase>sam_5_minus_5r2</phrase>
+			<phrase>sam_5_two_5r2</phrase>
+			<phrase>sam_5_equals_5r</phrase>
+			<phrase>sam_5_eight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5s">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_trythisone</phrase>
+			<phrase>sam_5_thirteen</phrase>
+			<phrase>sam_5_minus_5s</phrase>
+			<phrase>sam_5_four_5s</phrase>
+			<phrase>sam_5_itstartswiththirteen</phrase>
+			<phrase>sam_5_sothirteengoeshere</phrase>
+			<phrase>sam_5_takeawayfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_somakefourjumpsback</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_youneedfourjumpsbackfromthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_youneedfourjumpsbackfromthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_5_whatisthirteenminusfour</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_whatisthirteenminusfour</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yes_5s</phrase>
+			<phrase>sam_5_thirteen_5s</phrase>
+			<phrase>sam_5_minus_5s2</phrase>
+			<phrase>sam_5_four_5s2</phrase>
+			<phrase>sam_5_equals_5s</phrase>
+			<phrase>sam_5_nine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5t">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_heresanotherforyou</phrase>
+			<phrase>sam_5_twenty</phrase>
+			<phrase>sam_5_minus_5t</phrase>
+			<phrase>sam_5_six</phrase>
+			<phrase>sam_5_itstartswithtwenty</phrase>
+			<phrase>sam_5_sotwentygoeshere</phrase>
+			<phrase>sam_5_nowmakethejumpstoshowthispart</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_makejumpsbackfromtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_youneedsixjumpsbackfromtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_5_whatistwentyminussix</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_whatistwentyminussix</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_good</phrase>
+			<phrase>sam_5_twenty_5t</phrase>
+			<phrase>sam_5_minus_5t2</phrase>
+			<phrase>sam_5_six_5t</phrase>
+			<phrase>sam_5_equals_5t</phrase>
+			<phrase>sam_5_fourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5u">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_nowtrythisone</phrase>
+			<phrase>sam_5_eight_5u</phrase>
+			<phrase>sam_5_minus_5u</phrase>
+			<phrase>sam_5_eight_5u2</phrase>
+			<phrase>sam_5_itstartswitheight</phrase>
+			<phrase>sam_5_soiputeighthere</phrase>
+			<phrase>sam_5_makethejumpsforthispart</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_youneedeightjumpsbackfromeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_5_whatiseightminuseight</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_whatiseightminuseight</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_welldone</phrase>
+			<phrase>sam_5_eight_5u3</phrase>
+			<phrase>sam_5_minus_5u2</phrase>
+			<phrase>sam_5_eight_5u4</phrase>
+			<phrase>sam_5_equals_5u</phrase>
+			<phrase>sam_5_zero_5u</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5v">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_onemore</phrase>
+			<phrase>sam_5_sixteen</phrase>
+			<phrase>sam_5_minus_5v</phrase>
+			<phrase>sam_5_seven_5v</phrase>
+			<phrase>sam_5_weputsixteenhere</phrase>
+			<phrase>sam_5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_makethejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_youneedsevenjumpsbackfromsixteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4">
+			<phrase>sam_5_whatissixteenminusseven</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT4.REPEAT">
+			<phrase>sam_5_whatissixteenminusseven</phrase>
+			<phrase>sam_5_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT4">
+			<phrase>sam_5_touchthenumberwhereyourlastjumpended</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_thatsright</phrase>
+			<phrase>sam_5_sixteen_5v</phrase>
+			<phrase>sam_5_minus_5v2</phrase>
+			<phrase>sam_5_seven_5v2</phrase>
+			<phrase>sam_5_equals_5v</phrase>
+			<phrase>sam_5_nine_5v</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale5v">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_excellentyouusednumberlinestosubtract</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5w">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_letsdomoreworkwithnumberlines</phrase>
+			<phrase>sam_5_ithastenattheend</phrase>
+			<phrase>sam_5_andthreejumpsback</phrase>
+			<phrase>sam_5_one_5w</phrase>
+			<phrase>sam_5_two_5w</phrase>
+			<phrase>sam_5_three_5w</phrase>
+			<phrase>sam_5_thelastjumpendsatseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_whichoftheseboxesmatchesthenumberline</phrase>
+			<phrase>sam_5_touchit_5w</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_youreright</phrase>
+			<phrase>sam_5_ten_5w</phrase>
+			<phrase>sam_5_minus_5w</phrase>
+			<phrase>sam_5_one_5w2</phrase>
+			<phrase>sam_5_two_5w2</phrase>
+			<phrase>sam_5_three_5w2</phrase>
+			<phrase>sam_5_equals_5w</phrase>
+			<phrase>sam_5_seven_5w</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5x">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_anothernumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_choosetheboxthatmatchesit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yes_5s</phrase>
+			<phrase>sam_5_fifteen</phrase>
+			<phrase>sam_5_minus_5w</phrase>
+			<phrase>sam_5_one_5w2</phrase>
+			<phrase>sam_5_two_5w2</phrase>
+			<phrase>sam_5_three_5w2</phrase>
+			<phrase>sam_5_four_5x</phrase>
+			<phrase>sam_5_five_5x</phrase>
+			<phrase>sam_5_equals_5w</phrase>
+			<phrase>sam_5_ten_5x</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5y">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_anewnumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_whichboxmatchesit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_thatsright</phrase>
+			<phrase>sam_5_seventeen</phrase>
+			<phrase>sam_5_minus_5w</phrase>
+			<phrase>sam_5_one_5w2</phrase>
+			<phrase>sam_5_two_5w2</phrase>
+			<phrase>sam_5_three_5w2</phrase>
+			<phrase>sam_5_four_5x</phrase>
+			<phrase>sam_5_equals_5w</phrase>
+			<phrase>sam_5_thirteen_5y</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5z">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_nowtrythis</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_choosethematch</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yes_5s</phrase>
+			<phrase>sam_5_nineteen</phrase>
+			<phrase>sam_5_minus_5w</phrase>
+			<phrase>sam_5_one_5w2</phrase>
+			<phrase>sam_5_two_5w2</phrase>
+			<phrase>sam_5_three_5w2</phrase>
+			<phrase>sam_5_four_5x</phrase>
+			<phrase>sam_5_five_5x</phrase>
+			<phrase>sam_5_six_5z</phrase>
+			<phrase>sam_5_seven_5z</phrase>
+			<phrase>sam_5_eight_5z</phrase>
+			<phrase>sam_5_equals_5w</phrase>
+			<phrase>sam_5_eleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_choosetheboxthatmatchesthenumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_greatwecanusenumberlinestoshowsubtraction</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="pop">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="stack_appear">
+			<phrase>kalimba_scale</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale0">
+			<phrase>first_number</phrase>
+		</phrasegroup>
+		<phrasegroup id="egg_pop">
+			<phrase>egg_pop_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="cross_fade">
+			<phrase>magic_harp_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale1">
+			<phrase>xylo_scale_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale2">
+			<phrase>xylo_scale_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale3">
+			<phrase>xylo_scale_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale4">
+			<phrase>xylo_scale_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale5">
+			<phrase>xylo_scale_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale6">
+			<phrase>xylo_scale_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale7">
+			<phrase>xylo_scale_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="scale8">
+			<phrase>xylo_scale_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_on">
+			<phrase>single_beep_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="number_line_on">
+			<phrase>number_line_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="div_line">
+			<phrase>div_line</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop_on">
+			<phrase>pop_on</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop_off">
+			<phrase>inhaler_puff</phrase>
+		</phrasegroup>
+		<phrasegroup id="sum_appear">
+			<phrase>sum_appears</phrase>
+		</phrasegroup>
+		<phrasegroup id="bag_shiver">
+			<phrase>paper_scrunch_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="drag">
+			<phrase>drag</phrase>
+		</phrasegroup>
+		<phrasegroup id="arc_reduce">
+			<phrase>arc_reduce_short</phrase>
+		</phrasegroup>
+		<phrasegroup id="arc_reduce2">
+			<phrase>arc_reduce_short2</phrase>
+		</phrasegroup>
+	</event>
+</audio>
