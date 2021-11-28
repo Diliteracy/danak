@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="DEMO">
 			<phrase>5_looksix</phrase>
@@ -153,6 +156,169 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="number_off">
+			<phrase>numberpopoff</phrase>
+		</phrasegroup>
+		<phrasegroup id="number_on">
+			<phrase>numberpopon</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_looksix</phrase>
+			<phrase>sam_5_andthecountersareintwos</phrase>
+			<phrase>sam_5_two</phrase>
+			<phrase>sam_5_four</phrase>
+			<phrase>sam_5_six</phrase>
+			<phrase>sam_5_ihaveputsixcountersintheloop</phrase>
+			<phrase>sam_5_soitouchthenumber</phrase>
+			<phrase>sam_5_six_5a</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND2">
+			<phrase>sam_5_nowtouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_eightcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_moveeightcountersintotheloopintwos</phrase>
+			<phrase>sam_5_thentouchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nextmovecountersintwostomatchthisnumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_twelvecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_movetwelvecountersintotheloopintwos</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_matchthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_sixteencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_movesixteencountersintotheloopintwos</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_eighteencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_moveeighteencountersintotheloopintwos</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_matchthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_twentycounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_movetwentycountersintotheloopintwos</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowseeifyoucanmatchthisnumberitismorethantwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_goodtwentyfourcountersthatstwentyplusfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_thenumberistwentyfoursoputtwentycountersinthenaddfourmore</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_seeifyoucanmatchthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yestwentysixcountersthatstwentyplussix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_thenumberistwentysixsoputtwentycountersinthenaddsixmore</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_trythisoneitisevenbigger</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_5_movecountersintotheloopintwostomatchthenumber</phrase>
+			<phrase>sam_5_thentouchthenumber_5c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_yougotittwentyeightcountersthatstwentypluseight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_thenumberistwentyeightsoputtwentycountersinthenaddeightmore</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_welldoneyoumovedcountersintwostomatchnumbersuptotwentyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="number_off">
 			<phrase>numberpopoff</phrase>
 		</phrasegroup>

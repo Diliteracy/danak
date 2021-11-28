@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="6a">
 		<phrasegroup id="DEMO">
 			<phrase>6_look</phrase>
@@ -232,6 +235,245 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="drop">
+			<phrase>click</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_look</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_one</phrase>
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_three</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_five</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_seven</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_nine</phrase>
+			<phrase>sam_6_ten</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_nowletscountintwos</phrase>
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_ten</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_wecalltheseevennumbers</phrase>
+			<phrase>sam_6_andtheseareoddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_twoisanevennumber</phrase>
+			<phrase>sam_6_fourisanevennumber</phrase>
+			<phrase>sam_6_sixisanevennumber</phrase>
+			<phrase>sam_6_eightisanevennumber</phrase>
+			<phrase>sam_6_tenisanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_chooseanotherevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanotherevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_twoisanevennumber</phrase>
+			<phrase>sam_6_fourisanevennumber</phrase>
+			<phrase>sam_6_sixisanevennumber</phrase>
+			<phrase>sam_6_eightisanevennumber</phrase>
+			<phrase>sam_6_tenisanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_6_whenyoucountintwosfromtwothenumbersareevennumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowchooseanoddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanoddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_oneisanoddnumber</phrase>
+			<phrase>sam_6_threeisanoddnumber</phrase>
+			<phrase>sam_6_fiveisanoddnumber</phrase>
+			<phrase>sam_6_sevenisanoddnumber</phrase>
+			<phrase>sam_6_nineisanoddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanoddnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_chooseanotheroddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanotheroddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_oneisanoddnumber</phrase>
+			<phrase>sam_6_threeisanoddnumber</phrase>
+			<phrase>sam_6_fiveisanoddnumber</phrase>
+			<phrase>sam_6_sevenisanoddnumber</phrase>
+			<phrase>sam_6_nineisanoddnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanoddnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="DEMO2">
+			<phrase>sam_6_eleven</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_thirteen</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_fifteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_seventeen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_nineteen</phrase>
+			<phrase>sam_6_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_6_letscountsomemoreintwos</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_6_sotheseareevennumbers</phrase>
+			<phrase>sam_6_andtheseareoddnumbers_6f</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_twelveisanevennumber</phrase>
+			<phrase>sam_6_fourteenisanevennumber</phrase>
+			<phrase>sam_6_sixteenisanevennumber</phrase>
+			<phrase>sam_6_eighteenisanevennumber</phrase>
+			<phrase>sam_6_twentyisanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_chooseanotherevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_chooseanotherevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_chooseanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_twelveisanevennumber</phrase>
+			<phrase>sam_6_fourteenisanevennumber</phrase>
+			<phrase>sam_6_sixteenisanevennumber</phrase>
+			<phrase>sam_6_eighteenisanevennumber</phrase>
+			<phrase>sam_6_twentyisanevennumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_6_countingintwoslikethisgivesalltheevennumbers</phrase>
+			<phrase>sam_6_theothernumbersareoddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_nowlook</phrase>
+			<phrase>sam_6_iputanevennumberintotheblueloop</phrase>
+			<phrase>sam_6_andanoddnumberintotheredloop</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_sortthese</phrase>
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowsortthese</phrase>
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_excellentyoupickedoutevennumbersandoddnumbersfromonetotwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="drop">
 			<phrase>click</phrase>
 		</phrasegroup>
