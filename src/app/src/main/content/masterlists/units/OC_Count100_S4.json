@@ -3,7 +3,7 @@
         "id": "2bv",
         "target": "OC_Count100_S4",
         "config": "oc-count100",
-        "params": "event4",
+        "params": "event4/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "sw",
