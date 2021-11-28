@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "1141"
+    },
+    {
+        "id": "cW2",
+        "target": "OC_MoreAddSubtract_S1",
+        "config": "oc-moreaddsubtract",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1047",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1141"
     }
 ]
