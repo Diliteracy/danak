@@ -1,0 +1,16 @@
+[
+    {
+        "id": "gEs",
+        "target": "OC_Numberlines_S1",
+        "config": "oc-numberlines",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1693",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1834"
+    }
+]

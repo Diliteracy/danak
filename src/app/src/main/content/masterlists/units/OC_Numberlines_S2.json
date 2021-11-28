@@ -1,0 +1,16 @@
+[
+    {
+        "id": "c4O",
+        "target": "OC_Numberlines_S2",
+        "config": "oc-numberlines",
+        "params": "event2/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1694",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1835"
+    }
+]
