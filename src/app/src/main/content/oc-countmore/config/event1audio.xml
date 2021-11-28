@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -289,5 +292,298 @@
         <phrasegroup id="click">
             <phrase>click</phrase>
         </phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowlookthechildrenarereadyforarace</phrase>
+			<phrase>sam_1_sotouchthestarterbuttonandwatchthemrun</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchthestarterbuttonandwatchthechildrenrun</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_first</phrase>
+			<phrase>sam_1_second</phrase>
+			<phrase>sam_1_third</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_thistimetherearefourchildren</phrase>
+			<phrase>sam_1_touchthestarterbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchthestarterbuttonandwatchthechildrenrun</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamefirstintherace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamesecond</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamethird</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildcamefourth</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildcamefourth</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildcamefourth</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_first_1m</phrase>
+			<phrase>sam_1_second_1m</phrase>
+			<phrase>sam_1_third_1m</phrase>
+			<phrase>sam_1_fourth</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1n">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowfivechildrenarewaitingforthebus</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildisfirstinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildisfirstinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_heisfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildisfirstinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whoisfourthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whoisfourthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_heisfourth</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whoisfourthinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whoisfifthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whoisfifthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_heisfifth</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whoisfifthinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1q">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_first_1q</phrase>
+			<phrase>sam_1_second_1q</phrase>
+			<phrase>sam_1_third_1q</phrase>
+			<phrase>sam_1_fourth_1q</phrase>
+			<phrase>sam_1_fifth</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowputtheboywithglassesfirstinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_dragtheboywithglassestothefirstplaceinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_1_dragtheboywithglassestothefirstplaceinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_first_1r</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_dragtheboywithglassestothefirstplaceinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putthegirlintheyellowdresssecondinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_putthegirlintheyellowdresssecondinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_second_1s</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_putthegirlintheyellowdresssecondinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_puttheboyintheredtshirtthirdinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_puttheboyintheredtshirtthirdinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_third_1t</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_puttheboyintheredtshirtthirdinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1u">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putthegirlinthepinkdressfourthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_putthegirlinthepinkdressfourthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fourth_1u</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_putthegirlinthepinkdressfourthinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1v">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_sowhosfifthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whoisfifthinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fifth_1v</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whoisfifthinthequeue_1v</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1w">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_firstinthequeue</phrase>
+			<phrase>sam_1_second_1w</phrase>
+			<phrase>sam_1_third_1w</phrase>
+			<phrase>sam_1_fourth_1w</phrase>
+			<phrase>sam_1_fifth_1w</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1x">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichchildislastinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichchildislastinthequeue</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_yeshesfifthandlast</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichchildislastinthequeue</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_verygoodyoushowedfirstsecondthirdfourthfifthandlast</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="walk">
+			<phrase>footstep</phrase>
+		</phrasegroup>
+		<phrasegroup id="run">
+			<phrase>footsteps_race_less</phrase>
+		</phrasegroup>
+		<phrasegroup id="finish">
+			<phrase>crossingtheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="house">
+			<phrase>choosehouse</phrase>
+		</phrasegroup>
+		<phrasegroup id="button">
+			<phrase>startbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="click">
+			<phrase>click</phrase>
+		</phrasegroup>
 	</event>
 </audio>
