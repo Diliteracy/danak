@@ -242,238 +242,238 @@
 
 	<!--    sam    -->
 
-	<event id="6a">
+	<event id="sam_6a">
 		<phrasegroup id="DEMO">
-			<phrase>6_look</phrase>
+			<phrase>sam_6_look</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO2">
-			<phrase>6_one</phrase>
-			<phrase>6_two</phrase>
-			<phrase>6_three</phrase>
-			<phrase>6_four</phrase>
-			<phrase>6_five</phrase>
-			<phrase>6_six</phrase>
-			<phrase>6_seven</phrase>
-			<phrase>6_eight</phrase>
-			<phrase>6_nine</phrase>
-			<phrase>6_ten</phrase>
+			<phrase>sam_6_one</phrase>
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_three</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_five</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_seven</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_nine</phrase>
+			<phrase>sam_6_ten</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO3">
-			<phrase>6_nowletscountintwos</phrase>
-			<phrase>6_two</phrase>
-			<phrase>6_four</phrase>
-			<phrase>6_six</phrase>
-			<phrase>6_eight</phrase>
-			<phrase>6_ten</phrase>
+			<phrase>sam_6_nowletscountintwos</phrase>
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_ten</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO4">
-			<phrase>6_wecalltheseevennumbers</phrase>
-			<phrase>6_andtheseareoddnumbers</phrase>
+			<phrase>sam_6_wecalltheseevennumbers</phrase>
+			<phrase>sam_6_andtheseareoddnumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6b">
+	<event id="sam_6b">
 		<phrasegroup id="PROMPT">
-			<phrase>6_yourturn</phrase>
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_twoisanevennumber</phrase>
-			<phrase>6_fourisanevennumber</phrase>
-			<phrase>6_sixisanevennumber</phrase>
-			<phrase>6_eightisanevennumber</phrase>
-			<phrase>6_tenisanevennumber</phrase>
+			<phrase>sam_6_twoisanevennumber</phrase>
+			<phrase>sam_6_fourisanevennumber</phrase>
+			<phrase>sam_6_sixisanevennumber</phrase>
+			<phrase>sam_6_eightisanevennumber</phrase>
+			<phrase>sam_6_tenisanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6c">
+	<event id="sam_6c">
 		<phrasegroup id="PROMPT">
-			<phrase>6_chooseanotherevennumber</phrase>
+			<phrase>sam_6_chooseanotherevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanotherevennumber</phrase>
+			<phrase>sam_6_chooseanotherevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_twoisanevennumber</phrase>
-			<phrase>6_fourisanevennumber</phrase>
-			<phrase>6_sixisanevennumber</phrase>
-			<phrase>6_eightisanevennumber</phrase>
-			<phrase>6_tenisanevennumber</phrase>
+			<phrase>sam_6_twoisanevennumber</phrase>
+			<phrase>sam_6_fourisanevennumber</phrase>
+			<phrase>sam_6_sixisanevennumber</phrase>
+			<phrase>sam_6_eightisanevennumber</phrase>
+			<phrase>sam_6_tenisanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL2">
-			<phrase>6_whenyoucountintwosfromtwothenumbersareevennumbers</phrase>
+			<phrase>sam_6_whenyoucountintwosfromtwothenumbersareevennumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6d">
+	<event id="sam_6d">
 		<phrasegroup id="PROMPT">
-			<phrase>6_nowchooseanoddnumber</phrase>
+			<phrase>sam_6_nowchooseanoddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanoddnumber</phrase>
+			<phrase>sam_6_chooseanoddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_oneisanoddnumber</phrase>
-			<phrase>6_threeisanoddnumber</phrase>
-			<phrase>6_fiveisanoddnumber</phrase>
-			<phrase>6_sevenisanoddnumber</phrase>
-			<phrase>6_nineisanoddnumber</phrase>
+			<phrase>sam_6_oneisanoddnumber</phrase>
+			<phrase>sam_6_threeisanoddnumber</phrase>
+			<phrase>sam_6_fiveisanoddnumber</phrase>
+			<phrase>sam_6_sevenisanoddnumber</phrase>
+			<phrase>sam_6_nineisanoddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanoddnumber</phrase>
+			<phrase>sam_6_chooseanoddnumber</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6e">
+	<event id="sam_6e">
 		<phrasegroup id="PROMPT">
-			<phrase>6_chooseanotheroddnumber</phrase>
+			<phrase>sam_6_chooseanotheroddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanotheroddnumber</phrase>
+			<phrase>sam_6_chooseanotheroddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_oneisanoddnumber</phrase>
-			<phrase>6_threeisanoddnumber</phrase>
-			<phrase>6_fiveisanoddnumber</phrase>
-			<phrase>6_sevenisanoddnumber</phrase>
-			<phrase>6_nineisanoddnumber</phrase>
+			<phrase>sam_6_oneisanoddnumber</phrase>
+			<phrase>sam_6_threeisanoddnumber</phrase>
+			<phrase>sam_6_fiveisanoddnumber</phrase>
+			<phrase>sam_6_sevenisanoddnumber</phrase>
+			<phrase>sam_6_nineisanoddnumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanoddnumber</phrase>
+			<phrase>sam_6_chooseanoddnumber</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6f">
+	<event id="sam_6f">
 		<phrasegroup id="DEMO2">
-			<phrase>6_eleven</phrase>
-			<phrase>6_twelve</phrase>
-			<phrase>6_thirteen</phrase>
-			<phrase>6_fourteen</phrase>
-			<phrase>6_fifteen</phrase>
-			<phrase>6_sixteen</phrase>
-			<phrase>6_seventeen</phrase>
-			<phrase>6_eighteen</phrase>
-			<phrase>6_nineteen</phrase>
-			<phrase>6_twenty</phrase>
+			<phrase>sam_6_eleven</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_thirteen</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_fifteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_seventeen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_nineteen</phrase>
+			<phrase>sam_6_twenty</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO3">
-			<phrase>6_letscountsomemoreintwos</phrase>
-			<phrase>6_twelve</phrase>
-			<phrase>6_fourteen</phrase>
-			<phrase>6_sixteen</phrase>
-			<phrase>6_eighteen</phrase>
-			<phrase>6_twenty</phrase>
+			<phrase>sam_6_letscountsomemoreintwos</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_twenty</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO4">
-			<phrase>6_sotheseareevennumbers</phrase>
-			<phrase>6_andtheseareoddnumbers_6f</phrase>
+			<phrase>sam_6_sotheseareevennumbers</phrase>
+			<phrase>sam_6_andtheseareoddnumbers_6f</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6g">
+	<event id="sam_6g">
 		<phrasegroup id="DEMO">
-			<phrase>6_yourturn</phrase>
+			<phrase>sam_6_yourturn</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_twelveisanevennumber</phrase>
-			<phrase>6_fourteenisanevennumber</phrase>
-			<phrase>6_sixteenisanevennumber</phrase>
-			<phrase>6_eighteenisanevennumber</phrase>
-			<phrase>6_twentyisanevennumber</phrase>
+			<phrase>sam_6_twelveisanevennumber</phrase>
+			<phrase>sam_6_fourteenisanevennumber</phrase>
+			<phrase>sam_6_sixteenisanevennumber</phrase>
+			<phrase>sam_6_eighteenisanevennumber</phrase>
+			<phrase>sam_6_twentyisanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6h">
+	<event id="sam_6h">
 		<phrasegroup id="PROMPT">
-			<phrase>6_chooseanotherevennumber</phrase>
+			<phrase>sam_6_chooseanotherevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_chooseanotherevennumber</phrase>
+			<phrase>sam_6_chooseanotherevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_chooseanevennumber</phrase>
+			<phrase>sam_6_chooseanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL">
-			<phrase>6_twelveisanevennumber</phrase>
-			<phrase>6_fourteenisanevennumber</phrase>
-			<phrase>6_sixteenisanevennumber</phrase>
-			<phrase>6_eighteenisanevennumber</phrase>
-			<phrase>6_twentyisanevennumber</phrase>
+			<phrase>sam_6_twelveisanevennumber</phrase>
+			<phrase>sam_6_fourteenisanevennumber</phrase>
+			<phrase>sam_6_sixteenisanevennumber</phrase>
+			<phrase>sam_6_eighteenisanevennumber</phrase>
+			<phrase>sam_6_twentyisanevennumber</phrase>
 		</phrasegroup>
 		<phrasegroup id="FINAL2">
-			<phrase>6_countingintwoslikethisgivesalltheevennumbers</phrase>
-			<phrase>6_theothernumbersareoddnumbers</phrase>
+			<phrase>sam_6_countingintwoslikethisgivesalltheevennumbers</phrase>
+			<phrase>sam_6_theothernumbersareoddnumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6k">
+	<event id="sam_6k">
 		<phrasegroup id="DEMO">
-			<phrase>6_nowlook</phrase>
-			<phrase>6_iputanevennumberintotheblueloop</phrase>
-			<phrase>6_andanoddnumberintotheredloop</phrase>
+			<phrase>sam_6_nowlook</phrase>
+			<phrase>sam_6_iputanevennumberintotheblueloop</phrase>
+			<phrase>sam_6_andanoddnumberintotheredloop</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6l">
+	<event id="sam_6l">
 		<phrasegroup id="PROMPT">
-			<phrase>6_yourturn</phrase>
-			<phrase>6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_theredloopisforoddnumbers</phrase>
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT2">
-			<phrase>6_theblueloopisforevennumbers</phrase>
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6m">
+	<event id="sam_6m">
 		<phrasegroup id="PROMPT">
-			<phrase>6_sortthese</phrase>
-			<phrase>6_theblueloopisforevennumbers</phrase>
+			<phrase>sam_6_sortthese</phrase>
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_theredloopisforoddnumbers</phrase>
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT2">
-			<phrase>6_theblueloopisforevennumbers</phrase>
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="6n">
+	<event id="sam_6n">
 		<phrasegroup id="PROMPT">
-			<phrase>6_nowsortthese</phrase>
-			<phrase>6_theredloopisforoddnumbers</phrase>
+			<phrase>sam_6_nowsortthese</phrase>
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
+			<phrase>sam_6_dragtheevennumbersintotheblueloopandtheoddnumbersintotheredloop</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>6_theredloopisforoddnumbers</phrase>
+			<phrase>sam_6_theredloopisforoddnumbers</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT2">
-			<phrase>6_theblueloopisforevennumbers</phrase>
+			<phrase>sam_6_theblueloopisforevennumbers</phrase>
 		</phrasegroup>
 	</event>
-	<event id="finale">
+	<event id="sam_finale">
 		<phrasegroup id="DEMO">
-			<phrase>6_excellentyoupickedoutevennumbersandoddnumbersfromonetotwenty</phrase>
+			<phrase>sam_6_excellentyoupickedoutevennumbersandoddnumbersfromonetotwenty</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sam_sfx">
 		<phrasegroup id="drop">
 			<phrase>click</phrase>
 		</phrasegroup>

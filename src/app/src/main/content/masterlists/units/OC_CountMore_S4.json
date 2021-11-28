@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "736"
+    },
+    {
+        "id": "50p",
+        "target": "OC_CountMore_S4",
+        "config": "oc-countmore",
+        "params": "event4/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0674",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "736"
     }
 ]
