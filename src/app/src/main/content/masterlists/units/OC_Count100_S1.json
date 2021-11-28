@@ -1,0 +1,16 @@
+[
+    {
+        "id": "TZG",
+        "target": "OC_Count100_S1",
+        "config": "oc-count100",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1348",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1460"
+    }
+]

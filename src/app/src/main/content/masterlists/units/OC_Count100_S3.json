@@ -1,0 +1,30 @@
+[
+    {
+        "id": "aER",
+        "target": "OC_Count100_S3",
+        "config": "oc-count100",
+        "params": "event3/start=3a/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1872",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2028"
+    },
+    {
+        "id": "YRS",
+        "target": "OC_Count100_S3",
+        "config": "oc-count100",
+        "params": "event3/start=3j/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1873",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2029"
+    }
+]
