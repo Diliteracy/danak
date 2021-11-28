@@ -1,0 +1,16 @@
+[
+    {
+        "id": "0V3",
+        "target": "OC_Numberlines_S3",
+        "config": "oc-numberlines",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "sw",
+        "icon": "icon_1709",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1851"
+    }
+]
