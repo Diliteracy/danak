@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Iv1",
+        "target": "OC_MoreNumbers_S6",
+        "config": "oc-morenumbers",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1993",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2159"
+    }
+]

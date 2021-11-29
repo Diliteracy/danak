@@ -1,0 +1,1376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio>
+	<!--    sara (default)    -->
+
+	<event id="2b1">
+		<phrasegroup id="DEMO">
+			<phrase>2_look</phrase>
+			<phrase>2_four</phrase>
+			<phrase>2_fivecomesafterfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2b2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_yourturn</phrase>
+			<phrase>2_whichnumbercomesafterfourteen</phrase>
+			<phrase>2_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumbercomesafterfourteen</phrase>
+			<phrase>2_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fifteencomesafterfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whichnumbercomesafterfourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2b3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_twentyfivecomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2c1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_nineteenisonemorethaneighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2c2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatcomesaftertwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumbercomesaftertwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_twentynineisonemorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whichnumbercomesaftertwentyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2c3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_thirtynineisonemorethanthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2d1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_sixtysevenisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whichnumbercomesaftersixtysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2d2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventysevenisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2d3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_eightysevenisonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2f1">
+		<phrasegroup id="DEMO">
+			<phrase>2_nowlook</phrase>
+			<phrase>2_seventeen</phrase>
+			<phrase>2_sixteencomesbeforeseventeen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2f2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_yourturn</phrase>
+			<phrase>2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_twentysixcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2f3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_thirtysixcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2g1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fiftytwoisonelessthanfiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2g2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_sixtytwoisonelessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2g3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventytwoisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2h1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventynineisonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2h2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_eightynineisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2h3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_ninetynineisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2j1">
+		<phrasegroup id="DEMO">
+			<phrase>2_look_2j1</phrase>
+			<phrase>2_four_2j1</phrase>
+			<phrase>2_fourteen</phrase>
+			<phrase>2_fourteenistenmorethanfour</phrase>
+			<phrase>2_itsthenumberbelowfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2j2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fifteenistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2j3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_sixteenistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenmorethansix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2k1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_nowfindthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_thirtyeightistenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_findthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2k2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_thirtynineistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2k3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fortyistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2l1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_nowchoosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_choosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_ninetyoneistenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_choosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2l2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_ninetytwoistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2l3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_ninetythreeistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2n1">
+		<phrasegroup id="DEMO">
+			<phrase>2_nowlook_2n1</phrase>
+			<phrase>2_sixtyone</phrase>
+			<phrase>2_fiftyone</phrase>
+			<phrase>2_fiftyoneistenlessthansixtyone</phrase>
+			<phrase>2_itisabovesixtyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2n2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fiftytwoistenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2n3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_fiftythreeistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2o1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventyfiveistenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2o2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventysixistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2o3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_seventysevenistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2p1">
+		<phrasegroup id="PROMPT">
+			<phrase>2_nowfindthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_oneistenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2p2">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_twoistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2p3">
+		<phrasegroup id="PROMPT">
+			<phrase>2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>2_threeistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2q">
+		<phrasegroup id="DEMO">
+			<phrase>2_andnowforsomehiddennumbers</phrase>
+			<phrase>2_listencarefully</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2r">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_chooseagain</phrase>
+			<phrase>2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2s">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2t">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_chooseagain</phrase>
+			<phrase>2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2u">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2v">
+		<phrasegroup id="PROMPT">
+			<phrase>2_nowtrythis</phrase>
+			<phrase>2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_thinkagain</phrase>
+			<phrase>2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2w">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2x">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_tryagain</phrase>
+			<phrase>2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2y">
+		<phrasegroup id="PROMPT">
+			<phrase>2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>2_lookagain</phrase>
+			<phrase>2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>2_excellentyoufoundnumbersthatareonemoreandonelessandtenmoreandtenlessthanthenumbersisaid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="ping">
+			<phrase>ping_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_appear">
+			<phrase>marimba_scale_up</phrase>
+		</phrasegroup>
+		<phrasegroup id="grid_appears">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="cover_on">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="peel">
+			<phrase>slide_tear</phrase>
+		</phrasegroup>
+		<phrasegroup id="note1">
+			<phrase>note_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note2">
+			<phrase>note_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="note3">
+			<phrase>note_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="note4">
+			<phrase>note_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="note5">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="note6">
+			<phrase>note_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="note7">
+			<phrase>note_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="note8">
+			<phrase>note_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="note9">
+			<phrase>note_9</phrase>
+		</phrasegroup>
+		<phrasegroup id="note10">
+			<phrase>note_10</phrase>
+		</phrasegroup>
+		<phrasegroup id="num_mark">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_2b1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_look</phrase>
+			<phrase>sam_2_four</phrase>
+			<phrase>sam_2_fivecomesafterfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2b2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_whichnumbercomesafterfourteen</phrase>
+			<phrase>sam_2_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumbercomesafterfourteen</phrase>
+			<phrase>sam_2_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fifteencomesafterfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whichnumbercomesafterfourteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2b3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_twentyfivecomesaftertwentyfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whatcomesaftertwentyfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2c1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_nineteenisonemorethaneighteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whichnumbercomesaftereighteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2c2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatcomesaftertwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumbercomesaftertwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_twentynineisonemorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whichnumbercomesaftertwentyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2c3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_thirtynineisonemorethanthirtyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whatcomesafterthirtyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2d1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_sixtysevenisonemorethansixtysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whichnumbercomesaftersixtysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2d2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventysevenisonemorethanseventysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatisonemorethanseventysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2d3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_eightysevenisonemorethaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findonemorethaneightysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2f1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_nowlook</phrase>
+			<phrase>sam_2_seventeen</phrase>
+			<phrase>sam_2_sixteencomesbeforeseventeen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2f2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_twentysixcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatcomesbeforetwentyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2f3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_thirtysixcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_whatcomesbeforethirtyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2g1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fiftytwoisonelessthanfiftythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_findthenumberthatcomesbeforefiftythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2g2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_sixtytwoisonelessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatcomesbeforesixtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2g3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventytwoisonelessthanseventythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_whichnumberisonelessthanseventythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2h1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventynineisonelessthaneighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_findthenumberthatsonelessthaneighty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2h2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_eightynineisonelessthanninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whichnumberisonelessthanninety</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2h3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_ninetynineisonelessthanonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatisonelessthanonehundred</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2j1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_look_2j1</phrase>
+			<phrase>sam_2_four_2j1</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fourteenistenmorethanfour</phrase>
+			<phrase>sam_2_itsthenumberbelowfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2j2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fifteenistenmorethanfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_findthenumberthatistenmorethanfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2j3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_sixteenistenmorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenmorethansix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2k1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowfindthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_thirtyeightistenmorethantwentyeight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_findthenumberthatstenmorethantwentyeight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2k2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_thirtynineistenmorethantwentynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_whichnumberistenmorethantwentynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2k3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fortyistenmorethanthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenmorethanthirty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2l1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowchoosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_ninetyoneistenmorethaneightyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_choosethenumberthatstenmorethaneightyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2l2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_ninetytwoistenmorethaneightytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenmorethaneightytwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2l3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_ninetythreeistenmorethaneightythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenmorethaneightythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2n1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_nowlook_2n1</phrase>
+			<phrase>sam_2_sixtyone</phrase>
+			<phrase>sam_2_fiftyone</phrase>
+			<phrase>sam_2_fiftyoneistenlessthansixtyone</phrase>
+			<phrase>sam_2_itisabovesixtyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2n2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fiftytwoistenlessthansixtytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_findthenumberthatstenlessthansixtytwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2n3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fiftythreeistenlessthansixtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenlessthansixtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2o1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventyfiveistenlessthaneightyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_choosethenumberthatstenlessthaneightyfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2o2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventysixistenlessthaneightysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenlessthaneightysix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2o3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_seventysevenistenlessthaneightyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_whichnumberistenlessthaneightyseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2p1">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowfindthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_oneistenlessthaneleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findthenumberthatstenlessthaneleven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2p2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_twoistenlessthantwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_whichnumberistenlessthantwelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2p3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_threeistenlessthanthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_whatistenlessthanthirteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2q">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_andnowforsomehiddennumbers</phrase>
+			<phrase>sam_2_listencarefully</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findthehiddennumberthatsonemorethanseventeen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_chooseagain</phrase>
+			<phrase>sam_2_findthenumberthatistenmorethanforty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findthenumberthatisonelessthanthirtythree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_chooseagain</phrase>
+			<phrase>sam_2_findthenumberthatistenlessthanninetynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2u">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_findthenumberthatistenmorethanfiftynine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2v">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_nowtrythis</phrase>
+			<phrase>sam_2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_thinkagain</phrase>
+			<phrase>sam_2_findthenumberthatisonemorethantwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2w">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findthenumberthatisonemorethanseventy</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2x">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_findthenumberthatisonelessthanfortyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2y">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_lookagain</phrase>
+			<phrase>sam_2_findthenumberthatisonelessthansixtyone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_excellentyoufoundnumbersthatareonemoreandonelessandtenmoreandtenlessthanthenumbersisaid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="ping">
+			<phrase>ping_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="numbers_appear">
+			<phrase>marimba_scale_up</phrase>
+		</phrasegroup>
+		<phrasegroup id="grid_appears">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="cover_on">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="peel">
+			<phrase>slide_tear</phrase>
+		</phrasegroup>
+		<phrasegroup id="note1">
+			<phrase>note_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note2">
+			<phrase>note_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="note3">
+			<phrase>note_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="note4">
+			<phrase>note_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="note5">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="note6">
+			<phrase>note_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="note7">
+			<phrase>note_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="note8">
+			<phrase>note_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="note9">
+			<phrase>note_9</phrase>
+		</phrasegroup>
+		<phrasegroup id="note10">
+			<phrase>note_10</phrase>
+		</phrasegroup>
+		<phrasegroup id="num_mark">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+	</event>
+</audio>
