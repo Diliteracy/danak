@@ -36,7 +36,11 @@ public class OC_Patterns_S5 extends OC_Generic_Event
 
     public void fin ()
     {
-        goToCard(OC_Patterns_S5j.class, "event5");
+        String param = "event5";
+        String presenterName = parameters.get("presenterName");
+        if (presenterName != null && !presenterName.isEmpty())
+            param += "/presenterName=" + presenterName;
+        goToCard(OC_Patterns_S5j.class, param);
     }
 
 
