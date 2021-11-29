@@ -17,7 +17,7 @@
         "id": "ySU",
         "target": "OC_AddTakeAway_S3",
         "config": "oc-addtakeaway",
-        "params": "event3/presenter=sam",
+        "params": "event3/presenterName=sam",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
