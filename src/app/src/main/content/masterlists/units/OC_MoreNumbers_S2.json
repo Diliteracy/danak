@@ -1,0 +1,16 @@
+[
+    {
+        "id": "ZoV",
+        "target": "OC_MoreNumbers_S2",
+        "config": "oc-morenumbers",
+        "params": "event2/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1769",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1916"
+    }
+]

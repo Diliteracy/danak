@@ -1,0 +1,30 @@
+[
+    {
+        "id": "Eti",
+        "target": "OC_MoreNumbers_S4",
+        "config": "oc-morenumbers",
+        "params": "event4/start=4a/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1888",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2045"
+    },
+    {
+        "id": "1m9",
+        "target": "OC_MoreNumbers_S4",
+        "config": "oc-morenumbers",
+        "params": "event4/start=4k/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1888",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2061"
+    }
+]
