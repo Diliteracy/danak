@@ -1,0 +1,16 @@
+[
+    {
+        "id": "3tB",
+        "target": "OC_MoreNumbers_S5k",
+        "config": "oc-morenumbers",
+        "params": "event5/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1934",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2127"
+    }
+]
