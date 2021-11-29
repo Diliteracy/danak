@@ -90,7 +90,11 @@ public class OC_2dShapes_S1 extends OC_SectionController
         try
         {
             waitForSecs(0.3f);
-             goToCard(OC_2dShapes_S1k.class, "event1");
+            String param = "event1";
+            String presenterName = parameters.get("presenterName");
+            if (presenterName != null && !presenterName.isEmpty())
+                param += "/presenterName=" + presenterName;
+            goToCard(OC_2dShapes_S1k.class, param);
         } catch (Exception e)
         {
         }
