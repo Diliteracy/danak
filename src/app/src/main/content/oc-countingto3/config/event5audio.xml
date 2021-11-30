@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="PROMPT">
 			<phrase>5_howmanyfrogsaretherecountthentouchthenumber</phrase>
@@ -147,6 +149,181 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="placeObject">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="selectColour">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="colourObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="dropObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_spin">
+			<phrase>wheel_spin</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_stop">
+			<phrase>wheel_stop</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanyfrogsaretherecountthentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanyfrogsaretherecountthentouchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagainhowmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanycatsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanycatsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanycatsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanybirdsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanybirdsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanybutterfliesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanybutterfliesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanybutterfliesarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanylionsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanylionsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanylionsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowhowmanyshoesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanyshoesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanyshoesarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanybagsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanybagsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanybagsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanytshirtsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanytshirtsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanytshirtsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanyumbrellasarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanyumbrellasarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanyumbrellasarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanycapsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanycapsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanycapsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanysocksarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanysocksarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanysocksarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_howmanycoatsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_howmanycoatsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_lookagain</phrase>
+			<phrase>sam_5_howmanycoatsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_goodyoucountedlotsofdifferentthingsandmatchedthemtothenumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="placeObject">
 			<phrase>note_5</phrase>
 		</phrasegroup>
