@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_look</phrase>
@@ -122,6 +124,156 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="placeObject">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="selectColour">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="colourObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="dropObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_spin">
+			<phrase>wheel_spin</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_stop">
+			<phrase>wheel_stop</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_nofrogsonthisrock</phrase>
+			<phrase>sam_4_zero</phrase>
+			<phrase>sam_4_onefrog</phrase>
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_twofrogs</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_threefrogs</phrase>
+			<phrase>sam_4_three</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_twofrogs</phrase>
+			<phrase>sam_4_two</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_nofrogszero</phrase>
+			<phrase>sam_4_onefrog</phrase>
+			<phrase>sam_4_twofrogs</phrase>
+			<phrase>sam_4_threefrogs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_lookatthebirdsonthebranches</phrase>
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_nobirdszero</phrase>
+			<phrase>sam_4_onebird</phrase>
+			<phrase>sam_4_twobirds</phrase>
+			<phrase>sam_4_threebirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_lookattheladybirdsontheleaves</phrase>
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthenumbersinplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_noladybirdszero</phrase>
+			<phrase>sam_4_oneladybird</phrase>
+			<phrase>sam_4_twoladybirds</phrase>
+			<phrase>sam_4_threeladybirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_onethingforthe1box</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_putthingsintheboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthingsintheboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_onlyonethingisnotinabox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowputthingsintheseboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthingsintheboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_noweverythingisinabox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_dothesameforthesethings</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthingsintheboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_everythingisinabox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowdothese</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthingsintheboxestomatchthenumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_everythingisinabox</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_welldoneyoucountedthingsandmatchedthemtothenumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="placeObject">
 			<phrase>note_5</phrase>
 		</phrasegroup>
