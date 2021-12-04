@@ -401,6 +401,57 @@ public class OBMainViewController extends OBViewController {
         new Handler().post(vc::start);
     }
 
+    public void pushViewControllerWithInstance(OBSectionController controller, Boolean animate, boolean fromRight, Object _params, boolean pop) {
+        pushViewControllerWithInstance(controller, animate, fromRight, _params, pop, false, null);
+    }
+
+    public void pushViewControllerWithInstance(OBSectionController controller, Boolean animate, boolean fromRight, Object _params, boolean pop, boolean zoom, RectF zoomRect) {
+        OBRenderer renderer = MainActivity.mainActivity.renderer;
+        if (renderer != null) {
+            controller.setViewPort(0, 0, renderer.w, renderer.h);
+        }
+
+        controller.params = _params;
+        if (zoom)
+            controller.setPopAnimationZoom(zoomRect);
+        controller.viewWillAppear(animate);
+        controller.prepare();
+        if (viewControllers.size() >= 1 && animate) {
+            if (fromRight) {
+                if (!zoom)
+                    transition(topController(), controller, fromRight, 0.6);
+                else
+                    transitionZoom(topController(), controller, fromRight, zoomRect, 0.4);
+            } else {
+                if (!zoom)
+                    transition(controller, topController(), fromRight, 0.6);
+                else
+                    transitionZoom(controller, topController(), fromRight, zoomRect, 0.4);
+            }
+        }
+        viewControllers.add(controller);
+        if (pop && viewControllers.size() > 1) {
+            viewControllers.remove(viewControllers.size() - 2);
+        }
+        if (controller.requiresOpenGL) {
+            enterGLMode();
+            showButtons(controller.buttonFlagsWithSessionController());
+            showHideButtons(controller.buttonFlagsWithSessionController());
+        } else {
+            ViewGroup vg = (ViewGroup) glView().getParent();
+            if (vg != null) {
+                vg.removeView(glView());
+            }
+        }
+        final OBSectionController vc = controller;
+        SessionController.getInstance().onSectionStarted(controller);
+        setBottomLeftLabelVisibility(controller instanceof ISplashScreenMenu
+                || controller instanceof IStudyMenu
+                || controller instanceof IGridMenu
+                || controller instanceof IListMenu);
+        new Handler().post(vc::start);
+    }
+
 
     public void transition(OBSectionController l, OBSectionController r, boolean fromRight, double duration) {
         OBRenderer renderer = MainActivity.mainActivity.renderer;

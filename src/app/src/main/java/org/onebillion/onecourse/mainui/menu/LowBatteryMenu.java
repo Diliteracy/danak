@@ -74,8 +74,8 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(LowBatteryMenu.ClassName, appCode,
-                            false, true, parameters, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 

@@ -91,8 +91,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(StudyMenu.ClassName, appCode,
-                            false, true, parameters, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 

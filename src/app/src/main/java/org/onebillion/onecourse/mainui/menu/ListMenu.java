@@ -60,8 +60,8 @@ public class ListMenu extends OC_Menu implements IListMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(ListMenu.ClassName, appCode,
-                            true, true, parameters);
+                    .pushViewControllerWithInstance(this, true, true,
+                            parameters, false);
         }
     }
 
