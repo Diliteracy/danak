@@ -48,10 +48,9 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                KCIS_ConfigManager.getInstance().updateConfigPaths("menu",
-                        false, "fa");
-                MainViewController().pushViewControllerWithNameConfig(LibraryMenu.ClassName,
-                        "menu", true, true, parameters);
+                MainViewController()
+                        .pushViewControllerWithInstance(LibraryMenu.this, true,
+                                true, parameters, false);
             }
         }.run();
     }
