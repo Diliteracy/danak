@@ -2115,7 +2115,11 @@ public class OBSectionController extends OBViewController {
         OBUtils.runOnMainThread(new OBUtils.RunLambda() {
             @Override
             public void run() throws Exception {
-                MainViewController().pushViewController(nextSection, withAnimation, true, param, true);
+                String params = param;
+                String presenterName = parameters.get("presenterName");
+                if (presenterName != null && !presenterName.isEmpty())
+                    params += "/presenterName=" + presenterName;
+                MainViewController().pushViewController(nextSection, withAnimation, true, params, true);
             }
         });
     }
