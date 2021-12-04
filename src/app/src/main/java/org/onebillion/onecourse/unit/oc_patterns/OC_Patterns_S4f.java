@@ -33,11 +33,7 @@ public class OC_Patterns_S4f extends OC_Generic_Event
 
     public void fin ()
     {
-        String param = "event4";
-        String presenterName = parameters.get("presenterName");
-        if (presenterName != null && !presenterName.isEmpty())
-            param += "/presenterName=" + presenterName;
-        goToCard(OC_Patterns_S4m.class, param);
+        goToCard(OC_Patterns_S4m.class, "event4");
     }
 
 

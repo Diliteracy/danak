@@ -168,11 +168,7 @@ public class OC_2dShapes_S3 extends OC_SectionController
         try
         {
             waitForSecs(0.3f);
-            String param = "event3";
-            String presenterName = parameters.get("presenterName");
-            if (presenterName != null && !presenterName.isEmpty())
-                param += "/presenterName=" + presenterName;
-            goToCard(OC_2dShapes_S3i.class , param);
+            goToCard(OC_2dShapes_S3i.class , "event3");
         }catch (Exception e)
         {
 
