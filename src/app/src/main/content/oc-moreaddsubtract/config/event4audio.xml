@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180109.093401893">
+
+	<!--    sara (default)    -->
+
 	<event id="4a2">
 		<phrasegroup id="DEMO">
 			<phrase>4_letspractiseadding</phrase>
@@ -527,6 +530,564 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="equcomplete">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonpress">
+			<phrase>boing_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="numpopon">
+			<phrase>thud_short_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="objectson">
+			<phrase>note_beepy_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberpress">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="plusarc">
+			<phrase>boing_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="lineon">
+			<phrase>wall_slide_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="button">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="linetouch">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_letspractiseadding</phrase>
+			<phrase>sam_4_looktwelve</phrase>
+			<phrase>sam_4_whatstwelveplusfour</phrase>
+			<phrase>sam_4_letsuseanumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_itstartsattwelve</phrase>
+			<phrase>sam_4_toaddfouridofourjumps</phrase>
+			<phrase>sam_4_watchme</phrase>
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_three</phrase>
+			<phrase>sam_4_four</phrase>
+			<phrase>sam_4_fourjumpsbringmetosixteen</phrase>
+			<phrase>sam_4_soitouchsixteen</phrase>
+			<phrase>sam_4_twelve</phrase>
+			<phrase>sam_4_plus</phrase>
+			<phrase>sam_4_four_4a2</phrase>
+			<phrase>sam_4_equals</phrase>
+			<phrase>sam_4_sixteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_nine</phrase>
+			<phrase>sam_4_iwantyoutoaddfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_sotouchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowtouchthebuttonfivetimes</phrase>
+			<phrase>sam_4_countasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_nowtouchthebuttonfivetimes</phrase>
+			<phrase>sam_4_countasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_goodyoudidfivejumps</phrase>
+			<phrase>sam_4_nine_4b</phrase>
+			<phrase>sam_4_plus_4b</phrase>
+			<phrase>sam_4_five</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_nowtouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND3">
+			<phrase>sam_4_touchtheansweronthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_yes</phrase>
+			<phrase>sam_4_nineplusfiveequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nexttenplusseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_addseven</phrase>
+			<phrase>sam_4_countasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addseven</phrase>
+			<phrase>sam_4_countasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_sowhatistenplusseven</phrase>
+			<phrase>sam_4_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_tenplussevenequalsseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_whatstwelveplusthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowaddthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_usethebuttontoaddthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND2">
+			<phrase>sam_4_usethebuttontoaddthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_choosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_twelveplusthreeequalsfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowfindfifteenplusfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_addfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_choosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_fifteenplusfiveequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_trytenplusten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_addten</phrase>
+			<phrase>sam_4_countasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_sowhatstenplusten</phrase>
+			<phrase>sam_4_touchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK">
+			<phrase>sam_4_letsseemoreoftheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_tenplustenequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowfiveplusnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_addnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_whatsfiveplusnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_fiveplusnineequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nextthreeplusten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowaddten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_whatsthreeplusten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_threeplustenequalsthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thelastonetwoplustwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_addtwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_addtwelve_4k</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_4_whatstheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_twoplustwelveequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_whichnumberdidyoujumpto</phrase>
+			<phrase>sam_4_touchit_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale4k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_greatyouusedanumberlineforadding</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_letspractiseadding</phrase>
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_tenplusfiveequals</phrase>
+			<phrase>sam_4_what</phrase>
+			<phrase>sam_4_itouchthenumberline</phrase>
+			<phrase>sam_4_idofivejumps</phrase>
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_three</phrase>
+			<phrase>sam_4_four_4a2</phrase>
+			<phrase>sam_4_five_4l</phrase>
+			<phrase>sam_4_thenitouchtheanswer</phrase>
+			<phrase>sam_4_tenplusfiveequalsfifteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_whatiseightplussix</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_firsttouchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_dosixjumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+			<phrase>sam_4_ifyoujumptoofartouchthisboxtostartagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_dosixjumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REMINDER">
+			<phrase>sam_4_nowtouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_eightplussixequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_dosixjumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_dosixjumps</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4n">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_heresanotheroneforyou</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_dothreejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_dothreejumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_elevenplusthreeequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_dothreejumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_4_dothreejumps</phrase>
+			<phrase>sam_4_thentouchtheanswer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_youknowwhattodo_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowdothejumps</phrase>
+			<phrase>sam_4_dontforgettocountasyougo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_fourteenplussixequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_dosixjumps</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_dothejumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_twentyplusfiveequalstwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_addfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_whatistenplusnine</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_youknowwhattodo_4o</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_tenplusnineequalsnineteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_addnine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowtrythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_findtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_threepluselevenequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_dontforgettocountasyougo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_andthelastone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_findtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_sevenplustwelveequalsnineteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_tryagain</phrase>
+			<phrase>sam_4_countyourjumps</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_welldoneyoupractisedadditionusinganumberline</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="equcomplete">
 			<phrase>click_chink</phrase>
 		</phrasegroup>
