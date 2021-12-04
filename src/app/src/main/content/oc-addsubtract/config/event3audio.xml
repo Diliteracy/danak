@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="3a">
 		<phrasegroup id="DEMO">
 			<phrase>3_looktwobirds</phrase>
@@ -335,5 +338,344 @@
         <phrasegroup id="switch">
             <phrase>numberswitch</phrase>
         </phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_looktwobirds</phrase>
+			<phrase>sam_3_two</phrase>
+			<phrase>sam_3_touchthelinetoaddanotherbird</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchthelinetoaddanotherbird</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_3_touchthelinetoaddanotherbird</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_howmanybirdsaretherenow</phrase>
+			<phrase>sam_3_choosethenumberfromhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanybirdsaretherenow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasonebirdaddtwomoreonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addtwobirdsonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_3_touchaline</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+			<phrase>sam_3_touchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasnobirdsaddthreebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addthreebirdsonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanybirdsareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_letsaddnobirdstothisrowzero</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanybirdsareintherow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanybirdsareintherow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanybirdsareintherow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_nowlookatthepattern</phrase>
+			<phrase>sam_3_theseareallwaystomakethree</phrase>
+			<phrase>sam_3_getreadytosaythemwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_threepluszeroequalsthree</phrase>
+			<phrase>sam_3_twoplusoneequalsthree</phrase>
+			<phrase>sam_3_oneplustwoequalsthree</phrase>
+			<phrase>sam_3_zeroplusthreeequalsthree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_nextarowoffish</phrase>
+			<phrase>sam_3_letsaddnomorefishtoitzero</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanyfisharethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanyfisharethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanyfisharethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasthreefishaddonemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addonefish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_therearetwofishinthisrow</phrase>
+			<phrase>sam_3_addtwofish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addtwofish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_theresonefishinthisrowaddthreemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addthreefish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_therearenofishinthisrow</phrase>
+			<phrase>sam_3_addfourfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addfourfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain</phrase>
+			<phrase>sam_3_howmanyfishareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_lookatthepattern</phrase>
+			<phrase>sam_3_theseareallwaystomakefour</phrase>
+			<phrase>sam_3_saythemwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_fourpluszeroequalsfour</phrase>
+			<phrase>sam_3_threeplusoneequalsfour</phrase>
+			<phrase>sam_3_twoplustwoequalsfour</phrase>
+			<phrase>sam_3_oneplusthreeequalsfour</phrase>
+			<phrase>sam_3_zeroplusfourequalsfour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_thisrowhascounters</phrase>
+			<phrase>sam_3_letsaddnomoretoitzero</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasfourcounters</phrase>
+			<phrase>sam_3_addonecounter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addonecounter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasthreecountersaddtwomore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addtwocounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhastwocountersaddthreemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addthreecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_theresonecounterinthisrow</phrase>
+			<phrase>sam_3_addfourcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addfourcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thisrowhasnocounters</phrase>
+			<phrase>sam_3_addfivecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_addfivecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_countagain_3m</phrase>
+			<phrase>sam_3_howmanycountersareintherownow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3s">
+		<phrasegroup id="DEMO" >
+			<phrase>sam_3_nowlookatthispattern</phrase>
+			<phrase>sam_3_theseareallwaystomakefive</phrase>
+			<phrase>sam_3_saythemwithme_3s</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_fivepluszeroequalsfive</phrase>
+			<phrase>sam_3_fourplusoneequalsfive</phrase>
+			<phrase>sam_3_threeplustwoequalsfive</phrase>
+			<phrase>sam_3_twoplusthreeequalsfive</phrase>
+			<phrase>sam_3_oneplusfourequalsfive</phrase>
+			<phrase>sam_3_zeroplusfiveequalsfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_welldoneyousawallthewaystomakethreeandfourandfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="equation">
+			<phrase>equation</phrase>
+		</phrasegroup>
+		<phrasegroup id="spawn">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="switch">
+			<phrase>numberswitch</phrase>
+		</phrasegroup>
 	</event>
 </audio>
