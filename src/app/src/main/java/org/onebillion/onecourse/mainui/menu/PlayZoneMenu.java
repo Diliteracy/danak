@@ -76,12 +76,9 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
-                KCIS_ConfigManager.getInstance().updateConfigPaths("menu",
-                        false, lang);
                 MainViewController()
-                        .pushViewControllerWithNameConfig(PlayZoneMenu.ClassName,
-                                "menu", false, true, parameters);
+                        .pushViewControllerWithInstance(PlayZoneMenu.this, false,
+                                true, parameters, false);
             }
         }.run();
     }

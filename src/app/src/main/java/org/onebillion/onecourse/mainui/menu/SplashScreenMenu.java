@@ -68,8 +68,8 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(SplashScreenMenu.ClassName, appCode,
-                            false, true, parameters, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 
