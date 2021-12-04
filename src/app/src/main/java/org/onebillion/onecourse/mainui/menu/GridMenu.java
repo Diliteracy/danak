@@ -125,8 +125,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(GridMenu.ClassName, appCode,
-                            false, true, parameters, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 

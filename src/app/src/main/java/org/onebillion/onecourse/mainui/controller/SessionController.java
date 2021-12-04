@@ -330,6 +330,7 @@ public class SessionController {
                                     OBSectionController currentSection) {
         if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
+            this.currentSection = currentSection;
         } else if (currentSection instanceof IGridMenu) {
             gridMenu.makeMenuClickable();
         }

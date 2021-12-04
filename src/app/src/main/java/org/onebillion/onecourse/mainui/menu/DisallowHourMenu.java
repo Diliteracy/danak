@@ -72,8 +72,8 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(DisallowHourMenu.ClassName, appCode,
-                            false, true, parameters, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 
