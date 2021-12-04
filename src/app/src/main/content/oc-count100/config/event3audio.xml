@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180109.123218811">
+	<!--    sara (default)    -->
+
+	<event id="3a">
+		<phrasegroup id="DEMO">
+			<phrase>3_howmanybirdsarethere</phrase>
+			<phrase>3_countthem</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthebirds</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>3_countthebirds</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_tenbirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3b">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanyaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthebirds</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_twentybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3c">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanyaretherethistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthebirds</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_twentyfourbirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3d">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthefrogs</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_twentyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3e">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanyaretherenow_3e</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthefrogs</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_thirtyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3f">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanynow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthefrogs</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_thirtyfivefrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3g">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanylemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthelemons</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_thirtylemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3h">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanynow_3h</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthelemons</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_thirtysixlemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3i">
+		<phrasegroup id="PROMPT">
+			<phrase>3_howmanythistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_countthelemons</phrase>
+			<phrase>3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_fortythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_tryagain</phrase>
+			<phrase>3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale3i">
+		<phrasegroup id="DEMO">
+			<phrase>3_verygoodyoushowedthingsandcountedthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3j">
+		<phrasegroup id="DEMO">
+			<phrase>3_nowlookiwanttwentythreeflowers</phrase>
+			<phrase>3_thisbuttonisfortens</phrase>
+			<phrase>3_ten</phrase>
+			<phrase>3_twenty</phrase>
+			<phrase>3_thisisforones</phrase>
+			<phrase>3_twentyone</phrase>
+			<phrase>3_twentytwo</phrase>
+			<phrase>3_twentythree</phrase>
+			<phrase>3_twentythreeflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3k">
+		<phrasegroup id="PROMPT">
+			<phrase>3_yourturn</phrase>
+			<phrase>3_showtwentysixflowersandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showtwentysixflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_ten</phrase>
+			<phrase>3_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_youhaveenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addanothersetoften</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>3_twentyone</phrase>
+			<phrase>3_twentytwo</phrase>
+			<phrase>3_twentythree</phrase>
+			<phrase>3_twentyfour</phrase>
+			<phrase>3_twentyfive</phrase>
+			<phrase>3_twentysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_twentysixflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3l">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showthirtyonechocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showthirtyonechocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3l</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_ten_3l</phrase>
+			<phrase>3_twenty_3l</phrase>
+			<phrase>3_thirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_thereareenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addanothersetoften_3l</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>3_thirtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_thirtyonechocolates</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3m">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showthirtyseveneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showthirtyseveneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_ten_3m</phrase>
+			<phrase>3_twenty_3m</phrase>
+			<phrase>3_thirty_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_thereareenoughtens_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addanothersetoften_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>3_thirtyone_3m</phrase>
+			<phrase>3_thirtytwo</phrase>
+			<phrase>3_thirtythree</phrase>
+			<phrase>3_thirtyfour</phrase>
+			<phrase>3_thirtyfive</phrase>
+			<phrase>3_thirtysix</phrase>
+			<phrase>3_thirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_thirtyseveneggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3n">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showfortythreestrawberries</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showfortythreestrawberries</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_ten_3n</phrase>
+			<phrase>3_twenty_3n</phrase>
+			<phrase>3_thirty_3n</phrase>
+			<phrase>3_forty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_youhaveenoughtens_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addanothersetoften_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>3_fortyone</phrase>
+			<phrase>3_fortytwo</phrase>
+			<phrase>3_fortythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_fortythreestrawberries</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3o">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showfiftystars</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showfiftystars</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_usethetensbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_usethetensbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>3_ten_3o</phrase>
+			<phrase>3_twenty_3o</phrase>
+			<phrase>3_thirty_3o</phrase>
+			<phrase>3_forty_3o</phrase>
+			<phrase>3_fifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_fiftystars</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3p">
+		<phrasegroup id="PROMPT">
+			<phrase>3_thistimecountbyyourself</phrase>
+			<phrase>3_showfortyfivepinkspots</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showfortyfivepinkspots</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3p</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_thatsenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addasetoften</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_fortyfivepinkspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3q">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showthirtythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showthirtythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_thereareenoughtens_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addasetoften_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_thirtythreelemons</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3r">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showtwentyeighttomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showtwentyeighttomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensbuttonfirst_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_youhaveenoughtens_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>3_addasetoften_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_twentyeighttomatoes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3s">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showseventeeneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showseventeeneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetensfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_youhaveenoughtens_3s</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_seventeeneggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3t">
+		<phrasegroup id="PROMPT">
+			<phrase>3_showsixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>3_showsixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>3_sixislessthanten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>3_sixcakes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>3_verygoodyoushowedthingsandcountedthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="grid1">
+			<phrase>squirt</phrase>
+		</phrasegroup>
+		<phrasegroup id="grid2">
+			<phrase>camera_flash</phrase>
+		</phrasegroup>
+		<phrasegroup id="show">
+			<phrase>slap</phrase>
+		</phrasegroup>
+		<phrasegroup id="button1">
+			<phrase>tock_single_medium</phrase>
+		</phrasegroup>
+		<phrasegroup id="button2">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop">
+			<phrase>pop_3</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_howmanybirdsarethere</phrase>
+			<phrase>sam_3_countthem</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthebirds</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_3_countthebirds</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_tenbirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthebirds</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_twentybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyaretherethistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthebirds</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_twentyfourbirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanybirdsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthefrogs</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_twentyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanyaretherenow_3e</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthefrogs</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_thirtyfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanynow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthefrogs</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_thirtyfivefrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanyfrogsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanylemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthelemons</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_thirtylemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanynow_3h</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthelemons</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_thirtysixlemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanythistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_countthelemons</phrase>
+			<phrase>sam_3_thenchoosethematchingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_fortythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_tryagain</phrase>
+			<phrase>sam_3_howmanylemonsarethere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale3i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyoushowedthingsandcountedthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_nowlookiwanttwentythreeflowers</phrase>
+			<phrase>sam_3_thisbuttonisfortens</phrase>
+			<phrase>sam_3_ten</phrase>
+			<phrase>sam_3_twenty</phrase>
+			<phrase>sam_3_thisisforones</phrase>
+			<phrase>sam_3_twentyone</phrase>
+			<phrase>sam_3_twentytwo</phrase>
+			<phrase>sam_3_twentythree</phrase>
+			<phrase>sam_3_twentythreeflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_showtwentysixflowersandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showtwentysixflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_ten</phrase>
+			<phrase>sam_3_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_youhaveenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addanothersetoften</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam__twentyone</phrase>
+			<phrase>sam__twentytwo</phrase>
+			<phrase>sam__twentythree</phrase>
+			<phrase>sam__twentyfour</phrase>
+			<phrase>sam__twentyfive</phrase>
+			<phrase>sam__twentysix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_twentysixflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showthirtyonechocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showthirtyonechocolates</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3l</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_ten_3l</phrase>
+			<phrase>sam_3_twenty_3l</phrase>
+			<phrase>sam_3_thirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_thereareenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addanothersetoften_3l</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_3_thirtyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_thirtyonechocolates</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showthirtyseveneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showthirtyseveneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_ten_3m</phrase>
+			<phrase>sam_3_twenty_3m</phrase>
+			<phrase>sam_3_thirty_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_thereareenoughtens_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addanothersetoften_3m</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_3_thirtyone_3m</phrase>
+			<phrase>sam_3_thirtytwo</phrase>
+			<phrase>sam_3_thirtythree</phrase>
+			<phrase>sam_3_thirtyfour</phrase>
+			<phrase>sam_3_thirtyfive</phrase>
+			<phrase>sam_3_thirtysix</phrase>
+			<phrase>sam_3_thirtyseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_thirtyseveneggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showfortythreestrawberries</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showfortythreestrawberries</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_ten_3n</phrase>
+			<phrase>sam_3_twenty_3n</phrase>
+			<phrase>sam_3_thirty_3n</phrase>
+			<phrase>sam_3_forty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_youhaveenoughtens_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addanothersetoften_3n</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_3_fortyone</phrase>
+			<phrase>sam_3_fortytwo</phrase>
+			<phrase>sam_3_fortythree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_fortythreestrawberries</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showfiftystars</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showfiftystars</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_usethetensbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_usethetensbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_ten_3o</phrase>
+			<phrase>sam_3_twenty_3o</phrase>
+			<phrase>sam_3_thirty_3o</phrase>
+			<phrase>sam_3_forty_3o</phrase>
+			<phrase>sam_3_fifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_fiftystars</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thistimecountbyyourself</phrase>
+			<phrase>sam_3_showfortyfivepinkspots</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showfortyfivepinkspots</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3p</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_thatsenoughtens</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addasetoften</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_fortyfivepinkspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showthirtythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showthirtythreelemons</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_thereareenoughtens_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addasetoften_3q</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_thirtythreelemons</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showtwentyeighttomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showtwentyeighttomatoes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensbuttonfirst_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_youhaveenoughtens_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_3_addasetoften_3r</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_twentyeighttomatoes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showseventeeneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showseventeeneggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetensfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_youhaveenoughtens_3s</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_seventeeneggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_showsixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_3_showsixcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_3_sixislessthanten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_3_sixcakes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyoushowedthingsandcountedthem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="grid1">
+			<phrase>squirt</phrase>
+		</phrasegroup>
+		<phrasegroup id="grid2">
+			<phrase>camera_flash</phrase>
+		</phrasegroup>
+		<phrasegroup id="show">
+			<phrase>slap</phrase>
+		</phrasegroup>
+		<phrasegroup id="button1">
+			<phrase>tock_single_medium</phrase>
+		</phrasegroup>
+		<phrasegroup id="button2">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="pop">
+			<phrase>pop_3</phrase>
+		</phrasegroup>
+	</event>
+</audio>
