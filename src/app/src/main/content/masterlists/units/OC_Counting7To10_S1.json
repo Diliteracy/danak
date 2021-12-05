@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "243"
+    },
+    {
+        "id": "lZs",
+        "target": "OC_Counting7To10_S1",
+        "config": "oc-counting7to10",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0224",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "243"
     }
 ]

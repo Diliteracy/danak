@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="5a">
 		<phrasegroup id="DEMO">
 			<phrase>5_look</phrase>
@@ -60,6 +62,85 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="place_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="colour_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="drop_number">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_look</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_fivecounters</phrase>
+			<phrase>sam_5_fivecounters</phrase>
+			<phrase>sam_5_sixcounters</phrase>
+			<phrase>sam_5_thissetdoesnotmatchthenumber</phrase>
+			<phrase>sam_5_socrossitout</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainthencrossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainthencrossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowtrythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainthencrossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_crossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_countagainthencrossoutthesetthatdoesnotmatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_goodyoucrossedoutthesetsthatdidnotmatchthenumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="place_object">
 			<phrase>hightock</phrase>
 		</phrasegroup>

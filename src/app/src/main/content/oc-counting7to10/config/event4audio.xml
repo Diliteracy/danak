@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_look</phrase>
@@ -141,6 +143,166 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="place_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="colour_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="drop_number">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_sevencounters</phrase>
+			<phrase>sam_4_seven</phrase>
+			<phrase>sam_4_eightcounters</phrase>
+			<phrase>sam_4_eight</phrase>
+			<phrase>sam_4_ninecounters</phrase>
+			<phrase>sam_4_nine</phrase>
+			<phrase>sam_4_tencounters</phrase>
+			<phrase>sam_4_ten</phrase>
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_therearenineyellowcounters</phrase>
+			<phrase>sam_4_nine_4a</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_movethenumberstomatchthecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_movethenumberstomatchthecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_sevencounters</phrase>
+			<phrase>sam_4_eightcounters</phrase>
+			<phrase>sam_4_ninecounters</phrase>
+			<phrase>sam_4_tencounters</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowmovethenumberstomatchthestars</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_movethenumberstomatchthestars</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_sevenstars</phrase>
+			<phrase>sam_4_eightstars</phrase>
+			<phrase>sam_4_ninestars</phrase>
+			<phrase>sam_4_tenstars</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nextcountthespoons</phrase>
+			<phrase>sam_4_howmanyarethere</phrase>
+			<phrase>sam_4_movethenumbertothebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanyspoonsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanyspoonsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_eightspoons</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanycupsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanycupsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanycupsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_tencups</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanyforksarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanyforksarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanyforksarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_nineforks</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanyknivesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanyknivesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanyknivesarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_sevenknives</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanythingsareinthisset</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanythingsareinthisset</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanythingsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_ninethings</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanythingsaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_howmanythingsareinthisset</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_countagain</phrase>
+			<phrase>sam_4_howmanythingsarethere</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_tenthings</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_verygoodyoucountedthingsandpickedoutthenumbersthatmatched</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="place_object">
 			<phrase>hightock</phrase>
 		</phrasegroup>
