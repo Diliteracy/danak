@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -174,6 +176,199 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="place_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="colour_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="drop_number">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowletsputspotsonthefrog</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_tenspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_putsevenspotsonthesnake</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_putsevenspotsonthesnake</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sevenspots</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_puteightfishinthesea</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_puteightfishinthesea</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1c</phrase>
+			<phrase>sam_1_two_1c</phrase>
+			<phrase>sam_1_three_1c</phrase>
+			<phrase>sam_1_four_1c</phrase>
+			<phrase>sam_1_five_1c</phrase>
+			<phrase>sam_1_six_1c</phrase>
+			<phrase>sam_1_seven_1c</phrase>
+			<phrase>sam_1_eight_1c</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_eightfish</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putninestarsontheflag</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_putninestarsontheflag</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1d</phrase>
+			<phrase>sam_1_two_1d</phrase>
+			<phrase>sam_1_three_1d</phrase>
+			<phrase>sam_1_four_1d</phrase>
+			<phrase>sam_1_five_1d</phrase>
+			<phrase>sam_1_six_1d</phrase>
+			<phrase>sam_1_seven_1d</phrase>
+			<phrase>sam_1_eight_1d</phrase>
+			<phrase>sam_1_nine_1d</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_ninestars</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_puttenflowersinthesoil</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_puttenflowersinthesoil</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1e</phrase>
+			<phrase>sam_1_two_1e</phrase>
+			<phrase>sam_1_three_1e</phrase>
+			<phrase>sam_1_four_1e</phrase>
+			<phrase>sam_1_five_1e</phrase>
+			<phrase>sam_1_six_1e</phrase>
+			<phrase>sam_1_seven_1e</phrase>
+			<phrase>sam_1_eight_1e</phrase>
+			<phrase>sam_1_nine_1e</phrase>
+			<phrase>sam_1_ten_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_tenflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_puteightbirdsinthetree</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_puteightbirdsinthetree</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1f</phrase>
+			<phrase>sam_1_two_1f</phrase>
+			<phrase>sam_1_three_1f</phrase>
+			<phrase>sam_1_four_1f</phrase>
+			<phrase>sam_1_five_1f</phrase>
+			<phrase>sam_1_six_1f</phrase>
+			<phrase>sam_1_seven_1f</phrase>
+			<phrase>sam_1_eight_1f</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_eightbirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_puttenboatsinthesea</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_puttenboatsinthesea</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1g</phrase>
+			<phrase>sam_1_two_1g</phrase>
+			<phrase>sam_1_three_1g</phrase>
+			<phrase>sam_1_four_1g</phrase>
+			<phrase>sam_1_five_1g</phrase>
+			<phrase>sam_1_six_1g</phrase>
+			<phrase>sam_1_seven_1g</phrase>
+			<phrase>sam_1_eight_1g</phrase>
+			<phrase>sam_1_nine_1g</phrase>
+			<phrase>sam_1_ten_1g</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_tenboats</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putsevenspotsonthefrog</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_putsevenspotsonthefrog</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_one_1g</phrase>
+			<phrase>sam_1_two_1g</phrase>
+			<phrase>sam_1_three_1g</phrase>
+			<phrase>sam_1_four_1g</phrase>
+			<phrase>sam_1_five_1g</phrase>
+			<phrase>sam_1_six_1g</phrase>
+			<phrase>sam_1_seven_1g</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sevenspots_1h</phrase>
+			<phrase>sam_1_verygoodyouputtherightnumberofthingseachtime</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="place_object">
 			<phrase>hightock</phrase>
 		</phrasegroup>
