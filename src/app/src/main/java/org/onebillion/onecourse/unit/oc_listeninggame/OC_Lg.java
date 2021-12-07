@@ -284,9 +284,9 @@ public class OC_Lg extends OC_SectionController
             targets.add(control);
         }
 
-        if(keepTargetsSameSize())
+       /* if(keepTargetsSameSize())
             for(OBControl obj : targets)
-                obj.setScale(minScale);
+                obj.setScale(minScale);*/
 
      //   setReplayAudio(Arrays.asList((Object)targetPhoneme.soundid));
 
