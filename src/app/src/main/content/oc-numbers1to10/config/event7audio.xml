@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="7a">
 		<phrasegroup id="DEMO">
 			<phrase>7_look</phrase>
@@ -156,6 +159,193 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="paint_select">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_select">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="star">
+			<phrase>starburst</phrase>
+		</phrasegroup>
+		<phrasegroup id="boat">
+			<phrase>seasound</phrase>
+		</phrasegroup>
+		<phrasegroup id="car">
+			<phrase>carsound</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_look</phrase>
+			<phrase>sam_7_five</phrase>
+			<phrase>sam_7_six</phrase>
+			<phrase>sam_7_sixisonemorethanfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_whichnumberisonemorethaneight</phrase>
+			<phrase>sam_7_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonemorethaneight</phrase>
+			<phrase>sam_7_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonemorethaneight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonemorethantwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonemorethantwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonemorethantwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonemorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonemorethansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonemorethansix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonemorethanone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonemorethanone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonemorethanone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonemorethannine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonemorethannine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonemorethannine</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_one</phrase>
+			<phrase>sam_7_two</phrase>
+			<phrase>sam_7_three</phrase>
+			<phrase>sam_7_four</phrase>
+			<phrase>sam_7_five</phrase>
+			<phrase>sam_7_six</phrase>
+			<phrase>sam_7_seven</phrase>
+			<phrase>sam_7_eight</phrase>
+			<phrase>sam_7_nine</phrase>
+			<phrase>sam_7_ten</phrase>
+			<phrase>sam_7_nowlook</phrase>
+			<phrase>sam_7_three</phrase>
+			<phrase>sam_7_two</phrase>
+			<phrase>sam_7_twoisonelessthanthree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_whichnumberisonelessthanseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonelessthanseven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonelessthanseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonelessthanten</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonelessthanten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonelessthanten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonelessthaneight</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonelessthaneight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonelessthaneight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonelessthansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonelessthansix</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonelessthansix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichnumberisonelessthantwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_7_whichnumberisonelessthantwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichnumberisonelessthantwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_ten</phrase>
+			<phrase>sam_7_nine</phrase>
+			<phrase>sam_7_eight</phrase>
+			<phrase>sam_7_seven</phrase>
+			<phrase>sam_7_six</phrase>
+			<phrase>sam_7_five</phrase>
+			<phrase>sam_7_four</phrase>
+			<phrase>sam_7_three</phrase>
+			<phrase>sam_7_two</phrase>
+			<phrase>sam_7_one</phrase>
+			<phrase>sam_7_verygoodyoushowedonemorethanandonelessthanfordifferentnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
