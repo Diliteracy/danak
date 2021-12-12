@@ -269,17 +269,17 @@
 		</phrasegroup>
 	</event>
 	<event id="sam_1a">
-		<phrasegrousam_p id="DEMO">
+		<phrasegroup id="DEMO">
 			<phrase>sam_1_nowletscountintens</phrase>
 			<phrase>sam_1_tenbirds</phrase>
 			<phrase>sam_1_ten</phrase>
 			<phrase>sam_1_twentybirds</phrase>
 			<phrase>sam_1_twenty</phrase>
-		</phrasegrousam_p>
-		<phrasegrousam_p id="PROMPT">
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
 			<phrase>sam_1_yourturn</phrase>
 			<phrase>sam_1_touchthelinetoaddtenmorebirds</phrase>
-		</phrasegrousam_p>
+		</phrasegroup>
 		<phrasegroup id="REPEAT">
 			<phrase>sam_1_touchthelinetoaddtenmorebirds</phrase>
 		</phrasegroup>
