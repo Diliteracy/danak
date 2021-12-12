@@ -12,5 +12,19 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "374"
+    },
+    {
+        "id": "9Rj",
+        "target": "OC_Numbers1To10_S6",
+        "config": "oc-numbers1to10",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0345",
+        "awardStar": "2",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "374"
     }
 ]
