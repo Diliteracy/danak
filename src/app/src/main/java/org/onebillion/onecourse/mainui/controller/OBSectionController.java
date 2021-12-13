@@ -1138,20 +1138,24 @@ public class OBSectionController extends OBViewController {
             }
             if (quit)
                 return;
-            Collections.sort(tempList, new Comparator<OBControl>() {
-                @Override
-                public int compare(OBControl lhs, OBControl rhs) {
-                    if (lhs.zPosition() < rhs.zPosition())
-                        return -1;
-                    if (lhs.zPosition() > rhs.zPosition())
-                        return 1;
-                    if (lhs.tempSortInt < rhs.tempSortInt)
-                        return -1;
-                    if (lhs.tempSortInt > rhs.tempSortInt)
-                        return 1;
-                    return 0;
-                }
-            });
+            try {
+                Collections.sort(tempList, new Comparator<OBControl>() {
+                    @Override
+                    public int compare(OBControl lhs, OBControl rhs) {
+                        if (lhs.zPosition() < rhs.zPosition())
+                            return -1;
+                        if (lhs.zPosition() > rhs.zPosition())
+                            return 1;
+                        if (lhs.tempSortInt < rhs.tempSortInt)
+                            return -1;
+                        if (lhs.tempSortInt > rhs.tempSortInt)
+                            return 1;
+                        return 0;
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
             synchronized (sortedAttachedControls) {
                 sortedAttachedControls.clear();
