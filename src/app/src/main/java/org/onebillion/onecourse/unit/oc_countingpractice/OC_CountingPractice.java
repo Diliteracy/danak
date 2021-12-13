@@ -259,12 +259,12 @@ public class OC_CountingPractice extends OC_Generic_Event {
         startingObjectsInJar = new ArrayList<>();
         if (startingObjectsInContainer > 0) {
             OBControl peaTemplate = objectDict.get("pea");
-            OBImage newPeaTemplate = peaTemplate.renderedImageControl();
+            OBControl newPeaTemplate = peaTemplate.copy();
             newPeaTemplate.setScale(peaTemplate.scale());
             //
-            double absoluteLeft = jar.left() + 0.9 * newPeaTemplate.width();
+            double absoluteLeft = jar.left() + (newPeaTemplate.width() + 0.45 * newPeaTemplate.width());
             double absoluteRight = jar.right() - 0.45 * newPeaTemplate.width();
-            double absoluteBottom = jar.bottom() - 0.65 * newPeaTemplate.height();
+            double absoluteBottom = jar.bottom() - (newPeaTemplate.height() + 0.2 * newPeaTemplate.height());
             double absoluteTop = jar.bottom() - 0.75f * jar.height();
             PointF newPosition = new PointF((float) absoluteLeft, (float) absoluteBottom);
             //
