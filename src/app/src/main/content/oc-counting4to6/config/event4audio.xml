@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_look</phrase>
@@ -73,6 +75,116 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="swap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_1">
+			<phrase>4_plink_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_2">
+			<phrase>4_plink_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_3">
+			<phrase>4_plink_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_4">
+			<phrase>4_plink_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_5">
+			<phrase>4_plink_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="plink_6">
+			<phrase>4_plink_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_dot">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_star">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_therearefourbeadsonthiswire</phrase>
+			<phrase>sam_4_four</phrase>
+			<phrase>sam_4_therearefivebeadsonthiswire</phrase>
+			<phrase>sam_4_five</phrase>
+			<phrase>sam_4_therearesixbeadsonthiswire</phrase>
+			<phrase>sam_4_six</phrase>
+			<phrase>sam_4_nowletsmoveanumber</phrase>
+			<phrase>sam_4_fourbeads</phrase>
+			<phrase>sam_4_four</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_movethenumberstomatchthesetsofbeads</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_movethenumberstomatchthesetsofbeads</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourbeads</phrase>
+			<phrase>sam_4_fivebeads</phrase>
+			<phrase>sam_4_sixbeads</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nextmovethenumberstomatchthecups</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_movethenumberstomatchthecups</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourcups</phrase>
+			<phrase>sam_4_fivecups</phrase>
+			<phrase>sam_4_sixcups</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowmovethenumberstomatchthecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_movethenumberstomatchthecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_fourcakes</phrase>
+			<phrase>sam_4_fivecakes</phrase>
+			<phrase>sam_4_sixcakes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_threeoranges</phrase>
+			<phrase>sam_4_three</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowyourturn</phrase>
+			<phrase>sam_4_putthepicturesbesidethenumberstheymatch</phrase>
+			<phrase>sam_4_seehowquicklyyoucandoit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_putthepicturesbesidethenumberstheymatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_welldoneyoumatchedthenumberstothesetsofthings</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
