@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="q1">
 		<phrasegroup id="NONE">
 			<phrase>q_putfiveapplesonthetree</phrase>
@@ -107,6 +109,129 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_dot">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_star">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_q1">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_putfiveapplesonthetree</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_putfiveapplesonthetree</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q2">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_putsixspotsonthedog</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_putsixspotsonthedog</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q3">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_putfourtomatoesontheplate</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_putfourtomatoesontheplate</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q4">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanybirdsarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanybirdsarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q5">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanyorangesarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyorangesarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q6">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanyumbrellasarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyumbrellasarethere</phrase>
+			<phrase>sam_q_dragthenumbertothebox</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q7">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_choosethetshirtwithfourflowers</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethetshirtwithfourflowers</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q8">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_choosethesnakewithsixspots</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethesnakewithsixspots</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q9">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_choosethesetwithfivestars</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethesetwithfivestars</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_q10">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_choosethesetwithsixflowers</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_choosethesetwithsixflowers</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>
