@@ -204,6 +204,7 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
 
     @Override
     public void show(@NonNull FragmentManager manager, @Nullable String tag) {
+        closed = false;
         FragmentTransaction ft = manager.beginTransaction();
         ft.add(this, TAG);
         ft.commitAllowingStateLoss();
