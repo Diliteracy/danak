@@ -1,0 +1,16 @@
+[
+    {
+        "id": "ssj",
+        "target": "OC_Shapes_S7",
+        "config": "oc-shapes",
+        "params": "event7/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_04501",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "487"
+    }
+]
