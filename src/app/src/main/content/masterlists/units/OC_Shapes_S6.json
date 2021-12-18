@@ -1,0 +1,16 @@
+[
+    {
+        "id": "3bl",
+        "target": "OC_Shapes_S6",
+        "config": "oc-shapes",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_04351",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "471"
+    }
+]
