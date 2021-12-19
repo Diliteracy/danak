@@ -53,10 +53,10 @@ public class OC_CountingRobot
         RectF bounds = robot.bounds();
         float scale = robot.scale();
         robot.sizeToBox(new RectF(bounds.left - robot.width(), bounds.top-0.2f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.2f*robot.height()));
-        //robot.setPosition(robot.position().x,robot.position().y - 0.05f*robot.height());
-        //robot.setScale(scale);
-        //robot.setBounds(bounds.left - robot.width(), bounds.top-0.5f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.5f*robot.height());
-        //robot.setAnchorPoint(0.5f,0.75f);
+        robot.setPosition(robot.position().x,robot.position().y - 0.05f*robot.height());
+        robot.setScale(scale);
+        robot.setBounds(bounds.left - robot.width(), bounds.top-0.5f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.5f*robot.height());
+        robot.setAnchorPoint(0.5f,0.75f);
 
     }
 
