@@ -2,6 +2,7 @@ package org.onebillion.onecourse.mainui.activity;
 
 import android.Manifest;
 import android.app.ActivityManager;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
@@ -73,6 +74,7 @@ public class MainActivity extends AppCompatActivity {
 
     // joker: provide IAssetManager
     private IAssetManager assetManager;
+    private ProgressDialog unitManagerLoading;
 
     public IAssetManager getAssetManager() {
         if (assetManager == null) {
@@ -203,42 +205,47 @@ public class MainActivity extends AppCompatActivity {
 
 
         // TODO: clean up
-        OBUtils.runOnMainThread(() -> {
 
-            OBSystemsManager.sharedManager.unzipAssetsIfFound(() -> {
 
-                //  joker: asset handling ///////////////////////
+        //  joker: asset handling ///////////////////////
 
-                // callback
-                OBUtils.RunLambda completion = () -> {
-                    PreferencesManager preferencesManager = new PreferencesManager(this);
-                    if (preferencesManager
-                            .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
-                        preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
-                        ApplicationDatabase database = ApplicationDatabase.getInstance(this);
-                        File assetPath = getFilesDir();
-                        assetPath = new File(assetPath, "assets");
-                        UnitManager manager = new UnitManager(database, assetPath);
-                        manager.updateListsAndUnits();
-                    }
-                    OBUtils.runOnMainThread(() -> {
-                        Configuration config = getBaseContext().getResources().getConfiguration();
-                        if (config.getLayoutDirection() == LayoutDirection.RTL) {
-                            setActivityLanguage();
-                        }
-                    });
-                    loadMainViewController();
-                };
+        // callback
+        OBUtils.RunLambda completion = () -> {
+            PreferencesManager preferencesManager = new PreferencesManager(this);
+            if (preferencesManager
+                    .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
+                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
 
-                // check assets and download missing assets
-                getAssetManager().run(() -> OBUtils.runOnMainThread(completion));
+                OBUtils.runOnMainThread(() -> unitManagerLoading = ProgressDialog.show(
+                        this, "", "در حال تکمیل فرایند نصب. لطفا شکیبا باشید...", true));
 
-                ////////////////////////////////////////////////
+                ApplicationDatabase database = ApplicationDatabase.getInstance(this);
+                File assetPath = getFilesDir();
+                assetPath = new File(assetPath, "assets");
+                UnitManager manager = new UnitManager(database, assetPath);
+                manager.updateListsAndUnits();
 
+                OBUtils.runOnMainThread(() -> unitManagerLoading.dismiss());
+            }
+            OBUtils.runOnMainThread(() -> {
+                Configuration config = getBaseContext().getResources().getConfiguration();
+                if (config.getLayoutDirection() == LayoutDirection.RTL) {
+                    setActivityLanguage();
+                }
+                loadMainViewController();
             });
+        };
+
+        // check assets and download missing assets
+        getAssetManager().run(() -> {
+            try {
+                completion.run();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         });
 
-
+        ////////////////////////////////////////////////
     }
 
     public void loadMainViewController() {
