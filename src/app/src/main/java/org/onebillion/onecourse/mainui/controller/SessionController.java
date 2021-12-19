@@ -1,6 +1,9 @@
 package org.onebillion.onecourse.mainui.controller;
 
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.database.Cursor;
+import android.os.BatteryManager;
 import android.os.Handler;
 import android.widget.Toast;
 
@@ -300,7 +303,14 @@ public class SessionController {
 
         float level = OBSystemsManager.sharedManager.getBatteryLevel();
         // battery is good enough
-        if (level >= lowBatteryLevel) {
+        IntentFilter ifilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+        Intent batteryStatus = MainActivity.mainActivity.getApplicationContext().registerReceiver(null, ifilter);
+
+        int status = batteryStatus.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+        boolean isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                status == BatteryManager.BATTERY_STATUS_FULL;
+
+        if (level >= lowBatteryLevel || isCharging) {
             if (lowBatteryMenu != null) {
                 lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
             }
