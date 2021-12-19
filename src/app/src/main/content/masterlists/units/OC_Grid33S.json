@@ -465,7 +465,7 @@
         "id": "sep",
         "target": "OC_Grid33S",
         "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "grid33s/demo=true/words=fc_n_شیشه,fc_n_بازی,fc_n_آتَش,fc_n_بَرف,fc_n_پَرَستار,fc_n_فِکر,fc_n_نامه,fc_n_اَسباب_بازی,fc_n_چَمَن/sounds=ش,ب,آ,ب,پ,ف,ن,اَ,چ",
+        "params": "grid33s/demo=true/words=fc_n_شیشه,fc_n_بازی,fc_n_آتَش,fc_n_سیب,fc_n_پَرَستار,fc_n_فِکر,fc_n_نامه,fc_n_اَسباب_بازی,fc_n_چَمَن/sounds=ش,ب,آ,س,پ,ف,ن,اَ,چ",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
