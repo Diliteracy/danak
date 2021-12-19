@@ -535,7 +535,7 @@
         "id": "kqb",
         "target": "OC_Grid33S",
         "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "grid33s/demo=true/words=fc_n_بینی,fc_n_دیو,fc_n_ماه,fc_n_شوت,fc_n_گَهواره,fc_n_بَسته,fc_n_پَشه,fc_n_خارپُشت,fc_n_لامپ/sounds=ب,د,م,ش,گ,ب,پ,خ,ل",
+        "params": "grid33s/demo=true/words=fc_n_بینی,fc_n_دیو,fc_n_ماه,fc_n_شوت,fc_n_گَهواره,fc_n_توت_فَرَنگی,fc_n_پَشه,fc_n_خارپُشت,fc_n_لامپ/sounds=ب,د,م,ش,گ,ت,پ,خ,ل",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
