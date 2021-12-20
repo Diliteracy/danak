@@ -423,7 +423,7 @@
         "id": "yNJ",
         "target": "OC_Pws3",
         "config": "oc-patternwordsyl,oc-literacy-gen",
-        "params": "pws/location=end/pattern=true/demo=true/words=نه:fc_n_دانه,fc_n_لانه,fc_n_خانه,fc_n_شانه;وش:fc_n_آغوش,fc_n_گوش,fc_n_موش,fc_n_نوش",
+        "params": "pws/location=end/pattern=true/demo=true/words=انه:fc_n_دانه,fc_n_لانه,fc_n_خانه,fc_n_شانه;وش:fc_n_آغوش,fc_n_گوش,fc_n_موش,fc_n_نوش",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
