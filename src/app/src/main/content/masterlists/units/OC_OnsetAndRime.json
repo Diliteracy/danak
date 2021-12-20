@@ -437,7 +437,7 @@
         "id": "WwX",
         "target": "OC_OnsetAndRime",
         "config": "oc-onsetandrime,oc-literacy-gen",
-        "params": "onsetandrime/demo=true/showpic=true/rime=و/words=fc_n_مو,fc_n_رو,fc_n_تو,fc_n_جو,fc_n_بو",
+        "params": "onsetandrime/demo=true/showpic=true/rime=و/words=fc_n_مو,fc_n_رو,fc_n_تو_داخل,fc_n_بو",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
