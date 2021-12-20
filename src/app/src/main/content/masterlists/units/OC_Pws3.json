@@ -353,7 +353,7 @@
         "id": "MQN",
         "target": "OC_Pws3",
         "config": "oc-patternwordsyl,oc-literacy-gen",
-        "params": "pws/location=end/pattern=true/demo=true/words=ان:fc_n_تِکان,fc_n_ریسمان,fc_n_جَریان,fc_n_ویران;نه:fc_n_رودخانه,fc_n_دیوانه,fc_n_آشیانه,fc_n_دانه",
+        "params": "pws/location=end/pattern=true/demo=true/words=ان:fc_n_تِکان,fc_n_ریسمان,fc_n_جَریان,fc_n_ویران;انه:fc_n_رودخانه,fc_n_دیوانه,fc_n_آشیانه,fc_n_دانه",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
