@@ -1123,7 +1123,7 @@
         "id": "NSF",
         "target": "OC_Pws1",
         "config": "oc-patternwordsyl,oc-literacy-gen",
-        "params": "pws/images=false/demo=true/words=fc_n_فَرش,fc_n_پَتو,fc_n_ماشین,fc_n_چَکمه,fc_n_پَتو,fc_n_لِباس",
+        "params": "pws/images=false/demo=true/words=fc_n_فَرش,fc_n_پَتو,fc_n_ماشین,fc_n_چَکمه,fc_n_پالتو,fc_n_لِباس",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
