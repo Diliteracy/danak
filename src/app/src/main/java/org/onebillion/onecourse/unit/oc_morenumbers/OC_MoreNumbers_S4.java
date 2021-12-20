@@ -385,9 +385,9 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
     public void createCounter(int colour)
     {
         OBControl box = objectDict.get("numbox");
-        float fontSize = 90*box.height()/90.0f;
-        counter = new OBLabel(String.format("%s",888), OBUtils.standardTypeFace(),fontSize);
-        counter.setPosition(box.position());
+        float fontSize = 90 * box.height() / 120.0f;
+        counter = new OBLabel(String.format("%s", 888), OBUtils.standardTypeFace(), fontSize);
+        counter.setPosition(box.position().x, box.position().y + 10);
         counter.setColour(colour);
         attachControl(counter);
     }
