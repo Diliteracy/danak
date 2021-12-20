@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="مادربزرگ به او می‌گوید: »مراقب باش!«">
+	<timings text="مادربزرگ به او می‌گوید: »مراقب باش«!">
 		<timing id="0" start="0.766258" end="2.8618835460232255" text="مادربزرگ" />
 		<timing id="1" start="5.996553" end="6.751205675753739" text="به" />
 		<timing id="2" start="8.562358" end="9.282180205848338" text="او" />
 		<timing id="3" start="11.081723" end="12.69552705511341" text="می‌گوید:" />
 		<timing id="4" start="15.998548" end="17.536886458375818" text="»مراقب" />
-		<timing id="5" start="19.504761" end="20.416151356087678" text="باش!«" />
+		<timing id="5" start="19.504761" end="20.416151356087678" text="باش«!" />
 	</timings>
 </xml>
