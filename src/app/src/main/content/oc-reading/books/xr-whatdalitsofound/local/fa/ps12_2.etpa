@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="بچه‌ها با هم گفتند: »یک بادبادک! متشکریم آقای بهنام.«">
+	<timings text="بچه‌ها با هم گفتند: »یک بادبادک! متشکریم آقای بهنام«.">
 		<timing id="0" start="0.563083" end="1.8343880900836964" text="بچه‌ها" />
 		<timing id="1" start="3.012789" end="4.017059789818784" text="با" />
 		<timing id="2" start="5.114195" end="6.141678004535147" text="هم" />
@@ -10,6 +10,6 @@
 		<timing id="5" start="13.078639" end="14.825959912728859" text="بادبادک!" />
 		<timing id="6" start="16.619682" end="18.27412177378233" text="متشکریم" />
 		<timing id="7" start="19.765986" end="21.03148550798684" text="آقای" />
-		<timing id="8" start="22.465306" end="23.678548752834466" text="بهنام.«" />
+		<timing id="8" start="22.465306" end="23.678548752834466" text="بهنام«." />
 	</timings>
 </xml>

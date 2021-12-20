@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="سارا گفت: »آقای بهنام پول‌اش را گم کرده است. او خیلی ناراحت است.«">
+	<timings text="سارا گفت: »آقای بهنام پول‌اش را گم کرده است. او خیلی ناراحت است«.">
 		<timing id="0" start="1.875011" end="3.1927561391487953" text="سارا" />
 		<timing id="1" start="4.411791" end="5.58440927380222" text="گفت:" />
 		<timing id="2" start="9.363446" end="10.72182704829391" text="»آقای" />
@@ -14,6 +14,6 @@
 		<timing id="9" start="29.924716" end="30.778055240334535" text="او" />
 		<timing id="10" start="32.786575" end="34.05788015357576" text="خیلی" />
 		<timing id="11" start="35.48009" end="37.122919784191794" text="ناراحت" />
-		<timing id="12" start="38.852789" end="39.90930547767008" text="است.«" />
+		<timing id="12" start="38.852789" end="39.90930547767008" text="است«." />
 	</timings>
 </xml>

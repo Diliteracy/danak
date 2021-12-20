@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="خورشید با خود می‌گوید: »خوب است. هر دو قوطی هم‌اندازه هستند.«">
+	<timings text="خورشید با خود می‌گوید: »خوب است. هر دو قوطی هم‌اندازه هستند«.">
 		<timing id="0" start="0.917188" end="2.4903563727256635" text="خورشید" />
 		<timing id="1" start="4.835555" end="5.851436382583926" text="با" />
 		<timing id="2" start="7.888979" end="9.125442176870749" text="خود" />
@@ -12,6 +12,6 @@
 		<timing id="7" start="23.347664" end="24.021045716873946" text="دو" />
 		<timing id="8" start="25.385215" end="26.64490945650223" text="قوطی" />
 		<timing id="9" start="28.00907" end="30.06405980241099" text="هم‌اندازه" />
-		<timing id="10" start="32.76916" end="34.208812403999104" text="هستند.«" />
+		<timing id="10" start="32.76916" end="34.208812403999104" text="هستند«." />
 	</timings>
 </xml>
