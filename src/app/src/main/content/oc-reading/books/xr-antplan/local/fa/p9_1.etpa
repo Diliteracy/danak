@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="مورچه کوچولو می‌گوید: «همه بایستید!«">
+	<timings text="مورچه کوچولو می‌گوید: «همه بایستید«!">
 		<timing id="0" start="0" end="0.2706575963718821" text="مورچه"/>
 		<timing id="1" start="0.279503" end="0.6973242630385488" text="کوچولو"/>
 		<timing id="2" start="0.7082086167800453" end="1.2350560000000002" text="می‌گوید"/>
