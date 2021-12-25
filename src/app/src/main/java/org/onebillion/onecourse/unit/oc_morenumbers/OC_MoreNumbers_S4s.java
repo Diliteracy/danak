@@ -44,7 +44,7 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
         eventObjs = new ArrayList<>();
         OBControl numbox = objectDict.get("numbox");
         float fontSize = 110*numbox.height()/130.0f;
-        counter = new OBLabel("––", OBUtils.standardTypeFace(),fontSize);
+        counter = new OBLabel("–––", OBUtils.standardTypeFace(),fontSize);
         counter.setPosition(numbox.position());
         ((OBTextLayer)counter.layer).justification = OBTextLayer.JUST_LEFT;
         startRect = new RectF(counter.getWorldFrame());
@@ -120,14 +120,13 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
         OBGroup obj = (OBGroup)objectDict.get("obj");
         OBMisc.colourObjectFromAttributes(obj);
         obj.show();
-        OBControl objimg = obj.renderedImageControl();
-        objimg.setRotation ( obj.rotation);
+        obj.setRotation(obj.rotation);
         obj.hide();
         int rows = (int)Math.ceil(targetNum/10.0);
         float startY = -rows/2.0f + 1.0f;
         for(int i=0; i< targetNum; i++)
         {
-            OBControl objcopy = objimg.copy();
+            OBControl objcopy = ((OBControl) obj).copy();
             objcopy.setPosition (OB_Maths.locationForRect((i%10)/9.0f,startY + (float)Math.floor(i/10.0),objectDict.get("workrect").frame()));
             attachControl(objcopy);
             objcopy.hide();
