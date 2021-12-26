@@ -390,6 +390,7 @@ public class SessionController {
      */
     private void onDisallowHourMenuOpened() {
 
+        disallowHourMenu.sayItsGettingLate();
     }
 
     /**

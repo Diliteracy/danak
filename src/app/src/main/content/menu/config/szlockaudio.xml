@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20170809.170200524">
+    <!--    sara (default)    -->
+
 	<event id="lock">
 		<phrasegroup id="DEMO">
 			<phrase>sz_goodbutitsgettinglatenowourtimeisupfortodayseeyoutomorrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_lock">
-		<phrasegroup id="DEMO">
-			<phrase>sam_sz_goodbutitsgettinglatenowourtimeisupfortodayseeyoutomorrow</phrase>
 		</phrasegroup>
 	</event>
 	<event id="battery">
@@ -18,6 +15,19 @@
 			<phrase>sz_pleasetakeyourtablettobechargedassoonasyoucan</phrase>
 		</phrasegroup>
 	</event>
+	<event id="sfx">
+		<phrasegroup id="chime">
+			<phrase>piano_scale</phrase>
+		</phrasegroup>
+	</event>
+
+    <!--    sam    -->
+
+	<event id="sam_lock">
+		<phrasegroup id="DEMO">
+			<phrase>sam_sz_goodbutitsgettinglatenowourtimeisupfortodayseeyoutomorrow</phrase>
+		</phrasegroup>
+	</event>
 	<event id="sam_battery">
 		<phrasegroup id="DEMO">
 			<phrase>sam_sz_yourtabletisrunningoutofcharge</phrase>
@@ -26,7 +36,7 @@
 			<phrase>sam_sz_pleasetakeyourtablettobechargedassoonasyoucan</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sam_sfx">
 		<phrasegroup id="chime">
 			<phrase>piano_scale</phrase>
 		</phrasegroup>

@@ -75,6 +75,7 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }
+
     }
 
     @Override
