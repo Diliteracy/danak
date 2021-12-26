@@ -1,6 +1,9 @@
 package org.onebillion.onecourse.mainui.controller;
 
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.database.Cursor;
+import android.os.BatteryManager;
 import android.os.Handler;
 import android.widget.Toast;
 
@@ -299,8 +302,14 @@ public class SessionController {
         if (!initialized.get()) return false;
 
         float level = OBSystemsManager.sharedManager.getBatteryLevel();
+
+        /* This value is used for not showing lowBatteryMenu while charging
+        Related issue : DAN-319
+        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
+        */
+
         // battery is good enough
-        if (level >= lowBatteryLevel) {
+        if (level >= lowBatteryLevel ) {
             if (lowBatteryMenu != null) {
                 lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
             }
