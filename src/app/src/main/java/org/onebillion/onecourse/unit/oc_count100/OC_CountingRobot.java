@@ -51,12 +51,15 @@ public class OC_CountingRobot
         robot.objectDict.get("righteyeball").setProperty("originposition",OC_Generic.copyPoint(robot.objectDict.get("righteyeball").position()));
         robot.objectDict.get("lefteyeball").setProperty("originposition",OC_Generic.copyPoint(robot.objectDict.get("lefteyeball").position()));
         RectF bounds = robot.bounds();
+        /*
+        This lines are commented to display robot correctly
+
         float scale = robot.scale();
-        robot.sizeToBox(new RectF(bounds.left - robot.width(), bounds.top-0.2f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.2f*robot.height()));
-        //robot.setPosition(robot.position().x,robot.position().y - 0.05f*robot.height());
-        //robot.setScale(scale);
-        //robot.setBounds(bounds.left - robot.width(), bounds.top-0.5f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.5f*robot.height());
-        //robot.setAnchorPoint(0.5f,0.75f);
+        robot.sizeToBox(new RectF(bounds.left - robot.width(), bounds.top, bounds.right + 20f*robot.width(), bounds.bottom+robot.height()));
+        robot.setPosition(robot.position().x,robot.position().y - 0.05f*robot.height());
+        robot.setScale(scale);*/
+        robot.setBounds(bounds.left - robot.width(), bounds.top-0.5f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.5f*robot.height());
+        robot.setAnchorPoint(0.5f,0.75f);
 
     }
 
