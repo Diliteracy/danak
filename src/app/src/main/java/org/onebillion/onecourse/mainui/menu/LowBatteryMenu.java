@@ -77,8 +77,6 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }
-
-        refresh(true);
     }
 
     @Override
