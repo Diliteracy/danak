@@ -76,7 +76,6 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
                             parameters, true);
         }
 
-        sayItsGettingLate();
     }
 
     @Override
