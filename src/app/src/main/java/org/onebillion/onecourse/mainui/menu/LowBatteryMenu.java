@@ -88,11 +88,7 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         ChargingAction action = updateChargingState(firstTime);
         if (action == ChargingAction.NoAction) return;
         waitForSecs(1);
-        if (OBSystemsManager.sharedManager.isBatteryCharging()) {
-            demo_battery(action);
-        } else {
-            demo_presenter_battery();
-        }
+        demo_presenter_battery();
     }
 
     private ChargingAction updateChargingState(boolean firstTime) {
