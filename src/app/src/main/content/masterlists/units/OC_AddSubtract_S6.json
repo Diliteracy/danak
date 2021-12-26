@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Seg",
+        "target": "OC_AddSubtract_S6",
+        "config": "oc-addsubtract",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_08251",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "893"
+    }
+]
