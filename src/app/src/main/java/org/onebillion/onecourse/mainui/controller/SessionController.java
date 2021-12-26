@@ -302,15 +302,14 @@ public class SessionController {
         if (!initialized.get()) return false;
 
         float level = OBSystemsManager.sharedManager.getBatteryLevel();
+
+        /* This value is used for not showing lowBatteryMenu while charging
+        Related issue : DAN-319
+        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
+        */
+
         // battery is good enough
-        IntentFilter ifilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
-        Intent batteryStatus = MainActivity.mainActivity.getApplicationContext().registerReceiver(null, ifilter);
-
-        int status = batteryStatus.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
-        boolean isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
-                status == BatteryManager.BATTERY_STATUS_FULL;
-
-        if (level >= lowBatteryLevel || isCharging) {
+        if (level >= lowBatteryLevel ) {
             if (lowBatteryMenu != null) {
                 lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
             }
