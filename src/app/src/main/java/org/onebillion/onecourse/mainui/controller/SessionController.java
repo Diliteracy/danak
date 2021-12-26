@@ -372,6 +372,7 @@ public class SessionController {
      */
     private void onLowBatteryMenuOpened() {
 
+        lowBatteryMenu.refresh(true);
     }
 
     /**
