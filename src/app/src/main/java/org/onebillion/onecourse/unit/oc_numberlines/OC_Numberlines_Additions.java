@@ -55,7 +55,7 @@ public class OC_Numberlines_Additions
             controller.attachControl(divLine);
             controller.objectDict.put(String.format("divline_%s", start+i),divLine);
 
-            OBLabel numLabel = new OBLabel("00", OBUtils.standardTypeFace(), fontSize);
+            OBLabel numLabel = new OBLabel("000", OBUtils.standardTypeFace(), fontSize);
             numLabel.setString(String.format("%s",start+i));
             numLabel.setPosition(OB_Maths.worldLocationForControl(i*1.0f/(size-1),0.86f,rect));
             numLabel.setColour(numColour);
