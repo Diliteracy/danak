@@ -98,7 +98,7 @@ public class UnitExtraDataManager {
     public void addCompletedUnitIndexesToList(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();
         List<Integer> unitIndexes = new ArrayList<>();
-        getCompletedUnitIndexesList(userId, listId);
+        unitIndexes = getCompletedUnitIndexesList(userId, listId);
         unitIndexes.add(unitIndex);
         String json = gson.toJson(unitIndexes);
         prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();
