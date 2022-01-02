@@ -116,7 +116,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
     private static double physicsRefreshRate = 0.010;                   // time in seconds between each calculation for all objects in the physics engine;
     private static double physicsRefreshRateFast = 0.005;               //;
     private static double interactionForceFactor = 0.6;                 // the relative distance : width of the object that triggers the collision forces;
-    private static double collisionBouncinessFactor = 0.5;              // attenuation of the Y axis for the collision vector
+    private static double collisionBouncinessFactor = 0.25;              // attenuation of the Y axis for the collision vector
     private static double speedDecayX = 0.2;                            // speed from previous snapshot is reduced by this amount to simulate attrition in the X Axis;
     private static double speedDecayY = 0.6;                            // speed from previous snapshot is reduced by this amount to simulate air drag in the Y Axis;
     private static double bouncinessReactionFactor = 0.9;               // when the object collides with ground, how much of the speed at that point : time is reflected upward;
