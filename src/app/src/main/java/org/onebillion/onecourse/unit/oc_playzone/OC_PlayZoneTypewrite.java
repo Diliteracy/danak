@@ -320,7 +320,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         OBControl keyboardRect = objectDict.get("keyboard_rect");
         OBPath keyNormal = (OBPath) objectDict.get("button_normal");
         keyboardRect.setZPosition(51);
-        float buttonDistance = keyNormal.width() * 0.12f;
+        float buttonDistance = keyNormal.width() * 0.03f;
         float minTop = keyboardRect.top() + buttonDistance;
         float maxBottom = minTop;
         float top = minTop;
@@ -329,7 +329,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         float maxRight = minLeft;
         Typeface typeface = Typeface.createFromAsset(MainActivity.mainActivity.getAssets(), "onebillionreader-Regular.otf");
         Typeface specialtypeface = Typeface.createFromAsset(MainActivity.mainActivity.getAssets(), "onebillionreader-Regular.otf");
-        float fontSize = 40f * height / 60f;
+        float fontSize = 36f * height / 60f;
         float specialfontSize = 30f * height / 60f;
         for (List<String> lettersRow : letters) {
             float left = minLeft;
