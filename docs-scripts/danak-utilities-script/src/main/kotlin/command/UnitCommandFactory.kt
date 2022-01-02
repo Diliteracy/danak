@@ -2,6 +2,7 @@ package command
 
 import io.getUnitsDirectory
 import scripts.unit.AddNewUnits
+import scripts.unit.ConvertJsonUnitsToCsv
 import scripts.unit.ConvertXmlListToJsonList
 import scripts.unit.UpdateListFromCsv
 
@@ -19,6 +20,9 @@ class UnitCommandFactory : GenericCommandFactory() {
             }
             addCommand("Convert XML List To JSON") {
                 execute(ConvertXmlListToJsonList())
+            }
+            addCommand("Convert Json Units To CSV") {
+                execute(ConvertJsonUnitsToCsv(unitsDirectory))
             }
             setupCommandMenu {
                 showCommandsList("Unit Menu")
