@@ -97,8 +97,7 @@ public class UnitExtraDataManager {
 
     public void addCompletedUnitIndexesToList(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();
-        List<Integer> unitIndexes = new ArrayList<>();
-        getCompletedUnitIndexesList(userId, listId);
+        List<Integer> unitIndexes = getCompletedUnitIndexesList(userId, listId);
         unitIndexes.add(unitIndex);
         String json = gson.toJson(unitIndexes);
         prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();
@@ -109,7 +108,11 @@ public class UnitExtraDataManager {
         Gson gson = new Gson();
         Type type = new TypeToken<ArrayList<Integer>>() {
         }.getType();
-        return gson.fromJson(json, type);
+        List<Integer> result = gson.fromJson(json, type);
+        if (result == null)
+            return new ArrayList<>();
+        else
+            return result;
     }
 
     public void clearList(long userId, long listId) {
