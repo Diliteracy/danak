@@ -169,7 +169,7 @@ public class OC_DiagnosticsManager {
         debugEnabled = debugValue;
         idleTimeout = 18;
         maxWrongAnswers = 3;
-        unitsFromMasterlist = loadMasterlistFromDB(thresholdWeek);
+        unitsFromMasterlist = temp();
         fixedEvents = events;
         //
         if (fixedEvents != null) {
@@ -297,6 +297,18 @@ public class OC_DiagnosticsManager {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public List temp(){
+        List<Map> result = new ArrayList<>();
+        HashMap<String,String> a = new HashMap();
+        a.put("target","OC_DiagnosticsIntro");
+        a.put("id","ENn");
+        a.put("config","oc-diagnostics,oc-literacy-gen,oc-numeracy-gen");
+        a.put("params","diagnostics");
+
+        result.add(a);
+        return result;
     }
 
 
