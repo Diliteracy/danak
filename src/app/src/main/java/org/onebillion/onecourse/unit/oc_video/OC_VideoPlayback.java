@@ -550,7 +550,11 @@ public class OC_VideoPlayback extends OC_SectionController
                 String f = OBImageManager.sharedImageManager().getImgPath(frame);
                 f = OBUtils.stringByDeletingLastPathComponent(f);
                 f = OBUtils.stringByDeletingLastPathComponent(f);
-                movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
+                // mohammad: if thumbnail is a placeholder, search in default video folder for the actual video file
+                if (f.equals("placeholders"))
+                    movieFolder = "oc-video/img/movies";
+                else
+                    movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
             }
             videoPreviewImages.add(im);
             im.setPosition(videoPreviewX + idx * videoPreviewXOffset, videoPreviewTopY);
