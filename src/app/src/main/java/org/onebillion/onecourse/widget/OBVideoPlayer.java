@@ -101,7 +101,7 @@ public class OBVideoPlayer extends OBControl
                 }
             }
         }
-        return null;
+        return "placeholders/placeholder_mp4.mp4";
     }
 
 
