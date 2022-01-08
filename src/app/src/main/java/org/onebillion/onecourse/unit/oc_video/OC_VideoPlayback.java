@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.unit.oc_video;
 
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
@@ -741,7 +742,12 @@ public class OC_VideoPlayback extends OC_SectionController
         final OC_VideoPlayback finalSelf = this;
         //
         videoPlayer.playAfterPrepare = play;
-        videoPlayer.startPlayingAtTime(OBUtils.getAssetFileDescriptorForPath(movieName), 0, new MediaPlayer.OnPreparedListener()
+        // mohammad: use placeholder if movie not found.
+        AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(movieName);
+        if (fd == null) {
+            fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
+        }
+        videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()
         {
             @Override
             public void onPrepared (MediaPlayer mp)
