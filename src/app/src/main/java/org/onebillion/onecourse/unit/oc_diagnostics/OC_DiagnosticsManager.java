@@ -299,36 +299,78 @@ public class OC_DiagnosticsManager {
         return null;
     }
 
-    public List temp(){
+    public List temp() {
         List<Map> result = new ArrayList<>();
-        HashMap<String,String> a = new HashMap();
-        a.put("target","OC_DiagnosticsIntro");
-        a.put("id","ENn");
-        a.put("config","oc-diagnostics,oc-literacy-gen,oc-numeracy-gen");
-        a.put("params","diagnostics");
-
+        HashMap<String, String> a = new HashMap();
+        a.put("target", "OC_Lg1");
+        a.put("id", "e62");
+        a.put("config", "oc-listeninggame,oc-literacy-gen");
+        a.put("params", "lg/type=small/presenter=false/mode1b=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود;fc_n_مَرد;fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست;fc_n_میخ/size=3/trials=15/distractors=fc_n_بار;fc_n_بام");
         result.add(a);
+
+        HashMap<String, String> b = new HashMap();
+        b.put("target", "OC_Lg1");
+        b.put("id", "onO");
+        b.put("config", "oc-listeninggame,oc-literacy-gen");
+        b.put("params", "lg/type=small/presenter=false/mode1b=fc_n_آب;fc_n_باد;fc_n_داد;fc_n_نام;fc_n_دُم;fc_n_نَم;fc_n_دَر;fc_n_مار;fc_n_اَنار;fc_n_بار;fc_n_تاس;fc_n_داس;fc_n_دَست;fc_n_تَخت;fc_n_تَبَر;fc_n_تَمبر;fc_n_سَبَد/size=3/trials=15/distractors=fc_n_اَفزار;fc_n_آرد");
+        result.add(b);
+
+        HashMap<String, String> c = new HashMap();
+        c.put("target", "OC_Alpha1");
+        c.put("id", "2237.OC_Alpha1");
+        c.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        c.put("params", "alpha1/uppercase=false/demo=true/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z/targetletters=ch,f,t,d,n,o,e,y,z,a");
+        result.add(c);
+
+        HashMap<String, String> d = new HashMap();
+        d.put("target", "OC_Alpha3");
+        d.put("id", "1923.OC_Alpha3");
+        d.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        d.put("params", "alpha3/bpm=80/sfx=beat_5/uppercase=false/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z");
+        result.add(d);
+
+        HashMap<String, String> e = new HashMap();
+        e.put("target", "OC_Th7");
+        e.put("id", "2003.OC_Th7");
+        e.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        e.put("params", "th7/demo=true/words=nw_keli,nw_bube,nw_ifa;nw_luto,nw_mapa,nw_sine;nw_vili,nw_ulu,nw_waga;nw_rabe,nw_pitu,nw_oko;nw_kuvi,nw_leku,nw_josa;nw_gazu,nw_fipe,nw_hefa;nw_howe,nw_ario,nw_pitu/answers=nw_bube,nw_sine,nw_vili,nw_oko,nw_leku,nw_gazu,nw_pitu");
+        result.add(e);
+
+        HashMap<String, String> f = new HashMap();
+        f.put("target", "OC_Lg1");
+        f.put("id", "2165.OC_Lg1");
+        f.put("config", "oc-listeninggame,oc-literacy-gen");
+        f.put("params","lg/type=small/presenter=true/mode1a=isyl_dhe;isyl_dhu;isyl_gho;isyl_ghe;isyl_thi;isyl_tho/mode1b=isyl_dha;isyl_dho;isyl_dhi;isyl_gha;isyl_ghi;isyl_ghu;isyl_tha;isyl_the;isyl_thu/size=3/trials=20" );
+        result.add(f);
+
+        HashMap<String, String> g = new HashMap();
+        g.put("target", "OC_Lg1");
+        g.put("id", "4127.OC_Lg1");
+        g.put("config", "oc-listeninggame,oc-literacy-gen");
+        g.put("params","lg/type=small/presenter=false/mode1b=isyl_dha;isyl_de;isyl_dhi;isyl_do;isyl_dhu;isyl_ga;isyl_ghe;isyl_gi;isyl_gho;isyl_gu;isyl_le;isyl_lo;isyl_lu;isyl_ra;isyl_ri;isyl_ng_apost_a;isyl_ng_apost_o;isyl_ng_apost_u;isyl_nge;isyl_ngi;isyl_sha;isyl_sho;isyl_shu;isyl_se;isyl_si;isyl_ta;isyl_the;isyl_ti;isyl_tho;isyl_tu;isyl_zwe;isyl_zi;isyl_ya;isyl_we;isyl_vo;isyl_u;isyl_twe;isyl_swi;isyl_pwe;isyl_pwa;isyl_po;isyl_pi;isyl_o;isyl_nzu;isyl_nzi;isyl_nze;isyl_nywi;isyl_nywe;isyl_nywa;isyl_nyu;isyl_nyi;isyl_nya;isyl_nu;isyl_nsu;isyl_nsi;isyl_nse;isyl_no;isyl_njwi;isyl_njwe;isyl_njwa;isyl_nju;isyl_njo;isyl_nje;isyl_nja;isyl_ni;isyl_ngwi;isyl_ngwa;isyl_ndwi;isyl_ndwa;isyl_ndu;isyl_ndo;isyl_nda;isyl_mzo;isyl_mza;isyl_mwe;isyl_mu;isyl_mbu;isyl_mbi;isyl_mba;isyl_kwe;isyl_ku;isyl_ki;isyl_ko;isyl_ka;isyl_ju;isyl_jo;isyl_i;isyl_hu;isyl_ha;isyl_gwo;isyl_gwi;isyl_gwa;isyl_fo;isyl_fi;isyl_fe;isyl_e;isyl_chwi;isyl_chwe;isyl_cho;isyl_chi;isyl_cha;isyl_bwi;isyl_bwe;isyl_bo;isyl_ba;isyl_a/size=4/trials=25");
+        result.add(g);
+
         return result;
     }
 
 
     public List generateRandomEvents(int totalQuestions) {
-//        List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
-//        List secondBlock = Arrays.asList("f");
-//        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
-//        //
-//        List mergeBlock = new ArrayList();
-//        mergeBlock.addAll(secondBlock);
-//        mergeBlock.addAll(thirdBlock);
-//        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
-//        //
-//        List selectedEvents = new ArrayList();
-//        selectedEvents.addAll(firstBlock);
-//        selectedEvents.addAll(mergeBlock);
-//        //
-//        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
-//        return selectedEvents;
-        return Arrays.asList("c", "d");
+      /*  List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
+        List secondBlock = Arrays.asList("f");
+        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
+
+        List mergeBlock = new ArrayList();
+        mergeBlock.addAll(secondBlock);
+        mergeBlock.addAll(thirdBlock);
+        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
+        //
+        List selectedEvents = new ArrayList();
+        selectedEvents.addAll(firstBlock);
+        selectedEvents.addAll(mergeBlock);
+        //
+        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
+        return selectedEvents;*/
+        return Arrays.asList("a");
     }
 
     public List<String> getParameterPairsFromUnit(Map unit) {
@@ -723,5 +765,28 @@ public class OC_DiagnosticsManager {
 //            index++;
 //        }
         return remedialUnits;
+    }
+
+    public List retrieveRemedial() {
+        List<String> a = new ArrayList<>();
+        HashMap<String, String> b = new HashMap();
+        b.put("target", "oc_mgp");
+        b.put("filter", "");
+        b.put("prefix", "is_");
+        b.put("parameters", "targetletter");
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+
+        return a;
     }
 }
