@@ -345,10 +345,17 @@ public class OC_DiagnosticsManager {
 
         HashMap<String, String> g = new HashMap();
         g.put("target", "OC_Lg1");
-        g.put("id", "4127.OC_Lg1");
+        g.put("id", "174.OC_Lg1");
         g.put("config", "oc-listeninggame,oc-literacy-gen");
-        g.put("params","lg/type=small/presenter=false/mode1b=isyl_dha;isyl_de;isyl_dhi;isyl_do;isyl_dhu;isyl_ga;isyl_ghe;isyl_gi;isyl_gho;isyl_gu;isyl_le;isyl_lo;isyl_lu;isyl_ra;isyl_ri;isyl_ng_apost_a;isyl_ng_apost_o;isyl_ng_apost_u;isyl_nge;isyl_ngi;isyl_sha;isyl_sho;isyl_shu;isyl_se;isyl_si;isyl_ta;isyl_the;isyl_ti;isyl_tho;isyl_tu;isyl_zwe;isyl_zi;isyl_ya;isyl_we;isyl_vo;isyl_u;isyl_twe;isyl_swi;isyl_pwe;isyl_pwa;isyl_po;isyl_pi;isyl_o;isyl_nzu;isyl_nzi;isyl_nze;isyl_nywi;isyl_nywe;isyl_nywa;isyl_nyu;isyl_nyi;isyl_nya;isyl_nu;isyl_nsu;isyl_nsi;isyl_nse;isyl_no;isyl_njwi;isyl_njwe;isyl_njwa;isyl_nju;isyl_njo;isyl_nje;isyl_nja;isyl_ni;isyl_ngwi;isyl_ngwa;isyl_ndwi;isyl_ndwa;isyl_ndu;isyl_ndo;isyl_nda;isyl_mzo;isyl_mza;isyl_mwe;isyl_mu;isyl_mbu;isyl_mbi;isyl_mba;isyl_kwe;isyl_ku;isyl_ki;isyl_ko;isyl_ka;isyl_ju;isyl_jo;isyl_i;isyl_hu;isyl_ha;isyl_gwo;isyl_gwi;isyl_gwa;isyl_fo;isyl_fi;isyl_fe;isyl_e;isyl_chwi;isyl_chwe;isyl_cho;isyl_chi;isyl_cha;isyl_bwi;isyl_bwe;isyl_bo;isyl_ba;isyl_a/size=4/trials=25");
+        g.put("params","lg/type=small/presenter=false/mode1a=isyl_ka;isyl_ko;isyl_mi;isyl_mo;isyl_ne;isyl_nu/mode1b=isyl_me;isyl_mu;isyl_na;isyl_ma;isyl_no;isyl_ke;isyl_ki;isyl_ku/size=3/trials=15/distractors=isyl_ni");
         result.add(g);
+
+        HashMap<String, String> h = new HashMap();
+        h.put("target", "OC_Lg1");
+        h.put("id", "2290.OC_Lg1");
+        h.put("config", "oc-listeninggame,oc-literacy-gen");
+        h.put("params","lg/type=small/presenter=false/mode1a=isyl_mba;isyl_mbe;isyl_mbi;isyl_mbo;isyl_mbu/mode1b=isyl_ma;isyl_me;isyl_mi;isyl_mo;isyl_mu;isyl_ba;isyl_be;isyl_bi;isyl_bo;isyl_bu/size=4/trials=15");
+        result.add(h);
 
         return result;
     }
@@ -370,7 +377,7 @@ public class OC_DiagnosticsManager {
         //
         MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
         return selectedEvents;*/
-        return Arrays.asList("a");
+        return Arrays.asList("b");
     }
 
     public List<String> getParameterPairsFromUnit(Map unit) {
