@@ -33,6 +33,7 @@
     <video id="shotor" frame="shotor" file="shotor.mp4" subtitles="shotor.srt" title="ش"/>
     <video id="sadaf" frame="sadaf" file="sadaf.mp4" subtitles="sadaf.srt" title="ص"/>
     <video id="tavos" frame="tavos" file="tavos.mp4" subtitles="tavos.srt" title="ط"/>
+    <video id="ankabut L" frame="ankabut L" file="ankabut L.mp4" subtitles="ankabut L.srt" title="ع"/>
     <video id="ghaz" frame="ghaz" file="ghaz.mp4" subtitles="ghaz.srt" title="غ"/>
     <video id="F" frame="F" file="F.mp4" subtitles="F.srt" title="ف"/>
     <video id="ghoo" frame="ghoo" file="ghoo.mp4" subtitles="ghoo.srt" title="ق"/>
