@@ -1,21 +1,22 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
-	<creator program="KCIS-SavadD" />
-	<timings text="مادربزرگ گفت: »روزی روزگاری دختری بود به‌نام نغمه که در کلبه‌ای کنار جنگل زندگی می‌کرد.">
-		<timing id="0" start="0" end="2.316190476190476" text="مادربزرگ" />
-		<timing id="1" start="4.347936" end="5.6656689342403626" text="گفت:" />
-		<timing id="2" start="9.444716" end="11.162993197278912" text="»روزی" />
-		<timing id="3" start="12.46331" end="14.605351473922903" text="روزگاری" />
-		<timing id="4" start="16.062403" end="18.128979591836735" text="دختری" />
-		<timing id="5" start="18.709478" end="19.98077097505669" text="بود" />
-		<timing id="6" start="22.77297" end="24.595736961451248" text="به‌نام" />
-		<timing id="7" start="26.012154" end="27.28344671201814" text="نغمه" />
-		<timing id="8" start="29.396462" end="30.737414965986396" text="که" />
-		<timing id="9" start="32.020317" end="33.03619047619048" text="در" />
-		<timing id="10" start="34.028843" end="35.9328798185941" text="کلبه‌ای" />
-		<timing id="11" start="37.192562" end="39.08498866213152" text="کنار" />
-		<timing id="12" start="40.002176" end="41.33151927437642" text="جنگل" />
-		<timing id="13" start="43.258775" end="44.785487528344675" text="زندگی" />
-		<timing id="14" start="46.283174" end="47.53124716553288" text="می‌کرد." />
+	<creator program="KCIS-SavadD"/>
+	<timings text="مادربزرگ گفت: »روزی روزگاری دختری بود به‌ نام نغمه که در کلبه‌ای کنار جنگل زندگی می‌کرد.">
+		<timing id="0" start="0" end="2.316190476190476" text="مادربزرگ"/>
+		<timing id="1" start="4.347936" end="5.6656689342403626" text="گفت:"/>
+		<timing id="2" start="9.444716" end="11.162993197278912" text="»روزی"/>
+		<timing id="3" start="12.46331" end="14.605351473922903" text="روزگاری"/>
+		<timing id="4" start="16.062403" end="18.128979591836735" text="دختری"/>
+		<timing id="5" start="18.709478" end="19.98077097505669" text="بود"/>
+		<timing id="6" start="22.77297" end="23.077333333333332" text="به"/>
+		<timing id="7" start="23.082666" end="24.181333333333335" text="نام"/>
+		<timing id="8" start="26.012154" end="27.28344671201814" text="نغمه"/>
+		<timing id="9" start="29.396462" end="30.737414965986396" text="که"/>
+		<timing id="10" start="32.020317" end="33.03619047619048" text="در"/>
+		<timing id="11" start="34.028843" end="35.9328798185941" text="کلبه‌ای"/>
+		<timing id="12" start="37.192562" end="39.08498866213152" text="کنار"/>
+		<timing id="13" start="40.002176" end="41.33151927437642" text="جنگل"/>
+		<timing id="14" start="43.258775" end="44.785487528344675" text="زندگی"/>
+		<timing id="15" start="46.283174" end="47.53124716553288" text="می‌کرد."/>
 	</timings>
 </xml>
