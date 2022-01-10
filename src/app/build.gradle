@@ -18,8 +18,8 @@ android {
         applicationId 'org.kcis.savadd'
         minSdkVersion 22
         targetSdkVersion 30
-        versionCode 59
-        versionName "0.58.2-rc.1"
+        versionCode 60
+        versionName "0.60"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
