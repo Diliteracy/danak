@@ -18,21 +18,25 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v2
+        with:
+          fetch-depth: '0'
+          
+      - name: Config git
+        run: git config core.quotepath off
 
-      - name: Create necessary files
+      - name: Config python
         uses: actions/setup-python@v2
         with:
           python-version: '3.8.10' # Version range or exact version of a Python version to use, using SemVer's version range syntax
-      - run: python docs-scripts/asset-management-v2/create-files.py
-         
+      
+      - name: Install dependencies
+        run: |
+            python -m pip install --upgrade pip
+            pip install dropbox
+      
+      - name: Create necessary files
+        run: python docs-scripts/asset-management-v2/create-files.py
+
       - name: Deploy to Dropbox
-        uses: aTable/deploy-to-dropbox@v1.0.7
-        with:
-          # Value should be a secret that is set in your repository settings
-          DROPBOX_ACCESS_TOKEN: pYkQIZiSy5AAAAAAAAABWriwBwMUByUUv_RZk4Gj5csWa84XVdhrP3pT2s1Ad7Aj
-          # Glob that you want to save to Dropbox e.g dir1/dir2/**/*.md or **/*.txt
-          GLOB: "{batch-*/*.*,hash-*,list-*,diff-*}"
-          # The destination path prefix to save to in Dropbox. This will prepend the individual globs. Default value is "/"
-          DROPBOX_DESTINATION_PATH_PREFIX: /
-          # Enable debugging.
-          # DEBUG: # optional
+        run: python docs-scripts/asset-management-v2/upload-to-dropbox.py
+ 

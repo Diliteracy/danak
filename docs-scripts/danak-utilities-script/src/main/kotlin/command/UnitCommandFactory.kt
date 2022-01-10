@@ -1,10 +1,7 @@
 package command
 
 import io.getUnitsDirectory
-import scripts.unit.AddNewUnits
-import scripts.unit.ConvertJsonUnitsToCsv
-import scripts.unit.ConvertXmlListToJsonList
-import scripts.unit.UpdateListFromCsv
+import scripts.unit.*
 
 class UnitCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
@@ -23,6 +20,9 @@ class UnitCommandFactory : GenericCommandFactory() {
             }
             addCommand("Convert Json Units To CSV") {
                 execute(ConvertJsonUnitsToCsv(unitsDirectory))
+            }
+            addCommand("Get Unit Icons From CSV") {
+                execute(GetUnitIconsFromCsv(unitsDirectory))
             }
             setupCommandMenu {
                 showCommandsList("Unit Menu")
