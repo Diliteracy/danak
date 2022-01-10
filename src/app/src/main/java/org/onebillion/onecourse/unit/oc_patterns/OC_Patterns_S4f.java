@@ -23,13 +23,6 @@ import static org.onebillion.onecourse.core.utils.OB_Maths.tPointAlongLine;
 
 public class OC_Patterns_S4f extends OC_Generic_Event
 {
-    String presenterPrefix;
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
 
     protected OBControl start, stop;
     protected OBPath line;
@@ -114,10 +107,10 @@ public class OC_Patterns_S4f extends OC_Generic_Event
         gotItRightBigTick(true);
         waitForSecs(0.3f);
         //
-        playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
+        playAudioQueuedScene("CORRECT", true);
         waitForSecs(0.3f);
         //
-        playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
+        playAudioQueuedScene("FINAL", true);
         //
         nextScene();
     }
@@ -191,12 +184,12 @@ public class OC_Patterns_S4f extends OC_Generic_Event
         //
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Now look.
+        action_playNextDemoSentence(false); // Now look.
         OC_Generic.pointer_moveToObjectByName("start", -25, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Now look. I am following the red circle, with my finger.
+        action_playNextDemoSentence(false); // Now look. I am following the red circle, with my finger.
 
         UPath path = deconstructedPath(currentEvent(), (String) line.attributes().get("id"));
         float step = action_getStep();
@@ -229,7 +222,7 @@ public class OC_Patterns_S4f extends OC_Generic_Event
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // It's a straight line.
+        action_playNextDemoSentence(false); // It's a straight line.
         OC_Generic.pointer_moveToObjectByName("stop", 0, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
         waitForSecs(0.3f);

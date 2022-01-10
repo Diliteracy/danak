@@ -24,15 +24,11 @@ import java.util.Map;
 public class OC_Sorting_S6 extends OC_SectionController
 {
 
-    private String presenterPrefix;
-
     public void prepare()
     {
         super.prepare();
         loadFingers();
         loadEvent("mastera");
-        presenterPrefix = parameters.get("presenter") == null
-                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
         doVisual(currentEvent());
@@ -77,8 +73,8 @@ public class OC_Sorting_S6 extends OC_SectionController
 
     public void doAudio(String scene) throws Exception
     {
-        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(presenterPrefix + scene, "PROMPT", false);
+        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(scene, "PROMPT", false);
     }
 
     public void doMainXX() throws Exception
@@ -128,18 +124,18 @@ public class OC_Sorting_S6 extends OC_SectionController
         PointF startPt = OB_Maths.locationForRect(0.6f,1.01f,r);
         loadPointerStartPoint(startPt,restPt);
         theMoveSpeed = (int)r.width();
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",0,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",0,true);
 
         PointF firstPt = objectDict.get("obj1").position();
         movePointerToPoint(firstPt,-25,-1,true);
 
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",1,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",1,true);
         waitForSecs(0.5f);
         waitForSecs(0.4f);
 
         PointF secondPt = OB_Maths.locationForRect(0.5f, 0.7f,objectDict.get("obja1").frame());
         movePointerToPoint(secondPt,-1,true);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",2,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",2,true);
         waitForSecs(0.5f);
 
         OBControl box = objectDict.get("bigBox1");
@@ -150,7 +146,7 @@ public class OC_Sorting_S6 extends OC_SectionController
         ar.add(obj);
         ar.add(thePointer);
         moveObjects(ar,destpt,-1,OBAnim.ANIM_EASE_IN_EASE_OUT);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",3,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",3,true);
         waitForSecs(0.4f);
         targets.remove(obj);
 

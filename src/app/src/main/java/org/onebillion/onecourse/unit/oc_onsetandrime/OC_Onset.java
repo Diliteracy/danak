@@ -441,7 +441,7 @@ public class OC_Onset extends OC_Reading {
             setScenefinale();
             unlockScreen();
             waitForSecs(0.3f);
-            Map fnl = (Map) audioScenes.get("finale");
+            Map fnl = (Map) getAudioScene("finale");
             playAudioQueued((List) fnl.get("DEMO"), true);
             waitForSecs(0.1f);
             String syllID = String.format("isyl_%s", rime);
@@ -596,7 +596,7 @@ public class OC_Onset extends OC_Reading {
             ys.add(top0 + i * inc);
         }
 
-        List<String> ls = (List<String>) ((Map) audioScenes.get("sfx")).get("reshuffle");
+        List<String> ls = (List<String>) ((Map) getAudioScene("sfx")).get("reshuffle");
         String fn = ls.get(0);
         OBAudioManager.audioManager.prepare(fn);
         float secs = (float) OBAudioManager.audioManager.duration();

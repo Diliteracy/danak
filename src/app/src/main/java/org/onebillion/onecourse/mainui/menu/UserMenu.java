@@ -45,7 +45,7 @@ public class UserMenu extends DialogFragment implements IUserMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
         if (MainActivity.mainActivity.getSupportFragmentManager()
                 .findFragmentByTag(ClassName) == null) {
             getInstance().show(MainActivity.mainActivity.getSupportFragmentManager(), ClassName);

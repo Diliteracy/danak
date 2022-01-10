@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio>
+
+
+	<event id="Q1">
+		<phrasegroup id="DEMO">
+			<phrase>q_thesenumbersstartatone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>q_whereistwentysevenhiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_whereistwentysevenhiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q2">
+		<phrasegroup id="DEMO">
+			<phrase>q_thesenumbersstartatone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>q_whereisfortysixhiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_whereisfortysixhiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q3">
+		<phrasegroup id="PROMPT">
+			<phrase>q_lookatthetwonumbersatthebottom</phrase>
+			<phrase>q_dragthemtotherightplace</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_lookatthetwonumbersatthebottom</phrase>
+			<phrase>q_dragthemtotherightplace</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q4">
+		<phrasegroup id="PROMPT">
+			<phrase>q_howmanybirdsarethere</phrase>
+			<phrase>q_touchthenumber</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_howmanybirdsarethere</phrase>
+			<phrase>q_touchthenumber</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q5">
+		<phrasegroup id="PROMPT">
+			<phrase>q_howmanyapplesarethere</phrase>
+			<phrase>q_touchthenumber</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_howmanyapplesarethere</phrase>
+			<phrase>q_touchthenumber</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q6">
+		<phrasegroup id="PROMPT">
+			<phrase>q_usethebuttonstoshowfortythreeeggs</phrase>
+			<phrase>q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_usethebuttonstoshowfortythreeeggs</phrase>
+			<phrase>q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>q_showfortythreeeggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q7">
+		<phrasegroup id="PROMPT">
+			<phrase>q_usethebuttonstoshowthirtyfourflowers</phrase>
+			<phrase>q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_usethebuttonstoshowthirtyfourflowers</phrase>
+			<phrase>q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>q_showthirtyfourflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q8">
+		<phrasegroup id="PROMPT">
+			<phrase>q_thesenumbersstartatfiftyone</phrase>
+			<phrase>q_findsixtyfour</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_findsixtyfour</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q9">
+		<phrasegroup id="DEMO">
+			<phrase>q_thesenumbersstartatfiftyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>q_whereiseightytwohiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_whereiseightytwohiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="Q10">
+		<phrasegroup id="DEMO">
+			<phrase>q_thesenumbersstartatfiftyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>q_whereisninetyfivehiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>q_whereisninetyfivehiding</phrase>
+			<phrase>q_findit</phrase>
+			<phrase>q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+
+	<event id="sam_Q1">
+		<phrasegroup id="DEMO">
+			<phrase>sam_q_thesenumbersstartatone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whereistwentysevenhiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whereistwentysevenhiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_q_thesenumbersstartatone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whereisfortysixhiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whereisfortysixhiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_lookatthetwonumbersatthebottom</phrase>
+			<phrase>sam_q_dragthemtotherightplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_lookatthetwonumbersatthebottom</phrase>
+			<phrase>sam_q_dragthemtotherightplace</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q4">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_howmanybirdsarethere</phrase>
+			<phrase>sam_q_touchthenumber</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanybirdsarethere</phrase>
+			<phrase>sam_q_touchthenumber</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q5">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_howmanyapplesarethere</phrase>
+			<phrase>sam_q_touchthenumber</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyapplesarethere</phrase>
+			<phrase>sam_q_touchthenumber</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q6">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_usethebuttonstoshowfortythreeeggs</phrase>
+			<phrase>sam_q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>sam_q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_usethebuttonstoshowfortythreeeggs</phrase>
+			<phrase>sam_q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>sam_q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_q_showfortythreeeggs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q7">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_usethebuttonstoshowthirtyfourflowers</phrase>
+			<phrase>sam_q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>sam_q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_usethebuttonstoshowthirtyfourflowers</phrase>
+			<phrase>sam_q_ifyoumakeamistaketouchthebox</phrase>
+			<phrase>sam_q_whenyouhavefinishedtouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_q_showthirtyfourflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q8">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_thesenumbersstartatfiftyone</phrase>
+			<phrase>sam_q_findsixtyfour</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_findsixtyfour</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q9">
+		<phrasegroup id="DEMO">
+			<phrase>sam_q_thesenumbersstartatfiftyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whereiseightytwohiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whereiseightytwohiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q10">
+		<phrasegroup id="DEMO">
+			<phrase>sam_q_thesenumbersstartatfiftyone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_q_whereisninetyfivehiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_whereisninetyfivehiding</phrase>
+			<phrase>sam_q_findit</phrase>
+			<phrase>sam_q_thentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+</audio>

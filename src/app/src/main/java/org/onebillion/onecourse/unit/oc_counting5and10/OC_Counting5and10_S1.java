@@ -17,25 +17,17 @@ import java.util.List;
  * Created by pedroloureiro on 16/03/2017.
  */
 
-public class OC_Counting5and10_S1 extends OC_Generic_Event
-{
+public class OC_Counting5and10_S1 extends OC_Generic_Event {
     OBLabel number;
     int counter;
     int startingNumber;
 
 
-
-
-    public void fin ()
-    {
+    public void fin() {
         goToCard(OC_Counting5and10_S1f.class, "event1");
     }
 
-
-
-
-    public void setSceneXX (String scene)
-    {
+    public void setSceneXX(String scene) {
         deleteControls("group.*");
         deleteControls("line.*");
         //
@@ -43,8 +35,7 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         //
         OC_Generic.colourObjectsWithScheme(this);
         //
-        if (number == null)
-        {
+        if (number == null) {
             OBControl frame = objectDict.get("number");
             number = action_createLabelForControl(frame, 1.2f, false);
             number.setString("30");
@@ -60,29 +51,21 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         startingNumber = 0;
     }
 
-
-
-
-    public void doAudio (String scene) throws Exception
-    {
+    public void doAudio(String scene) throws Exception {
         List audio = getAudioForScene(currentEvent(), "PROMPT");
         setReplayAudio((List<Object>) (Object) getAudioForScene(currentEvent(), "REPEAT"));
         //
         playAudioQueued(audio, false);
-        OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-        {
-            public void run () throws Exception
-            {
+        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+            public void run() throws Exception {
                 action_flashLine(counter);
             }
         });
         //
         final long statusTimeControl = statusTime;
         //
-        OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-        {
-            public void run () throws Exception
-            {
+        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+            public void run() throws Exception {
                 waitForSecs(1.0f); //needs a bit of a delay to start playing the PROMPT audio
                 //
                 waitAudio();
@@ -91,18 +74,14 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
 //                waitForSecs(5.0f);
                 waitForSecs(8.0f);
                 //
-                if (!statusChanged(statusTimeControl))
-                {
+                if (!statusChanged(statusTimeControl)) {
                     playAudioQueuedScene("REMINDER", 0.3f, false);
                 }
             }
         });
     }
 
-
-
-    public void demo1a () throws Exception
-    {
+    public void demo1a() throws Exception {
         setStatus(STATUS_DOING_DEMO);
         //
         demoButtons();
@@ -169,14 +148,10 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         doAudio(currentEvent());
     }
 
-
-    public void action_flashLine (int counterCheck) throws Exception
-    {
-        if (counterCheck == counter)
-        {
+    public void action_flashLine(int counterCheck) throws Exception {
+        if (counterCheck == counter) {
             OBControl line = objectDict.get(String.format("line_%s", counter + 1));
-            if (line != null)
-            {
+            if (line != null) {
                 line.enable();
                 line.setOpacity(0.5f);
                 waitForSecs(0.3f);
@@ -189,10 +164,7 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         }
     }
 
-
-
-    public void checkLine () throws Exception
-    {
+    public void checkLine() throws Exception {
         saveStatusClearReplayAudioSetChecking();
         OBGroup group = (OBGroup) objectDict.get(String.format("group_%s", counter + 1));
         OBControl oldLine = objectDict.get(String.format("line_%s", counter + 1));
@@ -211,8 +183,7 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         counter++;
         waitAudio();
         //
-        if (line == null)
-        {
+        if (line == null) {
             waitForSecs(0.3f);
             //
             gotItRightBigTick(true);
@@ -220,9 +191,7 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
             //
             playAudioQueuedScene("FINAL", 0.3f, true);
             nextScene();
-        }
-        else
-        {
+        } else {
             lockScreen();
             line.show();
 
@@ -230,10 +199,8 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
             //
             revertStatusAndReplayAudio();
             //
-            OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-            {
-                public void run () throws Exception
-                {
+            OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                public void run() throws Exception {
                     waitForSecs(1.0f);
                     action_flashLine(counter);
 
@@ -242,25 +209,16 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
         }
     }
 
-
-
-
-    public Object findLine (PointF pt)
-    {
+    public Object findLine(PointF pt) {
         return finger(0, 2, filterControls("line.*"), pt, true);
     }
 
-    public void touchDownAtPoint (PointF pt, View v)
-    {
-        if (status() == STATUS_AWAITING_CLICK)
-        {
+    public void touchDownAtPoint(PointF pt, View v) {
+        if (status() == STATUS_AWAITING_CLICK) {
             Object line = findLine(pt);
-            if (line != null)
-            {
-                OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                {
-                    public void run () throws Exception
-                    {
+            if (line != null) {
+                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                    public void run() throws Exception {
                         checkLine();
 
                     }
@@ -268,8 +226,6 @@ public class OC_Counting5and10_S1 extends OC_Generic_Event
             }
         }
     }
-
-
 
 
 }

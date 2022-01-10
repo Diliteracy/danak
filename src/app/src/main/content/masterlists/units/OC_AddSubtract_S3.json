@@ -1,0 +1,16 @@
+[
+    {
+        "id": "uAi",
+        "target": "OC_AddSubtract_S3",
+        "config": "oc-addsubtract",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_08091",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "876"
+    }
+]

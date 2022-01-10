@@ -1,0 +1,30 @@
+[
+    {
+        "id": "x4k",
+        "target": "OC_Numbers1To10_S3",
+        "config": "oc-numbers1to10",
+        "params": "event3",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0300",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "325"
+    },
+    {
+        "id": "gQm",
+        "target": "OC_Numbers1To10_S3",
+        "config": "oc-numbers1to10",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0300",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "325"
+    }
+]

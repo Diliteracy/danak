@@ -54,11 +54,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private OnPreviousGridButtonClickEvent onPreviousGridButtonClickEvent;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -124,12 +119,14 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(GridMenu.ClassName, appCode,
-                            false, true, null, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 
@@ -137,18 +134,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     public void start() {
         super.start();
         setStatus(STATUS_AWAITING_CLICK);
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -678,15 +663,16 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
     //////////////////////  PRESENTER  /////////////////////////////////
 
-    // TODO: rename method
-    public void movedToGridMenuForFirstTimeWithoutRemus(boolean newLevelReached,
-                                                        boolean isPlayZoneActive,
-                                                        int totalRectCount,
-                                                        List<Integer> rectBarColors) {
+    @Override
+    public void sayWorkDayCompleted(boolean newLevelReached,
+                                    boolean isPlayZoneActive,
+                                    int totalRectCount,
+                                    List<Integer> rectBarColors) {
         try {
             setStatus(STATUS_BUSY);
             OBUtils.runOnOtherThread(() -> {
                 presenterLock.lock();
+
                 animateStarBar();
                 animateGridIconsIn();
                 waitForSecs(0.3f);
@@ -702,8 +688,10 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     int level = rectBarColors.size();
 
                     if (level < 3) {
-                        weekAudio1 = getAudioForScene(String.format("week_%s", level), "DEMO");
-                        weekAudio2 = getAudioForScene(String.format("week_%s", level), "DEMO2");
+                        weekAudio1 = getAudioForScene(String.format(
+                                "week_%s", level), "DEMO");
+                        weekAudio2 = getAudioForScene(String.format(
+                                "week_%s", level), "DEMO2");
                     } else if (level == totalRectCount / 2) {
                         weekAudio1 = getAudioForScene("week_35", "DEMO");
                         weekAudio2 = getAudioForScene("week_35", "DEMO2");
@@ -739,7 +727,9 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                     rectBar.setNeedsRetexture();
                 }
                 presenter.moveHandfromIndex(0, 4, 0.4);
-                presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "grid", "DEMO"), this);
                 waitForSecs(0.3f);
                 OBControl box = objectDict.get("box");
                 float startScale = box.scale();
@@ -755,14 +745,20 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(4, 2, 0.2);
                 if (rectBarColors.size() < 1) {
-                    presenter.speak((List<Object>) (Object) getAudioForScene("grid_for_first_time", "DEMO2"), this);
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "grid_for_first_time", "DEMO2"), this);
                 } else {
-                    presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO2"), this);
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "grid", "DEMO2"), this);
                 }
                 waitForSecs(0.3f);
                 if (!isPlayZoneActive) {
                     disablePlayZoneBox();
-                    presenter.speak((List<Object>) (Object) getAudioForScene("grid", "DEMO3"), this);
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "grid", "DEMO3"), this);
                 }
                 presenter.moveHandfromIndex(2, 0, 0.3);
                 waitForSecs(0.3f);
@@ -775,7 +771,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         }
     }
 
-    public void returnedFromPlayZoneMenu() {
+    @Override
+    public void sayReturnedFromPlayZoneMenu() {
         try {
             OBUtils.runOnOtherThread(() -> {
                 List<String> audio = getAudioForScene("grid", "PROMPT2");
@@ -907,7 +904,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
-    public void backToGridMenu() {
+    public void makeMenuClickable() {
         setStatus(STATUS_AWAITING_CLICK);
     }
 
@@ -1120,6 +1117,30 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         setObjectShadow(icon, templateControl);
 
         return icon;
+    }
+
+    public void setIconsStarColor(List<Integer> iconIndexes, List<Integer> starColors) {
+
+        for (int i = 0; i < iconIndexes.size(); i++) {
+            int color = starColors.get(i);
+            OBGroup button = smallIcons.get(iconIndexes.get(i));
+            OBGroup target = (OBGroup) button.objectDict.get("star");
+            button.setProperty("completed", true);
+            PointF targetLoc = target.getWorldPosition();
+            OBGroup star = (OBGroup) target.copy();
+            star.setShadowOpacity(0);
+            star.setZPosition(50);
+            star.setRotation(0);
+            star.setScale(star.scale() * 5);
+            star.setPosition(targetLoc);
+            star.setLeft(bounds().width());
+            star.setShadowOpacity(0);
+            colorStar(star, color);
+            attachControl(star);
+            colorStar(target, color);
+            detachControl(star);
+
+        }
     }
 
     //////////////////////  GRID BUTTONS  ////////////////////////

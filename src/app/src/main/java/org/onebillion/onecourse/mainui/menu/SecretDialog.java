@@ -92,7 +92,7 @@ public class SecretDialog {
             return false;
         });
 
-        OBUtils.runOnOtherThreadDelayed(15, () -> {
+        OBUtils.runOnOtherThreadDelayed(30, () -> {
             if (dialog != null && dialog.isShowing()) {
                 dialog.cancel();
             }

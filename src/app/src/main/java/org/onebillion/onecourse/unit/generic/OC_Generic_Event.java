@@ -131,7 +131,7 @@ public class OC_Generic_Event extends OC_SectionController {
     public void doReminderWithStatusTime(final long stTime, Boolean playAudio) throws Exception {
         if (statusChanged(stTime)) return;
         //
-        List reminderAudio = (List<String>) ((Map<String, Object>) audioScenes.get(currentEvent())).get("REMINDER");
+        List reminderAudio = (List<String>) ((Map<String, Object>) getAudioScene(currentEvent())).get("REMINDER");
         if (reminderAudio != null) {
             if (playAudio) {
                 playAudioQueued(reminderAudio, true);
@@ -573,7 +573,7 @@ public class OC_Generic_Event extends OC_SectionController {
     public Boolean audioSceneExists(String audioScene) {
         if (audioScenes == null) return false;
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(currentEvent());
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(currentEvent());
         //
         if (sc == null) return false;
         //
@@ -585,7 +585,7 @@ public class OC_Generic_Event extends OC_SectionController {
     public List<Object> audioForScene(String audioScene) {
         if (audioScenes == null) return null;
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(currentEvent());
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(currentEvent());
         //
         if (sc == null) return null;
         //
@@ -595,7 +595,7 @@ public class OC_Generic_Event extends OC_SectionController {
     public List<Object> audioForScene(String audioScene, String presenterPrefix) {
         if (audioScenes == null) return null;
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(presenterPrefix + currentEvent());
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(presenterPrefix + currentEvent());
         //
         if (sc == null) return null;
         //
@@ -641,7 +641,7 @@ public class OC_Generic_Event extends OC_SectionController {
 
 
     public void setReplayAudioScene(String scene, String event) {
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
         if (sc != null) {
             List<Object> arr = (List<Object>) (Object) sc.get(event); //yuk!
             if (arr != null) {
@@ -753,7 +753,7 @@ public class OC_Generic_Event extends OC_SectionController {
                 control.setProperty("midway", OC_Generic.copyPoint(midway));
                 control.setProperty("destination", OC_Generic.copyPoint(destination));
                 //
-                Map<String, Object> sfx_map = (Map<String, Object>) audioScenes.get("sfx");
+                Map<String, Object> sfx_map = (Map<String, Object>) getAudioScene("sfx");
                 List<String> sfx_array = (List<String>) sfx_map.get(soundEffectOnFloorCollision);
                 String soundEffect = sfx_array.get(0);
 //                MainActivity.log("OC_Generic_Event:physics:bounceObjectsWithPlacements:soundEffect:" + soundEffect);
@@ -935,14 +935,14 @@ public class OC_Generic_Event extends OC_SectionController {
 
     public void checkAndUpdateFinale() {
         String finaleScene = events.size() > 0 ? String.format("finale%s", events.get(events.size() - 1)) : "";
-        if (audioScenes.get(finaleScene) != null && ((Map<String, Object>) audioScenes.get(finaleScene)).get("FINAL") != null) {
-            audioScenes.put("finale", audioScenes.get(finaleScene));
+        if (getAudioScene(finaleScene) != null && ((Map<String, Object>) getAudioScene(finaleScene)).get("FINAL") != null) {
+            audioScenes.put("finale", getAudioScene(finaleScene));
             //
             if (!events.contains("finale")) {
                 events = new ArrayList<>(events);
                 events.add("finale");
             }
-        } else if (audioScenes.get("finale") != null && !events.contains("finale")) {
+        } else if (getAudioScene("finale") != null && !events.contains("finale")) {
             events = new ArrayList<>(events);
             events.add("finale");
         }

@@ -113,7 +113,8 @@ public class OBPresenter extends OBCharacter
         if (c.scaleX < 0)
         {
             c.reflectInAncestor(control);
-            control.objectDict.get("hairlock").setZPosition(1);
+            if (control.objectDict.get("hairlock") != null)
+                control.objectDict.get("hairlock").setZPosition(1);
         }
         control.needsRetexture = true;
         control.invalidate();
@@ -128,7 +129,8 @@ public class OBPresenter extends OBCharacter
         if (c.scaleX >= 0)
         {
             c.reflectInAncestor(control);
-            control.objectDict.get("hairlock").setZPosition(-1);
+            if (control.objectDict.get("hairlock") != null)
+                control.objectDict.get("hairlock").setZPosition(-1);
         }
         control.needsRetexture = true;
         control.invalidate();
@@ -311,7 +313,8 @@ public class OBPresenter extends OBCharacter
         if (c.scaleX < 0)
         {
             c.reflectInAncestor(control);
-            control.objectDict.get("hairlock").setZPosition(1);
+            if (control.objectDict.get("hairlock") != null)
+                control.objectDict.get("hairlock").setZPosition(1);
         }
         control.invalidate();
         control.unlockScreen();
@@ -327,7 +330,8 @@ public class OBPresenter extends OBCharacter
         if (c.scaleX >= 0)
         {
             c.reflectInAncestor(control);
-            control.objectDict.get("hairlock").setZPosition(-1);
+            if (control.objectDict.get("hairlock") != null)
+                control.objectDict.get("hairlock").setZPosition(-1);
         }
         control.invalidate();
         control.unlockScreen();

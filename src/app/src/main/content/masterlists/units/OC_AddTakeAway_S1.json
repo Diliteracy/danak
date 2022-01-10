@@ -1,0 +1,30 @@
+[
+    {
+        "id": "jaR",
+        "target": "OC_AddTakeAway_S1",
+        "config": "oc-addtakeaway",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0403",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "439"
+    },
+    {
+        "id": "mcF",
+        "target": "OC_AddTakeAway_S1",
+        "config": "oc-addtakeaway",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0403",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "439"
+    }
+]

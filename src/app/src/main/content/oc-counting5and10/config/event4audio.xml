@@ -184,4 +184,189 @@
 			<phrase>correct</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_lookahandhasfivefingers</phrase>
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_three</phrase>
+			<phrase>sam_4_four</phrase>
+			<phrase>sam_4_five</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_soletsusehandstocountinfives</phrase>
+			<phrase>sam_4_five_4b</phrase>
+			<phrase>sam_4_ten</phrase>
+			<phrase>sam_4_fifteen</phrase>
+			<phrase>sam_4_twenty</phrase>
+			<phrase>sam_4_twentyfive</phrase>
+			<phrase>sam_4_thirty</phrase>
+			<phrase>sam_4_thirtyfive</phrase>
+			<phrase>sam_4_forty</phrase>
+			<phrase>sam_4_fortyfive</phrase>
+			<phrase>sam_4_fifty</phrase>
+			<phrase>sam_4_fiftyfingers</phrase>
+			<phrase>sam_4_countwithme</phrase>
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+			<phrase>sam_4_thirty_4b</phrase>
+			<phrase>sam_4_thirtyfive_4b</phrase>
+			<phrase>sam_4_forty_4b</phrase>
+			<phrase>sam_4_fortyfive_4b</phrase>
+			<phrase>sam_4_fifty_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowfindthenumberfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_findfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_findfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_letsseefifteenfingers</phrase>
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_findtwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_findtwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_findtwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_look</phrase>
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_4_findtwentyfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_findten</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_findten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_findten</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_findthirtyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_findthirtyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_findthirtyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+			<phrase>sam_4_thirty_4b</phrase>
+			<phrase>sam_4_thirtyfive_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_findfifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_findfifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_findfifty</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_letsseefiftyfingers</phrase>
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+			<phrase>sam_4_thirty_4b</phrase>
+			<phrase>sam_4_thirtyfive_4b</phrase>
+			<phrase>sam_4_forty_4b</phrase>
+			<phrase>sam_4_fortyfive_4b</phrase>
+			<phrase>sam_4_fifty_4b</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowlookfivegoesfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_touchthenumbersintherightorder</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_4_choosethenumbersintherightorder</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_nowcountagainwithme</phrase>
+			<phrase>sam_4_five_4b2</phrase>
+			<phrase>sam_4_ten_4b</phrase>
+			<phrase>sam_4_fifteen_4b</phrase>
+			<phrase>sam_4_twenty_4b</phrase>
+			<phrase>sam_4_twentyfive_4b</phrase>
+			<phrase>sam_4_thirty_4b</phrase>
+			<phrase>sam_4_thirtyfive_4b</phrase>
+			<phrase>sam_4_forty_4b</phrase>
+			<phrase>sam_4_fortyfive_4b</phrase>
+			<phrase>sam_4_fifty_4b</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_verygoodyoucountedinfivesuptofiftyandyouputthenumbersinorder</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="count_number">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="move_bar">
+			<phrase>card_deal_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="select_number">
+			<phrase>click_snap_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="bounce">
+			<phrase>boing_7</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+	</event>
 </audio>

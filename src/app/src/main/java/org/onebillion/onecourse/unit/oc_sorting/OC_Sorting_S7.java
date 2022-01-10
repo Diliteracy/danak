@@ -25,16 +25,12 @@ public class OC_Sorting_S7 extends OC_SectionController
     float pos0x,pos0y,pos11x,pos11y;
     OBControl firstHit;
 
-    private String presenterPrefix;
-
     public void prepare()
     {
         super.prepare();
         lockScreen();
         loadFingers();
         loadEvent("mastera");
-        presenterPrefix = parameters.get("presenter") == null
-                || parameters.get("presenter").isEmpty() ? "" : parameters.get("presenter").toLowerCase() + "_";
         String[] eva = eventAttributes.get("scenes").split(",");
         events = Arrays.asList(eva);
         doVisual(currentEvent());
@@ -174,8 +170,8 @@ public class OC_Sorting_S7 extends OC_SectionController
 
     public void doAudio(String scene) throws Exception
     {
-        setReplayAudioScene(presenterPrefix + currentEvent(), "PROMPT.REPEAT");
-        playAudioQueuedScene(presenterPrefix + scene, "PROMPT", false);
+        setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
+        playAudioQueuedScene(scene, "PROMPT", false);
     }
 
     public void doMainXX() throws Exception
@@ -232,7 +228,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         PointF targPt = OB_Maths.locationForRect(1.0f, 1.0f,table0.frame());
         loadPointerStartPoint(startpt,targPt);
         movePointerToPoint(targPt,-1,true);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",0,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",0,true);
         waitForSecs(0.2f);
         movePointerForwards(applyGraphicScale(50),0.1f);
         waitForSecs(0.05f);
@@ -240,7 +236,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         int onecard[] = {0};
         animateCards(onecard,false);
         movePointerForwards(applyGraphicScale(60),0.3f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",1,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",1,true);
         waitForSecs(0.2f);
         movePointerToPoint(targPt2,-1,true);
         waitForSecs(0.2f);
@@ -250,7 +246,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         onecard[0] = 10;
         animateCards(onecard,false);
         movePointerForwards(applyGraphicScale(60),0.3f);
-        playAudioQueuedSceneIndex(presenterPrefix + currentEvent(),"DEMO",1,true);
+        playAudioQueuedSceneIndex(currentEvent(),"DEMO",1,true);
         waitForSecs(1f);
         thePointer.hide();
         waitForSecs(1f);

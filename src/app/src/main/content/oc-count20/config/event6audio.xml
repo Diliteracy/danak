@@ -137,4 +137,142 @@
 			<phrase>click_snap_1</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_looktwelveismissing</phrase>
+			<phrase>sam_6_dragitintoplacelikethis</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_fillinthemissingnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fillinthisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowtwonumbersaremissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowtrythese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_thistimethreenumbersaremissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythese_6i</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_dothese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowtrythese_6k</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fillthesein</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_dothese_6m</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_herefournumbersaremissing</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_fillthesein_6o</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowfillthesein</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_fillinthemissingnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_welldoneyoufilledinthemissingnumbersintherightplaces</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="tap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
 </audio>

@@ -24,15 +24,6 @@ import static org.onebillion.onecourse.unit.generic.OC_Generic.randomInt;
 
 public class OC_Patterns_S4m extends OC_Patterns_S4f
 {
-
-    String presenterPrefix;
-
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
     OBGroup dinosaur;
     int currentLine, totalLines;
     List<String> strokeColours;
@@ -44,7 +35,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         try
         {
             waitForSecs(0.3);
-            playAudioQueuedScene(presenterPrefix + "finale", "DEMO", true);
+            playAudioQueuedScene("finale", "DEMO", true);
 
             SessionController.getInstance().unitCompleted(this);
         }
@@ -186,7 +177,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
             waitSFX();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
+            playAudioQueuedScene("CORRECT", true);
             waitForSecs(0.3f);
             //
             OBControl frame1 = ((OBGroup) dinosaur.objectDict.get("complete")).objectDict.get("frame1");
@@ -207,7 +198,7 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
             //
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
+            playAudioQueuedScene("FINAL", true);
             //
             nextScene();
             //
@@ -217,8 +208,8 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         {
             action_setupCurrentLine();
             //
-            List audio = audioForScene(String.format("PROMPT%s", currentLine),presenterPrefix);
-            setReplayAudio(audioForScene(String.format("REPEAT%s", currentLine),presenterPrefix));
+            List audio = audioForScene(String.format("PROMPT%s", currentLine));
+            setReplayAudio(audioForScene(String.format("REPEAT%s", currentLine)));
             //
             playAudioQueued(audio, false);
             //

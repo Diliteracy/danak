@@ -1,0 +1,30 @@
+[
+    {
+        "id": "qwt",
+        "target": "OC_Sharing_S3",
+        "config": "oc-sharing",
+        "params": "event3",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0628",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "686"
+    },
+    {
+        "id": "mqC",
+        "target": "OC_Sharing_S3",
+        "config": "oc-sharing",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0628",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "686"
+    }
+]

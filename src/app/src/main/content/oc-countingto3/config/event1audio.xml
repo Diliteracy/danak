@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -195,6 +197,229 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="placeObject">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="selectColour">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="colourObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="dropObject">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_spin">
+			<phrase>wheel_spin</phrase>
+		</phrasegroup>
+		<phrasegroup id="wheel_stop">
+			<phrase>wheel_stop</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowlook</phrase>
+			<phrase>sam_1_onefrogonarock</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_twofrogsonarock</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_threefrogsonarock</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_touchtherockwithonefrog</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchtherockwithonefrog</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_onefrog</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_touchtherockwithonefrog</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_touchtherockwithtwofrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchtherockwithtwofrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_twofrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_touchtherockwithtwofrogs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_touchtherockwiththreefrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchtherockwiththreefrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_threefrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_touchtherockwiththreefrogs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_onebirdonabranch</phrase>
+			<phrase>sam_1_one_1e</phrase>
+			<phrase>sam_1_two_1e</phrase>
+			<phrase>sam_1_twobirdsonabranch</phrase>
+			<phrase>sam_1_one_1e</phrase>
+			<phrase>sam_1_two_1e</phrase>
+			<phrase>sam_1_three_1e</phrase>
+			<phrase>sam_1_threebirdsonabranch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowyourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosethebranchwithtwobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosethebranchwithtwobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_twobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosethebranchwithtwobirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosethebranchwithonebird</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosethebranchwithonebird</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_onebird</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosethebranchwithonebird</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosethebranchwithnobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosethebranchwithnobirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_nobirdszero</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosethebranchwithnobirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosethebranchwiththreebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosethebranchwiththreebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_threebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosethebranchwiththreebirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_oneladybirdonaleaf</phrase>
+			<phrase>sam_1_one_1j</phrase>
+			<phrase>sam_1_two_1j</phrase>
+			<phrase>sam_1_twoladybirdsonaleaf</phrase>
+			<phrase>sam_1_one_1j</phrase>
+			<phrase>sam_1_two_1j</phrase>
+			<phrase>sam_1_three_1j</phrase>
+			<phrase>sam_1_threeladybirdsonaleaf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowyourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheleafwithnoladybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosetheleafwithnoladybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_noladybirdszero</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheleafwithnoladybirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheleafwiththreeladybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosetheleafwiththreeladybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_threeladybirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheleafwiththreeladybirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheleafwithoneladybird</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_choosetheleafwithoneladybird</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_oneladybird</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheleafwithoneladybird</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_welldoneyoupickedoutthingstomatchthenumbersisaid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="placeObject">
 			<phrase>note_5</phrase>
 		</phrasegroup>

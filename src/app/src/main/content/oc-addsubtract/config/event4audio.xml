@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_looktwoapples</phrase>
@@ -205,6 +208,227 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="equation">
+			<phrase>equation</phrase>
+		</phrasegroup>
+		<phrasegroup id="drop">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>equationslide</phrase>
+		</phrasegroup>
+		<phrasegroup id="touch">
+			<phrase>4_eqtouch</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_looktwoapples</phrase>
+			<phrase>sam_4_theboxcanholdthreeapples</phrase>
+			<phrase>sam_4_soiaddonemore</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_fillthisboxtogivethreeapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_dragapplestofillthebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_4_dragapplestofillthebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_twoplusoneequalsthree</phrase>
+			<phrase>sam_4_oneplustwoequalsthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_sotwoplusoneis</phrase>
+			<phrase>sam_4_thesameas</phrase>
+			<phrase>sam_4_oneplustwo</phrase>
+			<phrase>sam_4_theybothgivethree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_thisboxhasthreecakesitcanholdfourfillit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_filltheboxwithcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowfillthisboxtogivefourcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_filltheboxwithcakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_sothreeplusoneis</phrase>
+			<phrase>sam_4_thesameas_4c</phrase>
+			<phrase>sam_4_oneplusthree</phrase>
+			<phrase>sam_4_theybothgivefour</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_thisboxhasthreechocolateeggsitcanholdfivefillit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_filltheboxwithchocolateeggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowfillthisboxtogivefivechocolateeggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_filltheboxwithchocolateeggs</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_sothreeplustwois</phrase>
+			<phrase>sam_4_thesameas_4d</phrase>
+			<phrase>sam_4_twoplusthree</phrase>
+			<phrase>sam_4_theybothgivefive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowlook</phrase>
+			<phrase>sam_4_twoplusone</phrase>
+			<phrase>sam_4_oneplustwo_4e</phrase>
+			<phrase>sam_4_theymatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_yourturn</phrase>
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_choosethematchingone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_makeanothermatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="FINAL2">
+			<phrase>sam_4_sotwoplusoneisthesameas</phrase>
+			<phrase>sam_4_oneplustwo_4h</phrase>
+			<phrase>sam_4_theygivethree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_4_twopluszeroisthesameas</phrase>
+			<phrase>sam_4_zeroplustwo</phrase>
+			<phrase>sam_4_theygivetwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL4">
+			<phrase>sam_4_fourplusoneisthesameas</phrase>
+			<phrase>sam_4_oneplusfour</phrase>
+			<phrase>sam_4_theygivefive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nextmatchallthese</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_choosethematchingone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_choosethematchingone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4l">
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_nowsaywithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_4_threepluszeroequalsthree</phrase>
+			<phrase>sam_4_zeroplusthreeequalsthree</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_4_fourplustwoequalssix</phrase>
+			<phrase>sam_4_twoplusfourequalssix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL4">
+			<phrase>sam_4_fiveplustwoequalsseven</phrase>
+			<phrase>sam_4_twoplusfiveequalsseven</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_herearesomemoretomatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_choosethematchingone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_choosethematchingone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4o">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_makeamatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4p">
+		<phrasegroup id="FINAL">
+			<phrase>sam_4_nowsaywithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_4_fourpluszeroisthesameas</phrase>
+			<phrase>sam_4_zeroplusfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL3">
+			<phrase>sam_4_sixplusoneisthesameas</phrase>
+			<phrase>sam_4_oneplussix</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL4">
+			<phrase>sam_4_fiveplusthreeisthesameas</phrase>
+			<phrase>sam_4_threeplusfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_goodwhenyouaddtwonumbersitdoesnotmatterwhichgoesfirsttheansweristhesame</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="equation">
 			<phrase>equation</phrase>
 		</phrasegroup>

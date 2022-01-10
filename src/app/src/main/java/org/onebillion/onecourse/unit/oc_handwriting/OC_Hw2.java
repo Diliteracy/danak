@@ -53,7 +53,7 @@ public class OC_Hw2 extends OC_Hw
                 {
                     events.add("trace_last");
                 }
-                else if(audioScenes.get(eventName) != null)
+                else if(getAudioScene(eventName) != null)
                 {
                     events.add(eventName);
                 }

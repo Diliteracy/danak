@@ -90,7 +90,7 @@ public class OC_2dShapes_S1 extends OC_SectionController
         try
         {
             waitForSecs(0.3f);
-             goToCard(OC_2dShapes_S1k.class, "event1");
+            goToCard(OC_2dShapes_S1k.class, "event1");
         } catch (Exception e)
         {
         }

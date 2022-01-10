@@ -21,9 +21,32 @@ import java.util.Map;
 /**
  * Created by alan on 06/12/15.
  */
-public class OC_Menu extends OC_SectionController {
+public class OC_Menu extends OC_SectionController implements IMenu {
     String saveConfig;
     String saveLanguage;
+    int buttonFlags = 0;
+
+    @Override
+    public int buttonFlags() {
+        return buttonFlags;
+    }
+
+    @Override
+    public void open(int buttonFlags, String parameters) {
+        this.buttonFlags = buttonFlags;
+    }
+
+    @Override
+    public void close(Runnable success) {
+        setStatus(STATUS_EXITING);
+        killAnimations();
+        playAudio(null);
+        _aborting = true;
+        OBUtils.runOnMainThread(() -> {
+            stopAllAudio();
+            success.run();
+        });
+    }
 
     public void prepare() {
         if (params == null)
@@ -64,13 +87,6 @@ public class OC_Menu extends OC_SectionController {
             c.texturise(false, this);
 
         boolean permission1 = MainActivity.mainActivity.isAllPermissionGranted();
-    }
-
-    public int buttonFlags() {
-        List<OBSectionController> arr = MainActivity.mainViewController.viewControllers;
-        if (arr.indexOf(this) > 0)
-            return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
-        return 0;
     }
 
     public void setSceneXX() {

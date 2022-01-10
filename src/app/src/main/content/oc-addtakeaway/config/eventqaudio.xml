@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="Q1">
 		<phrasegroup id="NONE">
 			<phrase>q_howmanyspotsareonthisdomino</phrase>
@@ -124,6 +126,146 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_Q1">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q2">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q3">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_howmanyspotsareonthisdomino</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q4">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_therearefiveapplesonthetree</phrase>
+			<phrase>sam_q_addtwomoreapples</phrase>
+			<phrase>sam_q_howmanyapplesaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_addtwomoreapples</phrase>
+			<phrase>sam_q_howmanyapplesaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q5">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_therearefivefishinthesea</phrase>
+			<phrase>sam_q_addthreemorefish</phrase>
+			<phrase>sam_q_howmanyfisharetherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_addthreemorefish</phrase>
+			<phrase>sam_q_howmanyfisharetherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q6">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_thereareninesocksontheline</phrase>
+			<phrase>sam_q_touchfoursockstotakethemaway</phrase>
+			<phrase>sam_q_clickonfoursockstotakethemaway</phrase>
+			<phrase>sam_q_howmanysocksareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_touchfoursockstotakethemaway</phrase>
+			<phrase>sam_q_clickonfoursockstotakethemaway</phrase>
+			<phrase>sam_q_howmanysocksareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q7">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_therearethreebirds</phrase>
+			<phrase>sam_q_addtwomorebirdsonthelines</phrase>
+			<phrase>sam_q_howmanybirdsaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_addtwomorebirdsonthelines</phrase>
+			<phrase>sam_q_howmanybirdsaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q8">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_therearefourshoes</phrase>
+			<phrase>sam_q_addfourmoreshoesonthelines</phrase>
+			<phrase>sam_q_howmanyshoesaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_addfourmoreshoesonthelines</phrase>
+			<phrase>sam_q_howmanyshoesaretherenow</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q9">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_thereareeightcandles</phrase>
+			<phrase>sam_q_touchfivecandlestotakethemaway</phrase>
+			<phrase>sam_q_howmanycandlesareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_touchfivecandlestotakethemaway</phrase>
+			<phrase>sam_q_howmanycandlesareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_Q10">
+		<phrasegroup id="NONE">
+			<phrase>sam_q_therearenineballoons</phrase>
+			<phrase>sam_q_touchfiveballoonstotakethemaway</phrase>
+			<phrase>sam_q_howmanyballoonsareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_q_touchfiveballoonstotakethemaway</phrase>
+			<phrase>sam_q_howmanyballoonsareleft</phrase>
+			<phrase>sam_q_touchthenumberthentouchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

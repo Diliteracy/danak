@@ -16,31 +16,24 @@ import java.util.List;
  */
 public class OC_Patterns_S3 extends OC_Generic_CompleteSequence
 {
-    String presenterPrefix;
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
     
     public void demo3a() throws Exception
     {
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Look.
+        action_playNextDemoSentence(false); // Look.
         PointF destination = new PointF(bounds().width() * 0.6f, bounds().height() * 0.6f);
         movePointerToPoint(destination, -10, 0.6f, true);
         waitAudio();
         waitForSecs(0.3);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // Something is missing from the pattern.
+        action_playNextDemoSentence(false); // Something is missing from the pattern.
         OC_Generic.pointer_moveToObjectByName("dash_1", -10, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
         waitAudio();
         waitForSecs(0.3);
         //
-        action_playNextDemoSentence(false,presenterPrefix); // That's it!
+        action_playNextDemoSentence(false); // That's it!
         OBControl control = objectDict.get("obj_9");
         OC_Generic.pointer_moveToObject(control, -10, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         waitForSecs(0.3);
@@ -60,7 +53,7 @@ public class OC_Patterns_S3 extends OC_Generic_CompleteSequence
         for (int i = 0; i < sequence.size(); i++)
         {
             OC_Generic.pointer_moveToObjectByName(sequence.get(i), -25 + 5 * i , (i == 0 ? 0.6f : 0.2f), EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), true, this);
-            action_playNextDemoSentence(true,presenterPrefix); // Shoe. Sock. Shoe. Sock. Shoe. Sock. Shoe. Sock. Shoe. Sock.
+            action_playNextDemoSentence(true); // Shoe. Sock. Shoe. Sock. Shoe. Sock. Shoe. Sock. Shoe. Sock.
         }
         //
         thePointer.hide();

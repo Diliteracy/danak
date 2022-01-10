@@ -1,0 +1,30 @@
+[
+    {
+        "id": "VA6",
+        "target": "OC_Shapes_S3",
+        "config": "oc-shapes",
+        "params": "event3",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1030",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1123"
+    },
+    {
+        "id": "NYW",
+        "target": "OC_Shapes_S3",
+        "config": "oc-shapes",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1030",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1123"
+    }
+]

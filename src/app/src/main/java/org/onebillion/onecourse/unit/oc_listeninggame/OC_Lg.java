@@ -284,7 +284,8 @@ public class OC_Lg extends OC_SectionController
             targets.add(control);
         }
 
-        if(keepTargetsSameSize())
+        // For doing issue DAN-196 comment this 3 lines
+       if(keepTargetsSameSize())
             for(OBControl obj : targets)
                 obj.setScale(minScale);
 

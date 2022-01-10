@@ -22,6 +22,7 @@ import android.text.TextPaint;
 import android.util.ArrayMap;
 import android.util.Log;
 
+import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGradientPath;
@@ -133,6 +134,8 @@ public class OBSectionController extends OBViewController {
     private String saveConfig;
     private String saveLanguage;
 
+    String presenterPrefix = "";
+
     public float topColour[] = {1, 1, 1, 1};
     float bottomColour[] = {1, 1, 1, 1};
     protected List<Integer> busyStatuses = Arrays.asList(STATUS_BUSY, STATUS_DOING_DEMO, STATUS_DRAGGING, STATUS_CHECKING);
@@ -160,6 +163,9 @@ public class OBSectionController extends OBViewController {
         popAnimationZoom = false;
     }
 
+    public Object getAudioScene(String scene) {
+        return audioScenes.get(presenterPrefix + scene);
+    }
 
     public static Map<String, Object> dictForObject(OBXMLNode e) {
         Map<String, Object> objectDict = new HashMap<>();
@@ -361,6 +367,11 @@ public class OBSectionController extends OBViewController {
         theMoveSpeed = bounds().width();
         inited = true;
         processParams();
+
+        String presenterName = parameters.get("presenterName");
+        presenterPrefix = presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
         eventsDict = loadXML(getConfigPath(sectionName() + ".xml"));
         loadAudioXML(getConfigPath(sectionAudioName() + "audio.xml"));
     }
@@ -567,6 +578,11 @@ public class OBSectionController extends OBViewController {
         OBControl im = null;
         String nodeType = (String) image.get("nodetype");
         String srcname = (String) attrs.get("src");
+
+        if (imageID.equals("presenter")) {
+            srcname = presenterPrefix + srcname;
+        }
+
         if (nodeType.equals("image"))
             im = loadImageWithName(srcname, pos, r, false);
         else if (nodeType.equals("vector")) {
@@ -1122,20 +1138,24 @@ public class OBSectionController extends OBViewController {
             }
             if (quit)
                 return;
-            Collections.sort(tempList, new Comparator<OBControl>() {
-                @Override
-                public int compare(OBControl lhs, OBControl rhs) {
-                    if (lhs.zPosition() < rhs.zPosition())
-                        return -1;
-                    if (lhs.zPosition() > rhs.zPosition())
-                        return 1;
-                    if (lhs.tempSortInt < rhs.tempSortInt)
-                        return -1;
-                    if (lhs.tempSortInt > rhs.tempSortInt)
-                        return 1;
-                    return 0;
-                }
-            });
+            try {
+                Collections.sort(tempList, new Comparator<OBControl>() {
+                    @Override
+                    public int compare(OBControl lhs, OBControl rhs) {
+                        if (lhs.zPosition() < rhs.zPosition())
+                            return -1;
+                        if (lhs.zPosition() > rhs.zPosition())
+                            return 1;
+                        if (lhs.tempSortInt < rhs.tempSortInt)
+                            return -1;
+                        if (lhs.tempSortInt > rhs.tempSortInt)
+                            return 1;
+                        return 0;
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
             synchronized (sortedAttachedControls) {
                 sortedAttachedControls.clear();
@@ -1341,7 +1361,7 @@ public class OBSectionController extends OBViewController {
         final OBSectionController vc = this;
         lockScreen();
         if (thePointer == null) {
-            OBGroup arm = MainActivity.mainActivity.armPointer();
+            OBGroup arm = armPointer();
             arm.setZPosition(POINTER_ZPOS);
             float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
             arm.scaleX = arm.scaleY = graphicScale;
@@ -1389,9 +1409,28 @@ public class OBSectionController extends OBViewController {
 
     }
 
+    public OBGroup armPointer() {
+        OBGroup arm = OBImageManager.sharedImageManager().vectorForName(presenterPrefix + "arm_sleeve");
+        OBControl anchor = arm.objectDict.get("anchor");
+        if (anchor != null) {
+            PointF pt = arm.convertPointFromControl(anchor.position(), anchor.parent);
+            PointF rpt = OB_Maths.relativePointInRectForLocation(pt, arm.bounds());
+            arm.anchorPoint = rpt;
+        } else
+            arm.anchorPoint = new PointF(0.4f, 0);
+        //
+        int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
+        arm.substituteFillForAllMembers("skin.*", skincol);
+        arm.setRasterScale(KCIS_ConfigManager.getInstance().getInternalGraphicScale());
+        return arm;
+    }
+
     void _playAudio(String fileName) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            OBAudioManager.audioManager.startPlaying(fileName);
+            if (fileName != null && (fileName.startsWith("n_") || fileName.startsWith("plc")))
+                OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+            else
+                OBAudioManager.audioManager.startPlaying(fileName);
         } else {
             if (fileName != null)
                 fileName = fileName;
@@ -1593,7 +1632,7 @@ public class OBSectionController extends OBViewController {
         if (sectionSfxVolumes == null) {
             Map<String, Float> sfxVolumes = MainActivity.mainActivity.sfxVolumes;
             sectionSfxVolumes = new HashMap<>(KCIS_ConfigManager.getInstance().getInternalSfxVolumes());
-            Map<String, Float> d = (Map<String, Float>) audioScenes.get("__sfxvols");
+            Map<String, Float> d = (Map<String, Float>) getAudioScene("__sfxvols");
             if (d != null)
                 sectionSfxVolumes.putAll(d);
         }
@@ -1646,7 +1685,7 @@ public class OBSectionController extends OBViewController {
             return;
         }
         //
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get("sfx");
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene("sfx");
         if (sc != null) {
             List<Object> evl = (List<Object>) (Object) sc.get(audioName); //yuk!
             if (evl != null && evl.size() > 0) {
@@ -1664,14 +1703,14 @@ public class OBSectionController extends OBViewController {
     }
 
     public List<String> currentAudio(String audioCategory) {
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(currentEvent());
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(currentEvent());
         if (eventd == null)
             return null;
         return eventd.get(audioCategory);
     }
 
     public List<Object> audioForEvent(String event, String audioCategory) {
-        Map<String, List> eventd = (Map<String, List>) audioScenes.get(event);
+        Map<String, List> eventd = (Map<String, List>) getAudioScene(event);
         if (eventd == null)
             return null;
         return eventd.get(audioCategory);
@@ -1798,7 +1837,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public void setReplayAudioScene(String scene, String event) {
-        Map<String, List<String>> sc = (Map<String, List<String>>) audioScenes.get(scene);
+        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
         if (sc != null) {
             List<Object> arr = (List<Object>) (Object) sc.get(event); //yuk!
             if (arr != null)
@@ -2080,7 +2119,11 @@ public class OBSectionController extends OBViewController {
         OBUtils.runOnMainThread(new OBUtils.RunLambda() {
             @Override
             public void run() throws Exception {
-                MainViewController().pushViewController(nextSection, withAnimation, true, param, true);
+                String params = param;
+                String presenterName = parameters.get("presenterName");
+                if (presenterName != null && !presenterName.isEmpty())
+                    params += "/presenterName=" + presenterName;
+                MainViewController().pushViewController(nextSection, withAnimation, true, params, true);
             }
         });
     }
@@ -2119,7 +2162,7 @@ public class OBSectionController extends OBViewController {
             if (ksc.startsWith("_"))
                 continue;
 
-            Map<String, List> scene = (Map<String, List>) audioScenes.get(ksc);
+            Map<String, List> scene = (Map<String, List>) getAudioScene(ksc);
             Set<String> ks = new HashSet<>();
             ks.addAll(scene.keySet());
             //

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "2bv",
+        "target": "OC_Count100_S4",
+        "config": "oc-count100",
+        "params": "event4/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1573",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1704"
+    }
+]

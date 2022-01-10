@@ -95,13 +95,13 @@ public class OC_Wordcontroller extends OC_SectionController {
     }
 
     public boolean itemsInSameDirectory(String item1, String item2) {
-        String path1 = getLocalPath(String.format("%s.m4a", item1));
+        String path1 = getLocalPath(String.format("%s.ogg", item1));
         if (path1 == null)
             return false;
         String p1 = OBUtils.stringByDeletingLastPathComponent(path1);
         if (p1 == null)
             return false;
-        String path2 = getLocalPath(String.format("%s.m4a", item2));
+        String path2 = getLocalPath(String.format("%s.ogg", item2));
         if (path2 == null)
             return false;
         String p2 = OBUtils.stringByDeletingLastPathComponent(path2);

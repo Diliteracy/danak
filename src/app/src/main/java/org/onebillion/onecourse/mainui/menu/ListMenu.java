@@ -29,17 +29,6 @@ public class ListMenu extends OC_Menu implements IListMenu {
     private List<String> groupNames = new ArrayList<>();
 
     @Override
-    public int buttonFlags() {
-        PreferencesManager prefs = new PreferencesManager(MainActivity.mainActivity);
-        long currentUser = prefs.getUnitExtraDataManager().getCurrentUser();
-        long activeListId = prefs.getUnitExtraDataManager().getActiveStudyList(currentUser);
-        if (activeListId != -1)
-            return OBMainViewController.SHOW_TOP_LEFT_BUTTON;
-        else
-            return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -65,25 +54,15 @@ public class ListMenu extends OC_Menu implements IListMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(ListMenu.ClassName, appCode,
-                            true, true, null);
+                    .pushViewControllerWithInstance(this, true, true,
+                            parameters, false);
         }
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
