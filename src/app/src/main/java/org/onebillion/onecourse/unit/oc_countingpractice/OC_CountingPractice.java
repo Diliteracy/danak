@@ -43,8 +43,7 @@ import static org.onebillion.onecourse.core.utils.OB_Maths.randomInt;
  */
 
 
-public class OC_CountingPractice extends OC_Generic_Event
-{
+public class OC_CountingPractice extends OC_Generic_Event {
     private List<OBControl> numberButtons;
     private List<OBLabel> numberButtonLabels;
     private List<OBGroup> clumps;
@@ -117,7 +116,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     private static double physicsRefreshRate = 0.010;                   // time in seconds between each calculation for all objects in the physics engine;
     private static double physicsRefreshRateFast = 0.005;               //;
     private static double interactionForceFactor = 0.6;                 // the relative distance : width of the object that triggers the collision forces;
-    private static double collisionBouncinessFactor = 0.5;              // attenuation of the Y axis for the collision vector
+    private static double collisionBouncinessFactor = 0.25;              // attenuation of the Y axis for the collision vector
     private static double speedDecayX = 0.2;                            // speed from previous snapshot is reduced by this amount to simulate attrition in the X Axis;
     private static double speedDecayY = 0.6;                            // speed from previous snapshot is reduced by this amount to simulate air drag in the Y Axis;
     private static double bouncinessReactionFactor = 0.9;               // when the object collides with ground, how much of the speed at that point : time is reflected upward;
@@ -161,8 +160,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     private String preparedAudio;
 
 
-    public void prepare ()
-    {
+    public void prepare() {
         super.prepare();
         contactThreadDead = true;
         physicsThreadDead = true;
@@ -172,21 +170,16 @@ public class OC_CountingPractice extends OC_Generic_Event
         clumpOfObjectsForUnit = Integer.parseInt(parameters.get(kClump));
         maxClumpsOnScreen = Math.min(20 - clumpOfObjectsForUnit + 1, Integer.parseInt(parameters.get(kMaxClumps)));
         //
-        if (mode.equals(kModeAutomaticCount) || mode.equals(kModeChildCountReachTarget))
-        {
+        if (mode.equals(kModeAutomaticCount) || mode.equals(kModeChildCountReachTarget)) {
             totalObjectsForUnit = Integer.parseInt(parameters.get(kTotalObjects));
-            if (totalObjectsForUnit < startingObjectsInContainer)
-            {
+            if (totalObjectsForUnit < startingObjectsInContainer) {
                 totalObjectsForUnit += startingObjectsInContainer;
             }
             hasDemo = parameters.get(kDemo).equalsIgnoreCase(kConstantTrue);
-        }
-        else if (mode.equals(kModeChildCountChooseAnswer))
-        {
+        } else if (mode.equals(kModeChildCountChooseAnswer)) {
             totalObjectsForUnit = Integer.parseInt(parameters.get(kTotalObjects));
             //
-            if (totalObjectsForUnit < startingObjectsInContainer)
-            {
+            if (totalObjectsForUnit < startingObjectsInContainer) {
                 totalObjectsForUnit += startingObjectsInContainer;
             }
             //
@@ -234,8 +227,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         jarAppliedForce = objectDict.get("jar_applied_force");
         //
         events = new ArrayList<>();
-        if (mode.equals(kModeAutomaticCount))
-        {
+        if (mode.equals(kModeAutomaticCount)) {
             waitForClumpToComeToRest = true;
             dragBar.hide();
             PointF jarPosition = OC_Generic.copyPoint(jar.position());
@@ -245,16 +237,12 @@ public class OC_CountingPractice extends OC_Generic_Event
             if (hasDemo) events.add("b");
             events.add("c");
             events.add("end");
-        }
-        else if (mode.equals(kModeChildCountChooseAnswer))
-        {
+        } else if (mode.equals(kModeChildCountChooseAnswer)) {
             waitForClumpToComeToRest = false;
             dragBar.show();
             events.add("a");
             events.add("b");
-        }
-        else if (mode.equals(kModeChildCountReachTarget))
-        {
+        } else if (mode.equals(kModeChildCountReachTarget)) {
             waitForClumpToComeToRest = false;
             dragBar.hide();
             confirmArrow.show();
@@ -269,20 +257,18 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         clumps = new ArrayList<>();
         startingObjectsInJar = new ArrayList<>();
-        if (startingObjectsInContainer > 0)
-        {
+        if (startingObjectsInContainer > 0) {
             OBControl peaTemplate = objectDict.get("pea");
-            OBImage newPeaTemplate = peaTemplate.renderedImageControl();
+            OBControl newPeaTemplate = peaTemplate.copy();
             newPeaTemplate.setScale(peaTemplate.scale());
             //
-            double absoluteLeft = jar.left() + 0.9 * newPeaTemplate.width();
+            double absoluteLeft = jar.left() + (newPeaTemplate.width() + 0.45 * newPeaTemplate.width());
             double absoluteRight = jar.right() - 0.45 * newPeaTemplate.width();
-            double absoluteBottom = jar.bottom() - 0.65 * newPeaTemplate.height();
+            double absoluteBottom = jar.bottom() - (newPeaTemplate.height() + 0.2 * newPeaTemplate.height());
             double absoluteTop = jar.bottom() - 0.75f * jar.height();
             PointF newPosition = new PointF((float) absoluteLeft, (float) absoluteBottom);
             //
-            for (int i = 0; i < startingObjectsInContainer; i++)
-            {
+            for (int i = 0; i < startingObjectsInContainer; i++) {
                 OBControl newPea = newPeaTemplate.copy();
                 newPea.setProperty(kPhysicsFixed, true);
                 newPea.disable();
@@ -290,21 +276,17 @@ public class OC_CountingPractice extends OC_Generic_Event
                 startingObjectsInJar.add(newPea);
                 startPhysicsWithControl(newPea, false);
                 //
-                if (newPosition.y <= absoluteTop)
-                {
+                if (newPosition.y <= absoluteTop) {
                     // amount of peas exceeded in the jar
                     newPea.setPosition(-1000, -1000);   // well away from the screen
-                }
-                else
-                {
+                } else {
                     newPea.setPosition(newPosition);
                     newPea.show();
                     attachControl(newPea);
                     //
                     // calculate the position for the next pea
                     newPosition.x += interactionForceFactor * peaTemplate.width() * 0.7f;
-                    if (newPosition.x > absoluteRight)
-                    {
+                    if (newPosition.x > absoluteRight) {
                         newPosition.set((float) absoluteLeft, newPosition.y);
                         newPosition.y -= interactionForceFactor * peaTemplate.width() * 0.6f;
                     }
@@ -312,12 +294,9 @@ public class OC_CountingPractice extends OC_Generic_Event
             }
         }
         //
-        if (atRestObjects != null)
-        {
+        if (atRestObjects != null) {
             MainActivity.log("Starting at rest objects in jar: %s", atRestObjects.size());
-        }
-        else
-        {
+        } else {
             MainActivity.log("No objects starting in the jar");
         }
         //
@@ -340,12 +319,10 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void nextScene ()
-    {
+    public void nextScene() {
         contactThread_aborting = true;
         physicsThread_aborting = true;
-        while (!contactThreadDead || !physicsThreadDead)
-        {
+        while (!contactThreadDead || !physicsThreadDead) {
             waitForSecsNoThrow(0.1f);
 
         }
@@ -353,14 +330,11 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void doReminderWithTimeStamp (double timeStamp) throws Exception
-    {
+    public void doReminderWithTimeStamp(double timeStamp) throws Exception {
         boolean isFirstPhaseOfMode2 = mode.equals(kModeChildCountChooseAnswer) && !isMode2Phase2;
         //
-        if (mode.equals(kModeAutomaticCount) || isFirstPhaseOfMode2)
-        {
-            for (int i = 0; i < 3; i++)
-            {
+        if (mode.equals(kModeAutomaticCount) || isFirstPhaseOfMode2) {
+            for (int i = 0; i < 3; i++) {
                 lockScreen();
                 jarContainerPath.setFillColor(Color.argb(0, 255, 255, 255));
                 jarContainerPath.setStrokeColor(Color.rgb(255, 140, 0));
@@ -392,19 +366,13 @@ public class OC_CountingPractice extends OC_Generic_Event
             //
             updateLastActionTakenTimeStamp();
             //
-            OBUtils.runOnOtherThreadDelayed(1.0f, new OBUtils.RunLambda()
-            {
-                public void run () throws Exception
-                {
-                    OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                    {
-                        public void run () throws Exception
-                        {
-                            doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp()
-                            {
+            OBUtils.runOnOtherThreadDelayed(1.0f, new OBUtils.RunLambda() {
+                public void run() throws Exception {
+                    OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                        public void run() throws Exception {
+                            doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp() {
                                 @Override
-                                public void run (double timestamp) throws Exception
-                                {
+                                public void run(double timestamp) throws Exception {
                                     doReminderWithTimeStamp(timestamp);
                                 }
                             });
@@ -412,9 +380,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                     });
                 }
             });
-        }
-        else if (mode.equals(kModeChildCountChooseAnswer))
-        {
+        } else if (mode.equals(kModeChildCountChooseAnswer)) {
             playAudioScene("REMINDER2", 0, true);           // How many peas are in the jar?
             if (_aborting) return;
             if (lastActionTakenTimestamp != timeStamp) return;
@@ -424,11 +390,9 @@ public class OC_CountingPractice extends OC_Generic_Event
             if (lastActionTakenTimestamp != timeStamp) return;
             //
             playAudioScene("REMINDER2", 1, false);          // Touch the correct number.
-            for (int i = 0; i < 3; i++)
-            {
+            for (int i = 0; i < 3; i++) {
                 lockScreen();
-                for (OBLabel label : answerLabels)
-                {
+                for (OBLabel label : answerLabels) {
                     label.setColour(colourTextHilite);
 
                 }
@@ -439,8 +403,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                 if (lastActionTakenTimestamp != timeStamp) break;
                 //
                 lockScreen();
-                for (OBLabel label : answerLabels)
-                {
+                for (OBLabel label : answerLabels) {
                     label.setColour(colourTextNormal);
                 }
                 unlockScreen();
@@ -451,8 +414,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             }
             //
             lockScreen();
-            for (OBLabel label : answerLabels)
-            {
+            for (OBLabel label : answerLabels) {
                 label.setColour(colourTextNormal);
 
             }
@@ -463,51 +425,39 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void doMainXX () throws Exception
-    {
-        if (mode.equals(kModeAutomaticCount))
-        {
+    public void doMainXX() throws Exception {
+        if (mode.equals(kModeAutomaticCount)) {
             doAudio(currentEvent());
-        }
-        else if (mode.equals(kModeChildCountChooseAnswer))
-        {
+        } else if (mode.equals(kModeChildCountChooseAnswer)) {
             isMode2Phase2 = false;
-            if (currentEvent().equals("c"))
-            {
-                for (OBControl clump : clumps)
-                {
+            if (currentEvent().equals("c")) {
+                for (OBControl clump : clumps) {
                     clump.setProperty(kPhysicsFixed, true);
                 }
-            }
-            else if (currentEvent().equals("d"))
-            {
+            } else if (currentEvent().equals("d")) {
                 playSfxAudio("pop_off", false);
                 List<OBControl> objectsToBeRemoved = new ArrayList<>();
                 List<OBControl> clumpsToBeRemoved = new ArrayList<>();
                 //
                 lockScreen();
-                for (OBControl control : physicsControls)
-                {
+                for (OBControl control : physicsControls) {
                     if ((boolean) control.propertyValue(kPhysicsFixed)) continue;
                     control.hide();
                     detachControl(control);
                     objectsToBeRemoved.add(control);
                     OBControl clump = (OBControl) control.propertyValue("clump");
-                    if (!clumpsToBeRemoved.contains(clump))
-                    {
+                    if (!clumpsToBeRemoved.contains(clump)) {
                         clumpsToBeRemoved.add(clump);
                     }
                 }
                 //
-                synchronized (physicsControls)
-                {
+                synchronized (physicsControls) {
                     physicsControls.removeAll(objectsToBeRemoved);
                 }
                 //
                 clumps.removeAll(clumpsToBeRemoved);
                 //
-                synchronized (atRestObjects)
-                {
+                synchronized (atRestObjects) {
                     atRestObjects.removeAll(objectsToBeRemoved);
                 }
                 //
@@ -519,12 +469,9 @@ public class OC_CountingPractice extends OC_Generic_Event
             }
             maxClumpsOnScreen = Math.min(20 - clumpOfObjectsForUnit + 1, totalClumpsForSecondStage());
             populatePeasWithAnimation();
-            if (currentEvent().equals("c"))
-            {
+            if (currentEvent().equals("c")) {
                 demo_previousAnswerCorrect();
-            }
-            else if (currentEvent().equals("d"))
-            {
+            } else if (currentEvent().equals("d")) {
                 demo_previousAnswerIncorrect();
             }
             //
@@ -536,46 +483,36 @@ public class OC_CountingPractice extends OC_Generic_Event
         setStatus(STATUS_AWAITING_CLICK);
         updateLastActionTakenTimeStamp();
         //
-        doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp()
-        {
+        doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp() {
             @Override
-            public void run (double timestamp) throws Exception
-            {
+            public void run(double timestamp) throws Exception {
                 doReminderWithTimeStamp(timestamp);
             }
         });
     }
 
 
-    public int totalClumpsForSecondStage ()
-    {
+    public int totalClumpsForSecondStage() {
         int draggedObjectsIntoJar = atRestObjects.size() - startingObjectsInContainer;
-        int draggedClumps = round (draggedObjectsIntoJar / (float) clumpOfObjectsForUnit);
+        int draggedClumps = round(draggedObjectsIntoJar / (float) clumpOfObjectsForUnit);
         //
 //        int startingClumps = round(startingObjectsInContainer / clumpOfObjectsForUnit);
 //        int draggedClumps = maxClumpsOnScreen - startingClumps;
 //      //
         int result = draggedClumps;
-        if (clumpOfObjectsForUnit == 1)
-        {
+        if (clumpOfObjectsForUnit == 1) {
             if (draggedClumps <= 12) result -= 2;
             else if (draggedClumps <= 18) result -= 4;
             else result -= 6;
-        }
-        else if (clumpOfObjectsForUnit == 2)
-        {
+        } else if (clumpOfObjectsForUnit == 2) {
             if (draggedClumps <= 11) result -= 3;
             else if (draggedClumps <= 15) result -= 4;
             else result -= 5;
-        }
-        else if (clumpOfObjectsForUnit == 5)
-        {
+        } else if (clumpOfObjectsForUnit == 5) {
             if (draggedClumps <= 9) result -= 3;
             else if (draggedClumps <= 12) result -= 4;
             else result -= 5;
-        }
-        else if (clumpOfObjectsForUnit == 10)
-        {
+        } else if (clumpOfObjectsForUnit == 10) {
             if (draggedClumps <= 6) result -= 1;
             else result -= 2;
         }
@@ -583,14 +520,11 @@ public class OC_CountingPractice extends OC_Generic_Event
         int missingObjects = totalObjectsForUnit - atRestObjects.size();
         int missingClumps = missingObjects / clumpOfObjectsForUnit;
         //
-        if (result < missingClumps)
-        {
+        if (result < missingClumps) {
             int diff = missingClumps - result;
-            totalObjectsForUnit =  totalObjectsForUnit + diff * clumpOfObjectsForUnit;
+            totalObjectsForUnit = totalObjectsForUnit + diff * clumpOfObjectsForUnit;
             result = missingClumps;
-        }
-        else
-        {
+        } else {
             totalObjectsForUnit = totalObjectsForUnit + clumpOfObjectsForUnit * result;
         }
         //
@@ -598,49 +532,38 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public List createDistractorsAndCorrectAnswer (int correctAnswer)
-    {
+    public List createDistractorsAndCorrectAnswer(int correctAnswer) {
         List result = new ArrayList<>();
         List allValues = new ArrayList<>();
         //
-        if (clumpOfObjectsForUnit == 1)
-        {
+        if (clumpOfObjectsForUnit == 1) {
             allValues.add(correctAnswer + 12);
             allValues.add(correctAnswer - 5);
             allValues.add(correctAnswer + 7);
             allValues.add(correctAnswer - 3);
-        }
-        else if (clumpOfObjectsForUnit == 2)
-        {
+        } else if (clumpOfObjectsForUnit == 2) {
             allValues.add(correctAnswer + 14);
             allValues.add(correctAnswer - 10);
             allValues.add(correctAnswer + 8);
             allValues.add(correctAnswer - 4);
-        }
-        else if (clumpOfObjectsForUnit == 5)
-        {
+        } else if (clumpOfObjectsForUnit == 5) {
             allValues.add(correctAnswer + 30);
             allValues.add(correctAnswer - 10);
             allValues.add(correctAnswer + 15);
             allValues.add(correctAnswer - 15);
-        }
-        else if (clumpOfObjectsForUnit == 10)
-        {
+        } else if (clumpOfObjectsForUnit == 10) {
             allValues.add(correctAnswer + 50);
             allValues.add(correctAnswer - 30);
             allValues.add(correctAnswer + 20);
             allValues.add(correctAnswer - 10);
-        }
-        else
-        {
+        } else {
             MainActivity.log("ERROR --> Unable to process clumpOfObjectsForUnit %s", clumpOfObjectsForUnit);
             return null;
         }
         List<Integer> randomAnswers = (List<Integer>) OBUtils.randomlySortedArray(allValues).subList(0, 2);
         randomAnswers.add(correctAnswer);
         //
-        for (Integer answer : randomAnswers)
-        {
+        for (Integer answer : randomAnswers) {
             OBLabel label = action_createLabelForControl(dragLabel, answer.toString(), colourTextNormal, 1.2f);
             result.add(label);
         }
@@ -648,14 +571,10 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void killAllObjects () throws Exception
-    {
-        synchronized (physicsControls)
-        {
-            synchronized (atRestObjects)
-            {
-                for (OBControl control : physicsControls)
-                {
+    public void killAllObjects() throws Exception {
+        synchronized (physicsControls) {
+            synchronized (atRestObjects) {
+                for (OBControl control : physicsControls) {
                     control.setProperty(kPhysicsTimeToDie, 1.0);
                     physicsEngine_putObjectToRest(control);
                 }
@@ -665,26 +584,21 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void returnObjectsToGroup (final OBGroup originalGroup, boolean waitForAnimation)
-    {
-        try
-        {
+    public void returnObjectsToGroup(final OBGroup originalGroup, boolean waitForAnimation) {
+        try {
             List<OBAnim> animations = new ArrayList<>();
             List<OBGroup> controlsToReturnToGroup = new ArrayList<>();
             List<OBControl> controls;
             //
-            synchronized (physicsControls)
-            {
+            synchronized (physicsControls) {
                 controls = new ArrayList(physicsControls);
             }
             //
-            for (OBControl control : controls)
-            {
+            for (OBControl control : controls) {
                 OBGroup groupForControl = (OBGroup) control.propertyValue("original_group");
                 if (groupForControl == null) continue;
                 //
-                if (groupForControl.equals(originalGroup))
-                {
+                if (groupForControl.equals(originalGroup)) {
                     PointF destination = OC_Generic.copyPoint((PointF) control.propertyValue("original_position"));
                     OBAnim moveAnim = OBAnim.moveAnim(destination, control);
                     animations.add(moveAnim);
@@ -692,30 +606,24 @@ public class OC_CountingPractice extends OC_Generic_Event
                 }
             }
             //
-            synchronized (physicsControls)
-            {
+            synchronized (physicsControls) {
                 physicsControls.removeAll(controlsToReturnToGroup);
             }
             //
-            synchronized (atRestObjects)
-            {
+            synchronized (atRestObjects) {
                 atRestObjects.removeAll(controlsToReturnToGroup);
             }
             final List<OBGroup> controlsToReturnToGroup_final = controlsToReturnToGroup;
             //
-            OBAnimationGroup.runAnims(animations, 0.3f, waitForAnimation, OBAnim.ANIM_EASE_IN_EASE_OUT, new OBUtils.RunLambda()
-            {
+            OBAnimationGroup.runAnims(animations, 0.3f, waitForAnimation, OBAnim.ANIM_EASE_IN_EASE_OUT, new OBUtils.RunLambda() {
                 @Override
-                public void run () throws Exception
-                {
-                    try
-                    {
+                public void run() throws Exception {
+                    try {
                         lockScreen();
                         attachControl(originalGroup);
                         originalGroup.setPosition((PointF) originalGroup.propertyValue("original_position"));
                         //
-                        for (OBGroup group : controlsToReturnToGroup_final)
-                        {
+                        for (OBGroup group : controlsToReturnToGroup_final) {
                             detachControl(group);
                             OBControl body = group.objectDict.get("body");
                             body.setRotation(0.0f);
@@ -727,26 +635,20 @@ public class OC_CountingPractice extends OC_Generic_Event
                         //
                         originalGroup.enable();
                         unlockScreen();
-                    }
-                    catch (Exception e)
-                    {
+                    } catch (Exception e) {
                         e.printStackTrace();
                     }
                 }
             }, this);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             MainActivity.log("returnObjectsToGroup. exception caught " + e.getMessage());
             e.printStackTrace();
         }
     }
 
 
-    public void populatePeasWithAnimation () throws Exception
-    {
-        if (physicsControls.size() >= totalObjectsForUnit)
-        {
+    public void populatePeasWithAnimation() throws Exception {
+        if (physicsControls.size() >= totalObjectsForUnit) {
             return;
         }
         clumpTemplate = (OBGroup) objectDict.get(String.format("clump_%s", clumpOfObjectsForUnit));
@@ -756,11 +658,9 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         lockScreen();
         boolean staticPlacement = true;
-        if (staticPlacement)
-        {
+        if (staticPlacement) {
             List<OBControl> placements = sortedFilteredControls("place.*");
-            for (int i = 0; i < maxClumpsOnScreen; i++)
-            {
+            for (int i = 0; i < maxClumpsOnScreen; i++) {
                 if (physicsControls.size() + newControls.size() * clumpOfObjectsForUnit >= totalObjectsForUnit)
                     break;
                 //
@@ -772,11 +672,9 @@ public class OC_CountingPractice extends OC_Generic_Event
                 newClump.setProperty("original_position", newClump.getWorldPosition());
                 newClump.setProperty(kPhysicsFixed, false);
                 //
-                for (OBControl control : newControls)
-                {
+                for (OBControl control : newControls) {
                     double distance = PointDistance(control.position(), newClump.position());
-                    if (distance < safeRadius)
-                    {
+                    if (distance < safeRadius) {
                         PointF nudgeVector = OC_Generic.copyPoint(NormalisedVector(OB_Maths.DiffPoints(newClump.position(), control.position())));
                         PointF newPosition = OC_Generic.copyPoint(AddPoints(newClump.position(), ScalarTimesPoint((float) (safeRadius - distance), nudgeVector)));
                         //
@@ -787,10 +685,8 @@ public class OC_CountingPractice extends OC_Generic_Event
                 OBGroup clumpGroup = (OBGroup) newClump;
                 //
                 boolean isClump = clumpGroup.filterMembers("pea") != null;
-                if (isClump)
-                {
-                    for (OBControl sibling : clumpGroup.members)
-                    {
+                if (isClump) {
+                    for (OBControl sibling : clumpGroup.members) {
                         sibling.setProperty("original_position_in_group", sibling.position());
                         sibling.setProperty("original_position", sibling.getWorldPosition());
                         sibling.setProperty("original_group", clumpGroup);
@@ -806,8 +702,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         playSfxAudio("peas_on", false);
         lockScreen();
-        for (OBControl pea : newControls)
-        {
+        for (OBControl pea : newControls) {
             attachControl(pea);
             pea.show();
         }
@@ -817,69 +712,53 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void startContactThread ()
-    {
+    public void startContactThread() {
         if (contactThreadRunning) return;
         //
         contactThreadRunning = true;
         contactThread_aborting = false;
         preparedAudio = null;
         //
-        OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-        {
-            public void run () throws Exception
-            {
-                try
-                {
+        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+            public void run() throws Exception {
+                try {
                     MainActivity.log("contactThread is now RUNNING");
                     //
                     contactThreadDead = false;
                     //
                     int counter = (atRestObjects == null) ? 0 : atRestObjects.size();
                     //
-                    while (!_aborting && !contactThread_aborting)
-                    {
-                        if (atRestObjects == null)
-                        {
+                    while (!_aborting && !contactThread_aborting) {
+                        if (atRestObjects == null) {
                             waitForSecs(physicsRefreshRate);
                             continue;
                         }
                         //
                         boolean wasIncremented = false;
                         boolean wasDecremented = false;
-                        synchronized (atRestObjects)
-                        {
-                            if (atRestObjects.size() >= counter + clumpOfObjectsForUnit)
-                            {
+                        synchronized (atRestObjects) {
+                            if (atRestObjects.size() >= counter + clumpOfObjectsForUnit) {
                                 wasIncremented = true;
                                 counter = atRestObjects.size();
-                            }
-                            else if (atRestObjects.size() < counter)
-                            {
+                            } else if (atRestObjects.size() < counter) {
                                 wasDecremented = true;
                                 counter = atRestObjects.size();
                             }
                         }
                         //
-                        if (wasIncremented)
-                        {
-                            synchronized (physicsControls)
-                            {
+                        if (wasIncremented) {
+                            synchronized (physicsControls) {
                                 physicsAllDone = true;
                             }
-                            if (doingDemoOverride)
-                            {
+                            if (doingDemoOverride) {
                                 waitForSecs(physicsRefreshRate);
                                 continue;
                             }
                             //
-                            if (mode.equals(kModeAutomaticCount))
-                            {
+                            if (mode.equals(kModeAutomaticCount)) {
                                 final int counter_final = counter;
-                                OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                                {
-                                    public void run () throws Exception
-                                    {
+                                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                                    public void run() throws Exception {
                                         playNumberIncrement();
                                         playNumberAudio();
                                         //
@@ -890,8 +769,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                                         //
                                         MainActivity.log("startContactThread: waiting for audio");
                                         //
-                                        while (true)
-                                        {
+                                        while (true) {
                                             waitForSecs(0.1f);
                                             if (!OBAudioManager.audioManager.isPlayingChannel(AM_MAIN_CHANNEL))
                                                 break;
@@ -903,12 +781,9 @@ public class OC_CountingPractice extends OC_Generic_Event
                                         jarLabel.setColour(colourTextNormal);
                                         unlockScreen();
                                         //
-                                        if (mode.equals(kModeAutomaticCount) && counter_final >= totalObjectsForUnit)
-                                        {
-                                            OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                                            {
-                                                public void run () throws Exception
-                                                {
+                                        if (mode.equals(kModeAutomaticCount) && counter_final >= totalObjectsForUnit) {
+                                            OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                                                public void run() throws Exception {
                                                     animation_glowLabel();
                                                     nextScene();
                                                 }
@@ -916,25 +791,17 @@ public class OC_CountingPractice extends OC_Generic_Event
                                         }
                                     }
                                 });
-                            }
-                            else if (mode.equals(kModeChildCountChooseAnswer))
-                            {
+                            } else if (mode.equals(kModeChildCountChooseAnswer)) {
                                 playSfxAudio("into_jar", false);
-                                if (!firstDropPlayed)
-                                {
+                                if (!firstDropPlayed) {
                                     firstDropPlayed = true;
                                     playNumberAudio();
                                 }
-                            }
-                            else
-                            {
+                            } else {
                                 playSfxAudio("into_jar", true);
                             }
-                        }
-                        else if (wasDecremented)
-                        {
-                            if (mode.equals(kModeAutomaticCount))
-                            {
+                        } else if (wasDecremented) {
+                            if (mode.equals(kModeAutomaticCount)) {
                                 playSfxAudio("number_decrement", false);
                                 //
                                 lockScreen();
@@ -944,19 +811,14 @@ public class OC_CountingPractice extends OC_Generic_Event
                         }
                         waitForSecs(physicsRefreshRate);
                     }
-                }
-                catch (OBUserPressedBackException backException)
-                {
+                } catch (OBUserPressedBackException backException) {
                     // do nothing
-                }
-                catch (Exception e)
-                {
+                } catch (Exception e) {
                     MainActivity.log("startContactThread:exception caught %s", e.getMessage());
                     e.printStackTrace();
                 }
                 //
-                if (!contactThread_aborting)
-                {
+                if (!contactThread_aborting) {
                     MainActivity.log("contactThread crashed!");
                 }
                 //
@@ -969,11 +831,9 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_step1 (List<OBControl> controls, double timeReference, double elapsedTime)
-    {
+    public void physicsEngine_step1(List<OBControl> controls, double timeReference, double elapsedTime) {
         // STEP 1: for each object, reset forces
-        for (OBControl object : controls)
-        {
+        for (OBControl object : controls) {
             if ((boolean) object.propertyValue(kPhysicsFixed)) continue;
             //
             // check if the object is still alive
@@ -1009,11 +869,9 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_step2 (List<OBControl> controls, double timeReference, double elapsedTime)
-    {
+    public void physicsEngine_step2(List<OBControl> controls, double timeReference, double elapsedTime) {
         // STEP 2: check collision with the new positions of the objects and resolve them, storing the collision vectors
-        for (OBControl object : controls)
-        {
+        for (OBControl object : controls) {
             if ((boolean) object.propertyValue(kPhysicsFixed)) continue;
             //
             // check if the object is still alive
@@ -1028,26 +886,22 @@ public class OC_CountingPractice extends OC_Generic_Event
             PointF speed = (PointF) object.propertyValue(kPhysicsSpeed);
             PointF position = OC_Generic.copyPoint(object.position());
             //
-            for (OBControl otherObject : controls)
-            {
+            for (OBControl otherObject : controls) {
                 if (otherObject.equals(object)) continue;
                 //
                 PointF otherObjectPosition = OC_Generic.copyPoint(otherObject.position());
                 double distance = PointDistance(position, otherObjectPosition);
                 //
-                if (distance < forceInteractionDistance)
-                {
+                if (distance < forceInteractionDistance) {
                     // add time to die of the other object. if the other object is at rest and dead, the the collision needs to be taken care of in another way
                     double otherTimeToDie = (double) otherObject.propertyValue(kPhysicsTimeToDie);
                     boolean collisionWithAtRestObject;
                     //
-                    synchronized (atRestObjects)
-                    {
+                    synchronized (atRestObjects) {
                         collisionWithAtRestObject = atRestObjects.contains(otherObject) && (otherTimeToDie > 0 && otherTimeToDie < timeReference);
                     }
                     //
-                    if (collisionWithAtRestObject)
-                    {
+                    if (collisionWithAtRestObject) {
                         object.setProperty(kPhysicsCollisionWithAtRestObject, true);
                     }
                     //
@@ -1057,23 +911,19 @@ public class OC_CountingPractice extends OC_Generic_Event
                 }
             }
             //
-            if (!(boolean) object.propertyValue(kPhysicsCollisionWithAtRestObject))
-            {
+            if (!(boolean) object.propertyValue(kPhysicsCollisionWithAtRestObject)) {
                 // reduce the collision in the X axis is taken into account during the fall
                 collision.x *= 0.25;
                 //
                 // no collisions with objects at rest at the moment, remove the y AXIS value to not delay the object fall
                 collision.y = 0.0f;
-            }
-            else if (abs(collision.x) > 0 || abs(collision.y) > 0)
-            {
+            } else if (abs(collision.x) > 0 || abs(collision.y) > 0) {
                 // if there is a collision, then we need to add a force that counter acts the object current speed
                 collision = AddPoints(collision, ScalarTimesPoint(0.1f, new PointF((float) (-speed.x / elapsedTime), (float) (-speed.y / elapsedTime))));
             }
             //
             // store new forces
-            if (Float.isNaN(collision.x) || Float.isNaN(collision.y))
-            {
+            if (Float.isNaN(collision.x) || Float.isNaN(collision.y)) {
                 collision = new PointF(0, 0);
             }
             // if the object is about to be propelled upward, then we attenuate the bounciness (so they don't look like balloons)
@@ -1084,11 +934,9 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_step3 (List<OBControl> controls, double timeReference, double elapsedTime)
-    {
+    public void physicsEngine_step3(List<OBControl> controls, double timeReference, double elapsedTime) {
         // STEP 3: check the reaction with the boundaries of the container, storing the reaction vectors
-        for (OBControl object : controls)
-        {
+        for (OBControl object : controls) {
             if ((boolean) object.propertyValue(kPhysicsFixed)) continue;
             //
             // check if the object is still alive
@@ -1127,11 +975,9 @@ public class OC_CountingPractice extends OC_Generic_Event
             // if the new position goes beyond the boundaries of the container, then the reaction force needs to be applied
             //
             // check for top (when the jar is full to the top)
-            if (newPosition.y < absoluteTop && bounced && contact)
-            {
+            if (newPosition.y < absoluteTop && bounced && contact) {
                 // if there are collisions with other objects, that means it's not in free fall anymore
-                if (collision.x > 0 || collision.y > 0)
-                {
+                if (collision.x > 0 || collision.y > 0) {
                     // disable all collisions and reactions, let the object fall to the ground
                     collision = new PointF(0, 0);
                     reaction = new PointF(0, 0);
@@ -1145,14 +991,12 @@ public class OC_CountingPractice extends OC_Generic_Event
             }
             //
             // check for ground
-            if (newPosition.y > absoluteBottom)
-            {
+            if (newPosition.y > absoluteBottom) {
                 // object has passed the ground, reaction with ground counteracts gravity and the current speed of the object in the y axis
                 reaction = AddPoints(reaction, new PointF(gravity.x, (float) (-(gravity.y + bouncinessReactionFactor * (speed.y / elapsedTime)))));
                 //
                 // if the collisions force the object downward, then this needs to be counteracted
-                if (collision.y > 0)
-                {
+                if (collision.y > 0) {
                     reaction = AddPoints(reaction, new PointF(0f, -collision.y));
                 }
                 //
@@ -1161,40 +1005,34 @@ public class OC_CountingPractice extends OC_Generic_Event
             }
             //
             // check for left boundary
-            if (newPosition.x < absoluteLeft)
-            {
+            if (newPosition.x < absoluteLeft) {
                 // object has passed the left wall, reaction with left wall counteracts the speed
                 reaction = AddPoints(reaction, new PointF((float) (-speed.x / elapsedTime), 0f));
                 //
                 // if the collisions force the object left, then this needs to be counteracted
-                if (collision.x < 0)
-                {
+                if (collision.x < 0) {
                     reaction = AddPoints(reaction, new PointF(-collision.x, 0f));
                 }
             }
             //
             // check for right boundary
-            if (newPosition.x > absoluteRight)
-            {
+            if (newPosition.x > absoluteRight) {
                 // object has passed the right wall, reaction with right wall counteracts the speed
                 reaction = AddPoints(reaction, new PointF((float) (-speed.x / elapsedTime), 0f));
                 //
                 // if the collisions force the object right, then this needs to be counteracted
-                if (collision.x > 0)
-                {
+                if (collision.x > 0) {
                     reaction = AddPoints(reaction, new PointF(-collision.x, 0f));
                 }
             }
             //
             // failsafe in case there is a divide by zero that invalidates the reaction
-            if (Float.isNaN(reaction.x) || Float.isNaN(reaction.y))
-            {
+            if (Float.isNaN(reaction.x) || Float.isNaN(reaction.y)) {
                 reaction = ScalarTimesPoint(-1, gravity);
             }
             //
             // failsafe in case there is a divide by zero that invalidates the collision
-            if (Float.isNaN(collision.x) || Float.isNaN(collision.y))
-            {
+            if (Float.isNaN(collision.x) || Float.isNaN(collision.y)) {
                 collision = new PointF(0, 0);
             }
             //
@@ -1206,18 +1044,15 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_step4 (List<OBControl> controls, double timeReference, double elapsedTime)
-    {
+    public void physicsEngine_step4(List<OBControl> controls, double timeReference, double elapsedTime) {
         // STEP 4: re calculate speed and position for the objects based of the new information
         lockScreen();
-        for (OBControl object : controls)
-        {
+        for (OBControl object : controls) {
             if ((boolean) object.propertyValue(kPhysicsFixed)) continue;
             //
             // check if the object is still alive
             double timeToDie = (double) object.propertyValue(kPhysicsTimeToDie);
-            if (timeToDie > 0 && timeToDie < timeReference)
-            {
+            if (timeToDie > 0 && timeToDie < timeReference) {
                 // Failsafe for objects that were added before the contact thread was initialised (initial objects in the parameters)
                 physicsEngine_putObjectToRest(object);
                 continue;
@@ -1240,8 +1075,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             // calculate applied forces
             PointF appliedForces = new PointF(0, 0);
             //
-            if (wakeUpTime <= timeReference)
-            {
+            if (wakeUpTime <= timeReference) {
                 // the forces are only applied when the wake up time of the object is less than the current time reference
                 //
                 appliedForces = gravity;
@@ -1249,12 +1083,10 @@ public class OC_CountingPractice extends OC_Generic_Event
                 appliedForces = AddPoints(appliedForces, reaction);
                 //
                 // apply a dampening effect to the speed if there is no applied force
-                if (appliedForces.x == 0)
-                {
+                if (appliedForces.x == 0) {
                     speed.x *= speedDecayX;
                 }
-                if (appliedForces.y == 0)
-                {
+                if (appliedForces.y == 0) {
                     speed.y *= speedDecayY;
                 }
             }
@@ -1269,27 +1101,19 @@ public class OC_CountingPractice extends OC_Generic_Event
             object.setProperty(kPhysicsSpeed, OC_Generic.copyPoint(speed));
             //
             // contact and bounce calculations are only taken into account when the object is active
-            if (wakeUpTime <= timeReference)
-            {
+            if (wakeUpTime <= timeReference) {
                 // check if the object started descending (it might start with initial speed counter-acting gravity
-                if (!descentStarted)
-                {
+                if (!descentStarted) {
                     boolean hasDescentStartedNow = position.y > object.position().y;
                     object.setProperty(kPhysicsDescentStarted, hasDescentStartedNow);
-                }
-                else
-                {
+                } else {
                     // check if the object has bounced, only after descent has started
-                    if (!bounced)
-                    {
+                    if (!bounced) {
                         boolean hasItBouncedNow = position.y < object.position().y;
                         object.setProperty(kPhysicsBounced, hasItBouncedNow);
-                    }
-                    else
-                    {
+                    } else {
                         // if the applied forces counteract gravity that means the pea has reaches the end of the path
-                        if (!contact && appliedForces.y <= 0 && collisionWithAtRestObject)
-                        {
+                        if (!contact && appliedForces.y <= 0 && collisionWithAtRestObject) {
                             // contact! --> grab all the siblings in the clump and mark them as contact too
                             physicsEngine_putClumpToRest(object, timeReference);
                         }
@@ -1301,8 +1125,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             double deltaX = position.x - object.position().x;
             double angle = (deltaX * 2f * PI) / (2f * PI * object.width() / 2f);         // i know the 2 * PI cancel each other, but it's for the sake of the proper equation;
             //
-            if (object instanceof OBGroup)
-            {
+            if (object instanceof OBGroup) {
                 OBGroup objectGroup = (OBGroup) object;
                 OBControl body = objectGroup.objectDict.get("body");
                 body.rotation += angle;
@@ -1320,8 +1143,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             // update the position of the object
             object.setPosition(position);
             //
-            if (showAppliedForces)
-            {
+            if (showAppliedForces) {
                 physicsEngine_showAppliedForces(object);
             }
         }
@@ -1329,29 +1151,23 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_putObjectToRest(OBControl object)
-    {
-        synchronized (atRestObjects)
-        {
-            if (!atRestObjects.contains(object))
-            {
+    public void physicsEngine_putObjectToRest(OBControl object) {
+        synchronized (atRestObjects) {
+            if (!atRestObjects.contains(object)) {
                 atRestObjects.add(object);
             }
         }
     }
 
 
-    public void physicsEngine_putClumpToRest (OBControl object, double timeReference)
-    {
+    public void physicsEngine_putClumpToRest(OBControl object, double timeReference) {
         List<OBControl> siblings = (List<OBControl>) object.propertyValue("siblings");
         //
         double timeToDie = (doingDemoOverride) ? timeToDieAfterContactFast : timeToDieAfterContact;
         //
-        if (siblings != null)
-        {
+        if (siblings != null) {
             object.setProperty(kPhysicsContact, true);
-            for (OBControl sibling : siblings)
-            {
+            for (OBControl sibling : siblings) {
                 double currentTimeToDie = (double) sibling.propertyValue(kPhysicsTimeToDie);
                 //
                 if (currentTimeToDie > 0) continue;
@@ -1361,9 +1177,7 @@ public class OC_CountingPractice extends OC_Generic_Event
                 //
                 physicsEngine_putObjectToRest(sibling);
             }
-        }
-        else
-        {
+        } else {
             object.setProperty(kPhysicsContact, true);
             object.setProperty(kPhysicsTimeToDie, timeReference + timeToDie);
             physicsEngine_putObjectToRest(object);
@@ -1371,8 +1185,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void physicsEngine_showAppliedForces (OBControl object)
-    {
+    public void physicsEngine_showAppliedForces(OBControl object) {
         PointF gravity = (PointF) object.propertyValue(kPhysicsGravity);
         PointF collision = (PointF) object.propertyValue(kPhysicsCollision);
         PointF reaction = (PointF) object.propertyValue(kPhysicsReaction);
@@ -1387,17 +1200,14 @@ public class OC_CountingPractice extends OC_Generic_Event
         newPathForGravity.lineTo(destination.x, destination.y);
         //
         OBPath gravityForce = (OBPath) object.propertyValue("gravityForce");
-        if (gravityForce == null)
-        {
+        if (gravityForce == null) {
             gravityForce = new OBPath(newPathForGravity, object.width(), object.height(), position.x, position.y);
             gravityForce.setStrokeColor(Color.rgb(255, 0, 0));
             gravityForce.setLineWidth(2.0f);
             gravityForce.setZPosition(object.zPosition() + 0.1f);
             attachControl(gravityForce);
             object.setProperty("gravityForce", gravityForce);
-        }
-        else
-        {
+        } else {
             gravityForce.setPath(newPathForGravity);
             gravityForce.setPosition(position);
         }
@@ -1408,17 +1218,14 @@ public class OC_CountingPractice extends OC_Generic_Event
         newPathForCollision.lineTo(destination.x, destination.y);
         //
         OBPath collisionForce = (OBPath) object.propertyValue("collisionForce");
-        if (collisionForce == null)
-        {
+        if (collisionForce == null) {
             collisionForce = new OBPath(newPathForCollision, object.width(), object.height(), position.x, position.y);
             collisionForce.setStrokeColor(Color.rgb(0, 255, 0));
             collisionForce.setLineWidth(2.0f);
             collisionForce.setZPosition(object.zPosition() + 0.1f);
             attachControl(collisionForce);
             object.setProperty("collisionForce", collisionForce);
-        }
-        else
-        {
+        } else {
             collisionForce.setPath(newPathForCollision);
             collisionForce.setPosition(position);
         }
@@ -1428,34 +1235,27 @@ public class OC_CountingPractice extends OC_Generic_Event
         destination = AddPoints(centreOfMass, reaction);
         newPathForReaction.lineTo(destination.x, destination.y);
         OBPath reactionForce = (OBPath) object.propertyValue("reactionForce");
-        if (reactionForce == null)
-        {
+        if (reactionForce == null) {
             reactionForce = new OBPath(newPathForReaction, object.width(), object.height(), position.x, position.y);
             reactionForce.setStrokeColor(Color.rgb(0, 0, 255));
             reactionForce.setLineWidth(2.0f);
             reactionForce.setZPosition(object.zPosition() + 0.1f);
             attachControl(reactionForce);
             object.setProperty("reactionForce", reactionForce);
-        }
-        else
-        {
+        } else {
             reactionForce.setPath(newPathForReaction);
             reactionForce.setPosition(position);
         }
     }
 
 
-    public void physicsEngine_waitUntilAllAtRest ()
-    {
-        while (true)
-        {
+    public void physicsEngine_waitUntilAllAtRest() {
+        while (true) {
             boolean isDone;
-            synchronized (physicsControls)
-            {
+            synchronized (physicsControls) {
                 isDone = physicsAllDone;
             }
-            if (isDone)
-            {
+            if (isDone) {
                 MainActivity.log("physicsEngine_waitUntilAllAtRest:DONE");
                 return;
             }
@@ -1464,29 +1264,24 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void startPhysicsWithControl (OBControl control)
-    {
+    public void startPhysicsWithControl(OBControl control) {
         startPhysicsWithControl(control, true);
     }
 
 
-    public void startPhysicsWithControl (final OBControl control, boolean startContactThread)
-    {
+    public void startPhysicsWithControl(final OBControl control, boolean startContactThread) {
         if (physicsControls == null) physicsControls = new ArrayList<>();
         //
         List<OBControl> objectsToBeAddedToPhysicsControls = new ArrayList<>();
         //
-        if (control instanceof OBGroup)
-        {
+        if (control instanceof OBGroup) {
             OBGroup clump = (OBGroup) control;
             List<OBControl> objectsInClump = clump.filterMembers("pea");
             //
-            if (objectsInClump.size() > 0)
-            {
+            if (objectsInClump.size() > 0) {
                 lockScreen();
                 List<OBControl> members = new ArrayList(clump.members);
-                for (OBControl object : members)
-                {
+                for (OBControl object : members) {
                     clump.removeMember(object);
                     attachControl(object);
                     object.setProperty("siblings", members);
@@ -1496,54 +1291,42 @@ public class OC_CountingPractice extends OC_Generic_Event
                 }
                 detachControl(clump);
                 unlockScreen();
-            }
-            else
-            {
+            } else {
                 objectsToBeAddedToPhysicsControls.add(control);
             }
-        }
-        else
-        {
+        } else {
             objectsToBeAddedToPhysicsControls.add(control);
         }
         //
-        if (atRestObjects != null)
-        {
-            synchronized (atRestObjects)
-            {
+        if (atRestObjects != null) {
+            synchronized (atRestObjects) {
                 atRestObjects.removeAll(objectsToBeAddedToPhysicsControls);
             }
         }
         //
-        if (physicsControls != null)
-        {
-            synchronized (physicsControls)
-            {
+        if (physicsControls != null) {
+            synchronized (physicsControls) {
                 physicsControls.removeAll(objectsToBeAddedToPhysicsControls);
             }
         }
         //
         if (atRestObjects == null) atRestObjects = new ArrayList<>();
         //
-        for (OBControl objectToBeAdded : objectsToBeAddedToPhysicsControls)
-        {
+        for (OBControl objectToBeAdded : objectsToBeAddedToPhysicsControls) {
             PointF initialSpeed = new PointF(0, 0);
             double timeReference = getCurrentTimeDouble();
             boolean descentStarted = false;
             double timeToDie = 0.0;
             boolean fixed = false;
             //
-            if (startContactThread)
-            {
+            if (startContactThread) {
                 double initialSpeedFactor = clumpOfObjectsForUnit * 0.25;
                 PointF vectorToAppliedForce = OC_Generic.copyPoint(OB_Maths.DiffPoints(jarAppliedForce.position(), objectToBeAdded.position()));
                 initialSpeed = ScalarTimesPoint((float) initialSpeedFactor, NormalisedVector(vectorToAppliedForce));
                 initialSpeed.x *= 0.5;
                 double distanceToAppliedForce = PointDistance(jarAppliedForce.position(), objectToBeAdded.position());
                 timeReference += 0.1 * distanceToAppliedForce / (jar.width() * 0.5);
-            }
-            else
-            {
+            } else {
                 descentStarted = true;
                 timeToDie = 1.0;
                 fixed = true;
@@ -1576,17 +1359,14 @@ public class OC_CountingPractice extends OC_Generic_Event
             objectToBeAdded.setZPosition(jar.zPosition() - 0.1f - randomInt(1, 100) * 0.00001f);
         }
         //
-        synchronized (physicsControls)
-        {
+        synchronized (physicsControls) {
             physicsControls.addAll(objectsToBeAddedToPhysicsControls);
             physicsAllDone = false;
         }
         //
-        if (startContactThread)
-        {
+        if (startContactThread) {
             startContactThread();
-            if (mode.equals(kModeChildCountChooseAnswer) && !doingDemoOverride)
-            {
+            if (mode.equals(kModeChildCountChooseAnswer) && !doingDemoOverride) {
                 lockScreen();
                 jarLabel.hide();
                 jarLabelContainer.hide();
@@ -1596,8 +1376,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             preparePlayNumberIncrement();
             //
             // if an number audio file is already prepared at mode 2, it skips (only the first audio number is to be played for mode 2)
-            if (mode.equals(kModeAutomaticCount) || (mode.equals(kModeChildCountChooseAnswer) && preparedAudio == null))
-            {
+            if (mode.equals(kModeAutomaticCount) || (mode.equals(kModeChildCountChooseAnswer) && preparedAudio == null)) {
                 prepareNumberAudio(physicsControls.size());
             }
         }
@@ -1609,12 +1388,9 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         if (atRestObjects == null) atRestObjects = new ArrayList<>();
         //
-        OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-        {
-            public void run () throws Exception
-            {
-                try
-                {
+        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+            public void run() throws Exception {
+                try {
                     MainActivity.log("physicsThread is now RUNNING");
                     //
                     physicsThreadDead = false;
@@ -1624,11 +1400,9 @@ public class OC_CountingPractice extends OC_Generic_Event
                     //
                     waitForSecs(refreshInterval);
                     //
-                    while (!_aborting && !physicsThread_aborting)
-                    {
+                    while (!_aborting && !physicsThread_aborting) {
                         List controls;
-                        synchronized (physicsControls)
-                        {
+                        synchronized (physicsControls) {
                             controls = new ArrayList(physicsControls);
                         }
                         //
@@ -1644,19 +1418,14 @@ public class OC_CountingPractice extends OC_Generic_Event
                         //
                         waitForSecs(refreshInterval);
                     }
-                }
-                catch (OBUserPressedBackException backException)
-                {
+                } catch (OBUserPressedBackException backException) {
                     // do nothing
-                }
-                catch (Exception e)
-                {
+                } catch (Exception e) {
                     MainActivity.log("startPhysicsWithControl: Exception caught %s", e.getMessage());
                     e.printStackTrace();
                 }
                 //
-                if (!physicsThread_aborting)
-                {
+                if (!physicsThread_aborting) {
                     MainActivity.log("physicsThread crashed!");
                 }
                 //
@@ -1669,8 +1438,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void mode2_phase2 () throws Exception
-    {
+    public void mode2_phase2() throws Exception {
         setStatus(STATUS_BUSY);
         //
         isMode2Phase2 = true;
@@ -1687,8 +1455,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         List<OBAnim> animations = new ArrayList<>();
         //
-        for (OBLabel label : answerLabels)
-        {
+        for (OBLabel label : answerLabels) {
             newX += label.width() / 2;
             label.setPosition(new PointF((float) newX, dragBar.position().y));
             label.show();
@@ -1712,8 +1479,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         double pointerY = dragBar.position().y + (answerLabels.get(0)).height() * 0.5f;
         playSfxAudio("slide", false);
         movePointerToPoint(new PointF(0.1f * bounds().width(), (float) pointerY), 0.3f, false);
-        for (OBAnim animation : animations)
-        {
+        for (OBAnim animation : animations) {
             OBAnimationGroup.runAnims(Arrays.asList(animation), 0.3, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
             waitForSecs(randomNumberBetween(5, 10) * 0.01f);
         }
@@ -1725,7 +1491,8 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         thePointer.hide();
         List replayAudio = getAudioForScene(currentEvent(), "REPEAT2");
-        if (replayAudio == null || replayAudio.size() == 0) replayAudio = getAudioForScene(currentEvent(), "REPEAT");
+        if (replayAudio == null || replayAudio.size() == 0)
+            replayAudio = getAudioForScene(currentEvent(), "REPEAT");
         setReplayAudio(replayAudio);
         updateLastActionTakenTimeStamp();
         //
@@ -1733,48 +1500,35 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public Object findPea (PointF pt)
-    {
+    public Object findPea(PointF pt) {
         return finger(0, 2, (List<OBControl>) (Object) clumps, pt, true);
     }
 
-    public Object findJar (PointF pt)
-    {
+    public Object findJar(PointF pt) {
         return finger(0, 2, (List<OBControl>) (Object) Arrays.asList(jar), pt, true);
     }
 
-    public Object findLabel (PointF pt)
-    {
+    public Object findLabel(PointF pt) {
         if (answerLabels == null) return null;
         return finger(0, 2, (List<OBControl>) (Object) answerLabels, pt, true);
     }
 
 
-    public void touchDownAtPoint (final PointF pt, View v)
-    {
-        if (status() == STATUS_AWAITING_CLICK)
-        {
+    public void touchDownAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_AWAITING_CLICK) {
             updateLastActionTakenTimeStamp();
             final Object pea = findPea(pt);
-            if (pea != null)
-            {
-                OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                {
-                    public void run () throws Exception
-                    {
+            if (pea != null) {
+                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                    public void run() throws Exception {
                         checkDragTarget((OBControl) pea, pt);
                     }
                 });
-            }
-            else
-            {
+            } else {
                 final Object label = findLabel(pt);
-                if (label != null)
-                {
-                    OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-                    {
-                        public void run () throws Exception
-                        {
+                if (label != null) {
+                    OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                        public void run() throws Exception {
                             checkLabel((OBLabel) label);
                         }
                     });
@@ -1784,8 +1538,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void checkDragTarget (OBControl targ, PointF pt)
-    {
+    public void checkDragTarget(OBControl targ, PointF pt) {
         setStatus(STATUS_DRAGGING);
         target = targ;
         OC_Generic.sendObjectToTop(targ, this);
@@ -1794,12 +1547,10 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void checkLabel (OBLabel label) throws Exception
-    {
+    public void checkLabel(OBLabel label) throws Exception {
         setStatus(STATUS_CHECKING);
         label.disable();
-        if (Integer.parseInt(label.text()) == physicsControls.size())
-        {
+        if (Integer.parseInt(label.text()) == physicsControls.size()) {
             playSfxAudio("ping", false);
             //
             lockScreen();
@@ -1820,24 +1571,20 @@ public class OC_CountingPractice extends OC_Generic_Event
             //
             lockScreen();
             jarLabel.setColour(colourTextCorrect);
-            for (OBLabel otherLabel : answerLabels)
-            {
+            for (OBLabel otherLabel : answerLabels) {
                 otherLabel.hide();
             }
             unlockScreen();
             //
             waitForSecs(0.3f);
             //
-            if (!events.contains("end"))
-            {
+            if (!events.contains("end")) {
                 events.add("c");
                 events.add("end");
             }
             //
             nextScene();
-        }
-        else
-        {
+        } else {
             gotItWrongWithSfx();
             //
             lockScreen();
@@ -1849,8 +1596,7 @@ public class OC_CountingPractice extends OC_Generic_Event
             //
             mode2_wrongAnswer();
             //
-            if (!events.contains("end"))
-            {
+            if (!events.contains("end")) {
                 events.add("d");
                 events.add("end");
             }
@@ -1860,55 +1606,43 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void checkClumpDragAtPoint (PointF pt) throws Exception
-    {
+    public void checkClumpDragAtPoint(PointF pt) throws Exception {
         setStatus(STATUS_CHECKING);
         OBGroup clump = (OBGroup) target;
         RectF dropZone = jarHotArea.frame;
-        if (dropZone.contains(clump.position().x, clump.position().y))
-        {
+        if (dropZone.contains(clump.position().x, clump.position().y)) {
             clump.disable();
             startPhysicsWithControl(clump);
-            if (waitForClumpToComeToRest)
-            {
+            if (waitForClumpToComeToRest) {
                 physicsEngine_waitUntilAllAtRest();
             }
             //
-            if (mode.equals(kModeAutomaticCount) && atRestObjects.size() >= totalObjectsForUnit)
-            {
+            if (mode.equals(kModeAutomaticCount) && atRestObjects.size() >= totalObjectsForUnit) {
                 return;
             }
             //
             boolean allGone = true;
-            for (OBControl control : clumps)
-            {
-                if (control.isEnabled())
-                {
+            for (OBControl control : clumps) {
+                if (control.isEnabled()) {
                     allGone = false;
                     break;
                 }
             }
-            if (allGone)
-            {
-                if (mode.equals(kModeAutomaticCount))
-                {
+            if (allGone) {
+                if (mode.equals(kModeAutomaticCount)) {
                     waitForSecs(0.3f);
                     waitAudio();
                     waitForSecs(0.3f);
                     //
                     populatePeasWithAnimation();
-                }
-                else if (mode.equals(kModeChildCountChooseAnswer))
-                {
+                } else if (mode.equals(kModeChildCountChooseAnswer)) {
                     physicsEngine_waitUntilAllAtRest();
                     waitForSecs(1.2);
                     //
                     mode2_phase2();
                 }
             }
-        }
-        else
-        {
+        } else {
             PointF destination = OC_Generic.copyPoint((PointF) clump.propertyValue("original_position"));
             OBAnim moveAnim = OBAnim.moveAnim(destination, clump);
             OBAnimationGroup.runAnims(Arrays.asList(moveAnim), 0.3, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
@@ -1917,15 +1651,11 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void touchUpAtPoint (final PointF pt, View v)
-    {
-        if (status() == STATUS_DRAGGING)
-        {
+    public void touchUpAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_DRAGGING) {
             updateLastActionTakenTimeStamp();
-            OBUtils.runOnOtherThread(new OBUtils.RunLambda()
-            {
-                public void run () throws Exception
-                {
+            OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                public void run() throws Exception {
                     checkClumpDragAtPoint(pt);
                 }
             });
@@ -1933,42 +1663,32 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void demoa () throws Exception
-    {
+    public void demoa() throws Exception {
         setStatus(STATUS_BUSY);
         startContactThread();
-        if (mode.equals(kModeAutomaticCount) || mode.equals(kModeChildCountChooseAnswer))
-        {
+        if (mode.equals(kModeAutomaticCount) || mode.equals(kModeChildCountChooseAnswer)) {
             intro_mode1_mode2();
         }
         nextScene();
     }
 
 
-    public void demob () throws Exception
-    {
+    public void demob() throws Exception {
         setStatus(STATUS_BUSY);
         //
-        try
-        {
-            if (mode.equals(kModeAutomaticCount))
-            {
+        try {
+            if (mode.equals(kModeAutomaticCount)) {
                 demo_mode1();
-            }
-            else if (mode.equals(kModeChildCountChooseAnswer))
-            {
+            } else if (mode.equals(kModeChildCountChooseAnswer)) {
                 demo_mode2();
             }
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
 
-    public void intro_mode1_mode2 () throws Exception
-    {
+    public void intro_mode1_mode2() throws Exception {
         loadPointer(POINTER_MIDDLE);
         playAudioScene("DEMO", 0, false);                           // Let’s practice counting!                     ||   Now drag these peas to the jar, and keep counting.;
         movePointerToRestingPosition(0.6, true);
@@ -1998,23 +1718,20 @@ public class OC_CountingPractice extends OC_Generic_Event
         unlockScreen();
         waitForSecs(0.3f);
         //
-        if (clumpOfObjectsForUnit > 1)
-        {
+        if (clumpOfObjectsForUnit > 1) {
             int audioIndex = (clumpOfObjectsForUnit == 2) ? 0 : (clumpOfObjectsForUnit == 5) ? 1 : 2;
             playAudioScene("DEMO2", audioIndex, false);             // These peas are in twos.      || These peas are in fives.     || These peas are in tens.;
             movePointerToPoint(new PointF(0.7f * bounds().width(), 0.8f * bounds().height()), 0, 0.6f, true);
             waitAudio();
             waitForSecs(0.3f);
         }
-        if (!hasDemo)
-        {
+        if (!hasDemo) {
             hidePointer();
         }
     }
 
 
-    public void demo_mode1 () throws Exception
-    {
+    public void demo_mode1() throws Exception {
         setStatus(STATUS_BUSY);
         playAudioScene("DEMO", 0, false);                           // Now watch me!
         waitAudio();
@@ -2022,10 +1739,8 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         List<OBGroup> randomArray = OBUtils.randomlySortedArray(clumps);
         OBGroup clump1 = null;
-        for (OBControl control : randomArray)
-        {
-            if (control.isEnabled())
-            {
+        for (OBControl control : randomArray) {
+            if (control.isEnabled()) {
                 clump1 = (OBGroup) control;
                 break;
             }
@@ -2058,10 +1773,8 @@ public class OC_CountingPractice extends OC_Generic_Event
         waitForSecs(0.3f);
         //
         OBGroup clump2 = null;
-        for (OBControl control : randomArray)
-        {
-            if (control.isEnabled())
-            {
+        for (OBControl control : randomArray) {
+            if (control.isEnabled()) {
                 clump2 = (OBGroup) control;
                 break;
             }
@@ -2108,8 +1821,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void demo_mode2 () throws Exception
-    {
+    public void demo_mode2() throws Exception {
         setStatus(STATUS_BUSY);
         playAudioScene("DEMO", 0, false);                 // You must drag all the peas to the jar!;
         movePointerToPoint(new PointF(0.9f * bounds().width(), 0.7f * bounds().height()), 0, 0.6f, true);
@@ -2133,19 +1845,16 @@ public class OC_CountingPractice extends OC_Generic_Event
         setStatus(STATUS_AWAITING_CLICK);
         updateLastActionTakenTimeStamp();
         //
-        doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp()
-        {
+        doReminderWithKey(currentEvent(), kReminderDelaySeconds, new RunLambdaWithTimestamp() {
             @Override
-            public void run (double timestamp) throws Exception
-            {
+            public void run(double timestamp) throws Exception {
                 doReminderWithTimeStamp(timestamp);
             }
         });
     }
 
 
-    public void demoend () throws Exception
-    {
+    public void demoend() throws Exception {
         int audioIndex = 0;                                 // Good! We practised counting!;
         if (clumpOfObjectsForUnit >= 2) audioIndex++;       // Good! We practised counting : twos!;
         if (clumpOfObjectsForUnit >= 5) audioIndex++;       // Good! We practised counting : fives!;
@@ -2157,29 +1866,25 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void animation_glowLabel () throws Exception
-    {
+    public void animation_glowLabel() throws Exception {
         OBAnim glowAnimOn = OBAnim.colourAnim("colour", colourTextHilite, jarLabel);
         OBAnim glowAnimOff = OBAnim.colourAnim("colour", colourTextNormal, jarLabel);
         playSfxAudio("peas_final", false);
-        for (int i = 0; i < 3; i++)
-        {
+        for (int i = 0; i < 3; i++) {
             OBAnimationGroup.runAnims(Arrays.asList(glowAnimOn), 0.2, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
             OBAnimationGroup.runAnims(Arrays.asList(glowAnimOff), 0.2, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         }
     }
 
 
-    public void mode2_wrongAnswer () throws Exception
-    {
+    public void mode2_wrongAnswer() throws Exception {
         loadPointer(POINTER_MIDDLE);
         playAudioScene("INCORRECT", 0, false);                          // Let’s find the correct answer.;
         waitAudio();
         waitForSecs(0.3f);
         //
         playSfxAudio("peas_out", false);
-        for (OBGroup group : clumps)
-        {
+        for (OBGroup group : clumps) {
             if ((boolean) group.propertyValue(kPhysicsFixed)) continue;
             returnObjectsToGroup(group, false);
         }
@@ -2224,8 +1929,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         int startingCounter = physicsControls.size();
         int groupCounter = 1;
         //
-        for (OBGroup group : clumps)
-        {
+        for (OBGroup group : clumps) {
             if ((boolean) group.propertyValue(kPhysicsFixed)) continue;
             //
             OBAnim moveAnim = OBAnim.moveAnim(destination, group);
@@ -2256,18 +1960,15 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         animation_glowLabel();
         OBLabel correctLabel = null;
-        for (OBLabel label : answerLabels)
-        {
-            if (label.text().equals(jarLabel.text()))
-            {
+        for (OBLabel label : answerLabels) {
+            if (label.text().equals(jarLabel.text())) {
                 correctLabel = label;
                 break;
             }
         }
         playAudioScene("INCORRECT", 4, false);              // This is the correct answer.;
         OC_Generic.pointer_moveToObject(correctLabel, 0, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM), false, this);
-        for (int i = 0; i < 3; i++)
-        {
+        for (int i = 0; i < 3; i++) {
             lockScreen();
             correctLabel.setColour(colourTextCorrect);
             unlockScreen();
@@ -2300,8 +2001,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         //
         lockScreen();
         jarLabel.setColour(colourTextNormal);
-        for (OBLabel otherLabel : answerLabels)
-        {
+        for (OBLabel otherLabel : answerLabels) {
             otherLabel.hide();
         }
         unlockScreen();
@@ -2309,8 +2009,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void demo_previousAnswerCorrect () throws Exception
-    {
+    public void demo_previousAnswerCorrect() throws Exception {
         setStatus(STATUS_BUSY);
         loadPointer(POINTER_MIDDLE);
         //
@@ -2324,8 +2023,7 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void demo_previousAnswerIncorrect () throws Exception
-    {
+    public void demo_previousAnswerIncorrect() throws Exception {
         setStatus(STATUS_BUSY);
         loadPointer(POINTER_MIDDLE);
         //
@@ -2357,20 +2055,17 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void hidePointer ()
-    {
+    public void hidePointer() {
         movePointerToPoint(new PointF(1.1f * bounds().width(), 1.1f * bounds().height()), 0, 0.6f, false);
     }
 
 
-    public void movePointerToRestingPosition (double time, boolean wait)
-    {
+    public void movePointerToRestingPosition(double time, boolean wait) {
         movePointerToPoint(new PointF(0.85f * bounds().width(), 0.8f * bounds().height()), (float) time, wait);
     }
 
 
-    public PointF getRandomDropPointInJarForControl (OBControl control)
-    {
+    public PointF getRandomDropPointInJarForControl(OBControl control) {
         //thePointer.hide();
         //
         PointF dropPosition = new PointF(0, 0);
@@ -2398,8 +2093,7 @@ public class OC_CountingPractice extends OC_Generic_Event
         double delta = labelContainerFrame.left - dropFrame.left;
         dropFrame.left = labelContainerFrame.left;
         dropFrame.right -= delta;
-        while (!_aborting)
-        {
+        while (!_aborting) {
             dropPosition.set(dropFrame.left + randomInt(1, 100) * 0.01f * (dropFrame.width()), dropFrame.top + 0.5f * control.height() + randomInt(1, 100) * 0.01f * (dropFrame.height() - 0.5f * control.height()));
             RectF futureFrame = new RectF(dropPosition.x, dropPosition.y, dropPosition.x + control.width(), dropPosition.y + control.height());
             //
@@ -2410,23 +2104,16 @@ public class OC_CountingPractice extends OC_Generic_Event
             //tempFrame.show();
             //attachControl(tempFrame);
             //
-            if (labelContainerFrame.contains(futureFrame))
-            {
+            if (labelContainerFrame.contains(futureFrame)) {
                 //MainActivity.log("Not good --> inside label container");
                 continue;
-            }
-            else if (RectF.intersects(labelContainerFrame, futureFrame))
-            {
+            } else if (RectF.intersects(labelContainerFrame, futureFrame)) {
                 //MainActivity.log("Not good --> intersects label container");
                 continue;
-            }
-            else if (!dropFrame.contains(futureFrame))
-            {
+            } else if (!dropFrame.contains(futureFrame)) {
                 //MainActivity.log("Not good --> not contained by drop frame");
                 continue;
-            }
-            else
-            {
+            } else {
                 //MainActivity.log("It's good");
                 break;
             }
@@ -2438,26 +2125,24 @@ public class OC_CountingPractice extends OC_Generic_Event
     }
 
 
-    public void playNumberIncrement ()
-    {
+    public void playNumberIncrement() {
         OBAudioManager.audioManager.playOnChannel(AM_SFX_CHANNEL);
     }
 
 
-    public void preparePlayNumberIncrement ()
-    {
+    public void preparePlayNumberIncrement() {
         String audioFile = getAudioForScene("sfx", "number_increment").get(0);
         OBAudioManager.audioManager.prepareForChannel(audioFile, AM_SFX_CHANNEL);
     }
 
-    public void prepareNumberAudio (int number)
-    {
+    public void prepareNumberAudio(int number) {
         preparedAudio = String.format("n_%s", number);
-        OBAudioManager.audioManager.prepareForChannel(preparedAudio, AM_MAIN_CHANNEL);
+        //we pass audio number directly to playAudio method in OBSectionController.java to get presentPrefix
+        playAudio(preparedAudio);
+        //  OBAudioManager.audioManager.prepareForChannel(preparedAudio, AM_MAIN_CHANNEL);
     }
 
-    public void playNumberAudio ()
-    {
+    public void playNumberAudio() {
         OBAudioManager.audioManager.playOnChannel(AM_MAIN_CHANNEL);
         preparedAudio = null;
     }

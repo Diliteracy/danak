@@ -23,4 +23,7 @@ public interface IAssetStorage {
      */
     FluentResult<Boolean> save(String fileTag, InputStream stream, Runnable streamDone,
                                Runnable2<Integer> updateDownloadProgress, long fileSize);
+
+    void extractZipFile(String zipFile, Runnable2<Integer> updateDownloadProgress,
+                        Runnable onSuccess, Runnable onError);
 }

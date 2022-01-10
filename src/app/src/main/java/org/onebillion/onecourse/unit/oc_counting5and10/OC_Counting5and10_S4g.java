@@ -244,7 +244,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
         }
         //
         Boolean animationComplete = false;
-        Map<String,List<String>> soundEffects = (Map<String,List<String>>)audioScenes.get("sfx");
+        Map<String,List<String>> soundEffects = (Map<String,List<String>>)getAudioScene("sfx");
         List<Object> list = (List<Object>)(Object)soundEffects.get("bounce");
         String sfx = (String) list.get(0);
         //

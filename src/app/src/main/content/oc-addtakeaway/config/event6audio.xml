@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)    -->
+
 	<event id="6a">
 		<phrasegroup id="DEMO">
 			<phrase>6_look</phrase>
@@ -138,6 +140,160 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_look</phrase>
+			<phrase>sam_6_threecounters</phrase>
+			<phrase>sam_6_iaddtwocounters</phrase>
+			<phrase>sam_6_threeaddtwoequalsfive</phrase>
+			<phrase>sam_6_thismeansadd</phrase>
+			<phrase>sam_6_thismeansequals</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_lookhowwewriteadd</phrase>
+			<phrase>sam_6_add</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_tracetheaddsign</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_tracetheaddsign</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_add</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_nowtouchittorubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_nowtouchittorubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_lookhowwewriteequals</phrase>
+			<phrase>sam_6_equals</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_tracetheequalssign</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_tracetheequalssign</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_equals</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_nowrubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_nowrubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_thistimetherearefourcounters</phrase>
+			<phrase>sam_6_itakeawaythree</phrase>
+			<phrase>sam_6_fourtakeawaythreeequalsone</phrase>
+			<phrase>sam_6_thismeanstakeaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_lookhowwewritetakeaway</phrase>
+			<phrase>sam_6_takeaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_tracethetakeawaysign</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_tracethetakeawaysign</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_takeaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_nowrubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_nowrubitoutandhaveanothergo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_lookthreecounters</phrase>
+			<phrase>sam_6_addthreemorecountersonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_addthreemorecountersonthelines</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_whichsigngoesinthisboxdragitfromthetopofthescreen</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_whichsigngoesinthisboxdragitfromthetopofthescreen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_nowtherearesixcounters</phrase>
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_threeaddthreeequalssix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_sixcounters</phrase>
+			<phrase>sam_6_touchtwocounterstotakethemaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_6_touchtwocounterstotakethemaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sam_6_therearefourcountersleft</phrase>
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sam_6_whichsigngoesinthisboxdragitintoplace</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_sixtakeawaytwoequalsfour</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_goodyoutracedthesignsforaddtakeawayandequalsandyouputthesesignsintherightplaces</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

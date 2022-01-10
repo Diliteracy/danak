@@ -41,11 +41,6 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     private OnBigIconClickEvent onBigIconClickEvent;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -61,7 +56,6 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         super.prepare();
         loadFingers();
 
-        // create a PasswordVerifier
         secretDialog = new SecretDialog(this);
 
         // load localizations
@@ -91,12 +85,14 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(StudyMenu.ClassName, appCode,
-                            false, true, null, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
     }
 
@@ -385,7 +381,10 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 waitForSecs(0.3f);
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
-                    presenter.speak((List<Object>) (Object) getAudioForScene("now_touch_this_big_button", "DEMO"), this);
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "now_touch_this_big_button",
+                                    "DEMO"), this);
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
@@ -406,12 +405,18 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                presenter.speak((List<Object>) (Object) getAudioForScene("lets_see_whats_next", "DEMO"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "lets_see_whats_next",
+                                "DEMO"), this);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
-                    presenter.speak((List<Object>) (Object) getAudioForScene("lets_see_whats_next", "DEMO2"), this);
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "lets_see_whats_next",
+                                    "DEMO2"), this);
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
@@ -426,7 +431,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     }
 
     @Override
-    public void sayIntroDialog(String iconPath) {
+    public void sayIntroduction(String iconPath) {
         try {
             OBUtils.runOnOtherThread(() -> {
                 presenterLock.lock();
@@ -437,7 +442,10 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 walkPresenterIn(loc);
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak((List<Object>) (Object) getAudioForScene("introduction", "DEMO"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "introduction",
+                                "DEMO"), this);
                 waitForSecs(0.5f);
                 presenter.walk((PointF) presenter.control.propertyValue("start_loc"));
                 presenter.faceFront();
@@ -451,7 +459,10 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2);
                 waitForSecs(0.3f);
-                presenter.speak((List<Object>) (Object) getAudioForScene("introduction", "DEMO2"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "introduction",
+                                "DEMO2"), this);
                 waitForSecs(0.3f);
                 waitSFX();
                 long time = setStatus(STATUS_AWAITING_CLICK);
@@ -479,7 +490,9 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 walkPresenterIn(loc);
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak((List<Object>) (Object) getAudioForScene("greeting", "DEMO"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "greeting", "DEMO"), this);
                 waitForSecs(0.3f);
                 OBLabel dayLabel;
                 int dayNum = DayHelper.getCurrentDayOfWeek();
@@ -488,11 +501,18 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 dayLabel.show();
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak((List<Object>) (Object) Arrays.asList(getAudioForScene("greeting", "DEMO2").get(dayNum - 1)), this);
+                presenter.speak(
+                        (List<Object>) (Object) Arrays.asList(getAudioForScene(
+                                "greeting",
+                                "DEMO2").get(dayNum - 1)), this);
                 waitForSecs(0.3f);
 
-                List<String> audios = getAudioForScene("greeting", "DEMO3");
-                presenter.speak((List<Object>) (Object) Arrays.asList(audios.get(OB_Maths.randomInt(0, audios.size() - 1))), this);
+                List<String> audios = getAudioForScene(
+                        "greeting", "DEMO3");
+                presenter.speak(
+                        (List<Object>) (Object) Arrays.asList(
+                                audios.get(OB_Maths.randomInt(0,
+                                        audios.size() - 1))), this);
                 waitForSecs(0.3f);
                 presenter.walk((PointF) presenter.control.propertyValue("start_loc"));
                 presenter.faceFront();
@@ -512,7 +532,10 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
                 long time = setStatus(STATUS_AWAITING_CLICK);
-                presenter.speak((List<Object>) (Object) getAudioForScene("greeting", "DEMO4"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "greeting",
+                                "DEMO4"), this);
                 waitForSecs(0.3f);
                 if (statusChanged(time)) {
                     presenter.moveHandfromIndex(3, 0, 0.2f);
@@ -534,8 +557,10 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         try {
             OBUtils.runOnOtherThread(() -> {
                 presenterLock.lock();
+
                 long time = setStatus(STATUS_AWAITING_CLICK);
-                OBMisc.doSceneAudio(4, "default", time, this);
+                OBMisc.doSceneAudio(4,
+                        "default", time, this);
                 presenterLock.unlock();
             });
         } catch (Exception e) {

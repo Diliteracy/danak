@@ -8,9 +8,11 @@ import android.net.Uri;
 import android.os.Handler;
 import android.text.TextUtils;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentManager;
 
 import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.onebillion.onecourse.core.manager.download.runners.OfflineAssetRunner;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.core.manager.download.connections.AssetConnectionFactory;
 import org.onebillion.onecourse.core.manager.download.connections.IAssetConnection;
@@ -51,15 +53,16 @@ public class AssetManager implements IAssetManager {
     private final boolean needToDownload;
     private final File assetsRoot;
 
-    private final IDownloadUI ui;
+    private IDownloadUI ui;
     private Runnable done;
 
     private final IAssetService service;
     private final IAssetConnection connection;
-    private final IAssetRunner runner;
+    private IAssetRunner runner;
 
     private int totalItems;
     private int doneItems;
+    private boolean alreadyAskedAboutOfflineInstallation = false;
 
     /**
      * @param context
@@ -164,11 +167,12 @@ public class AssetManager implements IAssetManager {
     }
 
     private void updateDialogProgress(int percentage) {
+        String message = runner instanceof DefaultAssetRunner ? "در حال دانلود فایل ها..." : "در حال نصب فایل ها...";
         asyncer.onThread(() -> ui.setRetryListener(null)
                 .hideRetryButton()
                 .setIndeterminateProgress(false)
                 .setProgress(percentage, doneItems + "/" + totalItems)
-                .setMessage("در حال دانلود فایل ها...", Color.BLACK)
+                .setMessage(message, Color.BLACK)
                 .showMessage()
                 .showGif());
     }
@@ -202,6 +206,73 @@ public class AssetManager implements IAssetManager {
             updateDialog(TextUtils.join("\n", errors), Color.RED, -1, null,
                     this::start, false);
         };
+
+        List<AssetItem> undoneItems = service.getItems(versionCode, false);
+
+        File externalBatchFolder = new File(context.getExternalFilesDir(null),
+                "batch-" + versionCode);
+        if (externalBatchFolder.exists() && !alreadyAskedAboutOfflineInstallation
+                && ((assetsRoot.listFiles() == null || assetsRoot.listFiles().length == 0)
+                || undoneItems.size() != 0)) {
+            alreadyAskedAboutOfflineInstallation = true;
+            ui.close();
+            new AlertDialog.Builder(context)
+                    .setCancelable(false)
+                    .setMessage(String.format("پوشه‌ی batch-%s در حافظه‌ی دستگاه یافت شد.", versionCode))
+                    .setNeutralButton("نصب آنلاین", (dialog, which) -> {
+                        DownloadDialog.show(ui, fragmentManager);
+                        start();
+                    })
+                    .setPositiveButton("نصب آفلاین", (dialog, which) -> {
+                        DownloadDialog.show(ui, fragmentManager);
+                        File manifestFilePath =
+                                new File(externalBatchFolder, "manifest.json");
+                        FluentResult<List<AssetItem>> itemsResult =
+                                ServerFilesHelper.loadManifest(versionCode, manifestFilePath.getAbsolutePath());
+
+                        if (!itemsResult.IsOk()) {
+                            onError.run(itemsResult.getErrors());
+                            return;
+                        }
+
+                        AssetBundle last = service.getLastBundle();
+                        if (last == null || last.getVersion() < versionCode) {
+                            // add to database
+                            AssetBundle assetBundle = new AssetBundle().setVersion(versionCode);
+                            List<AssetItem> items = itemsResult.getValue();
+                            FluentResult<Boolean> addResult = service.addBundle(
+                                    assetBundle.getVersion(), items);
+                            if (!addResult.IsOk()) {
+                                onError.run(addResult.getErrors());
+                                return;
+                            }
+
+                            // delete everything from internal storage
+                            deleteRecursive(assetsRoot);
+                        }
+
+                        // initialize offline asset runner
+                        File root = context.getFilesDir();
+                        File tempRoot = new File(root, "zip_files");
+                        if (tempRoot.exists()) {
+                            try {
+                                deleteRecursive(tempRoot);
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
+                        }
+                        tempRoot.mkdir();
+                        IAssetStorage storage = new AssetStorage(assetsRoot, tempRoot);
+                        runner = new OfflineAssetRunner(DOWNLOAD_RETRY, storage, asyncer,
+                                externalBatchFolder.getAbsolutePath()
+                                        .substring(0, externalBatchFolder.getAbsolutePath()
+                                                .lastIndexOf("/")));
+
+                        checkAssets();
+                    })
+                    .show();
+            return;
+        }
 
         // ensure assets are known
         asyncer.execute(() -> {
@@ -240,12 +311,6 @@ public class AssetManager implements IAssetManager {
 
             // upgrade
             if (last.getVersion() < versionCode) {
-                // mohamamd
-                SharedPreferences sharedPreferences =
-                        MainActivity.mainActivity.getSharedPreferences("chooseList", MODE_PRIVATE);
-                sharedPreferences.edit().putBoolean("isAppUpdated", true).apply();
-                // end
-
                 // download manifest
                 String manifestFilePath = "batch-" + last.getVersion() + "-" + versionCode + "/" + "manifest.json";
                 FluentResult<List<AssetItem>> itemsResult =
@@ -271,11 +336,6 @@ public class AssetManager implements IAssetManager {
     }
 
     private void checkAssets() {
-        // mohamamd
-        SharedPreferences sharedPreferences =
-                MainActivity.mainActivity.getSharedPreferences("chooseList", MODE_PRIVATE);
-        // end
-
         // get items
         totalItems = service.getItemsCount(versionCode);
         List<AssetItem> items = service.getItems(versionCode, false);

@@ -340,4 +340,345 @@
 			<phrase>correct</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_5a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_lookiwanttencakes</phrase>
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_ten</phrase>
+			<phrase>sam_5_tencakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn</phrase>
+			<phrase>sam_5_showfivecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_touchinsidetheboxtoshowfivecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_5_touchinsidetheboxtoshowfivecakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_five</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fivecakes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowshowtwentycakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showtwentycakes</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_five</phrase>
+			<phrase>sam_5_ten</phrase>
+			<phrase>sam_5_fifteen</phrase>
+			<phrase>sam_5_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_twentycakes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowyoudothecounting</phrase>
+			<phrase>sam_5_showfifteencartonsofjuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showfifteencartonsofjuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fifteencartonsofjuice</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_showtwentyfiveapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showtwentyfiveapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_twentyfiveapples</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_showthirtyjellybabies</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showthirtyjellybabies</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_thirtyjellybabies</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_showfortyfivecherries</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showfortyfivecherries</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fortyfivecherries</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_showfiftybuttons</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showfiftybuttons</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_fiftybuttons</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_5_nowlook</phrase>
+			<phrase>sam_5_five_5h</phrase>
+			<phrase>sam_5_ten_5h</phrase>
+			<phrase>sam_5_fifteen_5h</phrase>
+			<phrase>sam_5_fifteenboats</phrase>
+			<phrase>sam_5_iwillshowthenumberhere</phrase>
+			<phrase>sam_5_one</phrase>
+			<phrase>sam_5_five_5h2</phrase>
+			<phrase>sam_5_fifteen_5h2</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_yourturn_5h</phrase>
+			<phrase>sam_5_tenboats</phrase>
+			<phrase>sam_5_showthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showthenumberten</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_showthenumberten</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_ten_5h2</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_fifteencars</phrase>
+			<phrase>sam_5_showthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showthenumberfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_showthenumberfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fifteen_5i</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_twentyballoons</phrase>
+			<phrase>sam_5_showthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showthenumbertwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_showthenumbertwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twenty_5j</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_twentyfiveducks</phrase>
+			<phrase>sam_5_showthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_showthenumbertwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_showthenumbertwentyfive</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twentyfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_nowyoucounttheteddybears</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_counttheteddybearsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_counttheteddybearsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twentyteddybears</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_countthefishinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_countthefishinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_countthefishinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_twentyfivefish</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_counttheflowersinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_counttheflowersinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_counttheflowersinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_thirtyflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_countthestarsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_countthestarsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_countthestarsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_thirtyfivestars</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_countthesquaresinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_countthesquaresinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_countthesquaresinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fortyfivesquares</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_5q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_5_countthebuttonsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_5_countthebuttonsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_5_dontputzerofirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_5_tryagain</phrase>
+			<phrase>sam_5_countthebuttonsinfives</phrase>
+			<phrase>sam_5_thenshowthenumberontheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_5_fiftybuttons_5q</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_5_goodyoupractisedcountinginfivesandyoushowedthenumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="cake_show">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="number_show">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_lineup">
+			<phrase>ripple_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="lineup">
+			<phrase>ripple_click_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_hide">
+			<phrase>click_snap_hard</phrase>
+		</phrasegroup>
+		<phrasegroup id="number_down">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+	</event>
 </audio>

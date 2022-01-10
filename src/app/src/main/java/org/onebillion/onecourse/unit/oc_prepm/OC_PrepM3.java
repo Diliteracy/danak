@@ -46,7 +46,7 @@ public class OC_PrepM3 extends OC_PrepMWithVideo
         for(int i=1; i<=equationList.size(); i++)
         {
             String eventName = String.format("%s",i);
-            if(audioScenes.get(eventName) != null)
+            if(getAudioScene(eventName) != null)
             {
                 events.add(eventName);
             }

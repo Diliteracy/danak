@@ -21,15 +21,6 @@ import java.util.List;
 
 public class OC_Patterns_S6 extends OC_Generic_Event
 {
-    String presenterPrefix;
-
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
-
     int totalObjects;
     int placedObjects;
 
@@ -176,10 +167,10 @@ public class OC_Patterns_S6 extends OC_Generic_Event
                         }
                         waitSFX();
                         //
-                        playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
+                        playAudioQueuedScene("CORRECT", true);
                         waitForSecs(0.7f);
                         //
-                        playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
+                        playAudioQueuedScene("FINAL", true);
                         //
                         nextScene();
                         //

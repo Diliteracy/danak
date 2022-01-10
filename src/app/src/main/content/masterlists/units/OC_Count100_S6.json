@@ -1,0 +1,16 @@
+[
+    {
+        "id": "rQf",
+        "target": "OC_Count100_S6",
+        "config": "oc-count100",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1679",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1883"
+    }
+]

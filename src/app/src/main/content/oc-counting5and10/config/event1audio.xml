@@ -262,4 +262,267 @@
 			<phrase>correct</phrase>
 		</phrasegroup>
 	</event>
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowletscountintens</phrase>
+			<phrase>sam_1_tenbirds</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_twentybirds</phrase>
+			<phrase>sam_1_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_touchthelinetoaddtenmorebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchthelinetoaddtenmorebirds</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_1_touchtheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_thirty</phrase>
+			<phrase>sam_1_forty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_fortybirds</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowletscountfrogs</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchthelineandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sam_1_touchtheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_ten_1b</phrase>
+			<phrase>sam_1_twenty_1b</phrase>
+			<phrase>sam_1_thirty_1b</phrase>
+			<phrase>sam_1_forty_1b</phrase>
+			<phrase>sam_1_fifty</phrase>
+			<phrase>sam_1_sixty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_sixtyfrogs</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whatsnext</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchthelineandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_ten_1c</phrase>
+			<phrase>sam_1_twenty_1c</phrase>
+			<phrase>sam_1_thirty_1c</phrase>
+			<phrase>sam_1_forty_1c</phrase>
+			<phrase>sam_1_fifty_1c</phrase>
+			<phrase>sam_1_sixty_1c</phrase>
+			<phrase>sam_1_seventy</phrase>
+			<phrase>sam_1_eighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_eightyflowers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_letsgotoonehundred</phrase>
+			<phrase>sam_1_touchtheline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_touchthelineandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_ten_1d</phrase>
+			<phrase>sam_1_twenty_1d</phrase>
+			<phrase>sam_1_thirty_1d</phrase>
+			<phrase>sam_1_forty_1d</phrase>
+			<phrase>sam_1_fifty_1d</phrase>
+			<phrase>sam_1_sixty_1d</phrase>
+			<phrase>sam_1_seventy_1d</phrase>
+			<phrase>sam_1_eighty_1d</phrase>
+			<phrase>sam_1_ninety</phrase>
+			<phrase>sam_1_onehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_onehundredbuttons</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_countagainwithme</phrase>
+			<phrase>sam_1_ten_1e</phrase>
+			<phrase>sam_1_twenty_1e</phrase>
+			<phrase>sam_1_thirty_1e</phrase>
+			<phrase>sam_1_forty_1e</phrase>
+			<phrase>sam_1_fifty_1e</phrase>
+			<phrase>sam_1_sixty_1e</phrase>
+			<phrase>sam_1_seventy_1e</phrase>
+			<phrase>sam_1_eighty_1e</phrase>
+			<phrase>sam_1_ninety_1e</phrase>
+			<phrase>sam_1_onehundred_1e</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowfindtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findtwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_twenty_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findtwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findthirty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_thirty_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findthirty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findsixty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findsixty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_sixty_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findsixty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findninety</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_ninety_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findninety</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findforty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_forty_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findforty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findeighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findeighty</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_eighty_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findeighty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findseventy</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_seventy_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findseventy</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findten</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findten</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_ten_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_findonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_findonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_onehundred_1e</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_findonehundred</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_verygoodyoucountedintensuptoonehundredandyoupickedoutthenumbersisaid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="add_bird">
+			<phrase>bird_louder</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_frog">
+			<phrase>low_frog_beep</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_flower">
+			<phrase>rustle_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_counter">
+			<phrase>click_snap_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+	</event>
 </audio>

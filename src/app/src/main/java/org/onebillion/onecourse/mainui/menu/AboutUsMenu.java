@@ -17,11 +17,6 @@ public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
     private OBControl screenOverlay;
 
     @Override
-    public int buttonFlags() {
-        return 0;
-    }
-
-    @Override
     public String sectionName() {
         return "menu";
     }
@@ -77,24 +72,14 @@ public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
     }
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
-                    .pushViewControllerWithNameConfig(AboutUsMenu.ClassName, appCode,
-                            false, true, null, true);
+                    .pushViewControllerWithInstance(this, false, true,
+                            parameters, true);
         }
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 }

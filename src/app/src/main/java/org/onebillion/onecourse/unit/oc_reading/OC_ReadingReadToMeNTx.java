@@ -203,7 +203,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
         waitForSecs(0.2f);
         boolean usecq = OBUtils.coalesce(parameters.get("cq"),"false").equals("true");
 
-        Map<String,List> eventd = (Map<String, List>) audioScenes.get("a");
+        Map<String,List> eventd = (Map<String, List>) getAudioScene("a");
 
         List<Object> aud = eventd.get("DEMO");
         int idx = usecq?1:0;
@@ -267,7 +267,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     public boolean correctFirst()
     {
-        Map<String,List<String>> asp = (Map<String, List<String>>) audioScenes.get(pageName);
+        Map<String,List<String>> asp = (Map<String, List<String>>) getAudioScene(pageName);
         List<String> keys = asp.get("__keys");
         for (String key : keys)
         {
@@ -308,9 +308,9 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
             return false;
         loadCQAudioXMLs();
         pageName = pageName();
-        if (audioScenes.get(pageName) != null)
+        if (getAudioScene(pageName) != null)
         {
-            workOutQuestionType((Map<String, Object>) audioScenes.get(pageName));
+            workOutQuestionType((Map<String, Object>) getAudioScene(pageName));
             loadCQPage();
             questionsAsked = true;
             if (cqType == 1)
@@ -357,14 +357,14 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
             token = takeSequenceLockInterrupt(true);
             if (token == sequenceToken)
             {
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("PROMPT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("PROMPT");
                 //audl = OBUtils.insertAudioInterval(audl,300);
                 presenter.speakWithToken(audl,token,this);
                 waitForSecs(0.4f);
                 OBPath answer1 = (OBPath) objectDict.get("answer1");
                 answer1.show();
                 deployFlashAnim(answer1);
-                audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("ANSWER");
+                audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("ANSWER");
                 presenter.speakWithToken(audl,token,this);
                 checkSequenceToken(token);
                 waitForSecs(0.2f);
@@ -375,7 +375,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 OBPath answer2 = (OBPath) objectDict.get("answer2");
                 answer2.show();
                 deployFlashAnim(answer2);
-                audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("ANSWER2");
+                audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("ANSWER2");
                 presenter.speakWithToken(audl,token,this);
                 checkSequenceToken(token);
                 waitForSecs(0.2f);
@@ -383,7 +383,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 killAnimations();
                 waitForSecs(0.3f);
                 checkSequenceToken(token);
-                audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("PROMPT2");
+                audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("PROMPT2");
                 presenter.speakWithToken(audl,token,this);
                 checkSequenceToken(token);
                 waitForSecs(0.3f);
@@ -425,7 +425,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 for (int i = 1;i < 10;i++)
                 {
                     String nm = StrAndNo("PROMPT", i);
-                    List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get(nm);
+                    List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get(nm);
 
                     if (audl == null)
                         break;
@@ -610,7 +610,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 showQuestionElements();
                 waitForSecs(0.4f);
                 checkSequenceToken(token);
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("PROMPT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("PROMPT");
                 presenter.speakWithToken(audl,token,this);
                 checkSequenceToken(token);
                 setStatus(STATUS_WAITING_FOR_ANSWER);
@@ -754,7 +754,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                     waitSFX();
                 }
                 waitForSecs(0.5f);
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("CORRECT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("CORRECT");
                 presenter.speak(audl,this);
                 finishQuestion();
             }
@@ -764,7 +764,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 waitSFX();
                 waitForSecs(0.1f);
                 setStatus(STATUS_WAITING_FOR_ANSWER);
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("INCORRECT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("INCORRECT");
                 presenter.speak(audl,this);
             }
         }
@@ -795,7 +795,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 waitForSecs(0.5f);
                 faceForward();
                 waitForSecs(0.3f);
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("CORRECT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("CORRECT");
                 presenter.speak(audl,this);
                 finishQuestion();
             }
@@ -807,7 +807,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 waitForSecs(0.1f);
                 faceForward();
                 waitForSecs(0.1f);
-                List<Object>audl = (List<Object>) ((Map<String,Object>)audioScenes.get(pageName)).get("INCORRECT");
+                List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("INCORRECT");
                 presenter.speak(audl,this);
                 waitAudio();
                 waitForSecs(0.1f);

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "dXe",
+        "target": "OC_Shapes_S5",
+        "config": "oc-shapes",
+        "params": "event5/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_04201",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "454"
+    }
+]

@@ -541,7 +541,7 @@ public class OC_ReadingAudioRec extends OC_Reading
         else
         {
             currentPage = String.format("%s_default",pageNo);
-            if(audioScenes.get(currentPage) != null)
+            if(getAudioScene(currentPage) != null)
             {
                 return getAudioForScene(currentPage,audio);
 

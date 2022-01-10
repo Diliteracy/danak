@@ -4,15 +4,15 @@ import java.util.List;
 
 public interface ILibraryMenu extends IMenu {
     /**
-     * آیکن کتاب ها را در طبقات کتابخانه میچیند
-     * این متد آیکن ها را به طور مساوی تقسیم میکند و در سه طبقه میچنید
-     * @param iconPaths لیست آیکن کتاب ها
+     * Create book icons in a specific level.
+     * @param iconPaths Icon paths that will appear in the level.
+     * @param level The level that icons will appear in it.
      */
     void createBookIcons(List<String> iconPaths, int level);
 
     /**
-     * یک کال بک، برای کنترل کلیک بر روی آیکن کتاب ها، ست میکند
-     * @param action
+     * Register a callback to be invoked when a book icon is clicked.
+     * @param action The callback that will run
      */
     void setOnBookIconClickEventListener(OnBookIconClickEvent action);
 

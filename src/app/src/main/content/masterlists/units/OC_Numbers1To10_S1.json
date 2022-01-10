@@ -1,0 +1,30 @@
+[
+    {
+        "id": "GDu",
+        "target": "OC_Numbers1To10_S1",
+        "config": "oc-numbers1to10",
+        "params": "event1",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0298",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "323"
+    },
+    {
+        "id": "rYU",
+        "target": "OC_Numbers1To10_S1",
+        "config": "oc-numbers1to10",
+        "params": "event1/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0298",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "323"
+    }
+]

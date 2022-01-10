@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+    <!--    sara (default)    -->
+
     <event id="Notes">
         <phrasegroup id="NONE2.REPEAT">
             <phrase>2_sheilaihavecombinedalltheaudioforsections1and2astheyaresosimilarihopeokay</phrase>
@@ -445,6 +448,461 @@
         </phrasegroup>
     </event>
     <event id="sfx">
+        <phrasegroup id="takeaway">
+            <phrase>takeaway</phrase>
+        </phrasegroup>
+        <phrasegroup id="equation">
+            <phrase>equation</phrase>
+        </phrasegroup>
+    </event>
+
+    <!--    sam    -->
+
+    <event id="sam_Notes">
+        <phrasegroup id="NONE2.REPEAT">
+            <phrase>sam_2_sheilaihavecombinedalltheaudioforsections1and2astheyaresosimilarihopeokay</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2a">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanyapplesareonthetree</phrase>
+            <phrase>sam_2_touchthenumber</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanyapplesareonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="REMIND">
+            <phrase>sam_2_counttheapples</phrase>
+            <phrase>sam_2_thentouchthenumber</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain</phrase>
+            <phrase>sam_2_howmanyapplesareonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtouchoneappletotakeitaway</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_touchoneappletotakeitaway</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanyapplesareleftonthetree</phrase>
+            <phrase>sam_2_touchthenumber</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanyapplesareleftonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain</phrase>
+            <phrase>sam_2_howmanyapplesareleftonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO2">
+            <phrase>sam_2_rememberthissignmeanstakeaway</phrase>
+            <phrase>sam_2_andthismeansequals</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_five</phrase>
+            <phrase>sam_2_takeaway</phrase>
+            <phrase>sam_1_one</phrase>
+            <phrase>sam_2_equals</phrase>
+            <phrase>sam_1_four</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2b">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2b</phrase>
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_takeawayonesock</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawayonesock</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2b</phrase>
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_three</phrase>
+            <phrase>sam_2_takeaway</phrase>
+            <phrase>sam_1_one</phrase>
+            <phrase>sam_2_equals_2b</phrase>
+            <phrase>sam_2_two</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2c">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanytoyducksarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanytoyducksarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2c</phrase>
+            <phrase>sam_2_howmanytoyducksarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_takeawayoneduck</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawayoneduck</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanyducksareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanyducksareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2c</phrase>
+            <phrase>sam_2_howmanyducksareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_four</phrase>
+            <phrase>sam_2_takeaway</phrase>
+            <phrase>sam_1_one</phrase>
+            <phrase>sam_2_equals_2c</phrase>
+            <phrase>sam_1_three</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2d">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT" >
+            <phrase>sam_2_countagain_2d</phrase>
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawaytwoflowers</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawaytwoflowers</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2d</phrase>
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_2_six</phrase>
+            <phrase>sam_2_takeaway</phrase>
+            <phrase>sam_2_two</phrase>
+            <phrase>sam_2_equals_2d</phrase>
+            <phrase>sam_1_four</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2e">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanycupsarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanycupsarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2e</phrase>
+            <phrase>sam_2_howmanycupsarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_takeawaythreecups</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawaythreecups</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanycupsareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanycupsareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2e</phrase>
+            <phrase>sam_2_howmanycupsareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="DEMO2">
+            <phrase>sam_2_nowlook</phrase>
+            <phrase>sam_2_thismeanstakeawaywealsocallitminus</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_five</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_three</phrase>
+            <phrase>sam_2_equals_2e</phrase>
+            <phrase>sam_2_two</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2f">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2e</phrase>
+            <phrase>sam_2_howmanysocksareontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawayfoursocks</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawayfoursocks</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_lookagain</phrase>
+            <phrase>sam_2_howmanysocksareleftontheline</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_four</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_four</phrase>
+            <phrase>sam_2_equals_2f</phrase>
+            <phrase>sam_2_zero</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2g">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanytinsareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanytinsareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2g</phrase>
+            <phrase>sam_2_howmanytinsareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_takeawaythreetins</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawaythreetins</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanytinsareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanytinsareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2g</phrase>
+            <phrase>sam_2_howmanytinsareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_seven</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_three</phrase>
+            <phrase>sam_2_equals_2g</phrase>
+            <phrase>sam_1_four</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2h">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2g</phrase>
+            <phrase>sam_2_howmanyflowersarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawaysixflowers</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawaysixflowers</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_lookagain</phrase>
+            <phrase>sam_2_howmanyflowersareleftinthetub</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_six</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_six</phrase>
+            <phrase>sam_2_equals_2h</phrase>
+            <phrase>sam_2_zero</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2i">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanybottlesarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanybottlesarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2i</phrase>
+            <phrase>sam_2_howmanybottlesarethere</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawayfivebottles</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_nowtakeawayfivebottles</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanybottlesareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanybottlesareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2i</phrase>
+            <phrase>sam_2_howmanybottlesareleftontheshelves</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_seven</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_five</phrase>
+            <phrase>sam_2_equals_2i</phrase>
+            <phrase>sam_2_two</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2j">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanytomatoesaregrowing</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanytomatoesaregrowing</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2j</phrase>
+            <phrase>sam_2_howmanytomatoesaregrowing</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawayfourtomatoes</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawayfourtomatoes</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanytomatoesareleftontheplants</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanytomatoesareleftontheplants</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2j</phrase>
+            <phrase>sam_2_howmanytomatoesareleftontheplants</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_eight</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_four</phrase>
+            <phrase>sam_2_equals_2j</phrase>
+            <phrase>sam_1_four</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2k">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanylemonsareonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanylemonsareonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2k</phrase>
+            <phrase>sam_2_howmanylemonsareonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_nowtakeawayfourlemons</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawayfourlemons</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanylemonsareleftonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanylemonsareleftonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2k</phrase>
+            <phrase>sam_2_howmanylemonsareleftonthetree</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_nine</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_1_four</phrase>
+            <phrase>sam_2_equals_2k</phrase>
+            <phrase>sam_1_five</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_2l">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_2_howmanyorangesareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT.REPEAT">
+            <phrase>sam_2_howmanyorangesareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT">
+            <phrase>sam_2_countagain_2l</phrase>
+            <phrase>sam_2_howmanyorangesareonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_2_takeawaysixoranges</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2.REPEAT">
+            <phrase>sam_2_takeawaysixoranges</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3">
+            <phrase>sam_2_howmanyorangesareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT3.REPEAT">
+            <phrase>sam_2_howmanyorangesareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="INCORRECT2">
+            <phrase>sam_2_countagain_2l</phrase>
+            <phrase>sam_2_howmanyorangesareleftonthetable</phrase>
+        </phrasegroup>
+        <phrasegroup id="FINAL">
+            <phrase>sam_1_ten</phrase>
+            <phrase>sam_2_minus</phrase>
+            <phrase>sam_2_six</phrase>
+            <phrase>sam_2_equals_2l</phrase>
+            <phrase>sam_1_four</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_finale">
+        <phrasegroup id="DEMO">
+            <phrase>sam_2_excellentyoucountedandtookawayandweshoweditusingminusandequals</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_sfx">
         <phrasegroup id="takeaway">
             <phrase>takeaway</phrase>
         </phrasegroup>

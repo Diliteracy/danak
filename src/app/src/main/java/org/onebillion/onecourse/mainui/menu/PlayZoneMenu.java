@@ -70,36 +70,17 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     private ReentrantLock viewLock = new ReentrantLock();
 
     @Override
-    public void open() {
+    public void open(int buttonFlags, String parameters) {
+        super.open(buttonFlags, parameters);
+
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
-                KCIS_ConfigManager.getInstance().updateConfigPaths("menu",
-                        false, lang);
-
-                StringBuffer stringBuffer = new StringBuffer("menu_playzone");
-                stringBuffer.append("/intro=true");
-                stringBuffer.append("/first=true");
-
                 MainViewController()
-                        .pushViewControllerWithNameConfig(PlayZoneMenu.ClassName,
-                                "menu", false, true,
-                                stringBuffer.toString());
+                        .pushViewControllerWithInstance(PlayZoneMenu.this, false,
+                                true, parameters, false);
             }
         }.run();
-    }
-
-    @Override
-    public void close(Runnable success) {
-        setStatus(STATUS_EXITING);
-        killAnimations();
-        playAudio(null);
-        _aborting = true;
-        OBUtils.runOnMainThread(() -> {
-            stopAllAudio();
-            success.run();
-        });
     }
 
     @Override
@@ -1039,7 +1020,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     ////////////////////// DEMOS //////////////////////////////
 
     @Override
-    public void intro() {
+    public void sayIntroduction() {
         OBUtils.runOnOtherThread(() -> {
             try {
                 viewLock.lock();

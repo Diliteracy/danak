@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localisation>
+  <phrase id="t_square">چهارگوشه</phrase>
+  <phrase id="t_circle">گِردَک</phrase>
+  <phrase id="t_rectangle">راست‌گوشه</phrase>
+  <phrase id="t_triangle">سه‌گوشه</phrase>
+  <phrase id="t_hexagon">شِش‌گوشه</phrase>
+  <phrase id="t_pentagon">پَنج‌گوشه</phrase>
+</localisation>

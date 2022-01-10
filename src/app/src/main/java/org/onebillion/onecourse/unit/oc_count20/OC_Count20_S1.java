@@ -103,7 +103,7 @@ public class OC_Count20_S1 extends OC_SectionController
         demoButtons();
         PointF restPt = objectDict.get("obj15").position();
         movePointerToPoint(restPt, -25, 0.6f, true);
-        List<String>audio = ((Map<String,List<String>>)audioScenes.get(currentEvent())).get("DEMO");
+        List<String>audio = ((Map<String,List<String>>)getAudioScene(currentEvent())).get("DEMO");
         playAudioQueued(Collections.singletonList((Object) audio.get(0)), true);
         waitForSecs(0.5);
         for (int i = 1;i <= 10;i++)

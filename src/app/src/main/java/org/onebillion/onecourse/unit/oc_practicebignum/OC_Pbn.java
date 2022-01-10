@@ -208,12 +208,12 @@ public class OC_Pbn extends OC_SectionController
     public String eventNameForPrefix(String prefix,int num)
     {
         String eventName = null;
-        if(audioScenes.get(eventName) == null)
+        if(getAudioScene(eventName) == null)
         {
             eventName = String.format("%s%s",prefix,num);
 
         }
-        if(audioScenes.get(eventName) != null)
+        if(getAudioScene(eventName) != null)
         {
             return eventName;
 

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "XGn",
+        "target": "OC_2dShapes_S3",
+        "config": "oc-2dshapes",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2199",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2384"
+    }
+]

@@ -168,7 +168,7 @@ public class OC_2dShapes_S3 extends OC_SectionController
         try
         {
             waitForSecs(0.3f);
-             goToCard(OC_2dShapes_S3i.class , "event3");
+            goToCard(OC_2dShapes_S3i.class , "event3");
         }catch (Exception e)
         {
 

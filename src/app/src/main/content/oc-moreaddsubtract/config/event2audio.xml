@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180109.093401893">
+
+	<!--    sara (default)    -->
+
 	<event id="2a">
 		<phrasegroup id="DEMO">
 			<phrase>2_looksevenflowers</phrase>
@@ -491,6 +494,522 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="equcomplete">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonpress">
+			<phrase>ping</phrase>
+		</phrasegroup>
+		<phrasegroup id="numpopon">
+			<phrase>click</phrase>
+		</phrasegroup>
+		<phrasegroup id="objectson">
+			<phrase>note_beepy_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonpopon">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="repeatequon">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="submit">
+			<phrase>ping_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_2a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_looksevenflowers</phrase>
+			<phrase>sam_2_thisbuttonletsmeaddmore</phrase>
+			<phrase>sam_2_nowtherearetwelveflowers</phrase>
+			<phrase>sam_2_soichoosetwelve</phrase>
+			<phrase>sam_2_seven</phrase>
+			<phrase>sam_2_plus</phrase>
+			<phrase>sam_2_five</phrase>
+			<phrase>sam_2_equals</phrase>
+			<phrase>sam_2_twelve</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_sixflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_usethebuttontoaddfivemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_usethebuttontoaddfivemoreflowers</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyflowersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_2_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanyflowersaretherenow</phrase>
+			<phrase>sam_2_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_yes</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_six</phrase>
+			<phrase>sam_2_plus_2b</phrase>
+			<phrase>sam_2_five_2b</phrase>
+			<phrase>sam_2_equals_2b</phrase>
+			<phrase>sam_2_eleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+			<phrase>sam_2_howmanyflowersaretherealtogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_sevenfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addfourmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_sevenfish</phrase>
+			<phrase>sam_2_addfourmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_2_choosethenumber_2c</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_right</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_sevenplusfourequalseleven</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_howmanyfisharetherealtogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_eightfish</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addfourmore_2d</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_eightfish</phrase>
+			<phrase>sam_2_addfourmore_2d</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanyfisharetherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_eightplusfourequalstwelve</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+			<phrase>sam_2_howmanyfisharetherealtogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_nineapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addfiveapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_nineapples</phrase>
+			<phrase>sam_2_addfiveapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow_2e</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_nineplusfiveequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+			<phrase>sam_2_howmanyapplesaretherealtogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_tenapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addfourapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_tenapples</phrase>
+			<phrase>sam_2_addfourapples</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow_2e</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanyapplesaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_tenplusfourequalsfourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_tencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addsixmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_tencounters</phrase>
+			<phrase>sam_2_addsixmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow_2g</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_tenplussixequalssixteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_tencounters_2i</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addtenmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_tencounters_2i</phrase>
+			<phrase>sam_2_addtenmore</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow_2g</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_tenplustenequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_thirteencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_addsevencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_thirteencounters</phrase>
+			<phrase>sam_2_addsevencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_howmanyaretherenow_2g</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_howmanycountersaretherenow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sam_2_thirteenplussevenequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_countagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale2j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_verygoodyouaddednumbersyoudidaddition</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_letstryaddingbycountingon</phrase>
+			<phrase>sam_2_elevencounters</phrase>
+			<phrase>sam_2_iwantfifteen</phrase>
+			<phrase>sam_2_soiaddmoreandcounton</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fifteen</phrase>
+			<phrase>sam_2_nowitouchtheorangebutton</phrase>
+			<phrase>sam_2_iaddedfourcounters</phrase>
+			<phrase>sam_2_elevenplusfourequalsfifteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_yourturn</phrase>
+			<phrase>sam_2_tencounters_2l</phrase>
+			<phrase>sam_2_iwantfourteen</phrase>
+			<phrase>sam_2_soaddmoreandcountonwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_givemefourteencountersaltogether</phrase>
+		</phrasegroup>
+		<phrasegroup id="FEEDBACK">
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+			<phrase>sam_2_fourteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_2_goodfourteencounters</phrase>
+			<phrase>sam_2_sotouchthisbutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_2_touchtheorangebutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_youaddedfourcounters</phrase>
+			<phrase>sam_2_tenplusfourequalsfourteen_2l</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_nowyoumustcountbyyourself</phrase>
+			<phrase>sam_2_tencounters_2m</phrase>
+			<phrase>sam_2_makethemuptoseventeen</phrase>
+			<phrase>sam_2_thentouchtheorangebutton</phrase>
+			<phrase>sam_2_ifyouaddtoomanytouchtheloop</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstogiveseventeen</phrase>
+			<phrase>sam_2_thentouchtheorangebutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FIRSTPRESS">
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_makethemuptoseventeen_2m</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sam_2_addcounterstogiveseventeen</phrase>
+			<phrase>sam_2_thentouchtheorangebutton</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_good</phrase>
+			<phrase>sam_2_youaddedsevencounters</phrase>
+			<phrase>sam_2_tenplussevenequalsseventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fifteen</phrase>
+			<phrase>sam_2_sixteen</phrase>
+			<phrase>sam_2_seventeen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_tenplussevenequalsseventeen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2o">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_thirteencounters_2o</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_iwanttwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstomaketwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FIRSTPRESS">
+			<phrase>sam_2_dontforgettocountontotwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_youaddedsevencounters</phrase>
+			<phrase>sam_2_thirteenplussevenequalstwenty_2o</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fifteen</phrase>
+			<phrase>sam_2_sixteen</phrase>
+			<phrase>sam_2_seventeen</phrase>
+			<phrase>sam_2_eighteen</phrase>
+			<phrase>sam_2_nineteen</phrase>
+			<phrase>sam_2_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_thirteenplussevenequalstwenty_2o</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2p">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_fifteencounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_makethemuptotwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstomaketwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fifteenplusfiveequalstwenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_sixteen</phrase>
+			<phrase>sam_2_seventeen</phrase>
+			<phrase>sam_2_eighteen</phrase>
+			<phrase>sam_2_nineteen</phrase>
+			<phrase>sam_2_twenty</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_fifteenplusfiveequalstwenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2q">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_fivecounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_idlikethirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstomakethirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_fivepluseightequalsthirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_six_2q</phrase>
+			<phrase>sam_2_seven_2q</phrase>
+			<phrase>sam_2_eight</phrase>
+			<phrase>sam_2_nine</phrase>
+			<phrase>sam_2_ten</phrase>
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_fivepluseightequalsthirteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2r">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_sixcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_makethemuptofifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstomakefifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_sixplusnineequalsfifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_seven_2q</phrase>
+			<phrase>sam_2_eight</phrase>
+			<phrase>sam_2_nine</phrase>
+			<phrase>sam_2_ten</phrase>
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fifteen</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_sixplusnineequalsfifteen</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_2s">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_eightcounters</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_2_iwanttwentytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_2_addcounterstomaketwentytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_2_youaddedfourteencounters</phrase>
+			<phrase>sam_2_eightplusfourteenequalstwentytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_2_tryagain</phrase>
+			<phrase>sam_2_addcounterstogivetherightnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_2_lookandlisten</phrase>
+			<phrase>sam_2_nine</phrase>
+			<phrase>sam_2_ten</phrase>
+			<phrase>sam_2_eleven_2l</phrase>
+			<phrase>sam_2_twelve_2k</phrase>
+			<phrase>sam_2_thirteen</phrase>
+			<phrase>sam_2_fourteen</phrase>
+			<phrase>sam_2_fifteen</phrase>
+			<phrase>sam_2_sixteen</phrase>
+			<phrase>sam_2_seventeen</phrase>
+			<phrase>sam_2_eighteen</phrase>
+			<phrase>sam_2_nineteen</phrase>
+			<phrase>sam_2_twenty</phrase>
+			<phrase>sam_2_twentyone</phrase>
+			<phrase>sam_2_twentytwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT3">
+			<phrase>sam_2_eightplusfourteenequalstwentytwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_2_excellentyouaddednumbersbycountingon</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="equcomplete">
 			<phrase>click_chink</phrase>
 		</phrasegroup>

@@ -21,14 +21,6 @@ import java.util.Map;
  */
 
 public class OC_Patterns_S7 extends OC_Generic_Event {
-    String presenterPrefix;
-
-    @Override
-    public void prepare() {
-
-        presenterPrefix = parameters.get("presenter") == null || parameters.get("presenter").isEmpty() ? "" :
-                parameters.get("presenter").toLowerCase() + "_";
-    }
 
     Map items, types;
     Map<String, String> sounds;
@@ -101,7 +93,7 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
             gotItWrongWithSfx();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene(presenterPrefix + currentEvent(), "REPEAT", false);
+            playAudioQueuedScene( "REPEAT", false);
             //
             return false;
         } else if (types.get(boxType) == null) {
@@ -112,7 +104,7 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
                         waitSFX();
                         waitForSecs(0.3f);
                         //
-                        playAudioQueuedScene(presenterPrefix + currentEvent(),"INCORRECT", false);
+                        playAudioQueuedScene("INCORRECT", false);
                     }
                     return false;
                 }
@@ -127,7 +119,7 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
             gotItWrongWithSfx();
             waitForSecs(0.3f);
             //
-            playAudioQueuedScene(presenterPrefix + currentEvent(),"REPEAT", false);
+            playAudioQueuedScene("REPEAT", false);
             return false;
         }
     }
@@ -167,12 +159,12 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
                         OBUtils.runOnOtherThreadDelayed(7, new OBUtils.RunLambda() {
                             public void run() throws Exception {
                                 if (!statusChanged(stat)) {
-                                    playAudioQueuedScene(presenterPrefix + currentEvent(),"REMINDER", false);
+                                    playAudioQueuedScene("REMINDER", false);
                                 }
                             }
                         });
-                        List audio = (List) ((Map) audioScenes.get(currentEvent())).get("PROMPT3");
-                        setReplayAudio((List) ((Map) audioScenes.get(currentEvent())).get("REPEAT3"));
+                        List audio = (List) ((Map) getAudioScene(currentEvent())).get("PROMPT3");
+                        setReplayAudio((List) ((Map) getAudioScene(currentEvent())).get("REPEAT3"));
                         playAudioQueued(audio, false);
                     }
                 } else {
@@ -231,8 +223,8 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
         gotItRightBigTick(true);
         waitForSecs(0.3f);
         //
-        playAudioQueuedScene(presenterPrefix + currentEvent(),"CORRECT", true);
-        playAudioQueuedScene(presenterPrefix + currentEvent(),"FINAL", true);
+        playAudioQueuedScene("CORRECT", true);
+        playAudioQueuedScene("FINAL", true);
         waitForSecs(0.7f);
         //
         nextScene();
@@ -242,18 +234,18 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
     public void demo7a() throws Exception {
         setStatus(STATUS_DOING_DEMO);
         loadPointer(POINTER_MIDDLE);
-        action_playNextDemoSentence(false, presenterPrefix);  // Look at the boxes.
+        action_playNextDemoSentence(false);  // Look at the boxes.
         OC_Generic.pointer_moveToObjectByName("box_1", -25, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_LEFT), true, this);
         OC_Generic.pointer_moveToObjectByName("box_8", -5, 1.2f, EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_RIGHT), true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false, presenterPrefix); // I will put a raindrop in each green box.
+        action_playNextDemoSentence(false); // I will put a raindrop in each green box.
         OC_Generic.pointer_moveToRelativePointOnScreen(0.5f, 0.6f, -10, 0.6f, true, this);
         waitAudio();
         waitForSecs(0.3f);
         //
-        action_playNextDemoSentence(false, presenterPrefix); // Like this.
+        action_playNextDemoSentence(false); // Like this.
         OC_Generic.pointer_moveToObjectByName("button_1", -15, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_1"));
         waitForSecs(0.3f);
@@ -273,7 +265,7 @@ public class OC_Patterns_S7 extends OC_Generic_Event {
         waitForSecs(0.6f);
 //        joker: we must wait for audio to be finished
 //        action_playNextDemoSentence(false,presenter); // Next, a drum for the blue boxes.
-        action_playNextDemoSentence(false, presenterPrefix); // Next, a drum for the blue boxes.
+        action_playNextDemoSentence(false); // Next, a drum for the blue boxes.
         OC_Generic.pointer_moveToObjectByName("button_3", -15, 0.9f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         action_selectButton((OBGroup) objectDict.get("button_3"));
         waitForSecs(0.3f);

@@ -1,0 +1,30 @@
+[
+    {
+        "id": "Vct",
+        "target": "OC_Counting4To6_S7",
+        "config": "oc-counting4to6",
+        "params": "event7",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0210",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "228"
+    },
+    {
+        "id": "jtv",
+        "target": "OC_Counting4To6_S7",
+        "config": "oc-counting4to6",
+        "params": "event7/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0210",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "228"
+    }
+]

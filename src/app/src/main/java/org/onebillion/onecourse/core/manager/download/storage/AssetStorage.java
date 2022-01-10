@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.core.manager.download.storage;
 
+import org.onebillion.onecourse.core.manager.asset.zip.ZipStatusListener;
+import org.onebillion.onecourse.core.manager.asset.zip.ZipUtility;
 import org.onebillion.onecourse.core.manager.download.types.FluentResult;
 import org.onebillion.onecourse.core.manager.download.types.Runnable2;
 import org.onebillion.onecourse.core.manager.download.ZipUtil;
@@ -134,5 +136,31 @@ public class AssetStorage implements IAssetStorage {
         removeFile(zipFile);
 
         return res;
+    }
+
+    @Override
+    public void extractZipFile(String zipFile, Runnable2<Integer> updateDownloadProgress,
+                               Runnable onSuccess, Runnable onError) {
+        ZipStatusListener zipStatusListener = new ZipStatusListener() {
+            @Override
+            public void onFinish(String fileName) {
+                onSuccess.run();
+            }
+
+            @Override
+            public void onWork(int percentage, String fileName) {
+                updateDownloadProgress.run(percentage);
+            }
+
+            @Override
+            public void onError(String error, String fileName) {
+                onError.run();
+            }
+        };
+
+        // extract zip file
+        new ZipUtility().extractAll(zipFile,
+                rootDir.getAbsolutePath(),
+                zipStatusListener);
     }
 }

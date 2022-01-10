@@ -904,7 +904,7 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
         waitForSecs(0.3f);
         movePointerToPoint(OB_Maths.locationForRect(0.5f,0.6f,targetNums.get(0).getWorldFrame()),-15,0.2f,true);
         lockScreen();
-        targetNums.get(1).setColour(Color.RED);
+        targetNums.get(0).setColour(Color.RED);
 
         OBGroup equation = (OBGroup)objectDict.get("equation");
         OC_Numberlines_Additions.getLabelForEquation(4, equation).show();

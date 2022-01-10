@@ -343,7 +343,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void showLetters () throws Exception
     {
-        String fn = ((List<String>) ((Map<String, Object>) audioScenes.get("sfx")).get("fullaplhin")).get(0);
+        String fn = ((List<String>) ((Map<String, Object>) getAudioScene("sfx")).get("fullaplhin")).get(0);
 
         playSfxAudio("fullalphin", false);
         double dur = OBAudioManager.audioManager.durationSFX();

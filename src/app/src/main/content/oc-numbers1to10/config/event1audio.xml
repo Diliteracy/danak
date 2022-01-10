@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -146,6 +149,183 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="correct">
+			<phrase>correct</phrase>
+		</phrasegroup>
+		<phrasegroup id="wrong">
+			<phrase>wrong</phrase>
+		</phrasegroup>
+		<phrasegroup id="paint_select">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_select">
+			<phrase>note_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="star">
+			<phrase>starburst</phrase>
+		</phrasegroup>
+		<phrasegroup id="boat">
+			<phrase>seasound</phrase>
+		</phrasegroup>
+		<phrasegroup id="car">
+			<phrase>carsound</phrase>
+		</phrasegroup>
+		<phrasegroup id="add_object">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="remove_object">
+			<phrase>hightock</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowletsgetstarted</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_lookonecomesfirst</phrase>
+			<phrase>sam_1_one</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowyourturnwhatnumbercomesafterone</phrase>
+			<phrase>sam_1_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_whatnumbercomesafterone</phrase>
+			<phrase>sam_1_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_1_whatcomesaftertwo</phrase>
+			<phrase>sam_1_whatcomesafterthree</phrase>
+			<phrase>sam_1_whatcomesafterfour</phrase>
+			<phrase>sam_1_whatcomesafterfive</phrase>
+			<phrase>sam_1_whatcomesaftersix</phrase>
+			<phrase>sam_1_whatcomesafterseven</phrase>
+			<phrase>sam_1_whatcomesaftereight</phrase>
+			<phrase>sam_1_whatcomesafternine</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sam_1_whatcomesaftertwo</phrase>
+			<phrase>sam_1_whatcomesafterthree</phrase>
+			<phrase>sam_1_whatcomesafterfour</phrase>
+			<phrase>sam_1_whatcomesafterfive</phrase>
+			<phrase>sam_1_whatcomesaftersix</phrase>
+			<phrase>sam_1_whatcomesafterseven</phrase>
+			<phrase>sam_1_whatcomesaftereight</phrase>
+			<phrase>sam_1_whatcomesafternine</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whatnumbercomesafterone</phrase>
+			<phrase>sam_1_whatcomesaftertwo</phrase>
+			<phrase>sam_1_whatcomesafterthree</phrase>
+			<phrase>sam_1_whatcomesafterfour</phrase>
+			<phrase>sam_1_whatcomesafterfive</phrase>
+			<phrase>sam_1_whatcomesaftersix</phrase>
+			<phrase>sam_1_whatcomesafterseven</phrase>
+			<phrase>sam_1_whatcomesaftereight</phrase>
+			<phrase>sam_1_whatcomesafternine</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_ten</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_nowletscountbackwards</phrase>
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_lookstartwithten</phrase>
+			<phrase>sam_1_ten</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowyourturnwhatcomesbeforeten</phrase>
+			<phrase>sam_1_whatcomesbeforenine</phrase>
+			<phrase>sam_1_whatcomesbeforeeight</phrase>
+			<phrase>sam_1_whatcomesbeforeseven</phrase>
+			<phrase>sam_1_whatcomesbeforesix</phrase>
+			<phrase>sam_1_whatcomesbeforefive</phrase>
+			<phrase>sam_1_whatcomesbeforefour</phrase>
+			<phrase>sam_1_whatcomesbeforethree</phrase>
+			<phrase>sam_1_whatcomesbeforetwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sam_1_whatcomesbeforeten</phrase>
+			<phrase>sam_1_whatcomesbeforenine</phrase>
+			<phrase>sam_1_whatcomesbeforeeight</phrase>
+			<phrase>sam_1_whatcomesbeforeseven</phrase>
+			<phrase>sam_1_whatcomesbeforesix</phrase>
+			<phrase>sam_1_whatcomesbeforefive</phrase>
+			<phrase>sam_1_whatcomesbeforefour</phrase>
+			<phrase>sam_1_whatcomesbeforethree</phrase>
+			<phrase>sam_1_whatcomesbeforetwo</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_one</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_1_ten</phrase>
+			<phrase>sam_1_nine</phrase>
+			<phrase>sam_1_eight</phrase>
+			<phrase>sam_1_seven</phrase>
+			<phrase>sam_1_six</phrase>
+			<phrase>sam_1_five</phrase>
+			<phrase>sam_1_four</phrase>
+			<phrase>sam_1_three</phrase>
+			<phrase>sam_1_two</phrase>
+			<phrase>sam_1_one</phrase>
+			<phrase>sam_1_welldoneyouputonetotenandtentooneintherightorder</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="correct">
 			<phrase>correct</phrase>
 		</phrasegroup>

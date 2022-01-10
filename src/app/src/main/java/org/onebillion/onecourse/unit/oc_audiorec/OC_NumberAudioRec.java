@@ -36,7 +36,7 @@ public class OC_NumberAudioRec extends OC_AudioRecSection
             OBPhoneme pho = new OBPhoneme(param,String.format("n_%s",param));
             eventsData.add(pho);
             String eventName = String.format("%s",index);
-            if(audioScenes.get(eventName) == null)
+            if(getAudioScene(eventName) == null)
                 eventName = "default";
             eventsList.add(eventName);
             index++;

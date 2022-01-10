@@ -381,8 +381,10 @@ public class OC_Cwys1 extends OC_Cwys
                     OBControl unit = column.objectDict.get(String.format("unit_%s",k+1));
                     if(unit.isEnabled())
                     {
+                        lockScreen();
                         OC_Cwys_Additions.highlightUnit(unit,true);
                         playAudio(String.format("n_%s",num));
+                        unlockScreen();
                         waitAudio();
                     }
                     else

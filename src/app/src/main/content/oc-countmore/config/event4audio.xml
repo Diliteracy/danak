@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_countwithme</phrase>
@@ -97,6 +100,108 @@
 	<event id="finale">
 		<phrasegroup id="DEMO">
 			<phrase>4_terrificyoucountedbackwardsandforwardsintwos</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_countwithme</phrase>
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_twenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowletscountbackwards</phrase>
+			<phrase>sam_6_twenty</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_two</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_looktwentygoeshere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_yourturn</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_putthenumbersinordercountingbackwards</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_putthenumbersinordercountingbackwards</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_whatcomesbeforetwenty</phrase>
+			<phrase>sam_4_whatcomesbeforeeighteen</phrase>
+			<phrase>sam_4_whatcomesbeforesixteen</phrase>
+			<phrase>sam_4_whatcomesbeforefourteen</phrase>
+			<phrase>sam_4_whatcomesbeforetwelve</phrase>
+			<phrase>sam_4_whatcomesbeforeten</phrase>
+			<phrase>sam_4_whatcomesbeforeeight</phrase>
+			<phrase>sam_4_whatcomesbeforesix</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_twenty</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_two</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowletscountforwardsagain</phrase>
+			<phrase>sam_4_touchtheballoonsinorderandcountwithme</phrase>
+			<phrase>sam_4_startwithtwo</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchtheballoonsinnumberorderandwatchthempop</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_6_two</phrase>
+			<phrase>sam_6_four</phrase>
+			<phrase>sam_6_six</phrase>
+			<phrase>sam_6_eight</phrase>
+			<phrase>sam_6_ten</phrase>
+			<phrase>sam_6_twelve</phrase>
+			<phrase>sam_6_fourteen</phrase>
+			<phrase>sam_6_sixteen</phrase>
+			<phrase>sam_6_eighteen</phrase>
+			<phrase>sam_6_twenty</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_terrificyoucountedbackwardsandforwardsintwos</phrase>
 		</phrasegroup>
 	</event>
 </audio>
