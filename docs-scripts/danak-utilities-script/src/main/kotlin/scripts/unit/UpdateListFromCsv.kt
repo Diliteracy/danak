@@ -55,18 +55,20 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
             if (!columns[0].isBlank()) {
                 val unitId = columns[0].substring(0, 3)
                 if (isUnitAvailable(unitId)) {
-                    counter += 1
-                    if (counter > 105) {
+                    if (counter > 104) {
                         counter = 0
                         level.add(units)
                         units = mutableListOf()
                     }
                     units.add(unitId)
+                    counter += 1
                 } else {
                     colorPrint("Unit not found: $unitId", ConsoleColors.YELLOW)
                 }
             }
         }
+
+        level.add(units)
 
         val list = ListModel(listName, presenterName, token, order, level)
 
