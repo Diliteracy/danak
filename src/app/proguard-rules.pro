@@ -15,3 +15,8 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+-keep class org.onebillion.onecourse.** { *; }
+-keep interface org.onebillion.onecourse.** { *; }
+-dontshrink
+-dontoptimize
