@@ -5,13 +5,13 @@
     "kind": "Directory"
   },
   "applicationId": "org.kcis.savadd.child_fa",
-  "variantName": "processChildReleaseResources",
+  "variantName": "ChildRelease",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 54,
-      "versionName": "0.54",
+      "versionCode": 60,
+      "versionName": "0.60.1",
       "outputFile": "app-Child-release.apk"
     }
   ]
