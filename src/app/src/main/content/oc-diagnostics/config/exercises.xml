@@ -76,7 +76,7 @@
         </remedialUnits>
     </exercise>
     <!-- Invented Word Decoding -->
-    <exercise id="f" target="OC_Diagnostics_TouchCorrectObject" background="literacy" layout="3x3" total_questions="3" total_options="9" class_filter="oc_lg1,oc_th7" parameter_filter="mode1a,mode1b,words" parameter_prefix="nw_">
+    <exercise id="f" target="OC_Diagnostics_TouchCorrectObject" background="literacy" layout="3x3" total_questions="3" total_options="9" class_filter="oc_lg1,oc_th7" parameter_filter="mode1a,mode1b,words" parameter_prefix="fc_">
         <remedialUnits>
             <remedialUnit target="oc_segblend3"     parameters="words"          prefix="fc_"    filter="segblend3;sbs4/mode=syllable"/>     <!-- 1879 -->
             <remedialUnit target="oc_fc1"           parameters="words"          prefix="fc_"    filter=""/>                                 <!-- 0543 -->
