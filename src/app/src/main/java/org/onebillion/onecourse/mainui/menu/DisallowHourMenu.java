@@ -69,13 +69,11 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
-        if (appCode != null) {
-            MainViewController()
-                    .pushViewControllerWithInstance(this, false, true,
-                            parameters, true);
-        }
-
+        KCIS_ConfigManager.getInstance()
+                .updateConfigPaths("menu", true, "fa");
+        MainViewController()
+                .pushViewControllerWithInstance(this, false, true,
+                        parameters, true);
     }
 
     @Override
