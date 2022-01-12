@@ -347,7 +347,7 @@ public class OC_DiagnosticsManager {
         g.put("target", "OC_Lg1");
         g.put("id", "174.OC_Lg1");
         g.put("config", "oc-listeninggame,oc-literacy-gen");
-        g.put("params","lg/type=small/presenter=false/mode1a=isyl_ka;isyl_ko;isyl_mi;isyl_mo;isyl_ne;isyl_nu/mode1b=isyl_me;isyl_mu;isyl_na;isyl_ma;isyl_no;isyl_ke;isyl_ki;isyl_ku/size=3/trials=15/distractors=isyl_ni");
+        g.put("params","lg/type=small/presenter=false/mode1a=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود/mode1b=fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست/size=3/trials=15/distractors=isyl_ni");
         result.add(g);
 
         HashMap<String, String> h = new HashMap();
@@ -356,6 +356,13 @@ public class OC_DiagnosticsManager {
         h.put("config", "oc-listeninggame,oc-literacy-gen");
         h.put("params","lg/type=small/presenter=false/mode1a=isyl_mba;isyl_mbe;isyl_mbi;isyl_mbo;isyl_mbu/mode1b=isyl_ma;isyl_me;isyl_mi;isyl_mo;isyl_mu;isyl_ba;isyl_be;isyl_bi;isyl_bo;isyl_bu/size=4/trials=15");
         result.add(h);
+
+        HashMap<String, String> i = new HashMap();
+        i.put("target", "OC_Th7");
+        i.put("id", "2003.OC_Th7");
+        i.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        i.put("params", "th7/demo=true/words=fc_n_مورچه,fc_n_آب,fc_n_باد;fc_n_نان,fc_n_دَر,fc_n_رود;fc_n_مَرد,fc_n_آرد,fc_n_بام;fc_n_نَمَک,fc_n_داد,fc_n_موش;fc_n_آفتاب,fc_n_آتَش,fc_n_میز;fc_n_دَست,fc_n_میخ,fc_n_تَخت;fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد/answers=fc_n_تاس,fc_n_داس,fc_n_دَست,fc_n_تَخت,fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد");
+        result.add(i);
 
         return result;
     }
@@ -797,3 +804,4 @@ public class OC_DiagnosticsManager {
         return a;
     }
 }
+
