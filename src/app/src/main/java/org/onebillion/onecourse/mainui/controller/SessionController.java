@@ -1319,7 +1319,8 @@ public class SessionController {
                 .getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager()
                 .getActiveStudyList(currentUser);
-        return doOnIoThread(() ->
+        String presenterName = doOnIoThread(() ->
                 database.listDAO().getListPresenterNameById(activeList), true);
+        return presenterName == null ? "" : presenterName;
     }
 }

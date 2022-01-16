@@ -63,18 +63,19 @@ public class ServerFilesHelper {
             List<AssetItem> items = new ArrayList<>();
             JSONObject root = new JSONObject(json);
 
-            if (root.has("removedFiles")) {
-                JSONArray removedFiles = root.getJSONArray("removedFiles");
-                for (int i = 0; i < removedFiles.length(); i++) {
-                    items.add(
-                            new AssetItem()
-                                    .setVersion(versionCode)
-                                    .setType("remove")
-                                    .setDone(false)
-                                    .setFile(removedFiles.getString(i))
-                    );
-                }
-            }
+            // mohammad: removedFiles will cause crash
+//            if (root.has("removedFiles")) {
+//                JSONArray removedFiles = root.getJSONArray("removedFiles");
+//                for (int i = 0; i < removedFiles.length(); i++) {
+//                    items.add(
+//                            new AssetItem()
+//                                    .setVersion(versionCode)
+//                                    .setType("remove")
+//                                    .setDone(false)
+//                                    .setFile(removedFiles.getString(i))
+//                    );
+//                }
+//            }
             if (root.has("batches")) {
                 JSONArray batches = root.getJSONArray("batches");
                 for (int i = 0; i < batches.length(); i++) {
@@ -112,18 +113,19 @@ public class ServerFilesHelper {
             List<AssetItem> items = new ArrayList<>();
             JSONObject root = new JSONObject(json);
 
-            if (root.has("removedFiles")) {
-                JSONArray removedFiles = root.getJSONArray("removedFiles");
-                for (int i = 0; i < removedFiles.length(); i++) {
-                    items.add(
-                            new AssetItem()
-                                    .setVersion(versionCode)
-                                    .setType("remove")
-                                    .setDone(false)
-                                    .setFile(removedFiles.getString(i))
-                    );
-                }
-            }
+            // mohammad: removedFiles will cause crash
+//            if (root.has("removedFiles")) {
+//                JSONArray removedFiles = root.getJSONArray("removedFiles");
+//                for (int i = 0; i < removedFiles.length(); i++) {
+//                    items.add(
+//                            new AssetItem()
+//                                    .setVersion(versionCode)
+//                                    .setType("remove")
+//                                    .setDone(false)
+//                                    .setFile(removedFiles.getString(i))
+//                    );
+//                }
+//            }
             if (root.has("batches")) {
                 JSONArray batches = root.getJSONArray("batches");
                 for (int i = 0; i < batches.length(); i++) {
