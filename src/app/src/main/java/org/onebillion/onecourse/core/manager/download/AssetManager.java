@@ -207,13 +207,19 @@ public class AssetManager implements IAssetManager {
                     this::start, false);
         };
 
-        List<AssetItem> undoneItems = service.getItems(versionCode, false);
-
         File externalBatchFolder = new File(context.getExternalFilesDir(null),
                 "batch-" + versionCode);
-        if (externalBatchFolder.exists() && !alreadyAskedAboutOfflineInstallation
-                && ((assetsRoot.listFiles() == null || assetsRoot.listFiles().length == 0)
-                || undoneItems.size() != 0)) {
+
+        List<AssetItem> undoneItems = service.getItems(versionCode, false);
+        AssetBundle lastBundle = service.getLastBundle();
+
+        boolean isBatchFolderExists = externalBatchFolder.exists();
+        boolean isBatchFolderNeeded = lastBundle == null // first time installing the app
+                || lastBundle.getVersion() < versionCode // updating
+                || (lastBundle.getVersion() == versionCode && undoneItems.size() > 0); // install started before, but it didn't finish
+        if (!alreadyAskedAboutOfflineInstallation
+                && isBatchFolderExists
+                && isBatchFolderNeeded) {
             alreadyAskedAboutOfflineInstallation = true;
             ui.close();
             new AlertDialog.Builder(context)
@@ -235,21 +241,19 @@ public class AssetManager implements IAssetManager {
                             return;
                         }
 
-                        AssetBundle last = service.getLastBundle();
-                        if (last == null || last.getVersion() < versionCode) {
-                            // add to database
-                            AssetBundle assetBundle = new AssetBundle().setVersion(versionCode);
-                            List<AssetItem> items = itemsResult.getValue();
-                            FluentResult<Boolean> addResult = service.addBundle(
-                                    assetBundle.getVersion(), items);
-                            if (!addResult.IsOk()) {
-                                onError.run(addResult.getErrors());
-                                return;
-                            }
-
-                            // delete everything from internal storage
-                            deleteRecursive(assetsRoot);
+                        // add to database
+                        AssetBundle assetBundle = new AssetBundle().setVersion(versionCode);
+                        service.removeVersion(versionCode);
+                        List<AssetItem> items = itemsResult.getValue();
+                        FluentResult<Boolean> addResult = service.addBundle(
+                                assetBundle.getVersion(), items);
+                        if (!addResult.IsOk()) {
+                            onError.run(addResult.getErrors());
+                            return;
                         }
+
+                        // delete everything from internal storage
+                        deleteRecursive(assetsRoot);
 
                         // initialize offline asset runner
                         File root = context.getFilesDir();
