@@ -12,4 +12,5 @@ public interface IAssetService {
     FluentResult<Boolean> addBundle(int version, List<AssetItem> items);
     List<AssetItem> getItems(int version, boolean done);
     int getItemsCount(int version);
+    void removeVersion(int version);
 }
