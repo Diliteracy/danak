@@ -241,21 +241,19 @@ public class AssetManager implements IAssetManager {
                             return;
                         }
 
-                        AssetBundle last = service.getLastBundle();
-                        if (last == null || last.getVersion() < versionCode) {
-                            // add to database
-                            AssetBundle assetBundle = new AssetBundle().setVersion(versionCode);
-                            List<AssetItem> items = itemsResult.getValue();
-                            FluentResult<Boolean> addResult = service.addBundle(
-                                    assetBundle.getVersion(), items);
-                            if (!addResult.IsOk()) {
-                                onError.run(addResult.getErrors());
-                                return;
-                            }
-
-                            // delete everything from internal storage
-                            deleteRecursive(assetsRoot);
+                        // add to database
+                        AssetBundle assetBundle = new AssetBundle().setVersion(versionCode);
+                        service.removeVersion(versionCode);
+                        List<AssetItem> items = itemsResult.getValue();
+                        FluentResult<Boolean> addResult = service.addBundle(
+                                assetBundle.getVersion(), items);
+                        if (!addResult.IsOk()) {
+                            onError.run(addResult.getErrors());
+                            return;
                         }
+
+                        // delete everything from internal storage
+                        deleteRecursive(assetsRoot);
 
                         // initialize offline asset runner
                         File root = context.getFilesDir();
