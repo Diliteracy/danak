@@ -97,4 +97,17 @@ public class AssetService implements IAssetService {
             return itemRepository.getAllCount(db, version);
         }
     }
+
+    @Override
+    public void removeVersion(int version) {
+        try (AssetDb conn = new AssetDb(context)) {
+            SQLiteDatabase db = conn.getWritableDatabase();
+            SqliteHelper.withTransaction(db, () -> {
+                FluentResult<Boolean> res = new FluentResult<>();
+                bundleRepository.removeAllOlderThan(db, version + 1);
+                itemRepository.removeAllOlderThan(db, version + 1);
+                return res;
+            });
+        }
+    }
 }
