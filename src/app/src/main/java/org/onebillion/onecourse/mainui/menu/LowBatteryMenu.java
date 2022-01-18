@@ -22,8 +22,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     public static String ClassName = "LowBatteryMenu";
     private OBPresenter presenter;
-    private final AtomicBoolean wasCharging = new AtomicBoolean(false);
-    private final AtomicInteger chargingAction = new AtomicInteger(ChargingAction.NoAction.value);
 
     @Override
     public String sectionName() {
@@ -63,8 +61,6 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         presenter.control.setLeft(this.boundsf().right);
         presenter.control.setProperty("end_loc", OBMisc.copyPoint(presenter.control.position()));
 
-        wasCharging.set(false);
-        chargingAction.set(ChargingAction.NoAction.value);
     }
 
     @Override
@@ -79,45 +75,24 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         }
     }
 
-    @Override
-    public void refresh(boolean isFirstTime) {
-        OBUtils.runOnOtherThread(() -> demo(isFirstTime));
-    }
 
-    private void demo(boolean firstTime) throws Exception {
-        ChargingAction action = updateChargingState(firstTime);
-        if (action == ChargingAction.NoAction) return;
-        waitForSecs(1);
-        if (OBSystemsManager.sharedManager.isBatteryCharging()) {
-            demo_battery(action);
-        } else {
-            demo_presenter_battery();
-        }
-    }
-
-    private ChargingAction updateChargingState(boolean firstTime) {
-        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
-        boolean wc = wasCharging.get();
-        ChargingAction newAction;
-        if (wc == isCharging && !firstTime) {
-            newAction = ChargingAction.NoAction;
-        } else {
-            newAction = isCharging ? ChargingAction.IsChargingNow : ChargingAction.NotCharging;
-        }
-        chargingAction.set(newAction.value);
-        wasCharging.set(isCharging);
-        return newAction;
-    }
-
-    private void demo_battery(ChargingAction action) throws Exception {
+    public void demo_battery(Boolean isCharging) {
         setStatus(STATUS_BUSY);
 
-        if (action == ChargingAction.IsChargingNow) {
+        if (isCharging) {
             setTabletStatus(0);
-            animateCharging();
+            try {
+                animateCharging();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         } else {
             setTabletStatus(1);
-            animateCable();
+            try {
+                animateCable();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
 //        try {
@@ -157,22 +132,27 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         }
     }
 
-    private void demo_presenter_battery() throws Exception {
+    public void demo_presenter_battery() {
         setStatus(STATUS_BUSY);
 
         walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
-        waitForSecs(0.3f);
-        presenter.speak(
-                (List<Object>) (Object) getAudioForScene(
-                        "battery", "DEMO"), this);
-        waitForSecs(0.3f);
-        presenter.moveHandfromIndex(0, 4, 0.5);
-        final OBSectionController controller = this;
-        OBUtils.runOnOtherThread(() -> presenter.speak(
-                (List<Object>) (Object) getAudioForScene(
-                        "battery", "DEMO2"), controller));
+        try {
+            waitForSecs(0.3f);
+            presenter.speak(
+                    (List<Object>) (Object) getAudioForScene(
+                            "battery", "DEMO"), this);
+            waitForSecs(0.3f);
+            presenter.moveHandfromIndex(0, 4, 0.5);
+            final OBSectionController controller = this;
+            OBUtils.runOnOtherThread(() -> presenter.speak(
+                    (List<Object>) (Object) getAudioForScene(
+                            "battery", "DEMO2"), controller));
 
-        animateCable();
+            animateCable();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         walkPresenterOut();
         try {
@@ -220,15 +200,4 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         }
     }
 
-    private enum ChargingAction {
-        NoAction(0),
-        IsChargingNow(1),
-        NotCharging(2);
-
-        private final int value;
-
-        ChargingAction(int value) {
-            this.value = value;
-        }
-    }
 }
