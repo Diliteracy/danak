@@ -1,9 +1,6 @@
 package org.onebillion.onecourse.mainui.controller;
 
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.database.Cursor;
-import android.os.BatteryManager;
 import android.os.Handler;
 import android.widget.Toast;
 
@@ -112,8 +109,8 @@ public class SessionController {
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
     private SessionController() {
-        lowBatteryLevel = 10;
-        enoughBatteryLevel = 30;
+        lowBatteryLevel = 80;
+        enoughBatteryLevel = 74;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
@@ -382,16 +379,11 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-
-        OBUtils.runOnOtherThread(() -> demo());
-    }
-
-    private void demo(){
         Boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
         if (isCharging) {
-            lowBatteryMenu.demo_battery(isCharging);
+            lowBatteryMenu._showChargingCable();
         } else {
-            lowBatteryMenu.demo_presenter_battery();
+            lowBatteryMenu._showChargingCableWithPresenter();
         }
     }
 

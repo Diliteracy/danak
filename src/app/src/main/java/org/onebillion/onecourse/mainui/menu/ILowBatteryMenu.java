@@ -11,7 +11,7 @@ public interface ILowBatteryMenu extends IMenu {
      */
     /* void refresh(boolean isFirstTime);*/
 
-    void demo_battery(Boolean isCharging);
+    void _showChargingCable();
 
-    void demo_presenter_battery();
+    void _showChargingCableWithPresenter();
 }
