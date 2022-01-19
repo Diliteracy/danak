@@ -109,8 +109,8 @@ public class SessionController {
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
     private SessionController() {
-        lowBatteryLevel = 80;
-        enoughBatteryLevel = 74;
+        lowBatteryLevel = 10;
+        enoughBatteryLevel = 30;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
