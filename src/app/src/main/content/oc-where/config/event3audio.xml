@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+	<!--    sara (default)   -->
+
 	<event id="3a">
 		<phrasegroup id="DEMO">
 			<phrase>3_lookattheshelves</phrase>
@@ -189,6 +191,202 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam   -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_lookattheshelves</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_topshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_3_bottomshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_3_middleshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_putthebowloforangesonthetopshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthebowloforangesonthetopshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthebowloforangesonthetopshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthetoycaronthebottomshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthetoycaronthebottomshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthetoycaronthebottomshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthebooksonthemiddleshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthebooksonthemiddleshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthebooksonthemiddleshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_puttheflowersonthetopshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_puttheflowersonthetopshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_puttheflowersonthetopshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthephotoonthemiddleshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthephotoonthemiddleshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthephotoonthemiddleshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthecrayonsonthebottomshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthecrayonsonthebottomshelf</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthecrayonsonthebottomshelf</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowlookatthechestofdrawers</phrase>
+			<phrase>sam_3_choosethebottomdrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethebottomdrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethebottomdrawer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethetopdrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethetopdrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetopdrawer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethemiddledrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethemiddledrawer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethemiddledrawer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethemiddlebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethemiddlebox</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethemiddlebox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethetopbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethetopbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetopbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_lookatthepicturesonthewall</phrase>
+			<phrase>sam_3_whichpictureisatthebottom</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichpictureisatthebottom</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_whichpictureisatthebottom</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichpictureisatthetop</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichpictureisatthetop</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_whichpictureisatthetop</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_lookatthestarshangingonthewall</phrase>
+			<phrase>sam_3_choosethestaratthetop</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethestaratthetop</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethestaratthetop</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethestaratthebottom</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethestaratthebottom</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethestaratthebottom</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_goodyouchosethingsthatwereatthetopinthemiddleandatthebottom</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="tap">
 			<phrase>pop_snap</phrase>
 		</phrasegroup>
