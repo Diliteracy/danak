@@ -26,7 +26,7 @@ import org.onebillion.onecourse.widget.OBTextLayer;
 import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.opengl.TextureShaderProgram;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
@@ -83,20 +83,18 @@ public class OBMainViewController extends OBViewController {
             c.setShadow(0, 0.3f, amt, amt, Color.BLACK);
         }
         //
-        if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-            Typeface tf = OBUtils.standardTypeFace();
-            topLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(15));
-            topLabel.setColour(Color.BLACK);
-            topLabel.controller = this;
-            topLabel.sizeToBoundingBox();
-            topLabel.setPosition(bounds().centerX(), bounds().centerY());
-            topLabel.setJustification(OBTextLayer.JUST_CENTRE);
-            topLabel.setTop(0);
-            OBSystemsManager.sharedManager.setStatusLabel(topLabel);
-        }
-
         Typeface tf = OBUtils.standardTypeFace();
-        bottomLeftLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(30));
+        topLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(15));
+        topLabel.setColour(Color.BLACK);
+        topLabel.controller = this;
+        topLabel.sizeToBoundingBox();
+        topLabel.setPosition(bounds().centerX(), bounds().centerY());
+        topLabel.setJustification(OBTextLayer.JUST_CENTRE);
+        topLabel.setTop(0);
+        OBSystemsManager.sharedManager.setStatusLabel(topLabel);
+
+        Typeface tf1 = OBUtils.standardTypeFace();
+        bottomLeftLabel = new OBLabel("                                                                                                                                                                   ", tf1, applyGraphicScale(30));
         bottomLeftLabel.setColour(Color.BLACK);
         bottomLeftLabel.controller = this;
         bottomLeftLabel.sizeToBoundingBox();

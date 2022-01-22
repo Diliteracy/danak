@@ -5,17 +5,14 @@ import android.graphics.PointF;
 import android.view.View;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -54,8 +51,8 @@ public class OC_Menu extends OC_SectionController implements IMenu {
         //
         super.prepare();
         //
-        saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
-        saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+        saveConfig = ConfigManager.getInstance().getCurrentActivityFolder();
+        saveLanguage = ConfigManager.getInstance().getCurrentLanguage();
         //
         loadEvent("main");
         for (OBControl but : filterControls("but.*")) {
@@ -99,7 +96,7 @@ public class OC_Menu extends OC_SectionController implements IMenu {
         for (OBControl c : filterControls("button.*"))
             c.lowlight();
         if (saveConfig != null) {
-            KCIS_ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
+            ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
         }
     }
 
@@ -131,11 +128,11 @@ public class OC_Menu extends OC_SectionController implements IMenu {
                 c.highlight();
                 String configName = (String) attrs.get("config");
                 if (configName == null) {
-                    String appDir = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+                    String appDir = ConfigManager.getInstance().getCurrentActivityFolder();
                     String[] comps = appDir.split("/");
                     configName = comps[0];
                 } else {
-                    KCIS_ConfigManager.getInstance().updateConfigPaths(configName, false, lang);
+                    ConfigManager.getInstance().updateConfigPaths(configName, false, lang);
                 }
                 if (!MainActivity.mainViewController.pushViewControllerWithNameConfig(target, configName, true, true, parm))
                     setStatus(STATUS_IDLE);

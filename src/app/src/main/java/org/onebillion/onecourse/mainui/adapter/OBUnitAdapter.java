@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 
 /**
@@ -48,7 +48,7 @@ public class OBUnitAdapter extends ArrayAdapter<OBXMLNode>
                     String target = xmlNode.attributeStringValue("target");
                     String parameters = xmlNode.attributeStringValue("params");
                     String config = xmlNode.attributeStringValue("config");
-                    KCIS_ConfigManager.getInstance().updateConfigPaths(config, false);
+                    ConfigManager.getInstance().updateConfigPaths(config, false);
                     String className = config.replace("-", "_") + "." + target;
                     sectionController.MainViewController().pushViewControllerWithName(className, true, false, parameters);
                 }

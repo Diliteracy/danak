@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.view.View;
 
 import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -65,7 +65,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithInstance(this, false, true,

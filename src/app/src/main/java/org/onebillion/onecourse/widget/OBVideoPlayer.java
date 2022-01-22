@@ -18,7 +18,7 @@ import org.onebillion.onecourse.opengl.TextureRect;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.concurrent.locks.Condition;
@@ -85,14 +85,14 @@ public class OBVideoPlayer extends OBControl
 
     public static String getVideoPath(String videoName)
     {
-        for (String videoSuffix : KCIS_ConfigManager.getInstance().getVideoExtensions())
+        for (String videoSuffix : ConfigManager.getInstance().getVideoExtensions())
         {
             String fullPath = videoName + "." + videoSuffix;
             if (OBUtils.fileExistsAtPath(fullPath))
             {
                 return fullPath;
             }
-            for (String path : KCIS_ConfigManager.getInstance().getInternalVideoSearchPaths())
+            for (String path : ConfigManager.getInstance().getInternalVideoSearchPaths())
             {
                 fullPath = path + "/" + videoName + "." + videoSuffix;
                 if (OBUtils.fileExistsAtPath(fullPath))

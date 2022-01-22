@@ -16,7 +16,7 @@ import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;
@@ -54,7 +54,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
 
     public void prepare()
     {
-        KCIS_ConfigManager.getInstance().updateConfigPaths("oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true);
+        ConfigManager.getInstance().updateConfigPaths("oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true);
         //
         setStatus(STATUS_IDLE);
         initScreen();

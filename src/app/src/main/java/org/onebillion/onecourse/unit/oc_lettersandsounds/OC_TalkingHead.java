@@ -12,7 +12,7 @@ import org.onebillion.onecourse.widget.OBTextLayer;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_WordsEvent;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBAudioManager;
@@ -131,7 +131,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
     @Override
     public void setSceneXX(String scene)
     {
-        int presenterColour = KCIS_ConfigManager.getInstance().getSkinColour(0);
+        int presenterColour = ConfigManager.getInstance().getSkinColour(0);
         avatar.substituteFillForAllMembers("colour.*", presenterColour);
         //
         buttonShowState("inactive");

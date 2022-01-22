@@ -12,7 +12,7 @@ import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
@@ -72,7 +72,7 @@ public class OC_Count100_S6 extends OC_SectionController
         PointF anchor = OB_Maths.relativePointInRectForLocation(objectDict.get("bagfront").position(),objectDict.get("bagback").frame());
         objectDict.get("bagback").setAnchorPoint(anchor);
         robotController.setButtonColour(buttonActive);
-        counter = new OBLabel("000",OBUtils.standardTypeFace(), KCIS_ConfigManager.getInstance().applyGraphicScale(86));
+        counter = new OBLabel("000",OBUtils.standardTypeFace(), ConfigManager.getInstance().applyGraphicScale(86));
         counter.setColour(numColour);
         counter.setPosition(objectDict.get("numbox").position());
         counter.setZPosition(1.5f);
