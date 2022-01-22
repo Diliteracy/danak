@@ -168,6 +168,7 @@ public class SessionController {
                 })
                 .subscribe();
 
+
         // choose user
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         if (currentUserId == -1) {
@@ -379,11 +380,11 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-        Boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
+        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
         if (isCharging) {
-            lowBatteryMenu._showChargingCable();
+            lowBatteryMenu.showChargingCable();
         } else {
-            lowBatteryMenu._showChargingCableWithPresenter();
+            lowBatteryMenu.showChargingCableWithPresenter();
         }
     }
 
@@ -1220,6 +1221,7 @@ public class SessionController {
             new SplashScreenMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
         }
+
     }
 
     private void setUserActivityFromOldDatabase() {
