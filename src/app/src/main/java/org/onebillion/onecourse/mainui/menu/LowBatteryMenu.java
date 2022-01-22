@@ -75,65 +75,63 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         }
     }
 
-    public void _showChargingCable() {
-        OBUtils.runOnOtherThread(() -> showChargingCable());
-    }
-
-    private void showChargingCable() {
-        setStatus(STATUS_BUSY);
-        setTabletStatus(0);
-        try {
-            animateCharging();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void showChargingCable() {
+        OBUtils.runOnOtherThread(() -> {
+            setStatus(STATUS_BUSY);
+            setTabletStatus(0);
+            try {
+                animateCharging();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 //        try {
 //            if (!this._aborting)
 //                OBSystemsManager.sharedManager.screenLock();
 //        } catch (Exception e) {
 //            e.printStackTrace();
 //        }
-        setTabletStatus(-1);
-        setStatus(STATUS_IDLE);
+            setTabletStatus(-1);
+            setStatus(STATUS_IDLE);
+        });
     }
 
-    public void _showChargingCableWithPresenter() {
-        OBUtils.runOnOtherThread(() -> showChargingCableWithPresenter());
+
+    public void showChargingCableWithPresenter() {
+        OBUtils.runOnOtherThread(() -> {
+
+            setStatus(STATUS_BUSY);
+
+            walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
+            try {
+                waitForSecs(0.3f);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "battery", "DEMO"), this);
+                waitForSecs(0.3f);
+                presenter.moveHandfromIndex(0, 4, 0.5);
+                final OBSectionController controller = this;
+                OBUtils.runOnOtherThread(() -> presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "battery", "DEMO2"), controller));
+
+                animateCable();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            walkPresenterOut();
+            try {
+                if (!this._aborting)
+                    OBSystemsManager.sharedManager.screenLock();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            setTabletStatus(-1);
+            setStatus(STATUS_IDLE);
+        });
     }
 
-    private void showChargingCableWithPresenter() {
-        setStatus(STATUS_BUSY);
-
-        walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
-        try {
-            waitForSecs(0.3f);
-            presenter.speak(
-                    (List<Object>) (Object) getAudioForScene(
-                            "battery", "DEMO"), this);
-            waitForSecs(0.3f);
-            presenter.moveHandfromIndex(0, 4, 0.5);
-            final OBSectionController controller = this;
-            OBUtils.runOnOtherThread(() -> presenter.speak(
-                    (List<Object>) (Object) getAudioForScene(
-                            "battery", "DEMO2"), controller));
-
-            animateCable();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        walkPresenterOut();
-        try {
-            if (!this._aborting)
-                OBSystemsManager.sharedManager.screenLock();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        setTabletStatus(-1);
-        setStatus(STATUS_IDLE);
-
-    }
 
     @SuppressWarnings("ConstantConditions")
     private void animateCharging() throws Exception {
