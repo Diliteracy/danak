@@ -7,7 +7,7 @@ import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBPresenter;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
@@ -71,7 +71,7 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithInstance(this, false, true,

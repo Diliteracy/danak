@@ -5,7 +5,7 @@ import android.opengl.GLSurfaceView;
 import android.view.View;
 
 import org.onebillion.onecourse.mainui.controller.OBViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 /**
  * Created by alan on 02/05/16.
@@ -23,7 +23,7 @@ public class OBGLView extends GLSurfaceView
             public void onLayoutChange(View v, int left, int top, int right, int bottom, int
                     oldLeft, int oldTop, int oldRight, int oldBottom)
             {
-                KCIS_ConfigManager.getInstance().updateGraphicScale(right-left,bottom-top);
+                ConfigManager.getInstance().updateGraphicScale(right-left,bottom-top);
             }
         });
     }

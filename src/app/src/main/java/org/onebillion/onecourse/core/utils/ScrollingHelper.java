@@ -6,7 +6,7 @@ import android.util.ArrayMap;
 import android.util.MutableBoolean;
 
 import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.util.Map;
 
@@ -63,7 +63,7 @@ public class ScrollingHelper
 
     public static void prepareForScrollMeasure(OBControl con)
     {
-        float startSpeed = KCIS_ConfigManager.getInstance().applyGraphicScale(0.1f);
+        float startSpeed = ConfigManager.getInstance().applyGraphicScale(0.1f);
         prepareForScrollMeasureTickValue(con, 0.0025f, 0.99f, startSpeed, startSpeed);
     }
 

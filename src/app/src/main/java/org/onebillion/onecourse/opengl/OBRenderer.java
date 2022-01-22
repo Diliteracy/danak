@@ -7,7 +7,7 @@ import android.opengl.GLSurfaceView;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,7 +120,7 @@ public class OBRenderer implements GLSurfaceView.Renderer
         glViewport(0, 0, width, height);
         w = width;
         h = height;
-        KCIS_ConfigManager.getInstance().updateGraphicScale(w, h);
+        ConfigManager.getInstance().updateGraphicScale(w, h);
     }
 
     /**
