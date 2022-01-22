@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20170620.085053992">
+	<!--    sara (default)    -->
+
 	<event id="intro">
 		<phrasegroup id="DEMO">
 			<phrase>1_rememberyoucantouchthistohearmeagain</phrase>
@@ -205,6 +207,218 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_rememberyoucantouchthistohearmeagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowtouchthecupboarddoor</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_nowtouchthecupboarddoor</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sam_1_nowtouchthecupboarddoor</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1b3">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_itopens</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1c">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_look</phrase>
+			<phrase>sam_1_thisbatisinsidethecupboard</phrase>
+			<phrase>sam_1_thisdrumisoutsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_yourturn</phrase>
+			<phrase>sam_1_choosetheshoethatisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_choosetheshoethatisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheshoethatisinsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheshoethatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_choosetheshoethatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheshoethatisoutsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheschoolbagthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_choosetheschoolbagthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheschoolbagthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheschoolbagthatisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_choosetheschoolbagthatisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheschoolbagthatisinsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichclockisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichclockisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichclockisoutsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichbookisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichbookisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichbookisinsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_choosetheballthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_choosetheballthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_choosetheballthatisoutsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_whichdrumisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_whichdrumisinsidethecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_whichdrumisinsidethecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_nowtouchthiscupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1l2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_touchthiscupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_takethebluebowloutofthecupboardandputitonthetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_takethebluebowloutofthecupboardandputitonthetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sam_1_touchthebluebowlanddragitontothetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_movethebluebowlontothetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sam_1_movethebluebowlontothetable</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_taketheyellowjugoutofthecupboardandputitonthetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_movetheyellowjugontothetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_movetheyellowjugontothetable</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_lookatthewhiteplateonthetable</phrase>
+			<phrase>sam_1_putitintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_putthewhiteplateintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_putthewhiteplateintothecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putthegreencupintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_putthegreencupintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_putthegreencupintothecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_putthebluetinintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_putthebluetinintothecupboard</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_1_putthebluetinintothecupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_1r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_1_nowtakeeverythingoutofthecupboardandputitonthetable</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_1_takeeverythingoutofthecupboardandputitonthetable</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_1_verygoodyouchosethingsthatwereinsideandoutsideacupboardandyoumovedthingsintoandoutofacupboard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="tap">
 			<phrase>pop_snap</phrase>
 		</phrasegroup>

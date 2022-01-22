@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20170620.225710152">
+	<!--    sara (default)   -->
+
 	<event id="7a">
 		<phrasegroup id="DEMO">
 			<phrase>7_lookatthethreechildren</phrase>
@@ -269,6 +271,282 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam   -->
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_lookatthethreechildren</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_7_sheisinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_7_heisontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_7_sheisontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_choosethechildinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethechildinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethechildinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethechildontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethechildontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethechildontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichchildisontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichchildisontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichchildisontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichflowerpotisontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichflowerpotisontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichflowerpotisontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowchoosetheflowerpotontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheflowerpotontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheflowerpotontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosetheflowerpotinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheflowerpotinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheflowerpotinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethegiraffeinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethegiraffeinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethegiraffeinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichgiraffeisontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichgiraffeisontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichgiraffeisontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichgiraffeisontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichgiraffeisontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichgiraffeisontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethefishontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethefishontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethefishontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethesheepontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethesheepontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethesheepontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethedinosaurinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethedinosaurinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethedinosaurinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowtherearejusttwochildren</phrase>
+			<phrase>sam_7_whichchildisontheright_7n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichchildisontheright_7n</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichchildisontheright_7n</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethetreeontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethetreeontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethetreeontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethehouseontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethehouseontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethehouseontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethepictureontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethepictureontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethepictureontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosetheumbrellaontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheumbrellaontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheumbrellaontheright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethechairinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethechairinthemiddle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethechairinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowlookattheblueballoon</phrase>
+			<phrase>sam_7_choosethenextballoonontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_lookattheblueballoon</phrase>
+			<phrase>sam_7_choosethenextballoonontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_lookattheblueballoon</phrase>
+			<phrase>sam_7_choosethenextballoonontheleft</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7u">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosetheballoontotherightoftheblueballoon</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheballoontotherightoftheblueballoon</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheballoontotherightoftheblueballoon</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7v">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_lookatthegreystar</phrase>
+			<phrase>sam_7_choosethenextstarontheright</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethenextstartotherightofthegreystar</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethenextstartotherightofthegreystar</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7w">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_lookatthewhitestar</phrase>
+			<phrase>sam_7_choosethenextstarontheleft</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethenextstartotheleftofthewhitestar</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethenextstartotheleftofthewhitestar</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_verygoodyoupickedoutthingsontheleftandontherightandinthemiddle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="tap">
 			<phrase>pop_snap</phrase>
 		</phrasegroup>
