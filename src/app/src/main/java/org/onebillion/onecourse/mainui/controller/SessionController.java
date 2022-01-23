@@ -200,6 +200,8 @@ public class SessionController {
         updateListStatusLabel();
 
         chooseUnits();
+
+        onBatteryStatusReceived();
     }
 
     /**
@@ -1218,7 +1220,6 @@ public class SessionController {
                     "presenterName=" + getPresenterNameOfActiveList());
         }
 
-        onBatteryStatusReceived();
     }
 
     private void setUserActivityFromOldDatabase() {
