@@ -26,6 +26,7 @@ public class SecretDialog {
     private final List<RectF> secretBoxUnlockList = new ArrayList<>();
     private int secretBoxTouchIndex = 0;
     private final OC_Menu menu;
+    private boolean isDialogOpen = false;
 
     public SecretDialog(OC_Menu menu) {
         this.menu = menu;
@@ -41,7 +42,7 @@ public class SecretDialog {
     }
 
     public void checkSecretTouchBox(PointF pt) {
-        if (secretBoxUnlockList.size() > secretBoxTouchIndex) {
+        if (secretBoxUnlockList.size() > secretBoxTouchIndex && !isDialogOpen) {
             if (secretBoxUnlockList.get(secretBoxTouchIndex).contains(pt.x, pt.y)) {
                 menu.setStatus(STATUS_BUSY);
                 secretBoxTouchIndex++;
@@ -92,14 +93,20 @@ public class SecretDialog {
             return false;
         });
 
+        isDialogOpen = true;
+
+        dialog.setOnCancelListener(dialog1 -> isDialogOpen = false);
+
         OBUtils.runOnOtherThreadDelayed(30, () -> {
-            if (dialog != null && dialog.isShowing()) {
+            if (dialog.isShowing()) {
                 dialog.cancel();
             }
         });
     }
 
     private void checkPasswordAndProceed(String pass, EditText alertPopup) {
+        isDialogOpen = false;
+
         InputMethodManager imm = (InputMethodManager) MainActivity.mainActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.hideSoftInputFromWindow(alertPopup.getWindowToken(), 0);
 
