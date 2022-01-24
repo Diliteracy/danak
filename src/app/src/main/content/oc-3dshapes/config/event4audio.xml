@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="4a">
 		<phrasegroup id="DEMO">
 			<phrase>4_letsvisitthechildrentheyareplayingintents</phrase>
@@ -294,6 +297,337 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="magic_harp">
+			<phrase>magic_harp_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="cube_rotate">
+			<phrase>cube_rotate_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="scene_change">
+			<phrase>magic_harp_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="text">
+			<phrase>ping_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="tent_zoom">
+			<phrase>object_grow_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_shrink">
+			<phrase>object_shrink</phrase>
+		</phrasegroup>
+		<phrasegroup id="note1">
+			<phrase>note_beepey_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note2">
+			<phrase>note_beepey_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="note3">
+			<phrase>note_beepey_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="note4">
+			<phrase>note_beepey_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="tap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_4a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_letsvisitthechildrentheyareplayingintents</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_tentsarethreedshapeschooseoneofthem</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_chooseoneofthetents</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sam_4_nowchoosetheboystent</phrase>
+			<phrase>sam_4_nowchoosethegirlstent</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2.REPEAT">
+			<phrase>sam_4_nowchoosetheboystent</phrase>
+			<phrase>sam_4_nowchoosethegirlstent</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchitagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4c3">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thisthreedshapeiscalledacone</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_thissayscone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thetopoftheconeispointed</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchthepoint</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthepointofthecone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d3">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thispartiscurved</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d4">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthecurvedpartofthecone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d5">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_nowtouchtheconetoseethebottomofit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d6">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_nowtouchtheconetoseethebottomofit</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4d7">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_itisaflatface</phrase>
+			<phrase>sam_4_wecallitthebaseofthecone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_lookatthesetwodshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4e2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_whichonematchesthebaseofthecone</phrase>
+			<phrase>sam_4_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_whichshapematchesthebaseofthecone</phrase>
+			<phrase>sam_4_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_yesthebaseisacircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichshapematchesthebaseofthecone</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_soletschecktheconeagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_itispointedatthetop</phrase>
+			<phrase>sam_4_thispartiscurved_4f</phrase>
+			<phrase>sam_4_andthebaseisacircle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowtouchtheconetoputitaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_nowtouchtheconetoputitaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchitagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4h3">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thisthreedshapeiscalledapyramid</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_thissayspyramid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchthepyramid</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthepyramid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_lookithasapointatthetop</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4j2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_touchthepoint_4j2</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthepoint_4j2</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thisisaface</phrase>
+			<phrase>sam_4_letsseehowmanyfacesthereare</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_toucheachfaceandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_toucheachfaceandcountwithme</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_three</phrase>
+			<phrase>sam_4_four</phrase>
+			<phrase>sam_4_andthefaceatthebottomfive</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4k3">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thepyramidhasfivefaces</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4l">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_lookatthisface</phrase>
+			<phrase>sam_4_herearesometwodshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4l2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_whichshapematchesthefaceofthepyramid</phrase>
+			<phrase>sam_4_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_whichshapematchesthefaceofthepyramid</phrase>
+			<phrase>sam_4_chooseit</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_yesitsatriangle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichshapematchesthefaceofthepyramid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4m">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_fourfacesofthispyramidaretriangleslook</phrase>
+			<phrase>sam_4_one</phrase>
+			<phrase>sam_4_two</phrase>
+			<phrase>sam_4_three</phrase>
+			<phrase>sam_4_four</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowtouchthepyramidtoseethefifthface</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthepyramid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4o">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_thisisthefaceatthebottomofthepyramid</phrase>
+			<phrase>sam_4_wecallitthebase</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_4_lookatthetwodshapesagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4o2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_whichshapematchesthebaseofthepyramid</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_whichshapematchesthebaseofthepyramid</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_4_yesthebaseisasquare</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_whichshapematchesthebaseofthepyramid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4p">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_soletscheckallthat</phrase>
+			<phrase>sam_4_thepyramidhasapointatthetop</phrase>
+			<phrase>sam_4_fourofitsfivefacesaretriangles</phrase>
+			<phrase>sam_4_thebaseisasquare</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowtouchthepyramidtoputitaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_touchthepyramidtoputitaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4r2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_nowchoosetwoothertentsthatlooklikecones</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_nowchoosetwoothertentsthatlooklikecones</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_choosetwotentsthatlooklikecones</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_4s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_4_howmanyofthesetentsareshapedlikepyramids</phrase>
+			<phrase>sam_4_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_4_howmanyofthesetentsareshapedlikepyramids</phrase>
+			<phrase>sam_4_choosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_4_lookagain</phrase>
+			<phrase>sam_4_howmanyofthesetentsareshapedlikepyramids</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_4_welldoneyoumettheconeandthepyramidtheyarethreedshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="magic_harp">
 			<phrase>magic_harp_1</phrase>
 		</phrasegroup>

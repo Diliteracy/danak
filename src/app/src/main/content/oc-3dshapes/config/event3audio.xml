@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="3a">
 		<phrasegroup id="DEMO">
 			<phrase>3_thisislily</phrase>
@@ -253,6 +256,299 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="magic_harp_2">
+			<phrase>magic_harp_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_shrink">
+			<phrase>object_shrink</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_grow_1">
+			<phrase>object_grow_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="cube_rotate_1">
+			<phrase>cube_rotate_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note1">
+			<phrase>note_beepey_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="note2">
+			<phrase>note_beepey_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="note3">
+			<phrase>note_beepey_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="note4">
+			<phrase>note_beepey_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="text">
+			<phrase>ping_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="candle">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="light">
+			<phrase>ping4</phrase>
+		</phrasegroup>
+		<phrasegroup id="tap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_thisislily</phrase>
+			<phrase>sam_3_itsherbirthdayandsheshavingaparty</phrase>
+			<phrase>sam_3_lookherpartyhat</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_herbirthdaycake</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_3_andherpresentsfromherfriends</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_3_choosetheball</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3a2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosetheball</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchittostopitbouncing</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchtheballtostopitbouncing</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sam_3_aballisathreedshape</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchtheball</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_thisthreedshapeiscalledasphere</phrase>
+			<phrase>sam_3_thissayssphere</phrase>
+			<phrase>sam_3_asphereiscompletelyround</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_howmanycornersdoesithave</phrase>
+			<phrase>sam_3_chooseanumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_howmanycornersdoesithave</phrase>
+			<phrase>sam_3_chooseanumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_yourerightaspherehasnocornersitisround</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_lookagain</phrase>
+			<phrase>sam_3_howmanycornersdoesithave</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowtouchthespheretoputitaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowtouchthespheretoputitaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nextwhosgotthetinoforangejuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethechildwiththetinoforangejuice</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_yeslily</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_lookagain</phrase>
+			<phrase>sam_3_choosethechildwiththetinoforangejuice</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchthetin</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_thisthreedshapeisacylinder</phrase>
+			<phrase>sam_3_thissayscylinder</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchthecylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchthecylinder</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_look</phrase>
+			<phrase>sam_3_ithasaflatfacehere</phrase>
+			<phrase>sam_3_andhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_thispartiscurved</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchaflatface</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchaflatface</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_square</phrase>
+			<phrase>sam_3_rectangle</phrase>
+			<phrase>sam_3_triangle</phrase>
+			<phrase>sam_3_circle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i2">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichonematchestheflatfaceofthecylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichshapematchestheflatfaceofthecylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_yesthefaceisacircle</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_lookagain</phrase>
+			<phrase>sam_3_whichshapematchestheflatfaceofthecylinder</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_soletscheckagain</phrase>
+			<phrase>sam_3_twoflatfaces</phrase>
+			<phrase>sam_3_thispartiscurved_3j</phrase>
+			<phrase>sam_3_thetwoflatfacesarecirclestheyarethesamesize</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowtouchthecylindertoputitaway</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowtouchthecylindertoputitaway</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_soletsseewhatshapesyoucanfindattheparty</phrase>
+			<phrase>sam_3_choosetwospheres</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchtwospheres</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_thatsnotasphere</phrase>
+			<phrase>sam_3_lookagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_findtwocylinders</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_findtwocylinders</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_thatsnotacylinder</phrase>
+			<phrase>sam_3_lookagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowtouchthecake</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchthecake</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n2">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_lilyissixtoday</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n3">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_touchthecaketoputsixcandlesonit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_touchthecake</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n4">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_lookatthecake</phrase>
+			<phrase>sam_3_howmanycylinderscanyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO.REPEAT">
+			<phrase>sam_3_howmanycylinderscanyousee</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n5">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_countthenchoosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_countthenchoosethenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_lookagain</phrase>
+			<phrase>sam_3_howmanycylinderscanyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_3_welldone</phrase>
+			<phrase>sam_3_thecakeisacylinder</phrase>
+			<phrase>sam_3_soiseachcandle</phrase>
+			<phrase>sam_3_thatmakessevencylindersaltogether</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowtouchthecaketolightthecandles</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_nowtouchthecaketolightthecandles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyoumetthesphereandthecylindertheyarethreedshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="magic_harp_2">
 			<phrase>magic_harp_2</phrase>
 		</phrasegroup>
