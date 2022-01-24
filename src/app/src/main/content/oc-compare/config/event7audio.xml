@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="7a">
 		<phrasegroup id="DEMO">
 			<phrase>7_comparethetoytrains</phrase>
@@ -174,6 +177,187 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_7a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_comparethetoytrains</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_7_thisoneislonger</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_7_thisoneisshorter</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_whichtrainislonger</phrase>
+			<phrase>sam_7_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichtrainislonger</phrase>
+			<phrase>sam_7_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichtrainislonger</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichbusisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichbusisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichbusisshorter</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichcarislonger</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichcarislonger</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichcarislonger</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowtherearethreetoytrains</phrase>
+			<phrase>sam_7_choosetheshortesttrain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheshortesttrain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheshortesttrain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethelongestcar</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethelongestcar</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethelongestcar</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosetheshortestsofa</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheshortestsofa</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheshortestsofa</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosethelongestwall</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosethelongestwall</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosethelongestwall</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_choosetheshortestbelt</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_choosetheshortestbelt</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_choosetheshortestbelt</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7j">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_look</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_7_nowthelongesttrainisfirst</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_yourturn</phrase>
+			<phrase>sam_7_putthetoytrainsinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_putthetoytrainsinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_putthetoytrainsinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_putthenecklacesinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_putthenecklacesinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_putthenecklacesinorderfromlongesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_putthebeltsinorderfromshortesttolongest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_putthebeltsinorderfromshortesttolongest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_putthebeltsinorderfromshortesttolongest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_nowlookatthefish</phrase>
+			<phrase>sam_7_whichtwofisharethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichtwofisharethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichtwofisharethesamelength</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_7o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_7_whichtwonecklacesarethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_7_whichtwonecklacesarethesamelength</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_7_whichtwonecklacesarethesamelength</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_7_welldoneyoupractisedwithlongerandshorterandlongestandshortestandthesamelength</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="tap">
 			<phrase>pop_snap</phrase>
 		</phrasegroup>
