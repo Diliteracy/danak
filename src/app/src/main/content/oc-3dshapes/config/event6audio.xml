@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
+
+	<!--    sara (default)    -->
+
 	<event id="6a">
 		<phrasegroup id="DEMO">
 			<phrase>6_somethingishidinghere</phrase>
@@ -302,6 +305,336 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="object_touch">
+			<phrase>object_touch</phrase>
+		</phrasegroup>
+		<phrasegroup id="segment_tick">
+			<phrase>click_snap_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="xylophone_1">
+			<phrase>xylophone_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="xylophone_2">
+			<phrase>xylophone_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="xylophone_3">
+			<phrase>xylophone_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="xylophone_4">
+			<phrase>xylophone_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="object_grow">
+			<phrase>object_grow_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="tap">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_6a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_somethingishidinghere</phrase>
+			<phrase>sam_6_itouchthescreentoshowitlikethis</phrase>
+			<phrase>sam_6_itsanorange</phrase>
+			<phrase>sam_6_itislikeasphere</phrase>
+			<phrase>sam_6_soitouchthesphere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_touchthebluepartofthescreentoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchthebluepartofthescreentoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2">
+			<phrase>sam_6_abattery</phrase>
+			<phrase>sam_6_nowchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2.REPEAT">
+			<phrase>sam_6_choosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_yesthebatteryislikeacylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_touchtoseemore</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+			<phrase>sam_6_whichshapedoesthebatterymatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_whatshidinghere</phrase>
+			<phrase>sam_6_showit</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_touchthescreentoshowwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2">
+			<phrase>sam_6_itsabookwhichshapedoesitmatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2.REPEAT">
+			<phrase>sam_6_whichshapedoesthebookmatch</phrase>
+			<phrase>sam_6_touchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_yesthebookislikeacuboid</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_showmore</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+			<phrase>sam_6_whichshapedoesthebookmatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_whatsnext</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2">
+			<phrase>sam_6_aballoonwhichshapedoesitmatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2.REPEAT">
+			<phrase>sam_6_whichshapedoestheballoonmatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_thisballoonisasphere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_showmore</phrase>
+			<phrase>sam_6_thenchooseagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+			<phrase>sam_6_whichshapedoestheballoonmatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_dothesameagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2">
+			<phrase>sam_6_itsafunnel</phrase>
+			<phrase>sam_6_nowchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="STAGE2.REPEAT">
+			<phrase>sam_6_whichshapedoesthefunnelmatch</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_thefunnelislikeacone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_showmore</phrase>
+			<phrase>sam_6_thenchooseagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sam_6_lookagain</phrase>
+			<phrase>sam_6_whichshapedoesthefunnelmatch</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6f">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_nowlook</phrase>
+			<phrase>sam_6_thistimeicanseeonlypartofwhatshiding</phrase>
+			<phrase>sam_6_ithinkitmatchesthis</phrase>
+			<phrase>sam_6_yesasuitcasewhichislikeacuboid</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_whatshidinghere</phrase>
+			<phrase>sam_6_seeifyoucanfindout</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_itsatennisballwhichisasphere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythisone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_yesthedieislikeacube</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+			<phrase>sam_6_exploresomemore</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_haveanothergo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_goodtheglassisacylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+			<phrase>sam_6_exploresomemore</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_andanother</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_findoutwhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_yesthisclockislikeacuboid</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+			<phrase>sam_6_exploresomemore</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6k">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_nextilluseaspecialglasstoseewhatshiding</phrase>
+			<phrase>sam_6_likethis</phrase>
+			<phrase>sam_6_ithinkitsshapedlikeasphere</phrase>
+			<phrase>sam_6_soitouchthesphere_6k</phrase>
+			<phrase>sam_6_yesanapplewhichislikeasphere</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_yourturn</phrase>
+			<phrase>sam_6_usetheglasstoseewhatshidinghere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_acandleitisacylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_trythisone_6m</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_adominoisacuboid</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_whatsnext_6n</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_yesitsapyramidinegypt</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_tryanotherone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_itsanicecreamanditisshapedlikeacone</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6p">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_whatshidinghere_6p</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_itsalogwhichislikeacylinder</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_6q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_6_nowforthelastone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_6_usetheglasstoseewhatshiding</phrase>
+			<phrase>sam_6_thenchoosethematchingshape</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sam_6_itsearthourplanetitslikeasphere</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_6_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_6_welldoneyoumatchedrealobjectstotheirshapes</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
 		<phrasegroup id="object_touch">
 			<phrase>object_touch</phrase>
 		</phrasegroup>
