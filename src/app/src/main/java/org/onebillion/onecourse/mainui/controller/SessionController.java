@@ -1,12 +1,10 @@
 package org.onebillion.onecourse.mainui.controller;
 
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.database.Cursor;
-import android.os.BatteryManager;
 import android.os.Handler;
 import android.widget.Toast;
 
+import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
@@ -88,12 +86,15 @@ public class SessionController {
     private final ApplicationDatabase database;
     private final PreferencesManager preferencesManager;
 
+    // current session fields
     private List<UnitEntity> currentUnits = new ArrayList<>();
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
     private List<List<UnitEntity>> libraryUnits = new ArrayList<>();
     private Disposable disallowHourObservable;
     private long lastActiveUserId = -1;
+    private boolean isInGodMode = false;
+    private int currentGodModePage = 1;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -460,12 +461,15 @@ public class SessionController {
      * زمانی که GridMenu باز میشود این متد کال میشود
      */
     private void onGridMenuOpened() {
-        if (gridOpenedByRemus) {
+        if (isInGodMode) {
+            onGridMenuOpenedInGodMode();
+        } else if (gridOpenedByRemus) {
             onGridMenuOpenedByRemus();
         } else {
             onGridMenuOpenedNormally();
         }
         gridOpenedByRemus = false;
+        isInGodMode = false;
     }
 
     /**
@@ -527,12 +531,24 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
 
-        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedUnitIndexesList(currentUserId,activeList);
+        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedGridMenuUnitIndexes(currentUserId,activeList);
 
         if (completedUnitIndexes != null)
             gridMenu.setIconsStarColor(completedUnitIndexes,starColors);
 
         gridMenu.showPlayZoneBox();
+    }
+
+    private void onGridMenuOpenedInGodMode() {
+        List<String> unitIcons = new ArrayList<>();
+        for (UnitEntity unitEntity : currentUnits) {
+            unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
+        gridMenu.showGrid();
+        gridMenu.showPlayZoneBox();
+
+        updateGodModeGridControls();
     }
 
     /**
@@ -556,14 +572,59 @@ public class SessionController {
      * وقتی بر روی دکمه گرید بعدی در gridMenu کلیک میشود، این متد کال میشود
      */
     private void gridMenuOnNextButtonClicked() {
-        int x = 12;
+        currentGodModePage += 1;
+        updateGodModeGridControls();
+
+        chooseUnitsForGodMode(currentGodModePage);
+        gridMenu.hideGrid();
+        List<String> unitIcons = new ArrayList<>();
+        for (UnitEntity unitEntity : currentUnits) {
+            unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
+        gridMenu.showGrid();
     }
 
     /**
      * وقتی بر روی دکمه گرید قبلی در gridMenu کلیک میشود، این متد کال میشود
      */
     private void gridMenuOnPrevButtonClicked() {
-        int x = 12;
+        currentGodModePage -= 1;
+        updateGodModeGridControls();
+
+        chooseUnitsForGodMode(currentGodModePage);
+        gridMenu.hideGrid();
+        List<String> unitIcons = new ArrayList<>();
+        for (UnitEntity unitEntity : currentUnits) {
+            unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
+        }
+        gridMenu.resetGrid(unitIcons);
+        gridMenu.showGrid();
+    }
+
+    private void updateGodModeGridControls() {
+        long currentUserId = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeListId = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUserId);
+
+        int totalUnits = doOnIoThread(() -> database.unitListDAO()
+                .getUnitCountByListId(activeListId)).intValue();
+        int totalPages = (int) Math.ceil((float) totalUnits / sessionUnitCount);
+        if (currentGodModePage == 1) {
+            gridMenu.hidePreviousGridButton();
+        } else {
+            gridMenu.showPreviousGridButton();
+            gridMenu.makeMenuClickable();
+        }
+        if (currentGodModePage == totalPages) {
+            gridMenu.hideNextGridButton();
+        } else {
+            gridMenu.showNextGridButton();
+            gridMenu.makeMenuClickable();
+        }
+
+        gridMenu.setBottomRightLabel(String.format("صفحه‌ی %s از %s", currentGodModePage, totalPages));
     }
 
     /**
@@ -909,6 +970,34 @@ public class SessionController {
             startUnit(unit, false);
             return;
         }
+        if (password.startsWith("godmode") && !(currentSection instanceof IDisallowHourMenu)) {
+            long currentUserId = preferencesManager.getUnitExtraDataManager()
+                    .getCurrentUser();
+            long activeListId = preferencesManager.getUnitExtraDataManager()
+                    .getActiveStudyList(currentUserId);
+            int totalUnits = doOnIoThread(() -> database.unitListDAO()
+                    .getUnitCountByListId(activeListId)).intValue();
+            int totalPages = (int) Math.ceil((float) totalUnits / sessionUnitCount);
+
+            if (!password.substring(7).isEmpty()
+                    && StringUtils.isNumeric(password.substring(7))
+                    && Integer.parseInt(password.substring(7)) > 0
+                    && Integer.parseInt(password.substring(7)) <= totalPages) {
+                currentGodModePage = Integer.parseInt(password.substring(7));
+            } else if (password.substring(7).isEmpty()) {
+                currentGodModePage = 1;
+            } else {
+                Toast.makeText(MainActivity.mainActivity, "صفحه‌ی مورد نظر یافت نشد.", Toast.LENGTH_LONG).show();
+                currentGodModePage = 1;
+            }
+
+            cleanUpAllSections();
+            chooseUnitsForGodMode(currentGodModePage);
+            isInGodMode = true;
+            new GridMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
         switch (password) {
             case "moroor":
                 if (!(currentSection instanceof IGridMenu)
@@ -932,8 +1021,7 @@ public class SessionController {
                             .getActiveStudyList(currentUserId);
                     preferencesManager.getUnitExtraDataManager()
                             .setWorkDayCompleted(currentUserId, activeListId, false);
-                    new SplashScreenMenu().open(0,
-                            "presenterName=" + getPresenterNameOfActiveList());
+                    chooseUnits();
                 }
                 break;
             case "danak":
@@ -1005,7 +1093,7 @@ public class SessionController {
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
                 int unitIndex = currentUnits.indexOf(currentUnit);
-                preferencesManager.getUnitExtraDataManager().addCompletedUnitIndexesToList(unitIndex,currentUserId,activeList);
+                preferencesManager.getUnitExtraDataManager().addCompletedGridMenuUnitIndex(unitIndex,currentUserId,activeList);
                 
                 gridMenu.animateStarToSmallIcon(unitIndex, starColor);
                 gridMenu.makeMenuClickable();
@@ -1168,10 +1256,11 @@ public class SessionController {
                 return;
             }
 
-            preferencesManager.getUnitExtraDataManager().clearList(currentUserId,activeListId);
-
             currentUnits = doOnIoThread(() -> database.unitListDAO()
                     .getStudyUnits(activeListId, lastCompletedUnitStep + 1, sessionUnitCount));
+
+            preferencesManager.getUnitExtraDataManager()
+                    .resetCompletedGridMenuUnitIndexes(currentUserId,activeListId);
             preferencesManager.getUnitExtraDataManager()
                     .setCurrentStudyUnitIndex(currentUserId, activeListId, 1);
             preferencesManager.getUnitExtraDataManager()
@@ -1185,6 +1274,16 @@ public class SessionController {
         }
 
         showProperMenu();
+    }
+
+    private void chooseUnitsForGodMode(int pageNumber) {
+        long currentUserId = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeListId = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUserId);
+
+        currentUnits = doOnIoThread(() -> database.unitListDAO()
+                .getStudyUnits(activeListId, (pageNumber - 1) * sessionUnitCount + 1, sessionUnitCount));
     }
 
     private void showProperMenu() {
