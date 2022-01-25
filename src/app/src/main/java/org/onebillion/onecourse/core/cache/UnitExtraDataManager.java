@@ -95,15 +95,15 @@ public class UnitExtraDataManager {
         return prefs.getBoolean(SHOULD_SHOW_ABOUT_US, true);
     }
 
-    public void addCompletedUnitIndexesToList(int unitIndex, long userId, long listId) {
+    public void addCompletedGridMenuUnitIndex(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();
-        List<Integer> unitIndexes = getCompletedUnitIndexesList(userId, listId);
+        List<Integer> unitIndexes = getCompletedGridMenuUnitIndexes(userId, listId);
         unitIndexes.add(unitIndex);
         String json = gson.toJson(unitIndexes);
         prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();
     }
 
-    public List<Integer> getCompletedUnitIndexesList(long userId, long listId) {
+    public List<Integer> getCompletedGridMenuUnitIndexes(long userId, long listId) {
         String json = prefs.getString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, "");
         Gson gson = new Gson();
         Type type = new TypeToken<ArrayList<Integer>>() {
@@ -115,8 +115,7 @@ public class UnitExtraDataManager {
             return result;
     }
 
-    public void clearList(long userId, long listId) {
+    public void resetCompletedGridMenuUnitIndexes(long userId, long listId) {
         prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, "").apply();
-
     }
 }
