@@ -93,8 +93,8 @@ public class SessionController {
     private List<List<UnitEntity>> libraryUnits = new ArrayList<>();
     private Disposable disallowHourObservable;
     private long lastActiveUserId = -1;
-    private boolean isInGodMode = false;
-    private int currentGodModePage = 1;
+    private boolean isInExplorerMode = false;
+    private int currentExplorerModePage = 1;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -461,15 +461,15 @@ public class SessionController {
      * زمانی که GridMenu باز میشود این متد کال میشود
      */
     private void onGridMenuOpened() {
-        if (isInGodMode) {
-            onGridMenuOpenedInGodMode();
+        if (isInExplorerMode) {
+            onGridMenuOpenedInExplorerMode();
         } else if (gridOpenedByRemus) {
             onGridMenuOpenedByRemus();
         } else {
             onGridMenuOpenedNormally();
         }
         gridOpenedByRemus = false;
-        isInGodMode = false;
+        isInExplorerMode = false;
     }
 
     /**
@@ -539,7 +539,7 @@ public class SessionController {
         gridMenu.showPlayZoneBox();
     }
 
-    private void onGridMenuOpenedInGodMode() {
+    private void onGridMenuOpenedInExplorerMode() {
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
             unitIcons.add(getStudyUnitSmallIconPath(unitEntity.getIcon()));
@@ -548,7 +548,7 @@ public class SessionController {
         gridMenu.showGrid();
         gridMenu.showPlayZoneBox();
 
-        updateGodModeGridControls();
+        updateExplorerModeGridControls();
     }
 
     /**
@@ -572,10 +572,10 @@ public class SessionController {
      * وقتی بر روی دکمه گرید بعدی در gridMenu کلیک میشود، این متد کال میشود
      */
     private void gridMenuOnNextButtonClicked() {
-        currentGodModePage += 1;
-        updateGodModeGridControls();
+        currentExplorerModePage += 1;
+        updateExplorerModeGridControls();
 
-        chooseUnitsForGodMode(currentGodModePage);
+        chooseUnitsForExplorerMode(currentExplorerModePage);
         gridMenu.hideGrid();
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
@@ -589,10 +589,10 @@ public class SessionController {
      * وقتی بر روی دکمه گرید قبلی در gridMenu کلیک میشود، این متد کال میشود
      */
     private void gridMenuOnPrevButtonClicked() {
-        currentGodModePage -= 1;
-        updateGodModeGridControls();
+        currentExplorerModePage -= 1;
+        updateExplorerModeGridControls();
 
-        chooseUnitsForGodMode(currentGodModePage);
+        chooseUnitsForExplorerMode(currentExplorerModePage);
         gridMenu.hideGrid();
         List<String> unitIcons = new ArrayList<>();
         for (UnitEntity unitEntity : currentUnits) {
@@ -602,7 +602,7 @@ public class SessionController {
         gridMenu.showGrid();
     }
 
-    private void updateGodModeGridControls() {
+    private void updateExplorerModeGridControls() {
         long currentUserId = preferencesManager.getUnitExtraDataManager()
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
@@ -611,20 +611,20 @@ public class SessionController {
         int totalUnits = doOnIoThread(() -> database.unitListDAO()
                 .getUnitCountByListId(activeListId)).intValue();
         int totalPages = (int) Math.ceil((float) totalUnits / sessionUnitCount);
-        if (currentGodModePage == 1) {
+        if (currentExplorerModePage == 1) {
             gridMenu.hidePreviousGridButton();
         } else {
             gridMenu.showPreviousGridButton();
             gridMenu.makeMenuClickable();
         }
-        if (currentGodModePage == totalPages) {
+        if (currentExplorerModePage == totalPages) {
             gridMenu.hideNextGridButton();
         } else {
             gridMenu.showNextGridButton();
             gridMenu.makeMenuClickable();
         }
 
-        gridMenu.setBottomRightLabel(String.format("صفحه‌ی %s از %s", currentGodModePage, totalPages));
+        gridMenu.setBottomRightLabel(String.format("صفحه‌ی %s از %s", currentExplorerModePage, totalPages));
     }
 
     /**
@@ -970,7 +970,7 @@ public class SessionController {
             startUnit(unit, false);
             return;
         }
-        if (password.startsWith("godmode") && !(currentSection instanceof IDisallowHourMenu)) {
+        if (password.startsWith("explorer") && !(currentSection instanceof IDisallowHourMenu)) {
             long currentUserId = preferencesManager.getUnitExtraDataManager()
                     .getCurrentUser();
             long activeListId = preferencesManager.getUnitExtraDataManager()
@@ -979,21 +979,21 @@ public class SessionController {
                     .getUnitCountByListId(activeListId)).intValue();
             int totalPages = (int) Math.ceil((float) totalUnits / sessionUnitCount);
 
-            if (!password.substring(7).isEmpty()
-                    && StringUtils.isNumeric(password.substring(7))
-                    && Integer.parseInt(password.substring(7)) > 0
-                    && Integer.parseInt(password.substring(7)) <= totalPages) {
-                currentGodModePage = Integer.parseInt(password.substring(7));
-            } else if (password.substring(7).isEmpty()) {
-                currentGodModePage = 1;
+            if (!password.substring(8).isEmpty()
+                    && StringUtils.isNumeric(password.substring(8))
+                    && Integer.parseInt(password.substring(8)) > 0
+                    && Integer.parseInt(password.substring(8)) <= totalPages) {
+                currentExplorerModePage = Integer.parseInt(password.substring(8));
+            } else if (password.substring(8).isEmpty()) {
+                currentExplorerModePage = 1;
             } else {
                 Toast.makeText(MainActivity.mainActivity, "صفحه‌ی مورد نظر یافت نشد.", Toast.LENGTH_LONG).show();
-                currentGodModePage = 1;
+                currentExplorerModePage = 1;
             }
 
             cleanUpAllSections();
-            chooseUnitsForGodMode(currentGodModePage);
-            isInGodMode = true;
+            chooseUnitsForExplorerMode(currentExplorerModePage);
+            isInExplorerMode = true;
             new GridMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
             return;
@@ -1276,7 +1276,7 @@ public class SessionController {
         showProperMenu();
     }
 
-    private void chooseUnitsForGodMode(int pageNumber) {
+    private void chooseUnitsForExplorerMode(int pageNumber) {
         long currentUserId = preferencesManager.getUnitExtraDataManager()
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
