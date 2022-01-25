@@ -100,10 +100,12 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         nextGridButton.setBottom(bounds().bottom);
         nextGridButton.setLeft(
                 MainViewController().bounds().width() / 2.0f + box.width() / 2);
+        hideNextGridButton();
         previousGridButton = OBUtils.buttonFromSVGName("prev");
         previousGridButton.setBottom(bounds().bottom);
         previousGridButton.setRight(
                 MainViewController().bounds().width() / 2.0f - box.width() / 2);
+        hidePreviousGridButton();
 
         // create a PasswordVerifier
         secretDialog = new SecretDialog(this);
