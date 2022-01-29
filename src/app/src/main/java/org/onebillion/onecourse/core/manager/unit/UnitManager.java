@@ -102,10 +102,11 @@ public class UnitManager {
             String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
             JsonListEntity jsonListEntity = gson.fromJson(json, JsonListEntity.class);
             String jsonFileName = FilenameUtils.getBaseName(jsonFile.getName());
+            String xmlFileName = jsonFileName + ".xml";
 
             // update ListEntity if find it in database
             long listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(jsonFileName));
+                    database.listDAO().getListIdByName(xmlFileName));
             if (listId != 0) {
                 updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
@@ -195,7 +196,12 @@ public class UnitManager {
             }
             level += 1;
         }
+        // insert new unitlists and update old ones
         doOnIoThread(() -> database.unitListDAO().insertUnitLists(unitListEntities));
+
+        // remove unitlists which their step is bigger than the last step in json list
+        int finalStep1 = step;
+        doOnIoThread(() -> database.unitListDAO().removeRedundantUnitLists(listId, finalStep1));
     }
 
     private ListStatusEntity getStatusWithUnitCountOccurrence(long unitCount, int occurrence) {
