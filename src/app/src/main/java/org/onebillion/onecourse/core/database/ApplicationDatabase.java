@@ -22,7 +22,7 @@ import org.onebillion.onecourse.core.database.converter.EnumConverter;
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 3)
+        version = 4)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";
@@ -43,7 +43,7 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .build();
         return instance;
     }
@@ -63,6 +63,30 @@ public abstract class ApplicationDatabase extends RoomDatabase {
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("ALTER TABLE ListEntity "
                     + " ADD COLUMN presenterName TEXT");
+        }
+    };
+
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("DELETE FROM ListEntity WHERE NOT (id IN " +
+                    "(SELECT MIN(id) FROM ListEntity GROUP BY type, ListEntity.'order'))");
+
+            database.execSQL("CREATE TABLE useractivity_temp(" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "userId INTEGER NOT NULL, " +
+                    "unitListId INTEGER NOT NULL, " +
+                    "timeStamp INTEGER NOT NULL, " +
+                    "skipped INTEGER NOT NULL, " +
+                    "CONSTRAINT fk_UserEntity_UserActivityEntity " +
+                    "FOREIGN KEY (userId) REFERENCES UserEntity(id) " +
+                    "ON DELETE NO ACTION, " +
+                    "CONSTRAINT fk_UnitListEntity_UserActivityEntity " +
+                    "FOREIGN KEY (unitListId) REFERENCES UnitListEntity(id) " +
+                    "ON DELETE NO ACTION)");
+            database.execSQL("INSERT INTO useractivity_temp SELECT * FROM UserActivityEntity");
+            database.execSQL("DROP TABLE UserActivityEntity");
+            database.execSQL("ALTER TABLE useractivity_temp RENAME TO UserActivityEntity");
         }
     };
 }

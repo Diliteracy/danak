@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FilenameUtils;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.entity.JsonListEntity;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
@@ -100,26 +101,46 @@ public class UnitManager {
         for (File jsonFile : allFiles) {
             String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
             JsonListEntity jsonListEntity = gson.fromJson(json, JsonListEntity.class);
+            String jsonFileName = FilenameUtils.getBaseName(jsonFile.getName());
+            String xmlFileName = jsonFileName + ".xml";
 
-            // update ListEntity
+            // update ListEntity if find it in database
             long listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(jsonListEntity.getName()));
-            if (listId == 0) {
-                loadList(jsonListEntity, type);
+                    database.listDAO().getListIdByName(xmlFileName));
+            if (listId != 0) {
+                updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
             }
+            listId = doOnIoThread(() ->
+                    database.listDAO().getListIdByName(jsonListEntity.getName()));
+            if (listId != 0) {
+                updateList(listId, jsonListEntity, type, jsonFileName);
+                continue;
+            }
+            // for backward compatibility Todo: remove if it's not needed anymore
+            if (jsonFileName.equals("danak4")) {
+                listId = doOnIoThread(() ->
+                        database.listDAO().getListIdByName("داناک ۴"));
+                if (listId != 0) {
+                    updateList(listId, jsonListEntity, type, jsonFileName);
+                    continue;
+                }
+            }
 
-            updateList(listId, jsonListEntity, type);
+            // list not found in database. add it
+            loadList(jsonListEntity, type, jsonFileName);
         }
     }
 
-    private void loadList(JsonListEntity jsonListEntity, ListTypeEntity type) {
-        ListEntity listEntity = new ListEntity(jsonListEntity.getName(),
+    private void loadList(JsonListEntity jsonListEntity, ListTypeEntity type, String jsonFileName) {
+        ListEntity listEntity = new ListEntity(
+                jsonFileName,
                 String.valueOf(jsonListEntity.getToken()),
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName());
+                jsonListEntity.getPresenterName()
+        );
 
         long listId = doOnIoThread(() -> database.listDAO().insert(listEntity));
 
@@ -137,13 +158,20 @@ public class UnitManager {
         doOnIoThread(() -> database.unitListDAO().insertUnitLists(unitListEntities));
     }
 
-    private void updateList(long listId, JsonListEntity jsonListEntity, ListTypeEntity type) {
-        ListEntity listEntity = new ListEntity(jsonListEntity.getName(),
+    private void updateList(
+            long listId,
+            JsonListEntity jsonListEntity,
+            ListTypeEntity type,
+            String jsonFileName
+    ) {
+        ListEntity listEntity = new ListEntity(
+                jsonFileName,
                 String.valueOf(jsonListEntity.getToken()),
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName());
+                jsonListEntity.getPresenterName()
+        );
         listEntity.setId(listId);
         doOnIoThread(() -> database.listDAO().update(listEntity));
 
@@ -168,7 +196,12 @@ public class UnitManager {
             }
             level += 1;
         }
+        // insert new unitlists and update old ones
         doOnIoThread(() -> database.unitListDAO().insertUnitLists(unitListEntities));
+
+        // remove unitlists which their step is bigger than the last step in json list
+        int finalStep1 = step;
+        doOnIoThread(() -> database.unitListDAO().removeRedundantUnitLists(listId, finalStep1));
     }
 
     private ListStatusEntity getStatusWithUnitCountOccurrence(long unitCount, int occurrence) {
