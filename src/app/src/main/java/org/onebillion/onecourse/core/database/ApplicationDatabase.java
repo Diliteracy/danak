@@ -71,6 +71,22 @@ public abstract class ApplicationDatabase extends RoomDatabase {
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("DELETE FROM ListEntity WHERE NOT (id IN " +
                     "(SELECT MIN(id) FROM ListEntity GROUP BY type, ListEntity.'order'))");
+
+            database.execSQL("CREATE TABLE useractivity_temp(" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "userId INTEGER NOT NULL, " +
+                    "unitListId INTEGER NOT NULL, " +
+                    "timeStamp INTEGER NOT NULL, " +
+                    "skipped INTEGER NOT NULL, " +
+                    "CONSTRAINT fk_UserEntity_UserActivityEntity " +
+                    "FOREIGN KEY (userId) REFERENCES UserEntity(id) " +
+                    "ON DELETE NO ACTION, " +
+                    "CONSTRAINT fk_UnitListEntity_UserActivityEntity " +
+                    "FOREIGN KEY (unitListId) REFERENCES UnitListEntity(id) " +
+                    "ON DELETE NO ACTION)");
+            database.execSQL("INSERT INTO useractivity_temp SELECT * FROM UserActivityEntity");
+            database.execSQL("DROP TABLE UserActivityEntity");
+            database.execSQL("ALTER TABLE useractivity_temp RENAME TO UserActivityEntity");
         }
     };
 }
