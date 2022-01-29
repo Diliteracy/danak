@@ -18,6 +18,9 @@ public interface UnitListDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     List<Long> insertUnitLists(List<UnitListEntity> entity);
 
+    @Query("DELETE FROM UnitListEntity WHERE listId = :listId AND step >= :startingStep")
+    void removeRedundantUnitLists(long listId, int startingStep);
+
     @Query("SELECT * FROM UnitListEntity JOIN UnitEntity " +
             "ON UnitEntity.id = UnitListEntity.unitId " +
             "WHERE listId = :listId AND level = :level")

@@ -7,12 +7,10 @@ import androidx.room.PrimaryKey;
 @Entity(foreignKeys = {
         @ForeignKey(entity = UserEntity.class,
                 parentColumns = "id",
-                childColumns = "userId",
-                onDelete = ForeignKey.CASCADE),
+                childColumns = "userId"),
         @ForeignKey(entity = UnitListEntity.class,
                 parentColumns = "id",
-                childColumns = "unitListId",
-                onDelete = ForeignKey.CASCADE)
+                childColumns = "unitListId")
 })
 public class UserActivityEntity {
     @PrimaryKey(autoGenerate = true)
