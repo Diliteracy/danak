@@ -11,7 +11,7 @@ import android.opengl.GLES20;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OBViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
@@ -612,10 +612,10 @@ public class OBGroup extends OBControl
                     {
                         int col = (Integer) of;
                         if (idstr.startsWith("skin"))
-                            col = KCIS_ConfigManager.getInstance().getSkinColour(0);
+                            col = ConfigManager.getInstance().getSkinColour(0);
                         else if (idstr.startsWith("cloth"))
                             col = OBUtils.colorFromRGBString(
-                                    KCIS_ConfigManager.getInstance().getLocalisationClothColour()
+                                    ConfigManager.getInstance().getLocalisationClothColour()
                             );
                         ((OBShapeLayer) (p.layer)).fillColour = col;
                     }

@@ -40,7 +40,7 @@ import org.onebillion.onecourse.widget.OBTextLayer;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 
 import java.io.BufferedReader;
@@ -108,69 +108,6 @@ public class OBUtils {
         return lastcomp.substring(idx + 1, lastcomp.length());
     }
 
-    public static Boolean assetsDirectoryExists(String path) {
-        // check in bundled assets
-        android.content.res.AssetManager am = MainActivity.mainActivity.getAssets();
-        try {
-            String files[] = am.list(path);
-            return true;
-        } catch (IOException e) {
-            // do nothing
-        }
-        //
-        // check if it's in the external assets
-        for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
-            try {
-                String externalDirPath = externalDir.getPath();
-                if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
-                //
-                File externalAssetPath = new File(externalDirPath + path);
-                //
-                Boolean fileExists = externalAssetPath.exists();
-                return fileExists;
-            } catch (Exception e) {
-                // do nothing
-            }
-        }
-        //
-        return false;
-    }
-
-    public static List<String> filesAtPath(String path) {
-        // check in bundled assets
-        android.content.res.AssetManager am = MainActivity.mainActivity.getAssets();
-        try {
-            String lst[] = am.list(path);
-            if (lst != null) {
-                return Arrays.asList(lst);
-            }
-        } catch (IOException e) {
-            // do nothing
-        }
-        //
-        // check in external assets
-        for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
-            try {
-                String externalDirPath = externalDir.getPath();
-                if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
-                //
-                File externalAssetPath = new File(externalDirPath + path);
-                //
-                Boolean fileExists = externalAssetPath.exists();
-                if (fileExists) {
-                    String lst[] = externalAssetPath.list();
-                    if (lst != null) {
-                        return Arrays.asList(lst);
-                    }
-                }
-            } catch (Exception e) {
-                // do nothing
-            }
-        }
-        return Collections.emptyList();
-    }
-
-
     public static Boolean fileExistsAtPath(String path) {
         Boolean result = getInputStreamForPath(path) != null;
         return result;
@@ -193,127 +130,50 @@ public class OBUtils {
     public static InputStream getInputStreamForPath(String path) {
         if (path == null) return null;
 
-        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled, dev
-        if (assetsType.equals("download") || assetsType.equals("dev")) {
-            try {
-                IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
-                InputStream res = assetMgr.getInputStream(path);
-                if (res != null) {
-                    return res;
-                }
-            } catch (IOException e) {
+        try {
+            IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
+            InputStream res = assetMgr.getInputStream(path);
+            if (res != null) {
+                return res;
             }
-            try {
-                File f = new File(path);
-                if (f.exists()) {
-                    AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver()
-                            .openAssetFileDescriptor(Uri.fromFile(f), "r");
-                    return fd.createInputStream();
-                }
-            } catch (Exception ex) {
-            }
-            return null;
-        } else {
-            //
-            // Look into bundled assets
-            try {
-                InputStream is = MainActivity.mainActivity.getAssets().open(path);
-                return is;
-            } catch (Exception e) {
-                // do nothing
-            }
-            //
-            // check if path exists at external assets
-            for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
-                try {
-                    String externalDirPath = externalDir.getPath();
-                    if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
-                    //
-                    File externalAssetPath = new File(externalDirPath + path);
-                    //
-                    Boolean fileExists = externalAssetPath.exists();
-                    if (fileExists) {
-                        InputStream is = new FileInputStream(externalAssetPath);
-                        return is;
-                    }
-                } catch (Exception e) {
-                    // do nothing
-                }
-            }
-            //
-            // check if path points to literal file
-            try {
-                File file = new File(path);
-                Boolean fileExists = file.exists();
-                if (fileExists) {
-                    InputStream is = new FileInputStream(file);
-                    return is;
-                }
-            } catch (Exception e) {
-                // do nothing
-            }
-
-            return null;
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+        try {
+            File f = new File(path);
+            if (f.exists()) {
+                AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver()
+                        .openAssetFileDescriptor(Uri.fromFile(f), "r");
+                return fd.createInputStream();
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
+        return null;
     }
 
 
     public static AssetFileDescriptor getAssetFileDescriptorForPath(String path) {
-        String assetsType = BuildConfig.ASSETS_TYPE;    //none, download, bundled, dev
-        if (assetsType.equals("download") || assetsType.equals("dev")) {
-            AssetFileDescriptor res = null;
+        AssetFileDescriptor res = null;
+        try {
+            IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
+            res = assetMgr.getAssetFileDescriptor(path);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        if (res == null) {
+            //shaheen bcz of problem with finding files in downloads assets
             try {
-                IAssetManager assetMgr = MainActivity.mainActivity.getAssetManager();
-                res = assetMgr.getAssetFileDescriptor(path);
+                return MainActivity.mainActivity.getContentResolver()
+                        .openAssetFileDescriptor(Uri.fromFile(new
+                                File(path)), "r");
             } catch (FileNotFoundException e) {
                 e.printStackTrace();
             }
-            if (res == null) {
-                //shaheen bcz of problem with finding files in downloads assets
-                try {
-                    AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver()
-                            .openAssetFileDescriptor(Uri.fromFile(new
-                                    File(path)), "r");
-                    return fd;
-                } catch (FileNotFoundException e) {
-                }
-                //shaheen:end
-            }
-            return res;
-        } else {
-            // attempts to get file descriptor from assets
-            try {
-                AssetFileDescriptor fd = MainActivity.mainActivity.getAssets().openFd(path);
-                return fd;
-            } catch (IOException e) {
-                // do nothing
-            }
-            //
-            // check if path exists at external assets
-            for (File externalDir : KCIS_ConfigManager.getInstance().getExternalAssetsSearchPaths()) {
-                try {
-                    String externalDirPath = externalDir.getPath();
-                    if (!externalDirPath.endsWith("/")) externalDirPath = externalDirPath + "/";
-                    //
-                    File externalAssetPath = new File(externalDirPath + path);
-                    Uri uri = Uri.fromFile(externalAssetPath);
-                    AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver().openAssetFileDescriptor(uri, "r");
-                    return fd;
-                } catch (Exception e) {
-                    // do nothing
-                }
-            }
-            //
-            // check if path points to literal file
-            try {
-                Uri uri = Uri.fromFile(new File(path));
-                AssetFileDescriptor fd = MainActivity.mainActivity.getContentResolver().openAssetFileDescriptor(uri, "r");
-                return fd;
-            } catch (Exception e) {
-                // do nothing
-            }
-            return null;
+            //shaheen:end
         }
+        return res;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -423,7 +283,7 @@ public class OBUtils {
 
 
     public static InputStream getConfigStream(String cfgName) {
-        List<String> searchPaths = KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths();
+        List<String> searchPaths = ConfigManager.getInstance().getInternalConfigSearchPaths();
         //
         android.content.res.AssetManager am = MainActivity.mainActivity.getAssets();
         for (String path : searchPaths) {
@@ -440,14 +300,14 @@ public class OBUtils {
 
     public static OBImage buttonFromImageName(String imageName) {
         OBImage im = OBImageManager.sharedImageManager().imageForName(imageName);
-        float imageScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
         return im;
     }
 
     public static OBControl buttonFromSVGName(String imageName) {
         OBGroup im = OBImageManager.sharedImageManager().vectorForName(imageName);
-        float imageScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
         im.setRasterScale(imageScale);
         im.textureKey = imageName;
@@ -543,7 +403,7 @@ public class OBUtils {
     }
 
     public static OBFont StandardReadingFontOfSize(float size) {
-        float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        float graphicScale = ConfigManager.getInstance().getInternalGraphicScale();
         OBFont font = new OBFont(standardTypeFace(), size * graphicScale);
         return font;
     }
@@ -793,7 +653,7 @@ public class OBUtils {
     }
 
     public static String getConfigFile(String fileName) {
-        for (String path : KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths()) {
+        for (String path : ConfigManager.getInstance().getInternalConfigSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
             if (fileExistsAtPath(fullPath)) {
                 return fullPath;
@@ -803,7 +663,7 @@ public class OBUtils {
     }
 
     static String getLocalFile(String fileName) {
-        for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths()) {
+        for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
             if (fileExistsAtPath(fullPath)) {
                 return fullPath;

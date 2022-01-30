@@ -8,7 +8,7 @@ import android.view.View;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 
@@ -35,7 +35,7 @@ public class OC_Count20_S1 extends OC_SectionController
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
         float textSize = Float.parseFloat(eventAttributes.get("textsize"));
-        textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(textSize);
+        textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
         Typeface tf = OBUtils.standardTypeFace();
         OBLabel txt = new OBLabel("20",tf,textSize);
         txt.setColour(Color.BLACK);

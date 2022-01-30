@@ -14,7 +14,7 @@ import org.onebillion.onecourse.mainui.OBView;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.opengl.GraphicState;
 import org.onebillion.onecourse.opengl.Texture;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -155,7 +155,7 @@ public class OBViewController {
     }
 
     public float applyGraphicScale(float amt) {
-        return KCIS_ConfigManager.getInstance().applyGraphicScale(amt);
+        return ConfigManager.getInstance().applyGraphicScale(amt);
     }
 
     public void setViewPort(int l, int t, int r, int b) {
