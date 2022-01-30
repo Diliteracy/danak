@@ -77,7 +77,6 @@ public class SessionController {
     }
 
     private final AtomicBoolean initialized;
-    private final float lowBatteryLevel;
     private final int sessionUnitCount = 15;
     private final List<Integer> starColors = new ArrayList<>();
     private final List<Integer> rectColors = new ArrayList<>();
@@ -112,7 +111,6 @@ public class SessionController {
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
     private SessionController() {
-        lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
@@ -314,7 +312,7 @@ public class SessionController {
         */
 
         // battery is good enough
-        if (level >= lowBatteryLevel ) {
+        if (level >= ConfigManager.getInstance().getEnoughBatteryLevel()) {
             if (lowBatteryMenu != null) {
                 lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
             }
@@ -322,7 +320,7 @@ public class SessionController {
         }
 
         // low battery
-        if (lowBatteryMenu == null && currentSection instanceof IMenu) {
+        if (level <= ConfigManager.getInstance().getLowBatteryLevel() && lowBatteryMenu == null && currentSection instanceof IMenu) {
             // تمام لایه های زیرین باید حذف بشن
             cleanUpAllSections();
 
@@ -385,8 +383,12 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-
-        lowBatteryMenu.refresh(true);
+        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
+        if (isCharging) {
+            lowBatteryMenu.showChargingCable();
+        } else {
+            lowBatteryMenu.showChargingCableWithPresenter();
+        }
     }
 
     /**
@@ -535,10 +537,11 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
 
-        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedGridMenuUnitIndexes(currentUserId,activeList);
+        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager()
+                .getCompletedGridMenuUnitIndexes(currentUserId, activeList);
 
         if (completedUnitIndexes != null)
-            gridMenu.setIconsStarColor(completedUnitIndexes,starColors);
+            gridMenu.setIconsStarColor(completedUnitIndexes, starColors);
 
         gridMenu.showPlayZoneBox();
     }
@@ -1092,8 +1095,9 @@ public class SessionController {
         if (isWorkDayCompleted) {
             if (gridMenu != null) {
                 int unitIndex = currentUnits.indexOf(currentUnit);
-                preferencesManager.getUnitExtraDataManager().addCompletedGridMenuUnitIndex(unitIndex,currentUserId,activeList);
-                
+                preferencesManager.getUnitExtraDataManager()
+                        .addCompletedGridMenuUnitIndex(unitIndex, currentUserId, activeList);
+
                 gridMenu.animateStarToSmallIcon(unitIndex, starColor);
                 gridMenu.makeMenuClickable();
             }
@@ -1408,6 +1412,7 @@ public class SessionController {
 
     /**
      * Provide Presenter name of active list of current user.
+     *
      * @return The Presenter name. This can be null.
      */
     private String getPresenterNameOfActiveList() {
