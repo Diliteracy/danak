@@ -6,7 +6,7 @@ import android.util.ArrayMap;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
@@ -238,7 +238,7 @@ public class OC_DiagnosticsManager {
         unitsByTarget = new HashMap<>();
         unitsByUUID = new HashMap<>();
         //
-        String masterListFolder = KCIS_ConfigManager.getInstance().getAppMasterlist();
+        String masterListFolder = ConfigManager.getInstance().getAppMasterlist();
         //
         if (masterListFolder == null || masterListFolder.length() == 0) {
             return new ArrayList<>();
@@ -405,7 +405,7 @@ public class OC_DiagnosticsManager {
 
 
     public void loadCurrentQuestion() {
-        final String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        final String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         OBSectionController currentController = MainViewController().viewControllers.get(MainViewController().viewControllers.size() - 1);
         currentController._aborting = true;
         MainActivity.log("OC_DiagnosticsManager --> marking currentController as aborting");

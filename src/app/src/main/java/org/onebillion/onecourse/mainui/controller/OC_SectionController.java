@@ -15,7 +15,7 @@ import org.onebillion.onecourse.widget.OBEmitterCell;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBAudioManager;
@@ -165,14 +165,14 @@ public class OC_SectionController extends OBSectionController {
         star.setScale(0.04f);
         attachControl(star);
         miscObjects.put("star", star);
-        String audioFile = KCIS_ConfigManager.getInstance().getSfxStar();
+        String audioFile = ConfigManager.getInstance().getSfxStar();
         playSFX(audioFile);
         double duration = OBAudioManager.audioManager.durationForChannel(OBAudioManager.AM_SFX_CHANNEL);
         completeDisplay((duration < 1.0) ? 1.0 : duration);
     }
 
     public void completeDisplay(double duration) throws Exception {
-        float scale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        float scale = ConfigManager.getInstance().getInternalGraphicScale();
         OBAnimationGroup.runAnims(Collections.singletonList(OBAnim.scaleAnim(1.0f, miscObjects.get("star"))), 0.4, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         OBEmitter emitter = new OBEmitter();
         emitter.setFrame(0, 0, bounds().width(), bounds().height());
@@ -211,14 +211,14 @@ public class OC_SectionController extends OBSectionController {
         star.setFillColor(colour);
         attachControl(star);
         miscObjects.put("star", star);
-        String audioFile = KCIS_ConfigManager.getInstance().getSfxStar();
+        String audioFile = ConfigManager.getInstance().getSfxStar();
         playSFX(audioFile);
         double duration = OBAudioManager.audioManager.durationForChannel(OBAudioManager.AM_SFX_CHANNEL);
         completeDisplay2((duration < 1.0) ? 1.0 : duration, colour);
     }
 
     public void completeDisplay2(double duration, int colour) throws Exception {
-        float scale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        float scale = ConfigManager.getInstance().getInternalGraphicScale();
         OBEmitter emitter = new OBEmitter();
         emitter.setFrame(0, 0, bounds().width(), bounds().height());
         OBEmitterCell cell = new OBEmitterCell();

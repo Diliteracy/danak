@@ -9,7 +9,7 @@ import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 import java.util.ArrayList;
@@ -55,7 +55,7 @@ public class OC_Counting5and10_S4 extends OC_Generic_SelectCorrectObject
         OBGroup child = (OBGroup) objectDict.get("child");
         child.hideMembers("hand.*");
         child.showMembers("hand_0");
-        child.substituteFillForAllMembers("colour.*", KCIS_ConfigManager.getInstance().getSkinColour(0));
+        child.substituteFillForAllMembers("colour.*", ConfigManager.getInstance().getSkinColour(0));
         unlockScreen();
     }
 
@@ -93,7 +93,7 @@ public class OC_Counting5and10_S4 extends OC_Generic_SelectCorrectObject
         for (OBControl child : children)
         {
             OBGroup group = (OBGroup) child;
-            group.substituteFillForAllMembers("colour.*", KCIS_ConfigManager.getInstance().getSkinColour(count * 2));
+            group.substituteFillForAllMembers("colour.*", ConfigManager.getInstance().getSkinColour(count * 2));
             count++;
         }
         //
