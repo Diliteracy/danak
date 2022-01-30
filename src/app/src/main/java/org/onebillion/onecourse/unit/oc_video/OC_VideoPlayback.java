@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.unit.oc_video;
 
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
@@ -550,7 +551,11 @@ public class OC_VideoPlayback extends OC_SectionController
                 String f = OBImageManager.sharedImageManager().getImgPath(frame);
                 f = OBUtils.stringByDeletingLastPathComponent(f);
                 f = OBUtils.stringByDeletingLastPathComponent(f);
-                movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
+                // mohammad: if thumbnail is a placeholder, search in default video folder for the actual video file
+                if (f.equals("placeholders"))
+                    movieFolder = "oc-video/img/movies";
+                else
+                    movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
             }
             videoPreviewImages.add(im);
             im.setPosition(videoPreviewX + idx * videoPreviewXOffset, videoPreviewTopY);
@@ -737,7 +742,12 @@ public class OC_VideoPlayback extends OC_SectionController
         final OC_VideoPlayback finalSelf = this;
         //
         videoPlayer.playAfterPrepare = play;
-        videoPlayer.startPlayingAtTime(OBUtils.getAssetFileDescriptorForPath(movieName), 0, new MediaPlayer.OnPreparedListener()
+        // mohammad: use placeholder if movie not found.
+        AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(movieName);
+        if (fd == null) {
+            fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
+        }
+        videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()
         {
             @Override
             public void onPrepared (MediaPlayer mp)

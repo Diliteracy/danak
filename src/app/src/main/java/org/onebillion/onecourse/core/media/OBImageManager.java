@@ -51,10 +51,11 @@ public class OBImageManager
             for (String path : ConfigManager.getInstance().getInternalImageSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + imageSuffix;
-                if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
+                if (OBUtils.fileExistsAtPath(fullPath))
+                    return fullPath;
             }
         }
-        return null;
+        return "placeholders/placeholder_png_jpg.png";
     }
 
     public String getVectorPath (String imageName)
