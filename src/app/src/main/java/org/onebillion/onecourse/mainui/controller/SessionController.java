@@ -203,6 +203,8 @@ public class SessionController {
         updateListStatusLabel();
 
         chooseUnits();
+
+        onBatteryStatusReceived();
     }
 
     /**
@@ -1310,6 +1312,7 @@ public class SessionController {
             new SplashScreenMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
         }
+
     }
 
     private void setUserActivityFromOldDatabase() {
