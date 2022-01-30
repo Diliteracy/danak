@@ -271,7 +271,16 @@ public class OBSectionController extends OBViewController {
             String fullPath = OBUtils.stringByAppendingPathComponent(path, fileName);
             if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
         }
-        return null;
+        // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
+        if (fileName.endsWith(".ogg")) {
+            return "placeholders/placeholder_ogg.ogg";
+        } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
+            return "placeholders/placeholder_png_jpg.png";
+        } else if (fileName.endsWith(".mp4")) {
+            return "placeholders/placeholder_mp4.mp4";
+        } else {
+            return null;
+        }
     }
 
     public static float baselineOffsetForText(String tx, Typeface ty, float textsize) {

@@ -140,7 +140,7 @@ public class OBAudioManager
                 }
             }
         }
-        return null;
+        return "placeholders/placeholder_ogg.ogg";
     }
 
 
@@ -159,15 +159,11 @@ public class OBAudioManager
                     {
                         break;
                     }
-                    else
-                    {
-                        fd = null;
-                    }
                 }
             }
             if (fd == null)
             {
-                return null;
+                fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
             }
         }
         pathCacheList.remove(fileName);
