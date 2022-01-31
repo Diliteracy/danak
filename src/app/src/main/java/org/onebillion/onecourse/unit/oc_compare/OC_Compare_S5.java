@@ -8,7 +8,6 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,9 +18,7 @@ import java.util.List;
  */
 public class OC_Compare_S5 extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> objectsBtn = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
-    private int correctAnswersCount = 0;
 
     @Override
     public void prepare() {
@@ -41,10 +38,9 @@ public class OC_Compare_S5 extends OC_SectionController {
         }
         super.setSceneXX(scene);
         objects.clear();
-        objectsBtn.clear();
         objects.addAll(filterControls("obj.*"));
-        objectsBtn.addAll(filterControls("button.*"));
-        objectsBtn.addAll(filterControls("press.*"));
+        objects.addAll(filterControls("button.*"));
+        objects.addAll(filterControls("press.*"));
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -58,7 +54,7 @@ public class OC_Compare_S5 extends OC_SectionController {
 
     @Override
     public void start() {
-        OBUtils.runOnOtherThread(this::demo1b);
+        OBUtils.runOnOtherThread(this::demo5a);
     }
 
     @Override
@@ -68,11 +64,9 @@ public class OC_Compare_S5 extends OC_SectionController {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (status() == STATUS_AWAITING_CLICK)
-        {
-            final OBControl control = finger(0, 0, filterControls("obj.*"), pt);
-            if (control != null && control.isEnabled())
-            {
+        if (status() == STATUS_AWAITING_CLICK) {
+            final OBControl control = finger(0, 0, filterControls("press.*"), pt);
+            if (control != null && control.isEnabled()) {
                 OBUtils.runOnOtherThread(() -> checkTarget(control));
             }
         }
@@ -90,30 +84,23 @@ public class OC_Compare_S5 extends OC_SectionController {
 
             control.disable();
 
-            // all targets touched
-            if (correctAnswersCount == targets.size()) {
-                gotItRightBigTick(true);
-                waitForSecs(0.3f);
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
 
-                waitForSecs(0.3f);
+            waitForSecs(0.3f);
 
-                lockScreen();
+            lockScreen();
 
-                for (OBControl obj : objects)
-                {
-                    obj.lowlight();
-                    obj.enable();
-                    obj.setOpacity(1);
-                }
-
-                unlockScreen();
-
-                waitForSecs(0.3f);
-                nextScene();
-            } else {
-                gotItRightBigTick(false);
-                setStatus(STATUS_AWAITING_CLICK);
+            for (OBControl obj : objects) {
+                obj.lowlight();
+                obj.enable();
+                obj.setOpacity(1);
             }
+
+            unlockScreen();
+
+            waitForSecs(0.3f);
+            nextScene();
         } else {
             gotItWrongWithSfx();
             waitSFX();
@@ -130,32 +117,58 @@ public class OC_Compare_S5 extends OC_SectionController {
                 this);
     }
 
-    private void demo1b() throws Exception {
-        demoButtons();
-        nextScene();
+    private void demo5a() throws Exception {
 
-        playAudioScene("DEMO",0,false);
-        movePointerToPoint(OB_Maths.locationForRect(0.5f,
-                0.85f,
-                this.bounds()),-10,0.5f,true);
+        loadPointer(POINTER_LEFT);
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.2f,
+                0.70f,
+                this.bounds()), -10, 0.5f, true);
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO2",0,false);
-        movePointerToPoint(OB_Maths.locationForRect(
-                0.3f,
-                0.85f,
-                this.bounds()),-10,0.5f,true);
+        playAudioScene("DEMO", 0, true);
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO3",0,false);
+        playAudioScene("DEMO", 1, true);
+
         movePointerToPoint(OB_Maths.locationForRect(
-                0.7f,
+                0.4f,
                 0.85f,
-                this.bounds()),-10,0.5f,true);
+                this.bounds()), -10, 0.5f, true);
         waitAudio();
-        waitForSecs(0.5f);
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO2", 0,true);
+        gotItRightBigTick(false);
+        OBControl press1 = objectDict.get("press1");
+        press1.highlight();
+        waitForSecs(0.3);
+        press1.lowlight();
+
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.2f,
+                0.70f,
+                this.bounds()), -10, 0.5f, true);
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO3", 0,true);
+
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.6f,
+                0.85f,
+                this.bounds()), -10, 0.5f, true);
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO4", 0,true);
+        gotItRightBigTick(false);
+        OBControl press2 = objectDict.get("press2");
+        press2.highlight();
+        waitForSecs(0.3);
+        press2.lowlight();
 
         thePointer.hide();
         waitForSecs(0.3);
