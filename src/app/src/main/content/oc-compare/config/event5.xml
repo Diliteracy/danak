@@ -27,12 +27,12 @@
 		<vector id="objb_4" pos="0.574707,0.695158" parent="toprect" src="bird" scalex="1.35941" scaley="1.35941" shadowcolour="0,0,0" shadowopacity="0.146926" shadowradius="0.818638" shadowxoffset="3" shadowyoffset="3" zpos="3.009" />
 		<rectangle id="pos1" pos="0.122673,-0.0244657" parent="bottomrect" src="pos1" fill="255,38,0" zpos="3.014" hidden="true" x="0.115861" y="-0.0532028" width="0.0136228" height="0.0574744" />
 		<rectangle id="pos2" pos="0.20249,0.572289" parent="bottomrect" src="pos2" fill="255,38,0" zpos="3.015" hidden="true" x="0.195679" y="0.543552" width="0.0136228" height="0.0574744" />
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.011" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3.01" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.011" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3.01" />
 	</event>
 	<event id="5b" target="press2" >
-		<vector id="press1" pos="0.384174,0.847682" src="5_button" zpos="3.01" />
-		<vector id="press2" pos="0.615173,0.84789" src="5_button" zpos="3.009" />
+		<vector id="press1" pos="0.384174,0.847682" src="5_button2" zpos="3.01" />
+		<vector id="press2" pos="0.615173,0.84789" src="5_button2" zpos="3.009" />
 		<vector id="buttonobj1" pos="0.500583,0.492446" parent="press1" src="frog" scalex="0.867116" scaley="0.867116" zpos="3.011" />
 		<vector id="buttonobj2" pos="0.51276,0.504177" parent="press2" src="bird" scalex="1.21035" scaley="1.21035" zpos="3.012" />
 		<vector id="obja_1" pos="0.12068,0.299406" parent="toprect" src="frog" scalex="1.03666" scaley="1.03666" shadowcolour="0,0,0" shadowopacity="0.146926" shadowradius="0.818638" shadowxoffset="3" shadowyoffset="3" zpos="3" />
@@ -46,8 +46,8 @@
 		<vector id="objb_6" pos="0.87903,0.695158" parent="toprect" src="bird" scalex="1.35941" scaley="1.35941" shadowcolour="0,0,0" shadowopacity="0.146926" shadowradius="0.818638" shadowxoffset="3" shadowyoffset="3" zpos="3.008" />
 	</event>
 	<event id="5c" target="press2" >
-		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.47272,0.505637" parent="press1" src="5c_fish" scalex="0.319586" scaley="0.319586" zpos="3.011" />
 		<vector id="buttonobj_2" pos="0.502964,0.526315" parent="press2" src="5c_flower" scalex="0.772751" scaley="0.772751" zpos="3.012" />
 		<vector id="obj_1" pos="0.568547,0.666636" parent="toprect" src="5c_flower" scalex="0.94467" scaley="0.94467" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.006" />
@@ -61,8 +61,8 @@
 		<vector id="obj_9" pos="0.152813,0.666636" parent="toprect" src="5c_flower" scalex="0.94467" scaley="0.94467" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.003" />
 	</event>
 	<event id="5d" target="press2" >
-		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.500987,0.538378" parent="press1" src="5d_sock" scalex="-1.37" scaley="1.38451" rotation="21.0533" zpos="3.002" />
 		<vector id="buttonobj_2" pos="0.529403,0.51679" parent="press2" src="shoe" scalex="0.849423" scaley="0.849423" zpos="3.012" />
 		<vector id="obj_1" pos="0.623718,0.32911" parent="toprect" src="5d_sock" scalex="-1.624" scaley="1.624" rotation="21.0533" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.009" />
@@ -77,8 +77,8 @@
 		<vector id="obj_10" pos="0.117502,0.32911" parent="toprect" src="5d_sock" scalex="-1.624" scaley="1.624" rotation="21.0533" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.013" />
 	</event>
 	<event id="5e" target="press1" >
-		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.517616" parent="press1" src="5e_spoon" scalex="0.377892" scaley="0.377892" zpos="3.016" />
 		<vector id="buttonobj_2" pos="0.48571,0.519931" parent="press2" src="5e_knife" scalex="0.274575" scaley="0.274575" zpos="3.017" />
 		<vector id="obj_1" pos="0.27504,0.732452" parent="toprect" src="5e_knife" scalex="0.460511" scaley="0.460511" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.004" />
@@ -97,8 +97,8 @@
 		<vector id="obj_14" pos="0.471688,0.732452" parent="toprect" src="5e_knife" scalex="0.460511" scaley="0.460511" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.007" />
 	</event>
 	<event id="5f" target="press1" >
-		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.527261" parent="press1" src="5f_fork" scalex="0.314373" scaley="0.314373" zpos="3.019" />
 		<vector id="buttonobj_2" pos="0.48571,0.519931" parent="press2" src="5e_knife" scalex="0.274575" scaley="0.274575" zpos="3.018" />
 		<vector id="obj_1" pos="0.464972,0.224297" parent="toprect" src="5f_fork" scalex="0.559014" scaley="0.559014" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.012" />
@@ -119,9 +119,9 @@
 		<vector id="obj_16" pos="0.402595,0.224297" parent="toprect" src="5f_fork" scalex="0.559014" scaley="0.559014" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" />
 	</event>
 	<event id="5g" target="press3" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<vector id="buttonobj_1" pos="0.49678,0.523037" parent="press1" src="5g_orange" scalex="0.473508" scaley="0.473508" zpos="3.005" />
 		<vector id="buttonobj_2" pos="0.469979,0.505618" parent="press2" src="5g_banana" scalex="0.205082" scaley="0.205082" rotation="17.8335" zpos="3.021" />
 		<vector id="buttonobj_3" pos="0.513367,0.519113" parent="press3" src="5g_lemon" scalex="0.361114" scaley="0.361114" rotation="11.6537" zpos="3.022" />
@@ -145,9 +145,9 @@
 		<vector id="obj_19" pos="0.44578,0.489958" parent="toprect" src="5g_banana" scalex="0.225148" scaley="0.225148" rotation="17.8335" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" />
 	</event>
 	<event id="5h" target="press2" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<vector id="buttonobj_1" pos="0.484043,0.471068" parent="press1" src="5h_cherry" scalex="0.725385" scaley="0.725385" zpos="3.021" />
 		<vector id="buttonobj_2" pos="0.510189,0.505472" parent="press2" src="apple" scalex="1.65664" scaley="1.65664" zpos="3.022" />
 		<vector id="buttonobj_3" pos="0.500729,0.50193" parent="press3" src="5g_lemon" scalex="0.361114" scaley="0.361114" rotation="11.6537" zpos="3.023" />
@@ -171,9 +171,9 @@
 		<vector id="obj_18" pos="0.668106,0.225086" parent="toprect" src="5h_cherry" scalex="0.762408" scaley="0.762408" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.008" />
 	</event>
 	<event id="5i" target="press1" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<vector id="buttonobj_1" pos="0.5,0.534815" parent="press1" src="5i_bird" scalex="1.05192" scaley="1.05192" zpos="3.017" />
 		<vector id="buttonobj_2" pos="0.5,0.537709" parent="press2" src="5i_frogface" scalex="0.337023" scaley="0.337023" zpos="3.018" />
 		<vector id="buttonobj_3" pos="0.5,0.512495" parent="press3" src="5i_fish" scalex="0.31396" scaley="0.31396" zpos="3.019" />
@@ -193,9 +193,9 @@
 		<vector id="obj_14" pos="0.441153,0.785886" parent="toprect" src="5i_fish" scalex="0.31396" scaley="0.31396" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.016" />
 	</event>
 	<event id="5j" target="press2" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<vector id="buttonobj_1" pos="0.5,0.515697" parent="press1" src="5f_fork" scalex="0.328847" scaley="0.328847" zpos="3.029" />
 		<vector id="buttonobj_2" pos="0.5,0.520002" parent="press2" src="5e_knife" scalex="0.263977" scaley="0.263977" zpos="3.03" />
 		<vector id="buttonobj_3" pos="0.5,0.52019" parent="press3" src="5e_spoon" scalex="0.3779" scaley="0.3779" zpos="3.031" />
@@ -227,8 +227,8 @@
 		<vector id="obj_26" pos="0.171395,0.79827" parent="toprect" src="5e_knife" scalex="0.307557" scaley="0.307557" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.003" />
 	</event>
 	<event id="5k" target="press1" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.004" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3.003" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.004" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3.003" />
 		<vector id="buttonobj1" pos="0.500583,0.498965" parent="press1" src="frog" scalex="0.867116" scaley="0.867116" zpos="3.005" />
 		<vector id="buttonobj2" pos="0.51276,0.510695" parent="press2" src="bird" scalex="1.21035" scaley="1.21035" zpos="3.006" />
 		<vector id="obj_1" pos="0.255196,0.312776" parent="toprect" src="bird" scalex="1.35941" scaley="1.35941" shadowcolour="0,0,0" shadowopacity="0.146926" shadowradius="0.818638" shadowxoffset="3" shadowyoffset="3" zpos="3.001" />
@@ -236,8 +236,8 @@
 		<vector id="obj_3" pos="0.392828,0.318211" parent="toprect" src="frog" scalex="1.03666" scaley="1.03666" shadowcolour="0,0,0" shadowopacity="0.146926" shadowradius="0.818638" shadowxoffset="3" shadowyoffset="3" zpos="3.002" />
 	</event>
 	<event id="5l" target="press1" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.543287" parent="press1" src="apple" scalex="1.41828" scaley="1.41828" zpos="3.013" />
 		<vector id="buttonobj_2" pos="0.5,0.554346" parent="press2" src="5c_flower" scalex="0.693314" scaley="0.693314" zpos="3.012" />
 		<vector id="obj_1" pos="0.539786,0.416411" parent="toprect" src="apple" scalex="1.65664" scaley="1.65664" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.007" />
@@ -252,8 +252,8 @@
 		<vector id="obj_10" pos="0.928119,0.439238" parent="toprect" src="5c_flower" scalex="0.772751" scaley="0.772751" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" />
 	</event>
 	<event id="5m" target="press1" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.527988" parent="press1" src="5g_lemon" scalex="0.357448" scaley="0.357448" rotation="11.6537" zpos="3.011" />
 		<vector id="buttonobj_2" pos="0.44239,0.508128" parent="press2" src="5g_banana" scalex="0.203598" scaley="0.203598" rotation="46.5474" zpos="3.012" />
 		<vector id="obj_1" pos="0.266687,0.436667" parent="toprect" src="5g_banana" scalex="0.225148" scaley="0.225148" rotation="46.5474" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.006" />
@@ -267,8 +267,8 @@
 		<vector id="obj_9" pos="0.1701,0.436667" parent="toprect" src="5g_banana" scalex="0.225148" scaley="0.225148" rotation="46.5474" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.007" />
 	</event>
 	<event id="5n" target="press2" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.495551,0.534801" parent="press1" src="5d_sock" scalex="-1.34" scaley="1.34" rotation="21.0533" fill="236,41,121" zpos="3.008" />
 		<vector id="buttonobj_2" pos="0.521755,0.524702" parent="press2" src="shoe" scalex="0.772553" scaley="0.772553" fill="236,41,121"  zpos="3.012" />
 		<vector id="obj_1" pos="0.781898,0.435331" parent="toprect" src="5d_sock" scalex="-1.42" scaley="1.42" rotation="21.0533" fill="236,41,121" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.007" />
@@ -282,8 +282,8 @@
 		<vector id="obj_9" pos="0.891568,0.433389" parent="toprect" src="shoe" scalex="0.928106" scaley="0.928106" fill="236,41,121"  shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" />
 	</event>
 	<event id="5o" target="press2" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.017" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3.016" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.017" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3.016" />
 		<vector id="buttonobj_1" pos="0.528062,0.525667" parent="press1" src="shoe" scalex="0.772553" scaley="0.772553" fill="236,41,121"  zpos="3.019" />
 		<vector id="buttonobj_2" pos="0.504776,0.533836" parent="press2" src="5d_sock" scalex="-1.34" scaley="1.34" rotation="21.0533" fill="236,41,121" zpos="3.018" />
 		<vector id="obj_1" pos="0.352257,0.361827" parent="toprect" src="5d_sock" scalex="-1.42" scaley="1.42" rotation="21.0533" fill="236,41,121" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.001" />
@@ -304,8 +304,8 @@
 		<vector id="obj_16" pos="0.760205,0.638671" parent="toprect" src="5d_sock" scalex="-1.42" scaley="1.42" rotation="21.0533" fill="236,41,121" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.014" />
 	</event>
 	<event id="5p" target="press2" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.522725" parent="press1" src="5g_orange" scalex="0.581495" scaley="0.581495" zpos="3.005" />
 		<vector id="buttonobj_2" pos="0.5,0.507959" parent="press2" src="5p_fish" scalex="0.297642" scaley="0.297642" zpos="3.017" />
 		<vector id="obj_1" pos="0.66083,0.690447" parent="toprect" src="5g_orange" scalex="0.595292" scaley="0.595292" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" />
@@ -325,8 +325,8 @@
 		<vector id="obj_15" pos="0.376749,0.334119" parent="toprect" src="5g_orange" scalex="0.595292" scaley="0.595292" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.007" />
 	</event>
 	<event id="5q" target="press2" >
-		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button" zpos="3" />
+		<vector id="press1" pos="0.385295,0.499673" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.614059,0.500327" parent="bottomrect" src="5_button2" zpos="3" />
 		<vector id="buttonobj_1" pos="0.5,0.524299" parent="press1" src="5e_spoon" scalex="0.355904" scaley="0.355904" zpos="3.02" />
 		<vector id="buttonobj_2" pos="0.498451,0.530302" parent="press2" src="5i_pencil" scalex="0.4" scaley="0.4" rotation="73.2694" zpos="3.021" />
 		<vector id="obj_1" pos="0.791016,0.728713" parent="toprect" src="5i_pencil" scalex="0.698074" scaley="0.699" rotation="73.2694" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.019" />
@@ -349,9 +349,9 @@
 		<vector id="obj_18" pos="0.530714,0.251533" parent="toprect" src="5i_pencil" scalex="0.698074" scaley="0.699" rotation="73.2694" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.008" />
 	</event>
 	<event id="5r" target="press2" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<circle id="buttonobj_1" pos="0.502412,0.52192" parent="press1" src="buttonobj_1" fill="241,99,254" stroke="0,0,0" strokewidth="2" zpos="3.019" widthtracksheight="true" x="0.265413" y="0.284921" width="0.473998" height="0.473998" pxwidth="78.6836" pxheight="78.6836" />
 		<rectangle id="buttonobj_2" pos="0.514548,0.517213" parent="press2" src="buttonobj_2" fill="14,244,3" stroke="0,0,0" strokewidth="2" zpos="3.02" widthtracksheight="true" x="0.337491" y="0.222162" width="0.354114" height="0.590103" pxwidth="58.783" pxheight="97.957" />
 		<path id="buttonobj_3" pos="0.527285,0.486455" parent="press3" src="buttonobj_3" fill="2,213,252" stroke="0,0,0" strokewidth="2" zpos="3.017" widthtracksheight="true" pxwidth="85.832" pxheight="74.3327" d="M0.2688 0.7103L0.7858 0.7103L0.5273 0.2626L0.2688 0.7103Z" />
@@ -373,9 +373,9 @@
 		<rectangle id="obj_16" pos="0.642944,0.651921" parent="toprect" src="obj_16" fill="14,244,3" stroke="0,0,0" strokewidth="2" shadowcolour="0,0,0" shadowopacity="0.426294" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="3.011" widthtracksheight="true" x="0.604458" y="0.507687" width="0.076973" height="0.288468" pxwidth="78.8203" pxheight="131.348" />
 	</event>
 	<event id="5s" target="press1" >
-		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button" zpos="3.001" />
-		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button" zpos="3" />
-		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button" zpos="3.002" />
+		<vector id="press1" pos="0.267835,0.502287" parent="bottomrect" src="5_button2" zpos="3.001" />
+		<vector id="press2" pos="0.4966,0.502941" parent="bottomrect" src="5_button2" zpos="3" />
+		<vector id="press3" pos="0.727156,0.502941" parent="bottomrect" src="5_button2" zpos="3.002" />
 		<circle id="buttonobj_1" pos="0.502412,0.52192" parent="press1" src="buttonobj_1" fill="241,99,254" stroke="0,0,0" strokewidth="2" zpos="3.015" widthtracksheight="true" x="0.265413" y="0.284921" width="0.473998" height="0.473998" pxwidth="78.6836" pxheight="78.6836" />
 		<rectangle id="buttonobj_2" pos="0.514548,0.517213" parent="press2" src="buttonobj_2" fill="14,244,3" stroke="0,0,0" strokewidth="2" zpos="3.016" widthtracksheight="true" x="0.337491" y="0.222162" width="0.354114" height="0.590103" pxwidth="58.783" pxheight="97.957" />
 		<path id="buttonobj_3" pos="0.527285,0.486455" parent="press3" src="buttonobj_3" fill="2,213,252" stroke="0,0,0" strokewidth="2" zpos="3.013" widthtracksheight="true" pxwidth="85.832" pxheight="74.3327" d="M0.2688 0.7103L0.7858 0.7103L0.5273 0.2626L0.2688 0.7103Z" />
