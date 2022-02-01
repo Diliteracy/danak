@@ -7,12 +7,7 @@
 		<vector id="obj_2" pos="0.674805,0.500346" src="6a_dad" scalex="1.05244" scaley="1.05244" zpos="3" />
 	</event>
 	<event id="6b" target="obj_2" >
-		<linearGradient id="Gradient5" >
-			<stop offset="0%" stop-color="rgb(98.3%,0.261%,3.23%)" stop-opacity="1"/>
-			<stop offset="47.9684%" stop-color="rgb(69.8%,7.72%,13%)" stop-opacity="1"/>
-			<stop offset="100%" stop-color="rgb(45%,0.219%,6.15%)" stop-opacity="1"/>
-		</linearGradient>
-		<vector id="obj_1" pos="0.298119,0.537417" src="detailedshoe" scalex="1.01815" scaley="1.01815" fill="url(#Gradient5)"  zpos="3" />
+		<vector id="obj_1" pos="0.298119,0.537417" src="detailedshoe" scalex="1.01815" scaley="1.01815" fill="247,12,0"  zpos="3" />
 		<vector id="obj_2" pos="0.693501,0.55241" src="6b_sock" scalex="3.35361" scaley="3.35361" rotation="-20.2402" zpos="3.001" />
 	</event>
 	<event id="6c" target="obj_2" >
