@@ -69,9 +69,9 @@ public class OC_Compare_S2 extends OC_SectionController {
             OBControl target = new OBControl();
             target.setFrame(new RectF(
                     dash.left(),
-                    dash.top() - obj.height(),
+                    dash.top() - obj.width(),
                     dash.right(),
-                    dash.bottom()
+                    dash.top()
             ));
             targets.add(target);
 
@@ -94,7 +94,7 @@ public class OC_Compare_S2 extends OC_SectionController {
 
     @Override
     public void touchMovedToPoint(PointF pt, View v) {
-        if(status()  == STATUS_DRAGGING)
+        if(status() == STATUS_DRAGGING)
             draggingObject.setPosition(OB_Maths.AddPoints(pt, dragOffset));
     }
 
@@ -114,8 +114,7 @@ public class OC_Compare_S2 extends OC_SectionController {
     }
 
     @Override
-    public void touchUpAtPoint(final PointF pt,View v)
-    {
+    public void touchUpAtPoint(final PointF pt,View v) {
         if(status()  == STATUS_DRAGGING) {
             OBUtils.runOnOtherThread(() -> checkDragAtPoint(pt));
         }
@@ -124,10 +123,10 @@ public class OC_Compare_S2 extends OC_SectionController {
     @Override
     public void checkDragAtPoint(PointF pt) {
         try {
+            setStatus(STATUS_CHECKING);
+
             if (RectF.intersects(
                     targets.get(correctAnswersCount).frame(), draggingObject.frame())) {
-                setStatus(STATUS_CHECKING);
-
                 if (draggingObject == objects.get(correctAnswersCount)) {
                     moveObjects(
                             Collections.singletonList(draggingObject),
@@ -176,7 +175,6 @@ public class OC_Compare_S2 extends OC_SectionController {
                 playAudioQueuedScene("INCORRECT", 0.3f, false);
             }
 
-            setStatus(STATUS_WAITING_FOR_DRAG);
             draggingObject = null;
         } catch (Exception e) {
             e.printStackTrace();
@@ -208,14 +206,8 @@ public class OC_Compare_S2 extends OC_SectionController {
         float obj3y = Float.parseFloat((String) obj3.attributes().get("y"));
         float obj3width = Float.parseFloat((String) obj3.attributes().get("width"));
 
-        OBControl dash1 = objectDict.get("dash_1");
-        float dash1x = Float.parseFloat(((String) dash1.attributes().get("pos")).split(",")[0]);
-
         OBControl dash2 = objectDict.get("dash_2");
-        float dash2x = Float.parseFloat(((String) dash2.attributes().get("pos")).split(",")[0]);
-
         OBControl dash3 = objectDict.get("dash_3");
-        float dash3x = Float.parseFloat(((String) dash3.attributes().get("pos")).split(",")[0]);
 
         // point to the first circle
         playAudioScene("DEMO",0,false);
@@ -231,8 +223,7 @@ public class OC_Compare_S2 extends OC_SectionController {
                 -67,0.5f,true);
         movePointerToPointWithObject(
                 obj1,
-                OB_Maths.locationForRect(
-                        dash1x, 0.44f, this.bounds()),
+                targets.get(0).position(),
                 -67,0.5f,true);
         playSFX("click");
         waitSFX();
@@ -252,8 +243,7 @@ public class OC_Compare_S2 extends OC_SectionController {
                 -67,0.5f,true);
         movePointerToPointWithObject(
                 obj2,
-                OB_Maths.locationForRect(
-                        dash2x, 0.41f, this.bounds()),
+                targets.get(1).position(),
                 -67,0.5f,true);
         playSFX("click");
         waitSFX();
@@ -273,8 +263,7 @@ public class OC_Compare_S2 extends OC_SectionController {
                 -67,0.5f,true);
         movePointerToPointWithObject(
                 obj3,
-                OB_Maths.locationForRect(
-                        dash3x, 0.35f, this.bounds()),
+                targets.get(2).position(),
                 -67,0.5f,true);
         playSFX("click");
         waitSFX();
