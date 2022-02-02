@@ -63,6 +63,7 @@ public class OC_Compare_S2 extends OC_SectionController {
             startObjects.add(obj.copy());
         }
 
+        targets.clear();
         for (int i = 1 ; i <= objects.size() ; i++) {
             OBControl dash = objectDict.get("dash_" + i);
             OBControl obj = objectDict.get("obj_" + i);
@@ -74,9 +75,6 @@ public class OC_Compare_S2 extends OC_SectionController {
                     dash.top()
             ));
             targets.add(target);
-
-            target.setBackgroundColor(Color.GREEN);
-            attachControl(target);
         }
 
         correctAnswersCount = 0;
