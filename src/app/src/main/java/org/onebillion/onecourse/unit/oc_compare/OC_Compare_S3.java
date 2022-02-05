@@ -123,7 +123,7 @@ public class OC_Compare_S3 extends OC_SectionController {
     }
 
     private void demo3a() throws Exception {
-        loadPointer(POINTER_RIGHT);
+        loadPointer(POINTER_LEFT);
 
         // look
         playAudioScene("DEMO",0,false);

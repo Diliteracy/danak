@@ -195,7 +195,7 @@ public class OC_Compare_S3p extends OC_SectionController {
         OBControl obj2 = objectDict.get("obj_2");
         OBControl obj3 = objectDict.get("obj_3");
 
-        loadPointer(POINTER_RIGHT);
+        loadPointer(POINTER_LEFT);
 
         // now look
         playAudioScene("DEMO",0,false);
