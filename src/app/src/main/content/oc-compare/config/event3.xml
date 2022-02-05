@@ -96,10 +96,10 @@
 		<rectangle id="grass" pos="0.5,0.907852" src="grass" fill="155,225,162" zpos="0" x="0" y="0.815704" width="1" height="0.184296" />
 	</event>
 	<event id="3p" target="obj_" >
-		<vector id="obj_1" pos="0.883362,-0.8286" parent="grass" src="3h_girl1" scalex="0.486106" scaley="0.486106" zpos="2.002" skinoffset="1" />
+		<vector id="obj_1" pos="0.883362,-0.8286" parent="grass" src="3h_girl1" scalex="0.486106" scaley="0.486106" zpos="2.001" skinoffset="1" />
 		<vector id="obj_2" pos="0.396326,-1.11732" parent="grass" src="3h_boy1" scalex="0.64959" scaley="0.64959" zpos="2.003" />
-		<vector id="obj_3" pos="0.159801,-1.30034" parent="grass" src="3h_boy2" scalex="0.728754" scaley="0.728754" zpos="2.001" skinoffset="1" />
-		<vector id="obj_4" pos="0.645252,-1.63199" parent="grass" src="3h_girl2" scalex="0.930238" scaley="0.930238" zpos="2" />
+		<vector id="obj_3" pos="0.159801,-1.30034" parent="grass" src="3h_boy2" scalex="0.728754" scaley="0.728754" zpos="2.004" skinoffset="1" />
+		<vector id="obj_4" pos="0.645252,-1.63199" parent="grass" src="3h_girl2" scalex="0.930238" scaley="0.930238" zpos="2.002" />
 	</event>
 	<event id="3q" target="obj_" >
 		<vector id="obj_1" anchor="0.5,1" pos="0.665261,0.169261" parent="grass" src="3a_boy" scalex="0.451461" scaley="0.451461" zpos="2.002" />

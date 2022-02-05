@@ -191,6 +191,10 @@ public class OC_Compare_S3p extends OC_SectionController {
     }
 
     private void demo3p() throws Exception {
+        OBControl obj1 = objectDict.get("obj_1");
+        OBControl obj2 = objectDict.get("obj_2");
+        OBControl obj3 = objectDict.get("obj_3");
+
         loadPointer(POINTER_RIGHT);
 
         // now look
@@ -201,24 +205,38 @@ public class OC_Compare_S3p extends OC_SectionController {
         waitForSecs(0.3f);
 
         // point to smallest child
-        playAudioScene("DEMO2",0,true);
-        movePointerToPoint(OB_Maths.locationForRect(0.88f, 0.59f, this.bounds()),
+        movePointerToPoint(OB_Maths.locationForRect(0.88f, 0.62f, this.bounds()),
                 -67,0.5f,true);
-        waitAudio();
+        playAudioScene("DEMO2",0,true);
         waitForSecs(0.3f);
 
-        // the boy
-        playAudioScene("DEMO3",0,false);
-        movePointerToPoint(OB_Maths.locationForRect(0.68f, 0.71f, this.bounds()),
-                -67,0.5f,true);
-        waitAudio();
+        // move smallest child to right place
+        obj1.setZPosition(obj1.zPosition() + 10);
+        movePointerToPointWithObject(obj1, obj3.position(), -67, 1f, true);
+        playAudio("click");
+        reorderObjects((OBGroup) obj1, obj3);
         waitForSecs(0.5f);
+
+        // point to second smallest child
+        movePointerToPoint(OB_Maths.locationForRect(0.64f, 0.62f, this.bounds()),
+                -67,0.5f,true);
+        playAudioScene("DEMO3",0,true);
+        waitForSecs(0.3f);
+
+        // move second smallest child to right place
+        obj2.setZPosition(obj2.zPosition() + 10);
+        movePointerToPointWithObject(obj2, obj3.position(), -67, 1f, true);
+        playAudio("click");
+        reorderObjects((OBGroup) obj2, obj3);
+        waitForSecs(0.3f);
 
         // move out
         movePointerToPoint(OB_Maths.locationForRect(1.1f, 1.1f, this.bounds()),
                 -67,0.5f,true);
-
         thePointer.hide();
+
+        playAudioScene("DEMO4",0,true);
+
         waitForSecs(0.3);
 
         nextScene();
