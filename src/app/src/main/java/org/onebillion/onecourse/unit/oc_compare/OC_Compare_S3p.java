@@ -90,12 +90,7 @@ public class OC_Compare_S3p extends OC_SectionController {
             final OBControl object = finger(0,0,filterControls("obj_.*"),pt);
             if(object !=null) {
                 setStatus(STATUS_BUSY);
-                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
-                    @Override
-                    public void run() throws Exception {
-                        checkObjectDrag((OBGroup)object, pt);
-                    }
-                });
+                OBUtils.runOnOtherThread(() -> checkObjectDrag((OBGroup)object, pt));
             }
         }
     }
@@ -116,7 +111,7 @@ public class OC_Compare_S3p extends OC_SectionController {
         }
     }
 
-    private void checkObjectDrag(OBGroup object, PointF pt) throws Exception {
+    private void checkObjectDrag(OBGroup object, PointF pt) {
         object.setProperty("start_loc", OC_Generic.copyPoint(object.position()));
         OBMisc.prepareForDragging(object,pt,this);
         setStatus(STATUS_DRAGGING);
@@ -138,15 +133,16 @@ public class OC_Compare_S3p extends OC_SectionController {
         }
 
         if (swapPossible) {
+            playAudio("click");
             reorderObjects(object, objects.get(rightPlace));
             waitForSecs(0.3f);
-            setStatus(STATUS_WAITING_FOR_DRAG);
             if (numberOfWrongPlacedObjects() == 0) {
                 gotItRightBigTick(true);
                 waitForSecs(0.4f);
                 nextScene();
             } else {
-                gotItRightBigTick(false);
+                gotItRight();
+                setStatus(STATUS_WAITING_FOR_DRAG);
             }
         } else {
             gotItWrongWithSfx();
