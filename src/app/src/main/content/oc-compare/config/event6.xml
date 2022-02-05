@@ -42,24 +42,24 @@
 		<vector id="obj_1" anchor="0.5,1" pos="0.331152,0.8075" src="6j_dad" scalex="0.883731" scaley="0.883731" zpos="3.001" />
 		<vector id="obj_2" anchor="0.5,1" pos="0.661133,0.823847" src="6j_baby" scalex="0.388523" scaley="0.388523" zpos="3" />
 	</event>
-	<event id="6k" target="obj2" >
-		<vector id="obj1" pos="0.172801,0.60737" src="6k_newspaper" scalex="1.07576" scaley="0.788538" rotation="1.80127" zpos="3" />
-		<vector id="obj2" pos="0.501446,0.494441" src="6j_baby" scalex="0.855259" scaley="0.855259" zpos="3.001" />
-		<vector id="obj3" pos="0.819505,0.575982" src="6d_feather" scalex="0.303701" scaley="0.303701" rotation="-33.383" zpos="3.002" />
+	<event id="6k" target="obj_2" >
+		<vector id="obj_1" pos="0.172801,0.60737" src="6k_newspaper" scalex="1.07576" scaley="0.788538" rotation="1.80127" zpos="3" />
+		<vector id="obj_2" pos="0.501446,0.494441" src="6j_baby" scalex="0.855259" scaley="0.855259" zpos="3.001" />
+		<vector id="obj_3" pos="0.819505,0.575982" src="6d_feather" scalex="0.303701" scaley="0.303701" rotation="-33.383" zpos="3.002" />
 	</event>
-	<event id="6l" target="obj3" >
-		<vector id="obj1" pos="0.257468,0.481282" src="6l_chicken" scalex="0.214463" scaley="0.214463" zpos="3" />
-		<vector id="obj2" pos="0.526577,0.659773" src="6l_egg" scalex="0.385825" scaley="0.385825" rotation="-90.6285" zpos="3.001" />
-		<vector id="obj3" pos="0.807666,0.63359" src="6l_feather" scalex="0.227728" scaley="0.227728" rotation="-33.0984" zpos="3.002" />
+	<event id="6l" target="obj_3" >
+		<vector id="obj_1" pos="0.257468,0.481282" src="6l_chicken" scalex="0.214463" scaley="0.214463" zpos="3" />
+		<vector id="obj_2" pos="0.526577,0.659773" src="6l_egg" scalex="0.385825" scaley="0.385825" rotation="-90.6285" zpos="3.001" />
+		<vector id="obj_3" pos="0.807666,0.63359" src="6l_feather" scalex="0.227728" scaley="0.227728" rotation="-33.0984" zpos="3.002" />
 	</event>
-	<event id="6m" target="obj3" >
-		<vector id="obj1" pos="0.174908,0.478663" src="6m_ladder" scalex="0.814015" scaley="0.814015" zpos="3.001" />
-		<vector id="obj2" pos="0.37644,0.53493" src="6m_umbrella" scalex="0.473836" scaley="0.473836" zpos="3.002" />
-		<vector id="obj3" pos="0.72998,0.556876" src="6i_elephant" scalex="-1.488" scaley="1.488" zpos="3" />
+	<event id="6m" target="obj_3" >
+		<vector id="obj_1" pos="0.174908,0.478663" src="6m_ladder" scalex="0.814015" scaley="0.814015" zpos="3.001" />
+		<vector id="obj_2" pos="0.37644,0.53493" src="6m_umbrella" scalex="0.473836" scaley="0.473836" zpos="3.002" />
+		<vector id="obj_3" pos="0.72998,0.556876" src="6i_elephant" scalex="-1.488" scaley="1.488" zpos="3" />
 	</event>
-	<event id="6n" target="obj3" >
-		<vector id="obj1" pos="0.117697,0.556442" src="6j_dad" scalex="0.427823" scaley="0.427823" zpos="3.002" />
-		<vector id="obj2" pos="0.490538,0.530227" src="6n_bus" scalex="3.03648" scaley="3.03648" zpos="3" />
-		<vector id="obj3" pos="0.860352,0.621094" src="6n_chair" scalex="0.443531" scaley="0.443531" zpos="3.001" />
+	<event id="6n" target="obj_3" >
+		<vector id="obj_1" pos="0.117697,0.556442" src="6j_dad" scalex="0.427823" scaley="0.427823" zpos="3.002" />
+		<vector id="obj_2" pos="0.490538,0.530227" src="6n_bus" scalex="3.03648" scaley="3.03648" zpos="3" />
+		<vector id="obj_3" pos="0.860352,0.621094" src="6n_chair" scalex="0.443531" scaley="0.443531" zpos="3.001" />
 	</event>
 </events>

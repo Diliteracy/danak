@@ -48,6 +48,10 @@ public class OC_Compare_S6 extends OC_SectionController {
             }
         }
 
+        for (OBControl con : objects) {
+            con.hide();
+            detachControl(con);
+        }
     }
 
     @Override
@@ -117,6 +121,11 @@ public class OC_Compare_S6 extends OC_SectionController {
 
     private void demo6a() throws Exception {
 
+        for (OBControl con : objects) {
+            con.show();
+            attachControl(con);
+        }
+
         loadPointer(POINTER_LEFT);
 
         playAudioScene("DEMO", 0, false);
@@ -127,6 +136,7 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
+
         playAudioScene("DEMO", 1, true);
 
         movePointerToPoint(OB_Maths.locationForRect(
@@ -136,7 +146,7 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO2", 0,true);
+        playAudioScene("DEMO2", 0, true);
 
         movePointerToPoint(OB_Maths.locationForRect(
                 0.38f,
@@ -145,7 +155,7 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO3", 0,true);
+        playAudioScene("DEMO3", 0, true);
 
         movePointerToPoint(OB_Maths.locationForRect(
                 0.75f,
@@ -154,11 +164,115 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO4", 0,true);
+        playAudioScene("DEMO4", 0, true);
 
         thePointer.hide();
         waitForSecs(0.3);
 
         nextScene();
     }
+
+    public void demo6b() throws Exception {
+
+        playAudioScene("INTRO", 0, true);
+
+        startTwoOptionEvent();
+    }
+
+    public void demo6c() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6d() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6e() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6f() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6g() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6h() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6i() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6j() throws Exception {
+        startTwoOptionEvent();
+    }
+
+    public void demo6k() throws Exception {
+        playAudioScene("INTRO", 0, true);
+        startThreeOptionEvent();
+    }
+
+    public void demo6l() throws Exception {
+        startThreeOptionEvent();
+    }
+
+    public void demo6m() throws Exception {
+        startThreeOptionEvent();
+    }
+
+    public void demo6n() throws Exception {
+        startThreeOptionEvent();
+    }
+
+
+    private void startTwoOptionEvent() throws Exception {
+
+        playAudioScene("OPTION1", 0, false);
+        attachControl(objects.get(1));
+        objects.get(1).show();
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("OPTION2", 0, false);
+        attachControl(objects.get(0));
+        objects.get(0).show();
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("PROMPT", 0, true);
+        waitAudio();
+        waitForSecs(2f);
+        startScene();
+    }
+
+    private void startThreeOptionEvent() throws Exception {
+
+        playAudioScene("OPTION1", 0, false);
+        attachControl(objects.get(2));
+        objects.get(2).show();
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("OPTION2", 0, false);
+        attachControl(objects.get(0));
+        objects.get(0).show();
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("OPTION3", 0, false);
+        attachControl(objects.get(1));
+        objects.get(1).show();
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("PROMPT", 0, true);
+        waitAudio();
+        waitForSecs(2f);
+        startScene();
+    }
+
 }
