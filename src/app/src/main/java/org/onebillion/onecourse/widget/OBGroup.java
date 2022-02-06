@@ -322,10 +322,10 @@ public class OBGroup extends OBControl
         if (str.length() == 0)
             return 0;
         boolean ispc = false;
-        if (str.substring(str.length() - 1).equals("%"))
+        if (str.endsWith("%"))
         {
             ispc = true;
-            str = str.substring(0, str.length());
+            str = str.substring(0, str.length() - 1);
         }
         float f = Float.parseFloat(str);
         if (ispc)
