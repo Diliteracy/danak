@@ -3,7 +3,6 @@
 	<event id="mastera" scenes="7a,7b,7c,7d,7e,7f,7g,7h,7i" gradienttop="212,247,247" gradientbottom="161,226,228" >
 	</event>
 	<event id="7a" >
-		<image id="Event7a" pos="0.499687,0.5" src="Event7a" scalex="1.066" scaley="1.066" zpos="2" />
 		<vector id="obj1" anchor="0,0.5" pos="0.125374,0.36883" src="7a_longtrain" scalex="0.657078" scaley="0.657078" zpos="3" />
 		<vector id="obj2" anchor="0,0.5" pos="0.127296,0.701591" src="7a_shorttrain" scalex="0.655967" scaley="0.655967" zpos="3.001" />
 	</event>
@@ -64,10 +63,10 @@
 	<event id="masterb" scenes="7j,7k,7l,7m" gradienttop="212,247,247" gradientbottom="161,226,228" >
 	</event>
 	<event id="7j" >
-		<vector id="obj_1" anchor="0,0.5" pos="0.162295,0.612109" src="7j_greentrain" scalex="0.446394" scaley="0.446394" zpos="2.003" />
+		<vector id="obj_1" anchor="0,0.5" pos="0.162295,0.612109" src="7j_greentrain" scalex="0.446394" scaley="0.446394" zpos="2.001" />
 		<vector id="obj_2" anchor="0,0.5" pos="0.162369,0.398438" src="7b_longtrain" scalex="0.445198" scaley="0.445198" zpos="2.002" />
-		<vector id="obj_3" anchor="0,0.5" pos="0.160942,0.82255" src="7a_longtrain" scalex="0.446798" scaley="0.446798" zpos="2" />
-		<vector id="obj_4" anchor="0,0.5" pos="0.162186,0.188869" src="7a_shorttrain" scalex="0.447309" scaley="0.447309" zpos="2.001" />
+		<vector id="obj_3" anchor="0,0.5" pos="0.160942,0.82255" src="7a_longtrain" scalex="0.446798" scaley="0.446798" zpos="2.003" />
+		<vector id="obj_4" anchor="0,0.5" pos="0.162186,0.188869" src="7a_shorttrain" scalex="0.447309" scaley="0.447309" zpos="2" />
 	</event>
 	<event id="7k" >
 		<vector id="obj_1" anchor="0,0.5" pos="0.162295,0.612109" src="7j_greentrain" scalex="0.446394" scaley="0.446394" zpos="2.003" />
