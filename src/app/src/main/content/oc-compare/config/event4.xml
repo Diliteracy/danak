@@ -66,21 +66,21 @@
 		<rectangle id="bottomrect" pos="0.5,0.803034" src="bottomrect" fill="255,243,205" stroke="157,147,128" strokeopacity="0.344035" strokewidth="4.75432" zpos="0" x="-0.00488281" y="0.599559" width="1.00977" height="0.406952" />
 	</event>
 	<event id="4m" >
-		<vector id="obj_1" anchor="0.5,1" pos="0.607325,0.222097" parent="bottomrect" src="4h_glass_high" scalex="0.431" scaley="0.431" zpos="2" />
+		<vector id="obj_1" anchor="0.5,1" pos="0.607325,0.222097" parent="bottomrect" src="4h_glass_high" scalex="0.431" scaley="0.431" zpos="2.002" />
 		<vector id="obj_2" anchor="0.5,1" pos="0.823467,0.222097" parent="bottomrect" src="4h_glass_medium" scalex="0.431" scaley="0.431" zpos="2.001" />
 		<vector id="obj_3" anchor="0.5,1" pos="0.391183,0.222097" parent="bottomrect" src="4h_glass_medium2" scalex="0.431" scaley="0.431" zpos="2.003" />
-		<vector id="obj_4" anchor="0.5,1" pos="0.175041,0.222097" parent="bottomrect" src="4h_glass_low" scalex="0.431" scaley="0.431" zpos="2.002" />
+		<vector id="obj_4" anchor="0.5,1" pos="0.175041,0.222097" parent="bottomrect" src="4h_glass_low" scalex="0.431" scaley="0.431" zpos="2.004" />
 	</event>
 	<event id="4n" >
-		<vector id="obj_1" pos="0.830482,0.560999" src="4n_jelly3" scalex="0.944243" scaley="1.04056" zpos="2.002" />
-		<vector id="obj_2" pos="0.38976,0.562313" src="4n_jelly2" scalex="0.944" scaley="1.041" zpos="2.001" />
-		<vector id="obj_3" pos="0.610121,0.560958" src="4n_jelly4" scalex="0.944" scaley="1.041" zpos="2.003" />
-		<vector id="obj_4" pos="0.169399,0.561635" src="4n_jelly1" scalex="0.944" scaley="1.041" zpos="2" />
+		<vector id="obj_1" pos="0.830482,0.560999" src="4n_jelly3" scalex="0.944243" scaley="1.04056" zpos="2.001" />
+		<vector id="obj_2" pos="0.38976,0.562313" src="4n_jelly2" scalex="0.944" scaley="1.041" zpos="2.003" />
+		<vector id="obj_3" pos="0.610121,0.560958" src="4n_jelly4" scalex="0.944" scaley="1.041" zpos="2.002" />
+		<vector id="obj_4" pos="0.169399,0.561635" src="4n_jelly1" scalex="0.944" scaley="1.041" zpos="2.004" />
 	</event>
 	<event id="4o" >
 		<vector id="obj_1" pos="0.375034,0.590154" src="4o_cake4" scalex="0.495" scaley="0.495" zpos="2.003" />
 		<vector id="obj_2" pos="0.623253,0.585297" src="4o_cake3" scalex="0.495" scaley="0.495" zpos="2.002" />
-		<vector id="obj_3" pos="0.859253,0.587504" src="4o_cake1" scalex="0.495" scaley="0.495" zpos="2" />
-		<vector id="obj_4" pos="0.142172,0.583282" src="4o_cake2" scalex="0.495" scaley="0.495" zpos="2.001" />
+		<vector id="obj_3" pos="0.859253,0.587504" src="4o_cake1" scalex="0.495" scaley="0.495" zpos="2.001" />
+		<vector id="obj_4" pos="0.142172,0.583282" src="4o_cake2" scalex="0.495" scaley="0.495" zpos="2.004" />
 	</event>
 </events>
