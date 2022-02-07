@@ -14,7 +14,7 @@ class UnitsXMLMaker: Executable {
             FileNameExtensionFilter("XML FILES", "xml"))
         val allWords: MutableList<String> = ArrayList()
         for (xmlLine in FileRW(pathToUnitsXML!!).readFileAsLines()) {
-            WordUtils().extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }
+            WordUtils.extractWordOutOfLine(xmlLine).forEach { allWords.add(it) }
         }
         val TH2 =
             "        <unit id=\"%s.OC_Th2.repeat\" target=\"OC_Th2\" config=\"oc-lettersandsounds,oc-literacy-gen\" params=\"th2/presenter=true/mode=word/showText=false/demo=true/sets=%s\" targetDuration=\"900\" passThreshold=\"0.5\" catAudio=\"\" lang=\"fa\" icon=\"icon_0036\" ub_index=\"40\" awardStar=\"-1\" />\n"
