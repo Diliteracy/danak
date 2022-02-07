@@ -13,7 +13,7 @@ import android.text.format.DateFormat;
 import org.apache.commons.io.comparator.SizeFileComparator;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -223,37 +223,6 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
             }
         }
         return cursor;
-    }
-
-
-    public void emergencyRestore ()
-    {
-        if (KCIS_ConfigManager.getInstance().isDebugEnabled())
-        {
-            final AlertDialog alertDialog = new AlertDialog.Builder(MainActivity.mainActivity).create();
-            alertDialog.setTitle("Database Restore");
-            alertDialog.setMessage("Debug Mode is ON." + System.getProperty("line.separator") + "Do you wish to restore the database to its last known good state?");
-            alertDialog.setButton(AlertDialog.BUTTON_NEGATIVE, "NO", new DialogInterface.OnClickListener()
-            {
-                public void onClick (DialogInterface dialog, int which)
-                {
-                    alertDialog.cancel();
-                }
-            });
-            alertDialog.setButton(AlertDialog.BUTTON_POSITIVE, "YES", new DialogInterface.OnClickListener()
-            {
-                public void onClick (DialogInterface dialog, int which)
-                {
-                    alertDialog.cancel();
-                    restoreDatabase();
-                }
-            });
-            alertDialog.show();
-        }
-        else
-        {
-            restoreDatabase();
-        }
     }
 
     public String backupDatabase ()
