@@ -18,6 +18,7 @@ import java.util.List;
  */
 public class OC_Compare_S7 extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
+    private List<OBControl> otherObjects = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
     private int correctAnswersCount = 0;
 
@@ -37,9 +38,16 @@ public class OC_Compare_S7 extends OC_SectionController {
             con.hide();
             detachControl(con);
         }
+        for (OBControl con : otherObjects) {
+            con.hide();
+            detachControl(con);
+        }
         super.setSceneXX(scene);
         objects.clear();
         objects.addAll(filterControls("obj.*"));
+
+        otherObjects.clear();
+        otherObjects.addAll(filterControls("other.*"));
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
