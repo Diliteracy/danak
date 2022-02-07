@@ -194,7 +194,7 @@
 		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>3_putthechildreninorderofheightshortestfirst</phrase>
 		</phrasegroup>
-		<phrasegroup id="PROMPT2">
+		<phrasegroup id="INCORRECT">
 			<phrase>3_putthechildreninorderfromshortesttotallest</phrase>
 		</phrasegroup>
 	</event>
@@ -457,7 +457,7 @@
 		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_3_putthechildreninorderofheightshortestfirst</phrase>
 		</phrasegroup>
-		<phrasegroup id="PROMPT2">
+		<phrasegroup id="INCORRECT">
 			<phrase>sam_3_putthechildreninorderfromshortesttotallest</phrase>
 		</phrasegroup>
 	</event>
