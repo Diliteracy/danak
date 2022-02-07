@@ -66,7 +66,7 @@ public class OC_Compare_S7j extends OC_SectionController {
         objectsLocations.clear();
         for (int i = 0; i < objects.size(); i++) {
             OBControl obj = objects.get(i);
-            obj.setAnchorPoint(new PointF(0.5f, 1));
+            obj.setAnchorPoint(new PointF(0f, 0.5f));
             PointF loc = OC_Generic.copyPoint(obj.position());
             loc.x = objectsLeftLocation;
             objectsLocations.add(loc.y);
@@ -158,7 +158,7 @@ public class OC_Compare_S7j extends OC_SectionController {
         objects.add(objects.indexOf(nearest), object);
         List<OBAnim> arr = new ArrayList<>();
         for (int i = 0; i < objects.size(); i++) {
-            PointF destLoc = new PointF(objectsLocations.get(i), objectsLeftLocation);
+            PointF destLoc = new PointF(objectsLeftLocation, objectsLocations.get(i));
             OBGroup con = (OBGroup) objects.get(i);
 
             if (destLoc.y != con.position().y) {
@@ -196,47 +196,69 @@ public class OC_Compare_S7j extends OC_SectionController {
         OBControl obj3 = objectDict.get("obj_3");
         OBControl obj4 = objectDict.get("obj_4");
 
-        loadPointer(POINTER_LEFT);
+        loadPointer(POINTER_RIGHT);
+        thePointer.setScaleX(-1);
 
+        // point to biggest object
         playAudioScene("DEMO", 0, false);
-        movePointerToPoint(OB_Maths.locationForRect(0.92f, 0.79f, this.bounds()),
-                -67, 0.5f, true);
+        movePointerToPoint(OB_Maths.locationForRect(0.20f, 0.61f, this.bounds()),
+                67, 0.5f, true);
         waitAudio();
         waitForSecs(0.3f);
 
-        movePointerToPoint(OB_Maths.locationForRect(0.88f, 0.62f, this.bounds()),
-                -67, 0.5f, true);
-        playAudioScene("DEMO2", 0, true);
+        // move biggest object
+        movePointerToPoint(OB_Maths.locationForRect(0.25f, 0.61f, this.bounds()),
+                67, 0.5f, true);
         waitForSecs(0.3f);
 
         obj1.setZPosition(obj1.zPosition() + 10);
-        movePointerToPointWithObject(obj1, obj4.position(), -67, 1f, true);
+        movePointerToPointWithObject(obj1, obj4.position(), 67, 1f, true);
         playAudio("click");
         reorderObjects((OBGroup) obj1, obj4);
         waitForSecs(0.5f);
 
-        movePointerToPoint(OB_Maths.locationForRect(0.64f, 0.62f, this.bounds()),
-                -67, 0.5f, true);
-        playAudioScene("DEMO3", 0, true);
+        // move secoond biggest object
+        movePointerToPoint(OB_Maths.locationForRect(0.25f, 0.61f, this.bounds()),
+                67, 0.5f, true);
         waitForSecs(0.3f);
 
-
         obj2.setZPosition(obj2.zPosition() + 10);
-        movePointerToPointWithObject(obj2, obj3.position(), -67, 1f, true);
+        movePointerToPointWithObject(obj2, obj4.position(), 67, 1f, true);
         playAudio("click");
-        reorderObjects((OBGroup) obj2, obj3);
+        reorderObjects((OBGroup) obj2, obj4);
+        waitForSecs(0.3f);
+
+        // move third biggest object
+        movePointerToPoint(OB_Maths.locationForRect(0.25f, 0.80f, this.bounds()),
+                67, 0.5f, true);
+        waitForSecs(0.3f);
+
+        obj3.setZPosition(obj3.zPosition() + 10);
+        movePointerToPointWithObject(obj3, obj4.position(), 67, 1f, true);
+        playAudio("click");
+        reorderObjects((OBGroup) obj3, obj4);
         waitForSecs(0.3f);
 
         // move out
-        movePointerToPoint(OB_Maths.locationForRect(1.1f, 1.1f, this.bounds()),
-                -67, 0.5f, true);
+        movePointerToPoint(OB_Maths.locationForRect(0f, 1.1f, this.bounds()),
+                67, 0.5f, true);
         thePointer.hide();
 
-       // playAudioScene("DEMO4", 0, true);
+        playAudioScene("DEMO2", 0, true);
 
         waitForSecs(0.3);
 
         nextScene();
+    }
+
+    @Override
+    public void fin() {
+        try {
+            waitForSecs(0.3f);
+            goToCard(OC_Compare_S7n.class, (String) params, false);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private int numberOfWrongPlacedObjects() {
