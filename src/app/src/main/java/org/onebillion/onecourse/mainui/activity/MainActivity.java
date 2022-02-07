@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
@@ -36,16 +35,12 @@ import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.media.OBImageManager;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 
 import java.io.File;
 import java.util.HashMap;
@@ -144,11 +139,6 @@ public class MainActivity extends AppCompatActivity {
         View decorView = getWindow().getDecorView();
         int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN;
         decorView.setSystemUiVisibility(uiOptions);
-
-        // this flag disables screenshots
-        if (!KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-            getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-        }
 
         OBSystemsManager.printBuildVersion();
 
@@ -298,10 +288,10 @@ public class MainActivity extends AppCompatActivity {
         getWindowManager().getDefaultDisplay().getRealMetrics(metrics);
         int w = metrics.widthPixels;
         int h = metrics.heightPixels;
-        KCIS_ConfigManager.getInstance().updateGraphicScale(w, h);
+        ConfigManager.getInstance().updateGraphicScale(w, h);
 
-        KCIS_ConfigManager.getInstance().updateConfigPaths(
-                KCIS_ConfigManager.getInstance().getAppMainFolder(), true);
+        ConfigManager.getInstance().updateConfigPaths(
+                ConfigManager.getInstance().getAppMainFolder(), true);
 
     }
 

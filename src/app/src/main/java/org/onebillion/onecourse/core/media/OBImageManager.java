@@ -11,7 +11,7 @@ import org.onebillion.onecourse.core.model.OB_MutFloat;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -46,22 +46,23 @@ public class OBImageManager
 
     public String getImgPath (String imageName)
     {
-        for (String imageSuffix : KCIS_ConfigManager.getInstance().getImageExtensions())
+        for (String imageSuffix : ConfigManager.getInstance().getImageExtensions())
         {
-            for (String path : KCIS_ConfigManager.getInstance().getInternalImageSearchPaths())
+            for (String path : ConfigManager.getInstance().getInternalImageSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + imageSuffix;
-                if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
+                if (OBUtils.fileExistsAtPath(fullPath))
+                    return fullPath;
             }
         }
-        return null;
+        return "placeholders/placeholder_png_jpg.png";
     }
 
     public String getVectorPath (String imageName)
     {
-        for (String suffix : KCIS_ConfigManager.getInstance().getVectorExtensions())
+        for (String suffix : ConfigManager.getInstance().getVectorExtensions())
         {
-            for (String path : KCIS_ConfigManager.getInstance().getInternalVectorSearchPaths())
+            for (String path : ConfigManager.getInstance().getInternalVectorSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + suffix;
                 if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;

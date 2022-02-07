@@ -8,7 +8,7 @@ import android.util.DisplayMetrics;
 import org.onebillion.onecourse.core.model.OBFont;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 
@@ -75,7 +75,7 @@ public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithInstance(this, false, true,

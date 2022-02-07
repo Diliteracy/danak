@@ -7,12 +7,10 @@ import android.graphics.Typeface;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.model.OBFont;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 
@@ -57,7 +55,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithInstance(this, true, true,

@@ -10,7 +10,7 @@ import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -76,7 +76,7 @@ public class OC_Sharing_S4 extends OC_Generic_Event
         int skinColourOffset = 0;
         for (OBGroup control : (List<OBGroup>) (Object) filterControls("object.*"))
         {
-            int childColour = KCIS_ConfigManager.getInstance().getSkinColour(skinColourOffset++);
+            int childColour = ConfigManager.getInstance().getSkinColour(skinColourOffset++);
             control.substituteFillForAllMembers("colour.*", childColour);
         }
     }

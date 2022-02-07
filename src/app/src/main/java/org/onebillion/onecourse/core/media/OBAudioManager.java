@@ -14,7 +14,7 @@ import android.content.res.AssetFileDescriptor;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
 
@@ -128,9 +128,9 @@ public class OBAudioManager
 
     public String getAudioPath(String fileName)
     {
-        for (String suffix : KCIS_ConfigManager.getInstance().getAudioExtensions())
+        for (String suffix : ConfigManager.getInstance().getAudioExtensions())
         {
-            for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths())
+            for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths())
             {
                 String fullPath = path + "/" + fileName + "." + suffix;
                 AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(fullPath);
@@ -140,7 +140,7 @@ public class OBAudioManager
                 }
             }
         }
-        return null;
+        return "placeholders/placeholder_ogg.ogg";
     }
 
 
@@ -149,9 +149,9 @@ public class OBAudioManager
         AssetFileDescriptor fd = pathCacheDict.get(fileName);
         if (fd == null)
         {
-            for (String suffix : KCIS_ConfigManager.getInstance().getAudioExtensions())
+            for (String suffix : ConfigManager.getInstance().getAudioExtensions())
             {
-                for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths())
+                for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths())
                 {
                     String fullPath = path + "/" + fileName + "." + suffix;
                     fd = OBUtils.getAssetFileDescriptorForPath(fullPath);
@@ -159,15 +159,11 @@ public class OBAudioManager
                     {
                         break;
                     }
-                    else
-                    {
-                        fd = null;
-                    }
                 }
             }
             if (fd == null)
             {
-                return null;
+                fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
             }
         }
         pathCacheList.remove(fileName);
