@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -59,9 +60,9 @@ public class UnitManager {
         for (Long listId : listIDs)
             if (!result.containsKey(listId))
                 result.put(listId, ListStatusEntity.NOT_YET_STARTED);
-        for (Long key : result.keySet()) {
-            if (!listIDs.contains(key))
-                result.remove(key);
+        for (Iterator<Long> keys = result.keySet().iterator(); keys.hasNext(); ) {
+            Long key = keys.next();
+            if (!listIDs.contains(key)) result.remove(key);
         }
         return result;
     }
@@ -74,7 +75,8 @@ public class UnitManager {
             Gson gson = new Gson();
             for (File jsonFile : allFiles) {
                 String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
-                Type type = new TypeToken<List<UnitEntity>>() {}.getType();
+                Type type = new TypeToken<List<UnitEntity>>() {
+                }.getType();
                 List<UnitEntity> units = gson.fromJson(json, type);
                 doOnIoThread(() -> database.unitDAO().insertUnits(units));
             }
@@ -147,8 +149,8 @@ public class UnitManager {
         List<UnitListEntity> unitListEntities = new ArrayList<>();
         int level = 1;
         int step = 1;
-        for (int i = 0 ; i < jsonListEntity.getUnits().size() ; i++) {
-            for (int j = 0 ; j < jsonListEntity.getUnits().get(i).size() ; j++) {
+        for (int i = 0; i < jsonListEntity.getUnits().size(); i++) {
+            for (int j = 0; j < jsonListEntity.getUnits().get(i).size(); j++) {
                 String unitId = jsonListEntity.getUnits().get(i).get(j);
                 unitListEntities.add(new UnitListEntity(listId, unitId, step, level));
                 step += 1;
@@ -179,8 +181,8 @@ public class UnitManager {
         List<UnitListEntity> unitListEntities = new ArrayList<>();
         int level = 1;
         int step = 1;
-        for (int i = 0 ; i < jsonListEntity.getUnits().size() ; i++) {
-            for (int j = 0 ; j < jsonListEntity.getUnits().get(i).size() ; j++) {
+        for (int i = 0; i < jsonListEntity.getUnits().size(); i++) {
+            for (int j = 0; j < jsonListEntity.getUnits().get(i).size(); j++) {
                 String unitId = jsonListEntity.getUnits().get(i).get(j);
                 int finalStep = step;
                 UnitListEntity unitListEntity = doOnIoThread(() ->
