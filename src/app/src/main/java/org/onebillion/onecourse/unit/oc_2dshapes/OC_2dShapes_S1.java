@@ -37,7 +37,6 @@ public class OC_2dShapes_S1 extends OC_SectionController
         setSceneXX(currentEvent());
     }
 
-
     public void start()
     {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
