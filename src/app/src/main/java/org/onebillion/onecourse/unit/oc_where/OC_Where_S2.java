@@ -4,6 +4,8 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import com.google.common.collect.Iterables;
+
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -20,9 +22,10 @@ import java.util.List;
  * Created by Mohammad Hanifi
  */
 public class OC_Where_S2 extends OC_SectionController {
-    private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> startObjects = new ArrayList<>();
-    private List<OBControl> placeHolders = new ArrayList<>();
+    private final List<OBControl> objects = new ArrayList<>();
+    private final List<OBControl> startObjects = new ArrayList<>();
+    private final List<OBControl> topPlaceHolders = new ArrayList<>();
+    private final List<OBControl> bottomPlaceHolders = new ArrayList<>();
     private OBControl topDestination;
     private OBControl bottomDestination;
     private OBControl draggingObject;
@@ -39,8 +42,14 @@ public class OC_Where_S2 extends OC_SectionController {
         for (OBControl obj : objects) {
             startObjects.add(obj.copy());
         }
-        placeHolders.addAll(sortedFilteredControls("placeholder_.*"));
-        for (OBControl con : placeHolders) {
+        for (OBControl con : sortedFilteredControls("placeholder_.*")) {
+            if (con.attributes().get("dest").toString().equals("top")) {
+                topPlaceHolders.add(con);
+            } else {
+                bottomPlaceHolders.add(con);
+            }
+        }
+        for (OBControl con : Iterables.concat(topPlaceHolders, bottomPlaceHolders)) {
             con.hide();
             detachControl(con);
         }
@@ -105,13 +114,13 @@ public class OC_Where_S2 extends OC_SectionController {
             if (draggingObject == target) {
                 if (RectF.intersects(topDestination.frame(), draggingObject.frame())) {
                     if (draggingObject.attributes().get("dest").toString().equals("top")) {
-                        correctAnswer();
+                        correctAnswer(true);
                         draggingObject = null;
                         return;
                     }
                 } else if (RectF.intersects(bottomDestination.frame(), draggingObject.frame())) {
                     if (draggingObject.attributes().get("dest").toString().equals("bottom")) {
-                        correctAnswer();
+                        correctAnswer(false);
                         draggingObject = null;
                         return;
                     }
@@ -180,10 +189,15 @@ public class OC_Where_S2 extends OC_SectionController {
         return null;
     }
 
-    private void correctAnswer() throws Exception {
-        OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
-                draggingObject.position());
-        placeHolders.remove(placeHolder);
+    private void correctAnswer(boolean isTopOfTable) throws Exception {
+        OBControl placeHolder;
+        if (isTopOfTable) {
+            placeHolder = OBMisc.nearestControlToPoint(topPlaceHolders, draggingObject.position());
+            topPlaceHolders.remove(placeHolder);
+        } else {
+            placeHolder = OBMisc.nearestControlToPoint(bottomPlaceHolders, draggingObject.position());
+            bottomPlaceHolders.remove(placeHolder);
+        }
         PointF destination = placeHolder.position();
         moveObjects(
                 Collections.singletonList(draggingObject),
