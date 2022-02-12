@@ -125,6 +125,17 @@ public class OC_Where_S2 extends OC_SectionController {
         }
     }
 
+    @Override
+    public void fin() {
+        try {
+            waitForSecs(0.3f);
+            goToCard(OC_Where_S2j.class, (String) params,false);
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     private void startScene() throws Exception {
         OBMisc.doSceneAudio(4,
                 currentEvent(),
