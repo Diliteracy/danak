@@ -1,0 +1,16 @@
+[
+    {
+        "id": "w1K",
+        "target": "OC_Where_S5",
+        "config": "oc-where",
+        "params": "event5/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2170",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2353"
+    }
+]
