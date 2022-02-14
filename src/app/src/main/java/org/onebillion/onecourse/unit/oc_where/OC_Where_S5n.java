@@ -39,7 +39,12 @@ public class OC_Where_S5n extends OC_SectionController {
 
     @Override
     public void setSceneXX(String scene) {
+        for (OBControl con : objects) {
+            con.hide();
+            detachControl(con);
+        }
         super.setSceneXX(scene);
+        objects.clear();
 
         objects.addAll(sortedFilteredControls("obj_.*"));
         objects.addAll(sortedFilteredControls("kid_.*"));

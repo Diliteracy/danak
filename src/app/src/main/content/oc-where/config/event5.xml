@@ -115,31 +115,61 @@
 		<vector id="kid_girl1" anchor="0.5,1" pos="0.446104,0.052261" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.003" skinoffset="1" />
 		<vector id="kid_girl2" pos="0.905193,-0.756012" parent="grass" src="5j_girl1" scalex="0.585073" scaley="0.585073" zpos="4.002" skinoffset="-1" />
 		<vector id="obj_flowers" pos="0.0635938,-0.2376" parent="grass" src="5n_flowers" scalex="1.15856" scaley="1.15856" zpos="4.004" />
+		<vector id="placeholder_1" pos="0.441784,0.564989" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.003" dest="top" />
 	</event>
 	<event id="5o" target="kid_boy3" >
 		<rectangle id="dest" pos="0.74122,0.544433" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4" hidden="true" x="0.633431" y="0.304983" width="0.21558" height="0.478898" />
 		<vector id="kid_boy3" pos="0.743366,-0.827919" parent="grass" src="5o_boy" scalex="0.645796" scaley="0.645796" zpos="4.001" />
+		<vector id="kid_boy1" anchor="0.5,1" pos="0.300121,0.052261" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4" skinoffset="1" />
+		<vector id="kid_boy2" anchor="0.5,1" pos="0.580918,0.0513208" parent="grass" src="5a_boy2" scalex="0.539523" scaley="0.539523" zpos="4.001" skinoffset="0" />
+		<vector id="kid_girl1" anchor="0.5,1" pos="0.446104,0.052261" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.003" skinoffset="1" />
+		<vector id="kid_girl2" pos="0.905193,-0.756012" parent="grass" src="5j_girl1" scalex="0.585073" scaley="0.585073" zpos="4.002" skinoffset="-1" />
+		<vector id="obj_flowers" pos="0.0635938,-0.2376" parent="grass" src="5n_flowers" scalex="1.15856" scaley="1.15856" zpos="4.004" />
+		<vector id="placeholder_2" pos="0.74122,0.544433" parent="grass" src="5o_boy" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 	<event id="5p" target="kid_baby" >
 		<rectangle id="dest" pos="0.179088,0.630519" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4" hidden="true" x="0.094335" y="0.452388" width="0.169507" height="0.356262" />
 		<vector id="kid_baby" pos="0.182669,-0.210118" parent="grass" src="5p_baby" scalex="0.297913" scaley="0.297913" zpos="4.001" />
+		<vector id="kid_boy1" anchor="0.5,1" pos="0.300121,0.052261" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4" skinoffset="1" />
+		<vector id="kid_boy2" anchor="0.5,1" pos="0.580918,0.0513208" parent="grass" src="5a_boy2" scalex="0.539523" scaley="0.539523" zpos="4.001" skinoffset="0" />
+		<vector id="kid_boy3" pos="0.743366,-0.827919" parent="grass" src="5o_boy" scalex="0.645796" scaley="0.645796" zpos="4.001" />
+		<vector id="kid_girl1" anchor="0.5,1" pos="0.446104,0.052261" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.003" skinoffset="1" />
+		<vector id="kid_girl2" pos="0.905193,-0.756012" parent="grass" src="5j_girl1" scalex="0.585073" scaley="0.585073" zpos="4.002" skinoffset="-1" />
+		<vector id="obj_flowers" pos="0.0635938,-0.2376" parent="grass" src="5n_flowers" scalex="1.15856" scaley="1.15856" zpos="4.004" />
+		<vector id="placeholder_3" pos="0.179088,0.630519" parent="grass" src="5p_baby" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 	<event id="5q" target="kid_girl1" >
 		<rectangle id="dest" pos="0.362538,0.630519" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4.003" hidden="true" x="0.271074" y="0.452388" width="0.182929" height="0.356262" />
 		<vector id="kid_boy1" anchor="0.5,1" pos="0.910015,0.0570992" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4.001" skinoffset="1" />
 		<vector id="kid_girl1" anchor="0.5,1" pos="0.357223,0.0531033" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.002" skinoffset="1" />
 		<vector id="obj_wheelbarrow" pos="0.149155,-0.185927" parent="grass" src="5a_wheelbarrow" scalex="-1.697" scaley="1.697" zpos="4" />
+		<vector id="placeholder_4" pos="0.362538,0.630519" parent="grass" src="5a_wheelbarrow" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 	<event id="5r" target="kid_sheep" >
 		<rectangle id="dest" pos="0.752864,0.630519" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4.001" hidden="true" x="0.666917" y="0.452388" width="0.171894" height="0.356262" />
+		<vector id="kid_boy1" anchor="0.5,1" pos="0.910015,0.0570992" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4.001" skinoffset="1" />
+		<vector id="kid_girl1" anchor="0.5,1" pos="0.357223,0.0531033" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.002" skinoffset="1" />
+		<vector id="obj_wheelbarrow" pos="0.149155,-0.185927" parent="grass" src="5a_wheelbarrow" scalex="-1.697" scaley="1.697" zpos="4" />
 		<vector id="kid_sheep" pos="0.766861,-0.221013" parent="grass" src="4h_sheep" scalex="-0.573" scaley="0.572561" zpos="4" />
+		<vector id="placeholder_5" pos="0.752864,0.630519" parent="grass" src="4h_sheep" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 	<event id="5s" target="kid_girl2" >
 		<rectangle id="dest" pos="0.60519,0.551093" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4" hidden="true" x="0.519243" y="0.372962" width="0.171894" height="0.356262" />
 		<vector id="kid_girl2" anchor="0.5,1" pos="0.602648,0.060121" parent="grass" src="5a_girl2" scalex="0.558569" scaley="0.558569" zpos="4.001" skinoffset="0" />
+		<vector id="kid_sheep" pos="0.766861,-0.221013" parent="grass" src="4h_sheep" scalex="-0.573" scaley="0.572561" zpos="4" />
+		<vector id="kid_boy1" anchor="0.5,1" pos="0.910015,0.0570992" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4.001" skinoffset="1" />
+		<vector id="kid_girl1" anchor="0.5,1" pos="0.357223,0.0531033" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.002" skinoffset="1" />
+		<vector id="obj_wheelbarrow" pos="0.149155,-0.185927" parent="grass" src="5a_wheelbarrow" scalex="-1.697" scaley="1.697" zpos="4" />
+		<vector id="placeholder_6" pos="0.60519,0.551093" parent="grass" src="5a_girl2" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 	<event id="5t" target="kid_baby" >
 		<rectangle id="dest" pos="0.473751,0.564283" parent="sky" src="dest" fill="255,38,0" fillopacity="0.58896" zpos="4" hidden="true" x="0.387804" y="0.372962" width="0.171894" height="0.38264" />
 		<vector id="kid_baby" pos="0.479751,-0.210118" parent="grass" src="5p_baby" scalex="0.297913" scaley="0.297913" zpos="4.001" />
+		<vector id="kid_boy1" anchor="0.5,1" pos="0.910015,0.0570992" parent="grass" src="5a_boy1" scalex="0.449323" scaley="0.449323" zpos="4.001" skinoffset="1" />
+		<vector id="kid_girl1" anchor="0.5,1" pos="0.357223,0.0531033" parent="grass" src="5a_girl1" scalex="0.419173" scaley="0.419173" zpos="4.002" skinoffset="1" />
+		<vector id="obj_wheelbarrow" pos="0.149155,-0.185927" parent="grass" src="5a_wheelbarrow" scalex="-1.697" scaley="1.697" zpos="4" />
+        <vector id="kid_girl2" anchor="0.5,1" pos="0.602648,0.060121" parent="grass" src="5a_girl2" scalex="0.558569" scaley="0.558569" zpos="4.001" skinoffset="0" />
+        <vector id="kid_sheep" pos="0.766861,-0.221013" parent="grass" src="4h_sheep" scalex="-0.573" scaley="0.572561" zpos="4" />
+		<vector id="placeholder_7" pos="0.473751,0.564283" parent="grass" src="5p_baby" scalex="0.659661" scaley="0.659661" zpos="5.004" dest="top" />
 	</event>
 </events>
