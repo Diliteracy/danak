@@ -119,7 +119,7 @@ public class OC_Where_S5 extends OC_SectionController {
 
     private void demo5a() throws Exception {
 
-      /*  loadPointer(POINTER_LEFT);
+       loadPointer(POINTER_LEFT);
         //point to middle of page
         movePointerToPoint(OB_Maths.locationForRect(
                 0.5f,
@@ -155,19 +155,19 @@ public class OC_Where_S5 extends OC_SectionController {
         playAudioScene("DEMO3", 0, true);
 
         thePointer.hide();
-        waitForSecs(0.3);*/
+        waitForSecs(0.3);
 
         nextScene();
     }
 
     public void demo5i() throws Exception {
         //now look
-      /*  playAudioScene("DEMO", 0, true);
+        playAudioScene("DEMO", 0, true);
         waitAudio();
         waitForSecs(0.7f);
 
         playAudioScene("DEMO2", 0, true);
-        waitForSecs(0.3);*/
+        waitForSecs(0.3);
 
         nextScene();
     }
@@ -176,9 +176,8 @@ public class OC_Where_S5 extends OC_SectionController {
     public void fin() {
         try {
             waitForSecs(0.3f);
-            goToCard(OC_Where_S5n.class, (String) params,false);
-        }
-        catch(Exception e) {
+            goToCard(OC_Where_S5n.class, (String) params, false);
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
