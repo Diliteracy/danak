@@ -100,11 +100,7 @@
 	</event>
 	<event id="masterb" scenes="5n,5o,5p,5q,5r,5s,5t" >
 		<rectangle id="grass" pos="0.404297,0.870168" src="grass" fill="155,225,162" zpos="0.001" x="0" y="0.740336" width="0.808594" height="0.259664" />
-		<linearGradient id="Gradient5" x1="0.5" y1="1" x2="0.5" y2="0" >
-			<stop offset="0%" stop-color="rgb(100%,100%,100%)" stop-opacity="1"/>
-			<stop offset="99.9055%" stop-color="rgb(21.8%,81.1%,100%)" stop-opacity="1"/>
-		</linearGradient>
-		<rectangle id="sky" pos="0.404297,0.49837" src="sky" fill="url(#Gradient5)"  shadowcolour="0,0,0" shadowopacity="0.328724" shadowradius="3" shadowxoffset="3" shadowyoffset="-0" zpos="0" x="0" y="-0.00352987" width="0.808594" height="1.0038" />
+		<rectangle id="sky" pos="0.404297,0.49837" src="sky" fill="98,216,255"  shadowcolour="0,0,0" shadowopacity="0.328724" shadowradius="3" shadowxoffset="3" shadowyoffset="-0" zpos="0" x="0" y="-0.00352987" width="0.808594" height="1.0038" />
 		<rectangle id="source" pos="0.904297,0.868601" src="source" fill="255,38,0" fillopacity="0.58896" zpos="0.002" hidden="true" x="0.808594" y="0.738256" width="0.191406" height="0.260691" />
 		<group id="clouds"  pos="0.659058,0.0483296" src="clouds" fill="255,38,0" fillopacity="0.58896" hasmask="true" zpos="1">
 			<vector id="cloud" pos="0.759714,0.00828544" src="4_cloud" scalex="1.05199" scaley="1.05203" zpos="1" opacity="0.301726" />
