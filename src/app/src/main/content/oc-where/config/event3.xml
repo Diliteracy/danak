@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
 	<event id="mastera" scenes="3a,3b,3c,3d,3e,3f,3g" colour="255,234,225" >
-		<linearGradient id="Gradient10" x1="0.405405" y1="1.06757" x2="0.594595" y2="-0.0675675" >
-			<stop offset="0%" stop-color="rgb(77.2%,93.8%,68.5%)" stop-opacity="1"/>
-			<stop offset="99.9055%" stop-color="rgb(67.2%,82.2%,61.1%)" stop-opacity="1"/>
-		</linearGradient>
-		<rectangle id="floor" pos="0.5,0.884872" src="floor" fill="url(#Gradient10)"  stroke="166,179,144" strokewidth="5" zpos="0" x="-0.00585938" y="0.761932" width="1.01172" height="0.24588" />
-		<vector id="shelves" pos="0.387066,-1.12581" parent="floor" src="3_shelves" scalex="1.275" scaley="1.27503" zpos="0.001" />
+		<rectangle id="floor" pos="0.5,0.884872" src="floor" fill="147,196,125"  stroke="166,179,144" strokewidth="5" zpos="0" x="-0.00585938" y="0.761932" width="1.01172" height="0.24588" />
+		<vector id="shelves" pos="0.507066,-1.12581" parent="floor" src="3_shelves" scalex="1.275" scaley="1.27503" zpos="0.001" />
 		<rectangle id="initialposition" pos="0.782709,0.833038" src="initialposition" fill="255,100,98" fillopacity="0.559677" zpos="1.003" hidden="true" x="0.773251" y="0.821604" width="0.0189171" height="0.0228678" />
-		<rectangle id="shelf1" pos="0.503875,0.126692" parent="shelves" src="shelf1" fill="255,100,98" fillopacity="0.559677" zpos="1" hidden="true" x="0.107062" y="0.1187" width="0.793625" height="0.0159843" />
+		<rectangle id="shelf1" pos="0.503875,0.779675" parent="shelves" src="shelf1" fill="255,100,98" fillopacity="0.559677" zpos="1" hidden="true" x="0.107062" y="0.1187" width="0.793625" height="0.0159843" />
 		<rectangle id="shelf2" pos="0.503875,0.443164" parent="shelves" src="shelf2" fill="255,100,98" fillopacity="0.559677" zpos="1.001" hidden="true" x="0.107062" y="0.435172" width="0.793625" height="0.0159843" />
-		<rectangle id="shelf3" pos="0.503875,0.779675" parent="shelves" src="shelf3" fill="255,100,98" fillopacity="0.559677" zpos="1.002" hidden="true" x="0.107062" y="0.771683" width="0.793625" height="0.0159843" />
+		<rectangle id="shelf3" pos="0.503875,0.126692" parent="shelves" src="shelf3" fill="255,100,98" fillopacity="0.559677" zpos="1.002" hidden="true" x="0.107062" y="0.771683" width="0.793625" height="0.0159843" />
 		<vector id="obj_books" pos="0.295799,0.414177" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
 		<vector id="obj_car" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
 		<vector id="obj_crayons" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
@@ -20,6 +16,17 @@
 			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
 			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
 		</group>
+
+		<vector id="placeholder_1" pos="0.295799,0.414177" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
+		<vector id="placeholder_2" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
+		<vector id="placeholder_3" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
+		<vector id="placeholder_4" pos="0.668579,-0.0129373" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
+		<vector id="placeholder_5" pos="0.296796,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
+		<group id="placeholder_6"  pos="0.477728,0.393089" src="obj_picturegroup" zpos="2.005">
+			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
+			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
+		</group>
+
 	</event>
 	<event id="3b" target="obj_oranges" >
 	</event>
@@ -34,11 +41,7 @@
 	<event id="3g" target="obj_crayons" >
 	</event>
 	<event id="masterb" scenes="3h,3i,3j,3k,3l,3m,3n,3o,3p" colour="255,234,225" >
-		<linearGradient id="Gradient10" x1="0.405405" y1="1.06757" x2="0.594595" y2="-0.0675675" >
-			<stop offset="0%" stop-color="rgb(77.2%,93.8%,68.5%)" stop-opacity="1"/>
-			<stop offset="99.9055%" stop-color="rgb(67.2%,82.2%,61.1%)" stop-opacity="1"/>
-		</linearGradient>
-		<rectangle id="floor" pos="0.5,0.884872" src="floor" fill="url(#Gradient10)"  stroke="166,179,144" strokewidth="5" zpos="0" x="-0.00585938" y="0.761932" width="1.01172" height="0.24588" />
+		<rectangle id="floor" pos="0.5,0.884872" src="floor" fill="147,196,125"  stroke="166,179,144" strokewidth="5" zpos="0" x="-0.00585938" y="0.761932" width="1.01172" height="0.24588" />
 	</event>
 	<event id="3h" target="bottom" >
 		<vector id="main" pos="0.502731,0.606771" src="3_drawers" scalex="1.41017" scaley="1.41017" zpos="2" />
