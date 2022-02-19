@@ -17,15 +17,26 @@
 			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
 		</group>
 
-		<vector id="placeholder_1" pos="0.295799,0.414177" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
-		<vector id="placeholder_2" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
+		<vector id="placeholder_1" pos="0.295799,0.393089" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
+		<vector id="placeholder_2" pos="0.330432,0.761955" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
 		<vector id="placeholder_3" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
-		<vector id="placeholder_4" pos="0.668579,-0.0129373" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
+		<vector id="placeholder_4" pos="0.668579,0.0243552" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
 		<vector id="placeholder_5" pos="0.296796,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
-		<group id="placeholder_6"  pos="0.477728,0.393089" src="obj_picturegroup" zpos="2.005">
+		<group id="placeholder_6"  pos="0.667728,0.393089" src="obj_picturegroup" zpos="2.005">
 			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
 			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
 		</group>
+
+		<vector id="placeholder_7" pos="0.807728,0.393089" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
+		<vector id="placeholder_8" pos="0.685686,0.761955" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
+		<vector id="placeholder_9" pos="0.330432,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
+		<vector id="placeholder_10" pos="0.296796,0.0243552" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
+		<vector id="placeholder_11" pos="0.668579,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
+		<group id="placeholder_12"  pos="0.295799,0.393089" src="obj_picturegroup" zpos="2.005">
+			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
+			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
+		</group>
+
 
 	</event>
 	<event id="3b" target="obj_oranges" >
