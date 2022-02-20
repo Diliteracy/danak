@@ -9,6 +9,7 @@ import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import org.onebillion.onecourse.core.database.backup.BackupDAO;
 import org.onebillion.onecourse.core.database.dao.*;
 import org.onebillion.onecourse.core.database.entity.*;
 import org.onebillion.onecourse.core.database.converter.EnumConverter;
@@ -39,6 +40,8 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public abstract UserActivityDAO userActivityDAO();
 
     public abstract UserPenaltyDAO userPenaltyDAO();
+
+    public abstract BackupDAO backupDAO();
 
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
