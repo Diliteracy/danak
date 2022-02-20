@@ -29,8 +29,10 @@ public class BackupDatabaseWorker extends Worker {
 
         Calendar currentDate = Calendar.getInstance();
         String backupFileName = String.format("backup-danak-%s", currentDate.getTime());
-        File backup = new File(getApplicationContext().getExternalFilesDir(null),
-                backupFileName);
+        File backupDirectory = new File(getApplicationContext().getExternalFilesDir(null),
+                "backup");
+        backupDirectory.mkdirs();
+        File backup = new File(backupDirectory, backupFileName);
 
         try {
             FileUtils.copyFile(db, backup);
