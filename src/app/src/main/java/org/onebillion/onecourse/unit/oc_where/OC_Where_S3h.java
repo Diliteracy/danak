@@ -110,24 +110,11 @@ public class OC_Where_S3h extends OC_SectionController {
     }
 
     private void demo3h() throws Exception {
-        loadPointer(POINTER_LEFT);
+        playAudioScene("PROMPT", 0, true);
 
-        // look
-        playAudioScene("PROMPT", 0, false);
-        movePointerToPoint(OB_Maths.locationForRect(0.77f, 0.79f, this.bounds()),
-                -67, 0.5f, true);
-        waitAudio();
-        waitForSecs(0.3f);
+        playAudioScene("PROMPT", 1, true);
+        waitForSecs(2.5);
 
-        // the girl
-        playAudioScene("PROMPT", 1, false);
-        movePointerToPoint(OB_Maths.locationForRect(0.42f, 0.68f, this.bounds()),
-                -67, 0.5f, true);
-        waitAudio();
-
-        thePointer.hide();
-        waitForSecs(0.3);
-
-        nextScene();
+        startScene();
     }
 }
