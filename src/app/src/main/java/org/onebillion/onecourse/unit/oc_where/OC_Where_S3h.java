@@ -19,6 +19,7 @@ import java.util.Map;
  */
 public class OC_Where_S3h extends OC_SectionController {
     private OBGroup object;
+    private OBGroup other;
     private List<OBControl> objects = new ArrayList<>();
     private OBGroup obGroup;
     List<OBControl> options = new ArrayList<>();
@@ -43,26 +44,29 @@ public class OC_Where_S3h extends OC_SectionController {
             detachControl(con);
         }
 
-        for (OBControl option : options) {
-            option.hide();
-            detachControl(option);
+        if (object != null) {
+            for (OBControl obControl : object.members) {
+                obControl.hide();
+                detachControl(obControl);
+            }
         }
 
-        object.hide();
-        detachControl(object);
-
+        if (other != null) {
+            for (OBControl obControl : other.members) {
+                obControl.hide();
+                detachControl(obControl);
+            }
+        }
         super.setSceneXX(scene);
 
         obGroup = (OBGroup) objectDict.get("main");
 
-        for (Map.Entry<String, OBControl> o : obGroup.objectDict.entrySet()) {
-            if (o.getKey().contains("obj_"))
-                options.add(o.getValue());
-        }
-
         objects.clear();
         options.clear();
+
         object = (OBGroup) objectDict.get("main");
+        other = (OBGroup) objectDict.get("other");
+
         objects.addAll(object.filterMembers("obj_.*"));
 
         if (eventAttributes.get("target") != null) {
@@ -84,6 +88,11 @@ public class OC_Where_S3h extends OC_SectionController {
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
 
+            for (Map.Entry<String, OBControl> o : obGroup.objectDict.entrySet()) {
+                if (o.getKey().contains("obj_"))
+                    options.add(o.getValue());
+            }
+
             final OBControl control = finger(0, 0, options, pt);
             if (control != null && control.isEnabled()) {
                 OBUtils.runOnOtherThread(() -> checkTarget(control));
@@ -96,10 +105,10 @@ public class OC_Where_S3h extends OC_SectionController {
 
         boolean isAnswerCorrect = control.settings.get("name").toString().contains(target);
 
-        control.highlight();
+        control.lowlight();
 
         if (isAnswerCorrect) {
-            control.lowlight();
+            //control.lowlight();
 
             control.disable();
 
@@ -107,9 +116,6 @@ public class OC_Where_S3h extends OC_SectionController {
             waitForSecs(0.3f);
 
             lockScreen();
-
-            //  control.enable();
-            // control.setOpacity(1);
 
 
             unlockScreen();
@@ -120,7 +126,7 @@ public class OC_Where_S3h extends OC_SectionController {
         } else {
             gotItWrongWithSfx();
             waitSFX();
-            control.lowlight();
+            //control.lowlight();
             setStatus(STATUS_AWAITING_CLICK);
             playAudioQueuedScene("INCORRECT", 0.3f, false);
         }

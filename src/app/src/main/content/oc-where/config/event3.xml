@@ -75,12 +75,12 @@
 	</event>
 	<event id="3m" target="bottom" >
 		<group id="main"  pos="0.419922,0.413744" src="main" zpos="2.001">
-			<group id="obj_bottom"  pos="0.343805,0.631172" src="bottom" stroke="133,65,39" strokewidth="4" zpos="2.002">
+			<group id="obj_bottom"  pos="0.344242,0.631125" src="bottom" stroke="133,65,39" strokewidth="4" zpos="2.002">
 				<vector id="picbottom" pos="0.344242,0.631125" src="3_fishingpic" scalex="0.416985" scaley="0.416985" zpos="2.001" />
 				<rectangle id="backbottom" pos="0.497156,0.501996" parent="picbottom" src="backbottom" fill="4,51,255" shadowcolour="0,0,0" shadowopacity="0.391053" shadowradius="3" shadowxoffset="5" shadowyoffset="5" zpos="2" x="-0.00504901" y="0.00350003" width="1.00441" height="0.996992" />
 				<rectangle id="framebottom" pos="0.497156,0.501996" parent="picbottom" src="framebottom" stroke="133,65,39" strokewidth="4" shadowcolour="0,0,0" shadowopacity="0.169223" shadowradius="0" shadowxoffset="1" shadowyoffset="1" zpos="2.002" x="-0.00504901" y="0.00350003" width="1.00441" height="0.996992" />
 			</group>
-			<group id="obj_middle"  pos="0.416643,0.409014" src="middle" stroke="133,65,39" strokewidth="4" zpos="2.001">
+			<group id="obj_middle"  pos="0.416725,0.40876" src="middle" stroke="133,65,39" strokewidth="4" zpos="2.001">
 				<vector id="picmiddle" pos="0.416725,0.40876" src="3_birdpic" scalex="0.273374" scaley="0.273374" zpos="2.001" />
 				<rectangle id="backmiddle" pos="0.49863,0.503733" parent="picmiddle" src="backmiddle" shadowcolour="0,0,0" shadowopacity="0.391053" shadowradius="3" shadowxoffset="5" shadowyoffset="5" zpos="2" x="-0.00101246" y="0.00491616" width="0.999285" height="0.997634" />
 				<rectangle id="framemiddle" pos="0.49863,0.503733" parent="picmiddle" src="framemiddle" stroke="133,65,39" strokewidth="4" shadowcolour="0,0,0" shadowopacity="0.169223" shadowradius="0" shadowxoffset="1" shadowyoffset="1" zpos="2.002" x="-0.00101246" y="0.00491616" width="0.999285" height="0.997634" />
