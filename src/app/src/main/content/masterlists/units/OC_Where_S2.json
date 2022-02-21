@@ -1,0 +1,16 @@
+[
+    {
+        "id": "tre",
+        "target": "OC_Where_S2",
+        "config": "oc-where",
+        "params": "event2/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0149",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]
