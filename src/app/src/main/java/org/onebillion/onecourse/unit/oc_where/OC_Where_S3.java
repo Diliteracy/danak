@@ -61,6 +61,9 @@ public class OC_Where_S3 extends OC_SectionController {
 
         if (eventAttributes.get("target") != null) {
             target = objectDict.get(eventAttributes.get("target"));
+            attachControl(target);
+            target.setPosition(OB_Maths.locationForRect(0.85f, 0.70f, this.bounds()));
+            target.show();
         }
     }
 
@@ -181,43 +184,7 @@ public class OC_Where_S3 extends OC_SectionController {
         nextScene();
     }
 
-    public void demo3b() throws Exception {
-        runDemo();
-    }
 
-    public void demo3c() throws Exception {
-        runDemo();
-    }
-
-    public void demo3d() throws Exception {
-        runDemo();
-    }
-
-    public void demo3e() throws Exception {
-        runDemo();
-    }
-
-    public void demo3f() throws Exception {
-        runDemo();
-    }
-
-    public void demo3g() throws Exception {
-        runDemo();
-    }
-
-    private void runDemo() throws Exception {
-        target = objectDict.get(eventAttributes.get("target"));
-        attachControl(target);
-        target.setPosition(OB_Maths.locationForRect(0.85f, 0.70f, this.bounds()));
-        target.show();
-
-        playAudioScene("PROMPT", 0, true);
-
-        playAudioScene("PROMPT", 1, true);
-        waitForSecs(2.5);
-
-        startScene();
-    }
 
     private PointF getStartingObjectPosition() {
         for (OBControl obj : startObjects) {
