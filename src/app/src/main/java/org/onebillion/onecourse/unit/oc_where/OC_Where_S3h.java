@@ -5,20 +5,22 @@ import android.view.View;
 
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created by zahra hosseini
  */
 public class OC_Where_S3h extends OC_SectionController {
+    private OBGroup object;
     private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> targets = new ArrayList<>();
+    private String target;
 
     @Override
     public void prepare() {
@@ -36,19 +38,23 @@ public class OC_Where_S3h extends OC_SectionController {
             con.hide();
             detachControl(con);
         }
-        super.setSceneXX(scene);
-        objects.clear();
-        objects.addAll(filterControls("main"));
-        objects.addAll(filterControls("other"));
+        object.hide();
+        detachControl(object);
 
+        super.setSceneXX(scene);
+
+        object.cleanUp();
+        objects.clear();
+        object = (OBGroup) objectDict.get("main");
+        objects.addAll(object.filterMembers("obj_.*"));
         if (eventAttributes.get("target") != null) {
-            target = objectDict.get(eventAttributes.get("target"));
+            target = eventAttributes.get("target");
         }
     }
 
     @Override
     public void start() {
-        OBUtils.runOnOtherThread(this::demo3h);
+        OBUtils.runOnOtherThread(this::startScene);
     }
 
     @Override
@@ -59,7 +65,14 @@ public class OC_Where_S3h extends OC_SectionController {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
-            final OBControl control = finger(0, 0, filterControls("obj_.*"), pt);
+            List<OBControl> targets = new ArrayList<>();
+            OBGroup con = (OBGroup) objectDict.get("main");
+
+            for (Map.Entry<String, OBControl> o : con.objectDict.entrySet()) {
+                if (o.getKey().contains("obj_"))
+                    targets.add(o.getValue());
+            }
+            final OBControl control = finger(0, 0, targets, pt);
             if (control != null && control.isEnabled()) {
                 OBUtils.runOnOtherThread(() -> checkTarget(control));
             }
@@ -69,29 +82,28 @@ public class OC_Where_S3h extends OC_SectionController {
     private void checkTarget(OBControl control) throws Exception {
         setStatus(STATUS_BUSY);
 
-        boolean isAnswerCorrect = targets.contains(control);
+        boolean isAnswerCorrect = control.settings.get("name").toString().contains(target);
 
-        // highlight touched object
         control.highlight();
 
         if (isAnswerCorrect) {
+            control.lowlight();
+
             control.disable();
 
-                gotItRightBigTick(true);
-                waitForSecs(0.3f);
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
 
-                lockScreen();
+            lockScreen();
 
-                for (OBControl obj : objects) {
-                    obj.lowlight();
-                    obj.enable();
-                    obj.setOpacity(1);
-                }
+            //  control.enable();
+            // control.setOpacity(1);
 
-                unlockScreen();
 
-                waitForSecs(0.3f);
-                nextScene();
+            unlockScreen();
+
+            waitForSecs(0.3f);
+            nextScene();
 
         } else {
             gotItWrongWithSfx();
@@ -109,12 +121,5 @@ public class OC_Where_S3h extends OC_SectionController {
                 this);
     }
 
-    private void demo3h() throws Exception {
-        playAudioScene("PROMPT", 0, true);
 
-        playAudioScene("PROMPT", 1, true);
-        waitForSecs(2.5);
-
-        startScene();
-    }
 }
