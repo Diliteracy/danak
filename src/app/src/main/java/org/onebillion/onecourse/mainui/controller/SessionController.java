@@ -4,9 +4,11 @@ import android.database.Cursor;
 import android.os.Handler;
 import android.widget.Toast;
 
+import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.backup.DatabaseRestore;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
@@ -45,10 +47,13 @@ import org.onebillion.onecourse.mainui.menu.UserMenu;
 import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
+import java.io.File;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -1055,6 +1060,27 @@ public class SessionController {
                 Toast.makeText(MainActivity.mainActivity,
                         "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
                         Toast.LENGTH_SHORT).show();
+            }
+        } else if (ConfigManager.getInstance().getRestoreDatabasePassword().equals(password)) {
+            File backupDirectory = new File(MainActivity.mainActivity.getExternalFilesDir(null),
+                    "backup");
+            File[] backupFiles = backupDirectory.listFiles();
+            if (backupFiles != null) {
+                Arrays.sort(backupFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+
+                boolean result = DatabaseRestore.restore(database,
+                        MainActivity.mainActivity.getDatabasePath("danak_db"), backupFiles[0]);
+                if (result) {
+                    OBSystemsManager.sharedManager.restartApp();
+                } else {
+                    Toast.makeText(MainActivity.mainActivity,
+                            "ری‌استور انجام نشد.",
+                            Toast.LENGTH_LONG).show();
+                }
+            } else {
+                Toast.makeText(MainActivity.mainActivity,
+                        "فایل بک‌آپ یافت نشد.",
+                        Toast.LENGTH_LONG).show();
             }
         }
     }
