@@ -20,6 +20,9 @@ import java.util.Map;
 public class OC_Where_S3h extends OC_SectionController {
     private OBGroup object;
     private List<OBControl> objects = new ArrayList<>();
+    private OBGroup obGroup;
+    List<OBControl> options = new ArrayList<>();
+
     private String target;
 
     @Override
@@ -29,6 +32,7 @@ public class OC_Where_S3h extends OC_SectionController {
         loadFingers();
         loadEvent("masterb");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
+
         setSceneXX(currentEvent());
     }
 
@@ -38,15 +42,29 @@ public class OC_Where_S3h extends OC_SectionController {
             con.hide();
             detachControl(con);
         }
+
+        for (OBControl option : options) {
+            option.hide();
+            detachControl(option);
+        }
+
         object.hide();
         detachControl(object);
 
         super.setSceneXX(scene);
 
-        object.cleanUp();
+        obGroup = (OBGroup) objectDict.get("main");
+
+        for (Map.Entry<String, OBControl> o : obGroup.objectDict.entrySet()) {
+            if (o.getKey().contains("obj_"))
+                options.add(o.getValue());
+        }
+
         objects.clear();
+        options.clear();
         object = (OBGroup) objectDict.get("main");
         objects.addAll(object.filterMembers("obj_.*"));
+
         if (eventAttributes.get("target") != null) {
             target = eventAttributes.get("target");
         }
@@ -65,14 +83,8 @@ public class OC_Where_S3h extends OC_SectionController {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
-            List<OBControl> targets = new ArrayList<>();
-            OBGroup con = (OBGroup) objectDict.get("main");
 
-            for (Map.Entry<String, OBControl> o : con.objectDict.entrySet()) {
-                if (o.getKey().contains("obj_"))
-                    targets.add(o.getValue());
-            }
-            final OBControl control = finger(0, 0, targets, pt);
+            final OBControl control = finger(0, 0, options, pt);
             if (control != null && control.isEnabled()) {
                 OBUtils.runOnOtherThread(() -> checkTarget(control));
             }
