@@ -69,6 +69,7 @@ public class ConfigManager {
     private final String listManagementPassword = "danak";
     private final String userManagementPassword = "karbar";
     private final String exitNightModePassword = "zaman";
+    private final String restoreDatabasePassword = "restore";
 
     // App
     private final String appGenFolder = "oc-gen";
@@ -370,6 +371,10 @@ public class ConfigManager {
 
     public String getExitNightModePassword() {
         return exitNightModePassword;
+    }
+
+    public String getRestoreDatabasePassword() {
+        return restoreDatabasePassword;
     }
 
     public String getAppGenFolder() {

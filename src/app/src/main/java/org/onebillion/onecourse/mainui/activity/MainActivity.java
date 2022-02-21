@@ -26,11 +26,16 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
@@ -43,12 +48,14 @@ import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
 
 import java.io.File;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 
 import static android.R.attr.targetSdkVersion;
@@ -217,6 +224,33 @@ public class MainActivity extends AppCompatActivity {
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading.dismiss());
             }
+
+            // setup database backup worker
+            Calendar currentDate = Calendar.getInstance();
+            Calendar dueDate = Calendar.getInstance();
+
+            dueDate.set(Calendar.HOUR_OF_DAY, 0);
+            dueDate.set(Calendar.MINUTE, 0);
+            dueDate.set(Calendar.SECOND, 0);
+
+            if (dueDate.before(currentDate)) {
+                dueDate.add(Calendar.HOUR_OF_DAY, 24);
+            }
+
+            long timeDiff = dueDate.getTimeInMillis() - currentDate.getTimeInMillis();
+
+            PeriodicWorkRequest backupWorkRequest = new PeriodicWorkRequest.Builder(
+                    BackupDatabaseWorker.class,
+                    24,
+                    TimeUnit.HOURS
+            ).setInitialDelay(timeDiff, TimeUnit.MILLISECONDS).build();
+
+            WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                    "BackupDatabase",
+                    ExistingPeriodicWorkPolicy.KEEP,
+                    backupWorkRequest
+            );
+
             OBUtils.runOnMainThread(() -> {
                 Configuration config = getBaseContext().getResources().getConfiguration();
                 if (config.getLayoutDirection() == LayoutDirection.RTL) {
