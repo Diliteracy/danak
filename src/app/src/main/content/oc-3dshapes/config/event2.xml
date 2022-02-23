@@ -37,11 +37,7 @@
 		<rectangle id="textbox" pos="0.49707,0.0794271" src="textbox" fill="255,255,255" fillopacity="0.31" stroke="0,0,0" strokewidth="1" zpos="7" hidden="true" x="0.335938" y="0.0182292" width="0.322266" height="0.122396" />
 	</event>
 	<event id="2e" >
-		<linearGradient id="Gradient12" x1="0.5" y1="0" x2="0.5" y2="1" >
-			<stop offset="0%" stop-color="rgb(92.1569%,87.0588%,59.2157%)" stop-opacity="1"/>
-			<stop offset="100%" stop-color="rgb(100%,98.0392%,86.6667%)" stop-opacity="1"/>
-		</linearGradient>
-		<rectangle id="bottomrect" pos="0.5,0.869792" src="bottomrect" fill="url(#Gradient12)"  zpos="7" fit="fitwidth" x="0" y="0.739583" width="1" height="0.260417" />
+		<rectangle id="bottomrect" pos="0.5,0.869792" src="bottomrect" fill="250,254,217"  zpos="7" fit="fitwidth" x="0" y="0.739583" width="1" height="0.260417" />
 		<rectangle id="2e_bottomrect" pos="0.5,0.5" parent="bottomrect" src="2e_bottomrect" fill="255,255,255" fillopacity="0.31" zpos="8" hidden="true" widthtracksheight="true" x="0" y="0" width="1" height="1" pxwidth="1024" pxheight="200" />
 		<rectangle id="2eobj1" pos="0.181107,0.509883" parent="2e_bottomrect" src="2eobj1" fill="123,205,124" stroke="0,0,0" strokewidth="1" zpos="9" x="0.0922432" y="0.21502" width="0.177727" height="0.589727" />
 		<circle id="2eobj2" pos="0.3951,0.507344" parent="2e_bottomrect" src="2eobj2" fill="114,167,227" stroke="0,0,0" strokewidth="1" zpos="9.001" x="0.318508" y="0.115195" width="0.153183" height="0.784297" />
