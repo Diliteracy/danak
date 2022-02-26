@@ -1,16 +1,26 @@
 package org.onebillion.onecourse.unit.oc_3dshapes;
 
+import static org.onebillion.onecourse.widget.OBPresenter.BouncesForWalk;
+import static org.onebillion.onecourse.widget.OBPresenter.PathForWalk;
+
+import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class OC_3dshapes_S2 extends OC_SectionController {
@@ -30,31 +40,19 @@ public class OC_3dshapes_S2 extends OC_SectionController {
 
     @Override
     public void setSceneXX(String scene) {
-        for (OBControl con : objects) {
-            con.hide();
-            detachControl(con);
-        }
+
+        objectDict.get("orangegirl").hide();
+        objectDict.get("yellowboy").hide();
+        objectDict.get("orangegirlwalk").hide();
+        objectDict.get("yellowboywalk").hide();
+
         super.setSceneXX(scene);
-        objects.clear();
-        objects.addAll(filterControls("obj.*"));
 
-        targets.clear();
-        if (eventAttributes.get("target") != null) {
-            String[] targetNames = eventAttributes.get("target").split(",");
-            for (String target : targetNames) {
-                targets.add(objectDict.get(target));
-            }
-        }
-
-        for (OBControl con : objects) {
-            con.hide();
-            detachControl(con);
-        }
     }
 
     @Override
     public void start() {
-        OBUtils.runOnOtherThread(this::demo6a);
+        OBUtils.runOnOtherThread(this::demo2a);
     }
 
     @Override
@@ -117,17 +115,18 @@ public class OC_3dshapes_S2 extends OC_SectionController {
                 this);
     }
 
-    private void demo6a() throws Exception {
+    private void demo2a() throws Exception {
 
         loadPointer(POINTER_LEFT);
 
-        playAudioScene("DEMO", 0, false);
         movePointerToPoint(OB_Maths.locationForRect(
                 0.38f,
                 0.5f,
                 this.bounds()), -10, 0.5f, true);
-        waitAudio();
-        waitForSecs(0.3f);
+        playAudioScene("DEMO", 0, false);
+
+        OBGroup child = (OBGroup) objectDict.get("orangegirlwalk");
+        walkChildIn(child);
 
         playAudioScene("DEMO", 1, true);
 
@@ -140,6 +139,44 @@ public class OC_3dshapes_S2 extends OC_SectionController {
         thePointer.hide();
         waitForSecs(0.3);
 
-        nextScene();
+        //    nextScene();
     }
+
+    public void walkChildIn(final OBGroup child) {
+        hideAllSublayers(child);
+        child.objectDict.get("skinstop").hide();
+
+        PointF loc = new PointF(269.54388f, 449.3178f);
+        child.show();
+        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
+                new OBUtils.RunLambda() {
+                    @Override
+                    public void run() throws Exception {
+                        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                            public void run() throws Exception {
+                                lockScreen();
+                                hideSublayers(child, "walk");
+                                objectDict.get("orangegirl").show();
+                                unlockScreen();
+                            }
+                        });
+                    }
+                },
+                this);
+
+    }
+
+    public void hideAllSublayers(OBGroup child) {
+        for (String key : child.objectDict.keySet()) {
+            child.objectDict.get(key).hide();
+        }
+    }
+
+    public void hideSublayers(OBGroup child, String layerName) {
+        for (String key : child.objectDict.keySet()) {
+            if (key.startsWith(layerName))
+                child.objectDict.get(key).hide();
+        }
+    }
+
 }
