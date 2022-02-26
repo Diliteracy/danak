@@ -10,6 +10,9 @@ import android.util.Log;
 import android.util.Size;
 import android.view.Surface;
 
+import com.yandex.metrica.YandexMetrica;
+
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.opengl.ColorShaderProgram;
 import org.onebillion.onecourse.opengl.GradientRect;
 import org.onebillion.onecourse.opengl.OBRenderer;
@@ -101,6 +104,7 @@ public class OBVideoPlayer extends OBControl
                 }
             }
         }
+        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, videoName);
         return "placeholders/placeholder_mp4.mp4";
     }
 
