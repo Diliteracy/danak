@@ -22,6 +22,7 @@ import android.text.TextPaint;
 import android.util.ArrayMap;
 import android.util.Log;
 
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGradientPath;
@@ -79,6 +80,8 @@ import java.util.regex.Pattern;
 import static android.opengl.GLES20.GL_TEXTURE_2D;
 import static android.opengl.GLES20.glBindTexture;
 import static android.opengl.GLUtils.texImage2D;
+
+import com.yandex.metrica.YandexMetrica;
 
 public class OBSectionController extends OBViewController {
     public static final int STATUS_NIL = 0,
@@ -272,6 +275,7 @@ public class OBSectionController extends OBViewController {
             if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
         }
         // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
+        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
         if (fileName.endsWith(".ogg")) {
             return "placeholders/placeholder_ogg.ogg";
         } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
