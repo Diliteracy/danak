@@ -41,10 +41,12 @@ public class OC_3dshapes_S2 extends OC_SectionController {
     @Override
     public void setSceneXX(String scene) {
 
-        objectDict.get("orangegirl").hide();
-        objectDict.get("yellowboy").hide();
-        objectDict.get("orangegirlwalk").hide();
-        objectDict.get("yellowboywalk").hide();
+        if (scene.equals("2a")) {
+            objectDict.get("orangegirl").hide();
+            objectDict.get("yellowboy").hide();
+            objectDict.get("orangegirlwalk").hide();
+            objectDict.get("yellowboywalk").hide();
+        }
 
         super.setSceneXX(scene);
 
@@ -120,34 +122,36 @@ public class OC_3dshapes_S2 extends OC_SectionController {
         loadPointer(POINTER_LEFT);
 
         movePointerToPoint(OB_Maths.locationForRect(
-                0.38f,
-                0.5f,
-                this.bounds()), -10, 0.5f, true);
-        playAudioScene("DEMO", 0, false);
+                0.55f,
+                0.66f,
+                this.bounds()), -35, 0.5f, true);
+        playAudioScene("DEMO", 0, true);
+        waitForSecs(0.3f);
 
-        OBGroup child = (OBGroup) objectDict.get("orangegirlwalk");
-        walkChildIn(child);
+        OBGroup child1 = (OBGroup) objectDict.get("orangegirlwalk");
+        OBGroup child2 = (OBGroup) objectDict.get("yellowboywalk");
+        walkChildIn(child1);
+        walkChildIn(child2);
+        waitForSecs(0.3f);
 
         playAudioScene("DEMO", 1, true);
-
         waitForSecs(0.3f);
 
         playAudioScene("DEMO", 2, true);
-
         waitForSecs(0.3f);
 
         thePointer.hide();
         waitForSecs(0.3);
-
-        //    nextScene();
+        nextScene();
     }
 
     public void walkChildIn(final OBGroup child) {
         hideAllSublayers(child);
         child.objectDict.get("skinstop").hide();
 
-        PointF loc = new PointF(269.54388f, 449.3178f);
+        PointF loc = new PointF(0f, 449.3178f);
         child.show();
+
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
                 new OBUtils.RunLambda() {
                     @Override
@@ -157,6 +161,7 @@ public class OC_3dshapes_S2 extends OC_SectionController {
                                 lockScreen();
                                 hideSublayers(child, "walk");
                                 objectDict.get("orangegirl").show();
+                                objectDict.get("yellowboy").show();
                                 unlockScreen();
                             }
                         });
