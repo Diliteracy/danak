@@ -7,6 +7,7 @@ import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.unit.oc_compare.OC_Compare_S4m;
 import org.onebillion.onecourse.widget.OBControl;
 
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ public class OC_Where_S1 extends OC_SectionController {
     private List<OBControl> inObjects = new ArrayList<>();
     private List<OBControl> others = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
-
+    private String currentScene;
 
     @Override
     public void prepare() {
@@ -37,14 +38,10 @@ public class OC_Where_S1 extends OC_SectionController {
     public void setSceneXX(String scene) {
         super.setSceneXX(scene);
 
+        currentScene = scene;
         inObjects.addAll(filterControls("obj_in.*"));
         outObjects.addAll(filterControls("obj_out.*"));
         others.addAll(filterControls("obj_door.*"));
-
-        for (OBControl con : inObjects) {
-            con.hide();
-            detachControl(con);
-        }
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -79,7 +76,52 @@ public class OC_Where_S1 extends OC_SectionController {
 
         boolean isAnswerCorrect = targets.contains(control);
 
+        if (currentScene.equals("1b")) {
+            if (isAnswerCorrect) {
+                OBControl cupboardback = objectDict.get("obj_doorclosed");
+                detachControl(cupboardback);
+                cupboardback.hide();
 
+                nextScene();
+            }
+        } else {
+            control.highlight();
+
+            if (isAnswerCorrect) {
+
+                control.disable();
+
+                gotItRightBigTick(true);
+                waitForSecs(0.3f);
+
+                waitForSecs(0.3f);
+
+                lockScreen();
+
+                for (OBControl obj : inObjects) {
+                    obj.lowlight();
+                    obj.enable();
+                    obj.setOpacity(1);
+                }
+
+                for (OBControl obj : outObjects) {
+                    obj.lowlight();
+                    obj.enable();
+                    obj.setOpacity(1);
+                }
+
+                unlockScreen();
+
+                waitForSecs(0.3f);
+                nextScene();
+            } else {
+                gotItWrongWithSfx();
+                waitSFX();
+                control.lowlight();
+                setStatus(STATUS_AWAITING_CLICK);
+                playAudioQueuedScene("INCORRECT", 0.3f, false);
+            }
+        }
     }
 
     private void startScene() throws Exception {
@@ -98,7 +140,7 @@ public class OC_Where_S1 extends OC_SectionController {
 
         //point to the closed door
         movePointerToPoint(OB_Maths.locationForRect(
-                0.48f, 0.45f,
+                0.38f, 0.45f,
                 this.bounds()), -10, 0.5f, true);
         waitAudio();
         waitForSecs(0.3f);
@@ -109,5 +151,46 @@ public class OC_Where_S1 extends OC_SectionController {
 
     }
 
+    public void demo1b3() throws Exception {
+        playAudioScene("DEMO", 0, true);
+        nextScene();
+    }
+
+    public void demo1c() throws Exception {
+        loadPointer(POINTER_LEFT);
+        playAudioScene("DEMO", 0, true);
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO", 1, false);
+        //point to the bat
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.33f, 0.34f,
+                this.bounds()), -10, 0.5f, true);
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO", 2, false);
+        //point to the drum
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.87f, 0.73f,
+                this.bounds()), -10, 0.5f, true);
+        waitAudio();
+        waitForSecs(0.3f);
+
+        thePointer.hide();
+        nextScene();
+
+    }
+
+    @Override
+    public void fin() {
+        try {
+            waitForSecs(0.3f);
+            goToCard(OC_Where_S1l.class, (String) params,false);
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 }
