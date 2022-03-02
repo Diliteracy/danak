@@ -1,11 +1,16 @@
 package org.onebillion.onecourse.unit.oc_3dshapes;
 
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
@@ -33,6 +38,13 @@ import java.util.Map;
  * Created by Mohammad Hanifi
  */
 public class OC_3dShapes_S1 extends OC_SectionController {
+    Paint drawingPaint;
+    Bitmap drawBitmap;
+    OBControl obj2d;
+    Canvas canvas;
+    OBImage drawOn;
+    List<PointF> pointQueue = new ArrayList<>();
+    long lastTimeDrawn = 0;
 
     @Override
     public void prepare() {
@@ -42,6 +54,16 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         loadEvent("mastera");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBUtils.runOnOtherThread(() -> setScene(currentEvent()));
+
+        drawingPaint = new Paint();
+        drawingPaint.setStyle(Paint.Style.STROKE);
+        drawingPaint.setStrokeWidth(applyGraphicScale(100));
+        drawingPaint.setColor(Color.WHITE);
+        drawingPaint.setStrokeJoin(Paint.Join.ROUND);
+        drawingPaint.setStrokeCap(Paint.Cap.ROUND);
+        drawingPaint.setAntiAlias(true);
+        drawingPaint.setDither(true);
+        drawingPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
     @Override
@@ -73,10 +95,30 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         objectDict.clear();
         loadEvent("1c");
 
-        OBControl obj2d = objectDict.get("obj2d");
+        obj2d = objectDict.get("obj2d");
         if (obj2d != null) {
             obj2d.hide();
         }
+
+        OBControl obj2dColor = ((OBGroup) obj2d).objectDict.get("fill");
+        OBControl obj2dStroke = ((OBGroup) obj2d).objectDict.get("stroke");
+
+        OBControl bitmap = obj2dColor.copy();
+        bitmap.setFillColor(Color.WHITE);
+        drawBitmap = bitmap.drawn();
+
+        drawOn = new OBImage(drawBitmap);
+        drawOn.setPosition(obj2d.position());
+        drawOn.setZPosition(100f);
+        obj2dStroke.setZPosition(110f);
+        obj2dColor.setPosition(obj2d.position());
+        obj2dColor.setScale(obj2d.scale());
+
+        canvas = new Canvas(drawBitmap);
+        Paint p = new Paint();
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(Color.WHITE);
+        canvas.drawBitmap(drawBitmap, obj2dColor.left(), obj2dColor.top(), p);
     }
 
 //    @Override
@@ -143,6 +185,19 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         waitForSecs(0.3f);
 
         animateTracePath(tracePath);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        attachControl(drawOn);
+        drawOn.show();
+
+        OBControl obj2dColor = obj2d.objectDict.get("fill");
+        attachControl(obj2dColor);
+        obj2dColor.show();
+
+        setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
     @Override
@@ -160,6 +215,57 @@ public class OC_3dShapes_S1 extends OC_SectionController {
                 });
             }
         }
+
+        if (status() == STATUS_WAITING_FOR_DRAG) {
+            if (drawOn.frame().contains(pt.x, pt.y)) {
+                lastTimeDrawn = SystemClock.uptimeMillis();
+                pointQueue.clear();
+                pointQueue.add(pt);
+                drawPoint(pt);
+                setStatus(STATUS_DRAGGING);
+            }
+        }
+    }
+
+    @Override
+    public void touchMovedToPoint(PointF pt, View v) {
+        if (status() == STATUS_DRAGGING) {
+            pointQueue.add(pt);
+            long currTime = SystemClock.uptimeMillis();
+            if (currTime - lastTimeDrawn > 20) {
+                drawPath(pointQueue);
+                lastTimeDrawn = currTime;
+            }
+                /*drawPath(startPoint,pt);
+                lastTimeDrawn = SystemClock.uptimeMillis();
+
+                startPoint = pt;*/
+            setStatus(STATUS_DRAGGING);
+        }
+    }
+
+    public void touchUpAtPoint(PointF pt, View v) {
+        if (status() == STATUS_DRAGGING) {
+            setStatus(STATUS_BUSY);
+            if (pointQueue.size() > 0)
+                if (pointQueue.size() == 1)
+                    drawPoint(pointQueue.get(0));
+                else
+                    drawPath(pointQueue);
+            // todo check if complete
+            if (countRemainingPixels() == 0) {
+                int a = 0;
+            } else {
+                int b = 0;
+            }
+            setStatus(STATUS_WAITING_FOR_DRAG);
+        }
+    }
+
+    private void refreshObj2dColor() {
+        drawOn.setContents(drawBitmap);
+        drawOn.setNeedsRetexture();
+        drawOn.invalidate();
     }
 
     private void startScene() throws Exception {
@@ -212,5 +318,71 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         playSfxAudio("slide", false);
         OBAnimationGroup.runAnims(anims, 0.7, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         waitSFX();
+    }
+
+    private void drawPoint(PointF point) {
+        PointF pt1 = this.convertPointToControl(point, drawOn);
+        canvas.drawPoint(pt1.x, pt1.y, drawingPaint);
+        refreshObj2dColor();
+    }
+
+    private void drawPath(List<PointF> points) {
+        //MainActivity.log(String.format("drawPath %s",points.size()));
+        if (points.size() < 2)
+            return;
+        if (points.size() == 2) {
+            drawPath(points.get(0), points.get(1));
+            PointF p = points.get(1);
+            points.clear();
+            points.add(p);
+            refreshObj2dColor();
+        } else {
+            Path path = new Path();
+            PointF p0 = points.get(0);
+            PointF pt0 = this.convertPointToControl(p0, drawOn);
+            path.moveTo(pt0.x, pt0.y);
+            // MainActivity.log(String.format("drawPath moveto %g %g %g %g",p0.x, p0.y,pt0.x,pt0.y));
+            for (int i = 1; i < points.size(); i++) {
+                PointF p = points.get(i);
+                PointF pt1 = this.convertPointToControl(p, drawOn);
+                path.lineTo(pt1.x, pt1.y);
+                //MainActivity.log(String.format("drawPath lineto %g %g",pt1.x, pt1.y));
+            }
+            canvas.drawPath(path, drawingPaint);
+            PointF pl = points.get(points.size() - 1);
+            points.clear();
+            points.add(pl);
+            refreshObj2dColor();
+        }
+    }
+
+    private void drawPath(PointF fromPoint, PointF toPoint) {
+        PointF pt1 = this.convertPointToControl(fromPoint, drawOn);
+        PointF pt2 = this.convertPointToControl(toPoint, drawOn);
+
+        canvas.drawLine(pt1.x, pt1.y, pt2.x, pt2.y, drawingPaint);
+        //MainActivity.log(String.format("drawPath %g %g %g %g",pt1.x, pt1.y, pt2.x, pt2.y));
+
+        refreshObj2dColor();
+    }
+
+    private int countRemainingPixels() {
+        int w = drawBitmap.getWidth();
+        int h = drawBitmap.getHeight();
+        int tot = 0;
+        int[] pixels = new int[w];
+        for(int i = 0;i < h;i++)
+        {
+            drawBitmap.getPixels(pixels, 0, w, 0, i, w, 1);
+            for(int j = 0;j < w;j++)
+            {
+                int px = pixels[j];
+                if(px != Color.TRANSPARENT)
+                {
+                    tot++;
+                }
+            }
+        }
+        return tot;
     }
 }
