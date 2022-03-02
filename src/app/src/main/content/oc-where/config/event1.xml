@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
-	<event id="mastera" scenes="intro,1b,1b2,1b3,1c,1d,1e,1f,1g,1h,1i,1j,1k" gradienttop="246,253,181" gradientbottom="250,254,226" >
+	<event id="mastera" scenes="intro,1b,1b3,1c,1d,1e,1f,1g,1h,1i,1j,1k" gradienttop="246,253,181" gradientbottom="250,254,226" >
 		<rectangle id="objrect" pos="0.767904,0.855021" src="objrect" fill="254,238,214" zpos="0.002" hidden="true" x="0.535309" y="0.707438" width="0.465191" height="0.295166" />
 		<rectangle id="Rectangle1" pos="0.5,0.854167" src="Rectangle1" fill="233,219,186" stroke="213,197,164" strokewidth="2" zpos="0.001" x="-0.00195312" y="0.705729" width="1.00391" height="0.296875" />
 		<rectangle id="strip" pos="0.5,0.741152" src="strip" fill="254,238,214" zpos="0" x="-0.00195312" y="0.692708" width="1.00391" height="0.0968882" />
-		<vector id="cupboardback" pos="0.287109,0.507874" src="1_cupboardback " scalex="1.87935" scaley="1.87935" zpos="1" />
+		<vector id="cupboardback" pos="0.287109,0.507874" src="1_cupboardback" scalex="1.87935" scaley="1.87935" zpos="1" />
 	</event>
 	<event id="intro" >
 		<vector id="obj_inbag" pos="0.788708,0.477416" parent="cupboardback" src="1_inbag" scalex="0.260377" scaley="0.260377" zpos="4.012" />
@@ -21,11 +21,15 @@
 		<vector id="obj_outclock" pos="0.755371,0.199219" src="1_outclock" scalex="0.280152" scaley="0.280152" zpos="4.005" />
 		<vector id="obj_outdrum" pos="0.740305,-0.0587262" parent="objrect" src="1_outdrum" scalex="0.585124" scaley="0.585" zpos="4.001" />
 		<vector id="obj_outshoe" pos="0.74047,0.548835" parent="objrect" src="shoe" scalex="0.872954" scaley="0.872954" zpos="4.006" />
-		<vector id="obj_doorclosed" pos="0.410068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
+		<vector id="obj_doorclosed" pos="0.630068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
 		<vector id="obj_doorhalfopen" pos="0.552224,0.539171" parent="cupboardback" src="1_doorhalfopen" scalex="1.879" scaley="1.879" zpos="5.001" hidden="true" />
 		<vector id="obj_dooropen" pos="-0.0980641,0.581384" parent="doorclosed" src="1_dooropen" scalex="1.879" scaley="1.879" zpos="5" hidden="true" />
 	</event>
-	<event id="1b2" target="obj_doorclosed" >
+	<event id="1b" target="obj_doorclosed" >
+	</event>
+	<event id="1b3">
+	</event>
+	<event id="1c">
 	</event>
 	<event id="1d" target="obj_inshoe" >
 	</event>
