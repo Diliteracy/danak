@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
-	<event id="mastera" scenes="1b,1c,1d,1e,1h,1k,1n,1q" gradienttop="255,247,207" gradientbottom="255,253,244" >
+	<event id="mastera" scenes="1b,1c,1d,1e,1h,1k,1n,1q" >
 		<image id="brush" pos="0.441212,0.505351" src="1_brush" zpos="0" />
 	</event>
 	<event id="1b" >
@@ -14,7 +14,6 @@
 		<path id="tracepath" pos="0.600287,0.630834" parent="obj2d" src="tracepath" stroke="4,51,255" strokewidth="1.15446" zpos="3.001" hidden="true" d="M0.92033 0.389272c-0.112 0.094-0.323 0.157-0.188 0.301c0.134 0.143-0.051 0.182-0.101 0.162c-0.195-0.080-0.351-0.024-0.351-0.024" />
 	</event>
 	<event id="1d" textsize="92" >
-		<image id="1d_2" pos="0.5,0.5" src="1d_2" scalex="0.5" scaley="0.5" zpos="2" />
 		<rectangle id="rect2d" pos="0.29616,0.13768" src="rect2d" fill="106,143,175" zpos="3" hidden="true" x="0.147173" y="0.0716909" width="0.297974" height="0.131978" />
 		<rectangle id="rect3d" pos="0.697985,0.137838" src="rect3d" fill="106,143,175" zpos="3.001" hidden="true" x="0.548998" y="0.0718486" width="0.297974" height="0.131978" />
 	</event>
