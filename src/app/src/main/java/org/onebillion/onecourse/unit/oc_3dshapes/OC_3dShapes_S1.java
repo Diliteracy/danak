@@ -25,6 +25,7 @@ import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
+import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
@@ -109,8 +110,8 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         drawOn = new OBImage(drawBitmap);
         drawOn.setPosition(obj2d.position());
-        drawOn.setZPosition(100f);
-        obj2dStroke.setZPosition(110f);
+        drawOn.setZPosition(80f);
+        obj2dStroke.setZPosition(90f);
         obj2dColor.setPosition(obj2d.position());
         obj2dColor.setScale(obj2d.scale());
 
@@ -121,16 +122,12 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         canvas.drawBitmap(drawBitmap, obj2dColor.left(), obj2dColor.top(), p);
     }
 
-//    @Override
-//    public void start() {
-//        OBUtils.runOnOtherThread(this::demo1b);
-//    }
-//
-//    @Override
-//    public void doMainXX() throws Exception {
-////        startScene();
-//    }
+    public void setScene1d() {
+        loadEvent("1d");
 
+        objectDict.get("rect2d").hide();
+        objectDict.get("rect3d").hide();
+    }
 
     public void demo1b() throws Exception {
         demoButtons();
@@ -200,6 +197,86 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
+    public void demo1d() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("DEMO", 0, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 0.5f, this.bounds()),
+                -16, 0.5f, true);
+        playAudioScene("DEMO", 1, true);
+        waitForSecs(0.3f);
+
+        OBControl label2dBox = objectDict.get("rect2d");
+        OBLabel label2d = OC_Generic.action_createLabelForControl(label2dBox, "دوبعدی",
+                0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+        attachControl(label2d);
+        label2d.setPosition(label2dBox.position());
+        label2dBox.hide();
+        playSfxAudio("text", true);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "rect2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("DEMO", 2, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                true,
+                this
+        );
+        playAudioScene("DEMO2", 0, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.7f, 0.65f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("DEMO2", 1, true);
+        waitForSecs(0.3f);
+
+        OBControl label3dBox = objectDict.get("rect3d");
+        OBLabel label3d = OC_Generic.action_createLabelForControl(label3dBox, "سه‌بعدی",
+                0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+        attachControl(label3d);
+        label3d.setPosition(label3dBox.position());
+        label3dBox.hide();
+        playSfxAudio("text", true);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "rect3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("DEMO2", 2, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
@@ -252,11 +329,14 @@ public class OC_3dShapes_S1 extends OC_SectionController {
                     drawPoint(pointQueue.get(0));
                 else
                     drawPath(pointQueue);
-            // todo check if complete
             if (countRemainingPixels() == 0) {
-                int a = 0;
-            } else {
-                int b = 0;
+                try {
+                    gotItRightBigTick(true);
+                    waitForSecs(0.3f);
+                    nextScene();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
             setStatus(STATUS_WAITING_FOR_DRAG);
         }
