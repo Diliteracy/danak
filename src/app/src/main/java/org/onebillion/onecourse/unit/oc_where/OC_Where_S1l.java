@@ -207,7 +207,7 @@ public class OC_Where_S1l extends OC_SectionController {
         playAudioQueuedScene("INCORRECT", 0.3f, false);
     }
 
-    private void checkTarget(OBControl control) throws Exception {
+    private void checkTarget(OBControl control) {
         setStatus(STATUS_BUSY);
 
         OBGroup closedDoors = (OBGroup) objectDict.get("obj_closeddoors");
