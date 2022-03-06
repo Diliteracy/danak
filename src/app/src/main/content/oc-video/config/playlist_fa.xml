@@ -45,6 +45,7 @@
     <video id="vazagh" frame="vazagh" file="vazagh.mp4" subtitles="vazagh.srt" title="و"/>
     <video id="hashtpa logo" frame="hashtpa logo" file="hashtpa logo.mp4" subtitles="hashtpa logo.srt" title="ه"/>
     <video id="yuz L" frame="yuz L" file="yuz L.mp4" subtitles="yuz L.srt" title="ی"/>
+    <video id="zarf" frame="zarf" file="zarf.mp4" subtitles="zarf.srt" title="ظ"/>
 
 <!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
 <!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->
