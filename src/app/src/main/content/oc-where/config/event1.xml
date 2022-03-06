@@ -61,16 +61,16 @@
 		<vector id="obj_yellowcup" pos="0.329447,0.30223" parent="table" src="1_cup" scalex="0.901" scaley="0.901" fill="255,211,0" zpos="1.008" dest="table"/>
 		<vector id="obj_yellowjug" pos="0.346139,0.34958" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" dest="table"/>
 
-		<vector id="placeholder_1" pos="0.220587,0.838445" parent="cupboard" src="1_bluebowl" scalex="0.609" scaley="0.609" zpos="1" />
-		<vector id="placeholder_2" pos="0.78635,-0.00135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" />
+		<vector id="placeholder_1" pos="0.380587,0.838445" parent="cupboard" src="1_bluebowl" scalex="0.609" scaley="0.609" zpos="1" />
+		<vector id="placeholder_2" pos="1.00635,0.842784" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" />
 		<vector id="placeholder_3" pos="0.171491,0.351716" parent="cupboard" src="1_bottle" scalex="0.447" scaley="0.447" zpos="1.002" />
-		<vector id="placeholder_4" pos="0.256766,0.0594128" parent="table" src="1_cup" scalex="0.901" scaley="0.901" zpos="1.009" />
+		<vector id="placeholder_4" pos="0.346766,0.842784" parent="table" src="1_cup" scalex="0.901" scaley="0.901" zpos="1.009" />
 		<vector id="placeholder_5" pos="0.873052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" />
-		<vector id="placeholder_6" pos="0.174027,0.328629" parent="table" src="1_plate" scalex="0.325" scaley="0.325" zpos="1.004" />
+		<vector id="placeholder_6" pos="0.504027,0.328629" parent="table" src="1_plate" scalex="0.325" scaley="0.325" zpos="1.004" />
 		<vector id="placeholder_7" pos="0.691702,0.391524" parent="cupboard" src="1_redtin" scalex="0.459" scaley="0.459" zpos="1.005" />
 		<vector id="placeholder_8" pos="0.429884,0.842784" parent="cupboard" src="1_whitecup" scalex="0.744" scaley="0.744" zpos="1.006" />
 		<vector id="placeholder_9" pos="0.329447,0.30223" parent="table" src="1_cup" scalex="0.901" scaley="0.901" fill="255,211,0" zpos="1.008" />
-		<vector id="placeholder_10" pos="0.346139,0.34958" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" />
+		<vector id="placeholder_10" pos="0.426139,0.838445" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" />
 
 		<group id="obj_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
 			<vector id="leftopendoor" pos="-0.0330532,0.625832" parent="cupboard" src="1_leftopendoor" scalex="1.623" scaley="1.623" zpos="2" />

@@ -122,18 +122,26 @@ public class OC_Where_S1l extends OC_SectionController {
         try {
             setStatus(STATUS_CHECKING);
 
-            if (draggingObject == target) {
-                if (RectF.intersects(cupboardDestination.frame(), draggingObject.frame())) {
-                    if (draggingObject.attributes().get("dest").toString().equals("cupboard")) {
-                        correctAnswer();
-                        draggingObject = null;
-                        return;
-                    }
-                } else if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
-                    if (draggingObject.attributes().get("dest").toString().equals("table")) {
-                        correctAnswer();
-                        draggingObject = null;
-                        return;
+            if (currentScene.equals("1r")) {
+                if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
+                    correctAnswer();
+                    draggingObject = null;
+                    return;
+                }
+            } else {
+                if (draggingObject == target) {
+                    if (RectF.intersects(cupboardDestination.frame(), draggingObject.frame())) {
+                        if (draggingObject.attributes().get("dest").toString().equals("cupboard")) {
+                            correctAnswer();
+                            draggingObject = null;
+                            return;
+                        }
+                    } else if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
+                        if (draggingObject.attributes().get("dest").toString().equals("table")) {
+                            correctAnswer();
+                            draggingObject = null;
+                            return;
+                        }
                     }
                 }
             }
@@ -228,16 +236,14 @@ public class OC_Where_S1l extends OC_SectionController {
                         halfOpenDoors.hide();
                         detachControl(openDoors);
                         openDoors.hide();
-                    }
-                    else if (frac == 0.5f) {
+                    } else if (frac == 0.5f) {
                         detachControl(closedDoors);
                         closedDoors.hide();
                         attachControl(halfOpenDoors);
                         halfOpenDoors.show();
                         attachControl(openDoors);
                         openDoors.show();
-                    }
-                    else if (frac ==1f) {
+                    } else if (frac == 1f) {
                         detachControl(closedDoors);
                         closedDoors.hide();
                         detachControl(halfOpenDoors);
