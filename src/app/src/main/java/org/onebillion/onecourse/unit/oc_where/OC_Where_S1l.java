@@ -1,4 +1,258 @@
 package org.onebillion.onecourse.unit.oc_where;
 
-public class OC_Where_S1l {
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.View;
+
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.onecourse.core.utils.OBMisc;
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Created by zahra hosseini
+ */
+public class OC_Where_S1l extends OC_SectionController {
+
+    private List<OBControl> objects = new ArrayList<>();
+    private List<OBControl> startObjects = new ArrayList<>();
+    private List<OBControl> placeHolders = new ArrayList<>();
+    private OBControl target;
+    private OBControl draggingObject;
+    private OBControl cupboardDestination;
+    private OBControl tableDestination;
+
+    private String currentScene;
+
+
+    @Override
+    public void prepare() {
+        setStatus(STATUS_BUSY);
+        super.prepare();
+        loadFingers();
+        loadEvent("masterb");
+        events = Arrays.asList(eventAttributes.get("scenes").split(","));
+
+        objects.addAll(sortedFilteredControls("obj.*"));
+        for (OBControl obj : objects) {
+            startObjects.add(obj.copy());
+        }
+        placeHolders.addAll(sortedFilteredControls("placeholder.*"));
+        for (OBControl con : placeHolders) {
+            con.hide();
+            detachControl(con);
+        }
+
+        cupboardDestination = objectDict.get("cupboard");
+        tableDestination = objectDict.get("table");
+        setSceneXX(currentEvent());
+    }
+
+    @Override
+    public void setSceneXX(String scene) {
+        super.setSceneXX(scene);
+
+        currentScene = scene;
+
+        if (eventAttributes.get("target") != null) {
+            String targetNames = eventAttributes.get("target");
+            target = objectDict.get(targetNames);
+        }
+
+    }
+
+    @Override
+    public void start() {
+        OBUtils.runOnOtherThread(this::demo1l);
+    }
+
+    @Override
+    public void doMainXX() throws Exception {
+        startScene();
+    }
+
+    @Override
+    public void touchMovedToPoint(PointF pt, View v) {
+        if (status() == STATUS_DRAGGING)
+            draggingObject.setPosition(OB_Maths.AddPoints(pt, dragOffset));
+    }
+
+    @Override
+    public void touchDownAtPoint(PointF pt, View v) {
+
+        if (currentScene.equals("1l2")) {
+            final OBControl control = finger(0, 0, filterControls("cupboard"), pt);
+            if (control != null && control.isEnabled()) {
+                OBUtils.runOnOtherThread(() -> checkTarget(control));
+            }
+        } else {
+            if (status() == STATUS_WAITING_FOR_DRAG) {
+                draggingObject = finger(0, 0, filterControls("obj.*"), pt);
+                if (draggingObject != null) {
+                    OBUtils.runOnOtherThread(() -> {
+                        setStatus(STATUS_DRAGGING);
+                        draggingObject.setZPosition(13);
+                        dragOffset = OB_Maths.DiffPoints(draggingObject.position(), pt);
+                    });
+                }
+            }
+        }
+
+    }
+
+    @Override
+    public void touchUpAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_DRAGGING) {
+            OBUtils.runOnOtherThread(() -> checkDragAtPoint(pt));
+        }
+    }
+
+    @Override
+    public void checkDragAtPoint(PointF pt) {
+        try {
+            setStatus(STATUS_CHECKING);
+
+            if (draggingObject == target) {
+                if (RectF.intersects(cupboardDestination.frame(), draggingObject.frame())) {
+                    if (draggingObject.attributes().get("dest").toString().equals("cupboard")) {
+                        correctAnswer();
+                        draggingObject = null;
+                        return;
+                    }
+                } else if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
+                    if (draggingObject.attributes().get("dest").toString().equals("table")) {
+                        correctAnswer();
+                        draggingObject = null;
+                        return;
+                    }
+                }
+            }
+
+            wrongAnswer();
+            draggingObject = null;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void startScene() throws Exception {
+        OBMisc.doSceneAudio(4,
+                currentEvent(),
+                setStatus(STATUS_WAITING_FOR_DRAG),
+                this);
+    }
+
+    private void demo1l() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        playAudioScene("DEMO", 0, false);
+        movePointerToPoint(
+                OB_Maths.locationForRect(0.5f, 0.5f, this.bounds()),
+                -10, 0.5f, true);
+        waitAudio();
+
+        thePointer.hide();
+        waitForSecs(0.3);
+
+        nextScene();
+    }
+
+    private PointF getStartingObjectPosition() {
+        for (OBControl obj : startObjects) {
+            if (obj.attributes().get("id").equals(draggingObject.attributes().get("id"))) {
+                return obj.position();
+            }
+        }
+        return null;
+    }
+
+    private void correctAnswer() throws Exception {
+        OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
+                draggingObject.position());
+        placeHolders.remove(placeHolder);
+        PointF destination = placeHolder.position();
+        moveObjects(
+                Collections.singletonList(draggingObject),
+                destination,
+                -1,
+                OBAnim.ANIM_EASE_IN_EASE_OUT
+        );
+
+        gotItRightBigTick(true);
+        waitForSecs(0.3f);
+        nextScene();
+    }
+
+    private void wrongAnswer() throws Exception {
+        moveObjects(
+                Collections.singletonList(draggingObject),
+                getStartingObjectPosition(),
+                -1,
+                OBAnim.ANIM_EASE_IN_EASE_OUT
+        );
+
+        gotItWrongWithSfx();
+        waitSFX();
+        setStatus(STATUS_WAITING_FOR_DRAG);
+        playAudioQueuedScene("INCORRECT", 0.3f, false);
+    }
+
+    private void checkTarget(OBControl control) throws Exception {
+        setStatus(STATUS_BUSY);
+
+        OBGroup closedDoors = (OBGroup) objectDict.get("obj_closeddoors");
+        OBGroup halfOpenDoors = (OBGroup) objectDict.get("obj_halfopendoors");
+        OBGroup openDoors = (OBGroup) objectDict.get("obj_opendoors");
+
+        boolean isAnswerCorrect = target.settings.toString().contains(control.settings.toString());
+
+        if (isAnswerCorrect) {
+
+            OBAnim anim = new OBAnimBlock() {
+                @Override
+                public void runAnimBlock(float frac) {
+                    if (frac == 0f) {
+                        attachControl(closedDoors);
+                        closedDoors.show();
+                        detachControl(halfOpenDoors);
+                        halfOpenDoors.hide();
+                        detachControl(openDoors);
+                        openDoors.hide();
+                    }
+                    else if (frac == 0.5f) {
+                        detachControl(closedDoors);
+                        closedDoors.hide();
+                        attachControl(halfOpenDoors);
+                        halfOpenDoors.show();
+                        attachControl(openDoors);
+                        openDoors.show();
+                    }
+                    else if (frac ==1f) {
+                        detachControl(closedDoors);
+                        closedDoors.hide();
+                        detachControl(halfOpenDoors);
+                        halfOpenDoors.hide();
+                        attachControl(openDoors);
+                        openDoors.show();
+                    }
+
+                }
+            };
+            OBAnimationGroup.runAnims(Collections.singletonList(anim), 1f, true,
+                    OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+
+            nextScene();
+        }
+    }
+
 }

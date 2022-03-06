@@ -3,6 +3,9 @@ package org.onebillion.onecourse.unit.oc_where;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
@@ -12,15 +15,14 @@ import org.onebillion.onecourse.widget.OBControl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * Created by zahra hosseini
  */
 public class OC_Where_S1 extends OC_SectionController {
-    private List<OBControl> outObjects = new ArrayList<>();
-    private List<OBControl> inObjects = new ArrayList<>();
-    private List<OBControl> others = new ArrayList<>();
+    private List<OBControl> objects = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
     private String currentScene;
 
@@ -39,9 +41,7 @@ public class OC_Where_S1 extends OC_SectionController {
         super.setSceneXX(scene);
 
         currentScene = scene;
-        inObjects.addAll(filterControls("obj_in.*"));
-        outObjects.addAll(filterControls("obj_out.*"));
-        others.addAll(filterControls("obj_door.*"));
+        objects.addAll(filterControls("obj.*"));
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -64,23 +64,66 @@ public class OC_Where_S1 extends OC_SectionController {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
-            final OBControl control = finger(0, 0, filterControls("obj_.*"), pt);
-            if (control != null && control.isEnabled()) {
-                OBUtils.runOnOtherThread(() -> checkTarget(control));
+            if (currentScene.equals("1b")) {
+                final OBControl control = finger(0, 0, filterControls("obj_door.*"), pt);
+                if (control != null && control.isEnabled()) {
+                    OBUtils.runOnOtherThread(() -> checkTarget(control));
+                }
+            } else {
+                final OBControl control = finger(0, 0, filterControls("obj.*"), pt);
+                if (control != null && control.isEnabled()) {
+                    OBUtils.runOnOtherThread(() -> checkTarget(control));
+                }
             }
+
+
         }
     }
 
     private void checkTarget(OBControl control) throws Exception {
         setStatus(STATUS_BUSY);
 
+        OBControl closeDoor = objectDict.get("obj_doorclosed");
+        OBControl halfOpenDoor = objectDict.get("obj_doorhalfopen");
+        OBControl openDoor = objectDict.get("obj_dooropen");
+
         boolean isAnswerCorrect = targets.contains(control);
 
         if (currentScene.equals("1b")) {
             if (isAnswerCorrect) {
-                OBControl cupboardback = objectDict.get("obj_doorclosed");
-                detachControl(cupboardback);
-                cupboardback.hide();
+
+                OBAnim anim = new OBAnimBlock() {
+                    @Override
+                    public void runAnimBlock(float frac) {
+                        if (frac == 0f) {
+                            attachControl(closeDoor);
+                            closeDoor.show();
+                            detachControl(halfOpenDoor);
+                            halfOpenDoor.hide();
+                            detachControl(openDoor);
+                            openDoor.hide();
+                        }
+                        else if (frac == 0.5f) {
+                            detachControl(closeDoor);
+                            closeDoor.hide();
+                            attachControl(halfOpenDoor);
+                            halfOpenDoor.show();
+                            attachControl(openDoor);
+                            openDoor.show();
+                        }
+                        else if (frac ==1f) {
+                            detachControl(closeDoor);
+                            closeDoor.hide();
+                            detachControl(halfOpenDoor);
+                            halfOpenDoor.hide();
+                            attachControl(openDoor);
+                            openDoor.show();
+                        }
+
+                    }
+                };
+                OBAnimationGroup.runAnims(Collections.singletonList(anim), 1f, true,
+                        OBAnim.ANIM_EASE_IN_EASE_OUT, this);
 
                 nextScene();
             }
@@ -98,13 +141,7 @@ public class OC_Where_S1 extends OC_SectionController {
 
                 lockScreen();
 
-                for (OBControl obj : inObjects) {
-                    obj.lowlight();
-                    obj.enable();
-                    obj.setOpacity(1);
-                }
-
-                for (OBControl obj : outObjects) {
+                for (OBControl obj : objects) {
                     obj.lowlight();
                     obj.enable();
                     obj.setOpacity(1);
@@ -186,9 +223,8 @@ public class OC_Where_S1 extends OC_SectionController {
     public void fin() {
         try {
             waitForSecs(0.3f);
-            goToCard(OC_Where_S1l.class, (String) params,false);
-        }
-        catch(Exception e) {
+            goToCard(OC_Where_S1l.class, (String) params, false);
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
