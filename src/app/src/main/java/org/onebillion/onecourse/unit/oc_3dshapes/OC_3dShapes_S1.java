@@ -354,20 +354,20 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
         obj3d.objectDict.get("obj1").show();
         animateShapeIn(obj3d.objectDict.get("obj1"));
-        startScene(STATUS_AWAITING_CLICK);
         waitForSecs(0.2f);
         obj3d.objectDict.get("obj1").hide();
         obj3d.objectDict.get("obj2").show();
+        startScene(STATUS_AWAITING_CLICK);
     }
 
     public void demo1q() throws Exception {
         OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
         obj3d.objectDict.get("obj1").show();
         animateShapeIn(obj3d.objectDict.get("obj1"));
-        startScene(STATUS_AWAITING_CLICK);
         waitForSecs(0.2f);
         obj3d.objectDict.get("obj1").hide();
         obj3d.objectDict.get("obj2").show();
+        startScene(STATUS_AWAITING_CLICK);
     }
 
     @Override
@@ -481,7 +481,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
     public void fin() {
         try {
             waitForSecs(0.3f);
-            goToCard(OC_3dShapes_S1.class, "event1");
+            goToCard(OC_3dShapes_S1t.class, (String) params,false);
         } catch (Exception e) {
             e.printStackTrace();
         }
