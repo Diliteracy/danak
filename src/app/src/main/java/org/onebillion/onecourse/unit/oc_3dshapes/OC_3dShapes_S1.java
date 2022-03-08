@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
@@ -22,6 +23,7 @@ import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
+import org.onebillion.onecourse.unit.oc_2dshapes.OC_2dShapes_S1k;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
@@ -39,6 +41,8 @@ import java.util.Map;
  * Created by Mohammad Hanifi
  */
 public class OC_3dShapes_S1 extends OC_SectionController {
+    List<OBControl> otherObjects = new ArrayList<>();
+
     Paint drawingPaint;
     Bitmap drawBitmap;
     OBControl obj2d;
@@ -74,18 +78,26 @@ public class OC_3dShapes_S1 extends OC_SectionController {
             detachControl(con.getValue());
         }
         objectDict.clear();
+        for (OBControl con : otherObjects) {
+            con.hide();
+            detachControl(con);
+        }
+        otherObjects.clear();
         super.setSceneXX(scene);
+
+        setReplayAudio(null);
 
         OBControl obj3d = objectDict.get("obj3d");
         if (obj3d != null) {
             obj3d.setRight(obj3d.right() + this.bounds().width());
         }
 
-        OBControl obj2d = objectDict.get("obj2d");
+        obj2d = objectDict.get("obj2d");
         if (obj2d != null) {
             obj2d.hide();
-            detachControl(obj2d);
         }
+
+        setupCanvas();
     }
 
     public void setScene1c() {
@@ -96,37 +108,79 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         objectDict.clear();
         loadEvent("1c");
 
+        setReplayAudio(null);
+
         obj2d = objectDict.get("obj2d");
         if (obj2d != null) {
             obj2d.hide();
         }
 
-        OBControl obj2dColor = ((OBGroup) obj2d).objectDict.get("fill");
-        OBControl obj2dStroke = ((OBGroup) obj2d).objectDict.get("stroke");
-
-        OBControl bitmap = obj2dColor.copy();
-        bitmap.setFillColor(Color.WHITE);
-        drawBitmap = bitmap.drawn();
-
-        drawOn = new OBImage(drawBitmap);
-        drawOn.setPosition(obj2d.position());
-        drawOn.setZPosition(80f);
-        obj2dStroke.setZPosition(90f);
-        obj2dColor.setPosition(obj2d.position());
-        obj2dColor.setScale(obj2d.scale());
-
-        canvas = new Canvas(drawBitmap);
-        Paint p = new Paint();
-        p.setStyle(Paint.Style.FILL);
-        p.setColor(Color.WHITE);
-        canvas.drawBitmap(drawBitmap, obj2dColor.left(), obj2dColor.top(), p);
+        setupCanvas();
     }
 
     public void setScene1d() {
         loadEvent("1d");
 
+        setReplayAudio(null);
+
         objectDict.get("rect2d").hide();
         objectDict.get("rect3d").hide();
+    }
+
+    public void setScene1n() {
+        for (Map.Entry<String, OBControl> con : objectDict.entrySet()) {
+            con.getValue().hide();
+            detachControl(con.getValue());
+        }
+        objectDict.clear();
+        for (OBControl con : otherObjects) {
+            con.hide();
+            detachControl(con);
+        }
+        otherObjects.clear();
+        loadEvent("1n");
+
+        setReplayAudio(null);
+
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        if (obj3d != null) {
+            obj3d.objectDict.get("obj1").setRight(obj3d.objectDict.get("obj1").right() + this.bounds().width());
+        }
+
+        obj2d = objectDict.get("obj2d");
+        if (obj2d != null) {
+            obj2d.hide();
+        }
+
+        setupCanvas();
+    }
+
+    public void setScene1q() {
+        for (Map.Entry<String, OBControl> con : objectDict.entrySet()) {
+            con.getValue().hide();
+            detachControl(con.getValue());
+        }
+        objectDict.clear();
+        for (OBControl con : otherObjects) {
+            con.hide();
+            detachControl(con);
+        }
+        otherObjects.clear();
+        loadEvent("1q");
+
+        setReplayAudio(null);
+
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        if (obj3d != null) {
+            obj3d.objectDict.get("obj1").setRight(obj3d.objectDict.get("obj1").right() + this.bounds().width());
+        }
+
+        obj2d = objectDict.get("obj2d");
+        if (obj2d != null) {
+            obj2d.hide();
+        }
+
+        setupCanvas();
     }
 
     public void demo1b() throws Exception {
@@ -153,7 +207,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
                 -10, 0.5f, true);
         thePointer.hide();
 
-        startScene();
+        startScene(STATUS_AWAITING_CLICK);
     }
 
     public void demo1c() throws Exception {
@@ -189,12 +243,14 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         attachControl(drawOn);
         drawOn.show();
+        otherObjects.add(drawOn);
 
         OBControl obj2dColor = obj2d.objectDict.get("fill");
         attachControl(obj2dColor);
         obj2dColor.show();
+        otherObjects.add(obj2dColor);
 
-        setStatus(STATUS_WAITING_FOR_DRAG);
+        startScene("COLOUR", STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo1d() throws Exception {
@@ -222,6 +278,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         attachControl(label2d);
         label2d.setPosition(label2dBox.position());
         label2dBox.hide();
+        otherObjects.add(label2d);
         playSfxAudio("text", true);
 
         OC_Generic.pointer_moveToObjectByName(
@@ -257,6 +314,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         attachControl(label3d);
         label3d.setPosition(label3dBox.position());
         label3dBox.hide();
+        otherObjects.add(label3d);
         playSfxAudio("text", true);
 
         OC_Generic.pointer_moveToObjectByName(
@@ -277,6 +335,41 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         nextScene();
     }
 
+    public void demo1e() throws Exception {
+        animateShapeIn(objectDict.get("obj3d"));
+        startScene(STATUS_AWAITING_CLICK);
+    }
+
+    public void demo1h() throws Exception {
+        animateShapeIn(objectDict.get("obj3d"));
+        startScene(STATUS_AWAITING_CLICK);
+    }
+
+    public void demo1k() throws Exception {
+        animateShapeIn(objectDict.get("obj3d"));
+        startScene(STATUS_AWAITING_CLICK);
+    }
+
+    public void demo1n() throws Exception {
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        obj3d.objectDict.get("obj1").show();
+        animateShapeIn(obj3d.objectDict.get("obj1"));
+        startScene(STATUS_AWAITING_CLICK);
+        waitForSecs(0.2f);
+        obj3d.objectDict.get("obj1").hide();
+        obj3d.objectDict.get("obj2").show();
+    }
+
+    public void demo1q() throws Exception {
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        obj3d.objectDict.get("obj1").show();
+        animateShapeIn(obj3d.objectDict.get("obj1"));
+        startScene(STATUS_AWAITING_CLICK);
+        waitForSecs(0.2f);
+        obj3d.objectDict.get("obj1").hide();
+        obj3d.objectDict.get("obj2").show();
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
@@ -288,8 +381,42 @@ public class OC_3dShapes_S1 extends OC_SectionController {
                 OBUtils.runOnOtherThread(() -> {
                     setStatus(STATUS_BUSY);
                     playSfxAudio("tap_2", true);
-                    nextScene();
+                    if (currentEvent().equals("1b")) {
+                        nextScene();
+                    } else {
+                        OBGroup obj2d = (OBGroup) objectDict.get("obj2d");
+                        animateDrawPath((OBPath) obj2d.objectDict.get("stroke"));
+
+                        attachControl(drawOn);
+                        drawOn.show();
+                        otherObjects.add(drawOn);
+
+                        OBControl obj2dColor = obj2d.objectDict.get("fill");
+                        attachControl(obj2dColor);
+                        obj2dColor.show();
+                        otherObjects.add(obj2dColor);
+
+                        startScene("COLOUR", STATUS_WAITING_FOR_DRAG);
+                    }
                 });
+            }
+        }
+
+        if (status() == STATUS_AWAITING_CLICK2) {
+            ArrayList<OBControl> targets = new ArrayList<>();
+            targets.add(objectDict.get("obj3d"));
+            targets.add(obj2d);
+
+            OBControl control = null;
+            for (OBControl con : targets) {
+                if (con.frame.intersects(pt.x, pt.y, pt.x, pt.y)) {
+                    control = con;
+                }
+            }
+
+            if (control != null) {
+                OBControl finalControl = control;
+                OBUtils.runOnOtherThread(() -> checkTarget(finalControl));
             }
         }
 
@@ -321,6 +448,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         }
     }
 
+    @Override
     public void touchUpAtPoint(PointF pt, View v) {
         if (status() == STATUS_DRAGGING) {
             setStatus(STATUS_BUSY);
@@ -330,16 +458,77 @@ public class OC_3dShapes_S1 extends OC_SectionController {
                 else
                     drawPath(pointQueue);
             if (countRemainingPixels() == 0) {
-                try {
-                    gotItRightBigTick(true);
-                    waitForSecs(0.3f);
-                    nextScene();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
+                OBUtils.runOnOtherThread(() -> {
+                    try {
+                        gotItRightBigTick(true);
+                        waitForSecs(0.3f);
+                        if (currentEvent().equals("1c")) {
+                            nextScene();
+                        } else {
+                            startScene("D", STATUS_AWAITING_CLICK2);
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                });
+            } else {
+                setStatus(STATUS_WAITING_FOR_DRAG);
             }
-            setStatus(STATUS_WAITING_FOR_DRAG);
         }
+    }
+
+    @Override
+    public void fin() {
+        try {
+            waitForSecs(0.3f);
+            goToCard(OC_3dShapes_S1.class, "event1");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void checkTarget(OBControl control) throws Exception {
+        setStatus(STATUS_BUSY);
+
+        boolean isAnswerCorrect = eventAttributes.get("finaltarget").equals(
+                control.attributes().get("id").toString());
+
+        if (isAnswerCorrect) {
+            control.disable();
+
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
+
+            waitForSecs(0.3f);
+            demoFinal();
+        } else {
+            gotItWrongWithSfx();
+            waitSFX();
+            setStatus(STATUS_AWAITING_CLICK2);
+            playAudioQueuedScene("INCORRECT", 0.3f, false);
+        }
+    }
+
+    private void setupCanvas() {
+        OBControl obj2dColor = ((OBGroup) obj2d).objectDict.get("fill");
+        OBControl obj2dStroke = ((OBGroup) obj2d).objectDict.get("stroke");
+
+        OBControl bitmap = obj2dColor.copy();
+        drawBitmap = bitmap.drawn();
+
+        drawOn = new OBImage(drawBitmap);
+        drawOn.setPosition(obj2d.position());
+        drawOn.setZPosition(80f);
+        obj2dStroke.setZPosition(90f);
+        obj2dColor.setPosition(obj2d.position());
+        obj2dColor.setScale(obj2d.scale());
+
+        canvas = new Canvas(drawBitmap);
+        canvas.drawBitmap(drawBitmap, obj2dColor.left(), obj2dColor.top(), null);
+        Paint p = new Paint();
+        p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        p.setColor(Color.WHITE);
+        canvas.drawRect(0, 0, drawBitmap.getWidth(), drawBitmap.getHeight(), p);
     }
 
     private void refreshObj2dColor() {
@@ -348,11 +537,289 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         drawOn.invalidate();
     }
 
-    private void startScene() throws Exception {
+    private void startScene(int status) throws Exception {
         OBMisc.doSceneAudio(4,
                 currentEvent(),
-                setStatus(STATUS_AWAITING_CLICK),
+                setStatus(status),
                 this);
+    }
+
+    private void startScene(String promptPostfix, int status) throws Exception {
+        OBMisc.doSceneAudio(4,
+                currentEvent(),
+                setStatus(status),
+                promptPostfix,
+                this);
+    }
+
+    private void demoFinal() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        switch (currentEvent()) {
+            case "1e":
+                demoFinal1e();
+                break;
+            case "1h":
+                demoFinal1h();
+                break;
+            case "1k":
+                demoFinal1k();
+                break;
+            case "1n":
+                demoFinal1n();
+                break;
+            case "1q":
+                demoFinal1q();
+                break;
+        }
+    }
+
+    private void demoFinal1e() throws Exception {
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 0, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 1, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 2, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 3, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
+    }
+
+    private void demoFinal1h() throws Exception {
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 0, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 1, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 2, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
+    }
+
+    private void demoFinal1k() throws Exception {
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 0, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 1, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 2, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
+    }
+
+    private void demoFinal1n() throws Exception {
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 0, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 1, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                true,
+                this
+        );
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        obj3d.objectDict.get("obj2").hide();
+        obj3d.objectDict.get("obj1").show();
+        movePointerToPoint(OB_Maths.locationForRect(0.8f, 0.68f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("FINAL", 2, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 3, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
+    }
+
+    private void demoFinal1q() throws Exception {
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 0, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj2d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 1, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                true,
+                this
+        );
+        OBGroup obj3d = (OBGroup) objectDict.get("obj3d");
+        obj3d.objectDict.get("obj2").hide();
+        obj3d.objectDict.get("obj1").show();
+        movePointerToPoint(OB_Maths.locationForRect(0.64f, 0.5f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("FINAL", 2, true);
+        waitForSecs(0.3f);
+
+        OC_Generic.pointer_moveToObjectByName(
+                "obj3d",
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_BOTTOM),
+                false,
+                this
+        );
+        playAudioScene("FINAL", 3, true);
+        waitForSecs(0.3f);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        nextScene();
     }
 
     private void animateDrawPath(OBPath path) {
@@ -369,6 +836,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         path.show();
         OBAnimationGroup.runAnims(Collections.singletonList(anim), duration, true,
                 OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+        otherObjects.add(path);
     }
 
     private void animateTracePath(OBPath path) {
@@ -387,6 +855,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         };
         OBAnimationGroup.runAnims(Collections.singletonList(anim), 1f, true,
                 OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+        otherObjects.add(path);
     }
 
     private void animateShapeIn(OBControl obj) throws Exception {
