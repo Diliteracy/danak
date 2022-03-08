@@ -110,21 +110,21 @@ public class OC_Where_S3 extends OC_SectionController {
             setStatus(STATUS_CHECKING);
 
             if (draggingObject == target) {
-                if (target.textureKey.contains("oranges") || target.textureKey.contains("flowers")) {
+                if (draggingObject.attributes().get("dest").equals("top")) {
                     if (RectF.intersects(shelf1.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
                         return;
 
                     }
-                } else if (target.textureKey.contains("picture") || target.textureKey.contains("book")) {
+                } else if (draggingObject.attributes().get("dest").equals("middle")) {
                     if (RectF.intersects(shelf2.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
                         return;
 
                     }
-                } else if (target.textureKey.contains("car") || target.textureKey.contains("crayons")) {
+                } else if (draggingObject.attributes().get("dest").equals("bottom")) {
                     if (RectF.intersects(shelf3.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
