@@ -96,33 +96,25 @@ public class OC_Where_S1 extends OC_SectionController {
                     @Override
                     public void runAnimBlock(float frac) {
                         if (frac == 0f) {
-                            attachControl(closeDoor);
                             closeDoor.show();
-                            detachControl(halfOpenDoor);
                             halfOpenDoor.hide();
-                            detachControl(openDoor);
                             openDoor.hide();
                         }
-                        else if (frac == 0.5f) {
-                            detachControl(closeDoor);
+                        else if (frac > 0.0f && frac < 1f) {
                             closeDoor.hide();
-                            attachControl(halfOpenDoor);
                             halfOpenDoor.show();
-                            attachControl(openDoor);
-                            openDoor.show();
+                            openDoor.hide();
                         }
                         else if (frac ==1f) {
-                            detachControl(closeDoor);
                             closeDoor.hide();
-                            detachControl(halfOpenDoor);
                             halfOpenDoor.hide();
-                            attachControl(openDoor);
                             openDoor.show();
                         }
 
+
                     }
                 };
-                OBAnimationGroup.runAnims(Collections.singletonList(anim), 1f, true,
+                OBAnimationGroup.runAnims(Collections.singletonList(anim), 1.5f, true,
                         OBAnim.ANIM_EASE_IN_EASE_OUT, this);
 
                 nextScene();
