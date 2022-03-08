@@ -27,11 +27,11 @@ public class OC_Where_S1l extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
     private List<OBControl> startObjects = new ArrayList<>();
     private List<OBControl> placeHolders = new ArrayList<>();
-    private OBControl target;
+    private List<OBControl> targets = new ArrayList<>();
     private OBControl draggingObject;
     private OBControl cupboardDestination;
     private OBControl tableDestination;
-
+    private int correctAnswersCount = 0;
     private String currentScene;
 
 
@@ -64,10 +64,14 @@ public class OC_Where_S1l extends OC_SectionController {
 
         currentScene = scene;
 
+        targets.clear();
         if (eventAttributes.get("target") != null) {
-            String targetNames = eventAttributes.get("target");
-            target = objectDict.get(targetNames);
+            String[] targetNames = eventAttributes.get("target").split(",");
+            for (String target : targetNames) {
+                targets.add(objectDict.get(target));
+            }
         }
+        correctAnswersCount = 0;
 
     }
 
@@ -124,12 +128,16 @@ public class OC_Where_S1l extends OC_SectionController {
 
             if (currentScene.equals("1r")) {
                 if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
-                    correctAnswer();
-                    draggingObject = null;
-                    return;
+                    correctAnswersCount++;
+                    if (correctAnswersCount == targets.size()) {
+                        correctAnswer();
+                        draggingObject = null;
+                        return;
+                    }
+
                 }
             } else {
-                if (draggingObject == target) {
+                if (draggingObject == targets.get(0)) {
                     if (RectF.intersects(cupboardDestination.frame(), draggingObject.frame())) {
                         if (draggingObject.attributes().get("dest").toString().equals("cupboard")) {
                             correctAnswer();
@@ -222,7 +230,7 @@ public class OC_Where_S1l extends OC_SectionController {
         OBGroup halfOpenDoors = (OBGroup) objectDict.get("obj_halfopendoors");
         OBGroup openDoors = (OBGroup) objectDict.get("obj_opendoors");
 
-        boolean isAnswerCorrect = target.settings.toString().contains(control.settings.toString());
+        boolean isAnswerCorrect = targets.get(0).settings.toString().contains(control.settings.toString());
 
         if (isAnswerCorrect) {
 
