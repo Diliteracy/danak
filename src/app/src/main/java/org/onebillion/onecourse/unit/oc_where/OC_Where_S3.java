@@ -146,7 +146,7 @@ public class OC_Where_S3 extends OC_SectionController {
     }
 
     private void demo3a() throws Exception {
-        /*loadPointer(POINTER_LEFT);
+        loadPointer(POINTER_LEFT);
 
         // look at the shelves
         movePointerToPoint(
@@ -177,7 +177,7 @@ public class OC_Where_S3 extends OC_SectionController {
         playAudioScene("DEMO3", 0, true);
 
         thePointer.hide();
-        waitForSecs(0.3);*/
+        waitForSecs(0.3);
 
         nextScene();
     }
