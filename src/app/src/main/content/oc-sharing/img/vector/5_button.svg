@@ -10,16 +10,6 @@
 <path id="frame" fill-rule="evenodd" clip-rule="evenodd" fill="url(#frame_1_)" stroke="#0297B2" stroke-miterlimit="10" d="
 	M8.831,0.5h80.93c4.602,0,8.331,3.729,8.331,8.331v53.524c0,4.601-3.729,8.331-8.331,8.331H8.831c-4.601,0-8.331-3.73-8.331-8.331
 	V8.831C0.5,4.229,4.23,0.5,8.831,0.5z"/>
-<linearGradient id="selected_1_" gradientUnits="userSpaceOnUse" x1="49.2964" y1="70.6855" x2="49.2964" y2="0.5005">
-	<stop  offset="0" style="stop-color:#00B6DC"/>
-	<stop  offset="1" style="stop-color:#7AD1EA"/>
-</linearGradient>
-<path id="selected" fill-rule="evenodd" clip-rule="evenodd" fill="url(#selected_1_)" stroke="#0297B2" stroke-miterlimit="10" d="
-	M8.831,0.5h80.93c4.602,0,8.331,3.729,8.331,8.331v53.524c0,4.601-3.729,8.331-8.331,8.331H8.831c-4.601,0-8.331-3.73-8.331-8.331
-	V8.831C0.5,4.229,4.23,0.5,8.831,0.5z"/>
 <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" stroke="#027D9C" stroke-miterlimit="10" d="M16.44,13.309h66.356
 	v45.398H16.44V13.309z"/>
-<path id="disabled" fill-rule="evenodd" clip-rule="evenodd" fill-opacity="0.25" stroke="#0297B2" stroke-miterlimit="10" d="
-	M8.831,0.5h80.93c4.602,0,8.331,3.729,8.331,8.331v53.524c0,4.601-3.729,8.331-8.331,8.331H8.831c-4.601,0-8.331-3.73-8.331-8.331
-	V8.831C0.5,4.229,4.23,0.5,8.831,0.5z"/>
 </svg>
