@@ -16,23 +16,23 @@
 			<phrase>5_yourturn</phrase>
 			<phrase>5_putallthecupsintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putallthecupsintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthecupsintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>5_nowtouchthebuttontogetanotherbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER2">
+		<phrasegroup id="REMIND_FEEDBACK">
 			<phrase>5_puttherestofthecupsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -48,24 +48,24 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_thistimeputthecupsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthecupsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthecupsintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>5_youneedanotherbox</phrase>
 			<phrase>5_touchthebutton</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK2">
+		<phrasegroup id="PROMPT2_FEEDBACK">
 			<phrase>5_andnowyouneedanother</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -83,22 +83,22 @@
 			<phrase>5_whenyouneedanotherbox</phrase>
 			<phrase>5_touchthebutton_5d</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthebottlesintoboxesinsetsoffour</phrase>
 			<phrase>5_whenyouneedanotherbox</phrase>
 			<phrase>5_touchthebutton_5d</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthebottlesintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>5_youneedanotherbox</phrase>
 			<phrase>5_touchthebutton_5d</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -114,16 +114,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_nowputthemintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthebottlesintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthebottlesintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -139,16 +139,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_therearetenjarsofjamputthemintoboxesinsetsoffive</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthejarsintoboxesinsetsoffive</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthejarsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -164,16 +164,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_nowputthemintoboxesintwos_5g</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthejarsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthejarsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -189,16 +189,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_therearetwelvechocolateeggsputthemintoboxesinsetsofsix</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthechocolateeggsintoboxesinsetsofsix</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -214,16 +214,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_thistimeputthemintoboxesinsetsoffour</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthechocolateeggsintoboxesinsetsoffour</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -239,16 +239,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_nextputthemintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthechocolateeggsintoboxesinsetsofthree</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -264,16 +264,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>5_nowputthemintoboxesintwos_5k</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>5_putthechocolateeggsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>5_howmanyboxesdidyoufill</phrase>
 			<phrase>5_touchthenumber</phrase>
 		</phrasegroup>
@@ -284,7 +284,9 @@
 		<phrasegroup id="CORRECT">
 			<phrase>5_sixboxeswithtwochocolateeggsineachbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FINAL">
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
 			<phrase>5_excellentyousharedthingsouttofillboxesofdifferentsizes</phrase>
 		</phrasegroup>
 	</event>
@@ -388,23 +390,23 @@
 			<phrase>sam_5_yourturn</phrase>
 			<phrase>sam_5_putallthecupsintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putallthecupsintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthecupsintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>sam_5_nowtouchthebuttontogetanotherbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER2">
+		<phrasegroup id="REMIND_FEEDBACK2">
 			<phrase>sam_5_puttherestofthecupsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -420,24 +422,24 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_thistimeputthecupsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthecupsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthecupsintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>sam_5_youneedanotherbox</phrase>
 			<phrase>sam_5_touchthebutton</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK2">
+		<phrasegroup id="PROMPT_FEEDBACK3">
 			<phrase>sam_5_andnowyouneedanother</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -455,22 +457,22 @@
 			<phrase>sam_5_whenyouneedanotherbox</phrase>
 			<phrase>sam_5_touchthebutton_5d</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthebottlesintoboxesinsetsoffour</phrase>
 			<phrase>sam_5_whenyouneedanotherbox</phrase>
 			<phrase>sam_5_touchthebutton_5d</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthebottlesintothebox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FEEDBACK">
+		<phrasegroup id="PROMPT_FEEDBACK">
 			<phrase>sam_5_youneedanotherbox</phrase>
 			<phrase>sam_5_touchthebutton_5d</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -486,16 +488,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nowputthemintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthebottlesintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthebottlesintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -511,16 +513,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_therearetenjarsofjamputthemintoboxesinsetsoffive</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthejarsintoboxesinsetsoffive</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthejarsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -536,16 +538,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nowputthemintoboxesintwos_5g</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthejarsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthejarsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -561,16 +563,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_therearetwelvechocolateeggsputthemintoboxesinsetsofsix</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthechocolateeggsintoboxesinsetsofsix</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -586,16 +588,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_thistimeputthemintoboxesinsetsoffour</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthechocolateeggsintoboxesinsetsoffour</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -611,16 +613,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nextputthemintoboxesinthrees</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthechocolateeggsintoboxesinsetsofthree</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -636,16 +638,16 @@
 		<phrasegroup id="PROMPT">
 			<phrase>sam_5_nowputthemintoboxesintwos_5k</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT">
+		<phrasegroup id="PROMPT.REPEAT">
 			<phrase>sam_5_putthechocolateeggsintoboxesintwos</phrase>
 		</phrasegroup>
-		<phrasegroup id="REMINDER">
+		<phrasegroup id="REMIND">
 			<phrase>sam_5_putthechocolateeggsintothebox</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 		</phrasegroup>
-		<phrasegroup id="REPEAT2">
+		<phrasegroup id="PROMPT2.REPEAT">
 			<phrase>sam_5_howmanyboxesdidyoufill</phrase>
 			<phrase>sam_5_touchthenumber</phrase>
 		</phrasegroup>
@@ -656,7 +658,9 @@
 		<phrasegroup id="CORRECT">
 			<phrase>sam_5_sixboxeswithtwochocolateeggsineachbox</phrase>
 		</phrasegroup>
-		<phrasegroup id="FINAL">
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
 			<phrase>sam_5_excellentyousharedthingsouttofillboxesofdifferentsizes</phrase>
 		</phrasegroup>
 	</event>
