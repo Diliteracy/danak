@@ -72,6 +72,12 @@
 		<vector id="placeholder_9" pos="0.653052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" />
 		<vector id="placeholder_10" pos="0.573052,0.27621" parent="table" src="1_redtin" scalex="0.536" scaley="0.536" zpos="1.003" />
 
+		<vector id="tableholder_1" pos="0.174027,0.328629" parent="table" src="1_plate" scalex="0.325" scaley="0.325" zpos="1.004" hidden="true"/>
+		<vector id="tableholder_2" pos="0.78635,-0.00135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" hidden="true"/>
+		<vector id="tableholder_3" pos="0.256766,0.0594128" parent="table" src="1_cup" scalex="0.901" scaley="0.901" zpos="1.009" hidden="true"/>
+		<vector id="tableholder_4" pos="0.673052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" hidden="true"/>
+		<vector id="tableholder_5" pos="0.503052,0.17621" parent="table" src="1_redtin" scalex="0.536" scaley="0.536" zpos="1.003" hidden="true"/>
+		<vector id="tableholder_6" pos="0.68635,-0.01135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" hidden="true"/>
 
 		<group id="obj_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
 			<vector id="leftopendoor" pos="-0.0330532,0.625832" parent="cupboard" src="1_leftopendoor" scalex="1.623" scaley="1.623" zpos="2" />
@@ -102,6 +108,6 @@
 	</event>
 	<event id="1q" target="obj_bluetin" >
 	</event>
-	<event id="1r" target="obj_bluebowl,obj_bluetin,obj_bottle,obj_greencup,obj_greentin,obj_plate,obj_redtin,obj_whitecup,obj_yellowcup,obj_yellowjug">
+	<event id="1r" target="obj_bluetin,obj_bottle,obj_greencup,obj_plate,obj_redtin,obj_whitecup">
 	</event>
 </events>

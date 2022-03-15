@@ -27,6 +27,7 @@ public class OC_Where_S1l extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
     private List<OBControl> startObjects = new ArrayList<>();
     private List<OBControl> placeHolders = new ArrayList<>();
+    private List<OBControl> tableHolders = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
     private OBControl draggingObject;
     private OBControl cupboardDestination;
@@ -61,8 +62,11 @@ public class OC_Where_S1l extends OC_SectionController {
     @Override
     public void setSceneXX(String scene) {
         super.setSceneXX(scene);
-
         currentScene = scene;
+
+        if (currentScene.equals("1r")) {
+            tableHolders.addAll(sortedFilteredControls("tableholder.*"));
+        }
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -128,13 +132,9 @@ public class OC_Where_S1l extends OC_SectionController {
 
             if (currentScene.equals("1r")) {
                 if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
-                    correctAnswersCount++;
-                    if (correctAnswersCount == targets.size()) {
-                        correctAnswer();
-                        draggingObject = null;
-                        return;
-                    }
-
+                    correctAnswer1r();
+                    draggingObject = null;
+                    return;
                 }
             } else {
                 if (draggingObject == targets.get(0)) {
@@ -203,10 +203,40 @@ public class OC_Where_S1l extends OC_SectionController {
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        String id = draggingObject.attributes().get("id").toString();
+        for (OBControl obControl : startObjects) {
+            if (obControl.attributes().get("id").equals(id))
+                obControl.setPosition(draggingObject.position());
+        }
 
         gotItRightBigTick(true);
         waitForSecs(0.3f);
         nextScene();
+    }
+
+    private void correctAnswer1r() throws Exception {
+        OBControl tableHolder = OBMisc.nearestControlToPoint(tableHolders,
+                draggingObject.position());
+        tableHolders.remove(tableHolder);
+        PointF destination = tableHolder.position();
+        moveObjects(
+                Collections.singletonList(draggingObject),
+                destination,
+                -1,
+                OBAnim.ANIM_EASE_IN_EASE_OUT
+        );
+        gotItRightBigTick(false);
+        waitForSecs(0.3f);
+
+        correctAnswersCount++;
+
+        if (correctAnswersCount == targets.size()) {
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
+            nextScene();
+        } else {
+            setStatus(STATUS_WAITING_FOR_DRAG);
+        }
     }
 
     private void wrongAnswer() throws Exception {
