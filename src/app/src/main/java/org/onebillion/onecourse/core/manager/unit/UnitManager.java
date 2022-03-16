@@ -141,7 +141,8 @@ public class UnitManager {
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName()
+                jsonListEntity.getPresenterName(),
+                jsonListEntity.getSessionUnitCount()
         );
 
         long listId = doOnIoThread(() -> database.listDAO().insert(listEntity));
@@ -172,7 +173,8 @@ public class UnitManager {
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName()
+                jsonListEntity.getPresenterName(),
+                jsonListEntity.getSessionUnitCount()
         );
         listEntity.setId(listId);
         doOnIoThread(() -> database.listDAO().update(listEntity));
