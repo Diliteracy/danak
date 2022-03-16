@@ -1,8 +1,9 @@
 {
     "name": "داناک ۳",
     "presenterName": "",
-    "token": 60,
+    "token": 62,
     "order": 3,
+    "sessionUnitCount": 15,
     "units": [
         [
             "7WN",
