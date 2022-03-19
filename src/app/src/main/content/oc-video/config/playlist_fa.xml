@@ -32,6 +32,7 @@
     <video id="sanjab" frame="sanjab" file="sanjab.mp4" subtitles="sanjab.srt" title="س"/>
     <video id="shotor" frame="shotor" file="shotor.mp4" subtitles="shotor.srt" title="ش"/>
     <video id="sadaf" frame="sadaf" file="sadaf.mp4" subtitles="sadaf.srt" title="ص"/>
+    <video id="zabt" frame="zabt" file="zabt.mp4" subtitles="zabt.srt" title="ض"/>
     <video id="tavos" frame="tavos" file="tavos.mp4" subtitles="tavos.srt" title="ط"/>
     <video id="ankabut L" frame="ankabut L" file="ankabut L.mp4" subtitles="ankabut L.srt" title="ع"/>
     <video id="ghaz" frame="ghaz" file="ghaz.mp4" subtitles="ghaz.srt" title="غ"/>
@@ -45,7 +46,6 @@
     <video id="vazagh" frame="vazagh" file="vazagh.mp4" subtitles="vazagh.srt" title="و"/>
     <video id="hashtpa logo" frame="hashtpa logo" file="hashtpa logo.mp4" subtitles="hashtpa logo.srt" title="ه"/>
     <video id="yuz L" frame="yuz L" file="yuz L.mp4" subtitles="yuz L.srt" title="ی"/>
-    <video id="zabt" frame="zabt" file="zabt.mp4" subtitles="zabt.srt" title="ض"/>
 
 <!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
 <!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->
