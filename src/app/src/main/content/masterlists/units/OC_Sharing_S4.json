@@ -1,19 +1,5 @@
 [
     {
-        "id": "4Os",
-        "target": "OC_Sharing_S4",
-        "config": "oc-sharing",
-        "params": "event4",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_0628",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "",
-        "ubIndex": "686"
-    },
-    {
         "id": "JN8",
         "target": "OC_Sharing_S4",
         "config": "oc-sharing",
