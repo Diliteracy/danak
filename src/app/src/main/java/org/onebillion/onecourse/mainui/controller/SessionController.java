@@ -8,6 +8,7 @@ import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
 import org.onebillion.onecourse.core.database.backup.DatabaseRestore;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
@@ -72,6 +73,11 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
+
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.Operation;
+import androidx.work.WorkManager;
+import androidx.work.WorkRequest;
 
 public class SessionController {
 
@@ -1054,6 +1060,18 @@ public class SessionController {
                         "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
                         Toast.LENGTH_SHORT).show();
             }
+        } else if (ConfigManager.getInstance().getBackupDatabasePassword().equals(password)) {
+            WorkRequest backupWorkRequest = OneTimeWorkRequest.from(BackupDatabaseWorker.class);
+            WorkManager.getInstance(MainActivity.mainActivity).enqueue(backupWorkRequest)
+                    .getState().observe(MainActivity.mainActivity, state -> {
+                if (state instanceof Operation.State.SUCCESS) {
+                    Toast.makeText(MainActivity.mainActivity,
+                            "بک‌آپ انجام شد.", Toast.LENGTH_LONG).show();
+                } else if (state instanceof Operation.State.FAILURE) {
+                    Toast.makeText(MainActivity.mainActivity,
+                            "بک‌آپ انجام نشد!", Toast.LENGTH_LONG).show();
+                }
+            });
         } else if (ConfigManager.getInstance().getRestoreDatabasePassword().equals(password)) {
             File backupDirectory = new File(MainActivity.mainActivity.getExternalFilesDir(null),
                     "backup");
