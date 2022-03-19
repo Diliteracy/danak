@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.unit.oc_compare;
 
 import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.View;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
@@ -27,7 +28,6 @@ public class OC_Compare_S3p extends OC_SectionController {
     private List<OBControl> targets = new ArrayList<>();
     private List<Float> objectsLocations = new ArrayList<>();
     private float objectsBottomLocation = 0f;
-    private int correctAnswersCount = 0;
 
     @Override
     public void prepare() {
@@ -59,7 +59,6 @@ public class OC_Compare_S3p extends OC_SectionController {
                 targets.add(objectDict.get(target));
             }
         }
-        correctAnswersCount = 0;
 
         objectsBottomLocation = objectDict.get("obj_1").bottom();
 
@@ -168,6 +167,7 @@ public class OC_Compare_S3p extends OC_SectionController {
         playSfxAudio("drop",false);
         OBAnimationGroup.runAnims(arr,0.3,true,OBAnim.ANIM_EASE_IN_EASE_OUT,this);
         object.setZPosition(object.zPosition() - 10);
+        fixObjectsPosition();
     }
 
     private void moveControlBack(OBControl targ) {
@@ -250,5 +250,20 @@ public class OC_Compare_S3p extends OC_SectionController {
             }
         }
         return result;
+    }
+
+    private void fixObjectsPosition() {
+        for (int i = 0 ; i < objects.size() - 1 ; i++) {
+            if (RectF.intersects(objects.get(i).frame(), objects.get(i + 1).frame())) {
+                float difference = Math.abs(objects.get(i + 1).position().x
+                        - (objects.get(i).position().x + objects.get(i).width()));
+                objects.get(i + 1).moveToPoint(
+                        new PointF(objects.get(i + 1).position().x + difference + 50,
+                                objects.get(i + 1).position().y),
+                        0.2f,
+                        true);
+                fixObjectsPosition();
+            }
+        }
     }
 }
