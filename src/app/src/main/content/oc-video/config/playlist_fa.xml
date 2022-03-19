@@ -21,6 +21,7 @@
     <video id="bahar_b" frame="bahar_b" file="bahar_b.mp4" subtitles="bahar_b.srt" title="ب"/>
     <video id="penguin_p" frame="penguin_p" file="penguin_p.mp4" subtitles="penguin_p.srt" title="پ"/>
     <video id="temsah" frame="temsah" file="temsah.mp4" subtitles="temsah.srt" title="ت"/>
+    <video id="servat" frame="servat" file="servat.mp4" subtitles="servat.srt" title="ث"/>
     <video id="joghd" frame="joghd" file="joghd.mp4" subtitles="joghd.srt" title="ج"/>
     <video id="chel" frame="chel" file="chel.mp4" subtitles="chel.srt" title="چ"/>
     <video id="halazun" frame="halazun" file="halazun.mp4" subtitles="halazun.srt" title="ح"/>
