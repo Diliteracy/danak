@@ -82,7 +82,6 @@ public class SessionController {
     }
 
     private final AtomicBoolean initialized;
-    private final int sessionUnitCount = 15;
     private final List<Integer> starColors = new ArrayList<>();
     private final List<Integer> rectColors = new ArrayList<>();
     private final UnitManager unitManager;
@@ -91,6 +90,7 @@ public class SessionController {
     private final PreferencesManager preferencesManager;
 
     // current session fields
+    private int sessionUnitCount = 15;
     private List<UnitEntity> currentUnits = new ArrayList<>();
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
@@ -142,13 +142,6 @@ public class SessionController {
     }
 
     private void setupSession() {
-        // choose star colors
-        Collections.shuffle(ConfigManager.getInstance().getStarColors());
-        for (String s : ConfigManager.getInstance().getStarColors()
-                .subList(0, sessionUnitCount)) {
-            starColors.add(OBUtils.colorFromRGBString(s));
-        }
-
         // convert rect colors
         for (String s : ConfigManager.getInstance().getRectColors()) {
             rectColors.add(OBUtils.colorFromRGBString(s));
@@ -1263,6 +1256,10 @@ public class SessionController {
     }
 
     private void chooseUnits() {
+        sessionUnitCount = getSessionUnitCount();
+
+        chooseStarColors();
+
         long currentUserId = preferencesManager.getUnitExtraDataManager()
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
@@ -1381,6 +1378,17 @@ public class SessionController {
         });
     }
 
+    /**
+     * Choose star colors for current session's units.
+     */
+    private void chooseStarColors() {
+        Collections.shuffle(ConfigManager.getInstance().getStarColors());
+        for (String s : ConfigManager.getInstance().getStarColors()
+                .subList(0, sessionUnitCount)) {
+            starColors.add(OBUtils.colorFromRGBString(s));
+        }
+    }
+
     private List<Integer> getCorrectStarColors() {
         long currentUserId = preferencesManager.getUnitExtraDataManager()
                 .getCurrentUser();
@@ -1449,5 +1457,17 @@ public class SessionController {
         String presenterName = doOnIoThread(() ->
                 database.listDAO().getListPresenterNameById(activeList), true);
         return presenterName == null ? "" : presenterName;
+    }
+
+    /**
+     * Provide the unit count of current session depending on the active list for active user.
+     * @return The session unit count.
+     */
+    private int getSessionUnitCount() {
+        long currentUser = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUser);
+        return doOnIoThread(() -> database.listDAO().getListSessionUnitCountById(activeList));
     }
 }
