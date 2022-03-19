@@ -35,6 +35,7 @@
     <video id="sadaf" frame="sadaf" file="sadaf.mp4" subtitles="sadaf.srt" title="ص"/>
     <video id="zabt" frame="zabt" file="zabt.mp4" subtitles="zabt.srt" title="ض"/>
     <video id="tavos" frame="tavos" file="tavos.mp4" subtitles="tavos.srt" title="ط"/>
+    <video id="zarf" frame="zarf" file="zarf.mp4" subtitles="zarf.srt" title="ظ"/>
     <video id="ankabut L" frame="ankabut L" file="ankabut L.mp4" subtitles="ankabut L.srt" title="ع"/>
     <video id="ghaz" frame="ghaz" file="ghaz.mp4" subtitles="ghaz.srt" title="غ"/>
     <video id="F" frame="F" file="F.mp4" subtitles="F.srt" title="ف"/>
