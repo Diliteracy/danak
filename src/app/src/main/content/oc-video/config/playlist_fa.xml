@@ -21,6 +21,7 @@
     <video id="bahar_b" frame="bahar_b" file="bahar_b.mp4" subtitles="bahar_b.srt" title="ب"/>
     <video id="penguin_p" frame="penguin_p" file="penguin_p.mp4" subtitles="penguin_p.srt" title="پ"/>
     <video id="temsah" frame="temsah" file="temsah.mp4" subtitles="temsah.srt" title="ت"/>
+    <video id="servat" frame="servat" file="servat.mp4" subtitles="servat.srt" title="ث"/>
     <video id="joghd" frame="joghd" file="joghd.mp4" subtitles="joghd.srt" title="ج"/>
     <video id="chel" frame="chel" file="chel.mp4" subtitles="chel.srt" title="چ"/>
     <video id="halazun" frame="halazun" file="halazun.mp4" subtitles="halazun.srt" title="ح"/>
@@ -45,7 +46,6 @@
     <video id="vazagh" frame="vazagh" file="vazagh.mp4" subtitles="vazagh.srt" title="و"/>
     <video id="hashtpa logo" frame="hashtpa logo" file="hashtpa logo.mp4" subtitles="hashtpa logo.srt" title="ه"/>
     <video id="yuz L" frame="yuz L" file="yuz L.mp4" subtitles="yuz L.srt" title="ی"/>
-    <video id="servat" frame="servat" file="servat.mp4" subtitles="servat.srt" title="ث"/>
 
 <!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
 <!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->
