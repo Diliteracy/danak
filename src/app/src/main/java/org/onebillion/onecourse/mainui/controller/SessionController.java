@@ -105,6 +105,8 @@ public class SessionController {
     private long lastActiveUserId = -1;
     private boolean isInExplorerMode = false;
     private int currentExplorerModePage = 1;
+    private int nightModeStartHour, nightModeEndHour;
+    private boolean isTimeInNightHours;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -159,11 +161,11 @@ public class SessionController {
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnNext((ignored) -> {
-                    int nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
-                    int nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
-                    boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                    nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
+                    nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
+                    isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
                             nightModeStartHour, nightModeEndHour);
-                    if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu)) {
+                    if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
                         cleanUpAllSections();
                         new DisallowHourMenu().open(0,
                                 "presenterName=" + getPresenterNameOfActiveList());
@@ -1156,6 +1158,20 @@ public class SessionController {
                 goToNextStudyUnit();
             }
         }
+
+        isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+        } else if (!isTimeInNightHours && currentSection instanceof IDisallowHourMenu) {
+            cleanUpAllSections();
+            showProperMenu();
+        }
+
+
+
     }
 
     private void startUnit(final UnitEntity unit, boolean hideBackButton) {
@@ -1344,7 +1360,7 @@ public class SessionController {
         }
 
         if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                && !disallowHourObservable.isDisposed()) {
+                && !disallowHourObservable.isDisposed() && currentSection instanceof IMenu) {
             return;
         }
 
