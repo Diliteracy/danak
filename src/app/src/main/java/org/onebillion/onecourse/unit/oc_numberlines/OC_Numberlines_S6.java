@@ -47,6 +47,8 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 objectDict.get("robot_pole").right() + this.bounds().width());
         robotController.setButtonColour(Color.RED);
 
+        objectDict.get("centrebox").hide();
+
         setSceneXX(currentEvent());
     }
 
@@ -106,6 +108,10 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         playSFX(null);
         playSfxAudio("wave", false);
         robotController.animateWave();
+        waitSFX();
+
+        playSfxAudio("pop", false);
+        objectDict.get("centrebox").show();
         waitSFX();
     }
 
