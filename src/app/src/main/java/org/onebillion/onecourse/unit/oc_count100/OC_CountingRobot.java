@@ -244,7 +244,12 @@ public class OC_CountingRobot
         showFront();
     }
 
-    public void moveRobotWithObjectsHorizontally(List<OBControl> objects, float positionX, float duration) {
+    public void moveRobotWithObjectsHorizontally(
+            List<OBControl> objects,
+            float positionX,
+            float duration,
+            List<OBAnim> additionalAnimations
+    ) {
         showSide();
         List<OBAnim> anims = new ArrayList<>();
         anims.add(robotShakeAnim());
@@ -252,6 +257,7 @@ public class OC_CountingRobot
         for (OBControl obj : objects) {
             anims.add(OBAnim.moveAnim(new PointF(obj.position().x + positionX, obj.position().y), obj));
         }
+        anims.addAll(additionalAnimations);
         OBAnimationGroup.runAnims(anims, duration,true, OBAnim.ANIM_LINEAR, controller);
     }
 
