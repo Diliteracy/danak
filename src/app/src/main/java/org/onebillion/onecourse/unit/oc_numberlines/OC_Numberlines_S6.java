@@ -2,9 +2,14 @@ package org.onebillion.onecourse.unit.oc_numberlines;
 
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.util.MutableBoolean;
+import android.view.View;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.utils.ScrollingHelper;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_count100.OC_CountingRobot;
@@ -29,6 +34,9 @@ public class OC_Numberlines_S6 extends OC_SectionController {
     OBGroup numberLine;
     OBPath baseLine;
 
+    private float limitLeft, limitRight, snapDist, touchLeft, touchRight;
+    private PointF snapLoc;
+
     @Override
     public void prepare() {
         setStatus(STATUS_BUSY);
@@ -49,6 +57,12 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
         objectDict.get("centrebox").hide();
 
+        limitLeft = objectDict.get("centrebox").position().x - 18f;
+        limitRight = objectDict.get("centrebox").position().x;
+        snapLoc = OB_Maths.locationForRect(0.5f,
+                0.5f,
+                objectDict.get("centrebox").getWorldFrame());
+
         setSceneXX(currentEvent());
     }
 
@@ -65,6 +79,125 @@ public class OC_Numberlines_S6 extends OC_SectionController {
     @Override
     public void doMainXX() throws Exception {
 //        startScene();
+    }
+
+    @Override
+    public void touchDownAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_WAITING_FOR_DRAG) {
+            final OBControl line = finger(-1, -1, Collections.singletonList(numberLine), pt);
+            if (line != null) {
+                setStatus(STATUS_BUSY);
+                OBUtils.runOnOtherThread(() -> {
+                    OBGroup group = (OBGroup) line;
+                    dragOffset = OB_Maths.DiffPoints(group.position(), pt);
+                    numberLine = group;
+                    numberLine.setProperty("touch_loc", pt);
+                    if (numberLine.isEnabled()) {
+                        ScrollingHelper.prepareForScrollMeasureTickValue(numberLine,
+                                0.0025f,
+                                0.99f,
+                                applyGraphicScale(0.08f),
+                                applyGraphicScale(0.08f));
+                    }
+                    long time = setStatus(STATUS_DRAGGING);
+                    numberLine.setProperty("time", time);
+                });
+            }
+        }
+    }
+
+    @Override
+    public void touchMovedToPoint(PointF pt, View v) {
+        if (status() == STATUS_DRAGGING && numberLine != null && numberLine.isEnabled()) {
+            float x = OB_Maths.AddPoints(pt, dragOffset).x;
+            setNumberLinePosition(numberLine, x);
+            ScrollingHelper.measureScrollSpeed(numberLine);
+        }
+    }
+
+    @Override
+    public void touchUpAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_DRAGGING && numberLine != null) {
+            setStatus(STATUS_BUSY);
+            OBUtils.runOnOtherThread(() -> {
+                long time = setStatus(STATUS_WAITING_FOR_DRAG);
+                if (!numberLine.isEnabled())
+                    return;
+                numberLine.setProperty("time", time);
+                MutableBoolean finished = new MutableBoolean(false);
+                while (!this._aborting && !finished.value && time == (long) numberLine.propertyValue(
+                        "time")) {
+                    if (time == (long) numberLine.propertyValue("time")) {
+                        PointF pos = ScrollingHelper.nextScrollingLocation(numberLine, finished);
+                        if (!setNumberLinePosition(numberLine, pos.x))
+                            finished.value = true;
+                    }
+                    waitForSecs(0.001f);
+                }
+                if (!this._aborting)
+                    snapClosest(time, numberLine, false);
+            });
+        }
+    }
+
+    private boolean setNumberLinePosition(OBGroup line, float x) {
+        PointF pos = OBMisc.copyPoint(line.position());
+        float width = line.width() * 0.5f;
+        if (x + width <= limitRight) {
+            pos.x = limitRight - width;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return false;
+        } else if (x - width >= limitLeft) {
+            pos.x = limitLeft + width;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return false;
+        } else {
+            pos.x = x;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return true;
+        }
+    }
+
+    private void snapClosest(long time, OBGroup line, boolean instant) throws Exception {
+        if (line.left() >= limitLeft - snapDist || line.right() < (limitRight + snapDist))
+            return;
+
+        OBControl icon = OBMisc.nearestControlToPoint(line.members,
+                convertPointToControl(snapLoc, line));
+        if (icon == null) {
+            return;
+        }
+        float dist = OB_Maths.locationForRect(0.5f, 0.5f, icon.getWorldFrame()).x - snapLoc.x;
+        if (instant) {
+            lockScreen();
+            line.setPosition(line.position().x - dist, line.position().y);
+            unlockScreen();
+        } else {
+            float width = icon.width() * 0.5f;
+            PointF startPos = OBMisc.copyPoint(line.position());
+            float frac = 0;
+            long starttime = System.currentTimeMillis();
+            float duration = 0.20f * Math.abs(dist) / width;
+            if (duration <= 0)
+                return;
+            else if (duration < 0.05f)
+                duration = 0.05f;
+
+            while (time == (long) line.propertyValue("time") && frac < 1) {
+                frac = (System.currentTimeMillis() - starttime) / (duration * 1000);
+                frac = OB_Maths.easein(frac);
+                lockScreen();
+                line.setPosition(startPos.x - dist * frac, line.position().y);
+                unlockScreen();
+                waitForSecs(0.005f);
+            }
+        }
     }
 
     private void demo6() throws Exception {
@@ -113,6 +246,8 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         playSfxAudio("pop", false);
         objectDict.get("centrebox").show();
         waitSFX();
+
+        setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
     private void createNumberLine() {
@@ -143,5 +278,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
         numberLine = new OBGroup(units);
         numberLine.setShouldTexturise(false);
+        // numberline must have a background for better scrolling. color doesn't matter.
+        numberLine.setBackgroundColor(Color.RED);
     }
 }
