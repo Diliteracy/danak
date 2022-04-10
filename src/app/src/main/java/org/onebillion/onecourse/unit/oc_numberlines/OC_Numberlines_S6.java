@@ -6,6 +6,8 @@ import android.util.MutableBoolean;
 import android.view.View;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
@@ -21,6 +23,7 @@ import org.onebillion.onecourse.widget.OBPath;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 
 /**
@@ -247,6 +250,103 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         objectDict.get("centrebox").show();
         waitSFX();
 
+        loadPointer(POINTER_LEFT);
+        OC_Generic.pointer_moveToObject(
+                robotController.robot,
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_TOP, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        playAudioScene("DEMO", 0, true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.87f, 0.5f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("DEMO", 1, true);
+        playAudioScene("DEMO", 2, true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()),
+                -16, 0.5f, true);
+        playSfxAudio("drag", false);
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
+                OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()));
+        OBAnim dragAnimation = new OBAnimBlock() {
+            @Override
+            public void runAnimBlock(float frac) {
+                robotController.eyesTrackPoint(thePointer.position(),false);
+                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
+                setNumberLinePosition(numberLine, x);
+                ScrollingHelper.measureScrollSpeed(numberLine);
+            }
+        };
+        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
+        movePointerToPoint(OB_Maths.locationForRect(0.7f, 0.5f, this.bounds()),
+                -16, 0.5f, true);
+        playAudioScene("DEMO", 3, true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.85f, 0.40f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("DEMO", 4, true);
+        playSfxAudio("drag", false);
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
+                OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()));
+        movePointerToPoint(OB_Maths.locationForRect(0.40f, 0.40f, this.bounds()),
+                -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.60f, 0.84f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("DEMO", 5, true);
+
+        OC_Generic.pointer_moveToObject(
+                robotController.robot.objectDict.get("buttoncolour"),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_HAPPY);
+        robotController.setButtonColour(Color.GREEN);
+        playSfxAudio("robot_button", true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.95f, 0.5f, this.bounds()),
+                -16, 0.5f, false);
+        playAudioScene("DEMO", 6, true);
+        playAudioScene("DEMO", 7, true);
+
+        OC_Generic.pointer_moveToObject(
+                robotController.robot,
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE, OC_Generic.Anchor.ANCHOR_RIGHT),
+                true,
+                this
+        );
+        playAudioScene("DEMO", 8, true);
+
+        robotController.animateFrontButtonColour(Color.RED, 0.2f);
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        dragOffset = null;
         setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
