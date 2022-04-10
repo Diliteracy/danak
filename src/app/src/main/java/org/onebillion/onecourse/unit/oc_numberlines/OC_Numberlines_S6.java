@@ -32,13 +32,17 @@ import java.util.List;
 
 public class OC_Numberlines_S6 extends OC_SectionController {
     OC_CountingRobot robotController;
+    OBControl robotButton;
     PointF robotOriginalPosition;
 
     OBGroup numberLine;
     OBPath baseLine;
 
-    private float limitLeft, limitRight, snapDist, touchLeft, touchRight;
+    private float limitLeft, limitRight;
     private PointF snapLoc;
+
+    List<Integer> targetNumbers = new ArrayList<>();
+    int currentNumber;
 
     @Override
     public void prepare() {
@@ -66,12 +70,21 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 0.5f,
                 objectDict.get("centrebox").getWorldFrame());
 
+        robotButton = robotController.robot.objectDict.get("buttoncolour");
+
         setSceneXX(currentEvent());
     }
 
     @Override
     public void setSceneXX(String scene) {
-
+        super.setSceneXX(scene);
+        targetNumbers.clear();
+        if (eventAttributes.get("num") != null) {
+            String[] nums = eventAttributes.get("num").split(",");
+            for (String target : nums) {
+                targetNumbers.add(Integer.valueOf(target));
+            }
+        }
     }
 
     @Override
@@ -81,7 +94,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
     @Override
     public void doMainXX() throws Exception {
-//        startScene();
+        startScene();
     }
 
     @Override
@@ -105,6 +118,35 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                     long time = setStatus(STATUS_DRAGGING);
                     numberLine.setProperty("time", time);
                 });
+            } else {
+                final OBControl control = finger(0,
+                        0,
+                        Collections.singletonList(robotButton),
+                        pt);
+                if (control != null && control.isEnabled()) {
+                    OBUtils.runOnOtherThread(() -> {
+                        robotButton.disable();
+                        setStatus(STATUS_CHECKING);
+                        if (targetNumbers.contains(currentNumber)) {
+                            robotController.setButtonColour(Color.GREEN);
+
+                            targetNumbers.remove((Integer) currentNumber);
+                            if (targetNumbers.size() > 0) {
+                                gotItRightBigTick(false);
+                            } else {
+                                gotItRightBigTick(true);
+                                robotButton.enable();
+                                nextScene();
+                            }
+                            robotController.animateFrontButtonColour(Color.RED, 0.2f);
+                        } else {
+                            gotItWrongWithSfx();
+                            robotButton.enable();
+                            setStatus(STATUS_WAITING_FOR_DRAG);
+                            playAudioQueuedScene("INCORRECT", 0.3f, false);
+                        }
+                    });
+                }
             }
         }
     }
@@ -115,6 +157,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
             float x = OB_Maths.AddPoints(pt, dragOffset).x;
             setNumberLinePosition(numberLine, x);
             ScrollingHelper.measureScrollSpeed(numberLine);
+            robotController.eyesTrackPoint(pt,false);
         }
     }
 
@@ -168,21 +211,21 @@ public class OC_Numberlines_S6 extends OC_SectionController {
     }
 
     private void snapClosest(long time, OBGroup line, boolean instant) throws Exception {
-        if (line.left() >= limitLeft - snapDist || line.right() < (limitRight + snapDist))
+        if (line.left() >= limitLeft || line.right() < limitRight)
             return;
 
-        OBControl icon = OBMisc.nearestControlToPoint(line.members,
+        OBControl unit = OBMisc.nearestControlToPoint(line.members,
                 convertPointToControl(snapLoc, line));
-        if (icon == null) {
+        if (unit == null) {
             return;
         }
-        float dist = OB_Maths.locationForRect(0.5f, 0.5f, icon.getWorldFrame()).x - snapLoc.x;
+        float dist = OB_Maths.locationForRect(0.5f, 0.5f, unit.getWorldFrame()).x - snapLoc.x;
         if (instant) {
             lockScreen();
             line.setPosition(line.position().x - dist, line.position().y);
             unlockScreen();
         } else {
-            float width = icon.width() * 0.5f;
+            float width = unit.width() * 0.5f;
             PointF startPos = OBMisc.copyPoint(line.position());
             float frac = 0;
             long starttime = System.currentTimeMillis();
@@ -201,6 +244,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 waitForSecs(0.005f);
             }
         }
+        currentNumber = (Integer) unit.propertyValue("number");
     }
 
     private void demo6() throws Exception {
@@ -315,7 +359,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         playAudioScene("DEMO", 5, true);
 
         OC_Generic.pointer_moveToObject(
-                robotController.robot.objectDict.get("buttoncolour"),
+                robotButton,
                 -16,
                 0.3f,
                 EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE),
@@ -342,6 +386,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         playAudioScene("DEMO", 8, true);
 
         robotController.animateFrontButtonColour(Color.RED, 0.2f);
+        robotButton.enable();
         movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
                 -16, 0.5f, true);
         thePointer.hide();
@@ -360,7 +405,6 @@ public class OC_Numberlines_S6 extends OC_SectionController {
             path.setLineWidth(applyGraphicScale(7));
             path.setStrokeColor(Color.MAGENTA);
             path.setZPosition(3);
-            path.setProperty("number", i);
             path.sizeToBoundingBoxIncludingStroke();
             path.setAnchorPoint(new PointF(0.5f, 1));
             path.setLeft(i * 120f + path.left());
@@ -373,12 +417,21 @@ public class OC_Numberlines_S6 extends OC_SectionController {
             label.setTop(label.top() + path.height() + 2f);
             label.setColour(Color.BLACK);
 
-            units.add(new OBGroup(Arrays.asList(path, label)));
+            OBGroup unit = new OBGroup(Arrays.asList(path, label));
+            unit.setProperty("number", i);
+            units.add(unit);
         }
 
         numberLine = new OBGroup(units);
         numberLine.setShouldTexturise(false);
         // numberline must have a background for better scrolling. color doesn't matter.
         numberLine.setBackgroundColor(Color.RED);
+    }
+
+    private void startScene() throws Exception {
+        OBMisc.doSceneAudio(4,
+                currentEvent(),
+                setStatus(STATUS_WAITING_FOR_DRAG),
+                this);
     }
 }
