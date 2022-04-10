@@ -150,6 +150,67 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         startScene();
     }
 
+    public void demo6l() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        playAudioScene("DEMO", 0, false);
+        movePointerToPoint(OB_Maths.locationForRect(0.20f, 0.56f, this.bounds()),
+                -16, 0.5f, true);
+        waitAudio();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.20f, 0.40f, this.bounds()),
+                -16, 0.5f, true);
+        playSfxAudio("drag", false);
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
+                OB_Maths.locationForRect(0.20f, 0.40f, this.bounds()));
+        OBAnim dragAnimation = new OBAnimBlock() {
+            @Override
+            public void runAnimBlock(float frac) {
+                robotController.eyesTrackPoint(thePointer.position(),false);
+                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
+                setNumberLinePosition(numberLine, x);
+                ScrollingHelper.measureScrollSpeed(numberLine);
+            }
+        };
+        movePointerToPoint(OB_Maths.locationForRect(0.85f, 0.40f, this.bounds()),
+                -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                -16, 0.5f, true);
+        playSfxAudio("drag", false);
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()));
+        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        highlightLabels(Collections.singletonList(20));
+        playAudioScene("DEMO", 1, true);
+        waitForSecs(0.3f);
+        lowlightLabels(Collections.singletonList(20));
+
+        dragOffset = null;
+        startScene();
+    }
+
     @Override
     public void touchDownAtPoint(final PointF pt, View v) {
         if (status() == STATUS_WAITING_FOR_DRAG) {
