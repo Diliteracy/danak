@@ -113,38 +113,21 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 -16, 0.5f, true);
         waitAudio();
 
-        movePointerToPoint(OB_Maths.locationForRect(0.58f, 0.40f, this.bounds()),
-                -16, 0.5f, true);
-        playSfxAudio("drag", false);
         robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
-        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
-                OB_Maths.locationForRect(0.58f, 0.40f, this.bounds()));
-        OBAnim dragAnimation = new OBAnimBlock() {
-            @Override
-            public void runAnimBlock(float frac) {
-                robotController.eyesTrackPoint(thePointer.position(),false);
-                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
-                setNumberLinePosition(numberLine, x);
-                ScrollingHelper.measureScrollSpeed(numberLine);
-            }
-        };
-        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
-        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
-                0.6f,
-                true,
-                OBAnim.ANIM_EASE_IN_EASE_OUT,
-                this);
-        snapClosest(System.nanoTime(), numberLine, true);
-        waitSFX();
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.58f, 0.40f, this.bounds()),
+                objectDict.get("centrebox").position()
+        );
 
         movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
                 -16, 0.5f, true);
         thePointer.hide();
 
-        highlightLabels(Collections.singletonList(7));
+        highlightLabels(7);
         playAudioScene("DEMO", 1, true);
         waitForSecs(0.3f);
-        lowlightLabels(Collections.singletonList(7));
+        lowlightLabels(7);
 
         dragOffset = null;
         startScene();
@@ -158,54 +141,98 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 -16, 0.5f, true);
         waitAudio();
 
-        movePointerToPoint(OB_Maths.locationForRect(0.20f, 0.40f, this.bounds()),
-                -16, 0.5f, true);
-        playSfxAudio("drag", false);
         robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
-        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
-                OB_Maths.locationForRect(0.20f, 0.40f, this.bounds()));
-        OBAnim dragAnimation = new OBAnimBlock() {
-            @Override
-            public void runAnimBlock(float frac) {
-                robotController.eyesTrackPoint(thePointer.position(),false);
-                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
-                setNumberLinePosition(numberLine, x);
-                ScrollingHelper.measureScrollSpeed(numberLine);
-            }
-        };
-        movePointerToPoint(OB_Maths.locationForRect(0.85f, 0.40f, this.bounds()),
-                -16, 0.6f, false);
-        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
-                0.6f,
-                true,
-                OBAnim.ANIM_EASE_IN_EASE_OUT,
-                this);
-        snapClosest(System.nanoTime(), numberLine, true);
-        waitSFX();
 
-        movePointerToPoint(OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
-                -16, 0.5f, true);
-        playSfxAudio("drag", false);
-        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
-        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
-                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()));
-        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
-        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
-                0.6f,
-                true,
-                OBAnim.ANIM_EASE_IN_EASE_OUT,
-                this);
-        snapClosest(System.nanoTime(), numberLine, true);
-        waitSFX();
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.20f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.85f, 0.40f, this.bounds())
+        );
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                objectDict.get("centrebox").position()
+        );
 
         movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
                 -16, 0.5f, true);
         thePointer.hide();
 
-        highlightLabels(Collections.singletonList(20));
+        highlightLabels(20);
         playAudioScene("DEMO", 1, true);
         waitForSecs(0.3f);
-        lowlightLabels(Collections.singletonList(20));
+        lowlightLabels(20);
+
+        dragOffset = null;
+        startScene();
+    }
+
+    public void demo6q() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.85f, 0.40f, this.bounds())
+        );
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.85f, 0.40f, this.bounds())
+        );
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.85f, 0.40f, this.bounds())
+        );
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.23f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.70f, 0.40f, this.bounds())
+        );
+
+        playAudioScene("DEMO", 0, false);
+        OC_Generic.pointer_moveToObject(
+                objectDict.get("centrebox"),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        highlightLabels(5);
+        waitAudio();
+
+        playAudioScene("DEMO", 1, false);
+        OC_Generic.pointer_moveToObject(
+                findNumberLineUnitLabel(5),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        highlightLabels(7);
+        waitAudio();
+
+        playAudioScene("DEMO", 2, false);
+        OC_Generic.pointer_moveToObject(
+                findNumberLineUnitLabel(7),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        waitAudio();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        playAudioScene("DEMO", 3, true);
+        waitForSecs(0.3f);
+        lowlightLabels(5, 7);
 
         dragOffset = null;
         startScene();
@@ -431,49 +458,23 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         playAudioScene("DEMO", 1, true);
         playAudioScene("DEMO", 2, true);
 
-        movePointerToPoint(OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()),
-                -16, 0.5f, true);
-        playSfxAudio("drag", false);
         robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
-        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
-                OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()));
-        OBAnim dragAnimation = new OBAnimBlock() {
-            @Override
-            public void runAnimBlock(float frac) {
-                robotController.eyesTrackPoint(thePointer.position(),false);
-                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
-                setNumberLinePosition(numberLine, x);
-                ScrollingHelper.measureScrollSpeed(numberLine);
-            }
-        };
-        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
-        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
-                0.6f,
-                true,
-                OBAnim.ANIM_EASE_IN_EASE_OUT,
-                this);
-        snapClosest(System.nanoTime(), numberLine, true);
-        waitSFX();
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()),
+                objectDict.get("centrebox").position()
+        );
+
         movePointerToPoint(OB_Maths.locationForRect(0.7f, 0.5f, this.bounds()),
                 -16, 0.5f, true);
         playAudioScene("DEMO", 3, true);
 
-        movePointerToPoint(OB_Maths.locationForRect(0.85f, 0.40f, this.bounds()),
-                -16, 0.5f, false);
         playAudioScene("DEMO", 4, true);
-        playSfxAudio("drag", false);
-        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
-        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
-                OB_Maths.locationForRect(0.87f, 0.40f, this.bounds()));
-        movePointerToPoint(OB_Maths.locationForRect(0.40f, 0.40f, this.bounds()),
-                -16, 0.6f, false);
-        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
-                0.6f,
-                true,
-                OBAnim.ANIM_EASE_IN_EASE_OUT,
-                this);
-        snapClosest(System.nanoTime(), numberLine, true);
-        waitSFX();
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.85f, 0.40f, this.bounds()),
+                OB_Maths.locationForRect(0.40f, 0.40f, this.bounds())
+        );
 
         movePointerToPoint(OB_Maths.locationForRect(0.60f, 0.84f, this.bounds()),
                 -16, 0.5f, false);
@@ -557,23 +558,62 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 this);
     }
 
+    private void highlightLabels(Integer... highlightNumbers) {
+        highlightLabels(Arrays.asList(highlightNumbers));
+    }
+
     private void highlightLabels(List<Integer> highlightNumbers) {
         for (int number : highlightNumbers) {
-            for (OBGroup unit : (List<OBGroup>) (Object) numberLine.members) {
-                if ((Integer) unit.propertyValue("number") == number) {
-                    ((OBLabel) unit.objectDict.get("label")).setColour(Color.RED);
-                }
+            OBLabel label = findNumberLineUnitLabel(number);
+            if (label != null) {
+                label.setColour(Color.RED);
             }
         }
     }
 
+    private void lowlightLabels(Integer... lowlightNumbers) {
+        lowlightLabels(Arrays.asList(lowlightNumbers));
+    }
+
     private void lowlightLabels(List<Integer> lowlightNumbers) {
         for (int number : lowlightNumbers) {
-            for (OBGroup unit : (List<OBGroup>) (Object) numberLine.members) {
-                if ((Integer) unit.propertyValue("number") == number) {
-                    ((OBLabel) unit.objectDict.get("label")).setColour(Color.BLACK);
-                }
+            OBLabel label = findNumberLineUnitLabel(number);
+            if (label != null) {
+                label.setColour(Color.BLACK);
             }
         }
+    }
+
+    private OBLabel findNumberLineUnitLabel(int number) {
+        for (OBGroup unit : (List<OBGroup>) (Object) numberLine.members) {
+            if ((Integer) unit.propertyValue("number") == number) {
+                return ((OBLabel) unit.objectDict.get("label"));
+            }
+        }
+        return null;
+    }
+
+    private void demoDragNumberLine(PointF from, PointF to) throws Exception {
+        OBAnim dragAnimation = new OBAnimBlock() {
+            @Override
+            public void runAnimBlock(float frac) {
+                robotController.eyesTrackPoint(thePointer.position(),false);
+                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
+                setNumberLinePosition(numberLine, x);
+                ScrollingHelper.measureScrollSpeed(numberLine);
+            }
+        };
+
+        movePointerToPoint(from, -16, 0.5f, true);
+        playSfxAudio("drag", false);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(), from);
+        movePointerToPoint(to, -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
     }
 }
