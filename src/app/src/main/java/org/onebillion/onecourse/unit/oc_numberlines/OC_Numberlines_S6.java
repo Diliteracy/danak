@@ -42,6 +42,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
     private PointF snapLoc;
 
     List<Integer> targetNumbers = new ArrayList<>();
+    List<Integer> highlightNumbers = new ArrayList<>();
     int currentNumber;
 
     @Override
@@ -85,6 +86,13 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 targetNumbers.add(Integer.valueOf(target));
             }
         }
+        highlightNumbers.clear();
+        if (eventAttributes.get("hilite") != null) {
+            String[] nums = eventAttributes.get("hilite").split(",");
+            for (String target : nums) {
+                highlightNumbers.add(Integer.valueOf(target));
+            }
+        }
     }
 
     @Override
@@ -94,6 +102,51 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
     @Override
     public void doMainXX() throws Exception {
+        startScene();
+    }
+
+    public void demo6g() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        playAudioScene("DEMO", 0, false);
+        movePointerToPoint(OB_Maths.locationForRect(0.68f, 0.56f, this.bounds()),
+                -16, 0.5f, true);
+        waitAudio();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.58f, 0.40f, this.bounds()),
+                -16, 0.5f, true);
+        playSfxAudio("drag", false);
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+        dragOffset = OB_Maths.DiffPoints(numberLine.position(),
+                OB_Maths.locationForRect(0.58f, 0.40f, this.bounds()));
+        OBAnim dragAnimation = new OBAnimBlock() {
+            @Override
+            public void runAnimBlock(float frac) {
+                robotController.eyesTrackPoint(thePointer.position(),false);
+                float x = OB_Maths.AddPoints(thePointer.position(), dragOffset).x;
+                setNumberLinePosition(numberLine, x);
+                ScrollingHelper.measureScrollSpeed(numberLine);
+            }
+        };
+        movePointerToPoint(objectDict.get("centrebox").position(), -16, 0.6f, false);
+        OBAnimationGroup.runAnims(Collections.singletonList(dragAnimation),
+                0.6f,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+        snapClosest(System.nanoTime(), numberLine, true);
+        waitSFX();
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        highlightLabels(Collections.singletonList(7));
+        playAudioScene("DEMO", 1, true);
+        waitForSecs(0.3f);
+        lowlightLabels(Collections.singletonList(7));
+
+        dragOffset = null;
         startScene();
     }
 
@@ -117,6 +170,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                     }
                     long time = setStatus(STATUS_DRAGGING);
                     numberLine.setProperty("time", time);
+                    robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
                 });
             } else {
                 final OBControl control = finger(0,
@@ -129,6 +183,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                         setStatus(STATUS_CHECKING);
                         if (targetNumbers.contains(currentNumber)) {
                             robotController.setButtonColour(Color.GREEN);
+                            robotController.setFaceExpression(OC_CountingRobot.ROBOT_HAPPY);
 
                             targetNumbers.remove((Integer) currentNumber);
                             if (targetNumbers.size() > 0) {
@@ -136,6 +191,11 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                             } else {
                                 gotItRightBigTick(true);
                                 robotButton.enable();
+                                if (!highlightNumbers.isEmpty()) {
+                                    highlightLabels(highlightNumbers);
+                                    playAudioQueuedScene("FINAL", true);
+                                    lowlightLabels(highlightNumbers);
+                                }
                                 nextScene();
                             }
                             robotController.animateFrontButtonColour(Color.RED, 0.2f);
@@ -419,6 +479,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
             OBGroup unit = new OBGroup(Arrays.asList(path, label));
             unit.setProperty("number", i);
+            unit.objectDict.put("label", label);
             units.add(unit);
         }
 
@@ -433,5 +494,25 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 currentEvent(),
                 setStatus(STATUS_WAITING_FOR_DRAG),
                 this);
+    }
+
+    private void highlightLabels(List<Integer> highlightNumbers) {
+        for (int number : highlightNumbers) {
+            for (OBGroup unit : (List<OBGroup>) (Object) numberLine.members) {
+                if ((Integer) unit.propertyValue("number") == number) {
+                    ((OBLabel) unit.objectDict.get("label")).setColour(Color.RED);
+                }
+            }
+        }
+    }
+
+    private void lowlightLabels(List<Integer> lowlightNumbers) {
+        for (int number : lowlightNumbers) {
+            for (OBGroup unit : (List<OBGroup>) (Object) numberLine.members) {
+                if ((Integer) unit.propertyValue("number") == number) {
+                    ((OBLabel) unit.objectDict.get("label")).setColour(Color.BLACK);
+                }
+            }
+        }
     }
 }
