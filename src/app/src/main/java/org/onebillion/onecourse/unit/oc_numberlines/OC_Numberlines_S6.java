@@ -2,6 +2,8 @@ package org.onebillion.onecourse.unit.oc_numberlines;
 
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.os.CountDownTimer;
+import android.os.Handler;
 import android.util.MutableBoolean;
 import android.view.View;
 
@@ -25,25 +27,29 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Created by Mohammad Hanifi
  */
 
 public class OC_Numberlines_S6 extends OC_SectionController {
-    OC_CountingRobot robotController;
-    OBControl robotButton;
-    PointF robotOriginalPosition;
+    private OC_CountingRobot robotController;
+    private OBControl robotButton;
+    private PointF robotOriginalPosition;
 
-    OBGroup numberLine;
-    OBPath baseLine;
+    private OBGroup numberLine;
+    private OBPath baseLine;
 
     private float limitLeft, limitRight;
     private PointF snapLoc;
 
-    List<Integer> targetNumbers = new ArrayList<>();
-    List<Integer> highlightNumbers = new ArrayList<>();
-    int currentNumber;
+    private List<Integer> targetNumbers = new ArrayList<>();
+    private List<Integer> highlightNumbers = new ArrayList<>();
+    private int currentNumber;
+
+    private boolean isInTimerMode;
+    private OBLabel correctAnswersCountTimerMode;
 
     @Override
     public void prepare() {
@@ -73,6 +79,17 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
         robotButton = robotController.robot.objectDict.get("buttoncolour");
 
+        correctAnswersCountTimerMode = new OBLabel(
+                "33",
+                OBUtils.standardTypeFace(),
+                applyGraphicScale(60));
+        correctAnswersCountTimerMode.setPosition(objectDict.get("score_circle").position());
+        correctAnswersCountTimerMode.setColour(Color.RED);
+        correctAnswersCountTimerMode.setZPosition(2f);
+        correctAnswersCountTimerMode.hide();
+        correctAnswersCountTimerMode.setString("0");
+        attachControl(correctAnswersCountTimerMode);
+
         setSceneXX(currentEvent());
     }
 
@@ -93,6 +110,9 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 highlightNumbers.add(Integer.valueOf(target));
             }
         }
+        if (eventAttributes.get("timemode") != null) {
+            isInTimerMode = Boolean.valueOf(eventAttributes.get("timemode"));
+        }
     }
 
     @Override
@@ -102,7 +122,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
     @Override
     public void doMainXX() throws Exception {
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6g() throws Exception {
@@ -130,7 +150,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         lowlightLabels(7);
 
         dragOffset = null;
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6l() throws Exception {
@@ -163,7 +183,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         lowlightLabels(20);
 
         dragOffset = null;
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6q() throws Exception {
@@ -235,7 +255,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         lowlightLabels(5, 7);
 
         dragOffset = null;
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6v() throws Exception {
@@ -268,7 +288,48 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         thePointer.hide();
 
         dragOffset = null;
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
+    }
+
+    public void demo6y() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        OBAnimationGroup.runAnims(
+                Collections.singletonList(OBAnim.propertyAnim("left",
+                        objectDict.get("centrebox").position().x - 20f,
+                        numberLine)),
+                0.3,
+                true,
+                OBAnim.ANIM_EASE_IN_EASE_OUT,
+                this);
+
+        playAudioScene("DEMO", 0, true);
+
+        playSfxAudio("pop", false);
+        lockScreen();
+        objectDict.get("score_circle").show();
+        objectDict.get("timer_bg").show();
+        objectDict.get("timer_fg").show();
+        correctAnswersCountTimerMode.show();
+        unlockScreen();
+        waitSFX();
+
+        OC_Generic.pointer_moveToObject(
+                objectDict.get("timer_fg"),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        playAudioScene("DEMO", 1, true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        dragOffset = null;
+        startScene(STATUS_AWAITING_CLICK);
     }
 
     @Override
@@ -312,14 +373,23 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                                 robotButton.enable();
                                 setStatus(STATUS_WAITING_FOR_DRAG);
                             } else {
-                                gotItRightBigTick(true);
-                                robotButton.enable();
-                                if (!highlightNumbers.isEmpty()) {
-                                    highlightLabels(highlightNumbers);
-                                    playAudioQueuedScene("FINAL", true);
-                                    lowlightLabels(highlightNumbers);
+                                if (isInTimerMode) {
+                                    correctAnswersCountTimerMode.setString(String.valueOf(
+                                            Integer.parseInt(
+                                                    correctAnswersCountTimerMode.text()) + 1));
+                                    gotItRightBigTick(false);
+                                    robotButton.enable();
+                                    demoTimerMode();
+                                } else {
+                                    gotItRightBigTick(true);
+                                    robotButton.enable();
+                                    if (!highlightNumbers.isEmpty()) {
+                                        highlightLabels(highlightNumbers);
+                                        playAudioQueuedScene("FINAL", true);
+                                        lowlightLabels(highlightNumbers);
+                                    }
+                                    nextScene();
                                 }
-                                nextScene();
                             }
                             robotController.animateFrontButtonColour(Color.RED, 0.2f);
                         } else {
@@ -330,6 +400,16 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                         }
                     });
                 }
+            }
+        } else if (status() == STATUS_AWAITING_CLICK) {
+            final OBControl control = finger(0,
+                    0,
+                    Collections.singletonList(objectDict.get("timer_bg")),
+                    pt);
+            if (control != null) {
+                OBUtils.runOnOtherThread(() -> playSfxAudio("timer", true));
+                startTimer();
+                OBUtils.runOnOtherThread(this::demoTimerMode);
             }
         }
     }
@@ -552,6 +632,16 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
+    private void demoTimerMode() {
+        Random rand = new Random();
+        int randomNumber = rand.nextInt(101);
+        targetNumbers.clear();
+        targetNumbers.add(randomNumber);
+        playAudio("n_" + randomNumber);
+        setReplayAudio(Collections.singletonList("n_" + randomNumber));
+        setStatus(STATUS_WAITING_FOR_DRAG);
+    }
+
     private void createNumberLine() {
         List<OBControl> units = new ArrayList<>();
 
@@ -586,10 +676,10 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         numberLine.setBackgroundColor(Color.RED);
     }
 
-    private void startScene() throws Exception {
+    private void startScene(int status) throws Exception {
         OBMisc.doSceneAudio(4,
                 currentEvent(),
-                setStatus(STATUS_WAITING_FOR_DRAG),
+                setStatus(status),
                 this);
     }
 
@@ -650,5 +740,72 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                 this);
         snapClosest(System.nanoTime(), numberLine, true);
         waitSFX();
+    }
+
+    private void startTimer() {
+        objectDict.get("timer_bar").setScaleX(0);
+        objectDict.get("timer_bar").setLeft(objectDict.get("timer_bg").left());
+        objectDict.get("timer_bar").show();
+
+        long totalTimeInMilli = 120000;
+        new CountDownTimer(totalTimeInMilli, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                float percentage = (totalTimeInMilli - millisUntilFinished) * 100f /
+                        totalTimeInMilli * 0.01f;
+                objectDict.get("timer_bar").setScaleX(percentage);
+                objectDict.get("timer_bar").setLeft(objectDict.get("timer_bg").left());
+            }
+
+            @Override
+            public void onFinish() {
+                    OBUtils.runOnOtherThread(() -> {
+                        playSfxAudio("alarm", false);
+                        long endTime = System.currentTimeMillis() + 1000;
+                        while (System.currentTimeMillis() < endTime) {
+                            OBAnimationGroup.runAnims(
+                                    Collections.singletonList(
+                                            OBAnim.opacityAnim(0f, objectDict.get("timer_bar"))),
+                                    0.2f,
+                                    true,
+                                    OBAnim.ANIM_EASE_IN_EASE_OUT,
+                                    OC_Numberlines_S6.this);
+                            OBAnimationGroup.runAnims(
+                                    Collections.singletonList(
+                                            OBAnim.opacityAnim(1f, objectDict.get("timer_bar"))),
+                                    0.1f,
+                                    true,
+                                    OBAnim.ANIM_EASE_IN_EASE_OUT,
+                                    OC_Numberlines_S6.this);
+                        }
+                        waitSFX();
+                        gotItRightBigTick(true);
+                        playAudioScene("FINAL", 0, true);
+                        loadPointer(POINTER_LEFT);
+                        OC_Generic.pointer_moveToObject(
+                                objectDict.get("score_circle"),
+                                -16,
+                                0.3f,
+                                EnumSet.of(OC_Generic.Anchor.ANCHOR_LEFT,
+                                        OC_Generic.Anchor.ANCHOR_MIDDLE),
+                                true,
+                                OC_Numberlines_S6.this
+                        );
+                        playAudioScene("FINAL", 1, true);
+                        movePointerToPoint(
+                                OB_Maths.locationForRect(0.5f, 1.1f,
+                                        OC_Numberlines_S6.this.bounds()),
+                                -16, 0.5f, true);
+                        thePointer.hide();
+
+                        robotController.setButtonColour(Color.GREEN);
+                        robotController.moveRobot(
+                                new PointF(OC_Numberlines_S6.this.bounds().width() + 100f,
+                                        robotController.robot.position().y), 1f);
+
+                        nextScene();
+                    });
+            }
+        }.start();
     }
 }
