@@ -238,6 +238,39 @@ public class OC_Numberlines_S6 extends OC_SectionController {
         startScene();
     }
 
+    public void demo6v() throws Exception {
+        loadPointer(POINTER_LEFT);
+
+        playAudioScene("DEMO", 0, false);
+        movePointerToPoint(OB_Maths.locationForRect(0.68f, 0.56f, this.bounds()),
+                -16, 0.5f, true);
+        waitAudio();
+
+        robotController.setFaceExpression(OC_CountingRobot.ROBOT_NEUTRAL);
+
+        demoDragNumberLine(
+                OB_Maths.locationForRect(0.68f, 0.40f, this.bounds()),
+                objectDict.get("centrebox").position()
+        );
+
+        OC_Generic.pointer_moveToObject(
+                objectDict.get("centrebox"),
+                -16,
+                0.3f,
+                EnumSet.of(OC_Generic.Anchor.ANCHOR_BOTTOM, OC_Generic.Anchor.ANCHOR_MIDDLE),
+                true,
+                this
+        );
+        playAudioScene("DEMO", 1, true);
+
+        movePointerToPoint(OB_Maths.locationForRect(0.5f, 1.1f, this.bounds()),
+                -16, 0.5f, true);
+        thePointer.hide();
+
+        dragOffset = null;
+        startScene();
+    }
+
     @Override
     public void touchDownAtPoint(final PointF pt, View v) {
         if (status() == STATUS_WAITING_FOR_DRAG) {
@@ -276,6 +309,8 @@ public class OC_Numberlines_S6 extends OC_SectionController {
                             targetNumbers.remove((Integer) currentNumber);
                             if (targetNumbers.size() > 0) {
                                 gotItRightBigTick(false);
+                                robotButton.enable();
+                                setStatus(STATUS_WAITING_FOR_DRAG);
                             } else {
                                 gotItRightBigTick(true);
                                 robotButton.enable();
