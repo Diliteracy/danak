@@ -21,10 +21,8 @@ import java.util.List;
  */
 public class OC_Where_S5n extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> startObjects = new ArrayList<>();
-    private List<OBControl> placeHolders = new ArrayList<>();
-    private OBControl destination;
-    private OBControl draggingObject;
+    private OBControl placeHolder, draggingObject;
+    private PointF initialPosition = new PointF();
 
     @Override
     public void prepare() {
@@ -33,7 +31,10 @@ public class OC_Where_S5n extends OC_SectionController {
         loadFingers();
         loadEvent("masterb");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-
+        initialPosition = OB_Maths.locationForRect(
+                0.90f,
+                0.58f,
+                this.bounds());
         setSceneXX(currentEvent());
     }
 
@@ -48,23 +49,12 @@ public class OC_Where_S5n extends OC_SectionController {
 
         objects.addAll(sortedFilteredControls("obj_.*"));
         objects.addAll(sortedFilteredControls("kid_.*"));
-        for (OBControl obj : objects) {
-            startObjects.add(obj.copy());
-        }
-        placeHolders.addAll(sortedFilteredControls("placeholder_.*"));
-        for (OBControl con : placeHolders) {
-            con.hide();
-            detachControl(con);
-        }
 
-        destination = objectDict.get("dest");
+        placeHolder = objectDict.get("dest");
 
         if (eventAttributes.get("target") != null) {
             target = objectDict.get(eventAttributes.get("target"));
-            target.setPosition(OB_Maths.locationForRect(
-                    0.90f,
-                    0.58f,
-                    this.bounds()));
+            target.setPosition(initialPosition);
 
         }
     }
@@ -112,10 +102,10 @@ public class OC_Where_S5n extends OC_SectionController {
             setStatus(STATUS_CHECKING);
 
             if (draggingObject == target) {
-                if (RectF.intersects(destination.frame(), draggingObject.frame())) {
-                        correctAnswer();
-                        draggingObject = null;
-                        return;
+                if (RectF.intersects(placeHolder.frame(), draggingObject.frame())) {
+                    correctAnswer();
+                    draggingObject = null;
+                    return;
                 }
             }
 
@@ -133,19 +123,8 @@ public class OC_Where_S5n extends OC_SectionController {
                 this);
     }
 
-    private PointF getStartingObjectPosition() {
-        for (OBControl obj : startObjects) {
-            if (obj.attributes().get("id").equals(draggingObject.attributes().get("id"))) {
-                return obj.position();
-            }
-        }
-        return null;
-    }
 
     private void correctAnswer() throws Exception {
-        OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
-                draggingObject.position());
-        placeHolders.remove(placeHolder);
         PointF destination = placeHolder.position();
         moveObjects(
                 Collections.singletonList(draggingObject),
@@ -162,7 +141,7 @@ public class OC_Where_S5n extends OC_SectionController {
     private void wrongAnswer() throws Exception {
         moveObjects(
                 Collections.singletonList(draggingObject),
-                getStartingObjectPosition(),
+                initialPosition,
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
