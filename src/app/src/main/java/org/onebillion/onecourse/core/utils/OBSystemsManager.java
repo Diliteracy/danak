@@ -226,18 +226,15 @@ public class OBSystemsManager {
 
     public void setCurrentList(String listName) {
         this.currentList = listName;
-        refreshStatus();
     }
 
     public void setCurrentListProgress(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgress = String.format("%s از %s", completedUnitsCount, totalUnitsCount);
-        refreshStatus();
     }
 
     @SuppressLint("DefaultLocale")
     public void setCurrentListProgressPercentage(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgressPercentage = String.format("%%%.2f", completedUnitsCount * 100f / totalUnitsCount);
-        refreshStatus();
     }
 
     public void setStatusLabel(OBLabel label) {
