@@ -298,6 +298,9 @@
 		<phrasegroup id="tap">
 			<phrase>click_snap_1</phrase>
 		</phrasegroup>
+		<phrasegroup id="tap_2">
+			<phrase>click_pop_1</phrase>
+		</phrasegroup>
 	</event>
 
 	<!--    sam    -->
@@ -393,11 +396,11 @@
 		</phrasegroup>
 		<phrasegroup id="PROMPTD">
 			<phrase>sam_1_whichoneislikeaball</phrase>
-			<phrase>sam_1_chooseit_1h</phrase>
+			<phrase>sam_1_chooseit</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPTD.REPEAT">
 			<phrase>sam_1_whichoneislikeaball</phrase>
-			<phrase>sam_1_chooseit_1h</phrase>
+			<phrase>sam_1_chooseit</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
 			<phrase>sam_1_lookagain</phrase>
@@ -466,7 +469,7 @@
 			<phrase>sam_1_touchthebricktodrawit</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPTCOLOUR">
-			<phrase>sam_1_colourinyourdrawing_1q</phrase>
+			<phrase>sam_1_colourinyourdrawing</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPTCOLOUR.REPEAT">
 			<phrase>sam_1_rubyourfingeralloveryourdrawing</phrase>
@@ -596,6 +599,9 @@
 		</phrasegroup>
 		<phrasegroup id="tap">
 			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="tap_2">
+			<phrase>click_pop_1</phrase>
 		</phrasegroup>
 	</event>
 </audio>

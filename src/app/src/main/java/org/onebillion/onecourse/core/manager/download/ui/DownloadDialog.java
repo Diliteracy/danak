@@ -22,6 +22,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import org.apache.commons.io.FilenameUtils;
 import org.onebillion.onecourse.R;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -218,11 +219,11 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
 
         try {
             TypedValue value = new TypedValue();
-            getResources().getValue(nextMedia, value, true);
+            MainActivity.mainActivity.getResources().getValue(nextMedia, value, true);
             if (FilenameUtils.getExtension(value.string.toString()).equals("gif"))
                 gifView.setImageDrawable(new GifDrawable(getResources(), nextMedia));
             else
-                gifView.setImageDrawable(getActivity().getDrawable(nextMedia));
+                gifView.setImageDrawable(MainActivity.mainActivity.getDrawable(nextMedia));
         } catch (IOException e) {
             e.printStackTrace();
         }

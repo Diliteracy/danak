@@ -3,11 +3,12 @@ package org.onebillion.onecourse.core.database.entity;
 import java.util.List;
 
 public class JsonListEntity {
-    String name;
-    String presenterName;
-    int token;
-    int order;
-    List<List<String>> units;
+    private String name;
+    private String presenterName;
+    private int token;
+    private int order;
+    private List<List<String>> units;
+    private int sessionUnitCount;
 
     public String getName() {
         return name;
@@ -47,5 +48,13 @@ public class JsonListEntity {
 
     public void setUnits(List<List<String>> units) {
         this.units = units;
+    }
+
+    public int getSessionUnitCount() {
+        return sessionUnitCount;
+    }
+
+    public void setSessionUnitCount(int sessionUnitCount) {
+        this.sessionUnitCount = sessionUnitCount;
     }
 }

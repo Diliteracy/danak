@@ -12,14 +12,6 @@
 			<phrase>1_nowtouchthecupboarddoor</phrase>
 		</phrasegroup>
 	</event>
-	<event id="1b2">
-		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>1_nowtouchthecupboarddoor</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT.REMINDER">
-			<phrase>1_nowtouchthecupboarddoor</phrase>
-		</phrasegroup>
-	</event>
 	<event id="1b3">
 		<phrasegroup id="DEMO">
 			<phrase>1_itopens</phrase>

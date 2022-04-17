@@ -46,7 +46,8 @@ class ConvertXmlListToJsonList : Executable {
         val token = Scanner(System.`in`).nextInt()
         colorPrint("Enter list order: ", ConsoleColors.BLUE_BOLD)
         val order = Scanner(System.`in`).nextInt()
-
+        colorPrint("Enter list's session unit count: ", ConsoleColors.BLUE_BOLD)
+        val sessionUnitCount = Scanner(System.`in`).nextInt()
 
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val document = documentBuilder.parse(File(xmlFile))
@@ -75,7 +76,7 @@ class ConvertXmlListToJsonList : Executable {
             units = mutableListOf()
         }
 
-        val list = ListModel(listName, presenterName, token, order, level)
+        val list = ListModel(listName, presenterName, token, order, sessionUnitCount, level)
 
         val json = Json {
             prettyPrint = true

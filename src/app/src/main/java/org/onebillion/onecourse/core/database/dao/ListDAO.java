@@ -45,4 +45,7 @@ interface ListDAO {
 
     @Query("SELECT presenterName FROM ListEntity WHERE id = :id")
     String getListPresenterNameById(long id);
+
+    @Query("SELECT sessionUnitCount FROM ListEntity WHERE id = :id")
+    int getListSessionUnitCountById(long id);
 }

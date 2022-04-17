@@ -2,6 +2,8 @@ package org.onebillion.onecourse.core.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -224,18 +226,15 @@ public class OBSystemsManager {
 
     public void setCurrentList(String listName) {
         this.currentList = listName;
-        refreshStatus();
     }
 
     public void setCurrentListProgress(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgress = String.format("%s از %s", completedUnitsCount, totalUnitsCount);
-        refreshStatus();
     }
 
     @SuppressLint("DefaultLocale")
     public void setCurrentListProgressPercentage(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgressPercentage = String.format("%%%.2f", completedUnitsCount * 100f / totalUnitsCount);
-        refreshStatus();
     }
 
     public void setStatusLabel(OBLabel label) {
@@ -482,5 +481,11 @@ public class OBSystemsManager {
         }
     }
 
+    public void restartApp() {
+        Intent intent = new Intent(MainActivity.mainActivity, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        MainActivity.mainActivity.startActivity(intent);
+        System.exit(0);
+    }
 
 }

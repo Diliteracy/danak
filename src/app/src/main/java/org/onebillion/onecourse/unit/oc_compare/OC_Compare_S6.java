@@ -120,7 +120,6 @@ public class OC_Compare_S6 extends OC_SectionController {
     }
 
     private void demo6a() throws Exception {
-
         for (OBControl con : objects) {
             con.show();
             attachControl(con);
@@ -135,7 +134,6 @@ public class OC_Compare_S6 extends OC_SectionController {
                 this.bounds()), -10, 0.5f, true);
         waitAudio();
         waitForSecs(0.3f);
-
 
         playAudioScene("DEMO", 1, true);
 
@@ -173,9 +171,7 @@ public class OC_Compare_S6 extends OC_SectionController {
     }
 
     public void demo6b() throws Exception {
-
         playAudioScene("INTRO", 0, true);
-
         startTwoOptionEvent();
     }
 
@@ -228,9 +224,7 @@ public class OC_Compare_S6 extends OC_SectionController {
         startThreeOptionEvent();
     }
 
-
     private void startTwoOptionEvent() throws Exception {
-
         playAudioScene("OPTION1", 0, false);
         attachControl(objects.get(1));
         objects.get(1).show();
@@ -243,14 +237,10 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("PROMPT", 0, true);
-        waitAudio();
-        waitForSecs(2f);
         startScene();
     }
 
     private void startThreeOptionEvent() throws Exception {
-
         playAudioScene("OPTION1", 0, false);
         attachControl(objects.get(2));
         objects.get(2).show();
@@ -269,9 +259,6 @@ public class OC_Compare_S6 extends OC_SectionController {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("PROMPT", 0, true);
-        waitAudio();
-        waitForSecs(2f);
         startScene();
     }
 

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
 	<event id="mastera" scenes="3a,3b,3c,3d,3e,3f,3g,3h,3i,3j,3k,3l,3m,3n,3o" gradienttop="64,209,251" gradientbottom="233,250,252" >
-		<image id="Event3a" pos="0.5,0.5" src="Event3a" scalex="1.066" scaley="1.066" zpos="0" />
 		<vector id="cloud" pos="0.473543,0.19019" src="3_cloud" scalex="0.478869" scaley="0.478869" zpos="1.001" opacity="0.3" />
 		<vector id="cloudbig" pos="0.758906,0.0191498" src="3_cloud" scalex="1.05188" scaley="0.982237" zpos="1.002" opacity="0.3" />
 		<rectangle id="grass" pos="0.5,0.907852" src="grass" fill="155,225,162" zpos="1" x="0" y="0.815704" width="1" height="0.184296" />

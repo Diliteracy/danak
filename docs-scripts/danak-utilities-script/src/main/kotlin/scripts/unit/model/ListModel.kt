@@ -8,5 +8,6 @@ data class ListModel(
     val presenterName: String,
     val token: Int,
     val order: Int,
+    val sessionUnitCount: Int,
     val units: List<List<String>>
 )

@@ -4,6 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 
+import com.yandex.metrica.YandexMetrica;
+
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -55,6 +58,7 @@ public class OBImageManager
                     return fullPath;
             }
         }
+        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, imageName);
         return "placeholders/placeholder_png_jpg.png";
     }
 
