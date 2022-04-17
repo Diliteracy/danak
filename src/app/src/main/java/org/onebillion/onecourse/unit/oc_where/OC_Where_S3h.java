@@ -18,11 +18,10 @@ import java.util.Map;
  * Created by zahra hosseini
  */
 public class OC_Where_S3h extends OC_SectionController {
-    private OBGroup object;
+    private final List<OBControl> objects = new ArrayList<>();
+    private final List<OBControl> options = new ArrayList<>();
+    private OBGroup main;
     private OBGroup other;
-    private List<OBControl> objects = new ArrayList<>();
-    private OBGroup obGroup;
-    List<OBControl> options = new ArrayList<>();
 
     private String target;
 
@@ -44,30 +43,18 @@ public class OC_Where_S3h extends OC_SectionController {
             detachControl(con);
         }
 
-        if (object != null) {
-            for (OBControl obControl : object.members) {
-                obControl.hide();
-                detachControl(obControl);
-            }
-        }
+        detachControl(main);
+        detachControl(other);
 
-        if (other != null) {
-            for (OBControl obControl : other.members) {
-                obControl.hide();
-                detachControl(obControl);
-            }
-        }
         super.setSceneXX(scene);
-
-        obGroup = (OBGroup) objectDict.get("main");
 
         objects.clear();
         options.clear();
 
-        object = (OBGroup) objectDict.get("main");
+        main = (OBGroup) objectDict.get("main");
         other = (OBGroup) objectDict.get("other");
 
-        objects.addAll(object.filterMembers("obj_.*"));
+        objects.addAll(main.filterMembers("obj_.*"));
 
         if (eventAttributes.get("target") != null) {
             target = eventAttributes.get("target");
@@ -88,7 +75,7 @@ public class OC_Where_S3h extends OC_SectionController {
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
 
-            for (Map.Entry<String, OBControl> o : obGroup.objectDict.entrySet()) {
+            for (Map.Entry<String, OBControl> o : main.objectDict.entrySet()) {
                 if (o.getKey().contains("obj_"))
                     options.add(o.getValue());
             }
