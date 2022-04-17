@@ -857,7 +857,7 @@ public class SessionController {
 
         int completedUnitsCount =
                 doOnIoThread(() -> database.userActivityDAO()
-                        .getUserCompletedUnitsCountInList(currentUserId, listId)).intValue();
+                        .getLastUserActivityStepInList(currentUserId, listId)).intValue();
         int totalUnitsCount =
                 doOnIoThread(() -> database.unitListDAO()
                         .getUnitDistinctCountByListId(listId)).intValue();
@@ -867,6 +867,7 @@ public class SessionController {
                 .setCurrentListProgress(completedUnitsCount, totalUnitsCount);
         OBSystemsManager.sharedManager
                 .setCurrentListProgressPercentage(completedUnitsCount, totalUnitsCount);
+        OBSystemsManager.sharedManager.refreshStatus();
     }
 
     ////////////////////// About Us ////////////////////////////
@@ -1009,6 +1010,39 @@ public class SessionController {
             isInExplorerMode = true;
             new GridMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
+        if (password.startsWith("progress")) {
+            long currentUserId = preferencesManager.getUnitExtraDataManager()
+                    .getCurrentUser();
+            long listId = preferencesManager.getUnitExtraDataManager()
+                    .getActiveStudyList(currentUserId);
+
+            int totalUnitsCount =
+                    doOnIoThread(() -> database.unitListDAO()
+                            .getUnitDistinctCountByListId(listId)).intValue();
+
+            if (!password.substring(8).isEmpty()
+                    && StringUtils.isNumeric(password.substring(8))
+                    && Integer.parseInt(password.substring(8)) >= 0
+                    && Integer.parseInt(password.substring(8)) <= totalUnitsCount) {
+                doOnIoThread(() -> database.userActivityDAO()
+                        .clearUserActivity(currentUserId, listId));
+
+                if (Integer.parseInt(password.substring(8)) != 0) {
+                    long unitListId = doOnIoThread(() -> database.unitListDAO()
+                            .getUnitList(listId, Integer.parseInt(password.substring(8))).getId());
+                    doOnIoThread(() -> database.userActivityDAO()
+                            .setUserActivity(new UserActivityEntity(currentUserId, unitListId,
+                                    System.currentTimeMillis(), true)));
+                }
+
+                updateListStatusLabel();
+                chooseUnits();
+            } else {
+                Toast.makeText(MainActivity.mainActivity, "مقدار صحیح وارد کنید.",
+                        Toast.LENGTH_LONG).show();
+            }
             return;
         }
         if (ConfigManager.getInstance().getOverviewPassword().equals(password)) {
