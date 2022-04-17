@@ -62,6 +62,7 @@ public class OC_CountingTo3_S4f extends OC_Generic_DragObjectsToCorrectPlace
         action_playNextDemoSentence(false); // Now Look
         OC_Generic.pointer_moveToObjectByName("object_1", -15, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         waitForSecs(0.3);
+        waitAudio();
         //
         action_playNextDemoSentence(false); // One thing for the one box
         OBControl object = objectDict.get("object_1");

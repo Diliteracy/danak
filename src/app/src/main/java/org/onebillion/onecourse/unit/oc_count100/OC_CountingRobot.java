@@ -63,6 +63,24 @@ public class OC_CountingRobot
 
     }
 
+    public OC_CountingRobot(OBGroup group, OC_SectionController cont, PointF anchorPoint) {
+        controller = cont;
+        robot = group;
+        setArmAnchor("rightarm");
+        setArmAnchor("rightarm2");
+        setArmAnchor("leftarm");
+        setArmAnchor("leftarm2");
+        setArmAnchor("sidearm");
+        setArmAnchor("sidearm2");
+        robot.objectDict.get("righteyeball").masksToBounds();
+        robot.objectDict.get("lefteyeball").masksToBounds();
+        robot.objectDict.get("righteyeball").setProperty("originposition",OC_Generic.copyPoint(robot.objectDict.get("righteyeball").position()));
+        robot.objectDict.get("lefteyeball").setProperty("originposition",OC_Generic.copyPoint(robot.objectDict.get("lefteyeball").position()));
+        RectF bounds = robot.bounds();
+        robot.setBounds(bounds.left - robot.width(), bounds.top-0.5f*robot.height(), bounds.right + robot.width(), bounds.bottom+0.5f*robot.height());
+        robot.setAnchorPoint(anchorPoint);
+    }
+
     public void setArmAnchor(String groupName)
     {
         OBGroup group = (OBGroup)robot.objectDict.get(groupName);
@@ -224,6 +242,23 @@ public class OC_CountingRobot
         showSide();
         OBAnimationGroup.runAnims(Arrays.asList(robotShakeAnim(), OBAnim.moveAnim(position,robot)),duration,true,OBAnim.ANIM_EASE_IN_EASE_OUT,controller);
         showFront();
+    }
+
+    public void moveRobotWithObjectsHorizontally(
+            List<OBControl> objects,
+            float positionX,
+            float duration,
+            List<OBAnim> additionalAnimations
+    ) {
+        showSide();
+        List<OBAnim> anims = new ArrayList<>();
+        anims.add(robotShakeAnim());
+        anims.add(OBAnim.moveAnim(new PointF(robot.position().x + positionX, robot.position().y), robot));
+        for (OBControl obj : objects) {
+            anims.add(OBAnim.moveAnim(new PointF(obj.position().x + positionX, obj.position().y), obj));
+        }
+        anims.addAll(additionalAnimations);
+        OBAnimationGroup.runAnims(anims, duration,true, OBAnim.ANIM_LINEAR, controller);
     }
 
     public OBAnim robotShakeAnim()

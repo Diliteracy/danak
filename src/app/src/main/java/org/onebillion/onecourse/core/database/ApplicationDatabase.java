@@ -9,6 +9,7 @@ import androidx.room.TypeConverters;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import org.onebillion.onecourse.core.database.backup.BackupDAO;
 import org.onebillion.onecourse.core.database.dao.*;
 import org.onebillion.onecourse.core.database.entity.*;
 import org.onebillion.onecourse.core.database.converter.EnumConverter;
@@ -22,7 +23,7 @@ import org.onebillion.onecourse.core.database.converter.EnumConverter;
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 4)
+        version = 5)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     private static final String DB_NAME = "danak_db";
@@ -40,10 +41,12 @@ public abstract class ApplicationDatabase extends RoomDatabase {
 
     public abstract UserPenaltyDAO userPenaltyDAO();
 
+    public abstract BackupDAO backupDAO();
+
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build();
         return instance;
     }
@@ -89,4 +92,13 @@ public abstract class ApplicationDatabase extends RoomDatabase {
             database.execSQL("ALTER TABLE useractivity_temp RENAME TO UserActivityEntity");
         }
     };
+
+    static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE ListEntity "
+                    + " ADD COLUMN sessionUnitCount INTEGER NOT NULL DEFAULT 15");
+        }
+    };
+
 }

@@ -11,6 +11,9 @@ import java.util.Set;
 
 import android.content.res.AssetFileDescriptor;
 
+import com.yandex.metrica.YandexMetrica;
+
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
 import org.onebillion.onecourse.core.xml.OBXMLNode;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
@@ -140,6 +143,7 @@ public class OBAudioManager
                 }
             }
         }
+        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
         return "placeholders/placeholder_ogg.ogg";
     }
 
@@ -163,6 +167,7 @@ public class OBAudioManager
             }
             if (fd == null)
             {
+                YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
                 fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
             }
         }

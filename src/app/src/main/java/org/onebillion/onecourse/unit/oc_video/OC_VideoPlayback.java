@@ -9,6 +9,7 @@ import android.media.MediaPlayer;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBImage;
@@ -37,6 +38,8 @@ import java.util.Map;
 import java.util.Scanner;
 
 import static org.onebillion.onecourse.core.animation.OBAnim.ANIM_EASE_IN_EASE_OUT;
+
+import com.yandex.metrica.YandexMetrica;
 
 /**
  * Created by pedroloureiro on 07/02/2017.
@@ -745,6 +748,7 @@ public class OC_VideoPlayback extends OC_SectionController
         // mohammad: use placeholder if movie not found.
         AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(movieName);
         if (fd == null) {
+            YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, movieName);
             fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
         }
         videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()
