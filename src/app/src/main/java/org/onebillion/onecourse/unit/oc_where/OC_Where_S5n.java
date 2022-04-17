@@ -21,6 +21,7 @@ import java.util.List;
  */
 public class OC_Where_S5n extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
+    private List<OBControl> startObjects = new ArrayList<>();
     private OBControl placeHolder, draggingObject;
     private PointF initialPosition = new PointF();
 
@@ -51,6 +52,11 @@ public class OC_Where_S5n extends OC_SectionController {
         objects.addAll(sortedFilteredControls("kid_.*"));
 
         placeHolder = objectDict.get("dest");
+
+        startObjects.clear();
+        for (OBControl obj : objects) {
+            startObjects.add(obj.copy());
+        }
 
         if (eventAttributes.get("target") != null) {
             target = objectDict.get(eventAttributes.get("target"));
@@ -123,7 +129,6 @@ public class OC_Where_S5n extends OC_SectionController {
                 this);
     }
 
-
     private void correctAnswer() throws Exception {
         PointF destination = placeHolder.position();
         moveObjects(
@@ -141,7 +146,7 @@ public class OC_Where_S5n extends OC_SectionController {
     private void wrongAnswer() throws Exception {
         moveObjects(
                 Collections.singletonList(draggingObject),
-                initialPosition,
+                getStartingObjectPosition(),
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
@@ -150,5 +155,17 @@ public class OC_Where_S5n extends OC_SectionController {
         waitSFX();
         setStatus(STATUS_WAITING_FOR_DRAG);
         playAudioQueuedScene("INCORRECT", 0.3f, false);
+    }
+
+    private PointF getStartingObjectPosition() {
+        PointF p = new PointF();
+        for (OBControl obj : startObjects) {
+            if (obj.attributes().get("id") == draggingObject.attributes().get("id")) {
+                if (draggingObject == target)
+                    p = initialPosition;
+                else p = obj.position();
+            }
+        }
+        return p;
     }
 }
