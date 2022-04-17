@@ -44,7 +44,7 @@ public class UnitManager {
         this.database = database;
     }
 
-    public void updateListsAndUnits() {
+    public void updateListsAndUnits() throws IOException {
         loadUnits();
         updateLists();
     }
@@ -67,32 +67,24 @@ public class UnitManager {
         return result;
     }
 
-    private void loadUnits() {
-        try {
-            File unitsDirectory = new File(masterList, UNITS_PREFIX);
-            Collection<File> allFiles = FileUtils
-                    .listFiles(unitsDirectory, new String[]{"json"}, true);
-            Gson gson = new Gson();
-            for (File jsonFile : allFiles) {
-                String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
-                Type type = new TypeToken<List<UnitEntity>>() {
-                }.getType();
-                List<UnitEntity> units = gson.fromJson(json, type);
-                doOnIoThread(() -> database.unitDAO().insertUnits(units));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    private void loadUnits() throws IOException {
+        File unitsDirectory = new File(masterList, UNITS_PREFIX);
+        Collection<File> allFiles = FileUtils
+                .listFiles(unitsDirectory, new String[]{"json"}, true);
+        Gson gson = new Gson();
+        for (File jsonFile : allFiles) {
+            String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
+            Type type = new TypeToken<List<UnitEntity>>() {
+            }.getType();
+            List<UnitEntity> units = gson.fromJson(json, type);
+            doOnIoThread(() -> database.unitDAO().insertUnits(units));
         }
     }
 
-    private void updateLists() {
-        try {
-            updateListsInDirectory(STUDY_PREFIX, ListTypeEntity.STUDY);
-            updateListsInDirectory(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
-            updateListsInDirectory(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void updateLists() throws IOException {
+        updateListsInDirectory(STUDY_PREFIX, ListTypeEntity.STUDY);
+        updateListsInDirectory(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
+        updateListsInDirectory(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
     }
 
     private void updateListsInDirectory(String folderPrefix, ListTypeEntity type) throws IOException {
