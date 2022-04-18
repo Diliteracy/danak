@@ -21,12 +21,11 @@ import java.util.List;
  */
 public class OC_Where_S3 extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> startObjects = new ArrayList<>();
     private List<OBControl> placeHolders = new ArrayList<>();
     private OBControl draggingObject;
-    private OBControl shelf1;
-    private OBControl shelf2;
-    private OBControl shelf3;
+    private OBControl shelf1, shelf2, shelf3;
+    private PointF initialPosition = new PointF();
+
 
     @Override
     public void prepare() {
@@ -37,11 +36,7 @@ public class OC_Where_S3 extends OC_SectionController {
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
 
         objects.addAll(filterControls("obj_.*"));
-        for (OBControl obj : objects) {
-            startObjects.add(obj.copy());
-            detachControl(obj);
-            obj.hide();
-        }
+
         placeHolders.addAll(filterControls("placeholder_.*"));
         for (OBControl con : placeHolders) {
             con.hide();
@@ -52,6 +47,8 @@ public class OC_Where_S3 extends OC_SectionController {
         shelf2 = objectDict.get("shelf2");
         shelf3 = objectDict.get("shelf3");
 
+        initialPosition = OB_Maths.locationForRect(0.85f, 0.70f, this.bounds());
+
         setSceneXX(currentEvent());
     }
 
@@ -59,10 +56,11 @@ public class OC_Where_S3 extends OC_SectionController {
     public void setSceneXX(String scene) {
         super.setSceneXX(scene);
 
+
         if (eventAttributes.get("target") != null) {
             target = objectDict.get(eventAttributes.get("target"));
             attachControl(target);
-            target.setPosition(OB_Maths.locationForRect(0.85f, 0.70f, this.bounds()));
+            target.setPosition(initialPosition);
             target.show();
         }
     }
@@ -110,21 +108,21 @@ public class OC_Where_S3 extends OC_SectionController {
             setStatus(STATUS_CHECKING);
 
             if (draggingObject == target) {
-                if (target.textureKey.contains("oranges") || target.textureKey.contains("flowers")) {
+                if (draggingObject.attributes().get("dest").equals("top")) {
                     if (RectF.intersects(shelf1.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
                         return;
 
                     }
-                } else if (target.textureKey.contains("picture") || target.textureKey.contains("book")) {
+                } else if (draggingObject.attributes().get("dest").equals("middle")) {
                     if (RectF.intersects(shelf2.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
                         return;
 
                     }
-                } else if (target.textureKey.contains("car") || target.textureKey.contains("crayons")) {
+                } else if (draggingObject.attributes().get("dest").equals("bottom")) {
                     if (RectF.intersects(shelf3.frame(), draggingObject.frame())) {
                         correctAnswer();
                         draggingObject = null;
@@ -183,18 +181,6 @@ public class OC_Where_S3 extends OC_SectionController {
 
         nextScene();
     }
-
-
-
-    private PointF getStartingObjectPosition() {
-        for (OBControl obj : startObjects) {
-            if (obj.attributes().get("id").equals(draggingObject.attributes().get("id"))) {
-                return obj.position();
-            }
-        }
-        return null;
-    }
-
     private void correctAnswer() throws Exception {
         OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
                 draggingObject.position());
@@ -215,7 +201,7 @@ public class OC_Where_S3 extends OC_SectionController {
     private void wrongAnswer() throws Exception {
         moveObjects(
                 Collections.singletonList(draggingObject),
-                getStartingObjectPosition(),
+                initialPosition,
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
