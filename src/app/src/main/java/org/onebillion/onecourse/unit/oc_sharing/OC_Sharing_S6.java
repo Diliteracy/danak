@@ -12,9 +12,11 @@ import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created by zahra hosseini
@@ -23,9 +25,11 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     private List<OBControl> objects = new ArrayList<>();
     HashMap<String, List> containers;
-
     int maxFoods;
     int maxCapacity;
+    int currentLeftNumber = 0, currentMiddleNumber = 0, currentRightNumber = 0;
+    public List<String> numbers;
+    private boolean actionFinished = false;
 
     public void setSceneXX(String scene) {
         for (OBControl obj : objects) {
@@ -36,13 +40,26 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         objects.clear();
         objects.addAll(filterControls("object_.*"));
+
+    }
+
+    public void doMainXX() throws Exception {
+        setStatus(STATUS_DRAGGING);
     }
 
     public void demo6a() throws Exception {
         setStatus(STATUS_BUSY);
         loadPointer(POINTER_LEFT);
 
-        playAudioScene("DEMO", 0, true);
+        //first point
+        movePointerToPoint(OB_Maths.locationForRect(
+                0.63f,
+                0.57f,
+                this.bounds()), -55, 0.5f, true);
+        waitAudio();
+        waitForSecs(0.3f);
+
+        playAudioScene("DEMO", 0, true); //lookthreeveryhungrydragons
         waitAudio();
         waitForSecs(0.3f);
 
@@ -54,10 +71,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO", 1, true);
+        playAudioScene("DEMO", 1, true); //thisredbuttonbringsfood
         waitAudio();
         waitForSecs(0.3f);
-
 
         //point to the score
         movePointerToPoint(OB_Maths.locationForRect(
@@ -67,7 +83,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO", 2, true);
+        playAudioScene("DEMO", 2, true); //yougetascoreforsharingthefoodfairly
         waitAudio();
         waitForSecs(0.3f);
 
@@ -79,7 +95,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
-        playAudioScene("DEMO", 3, true);
+        playAudioScene("DEMO", 3, true); //touchtheredbuttontostart
         waitAudio();
         waitForSecs(0.3f);
 
@@ -93,7 +109,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         loadPointer(POINTER_LEFT);
 
-        playAudioScene("DEMO2", 0, true);
+        playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
         waitForSecs(0.3f);
 
@@ -103,7 +119,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 0.45f,
                 this.bounds()), -55, 0.5f, true);
 
-        playAudioScene("DEMO2", 1, true);
+        playAudioScene("DEMO2", 1, true); //butthisdragonhasthemall
         waitAudio();
         waitForSecs(0.3f);
 
@@ -112,17 +128,18 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 0.68f,
                 this.bounds()), -55, 0.5f, true);
 
-        playAudioScene("DEMO2", 2, true);
+        playAudioScene("DEMO2", 2, true); //dragcabbagestosharethemfairly
         waitAudio();
         waitForSecs(0.3f);
 
         OBControl control = objectDict.get("object_2");
         OBControl place = objectDict.get("place_5");
 
-        playAudioScene("DEMO2", 3, false);
+        playAudioScene("DEMO2", 3, false); //likethis
         OC_Generic.pointer_moveToObject(control, -20, 0.3f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         OC_Generic.pointer_moveToPointWithObject(control, place.getWorldPosition(), -15, 0.6f, true, this);
         playSfxAudio("place_object", false);
+        action_returnObject(control);
         waitForSecs(0.3f);
 
         //point to the yellow button
@@ -132,14 +149,15 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 this.bounds()), -55, 0.5f, true);
         waitAudio();
 
-        playAudioScene("DEMO2", 4, true);
+        playAudioScene("DEMO2", 4, true); //whenyouhavefinishedtouchthisbutton
         waitAudio();
         waitForSecs(0.3f);
 
         thePointer.hide();
         waitForSecs(0.7f);
         //
-        nextScene();
+        setStatus(STATUS_AWAITING_CLICK);
+        actionFinished = true;
     }
 
     public void setScene3a() {
@@ -159,12 +177,16 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void action_prepareScene(String scene, Boolean redraw) {
-        maxFoods = Integer.parseInt(eventAttributes.get("food"));
+        numbers = Arrays.asList(eventAttributes.get("food").split(","));
+        currentLeftNumber = Integer.parseInt(numbers.get(0));
+        currentMiddleNumber = Integer.parseInt(numbers.get(1));
+        currentRightNumber = Integer.parseInt(numbers.get(2));
+
+        maxFoods = currentLeftNumber + currentMiddleNumber + currentRightNumber;
         maxCapacity = maxFoods / 3;
         containers = new HashMap<>();
 
-        for (OBControl container : filterControls("container.*"))
-        {
+        for (OBControl container : filterControls("container.*")) {
             //
             containers.put((String) container.attributes().get("id"), new ArrayList<>(maxCapacity));
         }
@@ -214,22 +236,16 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public boolean action_isContainerAvailable(OBControl container) {
         List<OBControl> containersUsed = new ArrayList<>();
-        for (OBControl control : filterControls("container.*"))
-        {
-            if (containers.get(control.attributes().get("id")).size() > 0)
-            {
+        for (OBControl control : filterControls("container.*")) {
+            if (containers.get(control.attributes().get("id")).size() > 0) {
                 containersUsed.add(control);
             }
         }
         //
-        if (containersUsed.size() >= 3)
-        {
-            if (containersUsed.contains(container) && containers.get(container.attributes().get("id")).size() < maxCapacity)
-            {
+        if (containersUsed.size() >= 3) {
+            if (containersUsed.contains(container) && containers.get(container.attributes().get("id")).size() < maxCapacity) {
                 return true;
-            }
-            else
-            {
+            } else {
                 return false;
             }
         }
@@ -250,8 +266,22 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             }
         }
         if (bestPlacement != null) {
-            object.disable();
-            bestPlacement.disable();
+            String c = String.valueOf(container.attributes().get("id"));
+            String p = String.valueOf(object.attributes().get("parent"));
+            if (c.contains("left"))
+                currentLeftNumber++;
+            else if (c.contains("middle"))
+                currentMiddleNumber++;
+            else if (c.contains("right"))
+                currentRightNumber++;
+
+            if (p.contains("left"))
+                currentLeftNumber--;
+            else if (p.contains("middle"))
+                currentMiddleNumber--;
+            else if (p.contains("right"))
+                currentRightNumber--;
+
             playSfxAudio("place_object", false);
             moveObjectToPoint(object, bestPlacement.getWorldPosition(), 0.3f, false);
             containers.get(container.attributes().get("id")).add(object);
@@ -290,11 +320,17 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public boolean action_isPlacementOver() {
-        List<OBControl> controls = filterControls("object.*");
-        for (OBControl control : controls) {
-            if (control.isEnabled()) return false;
-        }
-        return true;
+        if (containers.size() == 0)
+            return false;
+        else
+            return currentLeftNumber == currentRightNumber && currentLeftNumber == currentMiddleNumber;
+    }
+
+    public boolean action_isFeedingFinished() {
+        if (actionFinished)
+            return true;
+        else
+            return false;
     }
 
     public void action_wrongAnswer(OBControl target) throws Exception {
@@ -315,26 +351,37 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void touchDownAtPoint(final PointF pt, View v) {
+        OBControl control1, control2;
         if (status() == STATUS_AWAITING_CLICK) {
-            if (action_isPlacementOver()) {
-                final OBControl control = finger(0, 0, filterControls("button_food"), pt);
-                if (control != null && control.isEnabled()) {
+            if (action_isPlacementOver() && !action_isFeedingFinished()) {
+                control1 = finger(0, 0, filterControls("button_food"), pt);
+                if (control1 != null && control1.isEnabled()) {
                     OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                         public void run() throws Exception {
-                            action_touchYellowButton(control);
+                            action_touchYellowButton(control1);
                         }
                     });
                 }
-            } else {
-                final OBControl obj = findTarget(pt);
-                if (obj != null) {
+            } else if (action_isFeedingFinished()) {
+                control2 = finger(0, 0, filterControls("red_button"), pt);
+                if (control2 != null && control2.isEnabled()) {
                     OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                         public void run() throws Exception {
-                            checkDragTarget(obj, pt);
+                            action_touchRedButton(control2);
                         }
                     });
                 }
             }
+        } else {
+            final OBControl obj = findTarget(pt);
+            if (obj != null) {
+                OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                    public void run() throws Exception {
+                        checkDragTarget(obj, pt);
+                    }
+                });
+            }
+
         }
     }
 
@@ -367,8 +414,26 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     waitForSecs(0.3f);
                 }
                 //
-                nextScene();
+                playAudioQueuedScene("REPEAT2", 0.3f, false);
+
+                setStatus(STATUS_AWAITING_CLICK);
+
+                actionFinished = true;
             }
         });
+    }
+
+    public void action_touchRedButton(OBControl obj) throws Exception {
+        if (obj == objectDict.get("red_button")) {
+            actionFinished = false;
+            nextScene();
+
+        } else {
+            gotItWrongWithSfx();
+            waitForSecs(0.3f);
+            //
+            playAudioQueuedScene("INCORRECT2", 0.3f, false);
+            setStatus(STATUS_AWAITING_CLICK);
+        }
     }
 }
