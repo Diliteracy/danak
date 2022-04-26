@@ -22,6 +22,7 @@ import java.util.List;
  * Created by Mohammad Hanifi
  */
 public class OC_Numberlines_Quiz extends OC_Quiz {
+    private List<OBControl> selectedObjects = new ArrayList<>();
 
     @Override
     public void prepare() {
@@ -142,6 +143,23 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         target = filterControls("equation_eqbox_" + eventAttributes.get("answer")).get(0);
     }
 
+    public void setSceneQ7() {
+        loadEvent("Q7");
+        PointF numPos = OB_Maths.locationForRect(0.5f, 0.45f, this.bounds());
+        objectDict.get("numberline").setPosition(numPos);
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),
+                11,
+                20,
+                Color.BLUE,
+                Color.MAGENTA,
+                Color.BLACK,
+                this);
+        targets = new ArrayList<>();
+        for (String ans : eventAttributes.get("answer").split(",")) {
+            targets.add(objectDict.get("num_" + ans));
+        }
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -158,12 +176,14 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                     }
                     break;
                 case "Q2":
+                case "Q7":
                     final OBControl num = finger(0,
                             0,
                             filterControls("num_.*"),
                             pt);
                     if (num != null) {
-                        OBUtils.runOnOtherThread(() -> onNumberLineNumberClick(num));
+                        OBUtils.runOnOtherThread(() ->
+                                onNumberLineNumberClick(num, currentEvent().equals("Q7")));
                     }
                     break;
                 case "Q5":
@@ -194,18 +214,25 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         unlockScreen();
     }
 
-    private void onNumberLineNumberClick(OBControl number) {
-        setAnswerCorrect(targets.contains(number));
-
+    private void onNumberLineNumberClick(OBControl number, boolean isMultipleSelectAlowed) {
         playSFX("click");
-        List<OBControl> otherNumbers = filterControls("num_.*");
-        otherNumbers.remove(number);
-        lockScreen();
-        for (OBControl othernumber : otherNumbers) {
-            ((OBLabel) othernumber).setColour(Color.BLACK);
+
+        if (isMultipleSelectAlowed) {
+            ((OBLabel) number).setColour(Color.RED);
+            selectedObjects.add(number);
+            setAnswerCorrect(targets.equals(selectedObjects));
+        } else {
+            setAnswerCorrect(targets.contains(number));
+
+            List<OBControl> otherNumbers = filterControls("num_.*");
+            otherNumbers.remove(number);
+            lockScreen();
+            for (OBControl othernumber : otherNumbers) {
+                ((OBLabel) othernumber).setColour(Color.BLACK);
+            }
+            ((OBLabel) number).setColour(Color.RED);
+            unlockScreen();
         }
-        ((OBLabel) number).setColour(Color.RED);
-        unlockScreen();
     }
 
     private void onEquationBoxClick(OBControl equationBox) {
