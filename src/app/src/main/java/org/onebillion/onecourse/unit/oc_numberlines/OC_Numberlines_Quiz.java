@@ -2,12 +2,15 @@ package org.onebillion.onecourse.unit.oc_numberlines;
 
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.util.MutableBoolean;
 import android.view.View;
 
 import com.google.common.collect.Iterables;
 
+import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.core.utils.ScrollingHelper;
 import org.onebillion.onecourse.unit.OC_Quiz;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
@@ -16,6 +19,7 @@ import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -23,6 +27,11 @@ import java.util.List;
  */
 public class OC_Numberlines_Quiz extends OC_Quiz {
     private List<OBControl> selectedObjects = new ArrayList<>();
+
+    private OBGroup moveableNumberLine;
+    private OBPath baseLine;
+    private float limitLeft, limitRight;
+    private PointF snapLoc;
 
     @Override
     public void prepare() {
@@ -160,6 +169,32 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
     }
 
+    public void setSceneQ8() {
+        loadEvent("Q8");
+        limitLeft = objectDict.get("centrebox").position().x - 18f;
+        limitRight = objectDict.get("centrebox").position().x;
+        snapLoc = OB_Maths.locationForRect(0.5f,
+                0.5f,
+                objectDict.get("centrebox").getWorldFrame());
+
+        PointF tempBaseLineStartPoint = new PointF(0, 165f);
+        PointF tempBaseLineEndPoint = new PointF(this.bounds().width(), 165f);
+        baseLine = new OBPath(tempBaseLineStartPoint, tempBaseLineEndPoint);
+        baseLine.setLineWidth(applyGraphicScale(7));
+        baseLine.setStrokeColor(Color.BLUE);
+        baseLine.setZPosition(4);
+        baseLine.sizeToBoundingBoxIncludingStroke();
+        baseLine.setStrokeEnd(1f);
+        attachControl(baseLine);
+        baseLine.show();
+
+        objectDict.get("centrebox").setZPosition(-1);
+        createNumberLine();
+        attachControl(moveableNumberLine);
+
+        targetNo = Integer.parseInt(eventAttributes.get("answer"));
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -196,8 +231,126 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                         OBUtils.runOnOtherThread(() -> onEquationBoxClick(eqbox));
                     }
                     break;
+                case "Q8":
+                    final OBControl line = finger(-1, -1,
+                            Collections.singletonList(moveableNumberLine), pt);
+                    if (line != null) {
+                        setStatus(STATUS_BUSY);
+                        OBUtils.runOnOtherThread(() -> {
+                            OBGroup group = (OBGroup) line;
+                            dragOffset = OB_Maths.DiffPoints(group.position(), pt);
+                            moveableNumberLine = group;
+                            moveableNumberLine.setProperty("touch_loc", pt);
+                            if (moveableNumberLine.isEnabled()) {
+                                ScrollingHelper.prepareForScrollMeasureTickValue(moveableNumberLine,
+                                        0.0025f,
+                                        0.99f,
+                                        applyGraphicScale(0.08f),
+                                        applyGraphicScale(0.08f));
+                            }
+                            long time = setStatus(STATUS_DRAGGING);
+                            moveableNumberLine.setProperty("time", time);
+                        });
+                    }
+                    break;
             }
         }
+    }
+
+    @Override
+    public void touchMovedToPoint(PointF pt, View v) {
+        if (status() == STATUS_DRAGGING && moveableNumberLine != null && moveableNumberLine.isEnabled()) {
+            float x = OB_Maths.AddPoints(pt, dragOffset).x;
+            setNumberLinePosition(moveableNumberLine, x);
+            ScrollingHelper.measureScrollSpeed(moveableNumberLine);
+        }
+    }
+
+    @Override
+    public void touchUpAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_DRAGGING && moveableNumberLine != null) {
+            setStatus(STATUS_BUSY);
+            OBUtils.runOnOtherThread(() -> {
+                long time = setStatus(STATUS_AWAITING_CLICK);
+                if (!moveableNumberLine.isEnabled())
+                    return;
+                moveableNumberLine.setProperty("time", time);
+                MutableBoolean finished = new MutableBoolean(false);
+                while (!this._aborting && !finished.value && time == (long) moveableNumberLine.propertyValue(
+                        "time")) {
+                    if (time == (long) moveableNumberLine.propertyValue("time")) {
+                        PointF pos = ScrollingHelper.nextScrollingLocation(moveableNumberLine,
+                                finished);
+                        if (!setNumberLinePosition(moveableNumberLine, pos.x))
+                            finished.value = true;
+                    }
+                    waitForSecs(0.001f);
+                }
+                if (!this._aborting)
+                    snapClosest(time, moveableNumberLine, false);
+            });
+        }
+    }
+
+    private boolean setNumberLinePosition(OBGroup line, float x) {
+        PointF pos = OBMisc.copyPoint(line.position());
+        float width = line.width() * 0.5f;
+        if (x + width <= limitRight) {
+            pos.x = limitRight - width;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return false;
+        } else if (x - width >= limitLeft) {
+            pos.x = limitLeft + width;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return false;
+        } else {
+            pos.x = x;
+            lockScreen();
+            line.setPosition(pos);
+            unlockScreen();
+            return true;
+        }
+    }
+
+    private void snapClosest(long time, OBGroup line, boolean instant) throws Exception {
+        if (line.left() >= limitLeft || line.right() < limitRight)
+            return;
+
+        OBControl unit = OBMisc.nearestControlToPoint(line.members,
+                convertPointToControl(snapLoc, line));
+        if (unit == null) {
+            return;
+        }
+        float dist = OB_Maths.locationForRect(0.5f, 0.5f, unit.getWorldFrame()).x - snapLoc.x;
+        if (instant) {
+            lockScreen();
+            line.setPosition(line.position().x - dist, line.position().y);
+            unlockScreen();
+        } else {
+            float width = unit.width() * 0.5f;
+            PointF startPos = OBMisc.copyPoint(line.position());
+            float frac = 0;
+            long starttime = System.currentTimeMillis();
+            float duration = 0.20f * Math.abs(dist) / width;
+            if (duration <= 0)
+                return;
+            else if (duration < 0.05f)
+                duration = 0.05f;
+
+            while (time == (long) line.propertyValue("time") && frac < 1) {
+                frac = (System.currentTimeMillis() - starttime) / (duration * 1000);
+                frac = OB_Maths.easein(frac);
+                lockScreen();
+                line.setPosition(startPos.x - dist * frac, line.position().y);
+                unlockScreen();
+                waitForSecs(0.005f);
+            }
+        }
+        setAnswerCorrect(targetNo == (Integer) unit.propertyValue("number"));
     }
 
     private void onRockClick(OBControl rock) {
@@ -249,5 +402,39 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         ((OBPath) ((OBGroup) equationBox).objectDict.get("box"))
                 .setStrokeColor(Color.RED);
         unlockScreen();
+    }
+
+    private void createNumberLine() {
+        List<OBControl> units = new ArrayList<>();
+
+        for (int i = 0; i <= 100; i++) {
+            OBPath path = new OBPath(
+                    new PointF(objectDict.get("centrebox").position().x, baseLine.top()),
+                    new PointF(objectDict.get("centrebox").position().x, baseLine.top() + 80f));
+            path.setLineWidth(applyGraphicScale(7));
+            path.setStrokeColor(Color.MAGENTA);
+            path.setZPosition(3);
+            path.sizeToBoundingBoxIncludingStroke();
+            path.setAnchorPoint(new PointF(0.5f, 1));
+            path.setLeft(i * 120f + path.left());
+
+            OBLabel label = new OBLabel(
+                    String.valueOf(i),
+                    OBUtils.standardTypeFace(),
+                    applyGraphicScale(60));
+            label.setPosition(path.position());
+            label.setTop(label.top() + path.height() + 2f);
+            label.setColour(Color.BLACK);
+
+            OBGroup unit = new OBGroup(Arrays.asList(path, label));
+            unit.setProperty("number", i);
+            unit.objectDict.put("label", label);
+            units.add(unit);
+        }
+
+        moveableNumberLine = new OBGroup(units);
+        moveableNumberLine.setShouldTexturise(false);
+        // numberline must have a background for better scrolling. color doesn't matter.
+        moveableNumberLine.setBackgroundColor(Color.RED);
     }
 }
