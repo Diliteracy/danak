@@ -221,6 +221,31 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         targetNo = Integer.parseInt(eventAttributes.get("answer"));
     }
 
+    public void setSceneQ10() {
+        loadEvent("Q10");
+        OBControl image = objectDict.get("image");
+        List<List<Float>> arrs = Arrays.asList(
+                OBMisc.stringToFloatList(eventAttributes.get("loc1"), ","),
+                OBMisc.stringToFloatList(eventAttributes.get("loc2"), ","));
+        int index = 1;
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < arrs.get(i).size(); j += 2) {
+                OBControl screenImage = image.copy();
+                screenImage.setPosition(
+                        OB_Maths.locationForRect(arrs.get(i).get(j), arrs.get(i).get(j + 1),
+                                objectDict.get(
+                                        String.format("container%s", i + 1)).getWorldFrame()));
+                attachControl(screenImage);
+                screenImage.show();
+                screenImage.setZPosition(2);
+                objectDict.put(String.format("obj%s", index), screenImage);
+                index++;
+            }
+        }
+
+        target = filterControls("container" + eventAttributes.get("answer")).get(0);
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -278,6 +303,15 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                             long time = setStatus(STATUS_DRAGGING);
                             moveableNumberLine.setProperty("time", time);
                         });
+                    }
+                    break;
+                case "Q10":
+                    final OBControl tree = finger(0,
+                            0,
+                            filterControls("container.*"),
+                            pt);
+                    if (tree != null) {
+                        OBUtils.runOnOtherThread(() -> onTreeClick(tree));
                     }
                     break;
             }
@@ -428,6 +462,20 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
         ((OBPath) ((OBGroup) equationBox).objectDict.get("box"))
                 .setStrokeColor(Color.RED);
+        unlockScreen();
+    }
+
+    private void onTreeClick(OBControl tree) {
+        setAnswerCorrect(target == tree);
+
+        playSFX("click");
+        List<OBControl> otherTrees = filterControls("container.*");
+        otherTrees.remove(tree);
+        lockScreen();
+        for (OBControl otherTree : otherTrees) {
+            otherTree.lowlight();
+        }
+        tree.highlight();
         unlockScreen();
     }
 
