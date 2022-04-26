@@ -60,12 +60,29 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
     }
 
+    public void setSceneQ3() {
+        loadEvent("Q3");
+        for (int i = 1; i <= 5; i++) {
+            OBLabel numberLabel = new OBLabel("5", OBUtils.standardTypeFace(),
+                    applyGraphicScale(50));
+            numberLabel.show();
+            numberLabel.setString(String.valueOf(i));
+            OBControl rock = filterControls("rock" + i).get(0);
+            numberLabel.setPosition(rock.position());
+            numberLabel.setZPosition(1f);
+            rock.setProperty("label", numberLabel);
+            attachControl(numberLabel);
+        }
+        target = filterControls("rock" + eventAttributes.get("answer")).get(0);
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
                 case "Q1":
+                case "Q3":
                     final OBControl rock = finger(0,
                             0,
                             filterControls("rock.*"),

@@ -14,7 +14,14 @@
 	<event id="Q2" answer="8,9,10" >
 		<rectangle id="numberline" pos="0.495605,0.287374" src="numberline" stroke="0,0,0" strokewidth="5" zpos="0.001" hidden="true" heighttrackswidth="true" x="0.109833" y="0.13526" width="0.771544" height="0.304229" pxwidth="827.885" pxheight="170.057" />
 	</event>
-	<event id="Q3" >
+	<event id="Q3" answer="4" >
+		<vector id="river" pos="0.506042,0.645345" src="river" scalex="0.6" scaley="0.472907" zpos="0" fitwidth="true" />
+		<vector id="rock1" pos="0.112246,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.003" />
+		<vector id="rock2" pos="0.303384,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.004" />
+		<vector id="rock3" pos="0.494522,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.005" />
+		<vector id="rock4" pos="0.68566,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.006" />
+		<vector id="rock5" pos="0.876797,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.007" />
+		<vector id="frog_sit" pos="0.536439,-0.0852369" parent="rock1" src="frog2" scalex="0.721443" scaley="0.721443" zpos="0.008" />
 	</event>
 	<event id="Q4" >
 	</event>
