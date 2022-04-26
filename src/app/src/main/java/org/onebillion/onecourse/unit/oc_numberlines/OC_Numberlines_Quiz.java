@@ -195,6 +195,32 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         targetNo = Integer.parseInt(eventAttributes.get("answer"));
     }
 
+    public void setSceneQ9() {
+        loadEvent("Q9");
+        limitLeft = objectDict.get("centrebox").position().x - 18f;
+        limitRight = objectDict.get("centrebox").position().x;
+        snapLoc = OB_Maths.locationForRect(0.5f,
+                0.5f,
+                objectDict.get("centrebox").getWorldFrame());
+
+        PointF tempBaseLineStartPoint = new PointF(0, 165f);
+        PointF tempBaseLineEndPoint = new PointF(this.bounds().width(), 165f);
+        baseLine = new OBPath(tempBaseLineStartPoint, tempBaseLineEndPoint);
+        baseLine.setLineWidth(applyGraphicScale(7));
+        baseLine.setStrokeColor(Color.BLUE);
+        baseLine.setZPosition(4);
+        baseLine.sizeToBoundingBoxIncludingStroke();
+        baseLine.setStrokeEnd(1f);
+        attachControl(baseLine);
+        baseLine.show();
+
+        objectDict.get("centrebox").setZPosition(-1);
+        createNumberLine();
+        attachControl(moveableNumberLine);
+
+        targetNo = Integer.parseInt(eventAttributes.get("answer"));
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -232,6 +258,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                     }
                     break;
                 case "Q8":
+                case "Q9":
                     final OBControl line = finger(-1, -1,
                             Collections.singletonList(moveableNumberLine), pt);
                     if (line != null) {

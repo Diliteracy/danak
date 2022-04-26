@@ -46,7 +46,9 @@
 		<rectangle id="numberline" pos="0.49983,0.301384" src="numberline" fill="0,234,254" zpos="1" hidden="true" heighttrackswidth="true" x="0.0547142" y="0.157578" width="0.890232" height="0.287613" pxwidth="911.598" pxheight="220.887" />
 		<rectangle id="centrebox" pos="0.499901,0.877792" parent="numberline" src="centrebox" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="1.001" x="0.453021" y="0.709233" width="0.0937614" height="0.337118" />
 	</event>
-	<event id="Q9" >
+	<event id="Q9" answer="36" >
+		<rectangle id="numberline" pos="0.49983,0.301384" src="numberline" fill="0,234,254" zpos="1" hidden="true" heighttrackswidth="true" x="0.0547142" y="0.157578" width="0.890232" height="0.287613" pxwidth="911.598" pxheight="220.887" />
+		<rectangle id="centrebox" pos="0.499901,0.877792" parent="numberline" src="centrebox" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="1.001" x="0.453021" y="0.709233" width="0.0937614" height="0.337118" />
 	</event>
 	<event id="Q10" >
 	</event>
