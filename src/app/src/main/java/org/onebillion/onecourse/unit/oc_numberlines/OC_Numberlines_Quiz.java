@@ -5,10 +5,12 @@ import android.graphics.PointF;
 import android.view.View;
 
 import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.unit.OC_Quiz;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBLabel;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -38,8 +40,24 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             rock.setProperty("label", numberLabel);
             attachControl(numberLabel);
         }
-        target = filterControls(
-                "rock" + Integer.parseInt(eventAttributes.get("answer"))).get(0);
+        target = filterControls("rock" + eventAttributes.get("answer")).get(0);
+    }
+
+    public void setSceneQ2() {
+        loadEvent("Q2");
+        PointF numPos = OB_Maths.locationForRect(0.5f, 0.45f, this.bounds());
+        objectDict.get("numberline").setPosition(numPos);
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),
+                11,
+                0,
+                Color.BLUE,
+                Color.MAGENTA,
+                Color.BLACK,
+                this);
+        targets = new ArrayList<>();
+        for (String ans : eventAttributes.get("answer").split(",")) {
+            targets.add(objectDict.get("num_" + ans));
+        }
     }
 
     @Override
@@ -54,6 +72,15 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                             pt);
                     if (rock != null) {
                         OBUtils.runOnOtherThread(() -> onRockClick(rock));
+                    }
+                    break;
+                case "Q2":
+                    final OBControl num = finger(0,
+                            0,
+                            filterControls("num_.*"),
+                            pt);
+                    if (num != null) {
+                        OBUtils.runOnOtherThread(() -> onNumberLineNumberClick(num));
                     }
                     break;
             }
@@ -71,6 +98,20 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) otherRock.propertyValue("label")).setColour(Color.BLACK);
         }
         ((OBLabel) rock.propertyValue("label")).setColour(Color.RED);
+        unlockScreen();
+    }
+
+    private void onNumberLineNumberClick(OBControl number) {
+        setAnswerCorrect(targets.contains(number));
+
+        playSFX("click");
+        List<OBControl> otherNumbers = filterControls("num_.*");
+        otherNumbers.remove(number);
+        lockScreen();
+        for (OBControl othernumber : otherNumbers) {
+            ((OBLabel) othernumber).setColour(Color.BLACK);
+        }
+        ((OBLabel) number).setColour(Color.RED);
         unlockScreen();
     }
 }

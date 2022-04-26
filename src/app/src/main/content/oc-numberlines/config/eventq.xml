@@ -11,7 +11,8 @@
 		<vector id="rock5" pos="0.876797,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.007" />
 		<vector id="frog_sit" pos="0.536439,-0.0852369" parent="rock5" src="frog2" scalex="-0.721443" scaley="0.721443" zpos="0.008" />
 	</event>
-	<event id="Q2" >
+	<event id="Q2" answer="8,9,10" >
+		<rectangle id="numberline" pos="0.495605,0.287374" src="numberline" stroke="0,0,0" strokewidth="5" zpos="0.001" hidden="true" heighttrackswidth="true" x="0.109833" y="0.13526" width="0.771544" height="0.304229" pxwidth="827.885" pxheight="170.057" />
 	</event>
 	<event id="Q3" >
 	</event>
