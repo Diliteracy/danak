@@ -4,11 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import com.google.common.collect.Iterables;
+
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.unit.OC_Quiz;
 import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -76,6 +80,37 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         target = filterControls("rock" + eventAttributes.get("answer")).get(0);
     }
 
+    public void setSceneQ5() {
+        loadEvent("Q5");
+        for (OBControl box : filterControls("eqbox_.*")) {
+            String name = "equation_" + box.attributes().get("id");
+            box.show();
+            box.setZPosition(0.5f);
+            OBPath boxPath = (OBPath) box;
+            boxPath.setLineWidth(boxPath.lineWidth() * 2.0f);
+            boxPath.sizeToBoundingBoxIncludingStroke();
+            boxPath.setLineWidth(boxPath.lineWidth() / 2.0f);
+            OC_Numberlines_Additions.loadEquation((String) box.attributes().get("equation"), name,
+                    box, Color.BLACK, true, this);
+        }
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),
+                7,
+                9,
+                Color.BLUE,
+                Color.MAGENTA,
+                Color.BLACK,
+                this);
+        for (int i = 9; i < 14; i++) {
+            OC_Numberlines_Additions.drawCurveLine(i, true, true, this);
+        }
+        for (OBControl obj : Iterables.concat(filterControls("linelabel_.*"),
+                filterControls("curveline_.*"))) {
+            obj.show();
+        }
+
+        target = filterControls("equation_eqbox_" + eventAttributes.get("answer")).get(0);
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -98,6 +133,15 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                             pt);
                     if (num != null) {
                         OBUtils.runOnOtherThread(() -> onNumberLineNumberClick(num));
+                    }
+                    break;
+                case "Q5":
+                    final OBControl eqbox = finger(0,
+                            0,
+                            filterControls("equation_eqbox_.*"),
+                            pt);
+                    if (eqbox != null) {
+                        OBUtils.runOnOtherThread(() -> onEquationBoxClick(eqbox));
                     }
                     break;
             }
@@ -129,6 +173,22 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) othernumber).setColour(Color.BLACK);
         }
         ((OBLabel) number).setColour(Color.RED);
+        unlockScreen();
+    }
+
+    private void onEquationBoxClick(OBControl equationBox) {
+        setAnswerCorrect(target == equationBox);
+
+        playSFX("click");
+        List<OBControl> otherEquationBoxes = filterControls("equation_eqbox_.*");
+        otherEquationBoxes.remove(equationBox);
+        lockScreen();
+        for (OBControl otherEquationBox : otherEquationBoxes) {
+            ((OBPath) ((OBGroup) otherEquationBox).objectDict.get("box"))
+                    .setStrokeColor(Color.BLACK);
+        }
+        ((OBPath) ((OBGroup) equationBox).objectDict.get("box"))
+                .setStrokeColor(Color.RED);
         unlockScreen();
     }
 }

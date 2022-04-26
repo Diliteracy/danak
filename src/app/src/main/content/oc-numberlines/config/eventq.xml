@@ -25,7 +25,12 @@
 	</event>
 	<event id="Q4" >
 	</event>
-	<event id="Q5" >
+	<event id="Q5" answer="3" >
+		<rectangle id="numberline" pos="0.493008,0.74484" src="numberline" stroke="0,0,0" strokewidth="5" zpos="5.001" hidden="true" heighttrackswidth="true" x="0.0569229" y="0.623795" width="0.7" height="0.242091" pxwidth="893.102" pxheight="185.926" />
+		<rectangle id="eqbox_1" pos="0.321291,0.25087" src="eqbox_1" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="7" hidden="true" heighttrackswidth="true" equation="14 + 1 = 15" x="0.167206" y="0.201406" width="0.30817" height="0.0989278" pxwidth="315.566" pxheight="75.9766" />
+		<rectangle id="eqbox_2" pos="0.681429,0.25087" src="eqbox_2" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="7.001" hidden="true" heighttrackswidth="true" equation="14 – 5 = 9" correct="true" x="0.527344" y="0.201406" width="0.30817" height="0.0989278" pxwidth="315.566" pxheight="75.9766" />
+		<rectangle id="eqbox_3" pos="0.321291,0.400609" src="eqbox_3" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="7.002" hidden="true" heighttrackswidth="true" equation="9 + 5 = 14" x="0.167206" y="0.351145" width="0.30817" height="0.0989278" pxwidth="315.566" pxheight="75.9766" />
+		<rectangle id="eqbox_4" pos="0.681429,0.400609" src="eqbox_4" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="7.003" hidden="true" heighttrackswidth="true" equation="9 + 6 = 15" x="0.527344" y="0.351145" width="0.30817" height="0.0989278" pxwidth="315.566" pxheight="75.9766" />
 	</event>
 	<event id="Q6" >
 	</event>
