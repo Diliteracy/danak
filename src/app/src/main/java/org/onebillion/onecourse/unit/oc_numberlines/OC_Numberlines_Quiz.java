@@ -111,6 +111,37 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         target = filterControls("equation_eqbox_" + eventAttributes.get("answer")).get(0);
     }
 
+    public void setSceneQ6() {
+        loadEvent("Q6");
+        for (OBControl box : filterControls("eqbox_.*")) {
+            String name = "equation_" + box.attributes().get("id");
+            box.show();
+            box.setZPosition(0.5f);
+            OBPath boxPath = (OBPath) box;
+            boxPath.setLineWidth(boxPath.lineWidth() * 2.0f);
+            boxPath.sizeToBoundingBoxIncludingStroke();
+            boxPath.setLineWidth(boxPath.lineWidth() / 2.0f);
+            OC_Numberlines_Additions.loadEquation((String) box.attributes().get("equation"), name,
+                    box, Color.BLACK, true, this);
+        }
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),
+                7,
+                17,
+                Color.BLUE,
+                Color.MAGENTA,
+                Color.BLACK,
+                this);
+        for (int i = 23; i > 17; i--) {
+            OC_Numberlines_Additions.drawCurveLine(i, false, true, this);
+        }
+        for (OBControl obj : Iterables.concat(filterControls("linelabel_.*"),
+                filterControls("curveline_.*"))) {
+            obj.show();
+        }
+
+        target = filterControls("equation_eqbox_" + eventAttributes.get("answer")).get(0);
+    }
+
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
@@ -136,6 +167,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                     }
                     break;
                 case "Q5":
+                case "Q6":
                     final OBControl eqbox = finger(0,
                             0,
                             filterControls("equation_eqbox_.*"),
