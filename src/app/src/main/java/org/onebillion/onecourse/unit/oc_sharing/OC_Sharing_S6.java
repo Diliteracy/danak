@@ -10,14 +10,12 @@ import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Created by zahra hosseini
@@ -33,8 +31,10 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     private boolean actionFinished = false;
     private String currentScene;
 
-    private OBGroup obGroup1, obGroup2, obGroup3;
     List<OBControl> options = new ArrayList<>();
+
+    private OC_Dragon leftDragon, middleDragon, rightDragon;
+    private PointF leftDragonOriginPosition, middleDragonOriginPosition, rightDragonOriginPosition;
 
     public void setSceneXX(String scene) {
         for (OBControl obj : objects) {
@@ -48,15 +48,43 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         objects.addAll(filterControls("object_.*"));
 
         options.clear();
-        obGroup1 = (OBGroup) objectDict.get("dragon_1");
-        obGroup2 = (OBGroup) objectDict.get("dragon_2");
-        obGroup3 = (OBGroup) objectDict.get("dragon_3");
+    }
 
+    public void setScene6a() {
+        loadEvent("6a");
+
+        leftDragon = new OC_Dragon(
+                (OBGroup) objectDict.get("dragon_1"),
+                (OBGroup) objectDict.get("walking_dragon_1"),
+                this);
+        middleDragon = new OC_Dragon(
+                (OBGroup) objectDict.get("dragon_2"),
+                (OBGroup) objectDict.get("walking_dragon_2"),
+                this);
+        rightDragon = new OC_Dragon(
+                (OBGroup) objectDict.get("dragon_3"),
+                (OBGroup) objectDict.get("walking_dragon_3"),
+                this);
+
+        leftDragonOriginPosition = leftDragon.getWalkingDragon().copy().position();
+        middleDragonOriginPosition = middleDragon.getWalkingDragon().copy().position();
+        rightDragonOriginPosition = rightDragon.getWalkingDragon().copy().position();
+
+        leftDragon.getWalkingDragon().setLeft(
+                leftDragon.getWalkingDragon().left() + this.bounds().width());
+        middleDragon.getWalkingDragon().setLeft(
+                middleDragon.getWalkingDragon().left() + this.bounds().width());
+        rightDragon.getWalkingDragon().setLeft(
+                rightDragon.getWalkingDragon().left() + this.bounds().width());
     }
 
     public void demo6a() throws Exception {
         setStatus(STATUS_BUSY);
         loadPointer(POINTER_LEFT);
+
+        leftDragon.walk(leftDragonOriginPosition, 2f, false);
+        middleDragon.walk(middleDragonOriginPosition, 2f, false);
+        rightDragon.walk(rightDragonOriginPosition, 2f, true);
 
         //first point
         movePointerToPoint(OB_Maths.locationForRect(
@@ -70,22 +98,22 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
-        for (Map.Entry<String, OBControl> o : obGroup1.objectDict.entrySet()) {
-            if (o.getKey().contains("smoke_red"))
-                options.add(o.getValue());
-        }
-        for (Map.Entry<String, OBControl> o : obGroup2.objectDict.entrySet()) {
-            if (o.getKey().contains("smoke_red"))
-                options.add(o.getValue());
-        }
-        for (Map.Entry<String, OBControl> o : obGroup3.objectDict.entrySet()) {
-            if (o.getKey().contains("smoke_red"))
-                options.add(o.getValue());
-        }
-        for (OBControl con : options) {
-            attachControl(con);
-            con.show();
-        }
+//        for (Map.Entry<String, OBControl> o : obGroup1.objectDict.entrySet()) {
+//            if (o.getKey().contains("smoke_red"))
+//                options.add(o.getValue());
+//        }
+//        for (Map.Entry<String, OBControl> o : obGroup2.objectDict.entrySet()) {
+//            if (o.getKey().contains("smoke_red"))
+//                options.add(o.getValue());
+//        }
+//        for (Map.Entry<String, OBControl> o : obGroup3.objectDict.entrySet()) {
+//            if (o.getKey().contains("smoke_red"))
+//                options.add(o.getValue());
+//        }
+//        for (OBControl con : options) {
+//            attachControl(con);
+//            con.show();
+//        }
 
         playSfxAudio("dragon_open", true);
 

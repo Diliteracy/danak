@@ -4,7 +4,7 @@
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="267.879px" height="317.364px" viewBox="0 0 267.879 317.364" enable-background="new 0 0 267.879 317.364"
 	 xml:space="preserve">
-<g id="frame_1">
+<g id="frame_1" display="none">
 	<path fill="#70BF44" stroke="#010101" stroke-width="1.5" stroke-miterlimit="10" d="M120.924,49.439
 		c-1.374-5.756-17.17-51.847-20.47-48.272c-0.374,1.169-0.748,2.338-1.122,3.508c-1.76,14.581,10.492,38.93,10.492,38.93
 		L120.924,49.439z"/>
