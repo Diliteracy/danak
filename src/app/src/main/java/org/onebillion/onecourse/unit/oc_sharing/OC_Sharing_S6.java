@@ -3,6 +3,7 @@ package org.onebillion.onecourse.unit.oc_sharing;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
@@ -51,29 +52,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         obGroup2 = (OBGroup) objectDict.get("dragon_2");
         obGroup3 = (OBGroup) objectDict.get("dragon_3");
 
-    }
-
-    public void doMainXX() throws Exception {
-        setStatus(STATUS_DRAGGING);
-        switch (currentScene) {
-            case "6c":
-                playAudios("food_carrot");
-                break;
-            case "6d":
-                playAudios("food_turnip");
-                break;
-        }
-
-    }
-
-    private void playAudios(String food) throws Exception {
-        playSfxAudio(food, true);
-
-        playAudioScene("PROMPT", 0, true);
-
-        playAudioScene("PROMPT", 1, true);
-
-        playAudioScene("PROMPT", 2, true);
     }
 
     public void demo6a() throws Exception {
@@ -215,6 +193,54 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitForSecs(0.7f);
 
         setStatus(STATUS_DRAGGING);
+    }
+
+    public void demo6c() throws Exception {
+        playSfxAudio("food_carrot", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6d() throws Exception {
+        playSfxAudio("food_turnip", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6e() throws Exception {
+        playSfxAudio("food_cucumber", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6f() throws Exception {
+        playSfxAudio("food_potato", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6g() throws Exception {
+        playSfxAudio("food_onion", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6h() throws Exception {
+        playSfxAudio("food_orange", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6i() throws Exception {
+        playSfxAudio("food_cake", true);
+
+        startScene(STATUS_DRAGGING);
+    }
+
+    public void demo6j() throws Exception {
+        playSfxAudio("food_cake", true);
+
+        startScene(STATUS_DRAGGING);
     }
 
     public void setScene3a() {
@@ -502,5 +528,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             playAudioQueuedScene("INCORRECT2", 0.3f, false);
             setStatus(STATUS_AWAITING_CLICK);
         }
+    }
+
+    private void startScene(int status) throws Exception {
+        OBMisc.doSceneAudio(4,
+                currentEvent(),
+                setStatus(status),
+                this);
     }
 }
