@@ -14,9 +14,12 @@
 		<rectangle id="score" pos="0.926277,0.920306" src="score" fill="255,255,255" stroke="230,33,0" strokewidth="5" linecap="round" linejoin="round" zpos="2.002" widthtracksheight="true" x="0.874023" y="0.871076" width="0.104507" height="0.0984599" pxwidth="107.016" pxheight="75.6172" cornerradius="0.0981746" />
 	</event>
 	<event id="6a">
-		<vector id="dragon_1" pos="0.191406,0.389974" src="6_dragon_yellow" zpos="1" dragon="yellow" />
-		<vector id="dragon_2" pos="0.510742,0.376302" src="6_dragon_green" zpos="1" dragon="green" />
-		<vector id="dragon_3" pos="0.845703,0.389974" src="6_dragon_orange" zpos="1" dragon="orange" />
+		<vector id="dragon_1" pos="0.191406,0.389974" src="6_dragon_yellow" zpos="2" dragon="yellow" hidden="true" />
+		<vector id="dragon_2" pos="0.510742,0.376302" src="6_dragon_green" zpos="2" dragon="green" hidden="true" />
+		<vector id="dragon_3" pos="0.845703,0.389974" src="6_dragon_orange" zpos="2" dragon="orange" hidden="true" />
+		<vector id="walking_dragon_1" pos="0.191406,0.389974" src="6_dragon_yellow_walking" zpos="2" dragon="yellow" />
+		<vector id="walking_dragon_2" pos="0.510742,0.376302" src="6_dragon_green_walking" zpos="2" dragon="green" />
+		<vector id="walking_dragon_3" pos="0.845703,0.389974" src="6_dragon_orange_walking" zpos="2" dragon="orange" />
 	</event>
 
 	<event id="6b" sound="food_cabbage" food="0,3,0" increment="2" >
