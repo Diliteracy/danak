@@ -3,11 +3,9 @@ package org.onebillion.onecourse.unit.oc_sharing;
 import android.graphics.PointF;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_S6;
 import org.onebillion.onecourse.widget.OBGroup;
 
 import java.util.ArrayList;
@@ -33,6 +31,13 @@ public class OC_Dragon {
         return walkingDragon;
     }
 
+    /**
+     * Make dragon walk.
+     *
+     * @param to       the point which dragon will walk toward it
+     * @param duration animation duration in seconds
+     * @param wait     true will make thread wait for the animation to be completed
+     */
     public void walk(PointF to, float duration, boolean wait) {
         faceSide();
 
@@ -51,6 +56,32 @@ public class OC_Dragon {
                 OBAnim.ANIM_LINEAR,
                 this::faceFront,
                 controller);
+    }
+
+    /**
+     * Show red smoke's animation
+     *
+     * @param duration animation duration in seconds
+     * @param wait     true will make thread wait for the animation to be completed
+     */
+    public void animateRedSmoke(float duration, boolean wait) {
+        faceFront();
+        dragon.objectDict.get("smoke_red").show();
+
+        OBAnimationGroup.chainAnimations(
+                Arrays.asList(
+                        Collections.singletonList(
+                                OBAnim.opacityAnim(0f, dragon.objectDict.get("smoke_red"))),
+                        Collections.singletonList(
+                                OBAnim.opacityAnim(1.0f, dragon.objectDict.get("smoke_red")))
+                ),
+                Arrays.asList(duration, duration),
+                wait,
+                Arrays.asList(OBAnim.ANIM_EASE_IN_EASE_OUT, OBAnim.ANIM_EASE_IN_EASE_OUT),
+                1,
+                () -> dragon.objectDict.get("smoke_red").hide(),
+                controller
+        );
     }
 
     public void faceSide() {
