@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.mainui.activity;
 
+import static android.R.attr.targetSdkVersion;
+
 import android.Manifest;
 import android.app.ActivityManager;
 import android.app.ProgressDialog;
@@ -26,10 +28,11 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
-import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
+
+import com.yandex.metrica.YandexMetrica;
 
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
@@ -57,8 +60,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-
-import static android.R.attr.targetSdkVersion;
 
 /**
  * MainActivity
@@ -206,12 +207,12 @@ public class MainActivity extends AppCompatActivity {
 
         //  joker: asset handling ///////////////////////
 
+        PreferencesManager preferencesManager = new PreferencesManager(this);
+
         // callback
         OBUtils.RunLambda completion = () -> {
-            PreferencesManager preferencesManager = new PreferencesManager(this);
             if (preferencesManager
                     .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
-                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading = ProgressDialog.show(
                         this, "", "در حال تکمیل فرایند نصب. لطفا شکیبا باشید...", true));
@@ -221,6 +222,8 @@ public class MainActivity extends AppCompatActivity {
                 assetPath = new File(assetPath, "assets");
                 UnitManager manager = new UnitManager(database, assetPath);
                 manager.updateListsAndUnits();
+
+                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading.dismiss());
             }
@@ -265,7 +268,13 @@ public class MainActivity extends AppCompatActivity {
             try {
                 completion.run();
             } catch (Exception e) {
-                e.printStackTrace();
+                YandexMetrica.reportError(
+                        e.getMessage() != null ? e.getMessage() : "Error in setUpData()",
+                        e.getCause());
+
+                // any exception in the process of populating database could cause a crash on next
+                // launches so we must redo the process to ensure that it was successful
+                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
             }
         });
 
