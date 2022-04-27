@@ -139,7 +139,7 @@
 		<vector id="place_14" pos="0.182049,0.180719" parent="container_middle" src="6_onion" scalex="1.1" scaley="1.1" zpos="5.008" />
 		<vector id="place_15" pos="0.821016,0.761489" parent="container_right" src="6_onion" scalex="1.1" scaley="1.1" zpos="5.005" />
 	</event>
-	<event id="6h" sound="food_onion" food="2,6,4" increment="3" >
+	<event id="6h" sound="food_orange" food="2,6,4" increment="3" >
 		<vector id="object_1" pos="0.209312,0.193805" parent="container_left" src="orange" scalex="0.8" scaley="0.8" zpos="5.008" />
 		<vector id="object_2" pos="0.558157,0.550273" parent="container_left" src="orange" scalex="0.8" scaley="0.8" zpos="5.012" />
 		<vector id="object_3" pos="0.215091,0.199974" parent="container_middle" src="orange" scalex="0.8" scaley="0.8" zpos="5" />
@@ -165,7 +165,7 @@
 		<vector id="place_11" pos="0.735203,0.223485" parent="container_middle" src="orange" scalex="0.8" scaley="0.8" zpos="5.005" />
 		<vector id="place_12" pos="0.337779,0.835624" parent="container_middle" src="orange" scalex="0.8" scaley="0.8" zpos="5.002" />
 	</event>
-	<event id="6i" sound="food_onion" food="6,0,6" increment="3" >
+	<event id="6i" sound="food_cake" food="6,0,6" increment="3" >
 		<vector id="object_1" pos="0.211326,0.192533" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5" />
 		<vector id="object_2" pos="0.334967,0.47649" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.001" />
 		<vector id="object_3" pos="0.816164,0.222838" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.006" />
@@ -174,7 +174,7 @@
 		<vector id="object_6" pos="0.213631,0.763318" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.002" />
 		<vector id="object_7" pos="0.29444,0.540176" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.017" />
 		<vector id="object_8" pos="0.516107,0.753164" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.019" />
-		<vector id="object_9" pos="0.189896,0.22803" parent="container_righsam_q_sixbottleshowmanygroupsoftwowilltheymaket" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.016" />
+		<vector id="object_9" pos="0.189896,0.22803" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.016" />
 		<vector id="object_10" pos="0.784492,0.228489" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.022" />
 		<vector id="object_11" pos="0.714779,0.540795" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.02" />
 		<vector id="object_12" pos="0.824141,0.820242" parent="container_right" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.023" />
@@ -191,6 +191,6 @@
 		<vector id="place_11" pos="0.81455,0.775763" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.007" />
 		<vector id="place_12" pos="0.482204,0.208031" parent="container_left" src="cupcake" scalex="0.7" scaley="0.7" zpos="5.005" />
 	</event>
-	<event id="6j" sound="food_onion" food="0,0,0" >
+	<event id="6j" sound="food_cake" food="0,0,0" >
 	</event>
 </events>
