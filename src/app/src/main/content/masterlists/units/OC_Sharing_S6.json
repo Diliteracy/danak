@@ -1,19 +1,5 @@
 [
     {
-        "id": "ciJ",
-        "target": "OC_Sharing_S6",
-        "config": "oc-sharing",
-        "params": "event6",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_0613",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "",
-        "ubIndex": "670"
-    },
-    {
         "id": "6NH",
         "target": "OC_Sharing_S6",
         "config": "oc-sharing",
