@@ -30,6 +30,10 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     int currentLeftNumber = 0, currentMiddleNumber = 0, currentRightNumber = 0;
     public List<String> numbers;
     private boolean actionFinished = false;
+    private String currentScene;
+
+    private OBGroup obGroup1, obGroup2, obGroup3;
+    List<OBControl> options = new ArrayList<>();
 
     public void setSceneXX(String scene) {
         for (OBControl obj : objects) {
@@ -38,13 +42,38 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         }
         super.setSceneXX(scene);
 
+        currentScene = scene;
         objects.clear();
         objects.addAll(filterControls("object_.*"));
+
+        options.clear();
+        obGroup1 = (OBGroup) objectDict.get("dragon_1");
+        obGroup2 = (OBGroup) objectDict.get("dragon_2");
+        obGroup3 = (OBGroup) objectDict.get("dragon_3");
 
     }
 
     public void doMainXX() throws Exception {
         setStatus(STATUS_DRAGGING);
+        switch (currentScene) {
+            case "6c":
+                playAudios("food_carrot");
+                break;
+            case "6d":
+                playAudios("food_turnip");
+                break;
+        }
+
+    }
+
+    private void playAudios(String food) throws Exception {
+        playSfxAudio(food, true);
+
+        playAudioScene("PROMPT", 0, true);
+
+        playAudioScene("PROMPT", 1, true);
+
+        playAudioScene("PROMPT", 2, true);
     }
 
     public void demo6a() throws Exception {
@@ -55,7 +84,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         movePointerToPoint(OB_Maths.locationForRect(
                 0.63f,
                 0.57f,
-                this.bounds()), -55, 0.5f, true);
+                this.bounds()), -55, 0.5f, false);
         waitAudio();
         waitForSecs(0.3f);
 
@@ -63,6 +92,29 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
+        for (Map.Entry<String, OBControl> o : obGroup1.objectDict.entrySet()) {
+            if (o.getKey().contains("smoke_red"))
+                options.add(o.getValue());
+        }
+        for (Map.Entry<String, OBControl> o : obGroup2.objectDict.entrySet()) {
+            if (o.getKey().contains("smoke_red"))
+                options.add(o.getValue());
+        }
+        for (Map.Entry<String, OBControl> o : obGroup3.objectDict.entrySet()) {
+            if (o.getKey().contains("smoke_red"))
+                options.add(o.getValue());
+        }
+        for (OBControl con : options) {
+            attachControl(con);
+            con.show();
+        }
+
+        playSfxAudio("dragon_open", true);
+
+        for (OBControl con : options) {
+            detachControl(con);
+            con.hide();
+        }
         //point to the red button
         movePointerToPoint(OB_Maths.locationForRect(
                 0.10f,
@@ -102,13 +154,19 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         thePointer.hide();
         waitForSecs(0.3);
 
+        setStatus(STATUS_AWAITING_CLICK);
+        actionFinished = true;
+    }
+
+    public void demo6b() throws Exception {
+        loadPointer(POINTER_LEFT);
+
         for (OBControl obj : objects) {
             attachControl(obj);
             obj.show();
         }
 
-        loadPointer(POINTER_LEFT);
-
+        playSfxAudio("food_cabbage", true);
         playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
         waitForSecs(0.3f);
@@ -155,9 +213,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         thePointer.hide();
         waitForSecs(0.7f);
-        //
-        setStatus(STATUS_AWAITING_CLICK);
-        actionFinished = true;
+
+        setStatus(STATUS_DRAGGING);
     }
 
     public void setScene3a() {
@@ -177,13 +234,16 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void action_prepareScene(String scene, Boolean redraw) {
-        numbers = Arrays.asList(eventAttributes.get("food").split(","));
-        currentLeftNumber = Integer.parseInt(numbers.get(0));
-        currentMiddleNumber = Integer.parseInt(numbers.get(1));
-        currentRightNumber = Integer.parseInt(numbers.get(2));
+        if (eventAttributes.get("food") != null) {
+            numbers = Arrays.asList(eventAttributes.get("food").split(","));
+            currentLeftNumber = Integer.parseInt(numbers.get(0));
+            currentMiddleNumber = Integer.parseInt(numbers.get(1));
+            currentRightNumber = Integer.parseInt(numbers.get(2));
 
-        maxFoods = currentLeftNumber + currentMiddleNumber + currentRightNumber;
-        maxCapacity = maxFoods / 3;
+            maxFoods = currentLeftNumber + currentMiddleNumber + currentRightNumber;
+            maxCapacity = maxFoods / 3;
+        }
+
         containers = new HashMap<>();
 
         for (OBControl container : filterControls("container.*")) {
@@ -223,7 +283,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             } else {
                 action_returnObject(object);
             }
-            setStatus(STATUS_AWAITING_CLICK);
+            if (actionFinished)
+                setStatus(STATUS_AWAITING_CLICK);
+            else setStatus(STATUS_DRAGGING);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -266,6 +328,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             }
         }
         if (bestPlacement != null) {
+            object.disable();
+            bestPlacement.disable();
+
             String c = String.valueOf(container.attributes().get("id"));
             String p = String.valueOf(object.attributes().get("parent"));
             if (c.contains("left"))
@@ -425,7 +490,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchRedButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("red_button")) {
+            playSfxAudio("button_open", true);
             actionFinished = false;
+            waitForSecs(0.3f);
             nextScene();
 
         } else {
