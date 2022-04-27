@@ -7,36 +7,25 @@
 		<rectangle id="shelf1" pos="0.503875,0.779675" parent="shelves" src="shelf1" fill="255,100,98" fillopacity="0.559677" zpos="1" hidden="true" x="0.107062" y="0.1187" width="0.793625" height="0.0159843" />
 		<rectangle id="shelf2" pos="0.503875,0.443164" parent="shelves" src="shelf2" fill="255,100,98" fillopacity="0.559677" zpos="1.001" hidden="true" x="0.107062" y="0.435172" width="0.793625" height="0.0159843" />
 		<rectangle id="shelf3" pos="0.503875,0.126692" parent="shelves" src="shelf3" fill="255,100,98" fillopacity="0.559677" zpos="1.002" hidden="true" x="0.107062" y="0.771683" width="0.793625" height="0.0159843" />
-		<vector id="obj_books" pos="0.295799,0.414177" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
-		<vector id="obj_car" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
-		<vector id="obj_crayons" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
-		<vector id="obj_flowers" pos="0.668579,-0.0129373" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
-		<vector id="obj_oranges" pos="0.296796,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
-		<group id="obj_picturegroup"  pos="0.477728,0.393089" src="obj_picturegroup" zpos="2.005">
+		<vector id="obj_books" pos="0.295799,0.414177" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" hidden="true" dest="middle"/>
+		<vector id="obj_car" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" hidden="true" dest="bottom"/>
+		<vector id="obj_crayons" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" hidden="true" dest="bottom"/>
+		<vector id="obj_flowers" pos="0.668579,-0.0129373" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" hidden="true" dest="top" />
+		<vector id="obj_oranges" pos="0.296796,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" hidden="true" dest="top"/>
+		<group id="obj_picturegroup"  pos="0.477728,0.393089" src="obj_picturegroup" zpos="2.005" hidden="true" dest="middle">
 			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
 			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
-		</group>
+		</group >
 
-		<vector id="placeholder_1" pos="0.295799,0.393089" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
-		<vector id="placeholder_2" pos="0.330432,0.761955" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
-		<vector id="placeholder_3" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
-		<vector id="placeholder_4" pos="0.668579,0.0243552" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
-		<vector id="placeholder_5" pos="0.296796,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
-		<group id="placeholder_6"  pos="0.667728,0.393089" src="obj_picturegroup" zpos="2.005">
-			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
-			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
-		</group>
-
-		<vector id="placeholder_7" pos="0.807728,0.393089" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" />
-		<vector id="placeholder_8" pos="0.685686,0.761955" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" />
-		<vector id="placeholder_9" pos="0.330432,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" />
-		<vector id="placeholder_10" pos="0.296796,0.0243552" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" />
-		<vector id="placeholder_11" pos="0.668579,0.0243552" parent="shelves" src="3_oranges" scalex="0.719896" scaley="0.719896" zpos="2.004" />
-		<group id="placeholder_12"  pos="0.295799,0.393089" src="obj_picturegroup" zpos="2.005">
-			<vector id="pictureframe" pos="0.477728,0.393089" src="3_pictureframe" scalex="1.43062" scaley="1.43062" zpos="2" />
-			<image id="picture" pos="0.489961,0.50074" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
-		</group>
-
+		<vector id="placeholder_1" pos="0.295799,0.393089" parent="shelves" src="3_books" scalex="1.05119" scaley="0.936125" zpos="2" hidden="true" dest="middle"/>
+		<vector id="placeholder_2" pos="0.330432,0.741883" parent="shelves" src="3_car" scalex="0.120433" scaley="0.120433" zpos="2.001" hidden="true" dest="bottom"/>
+		<vector id="placeholder_3" pos="0.685686,0.761955" parent="shelves" src="3_crayons" scalex="0.201292" scaley="0.201292" zpos="2.002" hidden="true" dest="bottom"/>
+		<vector id="placeholder_4" pos="0.668579,-0.0129373" parent="shelves" src="3_flowers" scalex="0.79396" scaley="0.79396" zpos="2.003" hidden="true" dest="top" />
+		<vector id="placeholder_5" pos="0.296796,-0.0129373" parent="shelves" src="3_oranges"  scalex="0.79396" scaley="0.79396" zpos="2.004" hidden="true" dest="top"/>
+		<group id="placeholder_6"  pos="0.477728,0.393089" src="obj_picturegroup" zpos="2.005" hidden="true" dest="middle">
+			<vector id="pictureframe" pos="0.557728,0.414177" src="3_pictureframe" scalex="1.05119" scaley="0.936125" zpos="2" />
+			<image id="picture" pos="0.559961,0.414177" parent="pictureframe" src="3_picture" scalex="0.520568" scaley="0.527826" zpos="2.001" />
+		</group >
 
 	</event>
 	<event id="3b" target="obj_oranges" >
@@ -109,27 +98,27 @@
 	</event>
 	<event id="3o" target="top" >
 		<group id="main"  pos="0.409132,0.39031" src="main" shadowcolour="0,0,0" shadowopacity="0.205805" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="2.001">
-			<rectangle id="obj_otherbackrect" pos="0.409132,0.39031" src="otherbackrect" fill="255,100,98" fillopacity="0.559677" stroke="129,129,129" strokewidth="2" zpos="2" hidden="true" widthtracksheight="true" x="0.343151" y="0.0315501" width="0.131962" height="0.717519" pxwidth="135.129" pxheight="551.055" />
+			<rectangle id="otherbackrect" pos="0.409132,0.39031" src="otherbackrect" fill="255,100,98" fillopacity="0.559677" stroke="129,129,129" strokewidth="2" zpos="2" hidden="true" widthtracksheight="true" x="0.343151" y="0.0315501" width="0.131962" height="0.717519" pxwidth="135.129" pxheight="551.055" />
 			<vector id="obj_bottom" pos="0.535768,0.895229" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" fill="255,156,2" zpos="2.005" />
 			<vector id="obj_middle" pos="0.521199,0.540944" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" fill="236,50,186" zpos="2.004" />
-			<vector id="obj_middleish" pos="0.533335,0.715358" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="138,197,62" zpos="2.006" />
-			<circle id="obj_nail" pos="0.522562,0.0316084" parent="otherbackrect" src="nail" fill="188,188,188" stroke="114,117,119" strokewidth="1" zpos="2.007" x="0.47816" y="0.0207202" width="0.0888041" height="0.0217764" />
-			<path id="obj_thread" pos="0.522562,0.443152" parent="otherbackrect" src="thread" fill="188,188,188" stroke="129,129,129" strokewidth="2" zpos="2.001" d="M0.5226 0.03225L0.5226 0.8541" />
+			<vector id="obj_forth" pos="0.533335,0.715358" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="138,197,62" zpos="2.006" />
+			<circle id="nail" pos="0.522562,0.0316084" parent="otherbackrect" src="nail" fill="188,188,188" stroke="114,117,119" strokewidth="1" zpos="2.007" x="0.47816" y="0.0207202" width="0.0888041" height="0.0217764" />
+			<path id="thread" pos="0.522562,0.443152" parent="otherbackrect" src="thread" fill="188,188,188" stroke="129,129,129" strokewidth="2" zpos="2.001" d="M0.5226 0.03225L0.5226 0.8541" />
 			<vector id="obj_top" pos="0.536722,0.173637" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" zpos="2.002" />
-			<vector id="obj_topish" pos="0.538509,0.360775" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="248,235,49" zpos="2.003" />
+			<vector id="obj_second" pos="0.538509,0.360775" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="248,235,49" zpos="2.003" />
 		</group>
 		<vector id="other" pos="0.813965,0.654948" src="3_chair" scalex="0.971371" scaley="0.971371" zpos="2" />
 	</event>
 	<event id="3p" target="bottom" >
 		<group id="main"  pos="0.409132,0.39031" src="main" shadowcolour="0,0,0" shadowopacity="0.205805" shadowradius="3" shadowxoffset="3" shadowyoffset="3" zpos="2.001">
-			<rectangle id="obj_otherbackrect" pos="0.409132,0.39031" src="otherbackrect" fill="255,100,98" fillopacity="0.559677" stroke="129,129,129" strokewidth="2" zpos="2" hidden="true" widthtracksheight="true" x="0.343151" y="0.0315501" width="0.131962" height="0.717519" pxwidth="135.129" pxheight="551.055" />
+			<rectangle id="otherbackrect" pos="0.409132,0.39031" src="otherbackrect" fill="255,100,98" fillopacity="0.559677" stroke="129,129,129" strokewidth="2" zpos="2" hidden="true" widthtracksheight="true" x="0.343151" y="0.0315501" width="0.131962" height="0.717519" pxwidth="135.129" pxheight="551.055" />
 			<vector id="obj_bottom" pos="0.535768,0.895229" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" fill="255,156,2" zpos="2.005" />
 			<vector id="obj_middle" pos="0.521199,0.540944" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" fill="236,50,186" zpos="2.004" />
-			<vector id="obj_middleish" pos="0.533335,0.715358" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="138,197,62" zpos="2.006" />
-			<circle id="obj_nail" pos="0.522562,0.0316084" parent="otherbackrect" src="nail" fill="188,188,188" stroke="114,117,119" strokewidth="1" zpos="2.007" x="0.47816" y="0.0207202" width="0.0888041" height="0.0217764" />
-			<path id="obj_thread" pos="0.522562,0.443152" parent="otherbackrect" src="thread" fill="188,188,188" stroke="129,129,129" strokewidth="2" zpos="2.001" d="M0.5226 0.03225L0.5226 0.8541" />
+			<vector id="obj_forth" pos="0.533335,0.715358" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="138,197,62" zpos="2.006" />
+			<circle id="nail" pos="0.522562,0.0316084" parent="otherbackrect" src="nail" fill="188,188,188" stroke="114,117,119" strokewidth="1" zpos="2.007" x="0.47816" y="0.0207202" width="0.0888041" height="0.0217764" />
+			<path id="thread" pos="0.522562,0.443152" parent="otherbackrect" src="thread" fill="188,188,188" stroke="129,129,129" strokewidth="2" zpos="2.001" d="M0.5226 0.03225L0.5226 0.8541" />
 			<vector id="obj_top" pos="0.536722,0.173637" parent="otherbackrect" src="3_star" scalex="2.01918" scaley="2.01918" zpos="2.002" />
-			<vector id="obj_topish" pos="0.538509,0.360775" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="248,235,49" zpos="2.003" />
+			<vector id="obj_second" pos="0.538509,0.360775" parent="otherbackrect" src="3_star" scalex="1.73459" scaley="1.73459" fill="248,235,49" zpos="2.003" />
 		</group>
 		<vector id="other" pos="0.813965,0.654948" src="3_chair" scalex="0.971371" scaley="0.971371" zpos="2" />
 	</event>

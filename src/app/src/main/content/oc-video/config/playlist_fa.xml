@@ -24,9 +24,10 @@
     <video id="servat" frame="servat" file="servat.mp4" subtitles="servat.srt" title="ث"/>
     <video id="joghd" frame="joghd" file="joghd.mp4" subtitles="joghd.srt" title="ج"/>
     <video id="chel" frame="chel" file="chel.mp4" subtitles="chel.srt" title="چ"/>
-    <video id="halazun" frame="halazun" file="halazun.mp4" subtitles="halazun.srt" title="ح"/>
+    <video id="halazon" frame="halazon" file="halazon.mp4" subtitles="halazon.srt" title="ح"/>
     <video id="khorus" frame="khorus" file="khorus.mp4" subtitles="khorus.srt" title="خ"/>
     <video id="darkob" frame="darkob" file="darkob.mp4" subtitles="darkob.srt" title="د"/>
+    <video id="zarehbin" frame="zarehbin" file="zarehbin.mp4" subtitles="zarehbin.srt" title="ذ"/>
     <video id="robah" frame="robah" file="robah.mp4" subtitles="robah.srt" title="ر"/>
     <video id="zagh l" frame="zagh l" file="zagh l.mp4" subtitles="zagh l.srt" title="ز"/>
     <video id="jonko" frame="jonko" file="jonko.mp4" subtitles="jonko.srt" title="ژ"/>
@@ -44,10 +45,11 @@
     <video id="gorbeh" frame="gorbeh" file="gorbeh.mp4" subtitles="gorbeh.srt" title="گ"/>
     <video id="lak_plan_11_1" frame="lak_plan_11_1" file="lak_plan_11_1.mp4" subtitles="lak_plan_11_1.srt" title="ل"/>
     <video id="mar_m" frame="mar_m" file="mar_m.mp4" subtitles="mar_m.srt" title="م"/>
-    <video id="nagang 1" frame="nagang 1" file="nagang 1.mp4" subtitles="nagang 1.srt" title="ن"/>
+    <video id="nahang 1" frame="nahang 1" file="nahang 1.mp4" subtitles="nahang 1.srt" title="ن"/>
     <video id="vazagh" frame="vazagh" file="vazagh.mp4" subtitles="vazagh.srt" title="و"/>
     <video id="hashtpa logo" frame="hashtpa logo" file="hashtpa logo.mp4" subtitles="hashtpa logo.srt" title="ه"/>
     <video id="yuz L" frame="yuz L" file="yuz L.mp4" subtitles="yuz L.srt" title="ی"/>
+    <video id="4shanbesoori" frame="4shanbesoori" file="4shanbesoori.mp4" subtitles="4shanbesoori.srt" title="چهارشنبه سوری"/>
 
 <!--    <video id="8.finger_counting_5plus4" frame="8.finger_counting_5plus4" file="8.finger_counting_5plus4.mp4" subtitles="8.finger_counting_5plus4.srt" title="5+4"/>-->
 <!--    <video id="9.finger_counting_9minus3" frame="9.finger_counting_9minus3" file="9.finger_counting_9minus3.mp4" subtitles="9.finger_counting_9minus3.srt" title="9-3"/>-->

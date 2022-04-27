@@ -105,6 +105,8 @@ public class SessionController {
     private long lastActiveUserId = -1;
     private boolean isInExplorerMode = false;
     private int currentExplorerModePage = 1;
+    private int nightModeStartHour, nightModeEndHour;
+    private boolean isTimeInNightHours;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -159,11 +161,11 @@ public class SessionController {
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnNext((ignored) -> {
-                    int nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
-                    int nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
-                    boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                    nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
+                    nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
+                    isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
                             nightModeStartHour, nightModeEndHour);
-                    if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu)) {
+                    if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
                         cleanUpAllSections();
                         new DisallowHourMenu().open(0,
                                 "presenterName=" + getPresenterNameOfActiveList());
@@ -855,7 +857,7 @@ public class SessionController {
 
         int completedUnitsCount =
                 doOnIoThread(() -> database.userActivityDAO()
-                        .getUserCompletedUnitsCountInList(currentUserId, listId)).intValue();
+                        .getLastUserActivityStepInList(currentUserId, listId)).intValue();
         int totalUnitsCount =
                 doOnIoThread(() -> database.unitListDAO()
                         .getUnitDistinctCountByListId(listId)).intValue();
@@ -865,6 +867,7 @@ public class SessionController {
                 .setCurrentListProgress(completedUnitsCount, totalUnitsCount);
         OBSystemsManager.sharedManager
                 .setCurrentListProgressPercentage(completedUnitsCount, totalUnitsCount);
+        OBSystemsManager.sharedManager.refreshStatus();
     }
 
     ////////////////////// About Us ////////////////////////////
@@ -1007,6 +1010,39 @@ public class SessionController {
             isInExplorerMode = true;
             new GridMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
+        if (password.startsWith("progress")) {
+            long currentUserId = preferencesManager.getUnitExtraDataManager()
+                    .getCurrentUser();
+            long listId = preferencesManager.getUnitExtraDataManager()
+                    .getActiveStudyList(currentUserId);
+
+            int totalUnitsCount =
+                    doOnIoThread(() -> database.unitListDAO()
+                            .getUnitDistinctCountByListId(listId)).intValue();
+
+            if (!password.substring(8).isEmpty()
+                    && StringUtils.isNumeric(password.substring(8))
+                    && Integer.parseInt(password.substring(8)) >= 0
+                    && Integer.parseInt(password.substring(8)) <= totalUnitsCount) {
+                doOnIoThread(() -> database.userActivityDAO()
+                        .clearUserActivity(currentUserId, listId));
+
+                if (Integer.parseInt(password.substring(8)) != 0) {
+                    long unitListId = doOnIoThread(() -> database.unitListDAO()
+                            .getUnitList(listId, Integer.parseInt(password.substring(8))).getId());
+                    doOnIoThread(() -> database.userActivityDAO()
+                            .setUserActivity(new UserActivityEntity(currentUserId, unitListId,
+                                    System.currentTimeMillis(), true)));
+                }
+
+                updateListStatusLabel();
+                chooseUnits();
+            } else {
+                Toast.makeText(MainActivity.mainActivity, "مقدار صحیح وارد کنید.",
+                        Toast.LENGTH_LONG).show();
+            }
             return;
         }
         if (ConfigManager.getInstance().getOverviewPassword().equals(password)) {
@@ -1156,6 +1192,20 @@ public class SessionController {
                 goToNextStudyUnit();
             }
         }
+
+        isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+        } else if (!isTimeInNightHours && currentSection instanceof IDisallowHourMenu) {
+            cleanUpAllSections();
+            showProperMenu();
+        }
+
+
+
     }
 
     private void startUnit(final UnitEntity unit, boolean hideBackButton) {
@@ -1344,7 +1394,7 @@ public class SessionController {
         }
 
         if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                && !disallowHourObservable.isDisposed()) {
+                && !disallowHourObservable.isDisposed() && currentSection instanceof IMenu) {
             return;
         }
 
