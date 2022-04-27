@@ -98,29 +98,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
 
-//        for (Map.Entry<String, OBControl> o : obGroup1.objectDict.entrySet()) {
-//            if (o.getKey().contains("smoke_red"))
-//                options.add(o.getValue());
-//        }
-//        for (Map.Entry<String, OBControl> o : obGroup2.objectDict.entrySet()) {
-//            if (o.getKey().contains("smoke_red"))
-//                options.add(o.getValue());
-//        }
-//        for (Map.Entry<String, OBControl> o : obGroup3.objectDict.entrySet()) {
-//            if (o.getKey().contains("smoke_red"))
-//                options.add(o.getValue());
-//        }
-//        for (OBControl con : options) {
-//            attachControl(con);
-//            con.show();
-//        }
+        playSfxAudio("dragon_open", false);
+        leftDragon.animateRedSmoke(0.5f, false);
+        middleDragon.animateRedSmoke(0.5f, false);
+        rightDragon.animateRedSmoke(0.5f, true);
+        waitSFX();
 
-        playSfxAudio("dragon_open", true);
-
-        for (OBControl con : options) {
-            detachControl(con);
-            con.hide();
-        }
         //point to the red button
         movePointerToPoint(OB_Maths.locationForRect(
                 0.10f,
