@@ -31,7 +31,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     int currentLeftNumber = 0, currentMiddleNumber = 0, currentRightNumber = 0;
     public List<String> numbers;
     private boolean actionFinished = false;
-    private String currentScene;
 
     private OBGroup obGroup1, obGroup2, obGroup3;
     List<OBControl> options = new ArrayList<>();
@@ -43,7 +42,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         }
         super.setSceneXX(scene);
 
-        currentScene = scene;
         objects.clear();
         objects.addAll(filterControls("object_.*"));
 
@@ -144,7 +142,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             obj.show();
         }
 
-        playSfxAudio("food_cabbage", true);
+
+        playSfxAudio(eventAttributes.get("sound"), true);
         playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
         waitForSecs(0.3f);
@@ -192,55 +191,57 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         thePointer.hide();
         waitForSecs(0.7f);
 
-        setStatus(STATUS_DRAGGING);
+        startScene(STATUS_DRAGGING);
     }
 
     public void demo6c() throws Exception {
-        playSfxAudio("food_carrot", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6d() throws Exception {
-        playSfxAudio("food_turnip", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6e() throws Exception {
-        playSfxAudio("food_cucumber", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6f() throws Exception {
-        playSfxAudio("food_potato", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6g() throws Exception {
-        playSfxAudio("food_onion", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6h() throws Exception {
-        playSfxAudio("food_orange", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6i() throws Exception {
-        playSfxAudio("food_cake", true);
+        playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_DRAGGING);
     }
 
     public void demo6j() throws Exception {
-        playSfxAudio("food_cake", true);
 
-        startScene(STATUS_DRAGGING);
+        playAudioScene("DEMO",0,true);
+        playAudioScene("DEMO",1,true);
+        playAudioScene("DEMO",2,true);
+        playAudioScene("DEMO",3,true);
     }
 
     public void setScene3a() {
@@ -303,13 +304,13 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                         playAudioQueuedScene("PROMPT2", 0.3f, false);
                     }
                 } else {
-                    action_wrongAnswer(object);
+                    action_wrongAnswer();
                     action_returnObject(object);
                 }
             } else {
                 action_returnObject(object);
             }
-            if (actionFinished)
+            if (currentLeftNumber == currentMiddleNumber && currentLeftNumber == currentRightNumber)
                 setStatus(STATUS_AWAITING_CLICK);
             else setStatus(STATUS_DRAGGING);
         } catch (Exception e) {
@@ -358,19 +359,19 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             bestPlacement.disable();
 
             String c = String.valueOf(container.attributes().get("id"));
-            String p = String.valueOf(object.attributes().get("parent"));
-            if (c.contains("left"))
+            String obj = String.valueOf(object.attributes().get("parent"));
+            if (c.contains("left") && !obj.contains("left"))
                 currentLeftNumber++;
-            else if (c.contains("middle"))
+            else if (c.contains("middle") && !obj.contains("middle"))
                 currentMiddleNumber++;
-            else if (c.contains("right"))
+            else if (c.contains("right") && !obj.contains("right"))
                 currentRightNumber++;
 
-            if (p.contains("left"))
+            if (obj.contains("left") && !c.contains("left"))
                 currentLeftNumber--;
-            else if (p.contains("middle"))
+            else if (obj.contains("middle") && !c.contains("middle"))
                 currentMiddleNumber--;
-            else if (p.contains("right"))
+            else if (obj.contains("right") && !c.contains("right"))
                 currentRightNumber--;
 
             playSfxAudio("place_object", false);
@@ -424,7 +425,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             return false;
     }
 
-    public void action_wrongAnswer(OBControl target) throws Exception {
+    public void action_wrongAnswer() throws Exception {
         gotItWrongWithSfx();
         playAudioQueuedScene("INCORRECT", 0.3f, false);
     }
@@ -453,7 +454,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                         }
                     });
                 }
-            } else if (action_isFeedingFinished()) {
+            } else if (action_isPlacementOver() && action_isFeedingFinished()) {
                 control2 = finger(0, 0, filterControls("red_button"), pt);
                 if (control2 != null && control2.isEnabled()) {
                     OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -516,10 +517,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchRedButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("red_button")) {
-            playSfxAudio("button_open", true);
-            actionFinished = false;
-            waitForSecs(0.3f);
-            nextScene();
+            if (action_isFeedingFinished()) {
+                playSfxAudio("button_open", true);
+                actionFinished = false;
+                waitForSecs(0.3f);
+                nextScene();
+            }
 
         } else {
             gotItWrongWithSfx();
