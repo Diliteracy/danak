@@ -1004,45 +1004,45 @@
 	</g>
 </g>
 <g id="smoke_red" display="none">
-	<g>
-		
-			<radialGradient id="SVGID_1_" cx="-3.4705" cy="2209.6396" r="59.25" gradientTransform="matrix(1 0 0 1 68 -2080.0664)" gradientUnits="userSpaceOnUse">
+	<g display="inline">
+
+			<radialGradient id="SVGID_1_" cx="-8.751" cy="2232.6938" r="59.2495" gradientTransform="matrix(1 0 0 1 68 -2103.1201)" gradientUnits="userSpaceOnUse">
+			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
+				<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
+		</radialGradient>
+		<circle fill="url(#SVGID_1_)" cx="59.249" cy="129.573" r="59.25"/>
+
+		<radialGradient id="SVGID_2_" cx="3.333" cy="2217.981" r="34.25" gradientTransform="matrix(1 0 0 1 68 -2103.1201)" gradientUnits="userSpaceOnUse">
 			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
 			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
 		</radialGradient>
-		<circle fill="url(#SVGID_1_)" cx="64.53" cy="129.573" r="59.25"/>
-		
-			<radialGradient id="SVGID_2_" cx="8.6135" cy="2194.9277" r="34.25" gradientTransform="matrix(1 0 0 1 68 -2080.0664)" gradientUnits="userSpaceOnUse">
+		<circle fill="url(#SVGID_2_)" cx="71.333" cy="114.861" r="34.25"/>
+
+		<radialGradient id="SVGID_3_" cx="14.416" cy="2204.27" r="25.0488" gradientTransform="matrix(1 0 0 1 68 -2103.1201)" gradientUnits="userSpaceOnUse">
 			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
 			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
 		</radialGradient>
-		<circle fill="url(#SVGID_2_)" cx="76.614" cy="114.862" r="34.25"/>
-		
-			<radialGradient id="SVGID_3_" cx="19.697" cy="2181.2168" r="25.0491" gradientTransform="matrix(1 0 0 1 68 -2080.0664)" gradientUnits="userSpaceOnUse">
-			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
-			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
-		</radialGradient>
-		<circle fill="url(#SVGID_3_)" cx="87.697" cy="101.15" r="25.049"/>
+		<circle fill="url(#SVGID_3_)" cx="82.416" cy="101.149" r="25.049"/>
 	</g>
-	<g>
-		
-			<radialGradient id="SVGID_4_" cx="-2851.5134" cy="2211.2686" r="59.25" gradientTransform="matrix(-1 0 0 1 -2663.2183 -2080.0664)" gradientUnits="userSpaceOnUse">
+		<g display="inline">
+
+			<radialGradient id="SVGID_4_" cx="-2986.5039" cy="2234.3228" r="59.2493" gradientTransform="matrix(-1 0 0 1 -2803.4883 -2103.1201)" gradientUnits="userSpaceOnUse">
 			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
-			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
+				<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
 		</radialGradient>
-		<circle fill="url(#SVGID_4_)" cx="188.295" cy="131.202" r="59.25"/>
-		
-			<radialGradient id="SVGID_5_" cx="-2839.4294" cy="2196.5576" r="34.25" gradientTransform="matrix(-1 0 0 1 -2663.2183 -2080.0664)" gradientUnits="userSpaceOnUse">
+			<circle fill="url(#SVGID_4_)" cx="183.016" cy="131.202" r="59.25"/>
+
+			<radialGradient id="SVGID_5_" cx="-2974.4199" cy="2219.6099" r="34.25" gradientTransform="matrix(-1 0 0 1 -2803.4883 -2103.1201)" gradientUnits="userSpaceOnUse">
 			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
-			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
+				<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
 		</radialGradient>
-		<circle fill="url(#SVGID_5_)" cx="176.211" cy="116.491" r="34.25"/>
-		
-			<radialGradient id="SVGID_6_" cx="-2828.3464" cy="2182.8457" r="25.0498" gradientTransform="matrix(-1 0 0 1 -2663.2183 -2080.0664)" gradientUnits="userSpaceOnUse">
+			<circle fill="url(#SVGID_5_)" cx="170.932" cy="116.49" r="34.25"/>
+
+			<radialGradient id="SVGID_6_" cx="-2963.3364" cy="2205.8979" r="25.05" gradientTransform="matrix(-1 0 0 1 -2803.4883 -2103.1201)" gradientUnits="userSpaceOnUse">
 			<stop  offset="0" style="stop-color:#ED1C24;stop-opacity:0.5"/>
-			<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
+				<stop  offset="0.7117" style="stop-color:#ED1C24;stop-opacity:0"/>
 		</radialGradient>
-		<circle fill="url(#SVGID_6_)" cx="165.128" cy="102.779" r="25.05"/>
+			<circle fill="url(#SVGID_6_)" cx="159.848" cy="102.778" r="25.05"/>
 	</g>
 </g>
 <g id="smoke_yellow" display="none">
