@@ -87,6 +87,32 @@ public class OC_Dragon {
     }
 
     /**
+     * Show yellow smoke's animation
+     *
+     * @param duration animation duration in seconds
+     * @param wait     true will make thread wait for the animation to be completed
+     */
+    public void animateYellowSmoke(float duration, boolean wait) {
+        faceFront();
+        dragon.objectDict.get("smoke_yellow").show();
+
+        OBAnimationGroup.chainAnimations(
+                Arrays.asList(
+                        Collections.singletonList(
+                                OBAnim.opacityAnim(0f, dragon.objectDict.get("smoke_yellow"))),
+                        Collections.singletonList(
+                                OBAnim.opacityAnim(1.0f, dragon.objectDict.get("smoke_yellow")))
+                ),
+                Arrays.asList(duration, duration),
+                wait,
+                Arrays.asList(OBAnim.ANIM_EASE_IN_EASE_OUT, OBAnim.ANIM_EASE_IN_EASE_OUT),
+                1,
+                () -> dragon.objectDict.get("smoke_yellow").hide(),
+                controller
+        );
+    }
+
+    /**
      * Set face and body expression of dragon.
      * @param expression the expression to be set.
      * @see Expression
