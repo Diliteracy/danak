@@ -3,7 +3,8 @@ package org.onebillion.onecourse.unit.oc_sharing;
 import android.graphics.PointF;
 import android.view.View;
 
-
+import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
@@ -15,9 +16,11 @@ import org.onebillion.onecourse.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Created by zahra hosseini
@@ -25,6 +28,7 @@ import java.util.List;
 public class OC_Sharing_S6 extends OC_Generic_Event {
 
     private final List<OBControl> objects = new ArrayList<>();
+    private final List<PointF> objectsOriginalPosition = new ArrayList<>();
     private final HashMap<String, List<OBControl>> containers = new HashMap<>();
     private int maxFoods;
     private int maxCapacity;
@@ -44,6 +48,26 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         objects.clear();
         objects.addAll(filterControls("object_.*"));
+        objectsOriginalPosition.clear();
+        Random rand = new Random();
+        for (OBControl obj : objects) {
+            objectsOriginalPosition.add(obj.copy().position());
+            obj.setTop(obj.bottom() - this.bounds().height());
+            int bounceDirection = rand.nextInt(3);
+            switch (bounceDirection) {
+                case 0:
+                    // bounce left
+                    obj.setLeft(obj.left() + 20f);
+                    break;
+                case 1:
+                    // bounce in place. do nothing
+                    break;
+                case 2:
+                    // bounce right
+                    obj.setLeft(obj.left() - 20f);
+                    break;
+            }
+        }
     }
 
     public void setScene6a() {
@@ -146,7 +170,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     public void demo6b() throws Exception {
         loadPointer(POINTER_LEFT);
 
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
+
         playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
         waitForSecs(0.3f);
@@ -198,42 +224,49 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6c() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6d() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6e() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6f() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6g() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6h() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6i() throws Exception {
+        animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
         startScene(STATUS_WAITING_FOR_DRAG);
@@ -552,5 +585,42 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 this);
     }
 
-
+    private void animateDropFoodsOnContainers() {
+        for (int i = 0; i < objects.size(); i++) {
+            OBControl obj = objects.get(i);
+            PointF objOriginalPosition = objectsOriginalPosition.get(i);
+            OBUtils.runOnOtherThread(() -> {
+                OBAnimationGroup.runAnims(
+                        Collections.singletonList(
+                                OBAnim.moveAnim(new PointF(obj.position().x,
+                                        objOriginalPosition.y), obj)
+                        ),
+                        0.3f,
+                        true,
+                        OBAnim.ANIM_LINEAR,
+                        this
+                );
+                OBAnimationGroup.runAnims(
+                        Collections.singletonList(
+                                OBAnim.moveAnim(new PointF(objOriginalPosition.x,
+                                        obj.position().y - 20f), obj)
+                        ),
+                        0.1f,
+                        true,
+                        OBAnim.ANIM_LINEAR,
+                        this
+                );
+                OBAnimationGroup.runAnims(
+                        Collections.singletonList(
+                                OBAnim.moveAnim(new PointF(obj.position().x,
+                                        obj.position().y + 20f), obj)
+                        ),
+                        0.1f,
+                        true,
+                        OBAnim.ANIM_LINEAR,
+                        this
+                );
+            });
+        }
+    }
 }
