@@ -157,22 +157,26 @@ public class OC_Dragon {
                 dragon.objectDict.get("body").show();
                 dragon.objectDict.get("head_neutral").show();
                 dragon.objectDict.get("neutral").show();
+                dragon.objectDict.get("wrinkles").show();
                 break;
             case ANGRY:
                 dragon.objectDict.get("body_angry").show();
                 dragon.objectDict.get("head_neutral").show();
                 dragon.objectDict.get("angry").show();
+                dragon.objectDict.get("wrinkles").show();
                 break;
             case HAPPY:
                 dragon.objectDict.get("body").show();
                 dragon.objectDict.get("head_happy").show();
                 dragon.objectDict.get("happy").show();
+                dragon.objectDict.get("wrinkles").show();
                 break;
             case ENVIOUS_RIGHT:
                 if (dragon.objectDict.get("envious_right") != null) {
                     dragon.objectDict.get("envious_right").show();
                     dragon.objectDict.get("body").show();
                     dragon.objectDict.get("head_neutral").show();
+                    dragon.objectDict.get("wrinkles").show();
                 } else {
                     setExpression(Expression.ENVIOUS_LEFT);
                 }
@@ -182,6 +186,7 @@ public class OC_Dragon {
                     dragon.objectDict.get("envious_left").show();
                     dragon.objectDict.get("body").show();
                     dragon.objectDict.get("head_neutral").show();
+                    dragon.objectDict.get("wrinkles").show();
                 } else {
                     setExpression(Expression.ENVIOUS_RIGHT);
                 }
@@ -190,6 +195,7 @@ public class OC_Dragon {
                 dragon.objectDict.get("body").show();
                 dragon.objectDict.get("head_neutral").show();
                 dragon.objectDict.get("smug").show();
+                dragon.objectDict.get("wrinkles").show();
                 break;
         }
     }
