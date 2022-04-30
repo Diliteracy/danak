@@ -155,6 +155,11 @@ public class OC_Dragon {
                     setExpression(Expression.ENVIOUS_RIGHT);
                 }
                 break;
+            case SMUG:
+                dragon.objectDict.get("body").show();
+                dragon.objectDict.get("head_neutral").show();
+                dragon.objectDict.get("smug").show();
+                break;
         }
     }
 
@@ -169,6 +174,6 @@ public class OC_Dragon {
     }
 
     enum Expression {
-        NEUTRAL, ANGRY, HAPPY, ENVIOUS_RIGHT, ENVIOUS_LEFT
+        NEUTRAL, ANGRY, HAPPY, ENVIOUS_RIGHT, ENVIOUS_LEFT, SMUG
     }
 }
