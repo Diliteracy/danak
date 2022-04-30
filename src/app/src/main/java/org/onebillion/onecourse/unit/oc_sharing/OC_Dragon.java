@@ -86,6 +86,11 @@ public class OC_Dragon {
         );
     }
 
+    /**
+     * Set face and body expression of dragon.
+     * @param expression the expression to be set.
+     * @see Expression
+     */
     public void setExpression(Expression expression) {
         for (Map.Entry<String, OBControl> entry : dragon.objectDict.entrySet()) {
             entry.getValue().hide();
