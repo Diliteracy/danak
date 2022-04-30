@@ -3,9 +3,11 @@ package org.onebillion.onecourse.unit.oc_sharing;
 import android.graphics.PointF;
 import android.view.View;
 
+
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.onecourse.widget.OBControl;
@@ -144,12 +146,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     public void demo6b() throws Exception {
         loadPointer(POINTER_LEFT);
 
-        for (OBControl obj : objects) {
-            attachControl(obj);
-            obj.show();
-        }
-
-
         playSfxAudio(eventAttributes.get("sound"), true);
         playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
@@ -245,10 +241,13 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void demo6j() throws Exception {
 
-        playAudioScene("DEMO",0,true);
-        playAudioScene("DEMO",1,true);
-        playAudioScene("DEMO",2,true);
-        playAudioScene("DEMO",3,true);
+        playAudioScene("DEMO", 0, true);
+        playAudioScene("DEMO", 1, true);
+        playAudioScene("DEMO", 2, true);
+        playAudioScene("DEMO", 3, true);
+
+        SessionController.getInstance().unitCompleted(this);
+
     }
 
     public void setScene3a() {
@@ -461,7 +460,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 if (control2 != null && control2.isEnabled()) {
                     OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                         public void run() throws Exception {
-                            action_touchRedButton(control2);
+                            if (action_isFeedingFinished()) {
+                                action_touchRedButton(control2);
+                            }
                         }
                     });
                 }
@@ -519,12 +520,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchRedButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("red_button")) {
-            if (action_isFeedingFinished()) {
-                playSfxAudio("button_open", true);
-                actionFinished = false;
-                waitForSecs(0.3f);
-                nextScene();
-            }
+            actionFinished = false;
+            playSfxAudio("button_open", true);
+            nextScene();
 
         } else {
             gotItWrongWithSfx();
@@ -541,4 +539,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 setStatus(status),
                 this);
     }
+
+
 }
