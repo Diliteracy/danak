@@ -6,12 +6,14 @@ import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created by Mohammad Hanifi
@@ -84,6 +86,47 @@ public class OC_Dragon {
         );
     }
 
+    public void setExpression(Expression expression) {
+        for (Map.Entry<String, OBControl> entry : dragon.objectDict.entrySet()) {
+            entry.getValue().hide();
+        }
+        switch (expression) {
+            case NEUTRAL:
+                dragon.objectDict.get("body").show();
+                dragon.objectDict.get("head_neutral").show();
+                dragon.objectDict.get("neutral").show();
+                break;
+            case ANGRY:
+                dragon.objectDict.get("body_angry").show();
+                dragon.objectDict.get("head_neutral").show();
+                dragon.objectDict.get("angry").show();
+                break;
+            case HAPPY:
+                dragon.objectDict.get("body").show();
+                dragon.objectDict.get("head_happy").show();
+                dragon.objectDict.get("happy").show();
+                break;
+            case ENVIOUS_RIGHT:
+                if (dragon.objectDict.get("envious_right") != null) {
+                    dragon.objectDict.get("envious_right").show();
+                    dragon.objectDict.get("body").show();
+                    dragon.objectDict.get("head_neutral").show();
+                } else {
+                    setExpression(Expression.ENVIOUS_LEFT);
+                }
+                break;
+            case ENVIOUS_LEFT:
+                if (dragon.objectDict.get("envious_left") != null) {
+                    dragon.objectDict.get("envious_left").show();
+                    dragon.objectDict.get("body").show();
+                    dragon.objectDict.get("head_neutral").show();
+                } else {
+                    setExpression(Expression.ENVIOUS_RIGHT);
+                }
+                break;
+        }
+    }
+
     public void faceSide() {
         dragon.hide();
         walkingDragon.show();
@@ -92,5 +135,9 @@ public class OC_Dragon {
     public void faceFront() {
         walkingDragon.hide();
         dragon.show();
+    }
+
+    enum Expression {
+        NEUTRAL, ANGRY, HAPPY, ENVIOUS_RIGHT, ENVIOUS_LEFT
     }
 }
