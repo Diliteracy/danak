@@ -494,27 +494,39 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void action_fin() {
-        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
-            public void run() throws Exception {
-                gotItRightBigTick(true);
-                waitForSecs(0.3f);
-                //
-                playAudioQueuedScene("CORRECT", 0.3f, true);
-                waitForSecs(0.3f);
-                //
-                playAudioQueuedScene("FINAL", 0.3f, true);
-                waitForSecs(0.3f);
-                //
-                if (performSel("finDemo", currentEvent())) {
-                    waitForSecs(0.3f);
-                }
-                //
-                playAudioQueuedScene("REPEAT2", 0.3f, false);
+        OBUtils.runOnOtherThread(() -> {
+            leftDragon.animateEatFood(containers.get("container_left"), 0.5f, false);
+            middleDragon.animateEatFood(containers.get("container_middle"), 0.5f, false);
+            rightDragon.animateEatFood(containers.get("container_right"), 0.5f, true);
 
-                setStatus(STATUS_AWAITING_CLICK);
+            playSfxAudio("burp_1", false);
+            leftDragon.showMouthOpen();
+            middleDragon.showMouthOpen();
+            rightDragon.showMouthOpen();
+            waitSFX();
 
-                actionFinished = true;
+            leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+            middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+            rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
+            //
+            playAudioQueuedScene("CORRECT", 0.3f, true);
+            waitForSecs(0.3f);
+            //
+            playAudioQueuedScene("FINAL", 0.3f, true);
+            waitForSecs(0.3f);
+            //
+            if (performSel("finDemo", currentEvent())) {
+                waitForSecs(0.3f);
             }
+            //
+            playAudioQueuedScene("REPEAT2", 0.3f, false);
+
+            setStatus(STATUS_AWAITING_CLICK);
+
+            actionFinished = true;
         });
     }
 
