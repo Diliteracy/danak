@@ -73,6 +73,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     break;
             }
         }
+
     }
 
     public void setScene6a() {
@@ -175,7 +176,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         thePointer.hide();
         waitForSecs(0.3);
 
-        setStatus(STATUS_AWAITING_CLICK);
+        setStatus(STATUS_WAITING_FOR_DRAG);
         actionFinished = true;
     }
 
@@ -324,7 +325,15 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         for (OBControl container : filterControls("container.*")) {
             //
-            containers.put((String) container.attributes().get("id"), new ArrayList<>(maxCapacity));
+            containers.put((String) container.attributes().get("id"), new ArrayList<>());
+            for (OBControl obj : filterControls("object.*")) {
+                if (obj.attributes().get("parent").equals("container_middle"))
+                    containers.get("container_middle").add(obj);
+                else if (obj.attributes().get("parent").equals("container_left"))
+                    containers.get("container_left").add(obj);
+                else if (obj.attributes().get("parent").equals("container_right"))
+                    containers.get("container_right").add(obj);
+            }
         }
         for (OBControl control : filterControls("object.*")) {
             control.setProperty("originalPosition", OC_Generic.copyPoint(control.position()));
@@ -334,7 +343,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         for (OBControl control : filterControls("place.*")) {
             control.hide();
         }
-
     }
 
     public void checkDragAtPoint(PointF pt) {
@@ -354,7 +362,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 action_returnObject(object);
             }
             if (currentLeftNumber == currentMiddleNumber && currentLeftNumber == currentRightNumber)
-                setStatus(STATUS_AWAITING_CLICK);
+                setStatus(STATUS_WAITING_FOR_DRAG);
             else setStatus(STATUS_WAITING_FOR_DRAG);
         } catch (Exception e) {
             e.printStackTrace();
@@ -367,7 +375,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public boolean action_isContainerAvailable(OBControl container) {
-        List<OBControl> containersUsed = new ArrayList<>();
+        /*List<OBControl> containersUsed = new ArrayList<>();
         for (OBControl control : filterControls("container.*")) {
             if (containers.get(control.attributes().get("id")).size() > 0) {
                 containersUsed.add(control);
@@ -380,7 +388,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             } else {
                 return false;
             }
-        }
+        }*/
         return true;
     }
 
@@ -398,17 +406,20 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             }
         }
         if (bestPlacement != null) {
-            object.disable();
             bestPlacement.disable();
 
             String c = String.valueOf(container.attributes().get("id"));
             String obj = String.valueOf(object.attributes().get("parent"));
-            if (c.contains("left") && !obj.contains("left"))
+            if (c.contains("left") && !obj.contains("left")) {
+                object.attributes().put("parent", "container_left");
                 currentLeftNumber++;
-            else if (c.contains("middle") && !obj.contains("middle"))
+            } else if (c.contains("middle") && !obj.contains("middle")) {
+                object.attributes().put("parent", "container_middle");
                 currentMiddleNumber++;
-            else if (c.contains("right") && !obj.contains("right"))
+            } else if (c.contains("right") && !obj.contains("right")) {
+                object.attributes().put("parent", "container_right");
                 currentRightNumber++;
+            }
 
             if (obj.contains("left") && !c.contains("left"))
                 currentLeftNumber--;
@@ -420,11 +431,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             playSfxAudio("place_object", false);
             moveObjectToPoint(object, bestPlacement.getWorldPosition(), 0.3f, false);
             containers.get(container.attributes().get("id")).add(object);
+            containers.get(obj).remove(object);
         } else {
             action_returnObject(object);
         }
 
-        setStatus(STATUS_AWAITING_CLICK);
+        setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
     public List<OBControl> action_getPlacementsForContainer(OBControl container) {
@@ -484,7 +496,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void touchDownAtPoint(final PointF pt, View v) {
         OBControl control1, control2;
-        if (status() == STATUS_AWAITING_CLICK) {
+        if (status() == STATUS_WAITING_FOR_DRAG) {
             if (action_isPlacementOver() && !action_isFeedingFinished()) {
                 control1 = finger(0, 0, filterControls("button_food"), pt);
                 if (control1 != null && control1.isEnabled()) {
@@ -506,7 +518,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     });
                 }
             }
-        } else if (status() == STATUS_WAITING_FOR_DRAG) {
             final OBControl obj = findTarget(pt);
             if (obj != null) {
                 OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -521,8 +532,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     e.printStackTrace();
                 }
             }
-
         }
+
     }
 
     public void action_touchYellowButton(OBControl obj) throws Exception {
@@ -534,7 +545,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             waitForSecs(0.3f);
             //
             playAudioQueuedScene("INCORRECT2", 0.3f, false);
-            setStatus(STATUS_AWAITING_CLICK);
+            setStatus(STATUS_WAITING_FOR_DRAG);
         }
     }
 
@@ -572,7 +583,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             //
             playAudioQueuedScene("REPEAT2", 0.3f, false);
 
-            setStatus(STATUS_AWAITING_CLICK);
+            setStatus(STATUS_WAITING_FOR_DRAG);
 
             actionFinished = true;
         });
@@ -589,7 +600,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             waitForSecs(0.3f);
             //
             playAudioQueuedScene("INCORRECT2", 0.3f, false);
-            setStatus(STATUS_AWAITING_CLICK);
+            setStatus(STATUS_WAITING_FOR_DRAG);
         }
     }
 
