@@ -150,8 +150,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         //point to the score
         movePointerToPoint(OB_Maths.locationForRect(
+                0.94f,
                 0.90f,
-                0.87f,
                 this.bounds()), -55, 0.5f, true);
         waitAudio();
         waitForSecs(0.3f);
