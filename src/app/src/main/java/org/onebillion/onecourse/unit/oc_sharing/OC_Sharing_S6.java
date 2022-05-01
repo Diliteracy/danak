@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.unit.oc_sharing;
 
+import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
@@ -13,6 +14,7 @@ import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,6 +37,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     private int currentLeftNumber = 0, currentMiddleNumber = 0, currentRightNumber = 0;
     private List<String> numbers;
     private boolean actionFinished = false;
+    private OBLabel label;
+    private OBControl score;
+    private int scoreNum = 0;
 
     private OC_Dragon leftDragon, middleDragon, rightDragon;
     private PointF leftDragonOriginPosition, middleDragonOriginPosition, rightDragonOriginPosition;
@@ -96,6 +101,13 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 middleDragon.getWalkingDragon().left() + this.bounds().width());
         rightDragon.getWalkingDragon().setLeft(
                 rightDragon.getWalkingDragon().left() + this.bounds().width());
+
+        score = objectDict.get("score");
+        label = action_createLabelForControl(score);
+        label.sizeToBoundingBox();
+        label.setPosition(score.position());
+        label.setColour(Color.RED);
+        label.setString(String.valueOf(scoreNum));
     }
 
     public void demo6a() throws Exception {
@@ -322,6 +334,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         for (OBControl control : filterControls("place.*")) {
             control.hide();
         }
+
     }
 
     public void checkDragAtPoint(PointF pt) {
@@ -540,6 +553,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
+            scoreNum += 2;
+            label.setString(String.valueOf(scoreNum));
 
             gotItRightBigTick(true);
             waitForSecs(0.3f);
