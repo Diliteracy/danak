@@ -24,14 +24,14 @@ import java.util.List;
  */
 public class OC_Where_S1l extends OC_SectionController {
 
-    private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> startObjects = new ArrayList<>();
-    private List<OBControl> placeHolders = new ArrayList<>();
-    private List<OBControl> tableHolders = new ArrayList<>();
-    private List<OBControl> targets = new ArrayList<>();
+    private final List<OBControl> objects = new ArrayList<>();
+    private final List<OBControl> startObjects = new ArrayList<>();
+    private final List<OBControl> targets = new ArrayList<>();
+    private final List<OBControl> cupboardDestinations = new ArrayList<>();
+    private final List<OBControl> tableDestinations = new ArrayList<>();
     private OBControl draggingObject;
-    private OBControl cupboardDestination;
-    private OBControl tableDestination;
+    private OBControl cupboard;
+    private OBControl table;
     private int correctAnswersCount = 0;
     private String currentScene;
 
@@ -46,16 +46,14 @@ public class OC_Where_S1l extends OC_SectionController {
 
         objects.addAll(sortedFilteredControls("obj.*"));
         for (OBControl obj : objects) {
+            obj.setAnchorPoint(0.5f, 1f);
             startObjects.add(obj.copy());
         }
-        placeHolders.addAll(sortedFilteredControls("placeholder.*"));
-        for (OBControl con : placeHolders) {
-            con.hide();
-            detachControl(con);
-        }
 
-        cupboardDestination = objectDict.get("cupboard");
-        tableDestination = objectDict.get("table");
+        cupboardDestinations.addAll(filterControls("shelf.*"));
+        tableDestinations.addAll(filterControls("table.*"));
+        cupboard = objectDict.get("cupboard");
+        table = objectDict.get("table");
         setSceneXX(currentEvent());
     }
 
@@ -63,10 +61,6 @@ public class OC_Where_S1l extends OC_SectionController {
     public void setSceneXX(String scene) {
         super.setSceneXX(scene);
         currentScene = scene;
-
-        if (currentScene.equals("1r")) {
-            tableHolders.addAll(sortedFilteredControls("tableholder.*"));
-        }
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -76,7 +70,6 @@ public class OC_Where_S1l extends OC_SectionController {
             }
         }
         correctAnswersCount = 0;
-
     }
 
     @Override
@@ -86,7 +79,7 @@ public class OC_Where_S1l extends OC_SectionController {
 
     @Override
     public void doMainXX() throws Exception {
-        startScene();
+        startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     @Override
@@ -97,11 +90,12 @@ public class OC_Where_S1l extends OC_SectionController {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-
-        if (currentScene.equals("1l2")) {
-            final OBControl control = finger(0, 0, filterControls("cupboard"), pt);
-            if (control != null && control.isEnabled()) {
-                OBUtils.runOnOtherThread(() -> checkTarget(control));
+        if (currentScene.equals("1l")) {
+            if (status() == STATUS_AWAITING_CLICK) {
+                final OBControl control = finger(0, 0, filterControls("cupboard"), pt);
+                if (control != null && control.isEnabled()) {
+                    OBUtils.runOnOtherThread(() -> checkCupboardDoor(control));
+                }
             }
         } else {
             if (status() == STATUS_WAITING_FOR_DRAG) {
@@ -131,22 +125,29 @@ public class OC_Where_S1l extends OC_SectionController {
             setStatus(STATUS_CHECKING);
 
             if (currentScene.equals("1r")) {
-                if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
-                    correctAnswer1r();
+                if (RectF.intersects(table.frame(), draggingObject.frame())) {
+                    correctAnswer1r(
+                            OBMisc.nearestControlToPoint(tableDestinations,
+                                    draggingObject.position())
+                    );
                     draggingObject = null;
                     return;
                 }
             } else {
                 if (draggingObject == targets.get(0)) {
-                    if (RectF.intersects(cupboardDestination.frame(), draggingObject.frame())) {
+                    if (RectF.intersects(cupboard.frame(), draggingObject.frame())) {
                         if (draggingObject.attributes().get("dest").toString().equals("cupboard")) {
-                            correctAnswer();
+                            correctAnswer(
+                                    OBMisc.nearestControlToPoint(cupboardDestinations,
+                                            draggingObject.position())
+                            );
                             draggingObject = null;
                             return;
                         }
-                    } else if (RectF.intersects(tableDestination.frame(), draggingObject.frame())) {
+                    } else if (RectF.intersects(table.frame(), draggingObject.frame())) {
                         if (draggingObject.attributes().get("dest").toString().equals("table")) {
-                            correctAnswer();
+                            correctAnswer(OBMisc.nearestControlToPoint(tableDestinations,
+                                    draggingObject.position()));
                             draggingObject = null;
                             return;
                         }
@@ -161,10 +162,10 @@ public class OC_Where_S1l extends OC_SectionController {
         }
     }
 
-    private void startScene() throws Exception {
+    private void startScene(int status) throws Exception {
         OBMisc.doSceneAudio(4,
                 currentEvent(),
-                setStatus(STATUS_WAITING_FOR_DRAG),
+                setStatus(status),
                 this);
     }
 
@@ -180,7 +181,7 @@ public class OC_Where_S1l extends OC_SectionController {
         thePointer.hide();
         waitForSecs(0.3);
 
-        nextScene();
+        startScene(STATUS_AWAITING_CLICK);
     }
 
     private PointF getStartingObjectPosition() {
@@ -192,14 +193,10 @@ public class OC_Where_S1l extends OC_SectionController {
         return null;
     }
 
-    private void correctAnswer() throws Exception {
-        OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
-                draggingObject.position());
-        placeHolders.remove(placeHolder);
-        PointF destination = placeHolder.position();
+    private void correctAnswer(OBControl destination) throws Exception {
         moveObjects(
                 Collections.singletonList(draggingObject),
-                destination,
+                new PointF(draggingObject.position().x, destination.position().y),
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
@@ -214,14 +211,10 @@ public class OC_Where_S1l extends OC_SectionController {
         nextScene();
     }
 
-    private void correctAnswer1r() throws Exception {
-        OBControl tableHolder = OBMisc.nearestControlToPoint(tableHolders,
-                draggingObject.position());
-        tableHolders.remove(tableHolder);
-        PointF destination = tableHolder.position();
+    private void correctAnswer1r(OBControl destination) throws Exception {
         moveObjects(
                 Collections.singletonList(draggingObject),
-                destination,
+                new PointF(draggingObject.position().x, destination.position().y),
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
@@ -253,17 +246,17 @@ public class OC_Where_S1l extends OC_SectionController {
         playAudioQueuedScene("INCORRECT", 0.3f, false);
     }
 
-    private void checkTarget(OBControl control) {
+    private void checkCupboardDoor(OBControl control) {
         setStatus(STATUS_BUSY);
 
         OBGroup closedDoors = (OBGroup) objectDict.get("obj_closeddoors");
         OBGroup halfOpenDoors = (OBGroup) objectDict.get("obj_halfopendoors");
         OBGroup openDoors = (OBGroup) objectDict.get("obj_opendoors");
 
-        boolean isAnswerCorrect = targets.get(0).settings.toString().contains(control.settings.toString());
+        boolean isAnswerCorrect = targets.get(0).settings.toString().contains(
+                control.settings.toString());
 
         if (isAnswerCorrect) {
-
             OBAnim anim = new OBAnimBlock() {
                 @Override
                 public void runAnimBlock(float frac) {
@@ -277,7 +270,7 @@ public class OC_Where_S1l extends OC_SectionController {
                     } else if (frac == 0.5f) {
                         detachControl(closedDoors);
                         closedDoors.hide();
-                        attachControl(halfOpenDoors);
+                        detachControl(halfOpenDoors);
                         halfOpenDoors.show();
                         attachControl(openDoors);
                         openDoors.show();
