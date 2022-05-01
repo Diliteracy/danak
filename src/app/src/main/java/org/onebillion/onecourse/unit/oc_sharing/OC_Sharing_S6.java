@@ -333,13 +333,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             if (container != null) {
                 if (action_isContainerAvailable(container)) {
                     action_placeObjectInContainer(object, container);
-                    if (action_isPlacementOver()) {
-                        waitSFX();
-                        gotItRightBigTick(false);
-                        waitSFX();
-                        setReplayAudio((List<Object>) (Object) getAudioForScene(currentEvent(), "REPEAT2"));
-                        playAudioQueuedScene("PROMPT2", 0.3f, false);
-                    }
                 } else {
                     action_wrongAnswer();
                     action_returnObject(object);
@@ -508,6 +501,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                         checkDragTarget(obj, pt);
                     }
                 });
+            } else {
+                try {
+                    action_wrongAnswer();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
 
         }
