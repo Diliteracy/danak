@@ -100,7 +100,7 @@ public class OC_Where_S3 extends OC_SectionController {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_WAITING_FOR_DRAG) {
-            draggingObject = finger(0, 0, filterControls("obj_.*"), pt);
+            draggingObject = finger(0, 0, Collections.singletonList(target), pt);
             if (draggingObject != null) {
                 OBUtils.runOnOtherThread(() -> {
                     setStatus(STATUS_DRAGGING);
@@ -223,6 +223,7 @@ public class OC_Where_S3 extends OC_SectionController {
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        draggingObject.setZPosition(3);
 
         gotItRightBigTick(true);
         waitForSecs(0.3f);
@@ -236,6 +237,7 @@ public class OC_Where_S3 extends OC_SectionController {
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        draggingObject.setZPosition(3);
 
         gotItWrongWithSfx();
         waitSFX();
