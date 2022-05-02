@@ -34,6 +34,9 @@ public class OC_Dragon {
         return walkingDragon;
     }
 
+    public OBGroup getDragon() {
+        return dragon;
+    }
     /**
      * Make dragon walk.
      *
