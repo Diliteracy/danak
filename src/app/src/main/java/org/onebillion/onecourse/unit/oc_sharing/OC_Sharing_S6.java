@@ -72,6 +72,38 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     break;
             }
         }
+        int maxNum = Math.max(currentLeftNumber, currentMiddleNumber);
+        maxNum = Math.max(maxNum, currentRightNumber);
+
+        if (!scene.equals("6j")) {
+            if (maxNum == currentLeftNumber) {
+                leftDragon.setExpression(OC_Dragon.Expression.SMUG);
+                leftDragon.animateYellowSmoke(0.5f, false);
+            } else {
+                leftDragon.setExpression(OC_Dragon.Expression.ENVIOUS_RIGHT);
+                leftDragon.animateRedSmoke(0.5f, false);
+            }
+
+            if (maxNum == currentMiddleNumber) {
+                middleDragon.setExpression(OC_Dragon.Expression.SMUG);
+                middleDragon.animateYellowSmoke(0.5f, false);
+            } else {
+                if (maxNum == currentRightNumber)
+                    middleDragon.setExpression(OC_Dragon.Expression.ENVIOUS_RIGHT);
+                else if (maxNum == currentLeftNumber)
+                    middleDragon.setExpression(OC_Dragon.Expression.ENVIOUS_LEFT);
+
+                middleDragon.animateRedSmoke(0.5f, false);
+            }
+
+            if (maxNum == currentRightNumber) {
+                rightDragon.setExpression(OC_Dragon.Expression.SMUG);
+                rightDragon.animateYellowSmoke(0.5f, false);
+            } else {
+                rightDragon.setExpression(OC_Dragon.Expression.ENVIOUS_LEFT);
+                rightDragon.animateRedSmoke(0.5f, false);
+            }
+        }
 
     }
 
@@ -187,6 +219,10 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
         playAudioScene("DEMO2", 0, true); //cabbages
         waitAudio();
         waitForSecs(0.3f);
@@ -241,6 +277,10 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
@@ -255,12 +295,20 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6f() throws Exception {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
+
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
@@ -269,12 +317,20 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6h() throws Exception {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
+
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
@@ -283,13 +339,63 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6j() throws Exception {
+        playSfxAudio("food_gone", true);
+
+        leftDragon.setExpression(OC_Dragon.Expression.ANGRY);
+        middleDragon.setExpression(OC_Dragon.Expression.ANGRY);
+        rightDragon.setExpression(OC_Dragon.Expression.ANGRY);
+
+        leftDragon.animateRedSmoke(0.5f, false);
+        middleDragon.animateRedSmoke(0.5f, false);
+        rightDragon.animateRedSmoke(0.5f, false);
+
 
         playAudioScene("DEMO", 0, true);
         playAudioScene("DEMO", 1, true);
+
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
+        waitSFX();
+
+        leftDragon.showMouthOpen();
+        middleDragon.showMouthOpen();
+        rightDragon.showMouthOpen();
+
+        waitSFX();
+
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+
+        leftDragon.animateRedSmoke(0.5f, false);
+        middleDragon.animateRedSmoke(0.5f, false);
+        rightDragon.animateRedSmoke(0.5f, false);
+
+        playSfxAudio("dragon_open", false);
+
+        PointF endPosition = OB_Maths.locationForRect(
+                -0.2f,
+                0.65f,
+                this.bounds());
+
+        leftDragon.walk(endPosition, 2f, false);
+        middleDragon.walk(endPosition, 2f, false);
+        rightDragon.walk(endPosition, 2f, true);
+
+        leftDragon.getDragon().hide();
+        middleDragon.getDragon().hide();
+        rightDragon.getDragon().hide();
+
         playAudioScene("DEMO", 2, true);
         playAudioScene("DEMO", 3, true);
 
@@ -319,7 +425,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             currentLeftNumber = Integer.parseInt(numbers.get(0));
             currentMiddleNumber = Integer.parseInt(numbers.get(1));
             currentRightNumber = Integer.parseInt(numbers.get(2));
-
         }
 
         for (OBControl container : filterControls("container.*")) {
@@ -452,11 +557,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         return actionFinished;
     }
 
-    public void action_wrongAnswer() throws Exception {
-        gotItWrongWithSfx();
-        playAudioQueuedScene("INCORRECT", 0.3f, false);
-    }
-
     public void checkDragTarget(OBControl targ, PointF pt) {
         setStatus(STATUS_DRAGGING);
         target = targ;
@@ -546,8 +646,15 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             scoreNum += 2;
             label.setString(String.valueOf(scoreNum));
 
-            gotItRightBigTick(true);
-            waitForSecs(0.3f);
+            leftDragon.setExpression(OC_Dragon.Expression.HAPPY);
+            middleDragon.setExpression(OC_Dragon.Expression.HAPPY);
+            rightDragon.setExpression(OC_Dragon.Expression.HAPPY);
+
+            leftDragon.animateYellowSmoke(0.5f, false);
+            middleDragon.animateYellowSmoke(0.5f, false);
+            rightDragon.animateYellowSmoke(0.5f, false);
+
+
             obj.objectDict.get("correct").hide();
             obj.objectDict.get("frame").show();
 
@@ -566,6 +673,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
             setStatus(STATUS_WAITING_FOR_DRAG);
 
+            leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+            middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+            rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
         });
     }
 
