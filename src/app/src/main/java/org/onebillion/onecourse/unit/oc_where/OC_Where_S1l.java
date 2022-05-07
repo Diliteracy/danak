@@ -97,9 +97,20 @@ public class OC_Where_S1l extends OC_SectionController {
                     OBUtils.runOnOtherThread(() -> checkCupboardDoor(control));
                 }
             }
+        } else if (currentScene.equals("1r")) {
+            if (status() == STATUS_WAITING_FOR_DRAG) {
+                draggingObject = finger(0, 0, targets, pt);
+                if (draggingObject != null) {
+                    OBUtils.runOnOtherThread(() -> {
+                        setStatus(STATUS_DRAGGING);
+                        draggingObject.setZPosition(13);
+                        dragOffset = OB_Maths.DiffPoints(draggingObject.position(), pt);
+                    });
+                }
+            }
         } else {
             if (status() == STATUS_WAITING_FOR_DRAG) {
-                draggingObject = finger(0, 0, filterControls("obj.*"), pt);
+                draggingObject = finger(0, 0, objects, pt);
                 if (draggingObject != null) {
                     OBUtils.runOnOtherThread(() -> {
                         setStatus(STATUS_DRAGGING);
@@ -249,9 +260,9 @@ public class OC_Where_S1l extends OC_SectionController {
     private void checkCupboardDoor(OBControl control) {
         setStatus(STATUS_BUSY);
 
-        OBGroup closedDoors = (OBGroup) objectDict.get("obj_closeddoors");
-        OBGroup halfOpenDoors = (OBGroup) objectDict.get("obj_halfopendoors");
-        OBGroup openDoors = (OBGroup) objectDict.get("obj_opendoors");
+        OBGroup closedDoors = (OBGroup) objectDict.get("cb_closeddoors");
+        OBGroup halfOpenDoors = (OBGroup) objectDict.get("cb_halfopendoors");
+        OBGroup openDoors = (OBGroup) objectDict.get("cb_opendoors");
 
         boolean isAnswerCorrect = targets.get(0).settings.toString().contains(
                 control.settings.toString());
