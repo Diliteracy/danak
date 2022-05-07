@@ -438,12 +438,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         for (OBControl container : filterControls("container.*")) {
             containers.put((String) container.attributes().get("id"), new ArrayList<>());
             for (OBControl obj : filterControls("object.*")) {
-                if (obj.attributes().get("parent").equals("container_middle"))
-                    containers.get("container_middle").add(obj);
-                else if (obj.attributes().get("parent").equals("container_left"))
-                    containers.get("container_left").add(obj);
-                else if (obj.attributes().get("parent").equals("container_right"))
-                    containers.get("container_right").add(obj);
+                if (obj.attributes().get("parent").equals((String) container.attributes().get("id")))
+                    containers.get((String) container.attributes().get("id")).add(obj);
             }
         }
         for (OBControl control : filterControls("object.*")) {
