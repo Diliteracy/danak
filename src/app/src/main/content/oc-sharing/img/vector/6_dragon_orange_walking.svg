@@ -4,7 +4,7 @@
 <svg version="1.1" id="angry" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 width="271.191px" height="330.996px" viewBox="0 0 271.191 330.996" enable-background="new 0 0 271.191 330.996"
 	 xml:space="preserve">
-<g id="frame_1">
+<g id="frame_1" display="none">
 	
 		<path fill="#FF7529" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
 		M146.397,154.037c0,0,33.729-12.884,39.062-32.218c3.71-13.45,21.193,35.744,15.333,46c-2.667,4.668,2.044-5.759-7.667-3.333
