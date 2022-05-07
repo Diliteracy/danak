@@ -205,12 +205,19 @@ public class OC_Where_S1l extends OC_SectionController {
     }
 
     private void correctAnswer(OBControl destination) throws Exception {
+        float x = draggingObject.position().x;
+        if (x < destination.frame().left) {
+            x = destination.frame().left + draggingObject.width() / 2;
+        } else if (x > destination.frame().right) {
+            x = destination.frame().right - draggingObject.width() / 2;
+        }
         moveObjects(
                 Collections.singletonList(draggingObject),
-                new PointF(draggingObject.position().x, destination.position().y),
+                new PointF(x, destination.position().y),
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        fixObjectPosition(draggingObject, destination);
         String id = draggingObject.attributes().get("id").toString();
         for (OBControl obControl : startObjects) {
             if (obControl.attributes().get("id").equals(id))
@@ -223,12 +230,19 @@ public class OC_Where_S1l extends OC_SectionController {
     }
 
     private void correctAnswer1r(OBControl destination) throws Exception {
+        float x = draggingObject.position().x;
+        if (x < destination.frame().left) {
+            x = destination.frame().left + draggingObject.width() / 2;
+        } else if (x > destination.frame().right) {
+            x = destination.frame().right - draggingObject.width() / 2;
+        }
         moveObjects(
                 Collections.singletonList(draggingObject),
-                new PointF(draggingObject.position().x, destination.position().y),
+                new PointF(x, destination.position().y),
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        fixObjectPosition(draggingObject, destination);
         gotItRightBigTick(false);
         waitForSecs(0.3f);
 
@@ -303,4 +317,40 @@ public class OC_Where_S1l extends OC_SectionController {
         }
     }
 
+    private void fixObjectPosition(OBControl object, OBControl container) {
+        String moveDirection;
+        if (object.position().x <= container.position().x) {
+            moveDirection = "right";
+        } else {
+            moveDirection = "left";
+        }
+        fixObjectPosition(object, moveDirection);
+    }
+
+    private void fixObjectPosition(OBControl object, String moveDirection) {
+        List<OBControl> otherObjects = new ArrayList<>(objects);
+        otherObjects.remove(object);
+        OBControl nearestObject = OBMisc.nearestControlToPoint(otherObjects, object.position());
+        if (RectF.intersects(object.frame(), nearestObject.frame())) {
+            float difference;
+            if (moveDirection.equals("left")) {
+                difference = object.right() - nearestObject.left();
+                moveObjects(
+                        Collections.singletonList(object),
+                        new PointF(object.position().x - difference, object.position().y),
+                        -1,
+                        OBAnim.ANIM_EASE_IN_EASE_OUT
+                );
+            } else {
+                difference = nearestObject.right() - object.left();
+                moveObjects(
+                        Collections.singletonList(object),
+                        new PointF(object.position().x + difference, object.position().y),
+                        -1,
+                        OBAnim.ANIM_EASE_IN_EASE_OUT
+                );
+            }
+            fixObjectPosition(object, moveDirection);
+        }
+    }
 }
