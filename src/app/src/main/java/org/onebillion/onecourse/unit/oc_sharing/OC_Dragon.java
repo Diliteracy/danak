@@ -65,6 +65,33 @@ public class OC_Dragon {
     }
 
     /**
+     * Make dragon walk out.
+     *
+     * @param to       the point which dragon will walk toward it
+     * @param duration animation duration in seconds
+     * @param wait     true will make thread wait for the animation to be completed
+     */
+    public void walkOut(PointF to, float duration, boolean wait) {
+        faceSide();
+
+        List<OBAnim> anims = new ArrayList<>();
+
+        anims.add(OBAnim.moveAnim(to, walkingDragon));
+
+        anims.add(OBAnim.sequenceAnim(walkingDragon,
+                OBUtils.getFramesList("frame_", 4, 6),
+                0f,
+                true));
+
+        OBAnimationGroup.runAnims(anims,
+                duration,
+                wait,
+                OBAnim.ANIM_LINEAR,
+                this::dragonHide,
+                controller);
+    }
+
+    /**
      * Show red smoke's animation
      *
      * @param duration animation duration in seconds
@@ -229,6 +256,11 @@ public class OC_Dragon {
     public void faceFront() {
         walkingDragon.hide();
         dragon.show();
+    }
+
+    public void dragonHide() {
+        walkingDragon.hide();
+        dragon.hide();
     }
 
     enum Expression {
