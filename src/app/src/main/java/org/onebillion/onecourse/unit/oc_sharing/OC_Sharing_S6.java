@@ -105,6 +105,12 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             }
         }
 
+        for (OBControl place : filterControls("place.*")){
+            if (place.attributes().get("disable").equals("true")){
+                place.disable();
+            }
+        }
+
     }
 
     public void setScene6a() {
@@ -448,8 +454,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             control.hide();
         }
 
-        actionFinished = false;
-
     }
 
     public void checkDragAtPoint(PointF pt) {
@@ -581,7 +585,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     public void touchDownAtPoint(final PointF pt, View v) {
         OBControl control1, control2;
         if (status() == STATUS_WAITING_FOR_DRAG) {
-
             if (action_isFeedingFinished()) {
                 control2 = finger(0, 0, filterControls("red_button"), pt);
                 if (control2 != null && control2.isEnabled()) {
@@ -611,7 +614,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
                 }
             }
-
         }
 
     }
@@ -646,7 +648,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             leftDragon.showMouthOpen();
             middleDragon.showMouthOpen();
             rightDragon.showMouthOpen();
-            waitSFX();
+
+            waitForSecs(2f);
 
             leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
@@ -690,6 +693,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchRedButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("red_button")) {
+            actionFinished = false;
             playSfxAudio("button_open", true);
             nextScene();
 
