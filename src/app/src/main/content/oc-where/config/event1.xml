@@ -61,15 +61,15 @@
 		<vector id="obj_yellowcup" pos="0.329447,0.30223" parent="table" src="1_cup" scalex="0.901" scaley="0.901" fill="255,211,0" zpos="1.008" dest="table"/>
 		<vector id="obj_yellowjug" pos="0.346139,0.34958" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" dest="table"/>
 
-		<group id="obj_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
+		<group id="cb_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
 			<vector id="leftopendoor" pos="-0.0330532,0.625832" parent="cupboard" src="1_leftopendoor" scalex="1.623" scaley="1.623" zpos="2" />
 			<vector id="rightopendoor" pos="1.02702,0.625832" parent="cupboard" src="1_leftopendoor" scalex="-1.623" scaley="1.623" zpos="2.001" />
 		</group>
-		<group id="obj_halfopendoors"  pos="0.500259,0.384115" src="halfopendoors" zpos="3" hidden="true">
+		<group id="cb_halfopendoors"  pos="0.500259,0.384115" src="halfopendoors" zpos="3" hidden="true">
 			<vector id="lefthalfopen" pos="0.222518,0.611369" parent="cupboard" src="1_righthalfopen" scalex="-1.623" scaley="1.623" zpos="3.001" />
 			<vector id="righthalfopen" pos="0.772112,0.611369" parent="cupboard" src="1_righthalfopen" scalex="1.623" scaley="1.623" zpos="3" />
 		</group>
-		<group id="obj_closeddoors"  pos="0.501617,0.333984" src="closeddoors" zpos="4">
+		<group id="cb_closeddoors"  pos="0.501617,0.333984" src="closeddoors" zpos="4">
 			<vector id="leftcloseddoor" pos="0.264047,0.546283" parent="cupboard" src="1_leftcloseddoor" scalex="1.623" scaley="1.623" zpos="4" />
 			<vector id="rightcloseddoor" pos="0.731488,0.546283" parent="cupboard" src="1_leftcloseddoor" scalex="-1.623" scaley="1.623" zpos="4.001" />
 		</group>
