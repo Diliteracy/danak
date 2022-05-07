@@ -641,15 +641,19 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             rightDragon.animateEatFood(containers.get("container_right"), 0.5f, true);
 
             playSfxAudio("burp_1", false);
+            lockScreen();
             leftDragon.showMouthOpen();
             middleDragon.showMouthOpen();
             rightDragon.showMouthOpen();
+            unlockScreen();
 
-            waitForSecs(2f);
+            waitForSecs(1f);
 
+            lockScreen();
             leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+            unlockScreen();
 
             scoreNum += 2;
             label.setString(String.valueOf(scoreNum));
