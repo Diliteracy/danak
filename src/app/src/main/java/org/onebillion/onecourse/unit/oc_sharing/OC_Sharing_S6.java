@@ -383,14 +383,16 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
         playSfxAudio("dragon_open", false);
 
+        waitForSecs(2f);
+
         PointF endPosition = OB_Maths.locationForRect(
                 -0.2f,
                 0.65f,
                 this.bounds());
 
-        leftDragon.walk(endPosition, 2f, false);
-        middleDragon.walk(endPosition, 2f, false);
-        rightDragon.walk(endPosition, 2f, true);
+        leftDragon.walkOut(endPosition, 2f, false);
+        middleDragon.walkOut(endPosition, 2f, false);
+        rightDragon.walkOut(endPosition, 2f, true);
 
         leftDragon.getDragon().hide();
         middleDragon.getDragon().hide();
@@ -487,6 +489,13 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         }
         if (bestPlacement != null) {
             bestPlacement.disable();
+
+            for (OBControl obj : filterControls("place.*")){
+                if (obj.attributes().get("id").equals(object.attributes().get("placement")))
+                    obj.enable();
+            }
+
+            object.attributes().put("placement", bestPlacement.attributes().get("id"));
 
             String id = String.valueOf(container.attributes().get("id"));
             String parent = String.valueOf(object.attributes().get("parent"));
