@@ -2,7 +2,7 @@
 <audio>
 	<!--    sara (default)    -->
 
-	<event id="8a">
+	<event id="Q1">
 		<phrasegroup id="NONE">
 			<phrase>q_sharethecakesfairlybetweenthetwochildren</phrase>
 			<phrase>q_thentouchthearrow</phrase>
@@ -12,7 +12,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8b">
+	<event id="Q2">
 		<phrasegroup id="NONE">
 			<phrase>q_sharetheapplesfairlybetweenthetwochildren</phrase>
 			<phrase>q_thentouchthearrow</phrase>
@@ -22,7 +22,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8c">
+	<event id="Q3">
 		<phrasegroup id="NONE">
 			<phrase>q_firstsharethebirdsintotwoequalsets</phrase>
 		</phrasegroup>
@@ -40,7 +40,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8d">
+	<event id="Q4">
 		<phrasegroup id="NONE">
 			<phrase>q_firstsharetheflowersintotwoequalsets</phrase>
 		</phrasegroup>
@@ -58,7 +58,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8e">
+	<event id="Q5">
 		<phrasegroup id="NONE">
 			<phrase>q_firstsharethecountersintothreeequalsets</phrase>
 		</phrasegroup>
@@ -76,7 +76,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8f">
+	<event id="Q6">
 		<phrasegroup id="NONE">
 			<phrase>q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
 			<phrase>q_touchthenumber_8f</phrase>
@@ -88,7 +88,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8g">
+	<event id="Q7">
 		<phrasegroup id="NONE">
 			<phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
 			<phrase>q_touchthenumber_8g</phrase>
@@ -98,7 +98,7 @@
 			<phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8h">
+	<event id="Q8">
 		<phrasegroup id="NONE">
 			<phrase>q_foursheephowmanygroupsoftwowilltheymake</phrase>
 			<phrase>q_touchthenumber_8h</phrase>
@@ -110,7 +110,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8i">
+	<event id="Q9">
 		<phrasegroup id="NONE">
 			<phrase>q_sixroseshowmanygroupsoftwowilltheymake</phrase>
 			<phrase>q_touchthenumber_8i</phrase>
@@ -122,7 +122,7 @@
 			<phrase>q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="8j">
+	<event id="Q10">
 		<phrasegroup id="NONE">
 			<phrase>q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
 			<phrase>q_touchthenumber_8j</phrase>
@@ -220,7 +220,7 @@
 
 	<!--    sam    -->
 
-	<event id="sam_8a">
+	<event id="sam_Q1">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_sharethecakesfairlybetweenthetwochildren</phrase>
 			<phrase>sam_q_thentouchthearrow</phrase>
@@ -230,7 +230,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8b">
+	<event id="sam_Q2">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_sharetheapplesfairlybetweenthetwochildren</phrase>
 			<phrase>sam_q_thentouchthearrow</phrase>
@@ -240,7 +240,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8c">
+	<event id="sam_Q3">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
 		</phrasegroup>
@@ -258,7 +258,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8d">
+	<event id="sam_Q4">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
 		</phrasegroup>
@@ -276,7 +276,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8e">
+	<event id="sam_Q">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
 		</phrasegroup>
@@ -294,7 +294,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8f">
+	<event id="sam_Q6">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
 			<phrase>sam_q_touchthenumber_8f</phrase>
@@ -306,7 +306,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8g">
+	<event id="sam_Q7">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
 			<phrase>sam_q_touchthenumber_8g</phrase>
@@ -316,7 +316,7 @@
 			<phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8h">
+	<event id="sam_Q8">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_foursheephowmanygroupsoftwowilltheymake</phrase>
 			<phrase>sam_q_touchthenumber_8h</phrase>
@@ -328,7 +328,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8i">
+	<event id="sam_Q9">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_sixroseshowmanygroupsoftwowilltheymake</phrase>
 			<phrase>sam_q_touchthenumber_8i</phrase>
@@ -340,7 +340,7 @@
 			<phrase>sam_q_thentouchthearrow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sam_8j">
+	<event id="sam_Q10">
 		<phrasegroup id="NONE">
 			<phrase>sam_q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
 			<phrase>sam_q_touchthenumber_8j</phrase>
