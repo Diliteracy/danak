@@ -105,8 +105,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             }
         }
 
-        for (OBControl place : filterControls("place.*")){
-            if (place.attributes().get("disable").equals("true")){
+        for (OBControl place : filterControls("place.*")) {
+            if (place.attributes().get("disable").equals("true")) {
                 place.disable();
             }
         }
@@ -490,7 +490,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         if (bestPlacement != null) {
             bestPlacement.disable();
 
-            for (OBControl obj : filterControls("place.*")){
+            for (OBControl obj : filterControls("place.*")) {
                 if (obj.attributes().get("id").equals(object.attributes().get("placement")))
                     obj.enable();
             }
@@ -555,13 +555,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         moveObjectToPoint(object, originalPosition, 0.3f, false);
     }
 
-    public boolean action_isPlacementOver() {
-        if (containers.size() == 0)
-            return false;
-        else
-            return currentLeftNumber == currentRightNumber && currentLeftNumber == currentMiddleNumber;
-    }
-
     public boolean action_isFeedingFinished() {
         return actionFinished;
     }
@@ -616,12 +609,20 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchYellowButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("button_food")) {
-            if (action_isPlacementOver()) {
+            if (currentLeftNumber == currentRightNumber && currentLeftNumber == currentMiddleNumber) {
                 OBGroup obGroup = (OBGroup) obj;
                 obGroup.objectDict.get("frame").hide();
                 obGroup.objectDict.get("correct").show();
+                obGroup.objectDict.get("wrong").hide();
+
                 action_fin(obGroup);
-            } else gotItWrongWithSfx();
+            } else {
+                OBGroup obGroup = (OBGroup) obj;
+                obGroup.objectDict.get("frame").hide();
+                obGroup.objectDict.get("correct").hide();
+                obGroup.objectDict.get("wrong").show();
+                action_fin(obGroup);
+            }
 
         } else {
             gotItWrongWithSfx();
@@ -655,19 +656,47 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             unlockScreen();
 
-            scoreNum += 2;
-            label.setString(String.valueOf(scoreNum));
+            if (currentLeftNumber == currentRightNumber && currentLeftNumber == currentRightNumber) {
+                // Foods have been shared fairly
+                scoreNum += 2;
+                label.setString(String.valueOf(scoreNum));
 
-            leftDragon.setExpression(OC_Dragon.Expression.HAPPY);
-            middleDragon.setExpression(OC_Dragon.Expression.HAPPY);
-            rightDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                leftDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                middleDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                rightDragon.setExpression(OC_Dragon.Expression.HAPPY);
+            } else {
+                // Foods have been shared unfairly
+                int sum = currentLeftNumber + currentRightNumber + currentRightNumber;
 
-            leftDragon.animateYellowSmoke(0.5f, false);
-            middleDragon.animateYellowSmoke(0.5f, false);
-            rightDragon.animateYellowSmoke(0.5f, false);
+                if (containers.get("container_left").size() < sum / 3) {
+                    leftDragon.setExpression(OC_Dragon.Expression.ANGRY);
+                    leftDragon.animateRedSmoke(0.5f, false);
+                } else {
+                    leftDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                    leftDragon.animateYellowSmoke(0.5f, false);
+                }
 
+                if (containers.get("container_middle").size() < sum / 3) {
+                    middleDragon.setExpression(OC_Dragon.Expression.ANGRY);
+                    middleDragon.animateRedSmoke(0.5f, false);
+                } else {
+                    middleDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                    middleDragon.animateYellowSmoke(0.5f, false);
+                }
+
+                if (containers.get("container_right").size() < sum / 3) {
+                    rightDragon.setExpression(OC_Dragon.Expression.ANGRY);
+                    rightDragon.animateRedSmoke(0.5f, false);
+                } else {
+                    rightDragon.setExpression(OC_Dragon.Expression.HAPPY);
+                    rightDragon.animateYellowSmoke(0.5f, false);
+                }
+
+
+            }
 
             obj.objectDict.get("correct").hide();
+            obj.objectDict.get("wrong").hide();
             obj.objectDict.get("frame").show();
 
             //
