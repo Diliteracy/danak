@@ -38,7 +38,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     private boolean actionFinished = false;
     private OBLabel label;
     private OBControl score;
-    private int scoreNum = 0;
+    private int scoreNum = 0, increment = 0;
 
     private OC_Dragon leftDragon, middleDragon, rightDragon;
     private PointF leftDragonOriginPosition, middleDragonOriginPosition, rightDragonOriginPosition;
@@ -435,6 +435,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             currentRightNumber = Integer.parseInt(numbers.get(2));
         }
 
+        if (eventAttributes.get("increment") != null)
+            increment = Integer.parseInt(eventAttributes.get("increment"));
+
         for (OBControl container : filterControls("container.*")) {
             containers.put((String) container.attributes().get("id"), new ArrayList<>());
             for (OBControl obj : filterControls("object.*")) {
@@ -656,9 +659,13 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             unlockScreen();
 
-            if (currentLeftNumber == currentRightNumber && currentLeftNumber == currentRightNumber) {
+            currentLeftNumber = containers.get("container_left").size();
+            currentRightNumber = containers.get("container_right").size();
+            currentMiddleNumber = containers.get("container_middle").size();
+
+            if (currentLeftNumber == currentRightNumber && currentLeftNumber == currentMiddleNumber) {
                 // Foods have been shared fairly
-                scoreNum += 2;
+                scoreNum += increment;
                 label.setString(String.valueOf(scoreNum));
 
                 leftDragon.setExpression(OC_Dragon.Expression.HAPPY);
@@ -666,9 +673,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 rightDragon.setExpression(OC_Dragon.Expression.HAPPY);
             } else {
                 // Foods have been shared unfairly
-                int sum = currentLeftNumber + currentRightNumber + currentRightNumber;
+                int sum = currentLeftNumber + currentRightNumber + currentMiddleNumber;
 
-                if (containers.get("container_left").size() < sum / 3) {
+                if (currentLeftNumber < sum / 3) {
                     leftDragon.setExpression(OC_Dragon.Expression.ANGRY);
                     leftDragon.animateRedSmoke(0.5f, false);
                 } else {
@@ -676,7 +683,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     leftDragon.animateYellowSmoke(0.5f, false);
                 }
 
-                if (containers.get("container_middle").size() < sum / 3) {
+                if (currentMiddleNumber < sum / 3) {
                     middleDragon.setExpression(OC_Dragon.Expression.ANGRY);
                     middleDragon.animateRedSmoke(0.5f, false);
                 } else {
@@ -684,7 +691,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                     middleDragon.animateYellowSmoke(0.5f, false);
                 }
 
-                if (containers.get("container_right").size() < sum / 3) {
+                if (currentRightNumber < sum / 3) {
                     rightDragon.setExpression(OC_Dragon.Expression.ANGRY);
                     rightDragon.animateRedSmoke(0.5f, false);
                 } else {
