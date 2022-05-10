@@ -644,11 +644,19 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             middleDragon.animateEatFood(containers.get("container_middle"), 0.5f, false);
             rightDragon.animateEatFood(containers.get("container_right"), 0.5f, true);
 
+            currentLeftNumber = containers.get("container_left").size();
+            currentRightNumber = containers.get("container_right").size();
+            currentMiddleNumber = containers.get("container_middle").size();
+
+
             playSfxAudio("burp_1", false);
             lockScreen();
-            leftDragon.showMouthOpen();
-            middleDragon.showMouthOpen();
-            rightDragon.showMouthOpen();
+            if (currentLeftNumber != 0)
+                leftDragon.showMouthOpen();
+            if (currentMiddleNumber != 0)
+                middleDragon.showMouthOpen();
+            if (currentRightNumber != 0)
+                rightDragon.showMouthOpen();
             unlockScreen();
 
             waitForSecs(1f);
@@ -659,9 +667,6 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
             unlockScreen();
 
-            currentLeftNumber = containers.get("container_left").size();
-            currentRightNumber = containers.get("container_right").size();
-            currentMiddleNumber = containers.get("container_middle").size();
 
             if (currentLeftNumber == currentRightNumber && currentLeftNumber == currentMiddleNumber) {
                 // Foods have been shared fairly
