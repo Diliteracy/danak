@@ -642,7 +642,9 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
         OBUtils.runOnOtherThread(() -> {
             leftDragon.animateEatFood(containers.get("container_left"), 0.5f, false);
             middleDragon.animateEatFood(containers.get("container_middle"), 0.5f, false);
-            rightDragon.animateEatFood(containers.get("container_right"), 0.5f, true);
+            rightDragon.animateEatFood(containers.get("container_right"), 0.5f, false);
+
+            waitForSecs(1.5f);
 
             currentLeftNumber = containers.get("container_left").size();
             currentRightNumber = containers.get("container_right").size();
