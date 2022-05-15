@@ -33,7 +33,6 @@ public class OC_Where_S1l extends OC_SectionController {
     private OBControl cupboard;
     private OBControl table;
     private int correctAnswersCount = 0;
-    private String currentScene;
 
 
     @Override
@@ -60,7 +59,6 @@ public class OC_Where_S1l extends OC_SectionController {
     @Override
     public void setSceneXX(String scene) {
         super.setSceneXX(scene);
-        currentScene = scene;
 
         targets.clear();
         if (eventAttributes.get("target") != null) {
@@ -90,26 +88,24 @@ public class OC_Where_S1l extends OC_SectionController {
 
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
-        if (currentScene.equals("1l")) {
-            if (status() == STATUS_AWAITING_CLICK) {
+        if (status() == STATUS_AWAITING_CLICK) {
+            if (currentEvent().equals("1l")) {
                 final OBControl control = finger(0, 0, filterControls("cupboard"), pt);
                 if (control != null && control.isEnabled()) {
                     OBUtils.runOnOtherThread(() -> checkCupboardDoor(control));
                 }
             }
-        } else if (currentScene.equals("1r")) {
-            if (status() == STATUS_WAITING_FOR_DRAG) {
+        } else if (status() == STATUS_WAITING_FOR_DRAG) {
+            if (currentEvent().equals("1r")) {
                 draggingObject = finger(0, 0, targets, pt);
-                if (draggingObject != null) {
+                if (draggingObject != null && draggingObject.isEnabled()) {
                     OBUtils.runOnOtherThread(() -> {
                         setStatus(STATUS_DRAGGING);
                         draggingObject.setZPosition(13);
                         dragOffset = OB_Maths.DiffPoints(draggingObject.position(), pt);
                     });
                 }
-            }
-        } else {
-            if (status() == STATUS_WAITING_FOR_DRAG) {
+            } else {
                 draggingObject = finger(0, 0, objects, pt);
                 if (draggingObject != null) {
                     OBUtils.runOnOtherThread(() -> {
@@ -120,7 +116,6 @@ public class OC_Where_S1l extends OC_SectionController {
                 }
             }
         }
-
     }
 
     @Override
@@ -135,12 +130,13 @@ public class OC_Where_S1l extends OC_SectionController {
         try {
             setStatus(STATUS_CHECKING);
 
-            if (currentScene.equals("1r")) {
+            if (currentEvent().equals("1r")) {
                 if (RectF.intersects(table.frame(), draggingObject.frame())) {
                     correctAnswer1r(
                             OBMisc.nearestControlToPoint(tableDestinations,
                                     draggingObject.position())
                     );
+                    draggingObject.disable();
                     draggingObject = null;
                     return;
                 }
@@ -292,13 +288,13 @@ public class OC_Where_S1l extends OC_SectionController {
                         halfOpenDoors.hide();
                         detachControl(openDoors);
                         openDoors.hide();
-                    } else if (frac == 0.5f) {
+                    } else if (frac > 0.0f && frac < 1f) {
                         detachControl(closedDoors);
                         closedDoors.hide();
-                        detachControl(halfOpenDoors);
+                        attachControl(halfOpenDoors);
                         halfOpenDoors.show();
-                        attachControl(openDoors);
-                        openDoors.show();
+                        detachControl(openDoors);
+                        openDoors.hide();
                     } else if (frac == 1f) {
                         detachControl(closedDoors);
                         closedDoors.hide();
