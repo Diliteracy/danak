@@ -21,12 +21,11 @@
 		<vector id="obj_outclock" pos="0.755371,0.199219" src="1_outclock" scalex="0.280152" scaley="0.280152" zpos="4.005" />
 		<vector id="obj_outdrum" pos="0.740305,-0.0587262" parent="objrect" src="1_outdrum" scalex="0.585124" scaley="0.585" zpos="4.001" />
 		<vector id="obj_outshoe" pos="0.74047,0.548835" parent="objrect" src="shoe" scalex="0.872954" scaley="0.872954" zpos="4.006" />
-
-		<vector id="closet_doorclosed" pos="0.630068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
-		<vector id="closet_doorhalfopen" pos="0.552224,0.539171" parent="cupboardback" src="1_doorhalfopen" scalex="1.879" scaley="1.879" zpos="5.001" hidden="true" />
-		<vector id="closet_dooropen" pos="-0.0980641,0.581384" parent="closet_doorclosed" src="1_dooropen" scalex="1.879" scaley="1.879" zpos="5" hidden="true" />
+		<vector id="obj_doorclosed" pos="0.630068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
+		<vector id="obj_doorhalfopen" pos="0.552224,0.539171" parent="cupboardback" src="1_doorhalfopen" scalex="1.879" scaley="1.879" zpos="5.001" hidden="true" />
+		<vector id="obj_dooropen" pos="-0.0980641,0.581384" parent="obj_doorclosed" src="1_dooropen" scalex="1.879" scaley="1.879" zpos="5" hidden="true" />
 	</event>
-	<event id="1b" target="closet_doorclosed" >
+	<event id="1b" target="obj_doorclosed" >
 	</event>
 	<event id="1b3">
 	</event>
