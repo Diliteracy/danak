@@ -280,6 +280,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6c() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -291,13 +292,19 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6d() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
+
+        leftDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        middleDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
+        rightDragon.setExpression(OC_Dragon.Expression.NEUTRAL);
 
         startScene(STATUS_WAITING_FOR_DRAG);
     }
 
     public void demo6e() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -309,6 +316,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6f() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -320,6 +328,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6g() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -331,6 +340,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6h() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -342,6 +352,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6i() throws Exception {
+        setStatus(STATUS_BUSY);
         animateDropFoodsOnContainers();
         playSfxAudio(eventAttributes.get("sound"), true);
 
@@ -353,6 +364,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void demo6j() throws Exception {
+        setStatus(STATUS_BUSY);
         playSfxAudio("food_gone", true);
 
         leftDragon.setExpression(OC_Dragon.Expression.ANGRY);
@@ -580,30 +592,17 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
             if (action_isFeedingFinished()) {
                 control2 = finger(0, 0, filterControls("red_button"), pt);
                 if (control2 != null && control2.isEnabled()) {
-                    OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
-                        public void run() throws Exception {
-                            action_touchRedButton(control2);
-                        }
-                    });
-                } else gotItWrongWithSfx();
+                    OBUtils.runOnOtherThread(() -> action_touchRedButton(control2));
+                }
             } else if (!action_isFeedingFinished()) {
                 control1 = finger(0, 0, filterControls("button_food"), pt);
                 if (control1 != null && control1.isEnabled()) {
-                    OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
-                        public void run() throws Exception {
-                            action_touchYellowButton(control1);
-                        }
-                    });
+                    OBUtils.runOnOtherThread(() -> action_touchYellowButton(control1));
                 } else {
                     final OBControl obj = findTarget(pt);
                     if (obj != null) {
-                        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
-                            public void run() throws Exception {
-                                checkDragTarget(obj, pt);
-                            }
-                        });
-                    } else gotItWrongWithSfx();
-
+                        OBUtils.runOnOtherThread(() -> checkDragTarget(obj, pt));
+                    }
                 }
             }
         }
@@ -637,6 +636,8 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     public void action_fin(OBGroup obj) {
+        setStatus(STATUS_BUSY);
+
         actionFinished = true;
 
         OBUtils.runOnOtherThread(() -> {
@@ -736,10 +737,10 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
 
     public void action_touchRedButton(OBControl obj) throws Exception {
         if (obj == objectDict.get("red_button")) {
+            setStatus(STATUS_BUSY);
             actionFinished = false;
             playSfxAudio("button_open", true);
             nextScene();
-
         } else {
             gotItWrongWithSfx();
             waitForSecs(0.3f);
