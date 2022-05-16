@@ -21,8 +21,9 @@ import java.util.List;
  * Created by zahra hosseini
  */
 public class OC_Sharing_Quiz extends OC_Quiz {
-
-    int maxCapacity;
+    private HashMap<String, List> containers;
+    private int maxCapacity;
+    private final OC_Generic_Event oc_generic_event = new OC_Generic_Event();
 
     @Override
     public void prepare() {
@@ -34,10 +35,25 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ1() {
         loadEvent("Q1");
-        deleteControls("place.*");
         action_createNumbers();
-        setStatus(STATUS_AWAITING_CLICK);
         maxCapacity = Integer.parseInt(eventAttributes.get("maxcapacity"));
+
+        containers = new HashMap<>();
+        for (OBControl container : filterControls("container.*")) {
+            OBPath containerPath = (OBPath) container;
+            containerPath.sizeToBoundingBoxIncludingStroke();
+            //
+            containers.put((String) container.attributes().get("id"), new ArrayList<>(maxCapacity));
+        }
+        for (OBControl control : filterControls("object.*")) {
+            control.setProperty("originalPosition", OC_Generic.copyPoint(control.position()));
+            control.setProperty("originalScale", control.scale());
+        }
+        for (OBControl control : filterControls("place.*")) {
+            control.hide();
+        }
+
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     public void setSceneQ2() {
@@ -79,6 +95,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
+
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
                 case "Q1":
@@ -89,6 +106,17 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                                 checkDragTarget(obj, pt);
                             }
                         });
+                    } else {
+                        final OBGroup num = (OBGroup) findNumber(pt);
+                        if (num != null) {
+                            OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                                public void run() throws Exception {
+                                    if (action_isPlacementOver())
+                                        checkNumber(num);
+                                    else action_wrongAnswer();
+                                }
+                            });
+                        }
                     }
                     break;
                 case "Q2":
@@ -102,6 +130,14 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                 case "Q10":
             }
         }
+    }
+
+    public boolean action_isPlacementOver() {
+        List<OBControl> controls = filterControls("object.*");
+        for (OBControl control : controls) {
+            if (control.isEnabled()) return false;
+        }
+        return true;
     }
 
     public void checkDragAtPoint(PointF pt) {
@@ -120,6 +156,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
             } else {
                 action_returnObject(object);
+                action_wrongAnswer();
             }
             setStatus(STATUS_AWAITING_CLICK);
         } catch (Exception e) {
@@ -153,26 +190,34 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             }
         }
         if (bestPlacement != null) {
+            object.disable();
             bestPlacement.disable();
-
-            for (OBControl obj : filterControls("place_.*")) {
-                if (obj.attributes().get("id").equals(object.attributes().get("placement")))
-                    obj.enable();
-            }
+            playSfxAudio("place_object", false);
+            oc_generic_event.moveObjectToPoint(object, bestPlacement.getWorldPosition(), 0.3f, false);
+            containers.get(container.attributes().get("id")).add(object);
 
         } else {
             action_returnObject(object);
         }
 
-        setStatus(STATUS_WAITING_FOR_DRAG);
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     public void action_createNumbers() {
-        OC_Generic_Event oc_generic_event = new OC_Generic_Event();
         for (OBControl number : filterControls("number.*")) {
             oc_generic_event.action_createLabelForControl(number, 1.2f);
             number.show();
         }
+    }
+
+    public OBControl findNumber(PointF pt) {
+        return finger(0, 2, filterControls("number.*"), pt);
+
+    }
+
+    public OBControl findTarget(PointF pt) {
+        return finger(0, 2, filterControls("object.*"), pt, true);
+
     }
 
     public void action_returnObject(OBControl object) throws Exception {
@@ -203,11 +248,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         return overlap;
     }
 
-    public OBControl findTarget(PointF pt) {
-        return finger(0, 2, filterControls("object_.*"), pt, true);
-
-    }
-
     public void touchUpAtPoint(final PointF pt, View v) {
         if (status() == STATUS_DRAGGING) {
             OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -218,7 +258,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         }
     }
 
-    public void action_wrongAnswer(OBControl target) throws Exception {
+    public void action_wrongAnswer() throws Exception {
         gotItWrongWithSfx();
         playAudioQueuedScene("INCORRECT", 0.3f, false);
     }
@@ -258,20 +298,27 @@ public class OC_Sharing_Quiz extends OC_Quiz {
     public void action_fin() {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
             public void run() throws Exception {
-                gotItRightBigTick(true);
-                waitForSecs(0.3f);
-                //
-                playAudioQueuedScene("CORRECT", 0.3f, true);
-                waitForSecs(0.3f);
-                //
-                playAudioQueuedScene("FINAL", 0.3f, true);
-                waitForSecs(0.3f);
-                //
-                if (performSel("finDemo", currentEvent())) {
+                if (containers.get("container_1").size() == maxCapacity &&
+                        containers.get("container_2").size() == maxCapacity &&
+                        containers.get("container_3").size() == maxCapacity) {
+                    gotItRightBigTick(true);
                     waitForSecs(0.3f);
+                    //
+                    playAudioQueuedScene("CORRECT", 0.3f, true);
+                    waitForSecs(0.3f);
+                    //
+                    playAudioQueuedScene("FINAL", 0.3f, true);
+                    waitForSecs(0.3f);
+                    //
+                    if (performSel("finDemo", currentEvent())) {
+                        waitForSecs(0.3f);
+                    }
+                    //
+                    nextScene();
                 }
-                //
-                nextScene();
+                else {
+
+                }
             }
         });
     }
