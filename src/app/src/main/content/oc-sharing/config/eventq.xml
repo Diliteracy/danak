@@ -4,7 +4,7 @@
 		<rectangle id="background_sidebar" pos="0.917969,0.397721" src="background_sidebar" fill="214,246,255" stroke="63,196,221" strokewidth="3" linecap="round" zpos="0" x="0.830078" y="-0.0797837" width="0.175781" height="1.15501" />
 		<rectangle id="reference_control" pos="0.409931,0.502495" src="reference_control" fill="198,241,64" stroke="0,0,0" strokewidth="1" zpos="1" hidden="true" widthtracksheight="true" x="0.00859833" y="0.0231578" width="0.802666" height="0.958674" pxwidth="821.93" pxheight="736.262" />
 	</event>
-	<event id="Q1" answer="3" >
+	<event id="Q1" answer="3" maxcapacity="3">
 		<rectangle id="container_1" pos="0.252367,0.289182" parent="reference_control" src="container_1" fill="255,255,255" stroke="255,38,0" strokewidth="3" linecap="round" linejoin="round" zpos="2" x="0.0294372" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
 		<rectangle id="container_2" pos="0.746326,0.289182" parent="reference_control" src="container_2" fill="255,255,255" stroke="2,65,255" strokewidth="3" linecap="round" linejoin="round" zpos="2.001" x="0.523397" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
 		<rectangle id="container_3" pos="0.746326,0.701524" parent="reference_control" src="container_3" fill="255,255,255" stroke="0,158,40" strokewidth="3" linecap="round" linejoin="round" zpos="2.002" x="0.523397" y="0.580726" width="0.445859" height="0.341596" cornerradius="0.112376" />

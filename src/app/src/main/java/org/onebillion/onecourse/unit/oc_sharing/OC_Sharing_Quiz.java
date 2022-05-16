@@ -4,15 +4,25 @@ import android.graphics.PointF;
 import android.view.View;
 
 
+import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBPath;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
 
 /**
  * Created by zahra hosseini
  */
 public class OC_Sharing_Quiz extends OC_Quiz {
+
+    int maxCapacity;
 
     @Override
     public void prepare() {
@@ -24,11 +34,10 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ1() {
         loadEvent("Q1");
-        for (OBControl place : filterControls("place.*")) {
-            detachControl(place);
-            place.hide();
-        }
+        deleteControls("place.*");
         action_createNumbers();
+        setStatus(STATUS_AWAITING_CLICK);
+        maxCapacity = Integer.parseInt(eventAttributes.get("maxcapacity"));
     }
 
     public void setSceneQ2() {
@@ -73,6 +82,15 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
                 case "Q1":
+                    final OBControl obj = findTarget(pt);
+                    if (obj != null) {
+                        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                            public void run() throws Exception {
+                                checkDragTarget(obj, pt);
+                            }
+                        });
+                    }
+                    break;
                 case "Q2":
                 case "Q3":
                 case "Q4":
@@ -86,13 +104,67 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         }
     }
 
-    @Override
-    public void touchMovedToPoint(PointF pt, View v) {
+    public void checkDragAtPoint(PointF pt) {
+        try {
+            setStatus(STATUS_CHECKING);
+            OBControl object = target;
+            target = null;
+            OBControl container = findContainer(pt);
+            if (container != null) {
+                action_placeObjectInContainer(object, container);
+                waitSFX();
+                gotItRightBigTick(false);
+                waitSFX();
+                setReplayAudio((List<Object>) (Object) getAudioForScene(currentEvent(), "REPEAT2"));
+                playAudioQueuedScene("PROMPT2", 0.3f, false);
 
+            } else {
+                action_returnObject(object);
+            }
+            setStatus(STATUS_AWAITING_CLICK);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
-    @Override
-    public void touchUpAtPoint(final PointF pt, View v) {
+    public OBControl findContainer(PointF pt) {
+        return finger(0, 2, filterControls("container.*"), pt);
+    }
+
+    public void checkDragTarget(OBControl targ, PointF pt) {
+        setStatus(STATUS_DRAGGING);
+        target = targ;
+        OC_Generic.sendObjectToTop(targ, this);
+        targ.animationKey = (long) OC_Generic.currentTime();
+        dragOffset = OB_Maths.DiffPoints(targ.position(), pt);
+    }
+
+    public void action_placeObjectInContainer(OBControl object, OBControl container) throws Exception {
+        List<OBControl> placements = action_getPlacementsForContainer(container);
+        float bestDistance = -1;
+        OBControl bestPlacement = null;
+        for (OBControl placement : placements) {
+            if (placement.isEnabled()) {
+                float distance = OB_Maths.PointDistance(placement.getWorldPosition(), object.getWorldPosition());
+                if (bestDistance == -1 || distance < bestDistance) {
+                    bestDistance = distance;
+                    bestPlacement = placement;
+                }
+            }
+        }
+        if (bestPlacement != null) {
+            bestPlacement.disable();
+
+            for (OBControl obj : filterControls("place_.*")) {
+                if (obj.attributes().get("id").equals(object.attributes().get("placement")))
+                    obj.enable();
+            }
+
+        } else {
+            action_returnObject(object);
+        }
+
+        setStatus(STATUS_WAITING_FOR_DRAG);
     }
 
     public void action_createNumbers() {
@@ -103,4 +175,104 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         }
     }
 
+    public void action_returnObject(OBControl object) throws Exception {
+        PointF originalPosition = (PointF) object.propertyValue("originalPosition");
+        OC_Generic_Event oc_generic_event = new OC_Generic_Event();
+        oc_generic_event.moveObjectToPoint(object, originalPosition, 0.3f, false);
+    }
+
+    public List<OBControl> action_getPlacementsForContainer(OBControl container) {
+        List<OBControl> result = new ArrayList<>();
+        for (OBControl place : filterControls("place.*")) {
+            if (action_getOverlap(place, container) > 0) {
+                result.add(place);
+            }
+        }
+        return result;
+    }
+
+    public float action_getOverlap(OBControl first, OBControl second) {
+        float width = Math.min(first.right(), second.right()) - Math.max(first.left(), second.left());
+        if (width < 0) return 0;
+        //
+        float height = Math.min(first.bottom(), second.bottom()) - Math.max(first.top(), second.top());
+        if (height < 0) return 0;
+        //
+        float overlap = (height * width) / (first.height() * first.width());
+        //
+        return overlap;
+    }
+
+    public OBControl findTarget(PointF pt) {
+        return finger(0, 2, filterControls("object_.*"), pt, true);
+
+    }
+
+    public void touchUpAtPoint(final PointF pt, View v) {
+        if (status() == STATUS_DRAGGING) {
+            OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+                public void run() throws Exception {
+                    checkDragAtPoint(pt);
+                }
+            });
+        }
+    }
+
+    public void action_wrongAnswer(OBControl target) throws Exception {
+        gotItWrongWithSfx();
+        playAudioQueuedScene("INCORRECT", 0.3f, false);
+    }
+
+    public void checkNumber(OBGroup number) {
+        try {
+            setStatus(STATUS_CHECKING);
+            action_hiliteNumber(number);
+            int selectedValue = Integer.parseInt((String) number.attributes().get("number"));
+            if (selectedValue == maxCapacity) {
+                action_fin();
+            } else {
+                gotItWrongWithSfx();
+                waitForSecs(0.3f);
+                //
+                playAudioQueuedScene("INCORRECT2", 0.3f, false);
+                action_hiliteNumber(null);
+                setStatus(STATUS_AWAITING_CLICK);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void action_hiliteNumber(OBGroup number) {
+        lockScreen();
+        for (OBGroup control : (List<OBGroup>) (Object) filterControls("number.*")) {
+            if (control.equals(number)) {
+                control.objectDict.get("selected").show();
+            } else {
+                control.objectDict.get("selected").hide();
+            }
+        }
+        unlockScreen();
+    }
+
+    public void action_fin() {
+        OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
+            public void run() throws Exception {
+                gotItRightBigTick(true);
+                waitForSecs(0.3f);
+                //
+                playAudioQueuedScene("CORRECT", 0.3f, true);
+                waitForSecs(0.3f);
+                //
+                playAudioQueuedScene("FINAL", 0.3f, true);
+                waitForSecs(0.3f);
+                //
+                if (performSel("finDemo", currentEvent())) {
+                    waitForSecs(0.3f);
+                }
+                //
+                nextScene();
+            }
+        });
+    }
 }

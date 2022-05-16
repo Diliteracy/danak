@@ -249,8 +249,6 @@ public class OC_Sharing_S3 extends OC_Generic_Event
         return true;
     }
 
-
-
     public void action_fin()
     {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
