@@ -5,7 +5,6 @@ import android.graphics.PointF;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
@@ -87,7 +86,7 @@ public class OC_Dragon {
                 duration,
                 wait,
                 OBAnim.ANIM_LINEAR,
-                this::dragonHide,
+                this::hideDragon,
                 controller);
     }
 
@@ -179,6 +178,7 @@ public class OC_Dragon {
      * @see Expression
      */
     public void setExpression(Expression expression) {
+        controller.lockScreen();
         for (Map.Entry<String, OBControl> entry : dragon.objectDict.entrySet()) {
             entry.getValue().hide();
         }
@@ -228,39 +228,50 @@ public class OC_Dragon {
                 dragon.objectDict.get("wrinkles").show();
                 break;
         }
+        controller.unlockScreen();
     }
 
     public void showMouthOpen() {
         setExpression(Expression.NEUTRAL);
+        controller.lockScreen();
         dragon.objectDict.get("wrinkles").hide();
         dragon.objectDict.get("head_neutral").hide();
         dragon.objectDict.get("neutral").hide();
         dragon.objectDict.get("mouth_open").show();
         dragon.objectDict.get("mouth_back").show();
+        controller.unlockScreen();
     }
 
     public void showMouthWideOpen() {
         setExpression(Expression.NEUTRAL);
+        controller.lockScreen();
         dragon.objectDict.get("wrinkles").hide();
         dragon.objectDict.get("head_neutral").hide();
         dragon.objectDict.get("neutral").hide();
         dragon.objectDict.get("mouth_wide_open").show();
         dragon.objectDict.get("mouth_back").show();
+        controller.unlockScreen();
     }
 
     public void faceSide() {
+        controller.lockScreen();
         dragon.hide();
         walkingDragon.show();
+        controller.unlockScreen();
     }
 
     public void faceFront() {
+        controller.lockScreen();
         walkingDragon.hide();
         dragon.show();
+        controller.unlockScreen();
     }
 
-    public void dragonHide() {
+    public void hideDragon() {
+        controller.lockScreen();
         walkingDragon.hide();
         dragon.hide();
+        controller.unlockScreen();
     }
 
     enum Expression {
