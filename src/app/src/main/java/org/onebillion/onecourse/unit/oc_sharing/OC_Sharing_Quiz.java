@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.unit.oc_sharing;
 
+import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
@@ -10,6 +11,7 @@ import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 
 import java.util.ArrayList;
@@ -22,8 +24,9 @@ import java.util.List;
  */
 public class OC_Sharing_Quiz extends OC_Quiz {
     private HashMap<String, List> containers;
-    private int maxCapacity;
+    private int answer;
     private final OC_Generic_Event oc_generic_event = new OC_Generic_Event();
+    List<OBLabel> numbers;
 
     @Override
     public void prepare() {
@@ -36,14 +39,14 @@ public class OC_Sharing_Quiz extends OC_Quiz {
     public void setSceneQ1() {
         loadEvent("Q1");
         action_createNumbers();
-        maxCapacity = Integer.parseInt(eventAttributes.get("maxcapacity"));
+        answer = Integer.parseInt(eventAttributes.get("answer"));
 
         containers = new HashMap<>();
         for (OBControl container : filterControls("container.*")) {
             OBPath containerPath = (OBPath) container;
             containerPath.sizeToBoundingBoxIncludingStroke();
             //
-            containers.put((String) container.attributes().get("id"), new ArrayList<>(maxCapacity));
+            containers.put((String) container.attributes().get("id"), new ArrayList<>(answer));
         }
         for (OBControl control : filterControls("object.*")) {
             control.setProperty("originalPosition", OC_Generic.copyPoint(control.position()));
@@ -58,6 +61,12 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ2() {
         loadEvent("Q2");
+        for (OBControl number : filterControls("number.*")) {
+            OBLabel label = oc_generic_event.action_createLabelForControl(number);
+          //  label.setString(String.valueOf(number.attributes().get("number")));
+            label.show();
+            //number.show();
+        }
     }
 
     public void setSceneQ3() {
@@ -95,7 +104,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         super.touchDownAtPoint(pt, v);
-
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
                 case "Q1":
@@ -203,7 +211,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         setStatus(STATUS_AWAITING_CLICK);
     }
 
-    public void action_createNumbers() {
+    private void action_createNumbers() {
         for (OBControl number : filterControls("number.*")) {
             oc_generic_event.action_createLabelForControl(number, 1.2f);
             number.show();
@@ -268,7 +276,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             setStatus(STATUS_CHECKING);
             action_hiliteNumber(number);
             int selectedValue = Integer.parseInt((String) number.attributes().get("number"));
-            if (selectedValue == maxCapacity) {
+            if (selectedValue == answer) {
                 action_fin();
             } else {
                 gotItWrongWithSfx();
@@ -295,29 +303,17 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         unlockScreen();
     }
 
-    public void action_fin() {
+    private void action_fin() {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
             public void run() throws Exception {
-                if (containers.get("container_1").size() == maxCapacity &&
-                        containers.get("container_2").size() == maxCapacity &&
-                        containers.get("container_3").size() == maxCapacity) {
-                    gotItRightBigTick(true);
+                if (containers.get("container_1").size() == answer &&
+                        containers.get("container_2").size() == answer &&
+                        containers.get("container_3").size() == answer) {
+                    gotItRightBigTick(false);
                     waitForSecs(0.3f);
-                    //
-                    playAudioQueuedScene("CORRECT", 0.3f, true);
-                    waitForSecs(0.3f);
-                    //
-                    playAudioQueuedScene("FINAL", 0.3f, true);
-                    waitForSecs(0.3f);
-                    //
-                    if (performSel("finDemo", currentEvent())) {
-                        waitForSecs(0.3f);
-                    }
-                    //
-                    nextScene();
-                }
-                else {
-
+                    setAnswerCorrect(true);
+                    setStatus(STATUS_AWAITING_CLICK);
+                } else {
                 }
             }
         });
