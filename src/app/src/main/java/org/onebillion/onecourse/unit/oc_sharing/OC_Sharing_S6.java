@@ -758,41 +758,51 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
     }
 
     private void animateDropFoodsOnContainers() {
+        List<OBAnim> dropAnimations = new ArrayList<>();
         for (int i = 0; i < objects.size(); i++) {
             OBControl obj = objects.get(i);
             PointF objOriginalPosition = objectsOriginalPosition.get(i);
-            OBUtils.runOnOtherThread(() -> {
-                OBAnimationGroup.runAnims(
-                        Collections.singletonList(
-                                OBAnim.moveAnim(new PointF(obj.position().x,
-                                        objOriginalPosition.y), obj)
-                        ),
-                        0.3f,
-                        true,
-                        OBAnim.ANIM_LINEAR,
-                        this
-                );
-                OBAnimationGroup.runAnims(
-                        Collections.singletonList(
-                                OBAnim.moveAnim(new PointF(objOriginalPosition.x,
-                                        obj.position().y - 20f), obj)
-                        ),
-                        0.1f,
-                        true,
-                        OBAnim.ANIM_LINEAR,
-                        this
-                );
-                OBAnimationGroup.runAnims(
-                        Collections.singletonList(
-                                OBAnim.moveAnim(new PointF(obj.position().x,
-                                        obj.position().y + 20f), obj)
-                        ),
-                        0.1f,
-                        true,
-                        OBAnim.ANIM_LINEAR,
-                        this
-                );
-            });
+
+            dropAnimations.add(OBAnim.moveAnim(new PointF(obj.position().x,
+                    objOriginalPosition.y), obj));
         }
+        OBAnimationGroup.runAnims(
+                dropAnimations,
+                0.3f,
+                true,
+                OBAnim.ANIM_LINEAR,
+                this
+        );
+
+        List<OBAnim> bounceAnimations = new ArrayList<>();
+        for (int i = 0; i < objects.size(); i++) {
+            OBControl obj = objects.get(i);
+            PointF objOriginalPosition = objectsOriginalPosition.get(i);
+
+            bounceAnimations.add(OBAnim.moveAnim(new PointF(objOriginalPosition.x,
+                    obj.position().y - 20f), obj));
+        }
+        OBAnimationGroup.runAnims(
+                bounceAnimations,
+                0.1f,
+                true,
+                OBAnim.ANIM_LINEAR,
+                this
+        );
+
+        List<OBAnim> restAnimations = new ArrayList<>();
+        for (int i = 0; i < objects.size(); i++) {
+            OBControl obj = objects.get(i);
+
+            restAnimations.add(OBAnim.moveAnim(new PointF(obj.position().x,
+                    obj.position().y + 20f), obj));
+        }
+        OBAnimationGroup.runAnims(
+                restAnimations,
+                0.1f,
+                true,
+                OBAnim.ANIM_LINEAR,
+                this
+        );
     }
 }
