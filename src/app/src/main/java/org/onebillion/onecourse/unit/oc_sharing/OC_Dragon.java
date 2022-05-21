@@ -3,6 +3,7 @@ package org.onebillion.onecourse.unit.oc_sharing;
 import android.graphics.PointF;
 
 import org.onebillion.onecourse.core.animation.OBAnim;
+import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
@@ -36,6 +37,7 @@ public class OC_Dragon {
     public OBGroup getDragon() {
         return dragon;
     }
+
     /**
      * Make dragon walk.
      *
@@ -142,38 +144,54 @@ public class OC_Dragon {
         );
     }
 
-    public void animateEatFood(List<OBControl> foods, float duration) {
+    /**
+     * Move foods to dragon's mouth with an animation.
+     * @param foods list of foods to be eaten.
+     * @param onAnimationCompleted runs after animation completed.
+     */
+    public void animateEatFood(List<OBControl> foods,
+                               OBUtils.RunLambda onAnimationCompleted) {
         showMouthWideOpen();
+        List<List<OBAnim>> animations = new ArrayList<>();
+        List<Float> durations = new ArrayList<>();
+        List<Integer> timingFunctions = new ArrayList<>();
         for (OBControl food : foods) {
-            OBAnimationGroup.runAnims(Collections.singletonList(
-                    OBAnim.moveAnim(
-                            new PointF(dragon.position().x - 10f, dragon.position().y - 50f),
-                            food)),
-                    duration / foods.size(),
-                    true,
-                    OBAnim.ANIM_LINEAR,
-                    controller);
-            OBAnimationGroup.runAnims(Collections.singletonList(
-                    OBAnim.scaleAnim(0f, food)),
-                    duration / foods.size(),
-                    true,
-                    OBAnim.ANIM_LINEAR,
-                    controller);
-            food.hide();
-        }
-        setExpression(Expression.NEUTRAL);
-    }
+            OBAnim moveAnim = OBAnim.moveAnim(
+                    new PointF(dragon.objectDict.get("mouth_back").getWorldPosition().x,
+                            dragon.objectDict.get("mouth_back").getWorldPosition().y), food);
+            moveAnim.retrieveInitialValue();
+            OBAnim scaleAnim = OBAnim.scaleAnim(0f, food);
+            scaleAnim.retrieveInitialValue();
 
-    public void animateEatFood(List<OBControl> foods, float duration, boolean wait) {
-        if (wait) {
-            animateEatFood(foods, duration);
-        } else {
-            OBUtils.runOnOtherThread(() -> animateEatFood(foods, duration));
+            OBAnim anim = new OBAnimBlock() {
+                @Override
+                public void runAnimBlock(float frac) {
+                    if (frac > 0.5f) {
+                        food.setScale((Float) scaleAnim.valueForT((frac - 0.5f) * 2));
+                        food.setPosition((PointF) moveAnim.valueForT(1));
+                    } else {
+                        food.setPosition((PointF) moveAnim.valueForT(frac * 2));
+                    }
+                }
+            };
+            animations.add(Collections.singletonList(anim));
+            durations.add(0.5f);
+            timingFunctions.add(OBAnim.ANIM_LINEAR);
         }
+        OBAnimationGroup.chainAnimations(
+                animations,
+                durations,
+                false,
+                timingFunctions,
+                1,
+                onAnimationCompleted,
+                controller
+        );
     }
 
     /**
      * Set face and body expression of dragon.
+     *
      * @param expression the expression to be set.
      * @see Expression
      */
