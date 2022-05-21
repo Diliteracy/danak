@@ -71,18 +71,18 @@
 	<event id="Q3" answer="6">
 		<vector id="container_1" pos="0.252483,0.414062" src="2_child_1" scalex="0.7" scaley="0.7" zpos="1" />
 		<vector id="container_2" pos="0.746582,0.408138" src="2_child_2" scalex="0.7" scaley="0.7" zpos="1.001" />
-		<vector id="object_1" pos="0.350006,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.004" />
-		<vector id="object_2" pos="0.249695,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.009" />
-		<vector id="object_3" pos="0.0490723,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3" />
-		<vector id="object_4" pos="0.65094,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.005" />
-		<vector id="object_5" pos="0.450317,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.001" />
-		<vector id="object_6" pos="0.751251,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.008" />
-		<vector id="object_7" pos="0.149384,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.003" />
-		<vector id="object_8" pos="0.851562,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.006" />
-		<vector id="object_9" pos="0.550629,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.002" />
-		<vector id="object_10" pos="0.951874,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.007" />
-		<vector id="object_11" pos="0.171874,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.007" />
-		<vector id="object_12" pos="0.361874,0.870265" src="2_flower_pot" scalex="0.6" scaley="0.6" zpos="3.007" />
+		<vector id="object_1" pos="0.249384,0.880265" src="apple" scalex="1" scaley="1" zpos="3.004" />
+		<vector id="object_2" pos="0.349384,0.880265" src="apple" scalex="1" scaley="1" zpos="3.009" />
+		<vector id="object_3" pos="0.449384,0.880265" src="apple" scalex="1" scaley="1" zpos="3" />
+		<vector id="object_4" pos="0.549384,0.880265" src="apple" scalex="1" scaley="1" zpos="3.005" />
+		<vector id="object_5" pos="0.649384,0.880265" src="apple" scalex="1" scaley="1" zpos="3.001" />
+		<vector id="object_6" pos="0.749384,0.880265" src="apple" scalex="1" scaley="1" zpos="3.008" />
+		<vector id="object_7" pos="0.249384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.003" />
+		<vector id="object_8" pos="0.349384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.006" />
+		<vector id="object_9" pos="0.449384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.002" />
+		<vector id="object_10" pos="0.549384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.007" />
+		<vector id="object_11" pos="0.649384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.007" />
+		<vector id="object_12" pos="0.749384,0.760265" src="apple" scalex="1" scaley="1" zpos="3.007" />
 	</event>
 	<event id="Q4" answer="3">
 		<rectangle id="container_1" pos="0.252367,0.329182" parent="reference_control" src="container_1" fill="255,255,255" stroke="255,38,0" strokewidth="3" linecap="round" linejoin="round" zpos="2.005" x="0.0294372" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
