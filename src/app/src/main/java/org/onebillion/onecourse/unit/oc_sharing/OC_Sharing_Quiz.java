@@ -121,6 +121,8 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ6() {
         loadEvent("Q6");
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+        action_createNumbers();
     }
 
     public void setSceneQ7() {
@@ -166,8 +168,9 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         }
                     }
                     break;
-                case "Q5":
                 case "Q2":
+                case "Q5":
+                case "Q6":
                     final OBControl num2 = findNumber(pt);
                     if (num2 != null) {
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -183,7 +186,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         checkDragTarget(q3, pt);
                     }
                     break;
-                case "Q6":
                 case "Q7":
                 case "Q8":
                 case "Q9":
@@ -368,7 +370,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                 waitForSecs(0.3f);
                 number.setHighlightColour(Color.argb(255, 253, 231, 39));
                 waitForSecs(0.5f);
-                number.lowlight();
                 action_fin(true);
             } else {
                 action_wrongAnswer();
@@ -405,8 +406,9 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                             setStatus(STATUS_AWAITING_CLICK);
                         }
                         break;
-                    case "Q5":
                     case "Q2":
+                    case "Q5":
+                    case "Q6":
                         setAnswerCorrect(selectedAnswer);
                         setStatus(STATUS_AWAITING_CLICK);
                         break;

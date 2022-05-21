@@ -131,15 +131,20 @@
 		<vector id="object_8" pos="0.965620,0.776242" parent="reference_control" src="4_giraffe" scalex="0.6" scaley="0.6" zpos="4" />
 	</event>
 	<event id="Q6" answer="2">
-		<rectangle id="number_1" pos="0.298633,0.903015" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.001" number="1" x="0.248772" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_2" pos="0.400311,0.903015" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.002" number="2" x="0.35045" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_3" pos="0.501989,0.903015" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.003" number="3" x="0.452127" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_4" pos="0.603666,0.903015" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.004" number="4" x="0.553805" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_5" pos="0.705344,0.903015" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<vector id="object_1" pos="0.416583,0.905115" parent="reference_control" src="sheep" scalex="0.5" scaley="0.5" zpos="4.003" />
-		<vector id="object_2" pos="0.250633,0.905115" parent="reference_control" src="sheep" scalex="0.5" scaley="0.5" zpos="4" />
-		<vector id="object_3" pos="0.361267,0.905115" parent="reference_control" src="sheep" scalex="0.5" scaley="0.5" zpos="4.001" />
-		<vector id="object_4" pos="0.30595,0.905115" parent="reference_control" src="sheep" scalex="0.5" scaley="0.5" zpos="4.002" />
+		<rectangle id="number_1" pos="0.355950,0.605115" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.000" number="1" x="0.355950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_2" pos="0.455950,0.605115" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.001" number="2" x="0.455950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_3" pos="0.555950,0.605115" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.002" number="3" x="0.555950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_4" pos="0.655950,0.605115" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.003" number="4" x="0.655950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_5" pos="0.7545950,0.605115" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.004" number="5" x="0.7545950" y="0.605115" width="0.1097223" height="0.106811" />
+		<group id="group_1" pos="0.451583,0.405115"  src="group_1" zpos="4.006">
+			<vector id="object_1" pos="0.381583,0.405115" parent="reference_control" src="sheep" scalex="1.5" scaley="1.5" zpos="4.003" />
+			<vector id="object_2" pos="0.531583,0.405115" parent="reference_control" src="sheep" scalex="1.5" scaley="1.5" zpos="4" />
+		</group>
+		<group id="group_2" pos="0.751583,0.405115" src="group_2" zpos="4.006">
+			<vector id="object_3" pos="0.681583,0.405115" parent="reference_control" src="sheep" scalex="1.5" scaley="1.5" zpos="4.001" />
+			<vector id="object_4" pos="0.831583,0.405115" parent="reference_control" src="sheep" scalex="1.5" scaley="1.5" zpos="4.002" />
+		</group>
+
 	</event>
 	<event id="Q7" answer="4">
 		<rectangle id="container_1" pos="0.252367,0.329182" parent="reference_control" src="container_1" fill="255,255,255" stroke="255,38,0" strokewidth="3" linecap="round" linejoin="round" zpos="2.005" x="0.0294372" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
