@@ -72,7 +72,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ3() {
         loadEvent("Q3");
-
         containers = new HashMap<>();
         for (OBGroup container : (List<OBGroup>) (Object) filterControls(String.format("%s.*", "container"))) {
             container.showMembers(".*");
@@ -92,6 +91,25 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ4() {
         loadEvent("Q4");
+        action_createNumbers();
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+
+        containers = new HashMap<>();
+        for (OBControl container : filterControls("container.*")) {
+            OBPath containerPath = (OBPath) container;
+            containerPath.sizeToBoundingBoxIncludingStroke();
+            //
+            containers.put((String) container.attributes().get("id"), new ArrayList<>(answer));
+        }
+        for (OBControl control : filterControls("object.*")) {
+            control.setProperty("originalPosition", copyPoint(control.position()));
+            control.setProperty("originalScale", control.scale());
+        }
+        for (OBControl control : filterControls("place.*")) {
+            control.hide();
+        }
+
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     public void setSceneQ5() {
@@ -123,21 +141,22 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         super.touchDownAtPoint(pt, v);
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
+                case "Q4":
                 case "Q1":
-                    final OBControl obj = findTarget(pt);
-                    if (obj != null) {
+                    final OBControl q1 = findTarget(pt);
+                    if (q1 != null) {
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                             public void run() throws Exception {
-                                checkDragTarget(obj, pt);
+                                checkDragTarget(q1, pt);
                             }
                         });
                     } else {
-                        final OBGroup num = (OBGroup) findNumber(pt);
-                        if (num != null) {
+                        final OBGroup num1 = (OBGroup) findNumber(pt);
+                        if (num1 != null) {
                             OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                                 public void run() throws Exception {
                                     if (action_isPlacementOver())
-                                        checkNumber(num);
+                                        checkNumber(num1);
                                     else action_wrongAnswer();
                                 }
                             });
@@ -145,22 +164,21 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                     }
                     break;
                 case "Q2":
-                    final OBControl num = findNumber(pt);
-                    if (num != null) {
+                    final OBControl num2 = findNumber(pt);
+                    if (num2 != null) {
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                             public void run() throws Exception {
-                                checkNumberQ2(num);
+                                checkNumberQ2(num2);
                             }
                         });
                     }
                     break;
                 case "Q3":
-                    final OBControl object = findTarget(pt);
-                    if (object != null) {
-                        checkDragTarget(object, pt);
+                    final OBControl q3 = findTarget(pt);
+                    if (q3 != null) {
+                        checkDragTarget(q3, pt);
                     }
                     break;
-                case "Q4":
                 case "Q5":
                 case "Q6":
                 case "Q7":
@@ -244,6 +262,8 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         action_fin(true);
                     else action_fin(false);
                 }
+            } else if (currentEvent().equals("Q1") || currentEvent().equals("Q4")) {
+                oc_generic_event.playSceneAudio("PROMPT2", false);
             }
 
 
@@ -375,7 +395,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                             waitForSecs(0.3f);
                             setAnswerCorrect(selectedAnswer);
                             setStatus(STATUS_AWAITING_CLICK);
-                        } else {
                         }
                         break;
                     case "Q2":
@@ -386,6 +405,14 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         break;
                     case "Q3":
                         setAnswerCorrect(selectedAnswer);
+                        break;
+                    case "Q4":
+                        if (containers.get("container_1").size() == answer && containers.get("container_2").size() == answer) {
+                            gotItRightBigTick(false);
+                            waitForSecs(0.3f);
+                            setAnswerCorrect(selectedAnswer);
+                            setStatus(STATUS_AWAITING_CLICK);
+                        }
                         break;
                 }
 

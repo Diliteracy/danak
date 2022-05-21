@@ -87,22 +87,28 @@
 	<event id="Q4" answer="3">
 		<rectangle id="container_1" pos="0.252367,0.329182" parent="reference_control" src="container_1" fill="255,255,255" stroke="255,38,0" strokewidth="3" linecap="round" linejoin="round" zpos="2.005" x="0.0294372" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
 		<rectangle id="container_2" pos="0.746326,0.329182" parent="reference_control" src="container_2" fill="255,255,255" stroke="2,65,255" strokewidth="3" linecap="round" linejoin="round" zpos="2.006" x="0.523397" y="0.158385" width="0.445859" height="0.341596" cornerradius="0.112376" />
-		<vector id="number_1" pos="0.49924,0.285071" parent="reference_control" src="numberButton_yellow" scalex="1.1" scaley="1.1" zpos="2" number="1" />
-		<vector id="number_2" pos="0.49924,0.427681" parent="reference_control" src="numberButton_yellow" scalex="1.1" scaley="1.1" zpos="2.001" number="2" />
-		<vector id="number_3" pos="0.49924,0.570292" parent="reference_control" src="numberButton_yellow" scalex="1.1" scaley="1.1" zpos="2.002" number="3" />
-		<vector id="number_4" pos="0.49924,0.712902" parent="reference_control" src="numberButton_yellow" scalex="1.1" scaley="1.1" zpos="2.003" number="4" />
-		<vector id="object_1" pos="0.251304,0.664476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.008" />
-		<vector id="object_2" pos="0.395322,0.664476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.001" />
-		<vector id="object_3" pos="0.107285,0.88482" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.002" />
-		<vector id="object_4" pos="0.251304,0.88482" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.009" />
-		<vector id="object_5" pos="0.395322,0.88482" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.003" />
-		<vector id="object_6" pos="0.107285,0.664476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4" />
-		<vector id="place_1" pos="0.17601,0.360219" parent="container_1" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.004" />
-		<vector id="place_2" pos="0.483812,0.66442" parent="container_1" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.005" />
-		<vector id="place_3" pos="0.791615,0.360219" parent="container_1" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.01" />
-		<vector id="place_4" pos="0.189643,0.360219" parent="container_2" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.006" />
-		<vector id="place_5" pos="0.502711,0.66442" parent="container_2" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.007" />
-		<vector id="place_6" pos="0.815779,0.360219" parent="container_2" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.011" />
+		<vector id="number_1" pos="1.12924,0.255071" parent="reference_control" src="numberButton_yellow" scalex="1.0" scaley="1.0" zpos="2" number="1" />
+		<vector id="number_2" pos="1.12924,0.427681" parent="reference_control" src="numberButton_yellow" scalex="1.0" scaley="1.0" zpos="2.001" number="2" />
+		<vector id="number_3" pos="1.12924,0.600292" parent="reference_control" src="numberButton_yellow" scalex="1.0" scaley="1.0" zpos="2.002" number="3" />
+		<vector id="number_4" pos="1.12924,0.772902" parent="reference_control" src="numberButton_yellow" scalex="1.0" scaley="1.0" zpos="2.003" number="4" />
+		<vector id="object_1" pos="0.207285,0.604476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4" />
+		<vector id="object_2" pos="0.501304,0.664476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.008" />
+		<vector id="object_3" pos="0.895322,0.604476" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.001" />
+		<vector id="object_4" pos="0.207285,0.864820" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.002" />
+		<vector id="object_5" pos="0.601304,0.884820" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.009" />
+		<vector id="object_6" pos="0.925322,0.864820" parent="reference_control" src="flower_no_stem" scalex="0.6" scaley="0.6" zpos="4.003" />
+		<vector id="place_1" pos="0.163635,0.212408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4" />
+		<vector id="place_2" pos="0.483692,0.212408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.001" />
+		<vector id="place_3" pos="0.813749,0.212408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.006" />
+		<vector id="place_4" pos="0.163635,0.522408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.009" />
+		<vector id="place_5" pos="0.483692,0.522408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.01" />
+		<vector id="place_6" pos="0.813749,0.522408" parent="container_1" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.008" />
+		<vector id="place_8" pos="0.163635,0.212408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4" />
+		<vector id="place_9" pos="0.483692,0.212408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.001" />
+		<vector id="place_10" pos="0.813749,0.212408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.006" />
+		<vector id="place_11" pos="0.163635,0.522408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.009" />
+		<vector id="place_12" pos="0.483692,0.522408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.01" />
+		<vector id="place_13" pos="0.813749,0.522408" parent="container_2" src="q_counter" scalex="0.6" scaley="0.6" fill="255,32,25" zpos="4.008" />
 	</event>
 	<event id="Q5" answer="8">
 		<rectangle id="number_1" pos="0.098633,0.903015" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.001" number="1" x="0.248772" y="0.84961" width="0.0997223" height="0.106811" />
