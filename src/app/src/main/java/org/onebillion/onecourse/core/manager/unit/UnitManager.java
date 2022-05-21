@@ -100,13 +100,19 @@ public class UnitManager {
 
             // update ListEntity if find it in database
             long listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(xmlFileName));
+                    database.listDAO().getListIdByName(xmlFileName)); // e.g. danak1.xml
             if (listId != 0) {
                 updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
             }
             listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(jsonListEntity.getName()));
+                    database.listDAO().getListIdByName(jsonListEntity.getName())); // e.g. داناک ۱
+            if (listId != 0) {
+                updateList(listId, jsonListEntity, type, jsonFileName);
+                continue;
+            }
+            listId = doOnIoThread(() ->
+                    database.listDAO().getListIdByName(jsonFileName)); // e.g. danak1
             if (listId != 0) {
                 updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
