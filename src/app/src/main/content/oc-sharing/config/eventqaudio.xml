@@ -1,438 +1,438 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio>
-	<!--    sara (default)    -->
+    <!--    sara (default)    -->
 
-	<event id="Q1">
-		<phrasegroup id="PROMPT">
-			<phrase>q_sharethecakesfairlybetweenthetwochildren</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_sharethecakesfairlybetweenthetwochildren</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q2">
-		<phrasegroup id="PROMPT">
-			<phrase>q_sharetheapplesfairlybetweenthetwochildren</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_sharetheapplesfairlybetweenthetwochildren</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q3">
-		<phrasegroup id="PROMPT">
-			<phrase>q_firstsharethebirdsintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_firstsharethebirdsintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>q_howmanybirdsareineachset</phrase>
-			<phrase>q_touchthenumber</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>q_howmanybirdsareineachset</phrase>
-			<phrase>q_touchthenumber</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q4">
-		<phrasegroup id="PROMPT">
-			<phrase>q_firstsharetheflowersintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_firstsharetheflowersintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>q_howmanyflowersareineachset</phrase>
-			<phrase>q_touchthenumber_8d</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>q_howmanyflowersareineachset</phrase>
-			<phrase>q_touchthenumber_8d</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q5">
-		<phrasegroup id="PROMPT">
-			<phrase>q_firstsharethecountersintothreeequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_firstsharethecountersintothreeequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>q_howmanycountersareineachset</phrase>
-			<phrase>q_touchthenumber_8e</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>q_howmanycountersareineachset</phrase>
-			<phrase>q_touchthenumber_8e</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q6">
-		<phrasegroup id="PROMPT">
-			<phrase>q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
-			<phrase>q_touchthenumber_8f</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
-			<phrase>q_touchthenumber_8f</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q7">
-		<phrasegroup id="PROMPT">
-			<phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
-			<phrase>q_touchthenumber_8g</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q8">
-		<phrasegroup id="PROMPT">
-			<phrase>q_foursheephowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8h</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_foursheephowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8h</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q9">
-		<phrasegroup id="PROMPT">
-			<phrase>q_sixroseshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8i</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_sixroseshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8i</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="Q10">
-		<phrasegroup id="PROMPT">
-			<phrase>q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8j</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>q_touchthenumber_8j</phrase>
-			<phrase>q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sfx">
-		<phrasegroup id="correct">
-			<phrase>correct</phrase>
-		</phrasegroup>
-		<phrasegroup id="wrong">
-			<phrase>wrong</phrase>
-		</phrasegroup>
-		<phrasegroup id="place_object">
-			<phrase>plop</phrase>
-		</phrasegroup>
-		<phrasegroup id="separate_objects">
-			<phrase>4_redbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="return_objects">
-			<phrase>objectsflyhome</phrase>
-		</phrasegroup>
-		<phrasegroup id="add_box">
-			<phrase>putinbox</phrase>
-		</phrasegroup>
-		<phrasegroup id="numbers_toggle">
-			<phrase>hightock</phrase>
-		</phrasegroup>
-		<phrasegroup id="button_food">
-			<phrase>foodbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_gone">
-			<phrase>foodgone</phrase>
-		</phrasegroup>
-		<phrasegroup id="dragon_open">
-			<phrase>dragonopening</phrase>
-		</phrasegroup>
-		<phrasegroup id="dragon_close">
-			<phrase>dragonclosing</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cabbage">
-			<phrase>fallingcabbage</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cake">
-			<phrase>fallingcakes</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_carrots">
-			<phrase>falling_carrots</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cucumber">
-			<phrase>fallingcucumbers</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_onion">
-			<phrase>fallingonions</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_orange">
-			<phrase>fallingoranges</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_potato">
-			<phrase>fallingpotatoes</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_turnip">
-			<phrase>fallingturnips</phrase>
-		</phrasegroup>
-		<phrasegroup id="button_open">
-			<phrase>6_redbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="positive">
-			<phrase>6_pos</phrase>
-		</phrasegroup>
-		<phrasegroup id="negative">
-			<phrase>6_neg</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_1">
-			<phrase>burp2</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_2">
-			<phrase>burp3</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_3">
-			<phrase>burp4</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_4">
-			<phrase>burp5</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_5">
-			<phrase>burp6</phrase>
-		</phrasegroup>
-	</event>
+    <event id="Q1">
+        <phrasegroup id="PROMPT">
+            <phrase>q_sharethecakesfairlybetweenthetwochildren</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_sharethecakesfairlybetweenthetwochildren</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q2">
+        <phrasegroup id="PROMPT">
+            <phrase>q_sharetheapplesfairlybetweenthetwochildren</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_sharetheapplesfairlybetweenthetwochildren</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q3">
+        <phrasegroup id="PROMPT">
+            <phrase>q_firstsharethebirdsintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_firstsharethebirdsintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>q_howmanybirdsareineachset</phrase>
+            <phrase>q_touchthenumber</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>q_howmanybirdsareineachset</phrase>
+            <phrase>q_touchthenumber</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q4">
+        <phrasegroup id="PROMPT">
+            <phrase>q_firstsharetheflowersintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_firstsharetheflowersintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>q_howmanyflowersareineachset</phrase>
+            <phrase>q_touchthenumber_8d</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>q_howmanyflowersareineachset</phrase>
+            <phrase>q_touchthenumber_8d</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q5">
+        <phrasegroup id="PROMPT">
+            <phrase>q_firstsharethecountersintothreeequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_firstsharethecountersintothreeequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>q_howmanycountersareineachset</phrase>
+            <phrase>q_touchthenumber_8e</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>q_howmanycountersareineachset</phrase>
+            <phrase>q_touchthenumber_8e</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q6">
+        <phrasegroup id="PROMPT">
+            <phrase>q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
+            <phrase>q_touchthenumber_8f</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
+            <phrase>q_touchthenumber_8f</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q7">
+        <phrasegroup id="PROMPT">
+            <phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
+            <phrase>q_touchthenumber_8g</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q8">
+        <phrasegroup id="PROMPT">
+            <phrase>q_foursheephowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8h</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_foursheephowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8h</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q9">
+        <phrasegroup id="PROMPT">
+            <phrase>q_sixroseshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8i</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_sixroseshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8i</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="Q10">
+        <phrasegroup id="PROMPT">
+            <phrase>q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8j</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>q_touchthenumber_8j</phrase>
+            <phrase>q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sfx">
+        <phrasegroup id="correct">
+            <phrase>correct</phrase>
+        </phrasegroup>
+        <phrasegroup id="wrong">
+            <phrase>wrong</phrase>
+        </phrasegroup>
+        <phrasegroup id="place_object">
+            <phrase>plop</phrase>
+        </phrasegroup>
+        <phrasegroup id="separate_objects">
+            <phrase>4_redbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="return_objects">
+            <phrase>objectsflyhome</phrase>
+        </phrasegroup>
+        <phrasegroup id="add_box">
+            <phrase>putinbox</phrase>
+        </phrasegroup>
+        <phrasegroup id="numbers_toggle">
+            <phrase>hightock</phrase>
+        </phrasegroup>
+        <phrasegroup id="button_food">
+            <phrase>foodbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_gone">
+            <phrase>foodgone</phrase>
+        </phrasegroup>
+        <phrasegroup id="dragon_open">
+            <phrase>dragonopening</phrase>
+        </phrasegroup>
+        <phrasegroup id="dragon_close">
+            <phrase>dragonclosing</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cabbage">
+            <phrase>fallingcabbage</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cake">
+            <phrase>fallingcakes</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_carrots">
+            <phrase>falling_carrots</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cucumber">
+            <phrase>fallingcucumbers</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_onion">
+            <phrase>fallingonions</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_orange">
+            <phrase>fallingoranges</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_potato">
+            <phrase>fallingpotatoes</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_turnip">
+            <phrase>fallingturnips</phrase>
+        </phrasegroup>
+        <phrasegroup id="button_open">
+            <phrase>6_redbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="positive">
+            <phrase>6_pos</phrase>
+        </phrasegroup>
+        <phrasegroup id="negative">
+            <phrase>6_neg</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_1">
+            <phrase>burp2</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_2">
+            <phrase>burp3</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_3">
+            <phrase>burp4</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_4">
+            <phrase>burp5</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_5">
+            <phrase>burp6</phrase>
+        </phrasegroup>
+    </event>
 
-	<!--    sam    -->
+    <!--    sam    -->
 
-	<event id="sam_Q1">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>sam_q_howmanycountersareineachset</phrase>
-			<phrase>sam_q_touchthenumber_8e</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>sam_q_howmanycountersareineachset</phrase>
-			<phrase>sam_q_touchthenumber_8e</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q2">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8j</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8j</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q3">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_sharetheapplesfairlybetweenthetwochildren</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_sharetheapplesfairlybetweenthetwochildren</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q4">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>sam_q_howmanyflowersareineachset</phrase>
-			<phrase>sam_q_touchthenumber_8d</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>sam_q_howmanyflowersareineachset</phrase>
-			<phrase>sam_q_touchthenumber_8d</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q5">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_sharethecakesfairlybetweenthetwochildren</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_sharethecakesfairlybetweenthetwochildren</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q6">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
-			<phrase>sam_q_touchthenumber_8f</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
-			<phrase>sam_q_touchthenumber_8f</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q7">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
-			<phrase>sam_q_touchthenumber_8g</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q8">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_foursheephowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8h</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_foursheephowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8h</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q9">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_sixroseshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8i</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_sixroseshowmanygroupsoftwowilltheymake</phrase>
-			<phrase>sam_q_touchthenumber_8i</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_Q10">
-		<phrasegroup id="PROMPT">
-			<phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT">
-			<phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
-		</phrasegroup>
-		<phrasegroup id="PROMPT2">
-			<phrase>sam_q_howmanybirdsareineachset</phrase>
-			<phrase>sam_q_touchthenumber</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-		<phrasegroup id="REPEAT2">
-			<phrase>sam_q_howmanybirdsareineachset</phrase>
-			<phrase>sam_q_touchthenumber</phrase>
-			<phrase>sam_q_thentouchthearrow</phrase>
-		</phrasegroup>
-	</event>
-	<event id="sam_sfx">
-		<phrasegroup id="correct">
-			<phrase>correct</phrase>
-		</phrasegroup>
-		<phrasegroup id="wrong">
-			<phrase>wrong</phrase>
-		</phrasegroup>
-		<phrasegroup id="place_object">
-			<phrase>plop</phrase>
-		</phrasegroup>
-		<phrasegroup id="separate_objects">
-			<phrase>4_redbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="return_objects">
-			<phrase>objectsflyhome</phrase>
-		</phrasegroup>
-		<phrasegroup id="add_box">
-			<phrase>putinbox</phrase>
-		</phrasegroup>
-		<phrasegroup id="numbers_toggle">
-			<phrase>hightock</phrase>
-		</phrasegroup>
-		<phrasegroup id="button_food">
-			<phrase>foodbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_gone">
-			<phrase>foodgone</phrase>
-		</phrasegroup>
-		<phrasegroup id="dragon_open">
-			<phrase>dragonopening</phrase>
-		</phrasegroup>
-		<phrasegroup id="dragon_close">
-			<phrase>dragonclosing</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cabbage">
-			<phrase>fallingcabbage</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cake">
-			<phrase>fallingcakes</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_carrots">
-			<phrase>falling_carrots</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_cucumber">
-			<phrase>fallingcucumbers</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_onion">
-			<phrase>fallingonions</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_orange">
-			<phrase>fallingoranges</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_potato">
-			<phrase>fallingpotatoes</phrase>
-		</phrasegroup>
-		<phrasegroup id="food_turnip">
-			<phrase>fallingturnips</phrase>
-		</phrasegroup>
-		<phrasegroup id="button_open">
-			<phrase>6_redbutton</phrase>
-		</phrasegroup>
-		<phrasegroup id="positive">
-			<phrase>6_pos</phrase>
-		</phrasegroup>
-		<phrasegroup id="negative">
-			<phrase>6_neg</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_1">
-			<phrase>burp2</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_2">
-			<phrase>burp3</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_3">
-			<phrase>burp4</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_4">
-			<phrase>burp5</phrase>
-		</phrasegroup>
-		<phrasegroup id="burp_5">
-			<phrase>burp6</phrase>
-		</phrasegroup>
-	</event>
+    <event id="sam_Q1">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_q_howmanycountersareineachset</phrase>
+            <phrase>sam_q_touchthenumber_8e</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>sam_q_howmanycountersareineachset</phrase>
+            <phrase>sam_q_touchthenumber_8e</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q2">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8j</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_sixbottleshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8j</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q3">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_sharetheapplesfairlybetweenthetwochildren</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_sharetheapplesfairlybetweenthetwochildren</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q4">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_q_howmanyflowersareineachset</phrase>
+            <phrase>sam_q_touchthenumber_8d</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>sam_q_howmanyflowersareineachset</phrase>
+            <phrase>sam_q_touchthenumber_8d</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q5">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
+            <phrase>sam_q_touchthenumber_8f</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_thegiraffesareintwoshowmanygiraffesaretherealtogether</phrase>
+            <phrase>sam_q_touchthenumber_8f</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q6">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_sharethecakesfairlybetweenthetwochildren</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_sharethecakesfairlybetweenthetwochildren</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q7">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
+            <phrase>sam_q_touchthenumber_8g</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_thefishareinthreeshowmanyfisharetherealtogether</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q8">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_foursheephowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8h</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_foursheephowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8h</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q9">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_sixroseshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8i</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_sixroseshowmanygroupsoftwowilltheymake</phrase>
+            <phrase>sam_q_touchthenumber_8i</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_Q10">
+        <phrasegroup id="PROMPT">
+            <phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT">
+            <phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
+        </phrasegroup>
+        <phrasegroup id="PROMPT2">
+            <phrase>sam_q_howmanybirdsareineachset</phrase>
+            <phrase>sam_q_touchthenumber</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+        <phrasegroup id="REPEAT2">
+            <phrase>sam_q_howmanybirdsareineachset</phrase>
+            <phrase>sam_q_touchthenumber</phrase>
+            <phrase>sam_q_thentouchthearrow</phrase>
+        </phrasegroup>
+    </event>
+    <event id="sam_sfx">
+        <phrasegroup id="correct">
+            <phrase>correct</phrase>
+        </phrasegroup>
+        <phrasegroup id="wrong">
+            <phrase>wrong</phrase>
+        </phrasegroup>
+        <phrasegroup id="place_object">
+            <phrase>plop</phrase>
+        </phrasegroup>
+        <phrasegroup id="separate_objects">
+            <phrase>4_redbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="return_objects">
+            <phrase>objectsflyhome</phrase>
+        </phrasegroup>
+        <phrasegroup id="add_box">
+            <phrase>putinbox</phrase>
+        </phrasegroup>
+        <phrasegroup id="numbers_toggle">
+            <phrase>hightock</phrase>
+        </phrasegroup>
+        <phrasegroup id="button_food">
+            <phrase>foodbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_gone">
+            <phrase>foodgone</phrase>
+        </phrasegroup>
+        <phrasegroup id="dragon_open">
+            <phrase>dragonopening</phrase>
+        </phrasegroup>
+        <phrasegroup id="dragon_close">
+            <phrase>dragonclosing</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cabbage">
+            <phrase>fallingcabbage</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cake">
+            <phrase>fallingcakes</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_carrots">
+            <phrase>falling_carrots</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_cucumber">
+            <phrase>fallingcucumbers</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_onion">
+            <phrase>fallingonions</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_orange">
+            <phrase>fallingoranges</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_potato">
+            <phrase>fallingpotatoes</phrase>
+        </phrasegroup>
+        <phrasegroup id="food_turnip">
+            <phrase>fallingturnips</phrase>
+        </phrasegroup>
+        <phrasegroup id="button_open">
+            <phrase>6_redbutton</phrase>
+        </phrasegroup>
+        <phrasegroup id="positive">
+            <phrase>6_pos</phrase>
+        </phrasegroup>
+        <phrasegroup id="negative">
+            <phrase>6_neg</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_1">
+            <phrase>burp2</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_2">
+            <phrase>burp3</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_3">
+            <phrase>burp4</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_4">
+            <phrase>burp5</phrase>
+        </phrasegroup>
+        <phrasegroup id="burp_5">
+            <phrase>burp6</phrase>
+        </phrasegroup>
+    </event>
 </audio>

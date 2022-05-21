@@ -4,6 +4,7 @@ import static org.onebillion.onecourse.unit.generic.OC_Generic.copyPoint;
 
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.View;
 
 
@@ -114,6 +115,8 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ5() {
         loadEvent("Q5");
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+        action_createNumbers();
     }
 
     public void setSceneQ6() {
@@ -163,6 +166,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         }
                     }
                     break;
+                case "Q5":
                 case "Q2":
                     final OBControl num2 = findNumber(pt);
                     if (num2 != null) {
@@ -179,7 +183,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         checkDragTarget(q3, pt);
                     }
                     break;
-                case "Q5":
                 case "Q6":
                 case "Q7":
                 case "Q8":
@@ -282,7 +285,10 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                     applyGraphicScale(60));
             label.setPosition(number.position());
             label.setColour(Color.BLACK);
+            label.setAlignment(OBLabel.OBLABEL_ALIGN_CENTRE);
             label.setZPosition(3);
+            label.sizeToBoundingBox();
+            label.setPosition(number.getWorldPosition());
             label.show();
             attachControl(label);
         }
@@ -358,13 +364,15 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             setStatus(STATUS_CHECKING);
             int selectedValue = Integer.parseInt((String) Objects.requireNonNull(number.attributes().get("number")));
             if (selectedValue == answer) {
+                gotItRightBigTick(false);
+                waitForSecs(0.3f);
                 number.setHighlightColour(Color.argb(255, 253, 231, 39));
                 waitForSecs(0.5f);
                 number.lowlight();
                 action_fin(true);
             } else {
+                action_wrongAnswer();
                 action_fin(false);
-
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -397,9 +405,8 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                             setStatus(STATUS_AWAITING_CLICK);
                         }
                         break;
+                    case "Q5":
                     case "Q2":
-                        gotItRightBigTick(false);
-                        waitForSecs(0.3f);
                         setAnswerCorrect(selectedAnswer);
                         setStatus(STATUS_AWAITING_CLICK);
                         break;
