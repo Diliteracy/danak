@@ -476,6 +476,7 @@ public class OC_Sharing_S6 extends OC_Generic_Event {
                 action_placeObjectInContainer(object, container);
             } else {
                 action_returnObject(object);
+                setStatus(STATUS_WAITING_FOR_DRAG);
             }
 
         } catch (Exception e) {
