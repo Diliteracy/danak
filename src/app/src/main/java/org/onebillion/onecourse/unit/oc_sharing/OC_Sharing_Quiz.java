@@ -41,7 +41,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
     }
 
-    public void setSceneQ1() {
+   public void setSceneQ1() {
         loadEvent("Q1");
         action_createNumbers();
         answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
@@ -127,10 +127,44 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ7() {
         loadEvent("Q7");
+        action_createNumbers();
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+
+        containers = new HashMap<>();
+        for (OBControl container : filterControls("container.*")) {
+            OBPath containerPath = (OBPath) container;
+            containerPath.sizeToBoundingBoxIncludingStroke();
+            //
+            containers.put((String) container.attributes().get("id"), new ArrayList<>(answer));
+        }
+        for (OBControl control : filterControls("object.*")) {
+            control.setProperty("originalPosition", copyPoint(control.position()));
+            control.setProperty("originalScale", control.scale());
+        }
+        for (OBControl control : filterControls("place.*")) {
+            control.hide();
+        }
+
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     public void setSceneQ8() {
         loadEvent("Q8");
+        containers = new HashMap<>();
+        for (OBGroup container : (List<OBGroup>) (Object) filterControls(String.format("%s.*", "container"))) {
+            container.showMembers(".*");
+            container.hideMembers("smile_happy");
+            container.hideMembers("drop");
+            container.hideMembers("place.*");
+
+            containers.put((String) container.attributes().get("id"), new ArrayList<>(answer));
+        }
+
+        for (OBControl control : filterControls(String.format("%s_.*", "object"))) {
+            control.setProperty("originalPosition", OC_Generic.copyPoint(control.position()));
+            control.setProperty("originalScale", control.scale());
+        }
+        setStatus(STATUS_AWAITING_CLICK);
     }
 
     public void setSceneQ9() {
@@ -146,8 +180,9 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         super.touchDownAtPoint(pt, v);
         if (status() == STATUS_AWAITING_CLICK) {
             switch (currentEvent()) {
-                case "Q4":
                 case "Q1":
+                case "Q4":
+                case "Q7":
                     final OBControl q1 = findTarget(pt);
                     if (q1 != null) {
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -181,13 +216,12 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                     }
                     break;
                 case "Q3":
+                case "Q8":
                     final OBControl q3 = findTarget(pt);
                     if (q3 != null) {
                         checkDragTarget(q3, pt);
                     }
                     break;
-                case "Q7":
-                case "Q8":
                 case "Q9":
                 case "Q10":
             }
@@ -240,7 +274,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void action_placeObjectInContainer(OBControl object, OBControl container) throws Exception {
         List<OBControl> placements;
-        if (currentEvent().equals("Q3")) {
+        if (currentEvent().equals("Q3") || currentEvent().equals("Q8")) {
             OBGroup containerQ3 = (OBGroup) container;
             placements = containerQ3.filterMembers("place.*");
         } else placements = action_getPlacementsForContainer(container);
@@ -261,13 +295,13 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             playSfxAudio("place_object", false);
             oc_generic_event.moveObjectToPoint(object, bestPlacement.getWorldPosition(), 0.3f, false);
             containers.get(container.attributes().get("id")).add(object);
-            if (currentEvent().equals("Q3")) {
+            if (currentEvent().equals("Q3") || currentEvent().equals("Q8")) {
                 if (action_isPlacementOver()) {
                     if (containers.get("container_1").size() == containers.get("container_2").size())
                         action_fin(true);
                     else action_fin(false);
                 }
-            } else if (currentEvent().equals("Q1") || currentEvent().equals("Q4")) {
+            } else if (currentEvent().equals("Q1") || currentEvent().equals("Q4") || currentEvent().equals("Q7")) {
                 oc_generic_event.playSceneAudio("PROMPT2", false);
             }
 
@@ -290,7 +324,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             label.setAlignment(OBLabel.OBLABEL_ALIGN_CENTRE);
             label.setZPosition(3);
             label.sizeToBoundingBox();
-            label.setPosition(number.getWorldPosition());
+            label.setPosition(number.position());
             label.show();
             attachControl(label);
         }
@@ -413,9 +447,11 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         setStatus(STATUS_AWAITING_CLICK);
                         break;
                     case "Q3":
+                    case "Q8":
                         setAnswerCorrect(selectedAnswer);
                         break;
                     case "Q4":
+                    case "Q7":
                         if (containers.get("container_1").size() == answer && containers.get("container_2").size() == answer) {
                             gotItRightBigTick(false);
                             waitForSecs(0.3f);
