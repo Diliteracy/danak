@@ -41,7 +41,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
     }
 
-   public void setSceneQ1() {
+    public void setSceneQ1() {
         loadEvent("Q1");
         action_createNumbers();
         answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
@@ -169,10 +169,14 @@ public class OC_Sharing_Quiz extends OC_Quiz {
 
     public void setSceneQ9() {
         loadEvent("Q9");
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+        action_createNumbers();
     }
 
     public void setSceneQ10() {
         loadEvent("Q10");
+        answer = Integer.parseInt(Objects.requireNonNull(eventAttributes.get("answer")));
+        action_createNumbers();
     }
 
     @Override
@@ -206,6 +210,8 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                 case "Q2":
                 case "Q5":
                 case "Q6":
+                case "Q9":
+                case "Q10":
                     final OBControl num2 = findNumber(pt);
                     if (num2 != null) {
                         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
@@ -222,8 +228,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         checkDragTarget(q3, pt);
                     }
                     break;
-                case "Q9":
-                case "Q10":
             }
         }
     }
@@ -295,16 +299,19 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             playSfxAudio("place_object", false);
             oc_generic_event.moveObjectToPoint(object, bestPlacement.getWorldPosition(), 0.3f, false);
             containers.get(container.attributes().get("id")).add(object);
-            if (currentEvent().equals("Q3") || currentEvent().equals("Q8")) {
-                if (action_isPlacementOver()) {
-                    if (containers.get("container_1").size() == containers.get("container_2").size())
-                        action_fin(true);
-                    else action_fin(false);
-                }
-            } else if (currentEvent().equals("Q1") || currentEvent().equals("Q4") || currentEvent().equals("Q7")) {
-                oc_generic_event.playSceneAudio("PROMPT2", false);
+            switch (currentEvent()) {
+                case "Q1":
+                case "Q4":
+                case "Q7":
+                    if (action_isPlacementOver())
+                        oc_generic_event.playSceneAudio("PROMPT2", false);
+                    break;
+                case "Q3":
+                case "Q8":
+                    if (action_isPlacementOver()) {
+                        action_fin(containers.get("container_1").size() == containers.get("container_2").size());
+                    }
             }
-
 
         } else {
             action_returnObject(object);
@@ -319,7 +326,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                     String.valueOf(number.attributes().get("number")),
                     OBUtils.standardTypeFace(),
                     applyGraphicScale(60));
-            label.setPosition(number.position());
             label.setColour(Color.BLACK);
             label.setAlignment(OBLabel.OBLABEL_ALIGN_CENTRE);
             label.setZPosition(3);
@@ -384,7 +390,6 @@ public class OC_Sharing_Quiz extends OC_Quiz {
     }
 
     public void checkNumber(OBGroup number) throws Exception {
-
         setStatus(STATUS_CHECKING);
         action_hiliteNumber(number);
         int selectedValue = Integer.parseInt((String) Objects.requireNonNull(number.attributes().get("number")));
@@ -441,14 +446,14 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         }
                         break;
                     case "Q2":
+                    case "Q3":
                     case "Q5":
                     case "Q6":
+                    case "Q8":
+                    case "Q9":
+                    case "Q10":
                         setAnswerCorrect(selectedAnswer);
                         setStatus(STATUS_AWAITING_CLICK);
-                        break;
-                    case "Q3":
-                    case "Q8":
-                        setAnswerCorrect(selectedAnswer);
                         break;
                     case "Q4":
                     case "Q7":

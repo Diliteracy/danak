@@ -76,8 +76,11 @@ public class OC_Quiz extends OC_SectionController {
 
         if (isAnswerCorrect) {
             correctAnswersCount++;
+            gotItRightBigTick(true);
         }
-        gotItRightBigTick(true);
+        else {
+            gotItWrongBigCross();
+        }
         nextQuestion();
     }
 

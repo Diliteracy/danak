@@ -59,11 +59,11 @@
 			<vector id="object_1" pos="0.765950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4.003" />
 			<vector id="object_2" pos="0.685950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4.001" />
 		</group>
-		<group id="group_2"  pos="0.675950,0.348776" parent="reference_control" src="group_1" zpos="4.006">
+		<group id="group_2"  pos="0.675950,0.348776" parent="reference_control" src="group_2" zpos="4.006">
 			<vector id="object_3" pos="0.605950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4.002" />
 			<vector id="object_4" pos="0.525950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4" />
 		</group>
-		<group id="group_3"  pos="0.515950,0.348776" parent="reference_control" src="group_1" zpos="4.006">
+		<group id="group_3"  pos="0.515950,0.348776" parent="reference_control" src="group_3" zpos="4.006">
 			<vector id="object_5" pos="0.445950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4.002" />
 			<vector id="object_6" pos="0.365950,0.405115" parent="reference_control" src="bottle" scalex="0.6" scaley="0.6" zpos="4.002" />
 		</group>
@@ -193,37 +193,43 @@
         <vector id="object_10" pos="0.709384,0.780265" src="3_cupcake_cherry" scalex="0.2" scaley="0.2" zpos="3.007" />
 	</event>
 	<event id="Q9" answer="3">
-		<rectangle id="number_1" pos="0.298633,0.903015" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.001" number="1" x="0.248772" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_2" pos="0.400311,0.903015" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.002" number="2" x="0.35045" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_3" pos="0.501989,0.903015" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.003" number="3" x="0.452127" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_4" pos="0.603666,0.903015" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.004" number="4" x="0.553805" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_5" pos="0.705344,0.903015" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<vector id="object_1" pos="0.416583,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4.003" />
-		<vector id="object_2" pos="0.250633,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4" />
-		<vector id="object_3" pos="0.361267,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4.001" />
-		<vector id="object_4" pos="0.30595,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4.002" />
-		<vector id="object_5" pos="0.20595,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4.002" />
-		<vector id="object_6" pos="0.17595,0.905115" parent="reference_control" src="4_rose" scalex="0.5" scaley="0.5" zpos="4.002" />
+		<rectangle id="number_1" pos="0.665950,0.605115" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.000" number="1" x="0.665950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_2" pos="0.585950,0.605115" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.001" number="2" x="0.585950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_3" pos="0.505950,0.605115" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.002" number="3" x="0.505950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_4" pos="0.425950,0.605115" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.003" number="4" x="0.425950" y="0.605115" width="0.1097223" height="0.106811" />
+		<rectangle id="number_5" pos="0.345950,0.605115" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="2.004" number="5" x="0.345950" y="0.605115" width="0.1097223" height="0.106811" />
+		<group id="group_1"  pos="0.835950,0.405115" parent="reference_control" src="group_1" zpos="4.006">
+			<vector id="object_1" pos="0.765950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4.003" />
+			<vector id="object_2" pos="0.685950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4.001" />
+		</group>
+		<group id="group_2"  pos="0.675950,0.348776" parent="reference_control" src="group_2" zpos="4.006">
+			<vector id="object_3" pos="0.605950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4.002" />
+			<vector id="object_4" pos="0.525950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4" />
+		</group>
+		<group id="group_3"  pos="0.515950,0.348776" parent="reference_control" src="group_3" zpos="4.006">
+			<vector id="object_5" pos="0.445950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4.002" />
+			<vector id="object_6" pos="0.365950,0.405115" parent="reference_control" src="4_rose" scalex="0.6" scaley="0.6" zpos="4.002" />
+		</group>
 	</event>
 	<event id="Q10" answer="9">
-		<rectangle id="number_1" pos="0.098633,0.903015" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.001" number="1" x="0.248772" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_2" pos="0.190311,0.903015" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.002" number="2" x="0.35045" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_3" pos="0.301989,0.903015" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.003" number="3" x="0.452127" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_4" pos="0.403666,0.903015" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.004" number="4" x="0.553805" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_5" pos="0.505344,0.903015" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_6" pos="0.605344,0.903015" parent="reference_control" src="number_6" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_7" pos="0.705344,0.903015" parent="reference_control" src="number_7" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_8" pos="0.805344,0.903015" parent="reference_control" src="number_8" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_9" pos="0.905344,0.903015" parent="reference_control" src="number_9" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<rectangle id="number_10" pos="0.995344,0.903015" parent="reference_control" src="number_10" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.655483" y="0.84961" width="0.0997223" height="0.106811" />
-		<vector id="object_1" pos="0.694106,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4.001" />
-		<vector id="object_2" pos="0.61562,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4" />
-		<vector id="object_3" pos="0.694106,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4.001" />
-		<vector id="object_4" pos="0.61562,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4" />
-		<vector id="object_5" pos="0.694106,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4.001" />
-		<vector id="object_6" pos="0.61562,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4" />
-		<vector id="object_7" pos="0.694106,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4.001" />
-		<vector id="object_8" pos="0.61562,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4" />
-		<vector id="object_9" pos="0.61562,0.376242" parent="reference_control" src="fish" scalex="0.9" scaley="0.9" zpos="4" />
+		<rectangle id="number_1" pos="0.198772,0.123015" parent="reference_control" src="number_1" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.001" number="1" x="0.198772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_2" pos="0.278772,0.123015" parent="reference_control" src="number_2" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.002" number="2" x="0.278772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_3" pos="0.358772,0.123015" parent="reference_control" src="number_3" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.003" number="3" x="0.358772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_4" pos="0.438772,0.123015" parent="reference_control" src="number_4" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.004" number="4" x="0.438772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_5" pos="0.518772,0.123015" parent="reference_control" src="number_5" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="5" x="0.518772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_6" pos="0.598772,0.123015" parent="reference_control" src="number_6" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="6" x="0.598772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_7" pos="0.678772,0.123015" parent="reference_control" src="number_7" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="7" x="0.678772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_8" pos="0.758772,0.123015" parent="reference_control" src="number_8" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="8" x="0.758772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_9" pos="0.838772,0.123015" parent="reference_control" src="number_9" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="9" x="0.838772" y="0.123015" width="0.1197223" height="0.106811" />
+		<rectangle id="number_10" pos="0.918772,0.123015" parent="reference_control" src="number_10" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="1.005" number="10" x="0.918772" y="0.123015" width="0.1197223" height="0.106811" />
+		<vector id="object_1" pos="0.184106,0.436242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4.001" />
+		<vector id="object_2" pos="0.255620,0.436242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4" />
+		<vector id="object_3" pos="0.624106,0.436242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4.001" />
+		<vector id="object_4" pos="0.695620,0.436242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4" />
+		<vector id="object_5" pos="0.454106,0.776242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4.001" />
+		<vector id="object_6" pos="0.525620,0.776242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4" />
+		<vector id="object_7" pos="0.894106,0.776242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4.001" />
+		<vector id="object_8" pos="0.965620,0.776242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4" />
+		<vector id="object_9" pos="0.965620,0.776242" parent="reference_control" src="fish" scalex="0.6" scaley="0.6" zpos="4" />
 	</event>
 </events>
