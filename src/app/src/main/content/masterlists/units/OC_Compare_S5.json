@@ -1,0 +1,16 @@
+[
+    {
+        "id": "gol",
+        "target": "OC_Compare_S5",
+        "config": "oc-compare",
+        "params": "event5/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "compare_s5",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]

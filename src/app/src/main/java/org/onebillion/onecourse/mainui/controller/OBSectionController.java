@@ -22,7 +22,7 @@ import android.text.TextPaint;
 import android.util.ArrayMap;
 import android.util.Log;
 
-import org.apache.commons.lang3.StringUtils;
+import org.onebillion.onecourse.core.utils.Constants;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGradientPath;
@@ -37,7 +37,7 @@ import org.onebillion.onecourse.opengl.GradientRect;
 import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.opengl.TextureShaderProgram;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.media.OBAudioBufferPlayer;
@@ -80,6 +80,8 @@ import java.util.regex.Pattern;
 import static android.opengl.GLES20.GL_TEXTURE_2D;
 import static android.opengl.GLES20.glBindTexture;
 import static android.opengl.GLUtils.texImage2D;
+
+import com.yandex.metrica.YandexMetrica;
 
 public class OBSectionController extends OBViewController {
     public static final int STATUS_NIL = 0,
@@ -268,11 +270,21 @@ public class OBSectionController extends OBViewController {
     }
 
     public static String getLocalPath(String fileName) {
-        for (String path : KCIS_ConfigManager.getInstance().getInternalAudioSearchPaths()) {
+        for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths()) {
             String fullPath = OBUtils.stringByAppendingPathComponent(path, fileName);
             if (OBUtils.fileExistsAtPath(fullPath)) return fullPath;
         }
-        return null;
+        // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
+        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+        if (fileName.endsWith(".ogg")) {
+            return "placeholders/placeholder_ogg.ogg";
+        } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
+            return "placeholders/placeholder_png_jpg.png";
+        } else if (fileName.endsWith(".mp4")) {
+            return "placeholders/placeholder_mp4.mp4";
+        } else {
+            return null;
+        }
     }
 
     public static float baselineOffsetForText(String tx, Typeface ty, float textsize) {
@@ -343,12 +355,12 @@ public class OBSectionController extends OBViewController {
         _aborting = false;
         //
         if (saveConfig != null) {
-            KCIS_ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
+            ConfigManager.getInstance().updateConfigPaths(saveConfig, false, saveLanguage);
         }
     }
 
     public String getConfigPath(String cfgName) {
-        for (String path : KCIS_ConfigManager.getInstance().getInternalConfigSearchPaths()) {
+        for (String path : ConfigManager.getInstance().getInternalConfigSearchPaths()) {
             String fullPath = OBUtils.stringByAppendingPathComponent(path, cfgName);
             Boolean fileExists = OBUtils.fileExistsAtPath(fullPath);
             if (fileExists) {
@@ -361,8 +373,8 @@ public class OBSectionController extends OBViewController {
     public void prepare() {
         super.prepare();
         //
-        saveConfig = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
-        saveLanguage = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+        saveConfig = ConfigManager.getInstance().getCurrentActivityFolder();
+        saveLanguage = ConfigManager.getInstance().getCurrentLanguage();
         //
         theMoveSpeed = bounds().width();
         inited = true;
@@ -590,7 +602,7 @@ public class OBSectionController extends OBViewController {
             int skinOffset = 0;
             if (attrs.get("skinoffset") != null)
                 skinOffset = Integer.parseInt((String) attrs.get("skinoffset"));
-            int skincol = KCIS_ConfigManager.getInstance().getSkinColour(skinOffset);
+            int skincol = ConfigManager.getInstance().getSkinColour(skinOffset);
             if (im == null) {
                 MainActivity.log("ERROR --> null object with name " + srcname);
             } else {
@@ -814,7 +826,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public float graphicScale() {
-        return KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+        return ConfigManager.getInstance().getInternalGraphicScale();
     }
 
     public List<OBControl> loadEvent(String eventID) {
@@ -1363,7 +1375,7 @@ public class OBSectionController extends OBViewController {
         if (thePointer == null) {
             OBGroup arm = armPointer();
             arm.setZPosition(POINTER_ZPOS);
-            float graphicScale = KCIS_ConfigManager.getInstance().getInternalGraphicScale();
+            float graphicScale = ConfigManager.getInstance().getInternalGraphicScale();
             arm.scaleX = arm.scaleY = graphicScale;
             arm.texturise(false, vc);
             thePointer = arm;
@@ -1419,9 +1431,9 @@ public class OBSectionController extends OBViewController {
         } else
             arm.anchorPoint = new PointF(0.4f, 0);
         //
-        int skincol = KCIS_ConfigManager.getInstance().getSkinColour(0);
+        int skincol = ConfigManager.getInstance().getSkinColour(0);
         arm.substituteFillForAllMembers("skin.*", skincol);
-        arm.setRasterScale(KCIS_ConfigManager.getInstance().getInternalGraphicScale());
+        arm.setRasterScale(ConfigManager.getInstance().getInternalGraphicScale());
         return arm;
     }
 
@@ -1631,7 +1643,7 @@ public class OBSectionController extends OBViewController {
     public float volumeForSfx(String sfxName) {
         if (sectionSfxVolumes == null) {
             Map<String, Float> sfxVolumes = MainActivity.mainActivity.sfxVolumes;
-            sectionSfxVolumes = new HashMap<>(KCIS_ConfigManager.getInstance().getInternalSfxVolumes());
+            sectionSfxVolumes = new HashMap<>(ConfigManager.getInstance().getSfxVolumes());
             Map<String, Float> d = (Map<String, Float>) getAudioScene("__sfxvols");
             if (d != null)
                 sectionSfxVolumes.putAll(d);
@@ -2129,7 +2141,7 @@ public class OBSectionController extends OBViewController {
     }
 
     public void goToCard(Class nextSection, String param, boolean withAnimation, String configName) {
-        KCIS_ConfigManager.getInstance().updateConfigPaths(configName, false);
+        ConfigManager.getInstance().updateConfigPaths(configName, false);
         goToCard(nextSection, param, withAnimation);
     }
 

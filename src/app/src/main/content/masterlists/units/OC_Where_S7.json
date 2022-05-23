@@ -1,0 +1,16 @@
+[
+    {
+        "id": "gNl",
+        "target": "OC_Where_S7",
+        "config": "oc-where",
+        "params": "event7/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "where_s7",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2353"
+    }
+]

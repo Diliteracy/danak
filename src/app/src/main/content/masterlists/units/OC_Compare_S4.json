@@ -1,0 +1,16 @@
+[
+    {
+        "id": "Baq",
+        "target": "OC_Compare_S4",
+        "config": "oc-compare",
+        "params": "event4/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "compare_s4",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]

@@ -9,6 +9,7 @@ import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class UnitExtraDataManager {
@@ -98,6 +99,7 @@ public class UnitExtraDataManager {
     public void addCompletedGridMenuUnitIndex(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();
         List<Integer> unitIndexes = getCompletedGridMenuUnitIndexes(userId, listId);
+        unitIndexes.removeAll(Collections.singletonList(unitIndex));
         unitIndexes.add(unitIndex);
         String json = gson.toJson(unitIndexes);
         prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();

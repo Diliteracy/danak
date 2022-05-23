@@ -6,7 +6,7 @@ import android.util.ArrayMap;
 
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.xml.OBXMLManager;
@@ -169,7 +169,7 @@ public class OC_DiagnosticsManager {
         debugEnabled = debugValue;
         idleTimeout = 18;
         maxWrongAnswers = 3;
-        unitsFromMasterlist = loadMasterlistFromDB(thresholdWeek);
+        unitsFromMasterlist = temp();
         fixedEvents = events;
         //
         if (fixedEvents != null) {
@@ -238,7 +238,7 @@ public class OC_DiagnosticsManager {
         unitsByTarget = new HashMap<>();
         unitsByUUID = new HashMap<>();
         //
-        String masterListFolder = KCIS_ConfigManager.getInstance().getAppMasterlist();
+        String masterListFolder = ConfigManager.getInstance().getAppMasterlist();
         //
         if (masterListFolder == null || masterListFolder.length() == 0) {
             return new ArrayList<>();
@@ -299,24 +299,92 @@ public class OC_DiagnosticsManager {
         return null;
     }
 
+    public List temp() {
+        List<Map> result = new ArrayList<>();
+        HashMap<String, String> a = new HashMap();
+        a.put("target", "OC_Lg1");
+        a.put("id", "e62");
+        a.put("config", "oc-listeninggame,oc-literacy-gen");
+        a.put("params", "lg/type=small/presenter=false/mode1b=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود;fc_n_مَرد;fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست;fc_n_میخ/size=3/trials=15/distractors=fc_n_بار;fc_n_بام");
+        result.add(a);
+
+        HashMap<String, String> b = new HashMap();
+        b.put("target", "OC_Lg1");
+        b.put("id", "onO");
+        b.put("config", "oc-listeninggame,oc-literacy-gen");
+        b.put("params", "lg/type=small/presenter=false/mode1b=fc_n_آب;fc_n_باد;fc_n_داد;fc_n_نام;fc_n_دُم;fc_n_نَم;fc_n_دَر;fc_n_مار;fc_n_اَنار;fc_n_بار;fc_n_تاس;fc_n_داس;fc_n_دَست;fc_n_تَخت;fc_n_تَبَر;fc_n_تَمبر;fc_n_سَبَد/size=3/trials=15/distractors=fc_n_اَفزار;fc_n_آرد");
+        result.add(b);
+
+        HashMap<String, String> c = new HashMap();
+        c.put("target", "OC_Alpha1");
+        c.put("id", "2237.OC_Alpha1");
+        c.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        c.put("params", "alpha1/uppercase=false/demo=true/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z/targetletters=ch,f,t,d,n,o,e,y,z,a");
+        result.add(c);
+
+        HashMap<String, String> d = new HashMap();
+        d.put("target", "OC_Alpha3");
+        d.put("id", "1923.OC_Alpha3");
+        d.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        d.put("params", "alpha3/bpm=80/sfx=beat_5/uppercase=false/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z");
+        result.add(d);
+
+        HashMap<String, String> e = new HashMap();
+        e.put("target", "OC_Th7");
+        e.put("id", "2003.OC_Th7");
+        e.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        e.put("params", "th7/demo=true/words=nw_keli,nw_bube,nw_ifa;nw_luto,nw_mapa,nw_sine;nw_vili,nw_ulu,nw_waga;nw_rabe,nw_pitu,nw_oko;nw_kuvi,nw_leku,nw_josa;nw_gazu,nw_fipe,nw_hefa;nw_howe,nw_ario,nw_pitu/answers=nw_bube,nw_sine,nw_vili,nw_oko,nw_leku,nw_gazu,nw_pitu");
+        result.add(e);
+
+        HashMap<String, String> f = new HashMap();
+        f.put("target", "OC_Lg1");
+        f.put("id", "2165.OC_Lg1");
+        f.put("config", "oc-listeninggame,oc-literacy-gen");
+        f.put("params","lg/type=small/presenter=true/mode1a=isyl_dhe;isyl_dhu;isyl_gho;isyl_ghe;isyl_thi;isyl_tho/mode1b=isyl_dha;isyl_dho;isyl_dhi;isyl_gha;isyl_ghi;isyl_ghu;isyl_tha;isyl_the;isyl_thu/size=3/trials=20" );
+        result.add(f);
+
+        HashMap<String, String> g = new HashMap();
+        g.put("target", "OC_Lg1");
+        g.put("id", "174.OC_Lg1");
+        g.put("config", "oc-listeninggame,oc-literacy-gen");
+        g.put("params","lg/type=small/presenter=false/mode1a=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود/mode1b=fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست/size=3/trials=15/distractors=isyl_ni");
+        result.add(g);
+
+        HashMap<String, String> h = new HashMap();
+        h.put("target", "OC_Lg1");
+        h.put("id", "2290.OC_Lg1");
+        h.put("config", "oc-listeninggame,oc-literacy-gen");
+        h.put("params","lg/type=small/presenter=false/mode1a=isyl_mba;isyl_mbe;isyl_mbi;isyl_mbo;isyl_mbu/mode1b=isyl_ma;isyl_me;isyl_mi;isyl_mo;isyl_mu;isyl_ba;isyl_be;isyl_bi;isyl_bo;isyl_bu/size=4/trials=15");
+        result.add(h);
+
+        HashMap<String, String> i = new HashMap();
+        i.put("target", "OC_Th7");
+        i.put("id", "2003.OC_Th7");
+        i.put("config", "oc-lettersandsounds,oc-literacy-gen");
+        i.put("params", "th7/demo=true/words=fc_n_مورچه,fc_n_آب,fc_n_باد;fc_n_نان,fc_n_دَر,fc_n_رود;fc_n_مَرد,fc_n_آرد,fc_n_بام;fc_n_نَمَک,fc_n_داد,fc_n_موش;fc_n_آفتاب,fc_n_آتَش,fc_n_میز;fc_n_دَست,fc_n_میخ,fc_n_تَخت;fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد/answers=fc_n_تاس,fc_n_داس,fc_n_دَست,fc_n_تَخت,fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد");
+        result.add(i);
+
+        return result;
+    }
+
 
     public List generateRandomEvents(int totalQuestions) {
-//        List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
-//        List secondBlock = Arrays.asList("f");
-//        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
-//        //
-//        List mergeBlock = new ArrayList();
-//        mergeBlock.addAll(secondBlock);
-//        mergeBlock.addAll(thirdBlock);
-//        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
-//        //
-//        List selectedEvents = new ArrayList();
-//        selectedEvents.addAll(firstBlock);
-//        selectedEvents.addAll(mergeBlock);
-//        //
-//        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
-//        return selectedEvents;
-        return Arrays.asList("c", "d");
+      /*  List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
+        List secondBlock = Arrays.asList("f");
+        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
+
+        List mergeBlock = new ArrayList();
+        mergeBlock.addAll(secondBlock);
+        mergeBlock.addAll(thirdBlock);
+        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
+        //
+        List selectedEvents = new ArrayList();
+        selectedEvents.addAll(firstBlock);
+        selectedEvents.addAll(mergeBlock);
+        //
+        MainActivity.log("Selected events for Diagnostics: %s", selectedEvents.toString());
+        return selectedEvents;*/
+        return Arrays.asList("b");
     }
 
     public List<String> getParameterPairsFromUnit(Map unit) {
@@ -405,7 +473,7 @@ public class OC_DiagnosticsManager {
 
 
     public void loadCurrentQuestion() {
-        final String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        final String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         OBSectionController currentController = MainViewController().viewControllers.get(MainViewController().viewControllers.size() - 1);
         currentController._aborting = true;
         MainActivity.log("OC_DiagnosticsManager --> marking currentController as aborting");
@@ -712,4 +780,28 @@ public class OC_DiagnosticsManager {
 //        }
         return remedialUnits;
     }
+
+    public List retrieveRemedial() {
+        List<String> a = new ArrayList<>();
+        HashMap<String, String> b = new HashMap();
+        b.put("target", "oc_mgp");
+        b.put("filter", "");
+        b.put("prefix", "is_");
+        b.put("parameters", "targetletter");
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+        a.add(String.valueOf(b));
+
+        return a;
+    }
 }
+

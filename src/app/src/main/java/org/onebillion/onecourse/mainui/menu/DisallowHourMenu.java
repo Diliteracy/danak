@@ -6,7 +6,7 @@ import android.view.View;
 import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
@@ -69,7 +69,7 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        KCIS_ConfigManager.getInstance()
+        ConfigManager.getInstance()
                 .updateConfigPaths("menu", true, "fa");
         MainViewController()
                 .pushViewControllerWithInstance(this, false, true,

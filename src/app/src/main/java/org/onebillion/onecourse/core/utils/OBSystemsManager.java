@@ -2,6 +2,8 @@ package org.onebillion.onecourse.core.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -19,7 +21,7 @@ import org.onebillion.onecourse.core.file.OBUnZip;
 import org.onebillion.onecourse.core.receiver.OBBatteryReceiver;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 
 import java.io.BufferedReader;
 import java.io.DataOutputStream;
@@ -124,159 +126,6 @@ public class OBSystemsManager {
         return mainHandler;
     }
 
-
-    // joker: method is changed by me
-    public void unzipAssetsIfFound(final OBUtils.RunLambda completionBlock) {
-        if (!KCIS_ConfigManager.getInstance().isAssetsLookForZippedFiles()) {
-            OBUtils.runOnMainThread(completionBlock);
-            return;
-        }
-        MainActivity.log("OBSystemsManager.unzipAssetsIfFound. looking for zipped assets");
-        //
-        Boolean unzipAll = KCIS_ConfigManager.getInstance().isAssetsUnzipAllOnStartup();
-        List<String> priorityList = KCIS_ConfigManager.getInstance().getZippedAssetsPriorityFolders();
-        List<File> assetsFolders = OBSystemsManager.sharedManager.getExternalAssetsFolders();
-        //
-        if (assetsFolders.size() == 0) {
-            OBUtils.runOnMainThread(completionBlock);
-        } else {
-            final File externalAssetsFolder = assetsFolders.get(0);
-            String tempFolderPath = externalAssetsFolder.getAbsolutePath();
-            //
-            MainActivity.log("looking at " + tempFolderPath);
-            //
-            if (!tempFolderPath.endsWith("/")) tempFolderPath += "/";
-            //
-            final String externalAssetsFolderPath = tempFolderPath;
-            //
-            final List<String> priorityFiles = new ArrayList();
-            //
-            if (unzipAll) {
-                List<String> otherFiles = Arrays.asList(externalAssetsFolder.list(new FilenameFilter() {
-                    @Override
-                    public boolean accept(File dir, String filename) {
-                        return filename.toLowerCase().endsWith(".zip");
-                    }
-                }));
-                //
-                // Start unzipping the rest
-                List<String> decompressList = new ArrayList<>();
-                for (String file : otherFiles) {
-                    String zippedFilePath = externalAssetsFolderPath + file; // already has the .zip extension
-                    String folderPath = zippedFilePath.replaceAll(".zip", "");
-                    //
-                    if (OBUtils.fileExistsAtPath(zippedFilePath)) {
-                        File decompressedFolder = new File(folderPath);
-                        if (decompressedFolder.exists() && decompressedFolder.isDirectory()) {
-                            // already extracted
-                            continue;
-                        }
-                        decompressList.add(zippedFilePath);
-                    }
-                }
-                OBUnZip unzipPriority = new OBUnZip(decompressList, externalAssetsFolderPath, new OBUtils.RunLambda() {
-                    @Override
-                    public void run() throws Exception {
-                        // enable "Test onecourse" button in setup menu
-                        MainActivity.log("OBSystemsManager.unZipAssetsIfFound.assets are now ready to be used");
-//                        OBConfigManager.sharedManager.setAssetsReadyToBeUsed(true);
-                        //
-                        // Files have been unzip, can continue with operations
-                        OBUtils.runOnMainThread(completionBlock);
-                    }
-                }, true);
-                //
-                MainActivity.log("unzipping: " + decompressList);
-                //
-                unzipPriority.execute();
-            } else {
-                for (String assetsFolderName : priorityList) {
-                    final String zippedFilePath = externalAssetsFolderPath + assetsFolderName + ".zip";
-                    MainActivity.log("OBSystemsManager.unzipAssetsIfFound.Looking for " + zippedFilePath);
-                    if (OBUtils.fileExistsAtPath(zippedFilePath)) {
-                        File decompressedFolder = new File(externalAssetsFolderPath + assetsFolderName);
-                        if (decompressedFolder.exists() && decompressedFolder.isDirectory())
-                            continue;
-                        priorityFiles.add(zippedFilePath);
-                        MainActivity.log("OBSystemsManager.unzipAssetsIfFound. Found " + zippedFilePath);
-                    }
-                }
-                //
-                OBUnZip unzipPriority = new OBUnZip(priorityFiles, externalAssetsFolderPath, new OBUtils.RunLambda() {
-                    @Override
-                    public void run() throws Exception {
-                        // Files have been unzip, can continue with operations
-                        OBUtils.runOnMainThread(completionBlock);
-
-                    }
-                }, true);
-                unzipPriority.execute();
-            }
-        }
-    }
-
-    public OBUnZip unzipRestOfAssets() {
-        if (KCIS_ConfigManager.getInstance().isAssetsLookForZippedFiles()) {
-            List<String> priorityList = KCIS_ConfigManager.getInstance().getZippedAssetsPriorityFolders();
-            List<File> assetsFolders = OBSystemsManager.sharedManager.getExternalAssetsFolders();
-            //
-            final File externalAssetsFolder = assetsFolders.get(0);
-            String tempFolderPath = externalAssetsFolder.getAbsolutePath();
-            if (!tempFolderPath.endsWith("/")) tempFolderPath += "/";
-            //
-            final String externalAssetsFolderPath = tempFolderPath;
-            //
-            final List<String> priorityFiles = new ArrayList();
-            //
-            for (String assetsFolderName : priorityList) {
-                final String zippedFilePath = externalAssetsFolderPath + assetsFolderName + ".zip";
-                if (OBUtils.fileExistsAtPath(zippedFilePath)) {
-                    File decompressedFolder = new File(externalAssetsFolderPath + assetsFolderName);
-                    if (decompressedFolder.exists() && decompressedFolder.isDirectory()) continue;
-                    priorityFiles.add(zippedFilePath);
-                }
-            }
-
-            List<String> otherFiles = Arrays.asList(externalAssetsFolder.list(new FilenameFilter() {
-                @Override
-                public boolean accept(File dir, String filename) {
-                    return filename.toLowerCase().endsWith(".zip");
-                }
-            }));
-            // Start unzipping the rest
-            List<String> decompressList = new ArrayList<>();
-            for (String file : otherFiles) {
-                String zippedFilePath = externalAssetsFolderPath + file; // already has the .zip extension
-                String folderPath = zippedFilePath.replaceAll(".zip", "");
-                //
-                if (priorityFiles.contains(zippedFilePath)) continue; // already extracted
-                if (OBUtils.fileExistsAtPath(zippedFilePath)) {
-                    File decompressedFolder = new File(folderPath);
-                    if (decompressedFolder.exists() && decompressedFolder.isDirectory())
-                        continue; // already extracted
-                    decompressList.add(zippedFilePath);
-                }
-            }
-            //
-//            OBConfigManager.sharedManager.setAssetsReadyToBeUsed(decompressList.size() == 0);
-            //
-            OBUnZip unzipRest = new OBUnZip(decompressList, externalAssetsFolderPath, new OBUtils.RunLambda() {
-                @Override
-                public void run() throws Exception {
-                    // enable "Test onecourse" button in setup menu
-                    MainActivity.log("OBSystemsManager.unZipAssetsIfFound.assets are now ready to be used");
-//                    OBConfigManager.sharedManager.setAssetsReadyToBeUsed(true);
-                }
-            }, false);
-            //
-            MainActivity.log("unzipping: " + decompressList);
-            //
-            return unzipRest;
-        } else {
-            return null;
-        }
-    }
-
     public void onStart() {
         AppIsInForeground = true;
     }
@@ -377,18 +226,15 @@ public class OBSystemsManager {
 
     public void setCurrentList(String listName) {
         this.currentList = listName;
-        refreshStatus();
     }
 
     public void setCurrentListProgress(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgress = String.format("%s از %s", completedUnitsCount, totalUnitsCount);
-        refreshStatus();
     }
 
     @SuppressLint("DefaultLocale")
     public void setCurrentListProgressPercentage(int completedUnitsCount, int totalUnitsCount) {
         this.currentListProgressPercentage = String.format("%%%.2f", completedUnitsCount * 100f / totalUnitsCount);
-        refreshStatus();
     }
 
     public void setStatusLabel(OBLabel label) {
@@ -562,23 +408,6 @@ public class OBSystemsManager {
         }
     }
 
-    public String getBatterySettingKeyForCurrentLevel() {
-        float batteryLevel = batteryReceiver.getBatteryLevel();
-        //
-        for (String levelKey : KCIS_ConfigManager.getInstance().getBatteryLevels().keySet()) {
-            float maxLevel = KCIS_ConfigManager.getInstance().getBatteryLevels().get(levelKey).batteryMaxValue;
-            float minLevel = KCIS_ConfigManager.getInstance().getBatteryLevels().get(levelKey).batteryMinValue;
-            //
-            if (batteryLevel > minLevel && batteryLevel <= maxLevel) {
-                MainActivity.log("OBSystemsManager:getBatterySettingKeyForCurrentLevel [" + batteryLevel + "%]: " + levelKey);
-                return levelKey;
-            }
-        }
-        //
-        MainActivity.log("OBSystemsManager:getBatterySettingKeyForCurrentLevel [" + batteryLevel + "%" + "]: unable to find level key for battery");
-        return null;
-    }
-
     /**
      * @return battery level on 0.0-100.0 scale, -1 if no battery data
      */
@@ -631,54 +460,6 @@ public class OBSystemsManager {
         void timeReceived(long timestampMillisec);
     }
 
-
-    public List<File> getExternalAssetsFolders() {
-        List<File> result = new ArrayList();
-        //
-        String externalAssetsFolderPath = KCIS_ConfigManager.getInstance().getAssetsExternalPath();
-        if (externalAssetsFolderPath != null) {
-            File externalAssets = new File(externalAssetsFolderPath);
-            //
-            if (externalAssets.exists()) {
-                MainActivity.log("OBSystemsManager.getExternalAssetsFolder.found: " + externalAssets);
-                result.add(externalAssets);
-            }
-            //
-            // trying to find path in external storage directories
-            File[] externalMediaFolders = MainActivity.mainActivity.getBaseContext().getExternalMediaDirs();
-            for (File externalMediaFolder : externalMediaFolders) {
-                if (externalMediaFolder == null) continue;
-                //
-                File parentFolder = externalMediaFolder.getParentFile().getParentFile().getParentFile();
-                externalAssets = new File(parentFolder + "/" + externalAssetsFolderPath);
-                //
-                if (externalAssets.exists()) {
-                    MainActivity.log("OBSystemsManager.getExternalAssetsFolder.found: " + externalAssets);
-                    result.add(externalAssets);
-                }
-            }
-            //
-            // trying to find path in sdcard folder
-            externalAssets = new File("/sdcard/" + externalAssetsFolderPath);
-            //
-            if (externalAssets.exists()) {
-                MainActivity.log("OBSystemsManager.getExternalAssetsFolder.found: " + externalAssets);
-                result.add(externalAssets);
-            }
-            //
-            // trying to find path in data folder
-            externalAssets = new File("/data/" + externalAssetsFolderPath);
-            //
-            if (externalAssets.exists()) {
-                MainActivity.log("OBSystemsManager.getExternalAssetsFolder.found: " + externalAssets);
-                result.add(externalAssets);
-            }
-        }
-        //
-        return result;
-    }
-
-
     public static void disableStatusBar() {
         MainActivity.log("OBSystemsManager.disableStatusBar");
         runShellCommand("pm disable com.android.systemui && service call activity 42 s16 com.android.systemui");
@@ -700,5 +481,11 @@ public class OBSystemsManager {
         }
     }
 
+    public void restartApp() {
+        Intent intent = new Intent(MainActivity.mainActivity, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        MainActivity.mainActivity.startActivity(intent);
+        System.exit(0);
+    }
 
 }

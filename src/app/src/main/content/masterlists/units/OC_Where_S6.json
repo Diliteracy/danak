@@ -1,0 +1,16 @@
+[
+    {
+        "id": "x5p",
+        "target": "OC_Where_S6",
+        "config": "oc-where",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "where_s6",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]

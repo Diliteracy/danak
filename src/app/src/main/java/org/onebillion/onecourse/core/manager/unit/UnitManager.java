@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -43,7 +44,7 @@ public class UnitManager {
         this.database = database;
     }
 
-    public void updateListsAndUnits() {
+    public void updateListsAndUnits() throws IOException {
         loadUnits();
         updateLists();
     }
@@ -59,38 +60,31 @@ public class UnitManager {
         for (Long listId : listIDs)
             if (!result.containsKey(listId))
                 result.put(listId, ListStatusEntity.NOT_YET_STARTED);
-        for (Long key : result.keySet()) {
-            if (!listIDs.contains(key))
-                result.remove(key);
+        for (Iterator<Long> keys = result.keySet().iterator(); keys.hasNext(); ) {
+            Long key = keys.next();
+            if (!listIDs.contains(key)) result.remove(key);
         }
         return result;
     }
 
-    private void loadUnits() {
-        try {
-            File unitsDirectory = new File(masterList, UNITS_PREFIX);
-            Collection<File> allFiles = FileUtils
-                    .listFiles(unitsDirectory, new String[]{"json"}, true);
-            Gson gson = new Gson();
-            for (File jsonFile : allFiles) {
-                String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
-                Type type = new TypeToken<List<UnitEntity>>() {}.getType();
-                List<UnitEntity> units = gson.fromJson(json, type);
-                doOnIoThread(() -> database.unitDAO().insertUnits(units));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    private void loadUnits() throws IOException {
+        File unitsDirectory = new File(masterList, UNITS_PREFIX);
+        Collection<File> allFiles = FileUtils
+                .listFiles(unitsDirectory, new String[]{"json"}, true);
+        Gson gson = new Gson();
+        for (File jsonFile : allFiles) {
+            String json = FileUtils.readFileToString(jsonFile, StandardCharsets.UTF_8);
+            Type type = new TypeToken<List<UnitEntity>>() {
+            }.getType();
+            List<UnitEntity> units = gson.fromJson(json, type);
+            doOnIoThread(() -> database.unitDAO().insertUnits(units));
         }
     }
 
-    private void updateLists() {
-        try {
-            updateListsInDirectory(STUDY_PREFIX, ListTypeEntity.STUDY);
-            updateListsInDirectory(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
-            updateListsInDirectory(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void updateLists() throws IOException {
+        updateListsInDirectory(STUDY_PREFIX, ListTypeEntity.STUDY);
+        updateListsInDirectory(LIBRARY_PREFIX, ListTypeEntity.LIBRARY);
+        updateListsInDirectory(PLAY_ZONE_PREFIX, ListTypeEntity.PLAY_ZONE);
     }
 
     private void updateListsInDirectory(String folderPrefix, ListTypeEntity type) throws IOException {
@@ -106,13 +100,19 @@ public class UnitManager {
 
             // update ListEntity if find it in database
             long listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(xmlFileName));
+                    database.listDAO().getListIdByName(xmlFileName)); // e.g. danak1.xml
             if (listId != 0) {
                 updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
             }
             listId = doOnIoThread(() ->
-                    database.listDAO().getListIdByName(jsonListEntity.getName()));
+                    database.listDAO().getListIdByName(jsonListEntity.getName())); // e.g. داناک ۱
+            if (listId != 0) {
+                updateList(listId, jsonListEntity, type, jsonFileName);
+                continue;
+            }
+            listId = doOnIoThread(() ->
+                    database.listDAO().getListIdByName(jsonFileName)); // e.g. danak1
             if (listId != 0) {
                 updateList(listId, jsonListEntity, type, jsonFileName);
                 continue;
@@ -139,7 +139,8 @@ public class UnitManager {
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName()
+                jsonListEntity.getPresenterName(),
+                jsonListEntity.getSessionUnitCount()
         );
 
         long listId = doOnIoThread(() -> database.listDAO().insert(listEntity));
@@ -147,8 +148,8 @@ public class UnitManager {
         List<UnitListEntity> unitListEntities = new ArrayList<>();
         int level = 1;
         int step = 1;
-        for (int i = 0 ; i < jsonListEntity.getUnits().size() ; i++) {
-            for (int j = 0 ; j < jsonListEntity.getUnits().get(i).size() ; j++) {
+        for (int i = 0; i < jsonListEntity.getUnits().size(); i++) {
+            for (int j = 0; j < jsonListEntity.getUnits().get(i).size(); j++) {
                 String unitId = jsonListEntity.getUnits().get(i).get(j);
                 unitListEntities.add(new UnitListEntity(listId, unitId, step, level));
                 step += 1;
@@ -170,7 +171,8 @@ public class UnitManager {
                 type,
                 jsonListEntity.getName(),
                 jsonListEntity.getOrder(),
-                jsonListEntity.getPresenterName()
+                jsonListEntity.getPresenterName(),
+                jsonListEntity.getSessionUnitCount()
         );
         listEntity.setId(listId);
         doOnIoThread(() -> database.listDAO().update(listEntity));
@@ -179,8 +181,8 @@ public class UnitManager {
         List<UnitListEntity> unitListEntities = new ArrayList<>();
         int level = 1;
         int step = 1;
-        for (int i = 0 ; i < jsonListEntity.getUnits().size() ; i++) {
-            for (int j = 0 ; j < jsonListEntity.getUnits().get(i).size() ; j++) {
+        for (int i = 0; i < jsonListEntity.getUnits().size(); i++) {
+            for (int j = 0; j < jsonListEntity.getUnits().get(i).size(); j++) {
                 String unitId = jsonListEntity.getUnits().get(i).get(j);
                 int finalStep = step;
                 UnitListEntity unitListEntity = doOnIoThread(() ->

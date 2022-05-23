@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.mainui.activity;
 
+import static android.R.attr.targetSdkVersion;
+
 import android.Manifest;
 import android.app.ActivityManager;
 import android.app.ProgressDialog;
@@ -7,7 +9,6 @@ import android.content.Context;
 import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
@@ -27,36 +28,38 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.os.HandlerCompat;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+
+import com.yandex.metrica.YandexMetrica;
 
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
 import org.onebillion.onecourse.core.manager.download.AssetManager;
 import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.media.OBImageManager;
 import org.onebillion.onecourse.core.utils.OBSystemsManager;
 import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.opengl.OBGLView;
 import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 
 import java.io.File;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-
-import static android.R.attr.targetSdkVersion;
 
 /**
  * MainActivity
@@ -145,11 +148,6 @@ public class MainActivity extends AppCompatActivity {
         int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN;
         decorView.setSystemUiVisibility(uiOptions);
 
-        // this flag disables screenshots
-        if (!KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-            getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-        }
-
         OBSystemsManager.printBuildVersion();
 
         doGLStuff();
@@ -209,12 +207,12 @@ public class MainActivity extends AppCompatActivity {
 
         //  joker: asset handling ///////////////////////
 
+        PreferencesManager preferencesManager = new PreferencesManager(this);
+
         // callback
         OBUtils.RunLambda completion = () -> {
-            PreferencesManager preferencesManager = new PreferencesManager(this);
             if (preferencesManager
                     .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
-                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading = ProgressDialog.show(
                         this, "", "در حال تکمیل فرایند نصب. لطفا شکیبا باشید...", true));
@@ -225,8 +223,37 @@ public class MainActivity extends AppCompatActivity {
                 UnitManager manager = new UnitManager(database, assetPath);
                 manager.updateListsAndUnits();
 
+                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
+
                 OBUtils.runOnMainThread(() -> unitManagerLoading.dismiss());
             }
+
+            // setup database backup worker
+            Calendar currentDate = Calendar.getInstance();
+            Calendar dueDate = Calendar.getInstance();
+
+            dueDate.set(Calendar.HOUR_OF_DAY, 0);
+            dueDate.set(Calendar.MINUTE, 0);
+            dueDate.set(Calendar.SECOND, 0);
+
+            if (dueDate.before(currentDate)) {
+                dueDate.add(Calendar.HOUR_OF_DAY, 24);
+            }
+
+            long timeDiff = dueDate.getTimeInMillis() - currentDate.getTimeInMillis();
+
+            PeriodicWorkRequest backupWorkRequest = new PeriodicWorkRequest.Builder(
+                    BackupDatabaseWorker.class,
+                    24,
+                    TimeUnit.HOURS
+            ).setInitialDelay(timeDiff, TimeUnit.MILLISECONDS).build();
+
+            WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                    "BackupDatabase",
+                    ExistingPeriodicWorkPolicy.KEEP,
+                    backupWorkRequest
+            );
+
             OBUtils.runOnMainThread(() -> {
                 Configuration config = getBaseContext().getResources().getConfiguration();
                 if (config.getLayoutDirection() == LayoutDirection.RTL) {
@@ -241,7 +268,13 @@ public class MainActivity extends AppCompatActivity {
             try {
                 completion.run();
             } catch (Exception e) {
-                e.printStackTrace();
+                YandexMetrica.reportError(
+                        e.getMessage() != null ? e.getMessage() : "Error in setUpData()",
+                        e.getCause());
+
+                // any exception in the process of populating database could cause a crash on next
+                // launches so we must redo the process to ensure that it was successful
+                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
             }
         });
 
@@ -298,10 +331,10 @@ public class MainActivity extends AppCompatActivity {
         getWindowManager().getDefaultDisplay().getRealMetrics(metrics);
         int w = metrics.widthPixels;
         int h = metrics.heightPixels;
-        KCIS_ConfigManager.getInstance().updateGraphicScale(w, h);
+        ConfigManager.getInstance().updateGraphicScale(w, h);
 
-        KCIS_ConfigManager.getInstance().updateConfigPaths(
-                KCIS_ConfigManager.getInstance().getAppMainFolder(), true);
+        ConfigManager.getInstance().updateConfigPaths(
+                ConfigManager.getInstance().getAppMainFolder(), true);
 
     }
 
