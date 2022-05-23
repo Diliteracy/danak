@@ -13,7 +13,7 @@ import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
 import org.onebillion.onecourse.core.utils.OBUtils;
 
@@ -40,7 +40,7 @@ public class OC_Count20_S2 extends OC_SectionController
         int col0 = OBUtils.colorFromRGBString(eventAttributes.get("col0"));
         int col1 = OBUtils.colorFromRGBString(eventAttributes.get("col1"));
         float textSize = Float.parseFloat(eventAttributes.get("textsize"));
-        textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(textSize);
+        textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
         Typeface tf = OBUtils.standardTypeFace();
         RectF frame = numberBox.frame();
         float minX = frame.left;

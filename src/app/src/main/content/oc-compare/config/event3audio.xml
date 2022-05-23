@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio>
+
+	<!--    sara (default)    -->
+
+	<event id="3a">
+		<phrasegroup id="DEMO">
+			<phrase>3_look</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>3_thegirlistallerthantheboy</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>3_theboyisshorterthanthegirl</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3b">
+		<phrasegroup id="PROMPT">
+			<phrase>3_yourturn</phrase>
+			<phrase>3_whichchildistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichchildistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetallerchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3c">
+		<phrasegroup id="PROMPT">
+			<phrase>3_whichchildisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichchildisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetheshorterchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3d">
+		<phrasegroup id="PROMPT">
+			<phrase>3_whichboyisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichboyisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetheshorterboy</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3e">
+		<phrasegroup id="PROMPT">
+			<phrase>3_whichgirlistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichgirlistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetallergirl</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3f">
+		<phrasegroup id="PROMPT">
+			<phrase>3_nowtherearethreechildren</phrase>
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3g">
+		<phrasegroup id="PROMPT">
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3h">
+		<phrasegroup id="PROMPT">
+			<phrase>3_thistimetherearefourchildren</phrase>
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetheshortestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3i">
+		<phrasegroup id="PROMPT">
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetallestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3j">
+		<phrasegroup id="PROMPT">
+			<phrase>3_nowlookatthefivegiraffes</phrase>
+			<phrase>3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3k">
+		<phrasegroup id="PROMPT">
+			<phrase>3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3l">
+		<phrasegroup id="PROMPT">
+			<phrase>3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3m">
+		<phrasegroup id="PROMPT">
+			<phrase>3_choosetheshortesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosetheshortesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetheshortesttree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3n">
+		<phrasegroup id="PROMPT">
+			<phrase>3_choosethetallesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosethetallesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosethetallesttree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3o">
+		<phrasegroup id="PROMPT">
+			<phrase>3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3p">
+		<phrasegroup id="DEMO">
+			<phrase>3_nowlooksheistheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>3_soshegoesfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>3_heisnext</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>3_nowthechildrenareinorderofheightshortestfirst</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3q">
+		<phrasegroup id="PROMPT">
+			<phrase>3_yourturn</phrase>
+			<phrase>3_putthesechildreninorderofheightshortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_putthechildreninorderofheightshortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_putthechildreninorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3r">
+		<phrasegroup id="PROMPT">
+			<phrase>3_putthegiraffesinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_putthegiraffesinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_putthegiraffesinorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3s">
+		<phrasegroup id="PROMPT">
+			<phrase>3_puttheflagpolesinorderbutthistimeputthetallestonefirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_puttheflagpolesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_puttheflagpolesinorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3t">
+		<phrasegroup id="PROMPT">
+			<phrase>3_putthetreesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_putthetreesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_putthetreesinorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3u">
+		<phrasegroup id="PROMPT">
+			<phrase>3_nowputtheseinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_puttheseinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_puttheminorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3v">
+		<phrasegroup id="PROMPT">
+			<phrase>3_puttheseinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>3_puttheseinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>3_puttheminorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>3_verygoodyouchosethetallestandtheshortestandthesameheightandyouputthingsinorderofheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sam    -->
+
+	<event id="sam_3a">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_look</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_thegirlistallerthantheboy</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_3_theboyisshorterthanthegirl</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3b">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_whichchildistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichchildistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetallerchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3c">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichchildisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichchildisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetheshorterchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3d">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichboyisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichboyisshorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetheshorterboy</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3e">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichgirlistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichgirlistaller</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetallergirl</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3f">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowtherearethreechildren</phrase>
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3g">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3h">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_thistimetherearefourchildren</phrase>
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetheshortestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3i">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetallestchild</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3j">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowlookatthefivegiraffes</phrase>
+			<phrase>sam_3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_whichgiraffeisthetallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3k">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_whichgiraffeistheshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3l">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_whichtwogiraffesarethesameheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3m">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosetheshortesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosetheshortesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetheshortesttree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3n">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosethetallesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosethetallesttree</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosethetallesttree</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3o">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_choosetwotreesthatarethesameheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3p">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_nowlooksheistheshortestchild</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sam_3_soshegoesfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sam_3_heisnext</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sam_3_nowthechildrenareinorderofheightshortestfirst</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3q">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_yourturn</phrase>
+			<phrase>sam_3_putthesechildreninorderofheightshortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthechildreninorderofheightshortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthechildreninorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3r">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthegiraffesinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthegiraffesinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthegiraffesinorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3s">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_puttheflagpolesinorderbutthistimeputthetallestonefirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_puttheflagpolesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_puttheflagpolesinorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3t">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_putthetreesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_putthetreesinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_putthetreesinorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3u">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_nowputtheseinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_puttheseinordershortestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_puttheminorderfromshortesttotallest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_3v">
+		<phrasegroup id="PROMPT">
+			<phrase>sam_3_puttheseinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sam_3_puttheseinordertallestfirst</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sam_3_puttheminorderfromtallesttoshortest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sam_3_verygoodyouchosethetallestandtheshortestandthesameheightandyouputthingsinorderofheight</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sam_sfx">
+		<phrasegroup id="tap">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+	</event>
+</audio>

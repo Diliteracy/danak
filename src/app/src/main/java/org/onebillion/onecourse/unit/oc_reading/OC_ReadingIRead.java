@@ -87,18 +87,19 @@ public class OC_ReadingIRead extends OC_Reading
         {
             String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
             String slowPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("ps%s_%s.etpa",pageNo,1));
-            if (OBUtils.fileExistsAtPath(slowPath))
-                return true;
-            List<String> files = OBUtils.filesAtPath(dirPath);
-            String prefix = String.format("psyl%s_.*",pageNo);
-            Pattern p = Pattern.compile(prefix);
-            for (String s : files)
-            {
-                Matcher matcher = p.matcher(s);
-                matcher.find();
-                if (matcher.matches())
-                    return true;
-            }
+            return OBUtils.fileExistsAtPath(slowPath);
+
+            // mohammad: above condition is mostly true
+//            List<String> files = OBUtils.filesAtPath(dirPath);
+//            String prefix = String.format("psyl%s_.*",pageNo);
+//            Pattern p = Pattern.compile(prefix);
+//            for (String s : files)
+//            {
+//                Matcher matcher = p.matcher(s);
+//                matcher.find();
+//                if (matcher.matches())
+//                    return true;
+//            }
         }
         return false;
     }

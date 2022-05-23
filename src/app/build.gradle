@@ -11,15 +11,15 @@ repositories {
 
 
 android {
-    compileSdkVersion 30
-    buildToolsVersion '30.0.2'
+    compileSdkVersion 32
+    buildToolsVersion '30.0.3'
     defaultConfig {
         multiDexEnabled true
         applicationId 'org.kcis.savadd'
         minSdkVersion 22
-        targetSdkVersion 30
-        versionCode 61
-        versionName "0.61"
+        targetSdkVersion 32
+        versionCode 62
+        versionName "0.62"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
@@ -213,4 +213,5 @@ dependencies {
     implementation 'com.yandex.android:mobmetricalib:4.0.0'
 
 
+    implementation "androidx.work:work-runtime:2.7.1"
 }

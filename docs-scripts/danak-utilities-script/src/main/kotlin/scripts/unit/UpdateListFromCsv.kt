@@ -44,6 +44,8 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
         val token = Scanner(System.`in`).nextInt()
         colorPrint("Enter list order: ", ConsoleColors.BLUE_BOLD)
         val order = Scanner(System.`in`).nextInt()
+        colorPrint("Enter list's session unit count: ", ConsoleColors.BLUE_BOLD)
+        val sessionUnitCount = Scanner(System.`in`).nextInt()
 
         loadUnits()
 
@@ -55,7 +57,7 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
             if (!columns[0].isBlank()) {
                 val unitId = columns[0].substring(0, 3)
                 if (isUnitAvailable(unitId)) {
-                    if (counter > 104) {
+                    if (counter > sessionUnitCount * 7 - 1) {
                         counter = 0
                         level.add(units)
                         units = mutableListOf()
@@ -70,7 +72,7 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
 
         level.add(units)
 
-        val list = ListModel(listName, presenterName, token, order, level)
+        val list = ListModel(listName, presenterName, token, order, sessionUnitCount, level)
 
         val json = Json {
             prettyPrint = true

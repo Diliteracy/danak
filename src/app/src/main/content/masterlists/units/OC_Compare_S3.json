@@ -1,0 +1,16 @@
+[
+    {
+        "id": "kMT",
+        "target": "OC_Compare_S3",
+        "config": "oc-compare",
+        "params": "event3/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "compare_s3",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "162"
+    }
+]

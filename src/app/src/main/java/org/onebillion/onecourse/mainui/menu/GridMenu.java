@@ -15,7 +15,7 @@ import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.widget.OBPresenter;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimBlock;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
@@ -124,7 +124,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
             MainViewController()
                     .pushViewControllerWithInstance(this, false, true,
@@ -427,7 +427,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         } else {
             path.setFillColor(Color.WHITE);
             path.setStrokeColor(OBUtils.colorFromRGBString(
-                    KCIS_ConfigManager.getInstance().getStarBorderColor()
+                    ConfigManager.getInstance().getStarBorderColor()
             ));
         }
     }
@@ -1122,26 +1122,12 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     public void setIconsStarColor(List<Integer> iconIndexes, List<Integer> starColors) {
-
-        for (int i = 0; i < iconIndexes.size(); i++) {
-            int color = starColors.get(i);
-            OBGroup button = smallIcons.get(iconIndexes.get(i));
+        for (int iconIndex : iconIndexes) {
+            int color = starColors.get(iconIndex);
+            OBGroup button = smallIcons.get(iconIndex);
             OBGroup target = (OBGroup) button.objectDict.get("star");
             button.setProperty("completed", true);
-            PointF targetLoc = target.getWorldPosition();
-            OBGroup star = (OBGroup) target.copy();
-            star.setShadowOpacity(0);
-            star.setZPosition(50);
-            star.setRotation(0);
-            star.setScale(star.scale() * 5);
-            star.setPosition(targetLoc);
-            star.setLeft(bounds().width());
-            star.setShadowOpacity(0);
-            colorStar(star, color);
-            attachControl(star);
             colorStar(target, color);
-            detachControl(star);
-
         }
     }
 

@@ -24,6 +24,9 @@ class UnitCommandFactory : GenericCommandFactory() {
             addCommand("Get Unit Icons From CSV") {
                 execute(GetUnitIconsFromCsv(unitsDirectory))
             }
+            addCommand("Convert Json Units To CSV For Documentation") {
+                execute(ConvertJsonUnitsToCsvForDocumentation(unitsDirectory))
+            }
             setupCommandMenu {
                 showCommandsList("Unit Menu")
             }

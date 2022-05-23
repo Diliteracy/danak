@@ -12,7 +12,7 @@ import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.animation.OBAnimationGroup;
 import org.onebillion.onecourse.core.utils.OBMisc;
@@ -49,7 +49,7 @@ public class OC_Count100_S1 extends OC_SectionController
 
         line = objectDict.get("line");
         Typeface tf = OBUtils.standardTypeFace();
-        float textSize = KCIS_ConfigManager.getInstance().applyGraphicScale(80);
+        float textSize = ConfigManager.getInstance().applyGraphicScale(80);
         counter = new OBLabel("000",tf,textSize);
         counter.setColour(Color.BLACK);
         counter.setPosition(objectDict.get("numbox").position());

@@ -4,9 +4,12 @@ import android.database.Cursor;
 import android.os.Handler;
 import android.widget.Toast;
 
+import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.apache.commons.lang3.StringUtils;
 import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
+import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
+import org.onebillion.onecourse.core.database.backup.DatabaseRestore;
 import org.onebillion.onecourse.core.database.entity.ListEntity;
 import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
@@ -42,13 +45,16 @@ import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.menu.UserMenu;
-import org.onebillion.onecourse.mainui.model.KCIS_ConfigManager;
+import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 
+import java.io.File;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +74,11 @@ import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COM
 import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
 import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
 
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.Operation;
+import androidx.work.WorkManager;
+import androidx.work.WorkRequest;
+
 public class SessionController {
 
     private static final SessionController instance = new SessionController();
@@ -77,8 +88,6 @@ public class SessionController {
     }
 
     private final AtomicBoolean initialized;
-    private final float lowBatteryLevel;
-    private final int sessionUnitCount = 15;
     private final List<Integer> starColors = new ArrayList<>();
     private final List<Integer> rectColors = new ArrayList<>();
     private final UnitManager unitManager;
@@ -87,6 +96,7 @@ public class SessionController {
     private final PreferencesManager preferencesManager;
 
     // current session fields
+    private int sessionUnitCount = 15;
     private List<UnitEntity> currentUnits = new ArrayList<>();
     private UnitEntity currentUnit;
     private List<UnitEntity> playZoneUnits;
@@ -95,6 +105,7 @@ public class SessionController {
     private long lastActiveUserId = -1;
     private boolean isInExplorerMode = false;
     private int currentExplorerModePage = 1;
+    private int nightModeStartHour, nightModeEndHour;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -112,7 +123,6 @@ public class SessionController {
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
     private SessionController() {
-        lowBatteryLevel = 10;
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
@@ -139,15 +149,8 @@ public class SessionController {
     }
 
     private void setupSession() {
-        // choose star colors
-        Collections.shuffle(KCIS_ConfigManager.getInstance().getStarColors());
-        for (String s : KCIS_ConfigManager.getInstance().getStarColors()
-                .subList(0, sessionUnitCount)) {
-            starColors.add(OBUtils.colorFromRGBString(s));
-        }
-
         // convert rect colors
-        for (String s : KCIS_ConfigManager.getInstance().getRectColors()) {
+        for (String s : ConfigManager.getInstance().getRectColors()) {
             rectColors.add(OBUtils.colorFromRGBString(s));
         }
 
@@ -157,13 +160,15 @@ public class SessionController {
                 .subscribeOn(Schedulers.newThread())
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnNext((ignored) -> {
-                    if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                            && !(currentSection instanceof IDisallowHourMenu)) {
+                    nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
+                    nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
+                    boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                            nightModeStartHour, nightModeEndHour);
+                    if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
                         cleanUpAllSections();
                         new DisallowHourMenu().open(0,
                                 "presenterName=" + getPresenterNameOfActiveList());
-                    } else if (!DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                            && currentSection instanceof IDisallowHourMenu) {
+                    } else if (!isTimeInNightHours && currentSection instanceof IDisallowHourMenu) {
                         cleanUpAllSections();
                         showProperMenu();
                     }
@@ -201,6 +206,8 @@ public class SessionController {
         updateListStatusLabel();
 
         chooseUnits();
+
+        onBatteryStatusReceived();
     }
 
     /**
@@ -310,7 +317,7 @@ public class SessionController {
         */
 
         // battery is good enough
-        if (level >= lowBatteryLevel ) {
+        if (level >= ConfigManager.getInstance().getEnoughBatteryLevel()) {
             if (lowBatteryMenu != null) {
                 lowBatteryMenu.close(() -> onLowBatteryMenuClosed(false));
             }
@@ -318,7 +325,7 @@ public class SessionController {
         }
 
         // low battery
-        if (lowBatteryMenu == null && currentSection instanceof IMenu) {
+        if (level <= ConfigManager.getInstance().getLowBatteryLevel() && lowBatteryMenu == null && currentSection instanceof IMenu) {
             // تمام لایه های زیرین باید حذف بشن
             cleanUpAllSections();
 
@@ -338,6 +345,16 @@ public class SessionController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
+        // if it's night time just show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
+
         if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
             this.currentSection = currentSection;
@@ -349,6 +366,15 @@ public class SessionController {
     public void onBackButtonClicked(String previousSectionName) {
         if (previousSectionName.equals(UserMenu.ClassName)) {
             userMenu.close(this::onUserMenuClosed);
+        }
+
+        // if it's night time show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
         }
     }
 
@@ -381,8 +407,12 @@ public class SessionController {
      * زمانی که LowBatteryMenu باز میشود این متد کال میشود
      */
     private void onLowBatteryMenuOpened() {
-
-        lowBatteryMenu.refresh(true);
+        boolean isCharging = OBSystemsManager.sharedManager.isBatteryCharging();
+        if (isCharging) {
+            lowBatteryMenu.showChargingCable();
+        } else {
+            lowBatteryMenu.showChargingCableWithPresenter();
+        }
     }
 
     /**
@@ -531,10 +561,11 @@ public class SessionController {
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
 
-        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager().getCompletedGridMenuUnitIndexes(currentUserId,activeList);
+        List<Integer> completedUnitIndexes = preferencesManager.getUnitExtraDataManager()
+                .getCompletedGridMenuUnitIndexes(currentUserId, activeList);
 
         if (completedUnitIndexes != null)
-            gridMenu.setIconsStarColor(completedUnitIndexes,starColors);
+            gridMenu.setIconsStarColor(completedUnitIndexes, starColors);
 
         gridMenu.showPlayZoneBox();
     }
@@ -844,7 +875,7 @@ public class SessionController {
 
         int completedUnitsCount =
                 doOnIoThread(() -> database.userActivityDAO()
-                        .getUserCompletedUnitsCountInList(currentUserId, listId)).intValue();
+                        .getLastUserActivityStepInList(currentUserId, listId)).intValue();
         int totalUnitsCount =
                 doOnIoThread(() -> database.unitListDAO()
                         .getUnitDistinctCountByListId(listId)).intValue();
@@ -854,6 +885,7 @@ public class SessionController {
                 .setCurrentListProgress(completedUnitsCount, totalUnitsCount);
         OBSystemsManager.sharedManager
                 .setCurrentListProgressPercentage(completedUnitsCount, totalUnitsCount);
+        OBSystemsManager.sharedManager.refreshStatus();
     }
 
     ////////////////////// About Us ////////////////////////////
@@ -998,62 +1030,123 @@ public class SessionController {
                     "presenterName=" + getPresenterNameOfActiveList());
             return;
         }
-        switch (password) {
-            case "moroor":
-                if (!(currentSection instanceof IGridMenu)
-                        && !(currentSection instanceof IDisallowHourMenu)) {
-                    long currentUserId = preferencesManager.getUnitExtraDataManager()
-                            .getCurrentUser();
-                    long activeListId = preferencesManager.getUnitExtraDataManager()
-                            .getActiveStudyList(currentUserId);
-                    preferencesManager.getUnitExtraDataManager()
-                            .setWorkDayCompleted(currentUserId, activeListId, true);
-                    gridOpenedByRemus = true;
-                    new GridMenu().open(0,
-                            "presenterName=" + getPresenterNameOfActiveList());
+        if (password.startsWith("progress")) {
+            long currentUserId = preferencesManager.getUnitExtraDataManager()
+                    .getCurrentUser();
+            long listId = preferencesManager.getUnitExtraDataManager()
+                    .getActiveStudyList(currentUserId);
+
+            int totalUnitsCount =
+                    doOnIoThread(() -> database.unitListDAO()
+                            .getUnitDistinctCountByListId(listId)).intValue();
+
+            if (!password.substring(8).isEmpty()
+                    && StringUtils.isNumeric(password.substring(8))
+                    && Integer.parseInt(password.substring(8)) >= 0
+                    && Integer.parseInt(password.substring(8)) <= totalUnitsCount) {
+                doOnIoThread(() -> database.userActivityDAO()
+                        .clearUserActivity(currentUserId, listId));
+
+                if (Integer.parseInt(password.substring(8)) != 0) {
+                    long unitListId = doOnIoThread(() -> database.unitListDAO()
+                            .getUnitList(listId, Integer.parseInt(password.substring(8))).getId());
+                    doOnIoThread(() -> database.userActivityDAO()
+                            .setUserActivity(new UserActivityEntity(currentUserId, unitListId,
+                                    System.currentTimeMillis(), true)));
                 }
-                break;
-            case "bazgasht":
-                if (currentSection instanceof IGridMenu) {
-                    long currentUserId = preferencesManager.getUnitExtraDataManager()
-                            .getCurrentUser();
-                    long activeListId = preferencesManager.getUnitExtraDataManager()
-                            .getActiveStudyList(currentUserId);
-                    preferencesManager.getUnitExtraDataManager()
-                            .setWorkDayCompleted(currentUserId, activeListId, false);
-                    chooseUnits();
+
+                updateListStatusLabel();
+                chooseUnits();
+            } else {
+                Toast.makeText(MainActivity.mainActivity, "مقدار صحیح وارد کنید.",
+                        Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (ConfigManager.getInstance().getOverviewPassword().equals(password)) {
+            if (!(currentSection instanceof IGridMenu)
+                    && !(currentSection instanceof IDisallowHourMenu)) {
+                long currentUserId = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentUser();
+                long activeListId = preferencesManager.getUnitExtraDataManager()
+                        .getActiveStudyList(currentUserId);
+                preferencesManager.getUnitExtraDataManager()
+                        .setWorkDayCompleted(currentUserId, activeListId, true);
+                gridOpenedByRemus = true;
+                new GridMenu().open(0,
+                        "presenterName=" + getPresenterNameOfActiveList());
+            }
+        } else if (ConfigManager.getInstance().getReturnFromOverviewPassword().equals(password)) {
+            if (currentSection instanceof IGridMenu) {
+                long currentUserId = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentUser();
+                long activeListId = preferencesManager.getUnitExtraDataManager()
+                        .getActiveStudyList(currentUserId);
+                preferencesManager.getUnitExtraDataManager()
+                        .setWorkDayCompleted(currentUserId, activeListId, false);
+                new SplashScreenMenu().open(0,
+                        "presenterName=" + getPresenterNameOfActiveList());
+            }
+        } else if (ConfigManager.getInstance().getListManagementPassword().equals(password)) {
+            if (!(currentSection instanceof IDisallowHourMenu)) {
+                int buttonFlags;
+                long currentUser = preferencesManager.getUnitExtraDataManager()
+                        .getCurrentUser();
+                long activeListId = preferencesManager.getUnitExtraDataManager()
+                        .getActiveStudyList(currentUser);
+                if (activeListId != -1)
+                    buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON;
+                else
+                    buttonFlags = 0;
+                new ListMenu().open(buttonFlags, null);
+            }
+        } else if (ConfigManager.getInstance().getUserManagementPassword().equals(password)) {
+            if (!(currentSection instanceof IDisallowHourMenu))
+                UserMenu.getInstance().open(0, null);
+        } else if (ConfigManager.getInstance().getExitNightModePassword().equals(password)) {
+            if (disallowHourObservable != null) {
+                disallowHourObservable.dispose();
+                if (currentSection instanceof IDisallowHourMenu) {
+                    cleanUpAllSections();
+                    showProperMenu();
                 }
-                break;
-            case "danak":
-                if (!(currentSection instanceof IDisallowHourMenu)) {
-                    int buttonFlags;
-                    long currentUser = preferencesManager.getUnitExtraDataManager()
-                            .getCurrentUser();
-                    long activeListId = preferencesManager.getUnitExtraDataManager()
-                            .getActiveStudyList(currentUser);
-                    if (activeListId != -1)
-                        buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON;
-                    else
-                        buttonFlags = 0;
-                    new ListMenu().open(buttonFlags, null);
-                }
-                break;
-            case "zaman":
-                if (disallowHourObservable != null) {
-                    disallowHourObservable.dispose();
-                    if (currentSection instanceof IDisallowHourMenu) {
-                        cleanUpAllSections();
-                        showProperMenu();
-                    }
+                Toast.makeText(MainActivity.mainActivity,
+                        "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
+                        Toast.LENGTH_SHORT).show();
+            }
+        } else if (ConfigManager.getInstance().getBackupDatabasePassword().equals(password)) {
+            WorkRequest backupWorkRequest = OneTimeWorkRequest.from(BackupDatabaseWorker.class);
+            WorkManager.getInstance(MainActivity.mainActivity).enqueue(backupWorkRequest)
+                    .getState().observe(MainActivity.mainActivity, state -> {
+                if (state instanceof Operation.State.SUCCESS) {
                     Toast.makeText(MainActivity.mainActivity,
-                            "محدودیت زمانی تا اجرای بعدی غیرفعال شد.",
-                            Toast.LENGTH_SHORT).show();
+                            "بک‌آپ انجام شد.", Toast.LENGTH_LONG).show();
+                } else if (state instanceof Operation.State.FAILURE) {
+                    Toast.makeText(MainActivity.mainActivity,
+                            "بک‌آپ انجام نشد!", Toast.LENGTH_LONG).show();
                 }
-                break;
-            case "karbar":
-                if (!(currentSection instanceof IDisallowHourMenu))
-                    UserMenu.getInstance().open(0, null);
-                break;
+            });
+        } else if (ConfigManager.getInstance().getRestoreDatabasePassword().equals(password)) {
+            File backupDirectory = new File(MainActivity.mainActivity.getExternalFilesDir(null),
+                    "backup");
+            File[] backupFiles = backupDirectory.listFiles();
+            if (backupFiles != null) {
+                Arrays.sort(backupFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+
+                boolean result = DatabaseRestore.restore(database,
+                        MainActivity.mainActivity.getDatabasePath("danak_db"), backupFiles[0]);
+                if (result) {
+                    OBSystemsManager.sharedManager.restartApp();
+                } else {
+                    Toast.makeText(MainActivity.mainActivity,
+                            "ری‌استور انجام نشد.",
+                            Toast.LENGTH_LONG).show();
+                }
+            } else {
+                Toast.makeText(MainActivity.mainActivity,
+                        "فایل بک‌آپ یافت نشد.",
+                        Toast.LENGTH_LONG).show();
+            }
         }
     }
 
@@ -1062,71 +1155,88 @@ public class SessionController {
     public void unitCompleted(OBSectionController sectionController) {
         buttonFlags = sectionController.buttonFlags();
 
+        // choose star color
         int starColor;
-        if (!currentUnits.contains(currentUnit)) {
+        if (currentUnits.contains(currentUnit)) {
+            starColor = starColors.get(currentUnits.indexOf(currentUnit));
+        } else {
             starColor = OBUtils.colorFromRGBString(
-                    KCIS_ConfigManager.getInstance().getDefaultStarColor());
-            try {
-                sectionController.displayAward2(starColor);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            if (!sectionController._aborting)
-                sectionController.exitEvent();
-            return;
+                    ConfigManager.getInstance().getDefaultStarColor());
         }
-        starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
+        // show big star animation in unit
         try {
             sectionController.displayAward2(starColor);
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        // close unit
         if (!sectionController._aborting)
             sectionController.exitEvent();
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-
         boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
                 .isWorkDayCompleted(currentUserId, activeList);
-        if (isWorkDayCompleted) {
-            if (gridMenu != null) {
-                int unitIndex = currentUnits.indexOf(currentUnit);
-                preferencesManager.getUnitExtraDataManager().addCompletedGridMenuUnitIndex(unitIndex,currentUserId,activeList);
-                
-                gridMenu.animateStarToSmallIcon(unitIndex, starColor);
-                gridMenu.makeMenuClickable();
+
+        // show star in menus
+        if (currentUnits.contains(currentUnit)) {
+            if (isWorkDayCompleted) {
+                if (gridMenu != null) {
+                    int unitIndex = currentUnits.indexOf(currentUnit);
+                    preferencesManager.getUnitExtraDataManager()
+                            .addCompletedGridMenuUnitIndex(unitIndex, currentUserId, activeList);
+
+                    gridMenu.animateStarToSmallIcon(unitIndex, starColor);
+                }
+            } else {
+                if (studyMenu != null) {
+                    long lastStep = Math.max(doOnIoThread(() -> database.userActivityDAO()
+                            .getLastUserActivityStepInList(currentUserId, activeList)), 0);
+                    long unitListId = doOnIoThread(() -> database.unitListDAO()
+                            .getUnitList(activeList, lastStep + 1).getId());
+
+                    doOnIoThread(() -> database.userActivityDAO().setUserActivity(
+                            new UserActivityEntity(currentUserId, unitListId,
+                                    System.currentTimeMillis(), false)));
+
+                    studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
+
+                    updateListStatusLabel();
+                }
             }
-        } else {
-            if (studyMenu != null) {
-                long lastStep = Math.max(doOnIoThread(() -> database.userActivityDAO()
-                        .getLastUserActivityStepInList(currentUserId, activeList)), 0);
-                long unitListId = doOnIoThread(() -> database.unitListDAO()
-                        .getUnitList(activeList, lastStep + 1).getId());
+        }
 
-                doOnIoThread(() -> database.userActivityDAO().setUserActivity(
-                        new UserActivityEntity(currentUserId, unitListId,
-                                System.currentTimeMillis(), false)));
+        // if it's night time just show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
 
-                studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
-
-                updateListStatusLabel();
-
+        // move on
+        if (currentUnits.contains(currentUnit)) {
+            if (isWorkDayCompleted) {
+                gridMenu.makeMenuClickable();
+            } else {
                 goToNextStudyUnit();
             }
         }
     }
 
     private void startUnit(final UnitEntity unit, boolean hideBackButton) {
-        final String lastAppCode = KCIS_ConfigManager.getInstance().getCurrentActivityFolder();
+        final String lastAppCode = ConfigManager.getInstance().getCurrentActivityFolder();
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                String lang = KCIS_ConfigManager.getInstance().getCurrentLanguage();
+                String lang = ConfigManager.getInstance().getCurrentLanguage();
 
                 try {
-                    KCIS_ConfigManager.getInstance().updateConfigPaths(
+                    ConfigManager.getInstance().updateConfigPaths(
                             unit.getConfig(), false, "fa");
                     if (hideBackButton) {
                         buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
@@ -1134,18 +1244,15 @@ public class SessionController {
                     if (MainViewController().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
                             true, true, unit.getParams())) {
-                        if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                            OBSystemsManager.sharedManager.setCurrentUnit(
-                                    unit.getId());
-                        }
+                        OBSystemsManager.sharedManager.setCurrentUnit(unit.getId());
                         // todo
 //                        startUnitInstanceTimeout(currentUnitInstance);
 //                        openingCallback.run(currentUnitInstance, true);
                     } else {
-                        if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                            Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " hasn't been converted to Android yet.", Toast.LENGTH_LONG).show();
-                        }
-                        KCIS_ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
+                        Toast.makeText(MainActivity.mainActivity, unit.getTarget()
+                                + " hasn't been converted to Android yet.", Toast.LENGTH_LONG).show();
+
+                        ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
 
                         // todo
 //                        openingCallback.run(currentUnitInstance, false);
@@ -1153,9 +1260,9 @@ public class SessionController {
 //                        closeCurrentUnitInstance(OCM_MlUnitInstance.STATUS_FAILURE, null);
                     }
                 } catch (Exception ex) {
-                    if (KCIS_ConfigManager.getInstance().isDebugEnabled()) {
-                        Toast.makeText(MainActivity.mainActivity, unit.getTarget() + " failed to open.", Toast.LENGTH_LONG).show();
-                    }
+                    Toast.makeText(MainActivity.mainActivity, unit.getTarget()
+                            + " failed to open.", Toast.LENGTH_LONG).show();
+
                     Logger logger = Logger.getAnonymousLogger();
                     logger.log(Level.SEVERE, "Error in runOnMainThread", ex);
 
@@ -1163,7 +1270,7 @@ public class SessionController {
                     PrintWriter pw = new PrintWriter(sw);
                     ex.printStackTrace(pw);
 
-                    KCIS_ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
+                    ConfigManager.getInstance().updateConfigPaths(lastAppCode, false, lang);
 
                     // todo
 //                    openingCallback.run(currentUnitInstance, false);
@@ -1237,6 +1344,10 @@ public class SessionController {
     }
 
     private void chooseUnits() {
+        sessionUnitCount = getSessionUnitCount();
+
+        chooseStarColors();
+
         long currentUserId = preferencesManager.getUnitExtraDataManager()
                 .getCurrentUser();
         long activeListId = preferencesManager.getUnitExtraDataManager()
@@ -1302,8 +1413,10 @@ public class SessionController {
             return;
         }
 
-        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
-                && !disallowHourObservable.isDisposed()) {
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours
+                && !disallowHourObservable.isDisposed() && currentSection instanceof IMenu) {
             return;
         }
 
@@ -1316,6 +1429,7 @@ public class SessionController {
             new SplashScreenMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
         }
+
     }
 
     private void setUserActivityFromOldDatabase() {
@@ -1352,6 +1466,17 @@ public class SessionController {
                                 System.currentTimeMillis(), false));
             }
         });
+    }
+
+    /**
+     * Choose star colors for current session's units.
+     */
+    private void chooseStarColors() {
+        Collections.shuffle(ConfigManager.getInstance().getStarColors());
+        for (String s : ConfigManager.getInstance().getStarColors()
+                .subList(0, sessionUnitCount)) {
+            starColors.add(OBUtils.colorFromRGBString(s));
+        }
     }
 
     private List<Integer> getCorrectStarColors() {
@@ -1411,6 +1536,7 @@ public class SessionController {
 
     /**
      * Provide Presenter name of active list of current user.
+     *
      * @return The Presenter name. This can be null.
      */
     private String getPresenterNameOfActiveList() {
@@ -1421,5 +1547,17 @@ public class SessionController {
         String presenterName = doOnIoThread(() ->
                 database.listDAO().getListPresenterNameById(activeList), true);
         return presenterName == null ? "" : presenterName;
+    }
+
+    /**
+     * Provide the unit count of current session depending on the active list for active user.
+     * @return The session unit count.
+     */
+    private int getSessionUnitCount() {
+        long currentUser = preferencesManager.getUnitExtraDataManager()
+                .getCurrentUser();
+        long activeList = preferencesManager.getUnitExtraDataManager()
+                .getActiveStudyList(currentUser);
+        return doOnIoThread(() -> database.listDAO().getListSessionUnitCountById(activeList));
     }
 }

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "y3q",
+        "target": "OC_Numberlines_S6",
+        "config": "oc-numberlines,oc-numeracy-gen",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "numberline_s6",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1834"
+    }
+]
