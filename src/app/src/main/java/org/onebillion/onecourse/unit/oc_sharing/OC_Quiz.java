@@ -14,6 +14,7 @@ import org.onebillion.onecourse.widget.OBControl;
  */
 public class OC_Quiz extends OC_SectionController {
     private boolean isAnswerCorrect = false;
+    private boolean isAnswered = false;
     private int correctAnswersCount = 0;
     private int currentQuestionNumber = 1;
 
@@ -70,18 +71,26 @@ public class OC_Quiz extends OC_SectionController {
         isAnswerCorrect = answerCorrect;
     }
 
+    public void setQuestionStatus(boolean questionStatus) {
+        isAnswered = questionStatus;
+    }
+
     private void onConfirmClick(OBControl confirmButton) throws Exception {
         setStatus(STATUS_BUSY);
         confirmButton.highlight();
+        waitForSecs(0.5f);
+        confirmButton.lowlight();
 
-        if (isAnswerCorrect) {
-            correctAnswersCount++;
-            gotItRightBigTick(true);
+        if (isAnswered) {
+            if (isAnswerCorrect) {
+                correctAnswersCount++;
+                gotItRightBigTick(true);
+            } else gotItWrongBigCross();
+            nextQuestion();
+        } else {
+            setStatus(STATUS_AWAITING_CLICK);
+            gotItWrongWithSfx();
         }
-        else {
-            gotItWrongBigCross();
-        }
-        nextQuestion();
     }
 
     private void nextQuestion() {

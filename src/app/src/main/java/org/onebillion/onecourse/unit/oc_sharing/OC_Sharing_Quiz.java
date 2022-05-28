@@ -304,7 +304,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                 case "Q4":
                 case "Q7":
                     if (action_isPlacementOver())
-                        oc_generic_event.playSceneAudio("PROMPT2", false);
+                        oc_generic_event.playSceneAudio("DEMO", false);
                     break;
                 case "Q3":
                 case "Q8":
@@ -442,6 +442,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                             gotItRightBigTick(false);
                             waitForSecs(0.3f);
                             setAnswerCorrect(selectedAnswer);
+                            setQuestionStatus(true);
                             setStatus(STATUS_AWAITING_CLICK);
                         }
                         break;
@@ -453,6 +454,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                     case "Q9":
                     case "Q10":
                         setAnswerCorrect(selectedAnswer);
+                        setQuestionStatus(true);
                         setStatus(STATUS_AWAITING_CLICK);
                         break;
                     case "Q4":
@@ -463,6 +465,7 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                             setAnswerCorrect(selectedAnswer);
                             setStatus(STATUS_AWAITING_CLICK);
                         }
+                        setQuestionStatus(true);
                         break;
                 }
 

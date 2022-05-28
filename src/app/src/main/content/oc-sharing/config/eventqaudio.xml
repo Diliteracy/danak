@@ -227,7 +227,7 @@
         <phrasegroup id="REPEAT">
             <phrase>sam_q_firstsharethecountersintothreeequalsets</phrase>
         </phrasegroup>
-        <phrasegroup id="PROMPT2">
+        <phrasegroup id="DEMO">
             <phrase>sam_q_howmanycountersareineachset</phrase>
             <phrase>sam_q_touchthenumber_8e</phrase>
             <phrase>sam_q_thentouchthearrow</phrase>
@@ -267,7 +267,7 @@
         <phrasegroup id="REPEAT">
             <phrase>sam_q_firstsharetheflowersintotwoequalsets</phrase>
         </phrasegroup>
-        <phrasegroup id="PROMPT2">
+        <phrasegroup id="DEMO">
             <phrase>sam_q_howmanyflowersareineachset</phrase>
             <phrase>sam_q_touchthenumber_8d</phrase>
             <phrase>sam_q_thentouchthearrow</phrase>
@@ -309,7 +309,7 @@
         <phrasegroup id="REPEAT">
             <phrase>sam_q_firstsharethebirdsintotwoequalsets</phrase>
         </phrasegroup>
-        <phrasegroup id="PROMPT2">
+        <phrasegroup id="DEMO">
             <phrase>sam_q_howmanybirdsareineachset</phrase>
             <phrase>sam_q_touchthenumber</phrase>
             <phrase>sam_q_thentouchthearrow</phrase>
