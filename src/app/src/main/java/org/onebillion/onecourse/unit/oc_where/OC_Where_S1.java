@@ -10,7 +10,6 @@ import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.unit.oc_compare.OC_Compare_S4m;
 import org.onebillion.onecourse.widget.OBControl;
 
 import java.util.ArrayList;
@@ -65,91 +64,86 @@ public class OC_Where_S1 extends OC_SectionController {
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
             if (currentScene.equals("1b")) {
-                final OBControl control = finger(0, 0, filterControls("obj_door.*"), pt);
+                final OBControl control = finger(0, 0, filterControls("closet_door.*"), pt);
                 if (control != null && control.isEnabled()) {
-                    OBUtils.runOnOtherThread(() -> checkTarget(control));
+                    OBUtils.runOnOtherThread(() -> onDoorClicked(control));
                 }
             } else {
                 final OBControl control = finger(0, 0, filterControls("obj.*"), pt);
                 if (control != null && control.isEnabled()) {
-                    OBUtils.runOnOtherThread(() -> checkTarget(control));
+                    OBUtils.runOnOtherThread(() -> onObjectClicked(control));
                 }
             }
-
-
         }
     }
 
-    private void checkTarget(OBControl control) throws Exception {
-        setStatus(STATUS_BUSY);
+    private void onDoorClicked(OBControl control) {
+        OBControl closeDoor = objectDict.get("closet_doorclosed");
+        OBControl halfOpenDoor = objectDict.get("closet_doorhalfopen");
+        OBControl openDoor = objectDict.get("closet_dooropen");
 
-        OBControl closeDoor = objectDict.get("obj_doorclosed");
-        OBControl halfOpenDoor = objectDict.get("obj_doorhalfopen");
-        OBControl openDoor = objectDict.get("obj_dooropen");
+        boolean isAnswerCorrect = targets.contains(control);
+        if (isAnswerCorrect) {
+            OBAnim anim = new OBAnimBlock() {
+                @Override
+                public void runAnimBlock(float frac) {
+                    if (frac == 0f) {
+                        closeDoor.show();
+                        halfOpenDoor.hide();
+                        openDoor.hide();
+                    }
+                    else if (frac > 0.0f && frac < 1f) {
+                        closeDoor.hide();
+                        halfOpenDoor.show();
+                        openDoor.hide();
+                    }
+                    else if (frac ==1f) {
+                        closeDoor.hide();
+                        halfOpenDoor.hide();
+                        openDoor.show();
+                    }
+                }
+            };
+            OBAnimationGroup.runAnims(Collections.singletonList(anim), 1.5f, true,
+                    OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+
+            nextScene();
+        }
+    }
+
+    private void onObjectClicked(OBControl control) throws Exception {
+        setStatus(STATUS_BUSY);
 
         boolean isAnswerCorrect = targets.contains(control);
 
-        if (currentScene.equals("1b")) {
-            if (isAnswerCorrect) {
+        control.highlight();
 
-                OBAnim anim = new OBAnimBlock() {
-                    @Override
-                    public void runAnimBlock(float frac) {
-                        if (frac == 0f) {
-                            closeDoor.show();
-                            halfOpenDoor.hide();
-                            openDoor.hide();
-                        }
-                        else if (frac > 0.0f && frac < 1f) {
-                            closeDoor.hide();
-                            halfOpenDoor.show();
-                            openDoor.hide();
-                        }
-                        else if (frac ==1f) {
-                            closeDoor.hide();
-                            halfOpenDoor.hide();
-                            openDoor.show();
-                        }
+        if (isAnswerCorrect) {
+            control.disable();
 
+            gotItRightBigTick(true);
+            waitForSecs(0.3f);
 
-                    }
-                };
-                OBAnimationGroup.runAnims(Collections.singletonList(anim), 1.5f, true,
-                        OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+            waitForSecs(0.3f);
 
-                nextScene();
+            lockScreen();
+
+            for (OBControl obj : objects) {
+                obj.lowlight();
+                obj.enable();
+                obj.setOpacity(1);
             }
+
+            unlockScreen();
+
+            waitForSecs(0.3f);
+            nextScene();
         } else {
-            control.highlight();
-
-            if (isAnswerCorrect) {
-
-                control.disable();
-
-                gotItRightBigTick(true);
-                waitForSecs(0.3f);
-
-                waitForSecs(0.3f);
-
-                lockScreen();
-
-                for (OBControl obj : objects) {
-                    obj.lowlight();
-                    obj.enable();
-                    obj.setOpacity(1);
-                }
-
-                unlockScreen();
-
-                waitForSecs(0.3f);
-                nextScene();
-            } else {
-                gotItWrongWithSfx();
-                waitSFX();
-                control.lowlight();
-                setStatus(STATUS_AWAITING_CLICK);
-                playAudioQueuedScene("INCORRECT", 0.3f, false);
-            }
+            gotItWrongWithSfx();
+            waitSFX();
+            control.lowlight();
+            setStatus(STATUS_AWAITING_CLICK);
+            playAudioQueuedScene("INCORRECT", 0.3f, false);
         }
     }
 

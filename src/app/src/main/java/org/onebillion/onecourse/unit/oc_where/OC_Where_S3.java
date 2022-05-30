@@ -4,6 +4,8 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import com.google.common.collect.Iterables;
+
 import org.onebillion.onecourse.core.animation.OBAnim;
 import org.onebillion.onecourse.core.utils.OBMisc;
 import org.onebillion.onecourse.core.utils.OBUtils;
@@ -21,7 +23,9 @@ import java.util.List;
  */
 public class OC_Where_S3 extends OC_SectionController {
     private List<OBControl> objects = new ArrayList<>();
-    private List<OBControl> placeHolders = new ArrayList<>();
+    private List<OBControl> topPlaceHolders = new ArrayList<>();
+    private List<OBControl> middlePlaceHolders = new ArrayList<>();
+    private List<OBControl> bottomPlaceHolders = new ArrayList<>();
     private OBControl draggingObject;
     private OBControl shelf1, shelf2, shelf3;
     private PointF initialPosition = new PointF();
@@ -37,8 +41,20 @@ public class OC_Where_S3 extends OC_SectionController {
 
         objects.addAll(filterControls("obj_.*"));
 
-        placeHolders.addAll(filterControls("placeholder_.*"));
-        for (OBControl con : placeHolders) {
+        for (OBControl con : sortedFilteredControls("placeholder_.*")) {
+            switch (con.attributes().get("dest").toString()) {
+                case "top":
+                    topPlaceHolders.add(con);
+                    break;
+                case "middle":
+                    middlePlaceHolders.add(con);
+                    break;
+                case "bottom":
+                    bottomPlaceHolders.add(con);
+                    break;
+            }
+        }
+        for (OBControl con : Iterables.concat(topPlaceHolders, middlePlaceHolders, bottomPlaceHolders)) {
             con.hide();
             detachControl(con);
         }
@@ -84,7 +100,7 @@ public class OC_Where_S3 extends OC_SectionController {
     @Override
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_WAITING_FOR_DRAG) {
-            draggingObject = finger(0, 0, filterControls("obj_.*"), pt);
+            draggingObject = finger(0, 0, Collections.singletonList(target), pt);
             if (draggingObject != null) {
                 OBUtils.runOnOtherThread(() -> {
                     setStatus(STATUS_DRAGGING);
@@ -110,21 +126,21 @@ public class OC_Where_S3 extends OC_SectionController {
             if (draggingObject == target) {
                 if (draggingObject.attributes().get("dest").equals("top")) {
                     if (RectF.intersects(shelf1.frame(), draggingObject.frame())) {
-                        correctAnswer();
+                        correctAnswer(draggingObject.attributes().get("dest").toString());
                         draggingObject = null;
                         return;
 
                     }
                 } else if (draggingObject.attributes().get("dest").equals("middle")) {
                     if (RectF.intersects(shelf2.frame(), draggingObject.frame())) {
-                        correctAnswer();
+                        correctAnswer(draggingObject.attributes().get("dest").toString());
                         draggingObject = null;
                         return;
 
                     }
                 } else if (draggingObject.attributes().get("dest").equals("bottom")) {
                     if (RectF.intersects(shelf3.frame(), draggingObject.frame())) {
-                        correctAnswer();
+                        correctAnswer(draggingObject.attributes().get("dest").toString());
                         draggingObject = null;
                         return;
                     }
@@ -181,10 +197,25 @@ public class OC_Where_S3 extends OC_SectionController {
 
         nextScene();
     }
-    private void correctAnswer() throws Exception {
-        OBControl placeHolder = OBMisc.nearestControlToPoint(placeHolders,
-                draggingObject.position());
-        placeHolders.remove(placeHolder);
+    private void correctAnswer(String dest) throws Exception {
+        OBControl placeHolder = null;
+        switch (dest) {
+            case "top":
+                placeHolder = OBMisc.nearestControlToPoint(topPlaceHolders,
+                        draggingObject.position());
+                topPlaceHolders.remove(placeHolder);
+                break;
+            case "middle":
+                placeHolder = OBMisc.nearestControlToPoint(middlePlaceHolders,
+                        draggingObject.position());
+                middlePlaceHolders.remove(placeHolder);
+                break;
+            case "bottom":
+                placeHolder = OBMisc.nearestControlToPoint(bottomPlaceHolders,
+                        draggingObject.position());
+                bottomPlaceHolders.remove(placeHolder);
+                break;
+        }
         PointF destination = placeHolder.position();
         moveObjects(
                 Collections.singletonList(draggingObject),
@@ -192,6 +223,7 @@ public class OC_Where_S3 extends OC_SectionController {
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        draggingObject.setZPosition(3);
 
         gotItRightBigTick(true);
         waitForSecs(0.3f);
@@ -205,6 +237,7 @@ public class OC_Where_S3 extends OC_SectionController {
                 -1,
                 OBAnim.ANIM_EASE_IN_EASE_OUT
         );
+        draggingObject.setZPosition(3);
 
         gotItWrongWithSfx();
         waitSFX();

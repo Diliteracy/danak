@@ -21,11 +21,12 @@
 		<vector id="obj_outclock" pos="0.755371,0.199219" src="1_outclock" scalex="0.280152" scaley="0.280152" zpos="4.005" />
 		<vector id="obj_outdrum" pos="0.740305,-0.0587262" parent="objrect" src="1_outdrum" scalex="0.585124" scaley="0.585" zpos="4.001" />
 		<vector id="obj_outshoe" pos="0.74047,0.548835" parent="objrect" src="shoe" scalex="0.872954" scaley="0.872954" zpos="4.006" />
-		<vector id="obj_doorclosed" pos="0.630068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
-		<vector id="obj_doorhalfopen" pos="0.552224,0.539171" parent="cupboardback" src="1_doorhalfopen" scalex="1.879" scaley="1.879" zpos="5.001" hidden="true" />
-		<vector id="obj_dooropen" pos="-0.0980641,0.581384" parent="obj_doorclosed" src="1_dooropen" scalex="1.879" scaley="1.879" zpos="5" hidden="true" />
+
+		<vector id="closet_doorclosed" pos="0.630068,0.455431" parent="cupboardback" src="1_doorclosed" scalex="1.879" scaley="1.879" zpos="5.002" />
+		<vector id="closet_doorhalfopen" pos="0.552224,0.539171" parent="cupboardback" src="1_doorhalfopen" scalex="1.879" scaley="1.879" zpos="5.001" hidden="true" />
+		<vector id="closet_dooropen" pos="-0.0980641,0.581384" parent="closet_doorclosed" src="1_dooropen" scalex="1.879" scaley="1.879" zpos="5" hidden="true" />
 	</event>
-	<event id="1b" target="obj_doorclosed" >
+	<event id="1b" target="closet_doorclosed" >
 	</event>
 	<event id="1b3">
 	</event>
@@ -47,7 +48,7 @@
 	</event>
 	<event id="1k" target="obj_indrum" >
 	</event>
-	<event id="masterb" scenes="1l,1l2,1m,1n,1o,1p,1q,1r" colour="247,253,214" >
+	<event id="masterb" scenes="1l,1m,1n,1o,1p,1q,1r" colour="247,253,214" >
 		<vector id="cupboard" pos="0.501617,0.333984" src="1_wallcupboard" scalex="1.62292" scaley="1.623" zpos="0" />
 		<vector id="table" pos="0.498018,0.908641" src="1_table" scalex="1.64111" scaley="1" zpos="0.001" />
 		<vector id="obj_bluebowl" pos="0.220587,0.838445" parent="cupboard" src="1_bluebowl" scalex="0.609" scaley="0.609" zpos="1" dest="table"/>
@@ -61,33 +62,15 @@
 		<vector id="obj_yellowcup" pos="0.329447,0.30223" parent="table" src="1_cup" scalex="0.901" scaley="0.901" fill="255,211,0" zpos="1.008" dest="table"/>
 		<vector id="obj_yellowjug" pos="0.346139,0.34958" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" dest="table"/>
 
-		<vector id="placeholder_1" pos="0.750587,0.758445" parent="cupboard" src="1_bluebowl" scalex="0.609" scaley="0.609" zpos="1" />
-		<vector id="placeholder_2" pos="0.156766,0.0594128" parent="table" src="1_bottle" scalex="0.901" scaley="0.901" zpos="1.009" />
-		<vector id="placeholder_3" pos="0.750587,0.888445" parent="table" src="1_redtin" scalex="0.609" scaley="0.609" zpos="1" />
-		<vector id="placeholder_4" pos="0.58635,-0.00135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" />
-		<vector id="placeholder_5" pos="0.171491,0.751716" parent="cupboard" src="1_bottle" scalex="0.447" scaley="0.447" zpos="1.002" />
-		<vector id="placeholder_6" pos="0.433052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" />
-		<vector id="placeholder_7" pos="0.174027,0.328629" parent="table" src="1_plate" scalex="0.325" scaley="0.325" zpos="1.004" />
-		<vector id="placeholder_8" pos="0.346139,0.34958" parent="cupboard" src="1_yellowjug" scalex="1.338" scaley="1.338" zpos="1.007" />
-		<vector id="placeholder_9" pos="0.653052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" />
-		<vector id="placeholder_10" pos="0.573052,0.27621" parent="table" src="1_redtin" scalex="0.536" scaley="0.536" zpos="1.003" />
-
-		<vector id="tableholder_1" pos="0.174027,0.328629" parent="table" src="1_plate" scalex="0.325" scaley="0.325" zpos="1.004" hidden="true"/>
-		<vector id="tableholder_2" pos="0.78635,-0.00135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" hidden="true"/>
-		<vector id="tableholder_3" pos="0.256766,0.0594128" parent="table" src="1_cup" scalex="0.901" scaley="0.901" zpos="1.009" hidden="true"/>
-		<vector id="tableholder_4" pos="0.673052,0.27621" parent="table" src="1_greentin" scalex="0.536" scaley="0.536" zpos="1.003" hidden="true"/>
-		<vector id="tableholder_5" pos="0.503052,0.17621" parent="table" src="1_redtin" scalex="0.536" scaley="0.536" zpos="1.003" hidden="true"/>
-		<vector id="tableholder_6" pos="0.68635,-0.01135459" parent="table" src="1_bluetin" scalex="0.502" scaley="0.502" zpos="1.001" hidden="true"/>
-
-		<group id="obj_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
+		<group id="cb_opendoors"  pos="0.500092,0.390625" src="opendoors" zpos="2" hidden="true">
 			<vector id="leftopendoor" pos="-0.0330532,0.625832" parent="cupboard" src="1_leftopendoor" scalex="1.623" scaley="1.623" zpos="2" />
 			<vector id="rightopendoor" pos="1.02702,0.625832" parent="cupboard" src="1_leftopendoor" scalex="-1.623" scaley="1.623" zpos="2.001" />
 		</group>
-		<group id="obj_halfopendoors"  pos="0.500259,0.384115" src="halfopendoors" zpos="3" hidden="true">
+		<group id="cb_halfopendoors"  pos="0.500259,0.384115" src="halfopendoors" zpos="3" hidden="true">
 			<vector id="lefthalfopen" pos="0.222518,0.611369" parent="cupboard" src="1_righthalfopen" scalex="-1.623" scaley="1.623" zpos="3.001" />
 			<vector id="righthalfopen" pos="0.772112,0.611369" parent="cupboard" src="1_righthalfopen" scalex="1.623" scaley="1.623" zpos="3" />
 		</group>
-		<group id="obj_closeddoors"  pos="0.501617,0.333984" src="closeddoors" zpos="4">
+		<group id="cb_closeddoors"  pos="0.501617,0.333984" src="closeddoors" zpos="4">
 			<vector id="leftcloseddoor" pos="0.264047,0.546283" parent="cupboard" src="1_leftcloseddoor" scalex="1.623" scaley="1.623" zpos="4" />
 			<vector id="rightcloseddoor" pos="0.731488,0.546283" parent="cupboard" src="1_leftcloseddoor" scalex="-1.623" scaley="1.623" zpos="4.001" />
 		</group>
@@ -96,7 +79,7 @@
 		<rectangle id="table1" pos="0.496836,0.378434" parent="table" src="table1" fill="255,121,143" fillopacity="0.96185" zpos="5.003" hidden="true" x="0.0610062" y="0.36273" width="0.871659" height="0.0314075" />
 		<rectangle id="table2" pos="0.494263,0.152233" parent="table" src="table2" fill="255,121,143" fillopacity="0.96185" zpos="5.002" hidden="true" x="0.11903" y="0.140404" width="0.750467" height="0.023658" />
 	</event>
-	<event id="1l2" target="cupboard" >
+	<event id="1l" target="cupboard" >
 	</event>
 	<event id="1m" target="obj_bluebowl" >
 	</event>

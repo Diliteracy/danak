@@ -106,7 +106,6 @@ public class SessionController {
     private boolean isInExplorerMode = false;
     private int currentExplorerModePage = 1;
     private int nightModeStartHour, nightModeEndHour;
-    private boolean isTimeInNightHours;
 
     private ISplashScreenMenu splashScreenMenu;
     private IStudyMenu studyMenu;
@@ -163,7 +162,7 @@ public class SessionController {
                 .doOnNext((ignored) -> {
                     nightModeStartHour = ConfigManager.getInstance().getNightModeStartHour();
                     nightModeEndHour = ConfigManager.getInstance().getNightModeEndHour();
-                    isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                    boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
                             nightModeStartHour, nightModeEndHour);
                     if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
                         cleanUpAllSections();
@@ -346,6 +345,16 @@ public class SessionController {
      */
     public void onBackButtonClicked(OBSectionController previousSection,
                                     OBSectionController currentSection) {
+        // if it's night time just show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
+            return;
+        }
+
         if (previousSection instanceof IPlayZoneMenu && currentSection instanceof IGridMenu) {
             onBackToGridMenuFromPlayZoneMenu();
             this.currentSection = currentSection;
@@ -357,6 +366,15 @@ public class SessionController {
     public void onBackButtonClicked(String previousSectionName) {
         if (previousSectionName.equals(UserMenu.ClassName)) {
             userMenu.close(this::onUserMenuClosed);
+        }
+
+        // if it's night time show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
+            cleanUpAllSections();
+            new DisallowHourMenu().open(0,
+                    "presenterName=" + getPresenterNameOfActiveList());
         }
     }
 
@@ -1137,75 +1155,77 @@ public class SessionController {
     public void unitCompleted(OBSectionController sectionController) {
         buttonFlags = sectionController.buttonFlags();
 
+        // choose star color
         int starColor;
-        if (!currentUnits.contains(currentUnit)) {
+        if (currentUnits.contains(currentUnit)) {
+            starColor = starColors.get(currentUnits.indexOf(currentUnit));
+        } else {
             starColor = OBUtils.colorFromRGBString(
                     ConfigManager.getInstance().getDefaultStarColor());
-            try {
-                sectionController.displayAward2(starColor);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            if (!sectionController._aborting)
-                sectionController.exitEvent();
-            return;
         }
-        starColor = starColors.get(currentUnits.indexOf(currentUnit));
 
+        // show big star animation in unit
         try {
             sectionController.displayAward2(starColor);
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        // close unit
         if (!sectionController._aborting)
             sectionController.exitEvent();
 
         long currentUserId = preferencesManager.getUnitExtraDataManager().getCurrentUser();
         long activeList = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
-
         boolean isWorkDayCompleted = preferencesManager.getUnitExtraDataManager()
                 .isWorkDayCompleted(currentUserId, activeList);
-        if (isWorkDayCompleted) {
-            if (gridMenu != null) {
-                int unitIndex = currentUnits.indexOf(currentUnit);
-                preferencesManager.getUnitExtraDataManager()
-                        .addCompletedGridMenuUnitIndex(unitIndex, currentUserId, activeList);
 
-                gridMenu.animateStarToSmallIcon(unitIndex, starColor);
-                gridMenu.makeMenuClickable();
-            }
-        } else {
-            if (studyMenu != null) {
-                long lastStep = Math.max(doOnIoThread(() -> database.userActivityDAO()
-                        .getLastUserActivityStepInList(currentUserId, activeList)), 0);
-                long unitListId = doOnIoThread(() -> database.unitListDAO()
-                        .getUnitList(activeList, lastStep + 1).getId());
+        // show star in menus
+        if (currentUnits.contains(currentUnit)) {
+            if (isWorkDayCompleted) {
+                if (gridMenu != null) {
+                    int unitIndex = currentUnits.indexOf(currentUnit);
+                    preferencesManager.getUnitExtraDataManager()
+                            .addCompletedGridMenuUnitIndex(unitIndex, currentUserId, activeList);
 
-                doOnIoThread(() -> database.userActivityDAO().setUserActivity(
-                        new UserActivityEntity(currentUserId, unitListId,
-                                System.currentTimeMillis(), false)));
+                    gridMenu.animateStarToSmallIcon(unitIndex, starColor);
+                }
+            } else {
+                if (studyMenu != null) {
+                    long lastStep = Math.max(doOnIoThread(() -> database.userActivityDAO()
+                            .getLastUserActivityStepInList(currentUserId, activeList)), 0);
+                    long unitListId = doOnIoThread(() -> database.unitListDAO()
+                            .getUnitList(activeList, lastStep + 1).getId());
 
-                studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
+                    doOnIoThread(() -> database.userActivityDAO().setUserActivity(
+                            new UserActivityEntity(currentUserId, unitListId,
+                                    System.currentTimeMillis(), false)));
 
-                updateListStatusLabel();
+                    studyMenu.animateStarToPosition(currentUnits.indexOf(currentUnit), starColor);
 
-                goToNextStudyUnit();
+                    updateListStatusLabel();
+                }
             }
         }
 
-        isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+        // if it's night time just show the proper menu
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
                 nightModeStartHour, nightModeEndHour);
-        if (isTimeInNightHours && !(currentSection instanceof IDisallowHourMenu) && currentSection instanceof IMenu) {
+        if (isTimeInNightHours && !disallowHourObservable.isDisposed()) {
             cleanUpAllSections();
             new DisallowHourMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
-        } else if (!isTimeInNightHours && currentSection instanceof IDisallowHourMenu) {
-            cleanUpAllSections();
-            showProperMenu();
+            return;
         }
 
-
-
+        // move on
+        if (currentUnits.contains(currentUnit)) {
+            if (isWorkDayCompleted) {
+                gridMenu.makeMenuClickable();
+            } else {
+                goToNextStudyUnit();
+            }
+        }
     }
 
     private void startUnit(final UnitEntity unit, boolean hideBackButton) {
@@ -1393,7 +1413,9 @@ public class SessionController {
             return;
         }
 
-        if (DayHelper.isCurrentTimeBetweenDisallowHours(22, 6)
+        boolean isTimeInNightHours = DayHelper.isCurrentTimeBetweenDisallowHours(
+                nightModeStartHour, nightModeEndHour);
+        if (isTimeInNightHours
                 && !disallowHourObservable.isDisposed() && currentSection instanceof IMenu) {
             return;
         }
