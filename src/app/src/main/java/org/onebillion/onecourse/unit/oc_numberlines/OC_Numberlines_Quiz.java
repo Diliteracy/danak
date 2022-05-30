@@ -90,6 +90,29 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         target = filterControls("rock" + eventAttributes.get("answer")).get(0);
     }
 
+    public void setSceneQ4() {
+        loadEvent("Q4");
+
+        OBControl box = objectDict.get("eqbox");
+        String name = "equation_" + box.attributes().get("id");
+        box.setZPosition(0.5f);
+        box.setAnchorPoint(0.5f, 0.5f);
+        box.setScale(1.6f);
+        OC_Numberlines_Additions.loadEquation((String) box.attributes().get("equation"), name,
+                box, Color.BLUE, true, this);
+        box.hide();
+
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),
+                9,
+                4,
+                Color.BLUE,
+                Color.MAGENTA,
+                Color.BLACK,
+                this);
+
+        targetNo = Integer.parseInt(eventAttributes.get("answer"));
+    }
+
     public void setSceneQ5() {
         loadEvent("Q5");
         for (OBControl box : filterControls("eqbox_.*")) {
@@ -272,6 +295,16 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
                                 onNumberLineNumberClick(num, currentEvent().equals("Q7")));
                     }
                     break;
+                case "Q4":
+                    final OBControl number = finger(0,
+                            0,
+                            filterControls("num_.*"),
+                            pt);
+                    if (number != null) {
+                        OBUtils.runOnOtherThread(() ->
+                                onEquationNumberLineNumberClick(number));
+                    }
+                    break;
                 case "Q5":
                 case "Q6":
                     final OBControl eqbox = finger(0,
@@ -449,6 +482,25 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) number).setColour(Color.RED);
             unlockScreen();
         }
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
+    }
+
+    private void onEquationNumberLineNumberClick(OBControl number) throws Exception {
+        objectDict.get("confirm").disable();
+        objectDict.get("confirm").setHighlightColour(
+                Color.argb(180, 200, 200, 200));
+        OC_Numberlines_Additions.resetNumberLine(false, false, this);
+        for (int i = 12 ; i > (int) number.propertyValue("num_value") ; i--) {
+            OC_Numberlines_Additions.animateCurve(i,
+                    false,
+                    0.3f,
+                    false,
+                    true,
+                    this);
+        }
+        setAnswerCorrect((int) number.propertyValue("num_value") == targetNo);
+
         objectDict.get("confirm").enable();
         objectDict.get("confirm").lowlight();
     }

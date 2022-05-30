@@ -23,7 +23,10 @@
 		<vector id="rock5" pos="0.876797,0.507645" parent="river" src="stone" scalex="1.94212" scaley="2.01353" zpos="0.007" />
 		<vector id="frog_sit" pos="0.536439,-0.0852369" parent="rock1" src="frog2" scalex="0.721443" scaley="0.721443" zpos="0.008" />
 	</event>
-	<event id="Q4" >
+	<event id="Q4" answer="7" >
+		<rectangle id="eqbox" pos="0.5,0.25087" src="eqbox" fill="255,255,255" stroke="0,0,0" strokewidth="2" zpos="7" hidden="true" heighttrackswidth="true" equation="12 - 5 = " x="0.345915" y="0.201406" width="0.30817" height="0.0989278" pxwidth="315.566" pxheight="75.9766" />
+		<rectangle id="numberline" pos="0.495605,0.287374" src="numberline" stroke="0,0,0" strokewidth="5" zpos="0.001" hidden="true" heighttrackswidth="true" x="0.109833" y="0.4" width="0.771544" height="0.304229" pxwidth="827.885" pxheight="170.057" />
+		<vector id="arrowhead" pos="0.071363,0.400698" parent="numberline" src="triangle" zpos="3" hidden="true" />
 	</event>
 	<event id="Q5" answer="3" >
 		<rectangle id="numberline" pos="0.493008,0.74484" src="numberline" stroke="0,0,0" strokewidth="5" zpos="5.001" hidden="true" heighttrackswidth="true" x="0.0569229" y="0.623795" width="0.7" height="0.242091" pxwidth="893.102" pxheight="185.926" />
