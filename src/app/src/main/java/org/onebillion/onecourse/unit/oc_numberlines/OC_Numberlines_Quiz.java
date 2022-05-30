@@ -425,6 +425,8 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) otherRock.propertyValue("label")).setColour(Color.BLACK);
         }
         ((OBLabel) rock.propertyValue("label")).setColour(Color.RED);
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
         unlockScreen();
     }
 
@@ -447,6 +449,8 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) number).setColour(Color.RED);
             unlockScreen();
         }
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
     }
 
     private void onEquationBoxClick(OBControl equationBox) {
@@ -462,6 +466,8 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
         ((OBPath) ((OBGroup) equationBox).objectDict.get("box"))
                 .setStrokeColor(Color.RED);
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
         unlockScreen();
     }
 
@@ -476,6 +482,8 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             otherTree.lowlight();
         }
         tree.highlight();
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
         unlockScreen();
     }
 
