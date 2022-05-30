@@ -458,8 +458,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) otherRock.propertyValue("label")).setColour(Color.BLACK);
         }
         ((OBLabel) rock.propertyValue("label")).setColour(Color.RED);
-        objectDict.get("confirm").enable();
-        objectDict.get("confirm").lowlight();
+        enableConfirmButton();
         unlockScreen();
     }
 
@@ -482,14 +481,11 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             ((OBLabel) number).setColour(Color.RED);
             unlockScreen();
         }
-        objectDict.get("confirm").enable();
-        objectDict.get("confirm").lowlight();
+        enableConfirmButton();
     }
 
     private void onEquationNumberLineNumberClick(OBControl number) throws Exception {
-        objectDict.get("confirm").disable();
-        objectDict.get("confirm").setHighlightColour(
-                Color.argb(180, 200, 200, 200));
+        disableConfirmButton();
         OC_Numberlines_Additions.resetNumberLine(false, false, this);
         for (int i = 12 ; i > (int) number.propertyValue("num_value") ; i--) {
             OC_Numberlines_Additions.animateCurve(i,
@@ -501,8 +497,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
         setAnswerCorrect((int) number.propertyValue("num_value") == targetNo);
 
-        objectDict.get("confirm").enable();
-        objectDict.get("confirm").lowlight();
+        enableConfirmButton();
     }
 
     private void onEquationBoxClick(OBControl equationBox) {
@@ -518,8 +513,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
         }
         ((OBPath) ((OBGroup) equationBox).objectDict.get("box"))
                 .setStrokeColor(Color.RED);
-        objectDict.get("confirm").enable();
-        objectDict.get("confirm").lowlight();
+        enableConfirmButton();
         unlockScreen();
     }
 
@@ -534,8 +528,7 @@ public class OC_Numberlines_Quiz extends OC_Quiz {
             otherTree.lowlight();
         }
         tree.highlight();
-        objectDict.get("confirm").enable();
-        objectDict.get("confirm").lowlight();
+        enableConfirmButton();
         unlockScreen();
     }
 

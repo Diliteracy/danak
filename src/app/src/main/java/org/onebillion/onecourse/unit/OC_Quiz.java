@@ -50,9 +50,7 @@ public class OC_Quiz extends OC_SectionController {
 
     @Override
     public void doMainXX() throws Exception {
-        objectDict.get("confirm").disable();
-        objectDict.get("confirm").setHighlightColour(
-                Color.argb(180, 200, 200, 200));
+        disableConfirmButton();
         startScene();
     }
 
@@ -71,6 +69,17 @@ public class OC_Quiz extends OC_SectionController {
 
     public void setAnswerCorrect(boolean answerCorrect) {
         isAnswerCorrect = answerCorrect;
+    }
+
+    public void enableConfirmButton() {
+        objectDict.get("confirm").enable();
+        objectDict.get("confirm").lowlight();
+    }
+
+    public void disableConfirmButton() {
+        objectDict.get("confirm").disable();
+        objectDict.get("confirm").setHighlightColour(
+                Color.argb(180, 200, 200, 200));
     }
 
     private void onConfirmClick(OBControl confirmButton) throws Exception {
