@@ -418,6 +418,12 @@ public class OC_SectionController extends OBSectionController {
             playSFX("correct");
     }
 
+    public void gotItWrongBigCross() throws Exception {
+        gotItWrong();
+        stopAllAudio();
+        displayCross();
+    }
+
     public void gotItWrong() {
         // todo: بعضی یونیت ها برای امتیاز دادن اینو صدا می کنن
 //        MainActivity.mainActivity.fatController.gotAnswerWrong(1);
