@@ -303,8 +303,11 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                 case "Q1":
                 case "Q4":
                 case "Q7":
-                    if (action_isPlacementOver())
-                        oc_generic_event.playSceneAudio("DEMO", false);
+                    if (action_isPlacementOver()) {
+                        playAudioScene("DEMO", 0, true);
+                        playAudioScene("DEMO", 1, true);
+                        playAudioScene("DEMO", 2, true);
+                    }
                     break;
                 case "Q3":
                 case "Q8":
@@ -436,15 +439,11 @@ public class OC_Sharing_Quiz extends OC_Quiz {
             public void run() throws Exception {
                 switch (currentEvent()) {
                     case "Q1":
-                        if (containers.get("container_1").size() == answer &&
-                                containers.get("container_2").size() == answer &&
-                                containers.get("container_3").size() == answer) {
-                            gotItRightBigTick(false);
-                            waitForSecs(0.3f);
-                            setAnswerCorrect(selectedAnswer);
-                            setQuestionStatus(true);
-                            setStatus(STATUS_AWAITING_CLICK);
-                        }
+                        gotItRightBigTick(false);
+                        waitForSecs(0.3f);
+                        setAnswerCorrect(selectedAnswer);
+                        setQuestionStatus(true);
+                        setStatus(STATUS_AWAITING_CLICK);
                         break;
                     case "Q2":
                     case "Q3":
@@ -459,12 +458,10 @@ public class OC_Sharing_Quiz extends OC_Quiz {
                         break;
                     case "Q4":
                     case "Q7":
-                        if (containers.get("container_1").size() == answer && containers.get("container_2").size() == answer) {
-                            gotItRightBigTick(false);
-                            waitForSecs(0.3f);
-                            setAnswerCorrect(selectedAnswer);
-                            setStatus(STATUS_AWAITING_CLICK);
-                        }
+                        gotItRightBigTick(false);
+                        waitForSecs(0.3f);
+                        setAnswerCorrect(selectedAnswer);
+                        setStatus(STATUS_AWAITING_CLICK);
                         setQuestionStatus(true);
                         break;
                 }

@@ -78,7 +78,7 @@ public class OC_Quiz extends OC_SectionController {
     private void onConfirmClick(OBControl confirmButton) throws Exception {
         setStatus(STATUS_BUSY);
         confirmButton.highlight();
-        waitForSecs(0.5f);
+        waitForSecs(0.2f);
         confirmButton.lowlight();
 
         if (isAnswered) {
