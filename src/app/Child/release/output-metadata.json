@@ -10,8 +10,8 @@
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 62,
-      "versionName": "0.62",
+      "versionCode": 63,
+      "versionName": "0.62.1",
       "outputFile": "app-Child-release.apk"
     }
   ]
