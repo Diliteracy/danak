@@ -4,13 +4,14 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,9 +40,9 @@ public class OC_Count100_S2 extends OC_SectionController
 
         events = Arrays.asList(eventAttributes.get("scenes1").split(","));
 
-        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
+        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
 
         OC_Count100_Additions.loadNumbersAudio(this);
 
@@ -308,6 +309,6 @@ public class OC_Count100_S2 extends OC_SectionController
         Map<String,Object> map = (Map<String,Object>)(Object)controller.eventsDict.get("colours");
         Map<String,String> attrs = (Map<String,String>)(Object)map.get("attrs");
 
-        return OBUtils.colorFromRGBString(attrs.get(String.format("col%s",index)));
+        return OBUtils.getInstance().colorFromRGBString(attrs.get(String.format("col%s",index)));
     }
 }

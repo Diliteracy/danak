@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,7 +27,7 @@ public class OC_ReadingComprehension extends OC_Comprehension
     public void miscSetUp()
     {
         super.miscSetUp();
-        boolean showAnnaintro = OBUtils.coalesce(parameters.get("annaintro") ,"false").equals("true");
+        boolean showAnnaintro = OBUtils.getInstance().coalesce(parameters.get("annaintro") ,"false").equals("true");
         events = new ArrayList<>();
         if(showAnnaintro)
             events.add("a");

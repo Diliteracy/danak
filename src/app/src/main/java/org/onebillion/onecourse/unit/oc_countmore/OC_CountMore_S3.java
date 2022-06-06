@@ -5,13 +5,13 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,7 +37,7 @@ public class OC_CountMore_S3  extends OC_SectionController
         loadEvent("master");
         loadNumbers();
         sceneObjs = new ArrayList<>();
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("colour_highlight"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_highlight"));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         setSceneXX(currentEvent());
 
@@ -168,7 +168,7 @@ public class OC_CountMore_S3  extends OC_SectionController
             box.setBorderWidth(applyGraphicScale(2));
             box.setPosition(OB_Maths.locationForRect(1/10.0f * i,0.5f,numbox.frame()));
             box.setLeft(numbox.position().x - (5-i)*(box.width() - box.borderWidth));
-            OBLabel label = new OBLabel(String.format("%s",(i+1)*2),OBUtils.standardTypeFace(), fontSize);
+            OBLabel label = new OBLabel(String.format("%s",(i+1)*2),OBUtils.getInstance().standardTypeFace(), fontSize);
             label.setColour(Color.BLACK);
             label.setPosition(box.position());
 

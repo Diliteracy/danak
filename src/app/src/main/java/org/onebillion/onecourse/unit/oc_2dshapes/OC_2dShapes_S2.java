@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.oc_2dshapes;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +49,7 @@ public class OC_2dShapes_S2 extends OC_SectionController
     public void setSceneXX(String scene)
     {
         correct.clear();
-        if(OBUtils.getBooleanValue(eventAttributes.get("delete")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("delete")))
         {
             deleteControls("line_.*");
 

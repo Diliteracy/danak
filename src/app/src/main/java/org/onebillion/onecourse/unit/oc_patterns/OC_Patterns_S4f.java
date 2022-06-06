@@ -1,20 +1,19 @@
 package org.onebillion.onecourse.unit.oc_patterns;
 
+import static org.onebillion.utils.OB_Maths.bezef;
+
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.graphic.UPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.graphic.UPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.Collections;
 import java.util.EnumSet;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.bezef;
-import static org.onebillion.onecourse.core.utils.OB_Maths.tPointAlongLine;
 
 /**
  * Created by pedroloureiro on 16/03/2017.

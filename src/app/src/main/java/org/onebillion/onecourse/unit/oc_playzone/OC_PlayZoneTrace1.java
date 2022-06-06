@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.widget.OBGroup;
 
 public class OC_PlayZoneTrace1 extends OC_PlayZoneTrace
 {

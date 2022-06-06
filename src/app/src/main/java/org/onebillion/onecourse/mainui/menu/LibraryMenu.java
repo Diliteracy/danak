@@ -7,18 +7,19 @@ import android.os.SystemClock;
 import android.util.MutableBoolean;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.model.OB_MutFloat;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.ScrollingHelper;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.model.OB_MutFloat;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.utils.ScrollingHelper;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,7 +47,7 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                MainViewController()
+                OBMainViewController.getInstance()
                         .pushViewControllerWithInstance(LibraryMenu.this, true,
                                 true, parameters, false);
             }

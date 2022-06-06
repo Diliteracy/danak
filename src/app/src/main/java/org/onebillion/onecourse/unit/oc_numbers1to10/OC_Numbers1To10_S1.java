@@ -1,29 +1,29 @@
 package org.onebillion.onecourse.unit.oc_numbers1to10;
 
+import static org.onebillion.utils.OB_Maths.AddPoints;
+import static org.onebillion.utils.OB_Maths.NormalisedVector;
+import static org.onebillion.utils.OB_Maths.PointDistance;
+import static org.onebillion.utils.OB_Maths.ScalarTimesPoint;
+import static org.onebillion.utils.OB_Maths.lperp;
+import static org.onebillion.utils.OB_Maths.rperp;
+
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.AddPoints;
-import static org.onebillion.onecourse.core.utils.OB_Maths.NormalisedVector;
-import static org.onebillion.onecourse.core.utils.OB_Maths.PointDistance;
-import static org.onebillion.onecourse.core.utils.OB_Maths.ScalarTimesPoint;
-import static org.onebillion.onecourse.core.utils.OB_Maths.lperp;
-import static org.onebillion.onecourse.core.utils.OB_Maths.rperp;
 
 /**
  * Created by pedroloureiro on 03/05/2017.

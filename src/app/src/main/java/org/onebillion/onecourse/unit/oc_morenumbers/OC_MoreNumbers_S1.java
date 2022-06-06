@@ -6,16 +6,16 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_count100.OC_Count100_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,10 +41,10 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
         loadFingers();
         loadEvent("master1");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        hilitecolour2 = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour2"));
-        OC_Count100_Additions.drawGrid(10,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),textcolour,false,this);
+        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        hilitecolour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour2"));
+        OC_Count100_Additions.drawGrid(10,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),textcolour,false,this);
 
         targetBoxes = new ArrayList<>();
         targetNums = new ArrayList<>();
@@ -83,15 +83,15 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
         currentBoxIndex = 0;
         if(eventAttributes.get("column")  != null)
         {
-            targetColumn = OBUtils.getIntValue(eventAttributes.get("column"));
+            targetColumn = OBUtils.getInstance().getIntValue(eventAttributes.get("column"));
             for(int i=0; i<10; i++)
                 targetBoxes.add(objectDict.get(String.format("box_%s", i*10 + targetColumn)));
 
         }
         if(eventAttributes.get("numcolour")  != null)
-            numcolour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+            numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
         if(eventAttributes.get("maskcolour")  != null)
-            maskcolour = OBUtils.colorFromRGBString(eventAttributes.get("maskcolour"));
+            maskcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maskcolour"));
 
         else if(eventAttributes.get("target") != null &&
                 eventAttributes.get("target").equals("box"))
@@ -280,7 +280,7 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
 
     public void checkMask(OBControl mask) throws Exception
     {
-        mask.setBackgroundColor(OBUtils.highlightedColour(maskcolour));
+        mask.setBackgroundColor(OBUtils.getInstance().highlightedColour(maskcolour));
         if((boolean)mask.propertyValue("correct"))
         {
             gotItRightBigTick(true);
@@ -463,7 +463,7 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
 
     public void sendReprompt(long startStatusTime)
     {
-        reprompt(startStatusTime, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),3);
+        reprompt(startStatusTime, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),3);
     }
 
     public OBControl findColumnTarget(PointF pt,int max)
@@ -585,7 +585,7 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
         }
         waitForSecs(1f);
         resetColumn(targetColumn, -1, numcolour);
-        if(OBUtils.getBooleanValue(eventAttributes.get("reset")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
         {
             waitForSecs(1f);
             lockScreen();
@@ -633,7 +633,7 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
         waitSFX();
         waitForSecs(0.4f);
         playSfxAudio("numbers_appear",false);
-        for(OBControl num : OBUtils.randomlySortedArray(filterControls("num_.*")))
+        for(OBControl num : OBUtils.getInstance().randomlySortedArray(filterControls("num_.*")))
         {
             num.show();
             waitForSecs(0.025f);
@@ -679,7 +679,7 @@ public class OC_MoreNumbers_S1 extends OC_SectionController
         OBControl mask = targetMasks.get(0);
         moveScenePointer(OB_Maths.locationForRect(0.8f,1.1f,mask.frame()),0,0.5f,"DEMO",2,0.3f);
         movePointerToPoint(OB_Maths.locationForRect(0.5f,0.5f,mask.frame()),0.25f,true);
-        mask.setBackgroundColor(OBUtils.highlightedColour(maskcolour));
+        mask.setBackgroundColor(OBUtils.getInstance().highlightedColour(maskcolour));
         playAudio("click");
         movePointerToPoint(OB_Maths.locationForRect(1.2f,1.1f,mask.frame()),0.25f,true);
         waitAudio();

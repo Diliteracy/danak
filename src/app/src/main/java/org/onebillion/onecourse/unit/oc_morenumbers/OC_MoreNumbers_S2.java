@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_count100.OC_Count100_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,10 +38,10 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
         loadFingers();
         loadEvent("master2");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        textcolour2 = OBUtils.colorFromRGBString(eventAttributes.get("textcolour2"));
-        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
+        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        textcolour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour2"));
+        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
         hiliteNums = new ArrayList<>();
         targetNums = new ArrayList<>();
         targetMasks = new ArrayList<>();
@@ -74,9 +74,9 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
         targetNums = OBMisc.stringToIntegerList(eventAttributes.get("num"), ",");
         hiliteNums = OBMisc.stringToIntegerList(eventAttributes.get("hilitenum"), ",");
         if(eventAttributes.get("numcolour")  != null)
-            numcolour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+            numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
         if(eventAttributes.get("maskcolour")  != null)
-            maskcolour = OBUtils.colorFromRGBString(eventAttributes.get("maskcolour"));
+            maskcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maskcolour"));
         if(eventAttributes.get("target").equals("box"))
         {
             currentPhase = 1;
@@ -187,7 +187,7 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
 
     public void checkMask(OBControl mask) throws Exception
     {
-        mask.setBackgroundColor(OBUtils.highlightedColour(maskcolour));
+        mask.setBackgroundColor(OBUtils.getInstance().highlightedColour(maskcolour));
         if((boolean)mask.propertyValue("correct"))
         {
             peelMask(mask,0.4f);

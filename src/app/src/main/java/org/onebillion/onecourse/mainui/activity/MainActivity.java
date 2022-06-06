@@ -10,6 +10,7 @@ import android.content.pm.ConfigurationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
+import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
 import android.os.AsyncTask;
@@ -17,9 +18,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.renderscript.RenderScript;
 import android.util.DisplayMetrics;
 import android.util.LayoutDirection;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -34,27 +35,29 @@ import androidx.work.WorkManager;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.keepchildreninschool.core.download.AssetManager;
+import org.keepchildreninschool.core.download.IAssetManager;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.BuildConfig;
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
-import org.onebillion.onecourse.core.manager.download.AssetManager;
-import org.onebillion.onecourse.core.manager.download.IAssetManager;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.opengl.OBGLView;
-import org.onebillion.onecourse.opengl.OBRenderer;
+import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.opengl.OBGLView;
+import org.onebillion.opengl.OBRenderer;
+import org.onebillion.receiver.OBBatteryReceiver;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
 
 import java.io.File;
 import java.util.Calendar;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -96,11 +99,8 @@ public class MainActivity extends AppCompatActivity {
     public static final int REQUEST_EXTERNAL_STORAGE = 1,
             REQUEST_ALL = 4;
 
-    public static String TAG = "onecourse";
-
     public static MainActivity mainActivity;
     public static OBMainViewController mainViewController;
-    public static Typeface standardTypeFace;
 
     private static final String[] PERMISSION_ALL = {
             Manifest.permission.ACCESS_WIFI_STATE,
@@ -115,8 +115,6 @@ public class MainActivity extends AppCompatActivity {
     public OBGLView glSurfaceView;
     public OBRenderer renderer;
     public ReentrantLock suspendLock = new ReentrantLock();
-    public float sfxMasterVolume = 1.0f;
-    public Map<String, Float> sfxVolumes = new HashMap<>();
 
     //    joker: set language
     private void setActivityLanguage() {
@@ -134,11 +132,21 @@ public class MainActivity extends AppCompatActivity {
         // joker moved this to here to prevent nullpointer exception in OBSQLiteHelper.java constructor
         mainActivity = this;
 
-        MainActivity.log("MainActivity.onCreate");
+        OBUtils.createInstance(
+                getAssetManager(),
+                getContentResolver(),
+                Typeface.createFromAsset(MainActivity.mainActivity.getAssets(),
+                        "onebillionreader-Regular.otf"),
+                getResources()
+        );
+
+        OBLogger.log("MainActivity.onCreate");
 
         this.requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(savedInstanceState);
-        OBSystemsManager.init(this);
+        OBSystemsManager.init(this,
+                new OBBatteryReceiver(this::onBatteryStatusReceived),
+                BuildConfig.VERSION_NAME);
         //
 
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
@@ -148,7 +156,7 @@ public class MainActivity extends AppCompatActivity {
         int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN;
         decorView.setSystemUiVisibility(uiOptions);
 
-        OBSystemsManager.printBuildVersion();
+        OBSystemsManager.printBuildVersion(BuildConfig.VERSION_NAME);
 
         doGLStuff();
 
@@ -168,7 +176,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             ((ThreadPoolExecutor) AsyncTask.THREAD_POOL_EXECUTOR).setCorePoolSize(20);
-            log("onCreate ended");
+            OBLogger.log("onCreate ended");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -207,11 +215,11 @@ public class MainActivity extends AppCompatActivity {
 
         //  joker: asset handling ///////////////////////
 
-        PreferencesManager preferencesManager = new PreferencesManager(this);
+        PreferencesManager.createInstance(this);
 
         // callback
         OBUtils.RunLambda completion = () -> {
-            if (preferencesManager
+            if (PreferencesManager.getInstance()
                     .getUnitExtraDataManager().shouldUpdateUnitsInDb()) {
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading = ProgressDialog.show(
@@ -223,7 +231,7 @@ public class MainActivity extends AppCompatActivity {
                 UnitManager manager = new UnitManager(database, assetPath);
                 manager.updateListsAndUnits();
 
-                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
+                PreferencesManager.getInstance().getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
 
                 OBUtils.runOnMainThread(() -> unitManagerLoading.dismiss());
             }
@@ -274,7 +282,7 @@ public class MainActivity extends AppCompatActivity {
 
                 // any exception in the process of populating database could cause a crash on next
                 // launches so we must redo the process to ensure that it was successful
-                preferencesManager.getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
+                PreferencesManager.getInstance().getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
             }
         });
 
@@ -282,7 +290,43 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void loadMainViewController() {
-        mainViewController = new OBMainViewController(MainActivity.mainActivity);
+        OBMainViewController.createInstance(
+                glSurfaceView,
+                renderer,
+                findViewById(android.R.id.content),
+                RenderScript.create(this),
+                (CameraManager) getSystemService(Context.CAMERA_SERVICE),
+                suspendLock,
+                new OBMainViewController.MainViewControllerStatusListener() {
+                    @Override
+                    public void onPrepared() {
+                        SessionController.getInstance().initialize();
+                    }
+
+                    @Override
+                    public void onSectionStarted(OBSectionController controller) {
+                        SessionController.getInstance().onSectionStarted(controller);
+                    }
+
+                    @Override
+                    public void onBackButtonClicked(OBSectionController previousSection,
+                                                    OBSectionController currentSection) {
+                        SessionController.getInstance()
+                                .onBackButtonClicked(previousSection, currentSection);
+                    }
+
+                    @Override
+                    public void onSectionPopped(OBSectionController nextController) {
+                        SessionController.getInstance().onSectionPopped(nextController);
+                    }
+
+                    @Override
+                    public void onBatteryStatusReceived() {
+                        SessionController.getInstance().onBatteryStatusReceived();
+                    }
+                }
+        );
+        mainViewController = OBMainViewController.getInstance();
     }
 
     public void doGLStuff() {
@@ -431,27 +475,13 @@ public class MainActivity extends AppCompatActivity {
         boolean allPermissionsOK = true;
         for (String permission : PERMISSION_ALL) {
             boolean permissionGranted = selfPermissionGranted(permission) == PackageManager.PERMISSION_GRANTED;
-            MainActivity.log("MainActivity.Permission " + (permissionGranted ? "" : "NOT ") + "granted: " + permission);
+            OBLogger.log("MainActivity.Permission " + (permissionGranted ? "" : "NOT ") + "granted: " + permission);
             allPermissionsOK = allPermissionsOK && permissionGranted;
         }
         if (!allPermissionsOK && requestIfNotGranted)
             ActivityCompat.requestPermissions(this, PERMISSION_ALL, REQUEST_ALL);
 
         return allPermissionsOK;
-    }
-
-    public static void log(String message) {
-        if (message == null) return;
-        Log.v(TAG, message);
-    }
-
-    public static void log(String format, Object... args) {
-        try {
-            log(String.format(format, args));
-        } catch (Exception e) {
-            MainActivity.log("Exception caught in log with format: %s", format);
-            e.printStackTrace();
-        }
     }
 
     public int selfPermissionGranted(String permission) {

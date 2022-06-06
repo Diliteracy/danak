@@ -2,9 +2,9 @@ package org.onebillion.onecourse.unit.oc_listeninggame;
 
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class OC_Lg3 extends OC_Lg
         maxNumberLength = 0;
         tempNumPhonemes = new ArrayMap<>();
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
 
         String[] numberParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -43,7 +43,7 @@ public class OC_Lg3 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(phonemesForNums(parameters.get("distractors").split(",")));
 
-        int size = OBUtils.getIntValue(parameters.get("size"));
+        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
         if(numberParams1a != null)
         {
             setupEventForLearning(phonemesForNums(numberParams1a),size);

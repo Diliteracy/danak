@@ -4,10 +4,10 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.HashMap;
 import java.util.List;
@@ -99,7 +99,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
     @Override
     public void action_prepareScene (String scene, Boolean redraw)
     {
-        MainActivity.log(String.format("OC_Generic_ColourObjects %s", (redraw) ? "redrawing" : "keeping scene"));
+        OBLogger.log(String.format("OC_Generic_ColourObjects %s", (redraw) ? "redrawing" : "keeping scene"));
         //
         super.action_prepareScene(scene, redraw);
         //
@@ -185,7 +185,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         else if (colourName.compareTo("pink") == 0)
         {
-            return OBUtils.colorFromRGBString("255,128,255");
+            return OBUtils.getInstance().colorFromRGBString("255,128,255");
         }
         else
         {
@@ -249,7 +249,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_ColourObjects:action_playColourObjectSoundEffect:exception caught");
+            OBLogger.log("OC_Generic_ColourObjects:action_playColourObjectSoundEffect:exception caught");
             e.printStackTrace();
         }
     }
@@ -262,7 +262,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_ColourObjects:action_playColourObjectSoundEffect:exception caught");
+            OBLogger.log("OC_Generic_ColourObjects:action_playColourObjectSoundEffect:exception caught");
             e.printStackTrace();
         }
     }
@@ -320,7 +320,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_CountingTo3_S2:checkObject:exception caught");
+            OBLogger.log("OC_CountingTo3_S2:checkObject:exception caught");
             e.printStackTrace();
             setStatus(STATUS_AWAITING_CLICK);
         }
@@ -423,7 +423,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_ColourObjects:checkObject:exception caught");
+            OBLogger.log("OC_Generic_ColourObjects:checkObject:exception caught");
             e.printStackTrace();
             setStatus(STATUS_AWAITING_CLICK);
         }

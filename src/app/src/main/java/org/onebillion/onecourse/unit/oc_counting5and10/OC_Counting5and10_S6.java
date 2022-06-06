@@ -1,28 +1,28 @@
 package org.onebillion.onecourse.unit.oc_counting5and10;
 
+import static org.onebillion.media.OBAudioManager.AM_SFX_CHANNEL;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.media.OBAudioManager.AM_SFX_CHANNEL;
 
 /**
  * Created by pedroloureiro on 23/06/16.
@@ -404,7 +404,7 @@ public class OC_Counting5and10_S6 extends OC_Generic_Event
             }
             unlockScreen();
             //
-            selectedColour = OBUtils.colorFromRGBString((String) paintpot.attributes().get("fill"));
+            selectedColour = OBUtils.getInstance().colorFromRGBString((String) paintpot.attributes().get("fill"));
             //
             setStatus(STATUS_AWAITING_CLICK);
         }

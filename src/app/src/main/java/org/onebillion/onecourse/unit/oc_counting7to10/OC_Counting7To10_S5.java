@@ -8,15 +8,15 @@ import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBStroke;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBStroke;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -55,7 +55,7 @@ public class OC_Counting7To10_S5 extends OC_Generic_Event
         OBControl title = (OBControl) objectDict.get("title");
         if (title != null)
         {
-            Typeface tf = OBUtils.standardTypeFace();
+            Typeface tf = OBUtils.getInstance().standardTypeFace();
             label = new OBLabel(String.format("%s", number), tf, applyGraphicScale(150));
             label.setColour(Color.BLACK);
             label.setPosition(title.position());

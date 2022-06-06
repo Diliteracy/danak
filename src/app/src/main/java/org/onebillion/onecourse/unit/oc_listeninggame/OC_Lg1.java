@@ -1,9 +1,9 @@
 package org.onebillion.onecourse.unit.oc_listeninggame;
 
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,10 +25,10 @@ public class OC_Lg1 extends OC_Lg
     public void prepare()
     {
         super.prepare();
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
 
         String[] wordParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -45,7 +45,7 @@ public class OC_Lg1 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(phonemesForIds(parameters.get("distractors").split(";")));
 
-        int size = OBUtils.getIntValue(parameters.get("size"));
+        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
         if(wordParams1a != null)
         {
             setupEventForLearning(phonemesForIds(wordParams1a),size);
@@ -71,7 +71,7 @@ public class OC_Lg1 extends OC_Lg
         {
             int index = i%phonemeList.size();
             if(index == 0)
-                phonemeList = OBUtils.randomlySortedArray(phonemeList);
+                phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
 
 
             extraDistrators.add(phonemeList.get(index));

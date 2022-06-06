@@ -7,24 +7,23 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Created by alan on 10/06/16.
@@ -74,9 +73,9 @@ public class OC_ReadingIRead extends OC_Reading
     public int buttonFlags()
     {
         int flags = 0;
-        flags |= MainViewController().SHOW_TOP_LEFT_BUTTON;
+        flags |= OBMainViewController.getInstance().SHOW_TOP_LEFT_BUTTON;
         if (pageNo > 0)
-            flags |= MainViewController().SHOW_BOTTOM_LEFT_BUTTON;
+            flags |= OBMainViewController.getInstance().SHOW_BOTTOM_LEFT_BUTTON;
         return flags;
     }
 
@@ -85,9 +84,9 @@ public class OC_ReadingIRead extends OC_Reading
         String localPath = getLocalPath("book.xml");
         if (localPath != null)
         {
-            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
-            String slowPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("ps%s_%s.etpa",pageNo,1));
-            return OBUtils.fileExistsAtPath(slowPath);
+            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
+            String slowPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("ps%s_%s.etpa",pageNo,1));
+            return OBUtils.getInstance().fileExistsAtPath(slowPath);
 
             // mohammad: above condition is mostly true
 //            List<String> files = OBUtils.filesAtPath(dirPath);
@@ -210,10 +209,10 @@ public class OC_ReadingIRead extends OC_Reading
         String localPath = getLocalPath("book.xml");
         if (localPath != null)
         {
-            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
+            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
             String txt = CrunchedString(rw.text);
-            String syllPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("psyl%s_%s.etpa",pageNo,txt));
-            if (syllPath != null && OBUtils.fileExistsAtPath(syllPath))
+            String syllPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("psyl%s_%s.etpa",pageNo,txt));
+            if (syllPath != null && OBUtils.getInstance().fileExistsAtPath(syllPath))
                 return true;
         }
         return false;
@@ -455,7 +454,7 @@ public class OC_ReadingIRead extends OC_Reading
 
     public void touchDownAtPoint(PointF pt,View v)
     {
-        if (!_aborting  && !MainViewController().navigating && status() == STATUS_AWAITING_CLICK && wordHelpAvailable)
+        if (!_aborting  && !OBMainViewController.getInstance().navigating && status() == STATUS_AWAITING_CLICK && wordHelpAvailable)
         {
             Object obj = findTarget(pt);
             if (obj instanceof OBReadingWord)

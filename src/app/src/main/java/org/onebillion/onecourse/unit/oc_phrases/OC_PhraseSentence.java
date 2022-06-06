@@ -1,23 +1,25 @@
 package org.onebillion.onecourse.unit.oc_phrases;
 
+import static org.onebillion.word.OBReadingWord.WORD_SPEAKABLE;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.SystemClock;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +29,6 @@ import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static org.onebillion.onecourse.core.word.OBReadingWord.WORD_SPEAKABLE;
 
 /**
  * Created by alan on 06/07/17.
@@ -57,7 +57,7 @@ public class OC_PhraseSentence extends OC_Reading
             if(xmlPath != null)
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 xmlNode = xl.get(0);
                 String str;
                 if(xmlNode.attributeStringValue("fontsize") != null)
@@ -494,11 +494,11 @@ public class OC_PhraseSentence extends OC_Reading
         String localPath = OBAudioManager.audioManager.getAudioPath(String.format("%s_%s",key,rw.paraNo));
         if(localPath != null)
         {
-            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
+            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
             String txt = CrunchedString(rw.text);
             List arr = SplitToPrefixSuffix(key);
-            String syllPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("%ssyl%s_%s.etpa",arr.get(0),arr.get(1),txt));
-            if(syllPath != null && OBUtils.fileExistsAtPath(syllPath))
+            String syllPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("%ssyl%s_%s.etpa",arr.get(0),arr.get(1),txt));
+            if(syllPath != null && OBUtils.getInstance().fileExistsAtPath(syllPath))
                 return true;
         }
         return false;

@@ -2,10 +2,10 @@ package org.onebillion.onecourse.unit.oc_countingto3;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_DragObjectsToCorrectPlace;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

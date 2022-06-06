@@ -7,23 +7,28 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_meetletter.OC_LetterBox;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Created by michal on 10/04/2017.
@@ -62,7 +67,7 @@ public class OC_FlappyWord extends OC_SectionController
     public void prepare()
     {
         scoresList = new ArrayList<>();
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         GRAVITY = applyGraphicScale(1000);
         SCROLL_ACCELERATION = applyGraphicScale(0.1f);
         FLAP_DURATION = 0.3f;
@@ -83,7 +88,7 @@ public class OC_FlappyWord extends OC_SectionController
         RectF labelRect = numbox.getWorldFrame();
         float fontSize = 70.0f * labelRect.height()/80.0f;
         letterBox.control.setZPosition(40);
-        letterBoxCounter = new OBLabel("888",OBUtils.standardTypeFace(),fontSize);
+        letterBoxCounter = new OBLabel("888",OBUtils.getInstance().standardTypeFace(),fontSize);
         letterBoxCounter.setPosition(numbox.getWorldPosition());
         letterBoxCounter.setColour(Color.BLACK);
         attachControl(letterBoxCounter);
@@ -166,8 +171,8 @@ public class OC_FlappyWord extends OC_SectionController
         currentWordIndex =0;
         List<Integer> wColours = new ArrayList<>();
         for(String colourString : eventAttributes.get("word_colours").split(";"))
-            wColours.add(OBUtils.colorFromRGBString(colourString));
-        wordColours = OBUtils.randomlySortedArray(wColours);
+            wColours.add(OBUtils.getInstance().colorFromRGBString(colourString));
+        wordColours = OBUtils.getInstance().randomlySortedArray(wColours);
         currentWordColourIndex = 0;
         ((OBPath)objectDict.get("line")).sizeToBoundingBoxIncludingStroke();
         loadTarget(currentWordIndex,letterMode);
@@ -240,8 +245,8 @@ public class OC_FlappyWord extends OC_SectionController
         treeSelection.clear();
         List<Integer> treeColours = new ArrayList<>();
         for(String colourString : eventAttributes.get("tree_colours").split(";"))
-            treeColours.add(OBUtils.colorFromRGBString(colourString));
-        List<Integer> randomIndexes = OBUtils.RandomIndexesTo((int)treeColours.size());
+            treeColours.add(OBUtils.getInstance().colorFromRGBString(colourString));
+        List<Integer> randomIndexes = OBUtils.getInstance().RandomIndexesTo((int)treeColours.size());
         List<Float> treeScales = Arrays.asList(0.95f, 1.0f, 1.05f, 1.1f);
         int colourIndex = 0;
         for(OBControl tree : filterControls("tree_.*"))
@@ -266,13 +271,13 @@ public class OC_FlappyWord extends OC_SectionController
                 if(colourIndex >= randomIndexes.size())
                 {
                     colourIndex = 0;
-                    randomIndexes = OBUtils.RandomIndexesTo((int)treeColours.size());
+                    randomIndexes = OBUtils.getInstance().RandomIndexesTo((int)treeColours.size());
                 }
             }
             tree.hide();
 
         }
-        randomTreeSelection = OBUtils.randomlySortedArray(treeSelection);
+        randomTreeSelection = OBUtils.getInstance().randomlySortedArray(treeSelection);
 
     }
     public float randomTreeDistance()
@@ -477,7 +482,7 @@ public class OC_FlappyWord extends OC_SectionController
                 if(currentTreeIndex >= randomTreeSelection.size())
                 {
                     currentTreeIndex = 0;
-                    randomTreeSelection = OBUtils.randomlySortedArray(treeSelection);
+                    randomTreeSelection = OBUtils.getInstance().randomlySortedArray(treeSelection);
 
                 }
                 OBControl copiedImage = treeImage.copy();
@@ -809,7 +814,7 @@ public class OC_FlappyWord extends OC_SectionController
     public void loadTarget(int targetIndex, boolean letterMode)
     {
         if(targetIndex == 0)
-            eventTargets = OBUtils.randomlySortedArray(eventTargets);
+            eventTargets = OBUtils.getInstance().randomlySortedArray(eventTargets);
         OBPhoneme target = eventTargets.get(targetIndex);
         for(OBControl letter : lettersSelection)
         {
@@ -827,7 +832,7 @@ public class OC_FlappyWord extends OC_SectionController
         currentWordColourIndex++;
         if(currentWordColourIndex >= wordColours.size())
         {
-            wordColours = OBUtils.randomlySortedArray(wordColours);
+            wordColours = OBUtils.getInstance().randomlySortedArray(wordColours);
             currentWordColourIndex = 0;
         }
         letterAppearCountdown = OB_Maths.randomInt(3, 6);
@@ -839,12 +844,12 @@ public class OC_FlappyWord extends OC_SectionController
         float smallFontSize = 55.0f * smallTextBox.height()/80.0f;
         float bigFontSize = 220.0f * smallTextBox.height()/125.0f;
         float smallWordScale = 1;
-        OBLabel smallWordLabel = new OBLabel(target.text, OBUtils.standardTypeFace(), smallFontSize);
+        OBLabel smallWordLabel = new OBLabel(target.text, OBUtils.getInstance().standardTypeFace(), smallFontSize);
         smallWordLabel.setPosition(smallTextBox.position());
         //attachControl(fullWordLabel);
         if(smallWordLabel.width()>smallTextBox.width())
             smallWordScale = 1.0f -((smallWordLabel.width()-smallTextBox.width())*1.0f/smallWordLabel.width());
-        bigWordLabel = new OBLabel(target.text,OBUtils.standardTypeFace(),bigFontSize);
+        bigWordLabel = new OBLabel(target.text,OBUtils.getInstance().standardTypeFace(),bigFontSize);
 
         float bigWordScale = 1;
         //attachControl(fullWordLabel);
@@ -897,10 +902,10 @@ public class OC_FlappyWord extends OC_SectionController
             if(rangeStart != -1)
             {
                 searchStart += partPhoeneme.text.length();
-                RectF bb = OBUtils.getBoundsForSelectionInLabel(rangeStart,rangeStart+partPhoeneme.text.length(),smallWordLabel);
+                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(rangeStart,rangeStart+partPhoeneme.text.length(),smallWordLabel);
 
                 float left = bb.left;
-                OBLabel partLabel = new OBLabel(partPhoeneme.text,OBUtils.standardTypeFace(),smallFontSize);
+                OBLabel partLabel = new OBLabel(partPhoeneme.text,OBUtils.getInstance().standardTypeFace(),smallFontSize);
                 partLabel.setColour(wordColour);
                 partLabel.setPosition(smallTextBox.position());
                 partLabel.setScale(smallWordScale);
@@ -909,7 +914,7 @@ public class OC_FlappyWord extends OC_SectionController
                 partLabel.setProperty("word_loc", OBMisc.copyPoint(partLabel.position()));
                 partLabel.hide();
                 smallParts.add(partLabel);
-                OBLabel bigPartLabel = new OBLabel(partPhoeneme.text,OBUtils.standardTypeFace(),bigFontSize);
+                OBLabel bigPartLabel = new OBLabel(partPhoeneme.text,OBUtils.getInstance().standardTypeFace(),bigFontSize);
                 bigPartLabel.setColour(wordColour);
                 bigPartLabel.setZPosition(20);
                 bigPartLabel.setPosition(bigTextBox.position());

@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.unit.oc_reading;
 
+import static org.onebillion.word.OBReadingWord.WORD_SPEAKABLE;
+
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PointF;
@@ -9,20 +11,19 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.text.TextUtils;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,8 +34,6 @@ import java.util.Map;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
-import static org.onebillion.onecourse.core.word.OBReadingWord.WORD_SPEAKABLE;
 
 /**
  * Created by alan on 02/06/16.
@@ -96,7 +95,7 @@ public class OC_Reading extends OC_SectionController
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 if (isSlow)
                     slowWordsAvailable = true;
                 xmlNode = xl.get(0);
@@ -134,11 +133,11 @@ public class OC_Reading extends OC_SectionController
         List timings = new ArrayList<>();
         try
         {
-            if(xmlPath != null && OBUtils.fileExistsAtPath(xmlPath) )
+            if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath) )
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> nodes = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> nodes = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 xmlNode = nodes.get(0);
                 List<OBXMLNode>arr = xmlNode.childrenOfType("timings");
                 if(arr.size()  > 0)
@@ -227,7 +226,7 @@ public class OC_Reading extends OC_SectionController
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
@@ -260,7 +259,7 @@ public class OC_Reading extends OC_SectionController
             try
             {
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 String str;
@@ -416,18 +415,18 @@ public class OC_Reading extends OC_SectionController
         if (show)
         {
             if (pageNo == maxPageNo)
-                MainActivity.mainViewController.setBottomRightButton("star");
+                OBMainViewController.getInstance().setBottomRightButton("star");
             else
-                MainActivity.mainViewController.setBottomRightButton("std");
-            MainViewController().bottomRightButton.setOpacity(1.0f);
-            MainViewController().bottomRightButton.setHidden(false);
+                OBMainViewController.getInstance().setBottomRightButton("std");
+            OBMainViewController.getInstance().bottomRightButton.setOpacity(1.0f);
+            OBMainViewController.getInstance().bottomRightButton.setHidden(false);
         }
         else
         {
-            MainViewController().bottomRightButton.setOpacity(0.0f);
-            MainViewController().bottomRightButton.setHidden(true);
+            OBMainViewController.getInstance().bottomRightButton.setOpacity(0.0f);
+            OBMainViewController.getInstance().bottomRightButton.setHidden(true);
         }
-        MainActivity.mainViewController.bottomRightButton.setNeedsRetexture();
+        OBMainViewController.getInstance().bottomRightButton.setNeedsRetexture();
         invalidateView(0,0,bounds().width(),bounds().height());
         unlockScreen();
     }
@@ -441,14 +440,14 @@ public class OC_Reading extends OC_SectionController
         showNextArrow(show);
         if (show)
         {
-            MainViewController().topRightButton.setOpacity(1.0f);
-            MainViewController().topRightButton.setHidden(false);
+            OBMainViewController.getInstance().topRightButton.setOpacity(1.0f);
+            OBMainViewController.getInstance().topRightButton.setHidden(false);
             RAOK = true;
         }
         else
         {
-            MainViewController().topRightButton.setOpacity(0.0f);
-            MainViewController().topRightButton.setHidden(true);
+            OBMainViewController.getInstance().topRightButton.setOpacity(0.0f);
+            OBMainViewController.getInstance().topRightButton.setHidden(true);
             RAOK = true;
         }
         invalidateView(0,0,bounds().width(),bounds().height());
@@ -466,7 +465,7 @@ public class OC_Reading extends OC_SectionController
         pageNo = 0;
         if (parameters.get("page") != null)
             pageNo = Integer.parseInt(parameters.get("page"));
-        doArrowDemo = !OBUtils.coalesce(parameters.get("arrowdemo"),"true").equals("false");
+        doArrowDemo = !OBUtils.getInstance().coalesce(parameters.get("arrowdemo"),"true").equals("false");
         initialised = true;
         paragraphs = loadPageXML(getLocalPath("book.xml"));
         loadTemplate();
@@ -558,9 +557,9 @@ public class OC_Reading extends OC_SectionController
                 {
                     waitForSecs(0.3f);
                     lockScreen();
-                    MainViewController().bottomRightButton.setOpacity(1.0f);
-                    MainViewController().bottomRightButton.setHidden(false);
-                    invalidateControl(MainViewController().bottomRightButton);
+                    OBMainViewController.getInstance().bottomRightButton.setOpacity(1.0f);
+                    OBMainViewController.getInstance().bottomRightButton.setHidden(false);
+                    invalidateControl(OBMainViewController.getInstance().bottomRightButton);
                     unlockScreen();
                     waitForSecs(0.5f);
                     for (int i = 0;i < 2;i++)
@@ -568,13 +567,13 @@ public class OC_Reading extends OC_SectionController
                         takeSequenceLockInterrupt(false);
                         sequenceLock.unlock();
                         lockScreen();
-                        MainViewController().bottomRightButton.setOpacity(0.2f);
-                        invalidateControl(MainViewController().bottomRightButton);
+                        OBMainViewController.getInstance().bottomRightButton.setOpacity(0.2f);
+                        invalidateControl(OBMainViewController.getInstance().bottomRightButton);
                         unlockScreen();
                         waitForSecs(0.3f);
                         lockScreen();
-                        MainViewController().bottomRightButton.setOpacity(1.0f);
-                        invalidateControl(MainViewController().bottomRightButton);
+                        OBMainViewController.getInstance().bottomRightButton.setOpacity(1.0f);
+                        invalidateControl(OBMainViewController.getInstance().bottomRightButton);
                         unlockScreen();
                         waitForSecs(0.3f);
                     }
@@ -653,7 +652,7 @@ public class OC_Reading extends OC_SectionController
         Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTextSize(font.size);
         textPaint.setTypeface(font.typeFace);
-        float lspacing = OBUtils.coalesce((Float)attrs.get(""),0f);
+        float lspacing = OBUtils.getInstance().coalesce((Float)attrs.get(""),0f);
         if (lspacing > 0)
             textPaint.setLetterSpacing(lspacing / font.size);
         float textWidth = textPaint.measureText(txt);
@@ -744,7 +743,7 @@ public class OC_Reading extends OC_SectionController
 
     public float layOutText()
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTextSize(fontSize);
         textPaint.setTypeface(tf);
@@ -930,7 +929,7 @@ public class OC_Reading extends OC_SectionController
 
     public void readingReplayAudio()
     {
-        if (!_aborting && !MainViewController().navigating && status()!= STATUS_FINISHING && status() != STATUS_DOING_DEMO)
+        if (!_aborting && !OBMainViewController.getInstance().navigating && status()!= STATUS_FINISHING && status() != STATUS_DOING_DEMO)
         {
             new AsyncTask<Void, Void, Void>()
             {
@@ -1007,14 +1006,14 @@ public class OC_Reading extends OC_SectionController
                 @Override
                 public void run() throws Exception
                 {
-                    MainViewController().pushViewController(cls,true,true,fParmString,true);
+                    OBMainViewController.getInstance().pushViewController(cls,true,true,fParmString,true);
                 }
             });
         }
     }
     public void nextPage()
     {
-        if (!_aborting && !MainViewController().navigating && status()!= STATUS_FINISHING)
+        if (!_aborting && !OBMainViewController.getInstance().navigating && status()!= STATUS_FINISHING)
         {
             long currTime = System.currentTimeMillis();
             collectNextButtonPressDuration = (currTime - collectNextAppearanceTime) / 1000f;
@@ -1057,14 +1056,14 @@ public class OC_Reading extends OC_SectionController
                 @Override
                 public void run() throws Exception
                 {
-                    MainViewController().pushViewController(cls,true,false,fParmString,true);
+                    OBMainViewController.getInstance().pushViewController(cls,true,false,fParmString,true);
                 }
             });
     }
 
     public void prevPage()
     {
-        if (!_aborting && !MainViewController().navigating && status()!= STATUS_FINISHING)
+        if (!_aborting && !OBMainViewController.getInstance().navigating && status()!= STATUS_FINISHING)
         {
             setStatus(STATUS_FINISHING);
             final Class c = this.getClass();

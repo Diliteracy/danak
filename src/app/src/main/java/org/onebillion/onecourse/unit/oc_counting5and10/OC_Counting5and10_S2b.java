@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -49,7 +49,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
     @Override
     public void doAudio (String scene) throws Exception
     {
-        MainActivity.log("OC_Counting5and10_S2b:doAudio");
+        OBLogger.log("OC_Counting5and10_S2b:doAudio");
         super.doAudio(scene);
         //
         action_refreshDash(null);
@@ -58,7 +58,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
     @Override
     public void setSceneXX (String scene)
     {
-        MainActivity.log("OC_Counting5and10_S2b:setSceneXX");
+        OBLogger.log("OC_Counting5and10_S2b:setSceneXX");
         super.setSceneXX(scene);
         //
         if (eventAttributes.get("redraw") != null && eventAttributes.get("redraw").equals("true"))
@@ -108,7 +108,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
                     keys.add(label);
                     //
                     OC_Generic.sendObjectToTop(label, this);
-                    label.setColour(OBUtils.colorFromRGBString("34,165,0"));
+                    label.setColour(OBUtils.getInstance().colorFromRGBString("34,165,0"));
                     //
                     label.hide();
                     control.hide();
@@ -164,8 +164,8 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
         //
         action_playNextDemoSentence(false); // Six …
         OBControl key = keys.get(6);
-//        MainActivity.log("OC_Counting5and10_S2b:key:worldPosition:" + key.getWorldPosition());
-//        MainActivity.log("OC_Counting5and10_S2b:key:position:" + key.position());
+//        OBLogger.log("OC_Counting5and10_S2b:key:worldPosition:" + key.getWorldPosition());
+//        OBLogger.log("OC_Counting5and10_S2b:key:position:" + key.position());
         OC_Generic.pointer_moveToObject(key, 10, 0.6f, EnumSet.of(OC_Generic.Anchor.ANCHOR_MIDDLE), true, this);
         playSfxAudio("show_number", false);
         lockScreen();
@@ -301,7 +301,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
 
     public void action_lowliteNumber (OBLabel label)
     {
-        label.setColour(OBUtils.colorFromRGBString("34,165,0"));
+        label.setColour(OBUtils.getInstance().colorFromRGBString("34,165,0"));
     }
 
 
@@ -373,7 +373,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
         }
         catch(Exception e)
         {
-            MainActivity.log("OC_Counting5and10_S2b:checknumber:exception caught");
+            OBLogger.log("OC_Counting5and10_S2b:checknumber:exception caught");
             e.printStackTrace();
         }
     }

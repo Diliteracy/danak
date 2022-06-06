@@ -1,42 +1,41 @@
 package org.onebillion.onecourse.unit.oc_countingpractice;
 
+import static org.onebillion.media.OBAudioManager.AM_MAIN_CHANNEL;
+import static org.onebillion.media.OBAudioManager.AM_SFX_CHANNEL;
+import static org.onebillion.utils.OB_Maths.AddPoints;
+import static org.onebillion.utils.OB_Maths.NormalisedVector;
+import static org.onebillion.utils.OB_Maths.PointDistance;
+import static org.onebillion.utils.OB_Maths.ScalarTimesPoint;
+import static org.onebillion.utils.OB_Maths.randomInt;
+import static java.lang.Math.PI;
+import static java.lang.Math.abs;
+import static java.lang.Math.round;
+
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.List;
-
-import static java.lang.Math.PI;
-import static java.lang.Math.abs;
-import static java.lang.Math.round;
-import static org.onebillion.onecourse.core.media.OBAudioManager.AM_MAIN_CHANNEL;
-import static org.onebillion.onecourse.core.media.OBAudioManager.AM_SFX_CHANNEL;
-import static org.onebillion.onecourse.core.utils.OB_Maths.AddPoints;
-import static org.onebillion.onecourse.core.utils.OB_Maths.NormalisedVector;
-import static org.onebillion.onecourse.core.utils.OB_Maths.PointDistance;
-import static org.onebillion.onecourse.core.utils.OB_Maths.ScalarTimesPoint;
-import static org.onebillion.onecourse.core.utils.OB_Maths.randomInt;
 
 /**
  * Created by pedroloureiro on 04/01/2018.
@@ -187,7 +186,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
         }
         //
         String eventAudioFile = "event" + mode + "audio.xml";
-        MainActivity.log("Loading event audio: " + eventAudioFile);
+        OBLogger.log("Loading event audio: " + eventAudioFile);
         loadAudioXML(getConfigPath(eventAudioFile));
         //
         colourTextNormal = objectDict.get("colour_text_normal").fillColor();
@@ -295,9 +294,9 @@ public class OC_CountingPractice extends OC_Generic_Event {
         }
         //
         if (atRestObjects != null) {
-            MainActivity.log("Starting at rest objects in jar: %s", atRestObjects.size());
+            OBLogger.log("Starting at rest objects in jar: %s", atRestObjects.size());
         } else {
-            MainActivity.log("No objects starting in the jar");
+            OBLogger.log("No objects starting in the jar");
         }
         //
         jarLabel.setString(String.format("%s", startingObjectsInContainer));
@@ -557,17 +556,17 @@ public class OC_CountingPractice extends OC_Generic_Event {
             allValues.add(correctAnswer + 20);
             allValues.add(correctAnswer - 10);
         } else {
-            MainActivity.log("ERROR --> Unable to process clumpOfObjectsForUnit %s", clumpOfObjectsForUnit);
+            OBLogger.log("ERROR --> Unable to process clumpOfObjectsForUnit %s", clumpOfObjectsForUnit);
             return null;
         }
-        List<Integer> randomAnswers = (List<Integer>) OBUtils.randomlySortedArray(allValues).subList(0, 2);
+        List<Integer> randomAnswers = (List<Integer>) OBUtils.getInstance().randomlySortedArray(allValues).subList(0, 2);
         randomAnswers.add(correctAnswer);
         //
         for (Integer answer : randomAnswers) {
             OBLabel label = action_createLabelForControl(dragLabel, answer.toString(), colourTextNormal, 1.2f);
             result.add(label);
         }
-        return OBUtils.randomlySortedArray(result);
+        return OBUtils.getInstance().randomlySortedArray(result);
     }
 
 
@@ -641,7 +640,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
                 }
             }, this);
         } catch (Exception e) {
-            MainActivity.log("returnObjectsToGroup. exception caught " + e.getMessage());
+            OBLogger.log("returnObjectsToGroup. exception caught " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -722,7 +721,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
             public void run() throws Exception {
                 try {
-                    MainActivity.log("contactThread is now RUNNING");
+                    OBLogger.log("contactThread is now RUNNING");
                     //
                     contactThreadDead = false;
                     //
@@ -767,7 +766,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
                                         jarLabel.setColour(colourTextHilite);
                                         unlockScreen();
                                         //
-                                        MainActivity.log("startContactThread: waiting for audio");
+                                        OBLogger.log("startContactThread: waiting for audio");
                                         //
                                         while (true) {
                                             waitForSecs(0.1f);
@@ -775,7 +774,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
                                                 break;
                                         }
                                         //
-                                        MainActivity.log("startContactThread: waiting for audio DONE");
+                                        OBLogger.log("startContactThread: waiting for audio DONE");
                                         //
                                         lockScreen();
                                         jarLabel.setColour(colourTextNormal);
@@ -814,18 +813,18 @@ public class OC_CountingPractice extends OC_Generic_Event {
                 } catch (OBUserPressedBackException backException) {
                     // do nothing
                 } catch (Exception e) {
-                    MainActivity.log("startContactThread:exception caught %s", e.getMessage());
+                    OBLogger.log("startContactThread:exception caught %s", e.getMessage());
                     e.printStackTrace();
                 }
                 //
                 if (!contactThread_aborting) {
-                    MainActivity.log("contactThread crashed!");
+                    OBLogger.log("contactThread crashed!");
                 }
                 //
                 contactThreadDead = true;
                 contactThreadRunning = false;
                 //
-                MainActivity.log("contactThread is now DEAD");
+                OBLogger.log("contactThread is now DEAD");
             }
         });
     }
@@ -1256,7 +1255,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
                 isDone = physicsAllDone;
             }
             if (isDone) {
-                MainActivity.log("physicsEngine_waitUntilAllAtRest:DONE");
+                OBLogger.log("physicsEngine_waitUntilAllAtRest:DONE");
                 return;
             }
             waitForSecsNoThrow(0.05f);
@@ -1391,7 +1390,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
         OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
             public void run() throws Exception {
                 try {
-                    MainActivity.log("physicsThread is now RUNNING");
+                    OBLogger.log("physicsThread is now RUNNING");
                     //
                     physicsThreadDead = false;
                     double timeReference = getCurrentTimeDouble();
@@ -1421,18 +1420,18 @@ public class OC_CountingPractice extends OC_Generic_Event {
                 } catch (OBUserPressedBackException backException) {
                     // do nothing
                 } catch (Exception e) {
-                    MainActivity.log("startPhysicsWithControl: Exception caught %s", e.getMessage());
+                    OBLogger.log("startPhysicsWithControl: Exception caught %s", e.getMessage());
                     e.printStackTrace();
                 }
                 //
                 if (!physicsThread_aborting) {
-                    MainActivity.log("physicsThread crashed!");
+                    OBLogger.log("physicsThread crashed!");
                 }
                 //
                 physicsThreadDead = true;
                 physicsThreadRunning = false;
                 //
-                MainActivity.log("physicsThread is now DEAD");
+                OBLogger.log("physicsThread is now DEAD");
             }
         });
     }
@@ -1737,7 +1736,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
         //
-        List<OBGroup> randomArray = OBUtils.randomlySortedArray(clumps);
+        List<OBGroup> randomArray = OBUtils.getInstance().randomlySortedArray(clumps);
         OBGroup clump1 = null;
         for (OBControl control : randomArray) {
             if (control.isEnabled()) {
@@ -2105,16 +2104,16 @@ public class OC_CountingPractice extends OC_Generic_Event {
             //attachControl(tempFrame);
             //
             if (labelContainerFrame.contains(futureFrame)) {
-                //MainActivity.log("Not good --> inside label container");
+                //OBLogger.log("Not good --> inside label container");
                 continue;
             } else if (RectF.intersects(labelContainerFrame, futureFrame)) {
-                //MainActivity.log("Not good --> intersects label container");
+                //OBLogger.log("Not good --> intersects label container");
                 continue;
             } else if (!dropFrame.contains(futureFrame)) {
-                //MainActivity.log("Not good --> not contained by drop frame");
+                //OBLogger.log("Not good --> not contained by drop frame");
                 continue;
             } else {
-                //MainActivity.log("It's good");
+                //OBLogger.log("It's good");
                 break;
             }
             //

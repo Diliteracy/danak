@@ -1,5 +1,8 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import static org.onebillion.controller.OBSectionController.STATUS_AWAITING_CLICK;
+import static org.onebillion.controller.OBSectionController.STATUS_BUSY;
+
 import android.content.Context;
 import android.graphics.PointF;
 import android.graphics.RectF;
@@ -12,14 +15,11 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AlertDialog;
 
-import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.utils.OBUtils;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static org.onebillion.onecourse.mainui.controller.OBSectionController.STATUS_AWAITING_CLICK;
-import static org.onebillion.onecourse.mainui.controller.OBSectionController.STATUS_BUSY;
 
 public class SecretDialog {
     private OnPasswordEnterEvent onPasswordEnterEvent;

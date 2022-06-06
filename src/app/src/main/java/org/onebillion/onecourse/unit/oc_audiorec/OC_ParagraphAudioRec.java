@@ -1,22 +1,22 @@
 package org.onebillion.onecourse.unit.oc_audiorec;
 
+import static org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3.LoadPassagesXML;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3.LoadPassagesXML;
 
 /**
  * Created by michal on 08/06/2018.
@@ -39,12 +39,12 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         super.prepare();
         loadEvent("master");
         Map<String,OC_PrepR3.Est3_Passage> storyDict = LoadPassagesXML(getLocalPath("passages.xml"));
-        textBackgroundColour = OBUtils.colorFromRGBString("235,235,235");
+        textBackgroundColour = OBUtils.getInstance().colorFromRGBString("235,235,235");
         textSize = 32;
         lineSpacing = 27;
         String storyId = parameters.get("target");
         currPassage = storyDict.get(storyId);
-        font = OBUtils.StandardReadingFontOfSize(textSize);
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         setUpPassage();
         List<String> eventsList = new ArrayList<>();
         for(int i=1; i<=currPassage.sentences.size(); i++)
@@ -247,7 +247,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
     @Override
     public void demoEvent1() throws Exception
     {
-        if(!OBUtils.getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
+        if(!OBUtils.getInstance().getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
         if(thePointer == null || thePointer.hidden)        loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",0,0.3f);
         moveScenePointer(OB_Maths.locationForRect(0.2f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);

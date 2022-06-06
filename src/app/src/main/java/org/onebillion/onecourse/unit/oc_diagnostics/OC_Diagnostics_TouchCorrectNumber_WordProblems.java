@@ -1,14 +1,5 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kAnswerNumberRange;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kAudioOffsetParameter1;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kAudioOffsetParameter2;
@@ -19,6 +10,15 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameter2NumberRange;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnostics_TouchCorrectNumber_Equation
 {
@@ -51,7 +51,7 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
         //
         String number = (String) currentQuestion.correctAnswers.get(0);
         //
-        MainActivity.log("Correct answer is [%s]", number);
+        OBLogger.log("Correct answer is [%s]", number);
         //
         setReplayAudio(promptAudio);
         promptAudioLock = playAudioQueued(promptAudio, false);
@@ -142,11 +142,11 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
             List possibleDistractors = new ArrayList();
             possibleDistractors.addAll(allDistractors);
             possibleDistractors.remove(correctAnswer);
-            possibleDistractors = OBUtils.randomlySortedArray(possibleDistractors);
+            possibleDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
             //
             List distractors = possibleDistractors.subList(0, possibleAnswerCount - 1);
             distractors.add(correctAnswer);
-            distractors = OBUtils.randomlySortedArray(distractors);
+            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
             //
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

@@ -4,12 +4,12 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,10 +31,10 @@ public class OC_Lg4 extends OC_Lg
     public void prepare()
     {
         super.prepare();
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
 
         String[] wordParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -47,7 +47,7 @@ public class OC_Lg4 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(wordsWithPicturesForIds(parameters.get("distractors").split(",")));
 
-        int size = OBUtils.getIntValue(parameters.get("size"));
+        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
         if(wordParams1a != null)
         {
             setupEventForLearning(wordsWithPicturesForIds(wordParams1a),size);

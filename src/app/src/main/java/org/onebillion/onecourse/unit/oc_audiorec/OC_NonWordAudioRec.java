@@ -3,15 +3,15 @@ package org.onebillion.onecourse.unit.oc_audiorec;
 import android.graphics.Color;
 import android.os.SystemClock;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,7 +37,7 @@ public class OC_NonWordAudioRec extends OC_AudioRecSection
         loadFingers();
         loadEvent("master");
         //hideControls("indicator.*");
-        Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         objectDict.get("frame").setZPosition(12);
         objectDict.get("bg").show();
         targetWords = new ArrayList<>();
@@ -65,7 +65,7 @@ public class OC_NonWordAudioRec extends OC_AudioRecSection
     public void setSceneXX(String scene)
     {
         super.setSceneXX(scene);
-        OBFont font = OBUtils.StandardReadingFontOfSize(120);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(120);
         targetWord = targetWords.get(eventIndex);
         targetLabel = labelForText(targetWord.text,font);
         OBAudioManager.audioManager.prepareForChannel(targetWord.audio(),"special");

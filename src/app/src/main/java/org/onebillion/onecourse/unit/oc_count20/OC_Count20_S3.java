@@ -8,14 +8,14 @@ import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,10 +37,10 @@ public class OC_Count20_S3 extends OC_SectionController
     void createBoxAndNumbers()
     {
         OBControl numberBox = objectDict.get("numberbox");
-        highCol = OBUtils.colorFromRGBString(eventAttributes.get("highcol"));
+        highCol = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("highcol"));
         float textSize = Float.parseFloat(eventAttributes.get("smalltextsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         RectF frame = numberBox.frame();
         float minX = frame.left;
         float minY = frame.top;
@@ -101,7 +101,7 @@ public class OC_Count20_S3 extends OC_SectionController
         createBoxAndNumbers();
         float textSize = Float.parseFloat(eventAttributes.get("largetextsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         OBLabel txt = new OBLabel("20",tf,textSize);
         txt.setColour(Color.BLACK);
         OBControl textbox = objectDict.get("textbox");
@@ -145,7 +145,7 @@ public class OC_Count20_S3 extends OC_SectionController
         List<OBControl> objs = filterControls("obj.*");
         if (colstr != null)
         {
-            int col = OBUtils.colorFromRGBString(colstr);
+            int col = OBUtils.getInstance().colorFromRGBString(colstr);
             for (OBControl gp : objs)
                 ((OBGroup)gp).substituteFillForAllMembers("col.*",col);
         }

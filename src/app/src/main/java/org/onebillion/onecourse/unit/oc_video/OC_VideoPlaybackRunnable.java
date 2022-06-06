@@ -1,9 +1,9 @@
 package org.onebillion.onecourse.unit.oc_video;
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.xml.OBXMLNode;
 
 /**
  * Created by pedroloureiro on 14/02/2017.
@@ -26,7 +26,7 @@ public class OC_VideoPlaybackRunnable implements Runnable
     {
         if (controller.subtitleIndex >= controller.subtitleList.size())
         {
-            MainActivity.log("OC_VideoPlaybackRunnable:run:reached the end of the subtitles.");
+            OBLogger.log("OC_VideoPlaybackRunnable:run:reached the end of the subtitles.");
             return;
         }
         //
@@ -55,14 +55,14 @@ public class OC_VideoPlaybackRunnable implements Runnable
                 {
                     float volumeReduction = (float) controller.defaultWaitTime / (float) maxExcessBeforePause;
                     //
-//                    MainActivity.log("OC_VideoPlaybackRunnable:run:volume reduction: " + volumeReduction);
-//                    MainActivity.log("OC_VideoPlaybackRunnable:run:excess before pause: " + currentExcessBeforePause);
+//                    OBLogger.log("OC_VideoPlaybackRunnable:run:volume reduction: " + volumeReduction);
+//                    OBLogger.log("OC_VideoPlaybackRunnable:run:excess before pause: " + currentExcessBeforePause);
                     //
                     controller.currentVideoPlayerVolume -= volumeReduction;
                     if (controller.currentVideoPlayerVolume < 0) controller.currentVideoPlayerVolume = 0;
                     controller.videoPlayer.player.setVolume(controller.currentVideoPlayerVolume, controller.currentVideoPlayerVolume);
                     //
-//                    MainActivity.log("OC_VideoPlaybackRunnable:run:setting video player volume to " + controller.currentVideoPlayerVolume);
+//                    OBLogger.log("OC_VideoPlaybackRunnable:run:setting video player volume to " + controller.currentVideoPlayerVolume);
                     //
                     OBSystemsManager.sharedManager.getMainHandler().removeCallbacks(this);
                     OBSystemsManager.sharedManager.getMainHandler().postDelayed(this, controller.defaultWaitTime); // this is on purpose to have a regular fade
@@ -75,7 +75,7 @@ public class OC_VideoPlaybackRunnable implements Runnable
             }
             else
             {
-                //MainActivity.log("OC_VideoPlaybackRunnable:run:showing subtitle:" + controller.subtitleIndex + " for video: " + controller.currentVideoIndex);
+                //OBLogger.log("OC_VideoPlaybackRunnable:run:showing subtitle:" + controller.subtitleIndex + " for video: " + controller.currentVideoIndex);
                 // show subtitle has to be launched in other thread to not hang the app
                 OBUtils.runOnOtherThread(new OBUtils.RunLambda()
                 {

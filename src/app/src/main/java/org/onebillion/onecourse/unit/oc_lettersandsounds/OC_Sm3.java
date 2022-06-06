@@ -4,12 +4,12 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -77,7 +77,7 @@ public class OC_Sm3 extends OC_Sm2
     public void miscSetUp()
     {
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         wordSets = wordSets(Arrays.asList(ws.split(";")));
         currNo = 0;
@@ -149,7 +149,7 @@ public class OC_Sm3 extends OC_Sm2
 
     public void setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
@@ -303,7 +303,7 @@ public class OC_Sm3 extends OC_Sm2
         if(audio != null)
         {
             waitForSecs(0.5f);
-            playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
             waitForSecs(0.2f);
         }
         showLabelWithColour(true);
@@ -343,7 +343,7 @@ public class OC_Sm3 extends OC_Sm2
                 if(audio != null)
                 {
                     waitForSecs(0.2f);
-                    playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
+                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
                     waitForSecs(0.2f);
                     checkSequenceToken(token);
                 }

@@ -10,9 +10,19 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import org.onebillion.onecourse.core.database.backup.BackupDAO;
-import org.onebillion.onecourse.core.database.dao.*;
-import org.onebillion.onecourse.core.database.entity.*;
 import org.onebillion.onecourse.core.database.converter.EnumConverter;
+import org.onebillion.onecourse.core.database.dao.ListDAO;
+import org.onebillion.onecourse.core.database.dao.UnitDAO;
+import org.onebillion.onecourse.core.database.dao.UnitListDAO;
+import org.onebillion.onecourse.core.database.dao.UserActivityDAO;
+import org.onebillion.onecourse.core.database.dao.UserDAO;
+import org.onebillion.onecourse.core.database.dao.UserPenaltyDAO;
+import org.onebillion.onecourse.core.database.entity.ListEntity;
+import org.onebillion.onecourse.core.database.entity.UnitEntity;
+import org.onebillion.onecourse.core.database.entity.UnitListEntity;
+import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
+import org.onebillion.onecourse.core.database.entity.UserEntity;
+import org.onebillion.onecourse.core.database.entity.UserPenaltyEntity;
 
 @Database(entities = {
         ListEntity.class,

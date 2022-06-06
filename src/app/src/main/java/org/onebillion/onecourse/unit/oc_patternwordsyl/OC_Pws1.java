@@ -2,14 +2,14 @@ package org.onebillion.onecourse.unit.oc_patternwordsyl;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,7 +30,7 @@ public class OC_Pws1 extends OC_Pws
     {
         super.prepare();
         String[] words = parameters.get("words").split(",");
-        prepareLabelsForPhonemeIds(OBUtils.randomlySortedArray(Arrays.asList(words)),OBUtils.getBooleanValue(parameters.get("images")));
+        prepareLabelsForPhonemeIds(OBUtils.getInstance().randomlySortedArray(Arrays.asList(words)),OBUtils.getInstance().getBooleanValue(parameters.get("images")));
         if(parameters.get("pattern") != null)
         {
             String[]arr = parameters.get("pattern").split(",");
@@ -39,7 +39,7 @@ public class OC_Pws1 extends OC_Pws
                 playPattern = arr[1].equals("true");
                 OBPhoneme pho= componentDict.get(arr[0]);
                 OBControl imageBox = objectDict.get("image_box");
-                patternLabel = new OBLabel(pho.text,OBUtils.StandardReadingFontOfSize(140));
+                patternLabel = new OBLabel(pho.text,OBUtils.getInstance().StandardReadingFontOfSize(140));
                 if(patternLabel.width() > imageBox.width())                patternLabel.setScale(imageBox.width()/patternLabel.width());
                 patternLabel.setColour(eventColours.get("pattern"));
                 patternLabel.setProperty("audio",pho.audio());
@@ -152,7 +152,7 @@ public class OC_Pws1 extends OC_Pws
     public void demofind_1() throws Exception
     {
         List<OBAnim> anims = new ArrayList<>();
-        List<OBLabel> newOrder = OBUtils.VeryRandomlySortedArray(targetLabels);
+        List<OBLabel> newOrder = OBUtils.getInstance().VeryRandomlySortedArray(targetLabels);
         for(int i=0; i<targetLabels.size(); i++)
         {
             anims.add(OBAnim.moveAnim(newOrder.get(i).position(),targetLabels.get(i)));

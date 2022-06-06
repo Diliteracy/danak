@@ -3,16 +3,16 @@ package org.onebillion.onecourse.unit.oc_2dshapes;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -159,7 +159,7 @@ public class OC_2dShapes_S5p extends OC_SectionController
         card.objectDict.get("background_front").show();
         OBControl cardFront = card.copy();
         card.hide();
-        List<OBControl> shapes = OBUtils.randomlySortedArray(filterControls("shape_.*"));
+        List<OBControl> shapes = OBUtils.getInstance().randomlySortedArray(filterControls("shape_.*"));
         OBControl shape1 = objectDict.get("shape_1");
         OBControl shape2 = objectDict.get("shape_7");
         shapes.remove(shape1);
@@ -183,7 +183,7 @@ public class OC_2dShapes_S5p extends OC_SectionController
                 shape.setZPosition(5);
                 OBControl crd = cardFront.copy();
                 crd.setZPosition(1);
-                int tag = OBUtils.getIntValue((String)shape.attributes().get("tag"));
+                int tag = OBUtils.getInstance().getIntValue((String)shape.attributes().get("tag"));
                 crd.setPosition(crd1.position());
                 shape.setPosition(crd1.position());
                 if(shape instanceof OBPath)

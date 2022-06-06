@@ -1,34 +1,29 @@
 package org.onebillion.onecourse.unit.oc_3dshapes;
 
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.unit.oc_2dshapes.OC_2dShapes_S1k;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -274,7 +269,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         OBControl label2dBox = objectDict.get("rect2d");
         OBLabel label2d = OC_Generic.action_createLabelForControl(label2dBox, "دوبعدی",
-                0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+                0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
         attachControl(label2d);
         label2d.setPosition(label2dBox.position());
         label2dBox.hide();
@@ -310,7 +305,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         OBControl label3dBox = objectDict.get("rect3d");
         OBLabel label3d = OC_Generic.action_createLabelForControl(label3dBox, "سه‌بعدی",
-                0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+                0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
         attachControl(label3d);
         label3d.setPosition(label3dBox.position());
         label3dBox.hide();
@@ -876,7 +871,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
     }
 
     private void drawPath(List<PointF> points) {
-        //MainActivity.log(String.format("drawPath %s",points.size()));
+        //OBLogger.log(String.format("drawPath %s",points.size()));
         if (points.size() < 2)
             return;
         if (points.size() == 2) {
@@ -890,12 +885,12 @@ public class OC_3dShapes_S1 extends OC_SectionController {
             PointF p0 = points.get(0);
             PointF pt0 = this.convertPointToControl(p0, drawOn);
             path.moveTo(pt0.x, pt0.y);
-            // MainActivity.log(String.format("drawPath moveto %g %g %g %g",p0.x, p0.y,pt0.x,pt0.y));
+            // OBLogger.log(String.format("drawPath moveto %g %g %g %g",p0.x, p0.y,pt0.x,pt0.y));
             for (int i = 1; i < points.size(); i++) {
                 PointF p = points.get(i);
                 PointF pt1 = this.convertPointToControl(p, drawOn);
                 path.lineTo(pt1.x, pt1.y);
-                //MainActivity.log(String.format("drawPath lineto %g %g",pt1.x, pt1.y));
+                //OBLogger.log(String.format("drawPath lineto %g %g",pt1.x, pt1.y));
             }
             canvas.drawPath(path, drawingPaint);
             PointF pl = points.get(points.size() - 1);
@@ -910,7 +905,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
         PointF pt2 = this.convertPointToControl(toPoint, drawOn);
 
         canvas.drawLine(pt1.x, pt1.y, pt2.x, pt2.y, drawingPaint);
-        //MainActivity.log(String.format("drawPath %g %g %g %g",pt1.x, pt1.y, pt2.x, pt2.y));
+        //OBLogger.log(String.format("drawPath %g %g %g %g",pt1.x, pt1.y, pt2.x, pt2.y));
 
         refreshObj2dColor();
     }

@@ -6,18 +6,19 @@ import android.graphics.RectF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.keepchildreninschool.core.FileUtils;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.media.OBAudioRecorder;
 import org.onebillion.onecourse.unit.oc_audiorec.OC_AudioRecSection;
 import org.onebillion.onecourse.unit.oc_audiorec.OC_AudioRecordingButton;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.media.OBAudioRecorder;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -79,7 +80,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
     @Override
     public void cleanUp()
     {
-        OBUtils.cleanUpTempFiles(this);
+        FileUtils.getInstance().cleanUpTempFiles();
         super.cleanUp();
     }
 
@@ -89,7 +90,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         setStatus(STATUS_BUSY);
         loadEvent("mastera");
         nextButton = OC_AudioRecSection.loadNextButton(this);
-        audioRecorder = new OBAudioRecorder(OBUtils.getFilePathForTempFile(this), this);
+        audioRecorder = new OBAudioRecorder(FileUtils.getInstance().getFilePathForTempFile(), this);
         audioRecorder.silenceTimming = 5.0f;
         recordingButton =  new OC_AudioRecordingButton((OBGroup)objectDict.get("recording_button"),this);
         recordingButton.setState(OC_AudioRecordingButton.BUTTON_STATE_INACTIVE);
@@ -272,7 +273,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         if(eventIndex == 0)
         {
             demoIntro2();
-            if(OBUtils.getBooleanValue(parameters.get("example")))
+            if(OBUtils.getInstance().getBooleanValue(parameters.get("example")))
             {
                 demoExample();
                 waitForSecs(0.3f);
@@ -295,7 +296,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         doIntro();
         List<String> repeat = getAudioForScene(currentEvent() ,"PROMPT.REPEAT");
         if(repeat != null)
-            setReplayAudio(OBUtils.insertAudioInterval(repeat,300));
+            setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeat,300));
         playAudioQueuedScene("PROMPT",0.3f,true);
         waitForSecs(0.3f);
         recordingButtonReady();
@@ -402,13 +403,13 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         {
             if(currentRecordingAttempt == 1 || currentAudio("INCORRECT2") == null)
             {
-                playAudioQueued(OBUtils.insertAudioInterval(currentAudio("INCORRECT") , 300),true);
+                playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudio("INCORRECT") , 300),true);
             }
             else
             {
-                playAudioQueued(OBUtils.insertAudioInterval(currentAudio("INCORRECT2") , 300),true);
+                playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudio("INCORRECT2") , 300),true);
             }
-            OBUtils.cleanUpTempFiles(this);
+            FileUtils.getInstance().cleanUpTempFiles();
             currentRecordingAttempt++;
             recordingButtonReady();
             statusSetWaitRecordStart();
@@ -541,7 +542,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
 
     public void demoIntro1() throws Exception
     {
-        if(OBUtils.getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
         {
             OBMisc.standardDemoIntro1(this);
         }
@@ -549,7 +550,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
 
     public void demoIntro2() throws Exception
     {
-        if(!OBUtils.getBooleanValue(parameters.get("presenter")))
+        if(!OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
         {
             OBMisc.standardDemoIntro2(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()),OB_Maths.locationForRect(0.8f,0.9f,this.bounds()),this);
         }
@@ -578,7 +579,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         recordingButton.setState(OC_AudioRecordingButton.BUTTON_STATE_ACTIVE);
         recordingButton.startRecordingAnimation();
         waitForSecs(0.5f);
-        playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300),true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300),true);
         waitAudio();
         waitForSecs(0.5f);
         playAudio(getAudioForScene("example","DEMO") .get(2));

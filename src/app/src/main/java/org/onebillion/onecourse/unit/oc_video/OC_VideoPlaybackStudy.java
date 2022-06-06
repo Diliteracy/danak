@@ -1,13 +1,13 @@
 package org.onebillion.onecourse.unit.oc_video;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
+import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.widget.OBVideoPlayer;
 
 import java.util.List;
 import java.util.Map;
@@ -83,7 +83,7 @@ public class OC_VideoPlaybackStudy extends OC_SectionController
 //        joker: original value was OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL
         videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL);    //
         attachControl(videoPlayer);
-        videoPlayer.prepareForPlaying(OBUtils.getAssetFileDescriptorForPath(videoFilePath),0,null);
+        videoPlayer.prepareForPlaying(OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath),0,null);
         videoPlayer.playAfterPrepare = false;
         videoPlayer.stopOnCompletion = true;
     }

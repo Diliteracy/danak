@@ -1,15 +1,17 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.Arrays;
 
@@ -28,7 +30,7 @@ public class OC_ScoreHammer extends OC_SectionController
 
     public void miscSetUp()
     {
-        score = Integer.parseInt(OBUtils.coalesce(parameters.get("score") ,"0"));
+        score = Integer.parseInt(OBUtils.getInstance().coalesce(parameters.get("score") ,"0"));
     }
 
     public void prepare()
@@ -76,7 +78,7 @@ public class OC_ScoreHammer extends OC_SectionController
     {
         loadEvent("finale");
         float txsize = Float.parseFloat(eventAttributes.get("textsize"));
-        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
         OBGroup machine =(OBGroup) objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

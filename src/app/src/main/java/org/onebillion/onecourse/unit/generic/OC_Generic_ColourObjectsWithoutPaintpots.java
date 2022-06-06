@@ -2,7 +2,7 @@ package org.onebillion.onecourse.unit.generic;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.widget.OBControl;
 
 import java.util.ArrayList;
 import java.util.List;

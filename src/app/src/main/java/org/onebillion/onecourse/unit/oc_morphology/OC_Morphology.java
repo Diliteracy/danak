@@ -1,29 +1,28 @@
 package org.onebillion.onecourse.unit.oc_morphology;
 
+import static org.onebillion.widget.OBLabel.OBLABEL_ALIGN_LEFT;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.SystemClock;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingWord;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.widget.OBLabel.OBLABEL_ALIGN_LEFT;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 public class OC_Morphology extends OC_Reading
 {
@@ -98,7 +97,7 @@ public class OC_Morphology extends OC_Reading
             try
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xml = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xml = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 OBXMLNode root = xml.get(0);
 
                 for(OBXMLNode pNode : root.childrenOfType("phrase"))
@@ -114,7 +113,7 @@ public class OC_Morphology extends OC_Reading
                     String group = mNode.attributeStringValue("group");
                     ocm_sentence se = dict.get(sid);
                     if(se == null)
-                        MainActivity.log("LoadMorphologySentencesXML - Missing sentence %",sid);
+                        OBLogger.log("LoadMorphologySentencesXML - Missing sentence %",sid);
                     else
                     {
                         String text = se.text;
@@ -186,13 +185,13 @@ public class OC_Morphology extends OC_Reading
 
     void LoadTimingsForWords(List<ocm_word> words,String xmlPath)
     {
-        if(xmlPath != null && OBUtils.fileExistsAtPath(xmlPath))
+        if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath))
         {
             try
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> l = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> l = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 xmlNode = l.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
                 if(arr.size() > 0)
@@ -233,8 +232,8 @@ public class OC_Morphology extends OC_Reading
     {
         sentenceDict = LoadMorphologySentencesXML(getLocalPath("morph_sentences.xml"));
         loadEvent("mastera");
-        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"42"));
-        font = StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"42"));
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
     }
 
     public void prepare()

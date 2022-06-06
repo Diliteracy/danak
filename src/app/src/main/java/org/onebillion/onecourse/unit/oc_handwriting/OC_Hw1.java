@@ -2,16 +2,16 @@ package org.onebillion.onecourse.unit.oc_handwriting;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -79,7 +79,7 @@ public class OC_Hw1 extends OC_Hw
         {
             waitForSecs(0.3f);
 
-            playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene("finale", "DEMO"),300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene("finale", "DEMO"),300),true);
             for(int i=0; i<3; i++)
             {
                 highlightPathsForGroup(exampleGroup,true);

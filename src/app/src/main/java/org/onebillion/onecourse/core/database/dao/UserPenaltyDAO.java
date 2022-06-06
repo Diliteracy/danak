@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.core.database.dao;
 
-import androidx.room.*;
+import androidx.room.Dao;
 
 @Dao
 public

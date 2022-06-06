@@ -6,18 +6,18 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,8 +45,8 @@ public class OC_Numberlines_S3 extends OC_SectionController
 
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
 
-        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        numColour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
 
         frogIsAnimated = false;
         objectDict.get("river").setZPosition(-0.1f);
@@ -73,8 +73,8 @@ public class OC_Numberlines_S3 extends OC_SectionController
         PointF numPos = new PointF(objectDict.get("rock3").position().x,OB_Maths.locationForRect(0.5f,0.45f,this.bounds()).y);
         objectDict.get("numberline").setPosition(numPos);
         OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),5,1,
-                OBUtils.colorFromRGBString(eventAttributes.get("maincolour")),
-                OBUtils.colorFromRGBString(eventAttributes.get("divcolour")),numColour,this);
+                OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maincolour")),
+                OBUtils.getInstance().colorFromRGBString(eventAttributes.get("divcolour")),numColour,this);
 
         hideControls("num_.*");
         hideControls("divline_.*");
@@ -262,7 +262,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
                 waitForSecs(1f);
 
             if(currentEvent() != events.get(events.size()-1))
-                OC_Numberlines_Additions.resetNumberLine(true, OBUtils.getBooleanValue(eventAttributes.get("reset")),this);
+                OC_Numberlines_Additions.resetNumberLine(true, OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")),this);
 
             waitForSecs(0.5f);
             nextScene();
@@ -306,7 +306,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
                 gotItRightBigTick(true);
                 if(!performSel("demoFin", currentEvent()))
                     waitForSecs(1f);
-                OC_Numberlines_Additions.resetNumberLine(true,OBUtils.getBooleanValue(eventAttributes.get("reset")),this);
+                OC_Numberlines_Additions.resetNumberLine(true,OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")),this);
                 waitForSecs(0.5f);
                 nextScene();
             }
@@ -329,7 +329,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
                     List<String> audios = getAudioForScene(currentEvent(),audioName);
                     if(audios != null)
                     {
-                        playAudioQueued(OBUtils.insertAudioInterval(audios,300),true);
+                        playAudioQueued(OBUtils.getInstance().insertAudioInterval(audios,300),true);
                     }
                     else
                     {
@@ -410,7 +410,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
                 waitForSecs(0.5f);
 
             performSel("demoFin",currentEvent());
-            if(OBUtils.getBooleanValue(eventAttributes.get("reset")))
+            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
             {
                 resetScene(null);
                 waitForSecs(0.5f);
@@ -422,7 +422,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
             List<String> audios = getAudioForScene(currentEvent(),"REPEAT2");
 
             if(audios != null)
-                setReplayAudio(OBUtils.insertAudioInterval(audios, 300));
+                setReplayAudio(OBUtils.getInstance().insertAudioInterval(audios, 300));
 
             animateFrogIdle(setStatus(STATUS_AWAITING_CLICK));
         }
@@ -485,7 +485,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
         if(num == 0)
             curveLine.setRight ( curveLine.right()-curveLine.width());
         curveLine.setLineWidth((float)Math.ceil(applyGraphicScale(6)));
-        curveLine.setStrokeColor( clockwise ? OBUtils.colorFromRGBString("255,252,0") : OBUtils.colorFromRGBString("255,83,0"));
+        curveLine.setStrokeColor( clockwise ? OBUtils.getInstance().colorFromRGBString("255,252,0") : OBUtils.getInstance().colorFromRGBString("255,83,0"));
         curveLine.setZPosition(0.8f);
         curveLine.hide();
         attachControl(curveLine);
@@ -696,7 +696,7 @@ public class OC_Numberlines_S3 extends OC_SectionController
         movePointerToPoint(point,-30+(num*5),duration,true);
         curve.setZPosition(0.81f);
         int oldCol = curve.strokeColor();
-        curve.setStrokeColor(OBUtils.highlightedColour(curve.strokeColor()));
+        curve.setStrokeColor(OBUtils.getInstance().highlightedColour(curve.strokeColor()));
         playAudioScene("FINAL",audioIndex,true);
         waitForSecs(0.3f);
         curve.setStrokeColor(oldCol);

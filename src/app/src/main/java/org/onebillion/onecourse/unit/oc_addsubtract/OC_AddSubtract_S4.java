@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,7 +63,7 @@ public class OC_AddSubtract_S4 extends OC_SectionController
     public void setSceneXX(String scene)
     {
         super.setSceneXX(scene);
-        if (OBUtils.getBooleanValue(eventAttributes.get("reload")))
+        if (OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
         {
             int index = 0;
             for (int i = 1; i <= 2; i++)
@@ -92,7 +92,7 @@ public class OC_AddSubtract_S4 extends OC_SectionController
             }
 
         }
-        currentBox = OBUtils.getIntValue(eventAttributes.get("start"));
+        currentBox = OBUtils.getInstance().getIntValue(eventAttributes.get("start"));
     }
 
     public void doMainXX() throws Exception

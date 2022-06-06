@@ -1,17 +1,17 @@
 package org.onebillion.onecourse.unit.generic;
 
+import static org.onebillion.utils.OB_Maths.DiffPoints;
+
 import android.graphics.PointF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.DiffPoints;
 
 /**
  * Created by pedroloureiro on 30/03/2017.
@@ -44,7 +44,7 @@ public class OC_Generic_DragNumbersToSlots extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_DragNumbersToSlots:action_wrongAnswer:exception caught");
+            OBLogger.log("OC_Generic_DragNumbersToSlots:action_wrongAnswer:exception caught");
             e.printStackTrace();
         }
     }
@@ -69,7 +69,7 @@ public class OC_Generic_DragNumbersToSlots extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_DragNumbersToSlots:action_placeObjectInContainer:exception caught");
+            OBLogger.log("OC_Generic_DragNumbersToSlots:action_placeObjectInContainer:exception caught");
             e.printStackTrace();
         }
     }
@@ -178,7 +178,7 @@ public class OC_Generic_DragNumbersToSlots extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Generic_DragNumbersToSlots:checkDragAtPoint:exception caught");
+            OBLogger.log("OC_Generic_DragNumbersToSlots:checkDragAtPoint:exception caught");
             e.printStackTrace();
         }
     }

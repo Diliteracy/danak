@@ -14,6 +14,7 @@ buildscript {
         // in the individual module build.gradle files
 
         classpath 'com.yandex.android:appmetrica-build-plugin:0.3.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.6.10'
 
     }
 }

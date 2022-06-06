@@ -4,17 +4,18 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,7 +64,7 @@ public class OC_WordProblems extends OC_SectionController
         audioSceneList = new ArrayList<>();
         questionParams = new ArrayList<>();
         events = new ArrayList<>();
-        numColour = OBUtils.colorFromRGBString("85,85,85");
+        numColour = OBUtils.getInstance().colorFromRGBString("85,85,85");
         List<String> eventList = new ArrayList<>();
         String[] questionGroups = parameters.get("questions").split(";");
         for(int i=0; i<questionGroups.length; i++)
@@ -72,7 +73,7 @@ public class OC_WordProblems extends OC_SectionController
             String[] arr = questionParam.split(",");
             List<Integer> values = new ArrayList<>();
             for(String str : arr)
-                values.add(OBUtils.getIntValue(str));
+                values.add(OBUtils.getInstance().getIntValue(str));
 
             if(values.size() > 1)
             {
@@ -97,7 +98,7 @@ public class OC_WordProblems extends OC_SectionController
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
         {
             public void run() throws Exception {
-                if (OBUtils.getBooleanValue(parameters.get("presenter")))
+                if (OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
                 {
                     demoIntro1();
                 }
@@ -120,11 +121,11 @@ public class OC_WordProblems extends OC_SectionController
         currentMode = eventAttributes.get("mode");
         List<String> eq1Arr = Arrays.asList(eventAttributes.get("str").split(","));
         List<String> eq2Arr = Arrays.asList(eventAttributes.get(currentMode).split(","));
-        eq1Arr = OBUtils.randomlySortedArray(eq1Arr);
-        eq2Arr = OBUtils.randomlySortedArray(eq2Arr);
-        eqPart1 = OBUtils.getIntValue(eq1Arr.get(0));
-        eqPart2 = OBUtils.getIntValue(eq2Arr.get(0));
-        int type = OBUtils.getIntValue(eventAttributes.get("type"));
+        eq1Arr = OBUtils.getInstance().randomlySortedArray(eq1Arr);
+        eq2Arr = OBUtils.getInstance().randomlySortedArray(eq2Arr);
+        eqPart1 = OBUtils.getInstance().getIntValue(eq1Arr.get(0));
+        eqPart2 = OBUtils.getInstance().getIntValue(eq2Arr.get(0));
+        int type = OBUtils.getInstance().getIntValue(eventAttributes.get("type"));
         String equationString = "";
         if(currentMode.equals(MODE_ADD))
         {
@@ -188,17 +189,17 @@ public class OC_WordProblems extends OC_SectionController
                 choices.add(i);
         }
         currentButtons = new ArrayList<>();
-        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
+        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
         List<Integer> screenChoices = new ArrayList<>();
         screenChoices.addAll(randChoices.subList(0, answerCount-1));
         screenChoices.add(eqPart3);
-        List<Integer> randAnswers = OBUtils.randomlySortedArray(screenChoices);
+        List<Integer> randAnswers = OBUtils.getInstance().randomlySortedArray(screenChoices);
         OBControl button = objectDict.get("button");
         for(int i=0; i<randAnswers.size(); i++)
         {
             int num = randAnswers.get(i);
             OBControl buttonCopy = button.copy();
-            OBLabel numLabel = new OBLabel(String.format("%s",num), OBUtils.StandardReadingFontOfSize(70));
+            OBLabel numLabel = new OBLabel(String.format("%s",num), OBUtils.getInstance().StandardReadingFontOfSize(70));
             numLabel.setColour(Color.BLACK);
             numLabel.setPosition(buttonCopy.position());
             numLabel.show();
@@ -252,7 +253,7 @@ public class OC_WordProblems extends OC_SectionController
         }
         performSel("demoEvent",String.format("%s",eventIndex+1));
         waitForSecs(0.5f);
-        List<Object> audio = OBUtils.insertAudioInterval(questionAudio, 1000);
+        List<Object> audio = OBUtils.getInstance().insertAudioInterval(questionAudio, 1000);
         setReplayAudio(audio);
         playAudioQueued(audio,true);
         waitForSecs(1f);
@@ -498,7 +499,7 @@ public class OC_WordProblems extends OC_SectionController
             loadPointer(POINTER_LEFT);
         movePointerToPoint(OB_Maths.locationForRect(0.9f,0.8f,this.bounds()),-20,0.5f,true);
         playCurrentAudio("DEMO",0,true);
-        movePointerToPoint(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , MainViewController() .topRightButton.frame) ,0,0.5f,true);
+        movePointerToPoint(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , OBMainViewController.getInstance() .topRightButton.frame) ,0,0.5f,true);
         playCurrentAudio("DEMO",1,true);
         waitForSecs(0.3f);
         thePointer.hide();

@@ -3,13 +3,13 @@ package org.onebillion.onecourse.unit.oc_addtakeaway;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -60,7 +60,7 @@ public class OC_AddTakeAway_S1 extends OC_Generic_SelectCorrectObject
             OBPath bigNumberBox = (OBPath) objectDict.get("big_number");
             bigNumber = action_createLabelForControl(bigNumberBox, 1.2f);
             bigNumberBox.hide();
-            bigNumber.setColour(OBUtils.colorFromRGBString("225,0,0"));
+            bigNumber.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
             bigNumber.hide();
             objectDict.put("bigNumber_label", bigNumber);
             //
@@ -91,7 +91,7 @@ public class OC_AddTakeAway_S1 extends OC_Generic_SelectCorrectObject
     public void action_highlight (OBControl control) throws Exception
     {
         OBLabel label = (OBLabel) control;
-        label.setColour(OBUtils.colorFromRGBString("225,0,0"));
+        label.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
     }
 
     @Override

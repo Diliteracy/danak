@@ -10,21 +10,21 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,16 +56,16 @@ public class OC_Segblend3 extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.LoadWordComponentsXML(true);
-        showPic = OBUtils.coalesce(parameters.get("showpic") , "true").equals("true");
-        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") , "82"));
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic") , "true").equals("true");
+        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") , "82"));
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
         currNo = 0;
         centrePos = objectDict.get("textrect").position();
-        syllableMode = OBUtils.coalesce(parameters.get("mode") , "pho").startsWith("syl");
+        syllableMode = OBUtils.getInstance().coalesce(parameters.get("mode") , "pho").startsWith("syl");
         button =(OBGroup) objectDict.get("button");
-        font = OBUtils.StandardReadingFontOfSize(textSize);
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         controlsToDestroy = new ArrayList<>();
     }
 
@@ -216,7 +216,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
     {
         if(mainLabel != null)
             detachControl(mainLabel);
-        OBFont font = OBUtils.StandardReadingFontOfSize(textSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         mainLabel = new OBLabel(tx,font);
         mainLabel.setColour(Color.BLACK);
         //Shaheen: persian text bounding
@@ -270,7 +270,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
                 image.hide();
         }
         setUpMainLabel(currWord);
-        wordLabels = layOutComponents(components,mainLabel,OBUtils.StandardReadingFontOfSize(textSize));
+        wordLabels = layOutComponents(components,mainLabel,OBUtils.getInstance().StandardReadingFontOfSize(textSize));
         for(OBLabel l : wordLabels)
             l.hide();
     }

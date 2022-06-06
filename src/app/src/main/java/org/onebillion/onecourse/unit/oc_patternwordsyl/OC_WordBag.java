@@ -4,20 +4,20 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.UCurve;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.graphic.UCurve;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -159,7 +159,7 @@ public class OC_WordBag
 
     public void prepareWithObjects(List<OBControl> objects)
     {
-        List<Integer> startRotations = OBUtils.randomlySortedArray(Arrays.asList(-15,15,10,-10,90));
+        List<Integer> startRotations = OBUtils.getInstance().randomlySortedArray(Arrays.asList(-15,15,10,-10,90));
         int index = 0;
         List<OBControl> reversedObjects = new ArrayList<>(objects);
         Collections.reverse(reversedObjects);
@@ -316,7 +316,7 @@ public class OC_WordBag
         if(highlighted)
             return;
         OBPath bg =(OBPath)control.objectDict.get("colour_body");
-        bg.setFillColor(OBUtils.highlightedColour(bg.fillColor()));
+        bg.setFillColor(OBUtils.getInstance().highlightedColour(bg.fillColor()));
         highlighted = true;
     }
 

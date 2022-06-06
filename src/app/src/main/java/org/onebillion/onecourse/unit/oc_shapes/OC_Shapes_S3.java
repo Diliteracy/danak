@@ -3,12 +3,12 @@ package org.onebillion.onecourse.unit.oc_shapes;
 import android.graphics.Color;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,7 +61,7 @@ public class OC_Shapes_S3 extends OC_Generic_SelectCorrectObject
         lockScreen();
         for (OBLabel label : labels)
         {
-            label.setColour((label.equals(control)) ? OBUtils.colorFromRGBString("240,0,0") : Color.BLACK);
+            label.setColour((label.equals(control)) ? OBUtils.getInstance().colorFromRGBString("240,0,0") : Color.BLACK);
         }
         unlockScreen();
     }

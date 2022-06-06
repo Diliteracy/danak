@@ -5,16 +5,16 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,15 +45,15 @@ public class OC_MoreAddSubtract_S4 extends OC_SectionController
         loadEvent(String.format("master%s",startEvent));
         eventColour = new ArrayMap<>();
         eventColour = OBMisc.loadEventColours(this);
-        eventColour.put("hdiv", OBUtils.highlightedColour(eventColour.get("div")));
-        eventColour.put("hmain",OBUtils.highlightedColour(eventColour.get("main")));
+        eventColour.put("hdiv", OBUtils.getInstance().highlightedColour(eventColour.get("div")));
+        eventColour.put("hmain",OBUtils.getInstance().highlightedColour(eventColour.get("main")));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.checkAndUpdateFinale(this);
         OBGroup arrow = (OBGroup)objectDict.get("arrowhead");
         arrow.objectDict.get("background").setFillColor(eventColour.get("equation"));
-        freeMode = OBUtils.getBooleanValue(eventAttributes.get("freemode"));
-        subtractMode = OBUtils.getBooleanValue(eventAttributes.get("subtractmode"));
-        eventColour.put("equation",OBUtils.colorFromRGBString(eventAttributes.get("colour_equation")));
+        freeMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("freemode"));
+        subtractMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("subtractmode"));
+        eventColour.put("equation",OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_equation")));
         setSceneXX(currentEvent());
 
         if(!freeMode)
@@ -234,7 +234,7 @@ public class OC_MoreAddSubtract_S4 extends OC_SectionController
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if(freeMode && currentIndex == correctNum && getAudioForScene(currentEvent(),"REMINDER") != null)
                 {
-                    reprompt(time, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMINDER"), 300), 4);
+                    reprompt(time, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMINDER"), 300), 4);
                 }
 
             }

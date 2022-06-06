@@ -2,14 +2,14 @@ package org.onebillion.onecourse.unit.oc_countingto3;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Tracing;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,8 +36,8 @@ public class OC_CountingTo3_S7 extends OC_Generic_Tracing
         super.action_prepareScene(scene, redraw);
         //
         numberSequence = new ArrayList();
-        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(0, 1, 2, 3)));
-        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(0, 2, 3)));
+        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(0, 1, 2, 3)));
+        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(0, 2, 3)));
         sequenceIndex = 0;
         //
         deleteControls("trace");
@@ -45,7 +45,7 @@ public class OC_CountingTo3_S7 extends OC_Generic_Tracing
         //
         if (redraw)
         {
-            int numberColour = OBUtils.colorFromRGBString(eventAttributes.get("font_colour"));
+            int numberColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("font_colour"));
             for (OBControl label : filterControls("label.*"))
             {
                 OBLabel number = action_createLabelForControl(label, 1.2f, false);
@@ -61,7 +61,7 @@ public class OC_CountingTo3_S7 extends OC_Generic_Tracing
         {
             OBGroup wheel = (OBGroup) objectDict.get("wheel");
             OBControl button = wheel.objectDict.get("button");
-            OC_Generic.colourObject(button, OBUtils.colorFromRGBString((turnedOn) ? eventAttributes.get("button_on") : eventAttributes.get("button_off")));
+            OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString((turnedOn) ? eventAttributes.get("button_on") : eventAttributes.get("button_off")));
             waitForSecs(0.6);
             action_flashButton(!turnedOn);
         }
@@ -117,12 +117,12 @@ public class OC_CountingTo3_S7 extends OC_Generic_Tracing
         lockScreen();
         for (OBControl control : filterControls("progress.*"))
         {
-            OC_Generic.colourObject(control, OBUtils.colorFromRGBString(eventAttributes.get("progress_off")));
+            OC_Generic.colourObject(control, OBUtils.getInstance().colorFromRGBString(eventAttributes.get("progress_off")));
         }
         for (int i = 0; i <= sequenceIndex; i++)
         {
             OBControl control = objectDict.get(String.format("progress_%s", i));
-            OC_Generic.colourObject(control, OBUtils.colorFromRGBString(eventAttributes.get("progress_on")));
+            OC_Generic.colourObject(control, OBUtils.getInstance().colorFromRGBString(eventAttributes.get("progress_on")));
         }
         unlockScreen();
     }

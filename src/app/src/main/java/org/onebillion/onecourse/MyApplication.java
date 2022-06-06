@@ -1,7 +1,6 @@
 package org.onebillion.onecourse;
 
 import android.app.Application;
-import android.content.Context;
 
 import com.yandex.metrica.YandexMetrica;
 import com.yandex.metrica.YandexMetricaConfig;

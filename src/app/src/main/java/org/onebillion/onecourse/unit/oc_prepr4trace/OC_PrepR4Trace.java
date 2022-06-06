@@ -1,10 +1,5 @@
 package org.onebillion.onecourse.unit.oc_prepr4trace;
 
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -13,17 +8,21 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBTimer;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBTimer;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -67,7 +66,7 @@ public class OC_PrepR4Trace extends OC_SectionController
             if(xmlPath != null)
             {
                 OBXMLManager xmlman =  new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 OBXMLNode root = xl.get(0);
 
                 for(OBXMLNode pNode : root.childrenOfType("sentence"))
@@ -88,7 +87,7 @@ public class OC_PrepR4Trace extends OC_SectionController
         super.prepare();
         traceLock = new OBConditionLock(0);
         sentenceDict = LoadSentencesXML(getLocalPath("prepr4_sentences.xml"));
-        sentenceid =  OBUtils.coalesce(parameters.get("sentenceid") , "1");
+        sentenceid =  OBUtils.getInstance().coalesce(parameters.get("sentenceid") , "1");
         setext = sentenceDict.get(sentenceid);
         loadFingers();
         loadEvent("mastera");
@@ -365,9 +364,9 @@ public class OC_PrepR4Trace extends OC_SectionController
     {
         try
         {
-            if(xmlPath != null && OBUtils.fileExistsAtPath(xmlPath))
+            if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath))
             {
-                List<OBXMLNode> lx = new OBXMLManager().parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> lx = new OBXMLManager().parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 OBXMLNode xmlNode = lx.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
                 if(arr.size() > 0)
@@ -703,7 +702,7 @@ public class OC_PrepR4Trace extends OC_SectionController
                 }
                 catch(Exception e)
                 {
-                    MainActivity.log("here");
+                    OBLogger.log("here");
                 }
             }
         });

@@ -1,5 +1,9 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_TEXT;
+import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.mediasNamesForNewFile;
+import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.pathToMedia;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -10,21 +14,21 @@ import android.text.DynamicLayout;
 import android.text.SpannableStringBuilder;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBScrollingText;
+import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBScrollingText;
 
 import java.io.FileOutputStream;
 import java.util.ArrayList;
@@ -33,10 +37,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.MEDIA_TEXT;
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.mediasNamesForNewFile;
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.pathToMedia;
 
 /**
  * Created by alan on 07/07/2017.
@@ -736,7 +736,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
             thumbnail(txt).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            new PreferencesManager(activity).getPlayZoneMediaManager()
+            PreferencesManager.getInstance().getPlayZoneMediaManager()
                     .saveTypeWrite(
                             thumbname,
                             currentTheme,
@@ -797,7 +797,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         OBLabel label = (OBLabel) key.objectDict.get("label");
         String attr = (String) targetButton.attributes().get("font_colour");
         if (label != null && attr != null) {
-            label.setColour(OBUtils.colorFromRGBString((String) targetButton.attributes().get("font_colour")));
+            label.setColour(OBUtils.getInstance().colorFromRGBString((String) targetButton.attributes().get("font_colour")));
         }
 
     }

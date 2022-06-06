@@ -6,11 +6,11 @@ import android.view.View;
 
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBEmitter;
-import org.onebillion.onecourse.widget.OBShaderControl;
-import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.opengl.PixelShaderProgram;
+import org.onebillion.opengl.OBRenderer;
+import org.onebillion.opengl.PixelShaderProgram;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBEmitter;
+import org.onebillion.widget.OBShaderControl;
 
 /**
  * Created by alan on 20/12/15.

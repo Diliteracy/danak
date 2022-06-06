@@ -5,12 +5,13 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.Arrays;
 import java.util.List;
@@ -67,7 +68,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }
@@ -132,7 +133,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                     waitForSecs(4f);
                 }
                 if (!statusChanged(time)) {
-                    playAudioQueued(OBUtils.insertAudioInterval(
+                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(
                             getAudioForScene("button",
                                     "REMIND"), 300), true);
                 }

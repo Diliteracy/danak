@@ -3,24 +3,23 @@ package org.onebillion.onecourse.unit.oc_numberlines;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.os.CountDownTimer;
-import android.os.Handler;
 import android.util.MutableBoolean;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.ScrollingHelper;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_count100.OC_CountingRobot;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.utils.ScrollingHelper;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -81,7 +80,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
         correctAnswersCountTimerMode = new OBLabel(
                 "33",
-                OBUtils.standardTypeFace(),
+                OBUtils.getInstance().standardTypeFace(),
                 applyGraphicScale(60));
         correctAnswersCountTimerMode.setPosition(objectDict.get("score_circle").position());
         correctAnswersCountTimerMode.setColour(Color.RED);
@@ -658,7 +657,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
             OBLabel label = new OBLabel(
                     String.valueOf(i),
-                    OBUtils.standardTypeFace(),
+                    OBUtils.getInstance().standardTypeFace(),
                     applyGraphicScale(60));
             label.setPosition(path.position());
             label.setTop(label.top() + path.height() + 2f);

@@ -3,14 +3,14 @@ package org.onebillion.onecourse.unit.oc_2dshapes;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -118,7 +118,7 @@ public class OC_2dShapes_S1 extends OC_SectionController
     {
         setStatus(STATUS_BUSY);
         int fill = cont.fillColor();
-        cont.setFillColor(OBUtils.highlightedColour(fill));
+        cont.setFillColor(OBUtils.getInstance().highlightedColour(fill));
         if (targets.contains(cont))
         {
             cont.setProperty("start_colour", fill);
@@ -127,7 +127,7 @@ public class OC_2dShapes_S1 extends OC_SectionController
             cont.disable();
             if (!objMode)
             {
-                int audio = OBUtils.getIntValue((String) cont.attributes().get("audio"));
+                int audio = OBUtils.getInstance().getIntValue((String) cont.attributes().get("audio"));
                 playAudioScene("FINAL", audio, true);
                 lockScreen();
                 cont.setFillColor(fill);

@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
@@ -9,22 +11,23 @@ import android.media.MediaMetadataRetriever;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
-import org.onebillion.onecourse.core.media.OBCameraManager;
-import org.onebillion.onecourse.core.media.OBVideoRecorder;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.keepchildreninschool.core.FileUtils;
+import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.media.OBCameraManager;
+import org.onebillion.media.OBVideoRecorder;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
+import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBVideoPlayer;
 
 import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
@@ -65,7 +68,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         videoOrientationFront = false;
         @SuppressLint("SimpleDateFormat") String fileName = new SimpleDateFormat("yyyy_MM_dd_HH_mm_ss").format(new Date());
         currentFileName = String.format("video_%s", fileName);
-        List<String> files = PlayZoneMediaUtils.mediasNamesForNewFile(PlayZoneMediaUtils.MEDIA_VIDEO);
+        List<String> files = PlayZoneMediaUtils.mediasNamesForNewFile(MEDIA_VIDEO);
         thumbnalFileName = files.get(0);
         videoFileName = files.get(1);
         thumbnailFilePath = PlayZoneMediaUtils.pathToMedia(thumbnalFileName);
@@ -99,7 +102,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
             cameraManager.onPause();
             videoRecorder.onPause();
             videoPlayer.cleanUp(MainActivity.mainActivity.renderer);
-            OBUtils.deleteEmptyFilesInFolder("pzvideo", this);
+            FileUtils.getInstance().deleteEmptyFilesInFolder("pzvideo");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -139,7 +142,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                     lockScreen();
                     button.hide();
                     objectDict.get("camera_icon").hide();
-                    MainViewController().topLeftButton.hide();
+                    OBMainViewController.getInstance().topLeftButton.hide();
                     progressBar.show();
                     screenOverlay.hide();
                     unlockScreen();
@@ -191,7 +194,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                 dst.compress(Bitmap.CompressFormat.JPEG, 90, out);
                 out.close();
 
-                new PreferencesManager(activity).getPlayZoneMediaManager()
+                PreferencesManager.getInstance().getPlayZoneMediaManager()
                         .saveVideo(
                                 thumbnalFileName,
                                 videoFileName,
@@ -230,7 +233,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
             screenOverlay.hide();
             objectDict.get("camera_icon").hide();
             recordingControl.show();
-            MainViewController().topLeftButton.hide();
+            OBMainViewController.getInstance().topLeftButton.hide();
 
             unlockScreen();
             OBControl pulse = recordingControl.objectDict.get("pulse");

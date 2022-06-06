@@ -4,15 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,7 +35,7 @@ public class OC_Numberlines_S1 extends OC_SectionController
         loadEvent("master");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.loadNumbersFrom(1,9, Color.BLACK, "rectnum", "num", this);
-        largeNumColour = OBUtils.colorFromRGBString(eventAttributes.get("largenumcolour"));
+        largeNumColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("largenumcolour"));
         largeNums = new ArrayList<>();
         setSceneXX(currentEvent());
         showControls("obj.*");
@@ -107,7 +107,7 @@ public class OC_Numberlines_S1 extends OC_SectionController
             float fontSize = ((OBLabel)objectDict.get("num1")).fontSize() * 1.7f;
             for(int i = 1; i <= 2; i++)
             {
-                OBLabel numLabel = new OBLabel(String.format("%s",arr.get(i-1)),OBUtils.standardTypeFace(),fontSize);
+                OBLabel numLabel = new OBLabel(String.format("%s",arr.get(i-1)),OBUtils.getInstance().standardTypeFace(),fontSize);
                 numLabel.setPosition(OB_Maths.locationForRect(rloc.x,rloc.y,objectDict.get(String.format("container%s",i)).getWorldFrame()));
                 numLabel.setColour(largeNumColour);
                 numLabel.setZPosition(3);

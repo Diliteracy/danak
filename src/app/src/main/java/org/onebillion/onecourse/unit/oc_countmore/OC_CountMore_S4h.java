@@ -4,16 +4,17 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -48,7 +49,7 @@ public class OC_CountMore_S4h extends OC_SectionController
             OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
             //OBControl img = control.renderedImageControl();
             //control.setPosition(OBMisc.copyPoint(control.position()));
-            OBLabel label = new OBLabel((String) control.attributes().get("num"), OBUtils.standardTypeFace(), 65.0f * control.height() / 131.0f);
+            OBLabel label = new OBLabel((String) control.attributes().get("num"), OBUtils.getInstance().standardTypeFace(), 65.0f * control.height() / 131.0f);
             label.setColour(Color.BLACK);
             control.setZPosition(1);
             label.setZPosition(2);

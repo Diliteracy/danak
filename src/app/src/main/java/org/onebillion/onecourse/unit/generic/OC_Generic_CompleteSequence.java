@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.unit.generic;
 
-import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.widget.OBControl;
 
 import java.util.List;
 

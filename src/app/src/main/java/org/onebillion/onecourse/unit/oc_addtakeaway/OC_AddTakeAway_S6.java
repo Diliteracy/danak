@@ -2,14 +2,14 @@ package org.onebillion.onecourse.unit.oc_addtakeaway;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Tracing;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -111,7 +111,7 @@ public class OC_AddTakeAway_S6 extends OC_Generic_Tracing
                 {
                     OBLabel label = action_createLabelForControl(control);
                     String colour = (String) control.attributes().get("colour");
-                    label.setColour(OBUtils.colorFromRGBString(colour));
+                    label.setColour(OBUtils.getInstance().colorFromRGBString(colour));
                     label.setProperty("colour", colour);
                     equation.add(label);
                     objectDict.put(String.format("%s_label", control.attributes().get("id")), label);
