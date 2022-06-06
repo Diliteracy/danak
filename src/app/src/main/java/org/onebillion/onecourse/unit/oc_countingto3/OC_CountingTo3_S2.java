@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_countingto3;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic_ColourObjects;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 /**
  * Created by pedroloureiro on 17/01/2017.

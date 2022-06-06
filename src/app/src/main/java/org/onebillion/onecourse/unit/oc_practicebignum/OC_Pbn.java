@@ -5,24 +5,22 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_countwhatyousee.OC_Cwys_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.*;
 
 /**
  * Created by michal on 06/06/2018.
@@ -44,8 +42,8 @@ public class OC_Pbn extends OC_SectionController
         loadEvent("master");
         eventData = new ArrayList<>();
         events = new ArrayList<>();
-        feedbackMode= OBUtils.getBooleanValue(parameters.get("feedback"));
-        highlightColour = colorFromRGBString(eventAttributes.get("highlight_colour"));
+        feedbackMode= OBUtils.getInstance().getBooleanValue(parameters.get("feedback"));
+        highlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("highlight_colour"));
         int index = 1;
         if(parameters.containsKey("phase1"))
         {
@@ -188,8 +186,8 @@ public class OC_Pbn extends OC_SectionController
         }
         else
         {
-            setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(), "PROMPT.REPEAT"), 300));
-            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.insertAudioInterval(getAudioForScene(currentEvent(), "REMIND"), 300),5);
+            setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(), "PROMPT.REPEAT"), 300));
+            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(), "REMIND"), 300),5);
         }
 
     }
@@ -224,7 +222,7 @@ public class OC_Pbn extends OC_SectionController
     public void loadNum(int num,String box,boolean feedback,boolean correct)
     {
         OBControl boxControl = objectDict.get(box);
-        OBLabel label = new OBLabel(String.format("%s",num),OBUtils.StandardReadingFontOfSize(150));
+        OBLabel label = new OBLabel(String.format("%s",num),OBUtils.getInstance().StandardReadingFontOfSize(150));
         label.setColour(Color.BLACK);
         label.setProperty("num_val",num);
         label.setProperty("correct",correct);
@@ -357,7 +355,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
 
     public void demo() throws Exception
     {
-        if(OBUtils.getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
         {
             OBGroup presenterGroup =(OBGroup ) objectDict.get("presenter");
             PointF startLoc = OBMisc.copyPoint(presenterGroup.position());

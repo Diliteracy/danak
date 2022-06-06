@@ -4,12 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -95,7 +98,7 @@ public class OC_PrepM1 extends OC_SectionController
     {
         wrongMode = "u";
         textSize = (Float.parseFloat(eventAttributes.get("textsize")));
-        String tm = OBUtils.coalesce(parameters.get("testmode") ,"units");
+        String tm = OBUtils.getInstance().coalesce(parameters.get("testmode") ,"units");
         if(tm.equals("tens"))
         {
             testMode = EST1_TENS;
@@ -115,7 +118,7 @@ public class OC_PrepM1 extends OC_SectionController
         textPosRight = textboxr.position();
         OBControl smallrect = objectDict.get("rectnuml_0");
         labScale = smallrect.height() / textboxl.height();
-        font = OBUtils.StandardReadingFontOfSize(textSize);
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         for(OBControl c : filterControls("count.*"))
             c.setProperty("origpos",new PointF(c.position().x,c.position().y));
         hideControls("(line|count|cont).*");
@@ -393,7 +396,7 @@ public class OC_PrepM1 extends OC_SectionController
         }
         if(combos.size() > 0)
         {
-            List<Integer> idxs = OBUtils.RandomObjectFromArray(combos);
+            List<Integer> idxs = OBUtils.getInstance().RandomObjectFromArray(combos);
             n1 = idxs.get(0);
             n2 = idxs.get(1);
         }
@@ -844,7 +847,7 @@ public class OC_PrepM1 extends OC_SectionController
         deleteControls("(rect|line|count|cont) .*");
         loadEvent("finale");
         float txsize = Float.parseFloat(eventAttributes.get("textsize"));
-        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
         OBGroup machine =(OBGroup) objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

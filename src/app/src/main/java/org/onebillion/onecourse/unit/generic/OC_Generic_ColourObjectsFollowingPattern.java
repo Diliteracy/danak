@@ -2,9 +2,9 @@ package org.onebillion.onecourse.unit.generic;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.HashMap;
 import java.util.Map;

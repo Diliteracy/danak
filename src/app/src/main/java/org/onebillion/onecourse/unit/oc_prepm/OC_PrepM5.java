@@ -4,13 +4,13 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,11 +60,11 @@ public class OC_PrepM5 extends OC_PrepMWithVideo
         additionMode = mode.equals("add");
         List<String> eq1Arr = Arrays.asList(eventAttributes.get("str").split(","));
         List<String> eq2Arr = Arrays.asList(eventAttributes.get(mode).split(","));
-        eq1Arr = OBUtils.randomlySortedArray(eq1Arr);
-        eq2Arr = OBUtils.randomlySortedArray(eq2Arr);
-        int num1 = OBUtils.getIntValue(eq1Arr.get(0)) , num2 = OBUtils.getIntValue(eq2Arr.get(1));
+        eq1Arr = OBUtils.getInstance().randomlySortedArray(eq1Arr);
+        eq2Arr = OBUtils.getInstance().randomlySortedArray(eq2Arr);
+        int num1 = OBUtils.getInstance().getIntValue(eq1Arr.get(0)) , num2 = OBUtils.getInstance().getIntValue(eq2Arr.get(1));
         currentEquationValues = Arrays.asList(num1,num2);
-        maxNum = OBUtils.getIntValue(eventAttributes.get("max"));
+        maxNum = OBUtils.getInstance().getIntValue(eventAttributes.get("max"));
         loadEquationAndNumbers(num1,num2,maxNum,additionMode);
         currentQuestionAudio= new ArrayList<>();
         currentQuestionAudio.add(audioForQuestion(String.format("%s_str_%s", currentEvent() , num1)));
@@ -108,7 +108,7 @@ public class OC_PrepM5 extends OC_PrepMWithVideo
                         if(objectDict.get("q_image").frame().contains(pt.x, pt.y))
                         {
                             playAudio(null);
-                            playAudioQueued(OBUtils.insertAudioInterval(currentQuestionAudio, 600));
+                            playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentQuestionAudio, 600));
                         }
                     }
                 } );
@@ -132,7 +132,7 @@ public class OC_PrepM5 extends OC_PrepMWithVideo
         objectDict.get("q_image").show();
         playSfxAudio("image",true);
         waitForSecs(0.3f);
-        List<Object> audio = OBUtils.insertAudioInterval(currentQuestionAudio,600);
+        List<Object> audio = OBUtils.getInstance().insertAudioInterval(currentQuestionAudio,600);
         setReplayAudio(audio);
         playAudioQueued(audio,true);
         waitForSecs(0.3f);

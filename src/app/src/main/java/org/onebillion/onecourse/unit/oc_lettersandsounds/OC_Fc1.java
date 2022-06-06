@@ -6,19 +6,19 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -46,9 +46,9 @@ public class OC_Fc1 extends OC_Wordcontroller
     public void miscSetUp()
     {
         zDist = applyGraphicScale(Z_DIST);
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         cardStuff();
     }
@@ -75,7 +75,7 @@ public class OC_Fc1 extends OC_Wordcontroller
 
     public void setUpCard(int wno)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         cardBack.setYRotation(0);
         cardFront.setYRotation(0);
         cardFront.setPosition(cardPos);

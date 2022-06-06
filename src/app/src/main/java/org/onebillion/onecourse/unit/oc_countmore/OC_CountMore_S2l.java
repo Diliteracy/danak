@@ -4,13 +4,13 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 import java.util.List;
@@ -57,7 +57,7 @@ public class OC_CountMore_S2l extends OC_SectionController
             {
                 if (key.startsWith("colour_"))
                 {
-                    int col = OBUtils.colorFromRGBString(eventAttributes.get(key));
+                    int col = OBUtils.getInstance().colorFromRGBString(eventAttributes.get(key));
                     String name = key.substring(7);
                     eventColour.put(name, col);
 

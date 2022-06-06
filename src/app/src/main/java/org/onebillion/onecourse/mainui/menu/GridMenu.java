@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import static org.onebillion.widget.OBControl.LCC_DISABLED;
+
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -8,22 +10,23 @@ import android.util.ArrayMap;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.model.OB_MutFloat;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,8 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.locks.ReentrantLock;
-
-import static org.onebillion.onecourse.widget.OBControl.LCC_DISABLED;
 
 public class GridMenu extends OC_Menu implements IGridMenu {
     public static String ClassName = "GridMenu";
@@ -70,7 +71,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         loadFingers();
 
         // bottom right label
-        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.standardTypeFace(),
+        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.getInstance().standardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
         bottomRightLabel.setString("");
@@ -96,15 +97,15 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         stopBoxGlowAnimate();
 
         // grid buttons
-        nextGridButton = OBUtils.buttonFromSVGName("next");
+        nextGridButton = OBUtils.getInstance().buttonFromSVGName("next");
         nextGridButton.setBottom(bounds().bottom);
         nextGridButton.setLeft(
-                MainViewController().bounds().width() / 2.0f + box.width() / 2);
+                OBMainViewController.getInstance().bounds().width() / 2.0f + box.width() / 2);
         hideNextGridButton();
-        previousGridButton = OBUtils.buttonFromSVGName("prev");
+        previousGridButton = OBUtils.getInstance().buttonFromSVGName("prev");
         previousGridButton.setBottom(bounds().bottom);
         previousGridButton.setRight(
-                MainViewController().bounds().width() / 2.0f - box.width() / 2);
+                OBMainViewController.getInstance().bounds().width() / 2.0f - box.width() / 2);
         hidePreviousGridButton();
 
         // create a PasswordVerifier
@@ -126,7 +127,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }
@@ -426,7 +427,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             path.setStrokeColor(Color.TRANSPARENT);
         } else {
             path.setFillColor(Color.WHITE);
-            path.setStrokeColor(OBUtils.colorFromRGBString(
+            path.setStrokeColor(OBUtils.getInstance().colorFromRGBString(
                     ConfigManager.getInstance().getStarBorderColor()
             ));
         }

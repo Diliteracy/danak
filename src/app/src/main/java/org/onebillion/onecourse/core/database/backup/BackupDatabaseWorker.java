@@ -9,7 +9,6 @@ import androidx.work.WorkerParameters;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
-import org.apache.commons.lang3.ArrayUtils;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 

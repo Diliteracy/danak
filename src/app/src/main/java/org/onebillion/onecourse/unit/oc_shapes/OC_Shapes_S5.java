@@ -3,16 +3,14 @@ package org.onebillion.onecourse.unit.oc_shapes;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.EnumSet;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.RectOverlapRatio;
 
 /**
  * Created by pedroloureiro on 03/05/2017.
@@ -91,7 +89,7 @@ public class OC_Shapes_S5 extends OC_Generic_Event
             List<OBControl> placements = filterControls("place.*");
             for (OBControl place : placements)
             {
-                if (RectOverlapRatio(place.frame, targetControl.frame) > 0.3)
+                if (OBUtils.getInstance().RectOverlapRatio(place.frame, targetControl.frame) > 0.3)
                 {
                     if (place.attributes().get("type").equals(targetControl.attributes().get("type")))
                     {

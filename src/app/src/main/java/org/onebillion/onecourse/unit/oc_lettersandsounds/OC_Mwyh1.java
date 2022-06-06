@@ -5,25 +5,25 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBTextLayer;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_WordsEvent;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -143,7 +143,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
     @Override
     public void doReminder() throws Exception
     {
-        //MainActivity.log("overridden doReminder was called");
+        //OBLogger.log("overridden doReminder was called");
         // do nothing
     }
 
@@ -163,13 +163,13 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
         //
         if (!reminderActive)
         {
-            //MainActivity.log("Reminder killed");
+            //OBLogger.log("Reminder killed");
             return;
         }
         //
         if (!eventName.equalsIgnoreCase(currentEvent()))
         {
-            //MainActivity.log("Reminder killed, wrong event: " + eventName + " " + currentEvent());
+            //OBLogger.log("Reminder killed, wrong event: " + eventName + " " + currentEvent());
             return;
         }
         //
@@ -181,7 +181,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
         {
             if (playAudio)
             {
-                //MainActivity.log("Reminder audio playing " + eventName + " " + currentEvent());
+                //OBLogger.log("Reminder audio playing " + eventName + " " + currentEvent());
                 action_playFinalWord();
             }
             action_flashLine(lastUserInteractionTimeStamp);
@@ -609,7 +609,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
         //
         int i = 0;
         List sortedTouchables = new ArrayList();
-        for (OBLabel label : (List<OBLabel>) OBUtils.randomlySortedArray(labels))
+        for (OBLabel label : (List<OBLabel>) OBUtils.getInstance().randomlySortedArray(labels))
         {
             label.setPosition(positions.get(i));
             label.setProperty("originalPosition", OC_Generic.copyPoint(label.position()));
@@ -783,7 +783,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
         //
         doIntro(true);
         //
-        OBControl trb = MainActivity.mainViewController.topRightButton;
+        OBControl trb = OBMainViewController.getInstance().topRightButton;
         final PointF butPt = OB_Maths.locationForRect(0.5f, 1.1f, trb.frame());
         final PointF offpt = new PointF(butPt.x, butPt.y);
         offpt.y = glView().getHeight();
@@ -827,7 +827,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
 
             int index = text.indexOf(currentChars, startingIndex);
             int length = currentChars.length();
-            RectF bb = OBUtils.getBoundsForSelectionInLabel(index, index + length, mainLabel);
+            RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index, index + length, mainLabel);
             float left = bb.left;
             //
             OBLabel l = action_setupLabel(currentChars);
@@ -859,7 +859,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
 /*
                 int index = fullWord.text.indexOf(partWordPhoneme.text);
                 int len = partWordPhoneme.text.length();
-                RectF bb = OBUtils.getBoundsForSelectionInLabel(index,index+len,fullWordLabel);
+                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index,index+len,fullWordLabel);
                 float left = bb.left;
 
 
@@ -1116,7 +1116,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
             //
             if (correctLabel.text().compareTo(label.text()) == 0)
             {
-                if (OBUtils.RectOverlapRatio(correctLabel.frame, label.frame) > 0.2)
+                if (OBUtils.getInstance().RectOverlapRatio(correctLabel.frame, label.frame) > 0.2)
                 {
                     setStatus(STATUS_CHECKING);
                     //

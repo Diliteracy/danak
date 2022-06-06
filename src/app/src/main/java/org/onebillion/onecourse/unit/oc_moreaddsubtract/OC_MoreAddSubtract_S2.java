@@ -4,15 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,15 +39,15 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
         String startEvent = parameters.get("start");
         loadEvent(String.format("master%s",startEvent));
         buttonPressed = false;
-        subtractMode = OBUtils.getBooleanValue(eventAttributes.get("subtractmode"));
+        subtractMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("subtractmode"));
         targetNums = new ArrayList<>();
         leftTargets = new ArrayList<>();
         rightTargets = new ArrayList<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.checkAndUpdateFinale(this);
-        equationColour = OBUtils.colorFromRGBString(eventAttributes.get("equationcolour"));
+        equationColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("equationcolour"));
         if (eventAttributes.get("overlaycolour") != null)
-            overlayColour = OBUtils.colorFromRGBString(eventAttributes.get("overlaycolour"));
+            overlayColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("overlaycolour"));
         OBPath box = (OBPath)objectDict.get("box");
         box.sizeToBoundingBoxIncludingStroke();
         setSceneXX(currentEvent());
@@ -76,9 +76,9 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
             int colourleft = 0;
             int colourright = 0;
             if(eventAttributes.get("colourleft") != null)
-                colourleft = OBUtils.colorFromRGBString(eventAttributes.get("colourleft"));
+                colourleft = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colourleft"));
             if(eventAttributes.get("colourright") != null)
-                colourright = OBUtils.colorFromRGBString(eventAttributes.get("colourright"));
+                colourright = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colourright"));
 
             if(objectDict.get("obj").getClass() == OBGroup.class)
             {
@@ -136,7 +136,7 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
             freeMode = true;
         }
         eqParts[2] = "88";
-        String equationString = OBUtils.stringJoin(eqParts, " ");
+        String equationString = OBUtils.getInstance().stringJoin(eqParts, " ");
         detachControl(objectDict.get("equation"));
         OC_Numberlines_Additions.loadEquation(equationString, "equation",
                 objectDict.get("eqbox"),equationColour, false, 0, 1, this);
@@ -267,7 +267,7 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
                     }
                     if(currentNum == correctNum && getAudioForScene(currentEvent(),"REMIND2") != null)
                     {
-                        reprompt(time,OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"),300), 4);
+                        reprompt(time,OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"),300), 4);
                     }
                 }
             }
@@ -414,7 +414,7 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
         showNumbers();
         waitForSecs(0.3f);
         currentPhase = 1;
-        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"PROMPT2.REPEAT"), 300));
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"PROMPT2.REPEAT"), 300));
         playAudioQueuedScene(currentEvent(), "PROMPT2", 0.3f, false);
         setStatus(STATUS_AWAITING_CLICK);
     }
@@ -465,7 +465,7 @@ public class OC_MoreAddSubtract_S2 extends OC_SectionController
         int index =0;
         for(String numString : array)
         {
-            OBLabel label = new OBLabel(numString,OBUtils.standardTypeFace(),70.0f*numbox.height()/100.0f); label.setColour(Color.BLACK);
+            OBLabel label = new OBLabel(numString,OBUtils.getInstance().standardTypeFace(),70.0f*numbox.height()/100.0f); label.setColour(Color.BLACK);
             label.setPosition ( OB_Maths.locationForRect(index*1.0f/(array.length-1),0.5f,numbox.frame()));
             attachControl(label);
             targetNums.add(label);

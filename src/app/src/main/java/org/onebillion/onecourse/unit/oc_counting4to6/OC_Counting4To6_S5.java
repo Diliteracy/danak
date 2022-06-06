@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_counting4to6;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 /**
  * Created by pedroloureiro on 21/06/16.

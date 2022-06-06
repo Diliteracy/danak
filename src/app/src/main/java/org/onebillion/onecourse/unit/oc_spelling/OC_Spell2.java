@@ -4,9 +4,9 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;

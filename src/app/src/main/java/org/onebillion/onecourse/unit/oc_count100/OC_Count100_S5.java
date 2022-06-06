@@ -5,13 +5,13 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,10 +42,10 @@ public class OC_Count100_S5 extends OC_SectionController
         String[] eva = ((String)eventAttributes.get("scenes")).split(",");
         events = Arrays.asList(eva);
 
-        numcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
 
-        OC_Count100_Additions.drawGrid(10,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
+        OC_Count100_Additions.drawGrid(10,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
         hideControls("num_.*");
         hideControls("box_.*");
 
@@ -92,7 +92,7 @@ public class OC_Count100_S5 extends OC_SectionController
         waitForSecs(0.4f);
 
         playSfxAudio("numbers",false);
-        for(OBControl num : OBUtils.randomlySortedArray(filterControls("num_.*")))
+        for(OBControl num : OBUtils.getInstance().randomlySortedArray(filterControls("num_.*")))
         {
             lockScreen();
             num.show();
@@ -169,7 +169,7 @@ public class OC_Count100_S5 extends OC_SectionController
         }
 
         movePointerToPoint(OB_Maths.locationForRect(0.5f,0.5f,corMask.frame()) ,0.6f,true);
-        corMask.setBackgroundColor(OBUtils.highlightedColour(corMask.backgroundColor()));
+        corMask.setBackgroundColor(OBUtils.getInstance().highlightedColour(corMask.backgroundColor()));
 
         peelMask(corMask,0.2f);
         movePointerToPoint(OB_Maths.worldLocationForControl(0.5f,1f,objectDict.get("box_25")) ,0.2f,true);
@@ -287,7 +287,7 @@ public class OC_Count100_S5 extends OC_SectionController
             targetMasks.clear();
 
             String[] maskNums = eventAttributes.get("mask").split(",");
-            int col = OBUtils.colorFromRGBString(eventAttributes.get("maskcol"));
+            int col = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maskcol"));
 
             if (eventAttributes.get("single") == null)
             {
@@ -377,11 +377,11 @@ public class OC_Count100_S5 extends OC_SectionController
     public void startScene() throws Exception
     {
 
-        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REPEAT"),300));
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REPEAT"),300));
         final long time = setStatus(maskMode ? STATUS_AWAITING_CLICK : STATUS_WAITING_FOR_DRAG);
         playAudioQueuedScene("PROMPT",true);
 
-        reprompt(time, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"PROMPT2"),300),4);
+        reprompt(time, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"PROMPT2"),300),4);
     }
 
 
@@ -396,8 +396,8 @@ public class OC_Count100_S5 extends OC_SectionController
     public void setSecondAudio(long startStatusTime)
     {
         Map<String,Object> audio = (Map<String,Object>)getAudioScene(currentEvent());
-        setReplayAudio(OBUtils.insertAudioInterval(audio.get("REPEAT2"),300));
-        reprompt(startStatusTime, OBUtils.insertAudioInterval(audio.get("PROMPT2"),300),4);
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(audio.get("REPEAT2"),300));
+        reprompt(startStatusTime, OBUtils.getInstance().insertAudioInterval(audio.get("PROMPT2"),300),4);
     }
 
     public void animateGridReset() throws Exception
@@ -436,9 +436,9 @@ public class OC_Count100_S5 extends OC_SectionController
         if(aud == null)
              waitForSecs(0.3f);
         else
-            playAudioQueued(OBUtils.insertAudioInterval(aud,300));
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(aud,300));
 
-        int col = OBUtils.colorFromRGBString(eventAttributes.get("numcol"));
+        int col = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcol"));
         List<OBAnim> anims = new ArrayList<>();
         int index =  1;
         for(OBControl num : targetNums)
@@ -464,7 +464,7 @@ public class OC_Count100_S5 extends OC_SectionController
         rowBorder.hide();
         rowBorder.setOpacity(1);
 
-        if(OBUtils.getBooleanValue(eventAttributes.get("reset")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
         {
             waitForSecs(1f);
             animateGridReset();
@@ -477,7 +477,7 @@ public class OC_Count100_S5 extends OC_SectionController
     {
         waitForSecs(0.4f);
         OBAnimationGroup.runAnims(Collections.singletonList(OBAnim.colourAnim("colour",
-                OBUtils.colorFromRGBString(eventAttributes.get("numcol")),
+                OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcol")),
                 objectDict.get(String.format("num_%s", correctNum)))),
                 0.25f,true,OBAnim.ANIM_LINEAR,this);
     }
@@ -553,7 +553,7 @@ public class OC_Count100_S5 extends OC_SectionController
                     public void run() throws Exception
                     {
                         int normalColour = obj.backgroundColor();
-                        obj.setBackgroundColor(OBUtils.highlightedColour(normalColour));
+                        obj.setBackgroundColor(OBUtils.getInstance().highlightedColour(normalColour));
 
 
                         if(obj.propertyValue("correct") != null &&

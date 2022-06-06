@@ -4,15 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -62,14 +62,14 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
     {
         super.setSceneXX(scene);
         eventTargets.clear();
-        List<Integer> indexes = OBUtils.RandomIndexesTo(3);
+        List<Integer> indexes = OBUtils.getInstance().RandomIndexesTo(3);
         int index = 0;
         for(OBControl control : filterControls("obj_.*"))
         {
-            int standardColour = OBUtils.colorFromRGBString((String)control.attributes().get("colour_background"));
+            int standardColour = OBUtils.getInstance().colorFromRGBString((String)control.attributes().get("colour_background"));
             control.setProperty("startcol",standardColour);
             colourObj((OBGroup)control, false);
-            OC_MoreNumbers_Additions.insertIntoGroup((OBGroup)control,OBUtils.getIntValue((String)control.attributes().get("num")),
+            OC_MoreNumbers_Additions.insertIntoGroup((OBGroup)control,OBUtils.getInstance().getIntValue((String)control.attributes().get("num")),
                     120*control.height()/300.0f, Color.BLACK, OB_Maths.locationForRect(0.5f,0.3f,control.frame()), this);
             control.setZPosition ( 2);
             PointF loc = OBMisc.copyPoint(control.position());
@@ -137,7 +137,7 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
     }
     public void colourObj(OBGroup obj, boolean hilighed)
     {
-        int colour = hilighed ? OBUtils.highlightedColour((int)obj.propertyValue("startcol")) : (int)obj.propertyValue("startcol");
+        int colour = hilighed ? OBUtils.getInstance().highlightedColour((int)obj.propertyValue("startcol")) : (int)obj.propertyValue("startcol");
         lockScreen();
         obj.substituteFillForAllMembers("colour_.*",colour);
         unlockScreen();
@@ -147,7 +147,7 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
     {
         List<OBAnim> anims1 = new ArrayList<>();
         List<OBAnim> anims2 = new ArrayList<>();
-        List<Integer> indexes = OBUtils.RandomIndexesTo(3);
+        List<Integer> indexes = OBUtils.getInstance().RandomIndexesTo(3);
         int index = 0;
         for(OBControl cont : objsOut)
         {
@@ -214,7 +214,7 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
         final List<OBControl> currentClouds = new ArrayList<>();
         if(backgroundObjs.size() > 0)
         {
-            List<Integer> indexes =  OBUtils.RandomIndexesTo(4);
+            List<Integer> indexes =  OBUtils.getInstance().RandomIndexesTo(4);
             int index = 0;
             for(OBControl cloud : backgroundObjs)
             {
@@ -225,12 +225,12 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
         }
         if(!finish)
         {
-            List<Integer> indexes = OBUtils.RandomIndexesTo(4);
-            List<Integer> indexArr = new ArrayList<>(OBUtils.RandomIndexesTo(3));
+            List<Integer> indexes = OBUtils.getInstance().RandomIndexesTo(4);
+            List<Integer> indexArr = new ArrayList<>(OBUtils.getInstance().RandomIndexesTo(3));
             indexArr.add(OB_Maths.randomInt(0, 2));
-            List<Integer> cloudIndexes = OBUtils.randomlySortedArray(indexArr);
-            List<Float> xLocs = OBUtils.randomlySortedArray(Arrays.asList(0.15f, 0.35f, 0.55f, 0.85f));
-            List<Float> yLocs = OBUtils.randomlySortedArray(Arrays.asList(0.2f, 0.4f, 0.6f, 0.8f));
+            List<Integer> cloudIndexes = OBUtils.getInstance().randomlySortedArray(indexArr);
+            List<Float> xLocs = OBUtils.getInstance().randomlySortedArray(Arrays.asList(0.15f, 0.35f, 0.55f, 0.85f));
+            List<Float> yLocs = OBUtils.getInstance().randomlySortedArray(Arrays.asList(0.2f, 0.4f, 0.6f, 0.8f));
             for(int i=0; i<4; i++)
             {
                 OBControl cloud = clouds.get(cloudIndexes.get(i)).copy();

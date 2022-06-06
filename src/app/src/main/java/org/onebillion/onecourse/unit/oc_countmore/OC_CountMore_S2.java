@@ -4,13 +4,13 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 
@@ -30,7 +30,7 @@ public class OC_CountMore_S2 extends OC_SectionController
         {
             OBGroup control = (OBGroup) con;
             OBPath path = (OBPath) control.objectDict.get("background");
-            path.setFillColor(OBUtils.colorFromRGBString((String) control.attributes().get("colour")));
+            path.setFillColor(OBUtils.getInstance().colorFromRGBString((String) control.attributes().get("colour")));
             OBMisc.insertLabelIntoGroup(control, Integer.valueOf((String) control.attributes().get("num")), 42.0f * control.height() / 105.0f,
                     Color.BLACK, control.objectDict.get("door").getWorldPosition(), this);
             control.objectDict.get("number").hide();

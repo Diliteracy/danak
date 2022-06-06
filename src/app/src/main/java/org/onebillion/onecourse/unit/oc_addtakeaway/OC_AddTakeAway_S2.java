@@ -1,9 +1,9 @@
 package org.onebillion.onecourse.unit.oc_addtakeaway;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_AddRemoveObjects_SelectCorrectNumber;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.EnumSet;
 

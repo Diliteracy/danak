@@ -5,18 +5,18 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -400,7 +400,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
             target = null;
             if (placement != null)
             {
-                MainActivity.log("OC_Patterns_S5.found placement. checking if correct");
+                OBLogger.log("OC_Patterns_S5.found placement. checking if correct");
                 if (placement.attributes().get("type").equals(control.attributes().get("type")))
                 {
                     // remove placement from the available list
@@ -448,7 +448,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
                     }
                     else
                     {
-                        MainActivity.log("OC_Patterns_S5.More placements to be done. Continue as usual");
+                        OBLogger.log("OC_Patterns_S5.More placements to be done. Continue as usual");
                         //
                         revertStatusAndReplayAudio();
                         setStatus(STATUS_AWAITING_CLICK);
@@ -456,7 +456,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
                 }
                 else
                 {
-                    MainActivity.log("OC_Patterns_S5.Wrong placement. Continue as usual");
+                    OBLogger.log("OC_Patterns_S5.Wrong placement. Continue as usual");
                     //
                     gotItWrongWithSfx();
                     PointF value = (PointF) control.propertyValue("originalPosition");
@@ -468,7 +468,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
             }
             else
             {
-                MainActivity.log("OC_Patterns_S5.No placement. Continue as usual");
+                OBLogger.log("OC_Patterns_S5.No placement. Continue as usual");
                 //
                 PointF value = (PointF) control.propertyValue("originalPosition");
                 control.moveToPoint(value, 0.1f, true);
@@ -479,7 +479,7 @@ public class OC_Patterns_S5 extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Patterns_S5:checkDragAtPoint:exception caught. Attempting to recover");
+            OBLogger.log("OC_Patterns_S5:checkDragAtPoint:exception caught. Attempting to recover");
             e.printStackTrace();
             //
             revertStatusAndReplayAudio();

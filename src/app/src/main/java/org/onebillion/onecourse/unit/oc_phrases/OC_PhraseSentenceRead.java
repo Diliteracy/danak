@@ -1,20 +1,22 @@
 package org.onebillion.onecourse.unit.oc_phrases;
 
+import static org.onebillion.word.OBReadingWord.WORD_SPEAKABLE;
+
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.*;
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.word.OBReadingWord.WORD_SPEAKABLE;
 
 /**
  * Created by alan on 13/12/17.

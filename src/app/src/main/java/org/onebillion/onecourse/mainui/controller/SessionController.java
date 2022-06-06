@@ -1,12 +1,24 @@
 package org.onebillion.onecourse.mainui.controller;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
+import static org.onebillion.thread.RxThreadUtils.doOnIoThread;
+
 import android.database.Cursor;
 import android.os.Handler;
 import android.widget.Toast;
 
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.Operation;
+import androidx.work.WorkManager;
+import androidx.work.WorkRequest;
+
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.apache.commons.lang3.StringUtils;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
+import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.core.database.ApplicationDatabase;
 import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
 import org.onebillion.onecourse.core.database.backup.DatabaseRestore;
@@ -20,9 +32,6 @@ import org.onebillion.onecourse.core.database.old.DBSQL;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.manager.user.UserManager;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.menu.AboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
@@ -45,8 +54,11 @@ import org.onebillion.onecourse.mainui.menu.PlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.StudyMenu;
 import org.onebillion.onecourse.mainui.menu.UserMenu;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
 
 import java.io.File;
 import java.io.PrintWriter;
@@ -54,7 +66,6 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,15 +80,6 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
-
-import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
-import static org.onebillion.onecourse.core.thread.RxThreadUtils.doOnIoThread;
-import static org.onebillion.onecourse.mainui.controller.OBViewController.MainViewController;
-
-import androidx.work.OneTimeWorkRequest;
-import androidx.work.Operation;
-import androidx.work.WorkManager;
-import androidx.work.WorkRequest;
 
 public class SessionController {
 
@@ -119,14 +121,11 @@ public class SessionController {
     private IAboutUsMenu aboutUsMenu;
     private OBSectionController currentSection;
 
-    private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
-            | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
-
     private SessionController() {
         initialized = new AtomicBoolean(false);
         unitManager = new UnitManager(
                 ApplicationDatabase.getInstance(MainActivity.mainActivity), null);
-        preferencesManager = new PreferencesManager(MainActivity.mainActivity);
+        preferencesManager = PreferencesManager.getInstance();
         this.database = ApplicationDatabase.getInstance(MainActivity.mainActivity);
         this.userManager = new UserManager(preferencesManager, database);
     }
@@ -151,7 +150,7 @@ public class SessionController {
     private void setupSession() {
         // convert rect colors
         for (String s : ConfigManager.getInstance().getRectColors()) {
-            rectColors.add(OBUtils.colorFromRGBString(s));
+            rectColors.add(OBUtils.getInstance().colorFromRGBString(s));
         }
 
         // setup disallow hour menu
@@ -193,7 +192,7 @@ public class SessionController {
             userEntity.setLastName("پیش‌فرض");
             doOnIoThread(() -> database.userDAO().updateUser(userEntity));
         }
-        MainViewController().setBottomLeftLabel(userEntity.toString());
+        OBMainViewController.getInstance().setBottomLeftLabel(userEntity.toString());
 
         // choose list
         long listId = preferencesManager.getUnitExtraDataManager().getActiveStudyList(currentUserId);
@@ -218,6 +217,12 @@ public class SessionController {
      */
     public void onSectionStarted(OBSectionController section) {
         currentSection = section;
+
+        OBMainViewController.getInstance()
+                .setBottomLeftLabelVisibility(section instanceof ISplashScreenMenu
+                        || section instanceof IStudyMenu
+                        || section instanceof IGridMenu
+                        || section instanceof IListMenu);
 
         if (section instanceof IStudyMenu) {
             studyMenu = (IStudyMenu) section;
@@ -376,6 +381,14 @@ public class SessionController {
             new DisallowHourMenu().open(0,
                     "presenterName=" + getPresenterNameOfActiveList());
         }
+    }
+
+    public void onSectionPopped(OBSectionController section) {
+        OBMainViewController.getInstance()
+                .setBottomLeftLabelVisibility(section instanceof ISplashScreenMenu
+                        || section instanceof IStudyMenu
+                        || section instanceof IGridMenu
+                        || section instanceof IListMenu);
     }
 
     ////////////////////// SPLASH SCREEN MENU //////////////////////
@@ -739,10 +752,10 @@ public class SessionController {
         HashMap<String, String> media = playZoneMedias.get(index);
         preferencesManager.getPlayZoneMediaManager().deletePlayZoneMedia(media);
         int mediaType = Integer.parseInt(media.get("type"));
-        if (mediaType == PlayZoneMediaUtils.MEDIA_VIDEO) {
+        if (mediaType == MEDIA_VIDEO) {
             PlayZoneMediaUtils.deleteMediaFile(mediaType,
                     media.get("doodle"), media.get("thumbnail"));
-        } else if (mediaType == PlayZoneMediaUtils.MEDIA_DOODLE) {
+        } else if (mediaType == MEDIA_DOODLE) {
             PlayZoneMediaUtils.deleteMediaFile(mediaType,
                     media.get("video"), media.get("thumbnail"));
         } else {
@@ -925,7 +938,7 @@ public class SessionController {
         preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
         userMenu.setUsers(userManager.getUsersWithActivness());
         UserEntity userEntity = doOnIoThread(() -> database.userDAO().getUser(userId));
-        MainViewController().setBottomLeftLabel(userEntity.toString());
+        OBMainViewController.getInstance().setBottomLeftLabel(userEntity.toString());
     }
 
     private void userMenuOnSaveButtonClicked(long userId, String firstName, String
@@ -952,7 +965,7 @@ public class SessionController {
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
                     "کاربر افزوده شد.", Toast.LENGTH_LONG).show();
-            MainViewController().setBottomLeftLabel(userEntity.toString());
+            OBMainViewController.getInstance().setBottomLeftLabel(userEntity.toString());
         } else {
             UserEntity userEntity = new UserEntity(userId, firstName, lastName);
             doOnIoThread(() -> database.userDAO()
@@ -960,7 +973,7 @@ public class SessionController {
             userMenu.setUsers(userManager.getUsersWithActivness());
             Toast.makeText(MainActivity.mainActivity,
                     "کاربر ویرایش شد.", Toast.LENGTH_LONG).show();
-            MainViewController().setBottomLeftLabel(userEntity.toString());
+            OBMainViewController.getInstance().setBottomLeftLabel(userEntity.toString());
         }
     }
 
@@ -1153,14 +1166,14 @@ public class SessionController {
     //////////////////// UNIT /////////////////////////////////
 
     public void unitCompleted(OBSectionController sectionController) {
-        buttonFlags = sectionController.buttonFlags();
+        OBMainViewController.getInstance().setButtonFlags(sectionController.buttonFlags());
 
         // choose star color
         int starColor;
         if (currentUnits.contains(currentUnit)) {
             starColor = starColors.get(currentUnits.indexOf(currentUnit));
         } else {
-            starColor = OBUtils.colorFromRGBString(
+            starColor = OBUtils.getInstance().colorFromRGBString(
                     ConfigManager.getInstance().getDefaultStarColor());
         }
 
@@ -1239,9 +1252,10 @@ public class SessionController {
                     ConfigManager.getInstance().updateConfigPaths(
                             unit.getConfig(), false, "fa");
                     if (hideBackButton) {
-                        buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+                        OBMainViewController.getInstance()
+                                .setButtonFlags(OBMainViewController.SHOW_TOP_RIGHT_BUTTON);
                     }
-                    if (MainViewController().pushViewControllerWithNameConfig(
+                    if (OBMainViewController.getInstance().pushViewControllerWithNameConfig(
                             unit.getTarget(), unit.getConfig(),
                             true, true, unit.getParams())) {
                         OBSystemsManager.sharedManager.setCurrentUnit(unit.getId());
@@ -1475,7 +1489,7 @@ public class SessionController {
         Collections.shuffle(ConfigManager.getInstance().getStarColors());
         for (String s : ConfigManager.getInstance().getStarColors()
                 .subList(0, sessionUnitCount)) {
-            starColors.add(OBUtils.colorFromRGBString(s));
+            starColors.add(OBUtils.getInstance().colorFromRGBString(s));
         }
     }
 
@@ -1522,12 +1536,8 @@ public class SessionController {
 
     //////////////////// SECTIONS /////////////////////////////////
 
-    public int getButtonFlags() {
-        return buttonFlags;
-    }
-
     private void cleanUpAllSections() {
-        MainViewController().cleanUpAll();
+        OBMainViewController.getInstance().cleanUpAll();
         if (userMenu != null)
             userMenu.close(this::onUserMenuClosed);
     }

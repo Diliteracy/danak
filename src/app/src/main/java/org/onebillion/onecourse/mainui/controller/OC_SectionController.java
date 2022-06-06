@@ -8,23 +8,23 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBEmitter;
-import org.onebillion.onecourse.widget.OBEmitterCell;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.graphic.UPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBEmitter;
+import org.onebillion.widget.OBEmitterCell;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,12 +42,11 @@ public class OC_SectionController extends OBSectionController {
 
     public List<OBControl> targets, fingers;
     public Map<String, OBAnimationGroup> animations = new HashMap<>();
-    public PointF dragOffset;
     long animToken;
     boolean needsRounding;
 
     public OC_SectionController() {
-        super(MainActivity.mainActivity);
+        super(true);
 
     }
 
@@ -61,66 +60,9 @@ public class OC_SectionController extends OBSectionController {
         loadEvent(scene);
     }
 
-    public OBConditionLock playAudioQueuedScene(String scene, String event, boolean wait) throws Exception {
-        if (audioScenes == null)
-            return new OBConditionLock(PROCESS_DONE);
-        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
-        if (sc != null) {
-            List<Object> arr = (List<Object>) (Object) sc.get(event); //yuk!
-            if (arr != null)
-                return playAudioQueued(arr, wait);
-        }
-        return new OBConditionLock(PROCESS_DONE);
-    }
-
     public void waitAudioQueue(OBConditionLock lock) {
         lock.lockWhenCondition(PROCESS_DONE);
         lock.unlock();
-    }
-
-    public OBConditionLock playAudioQueuedScene(String scene, String event, float intervalSecs, boolean wait) throws Exception {
-        if (audioScenes == null)
-            return new OBConditionLock(PROCESS_DONE);
-        //
-        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
-        if (sc != null) {
-            List<Object> arr = OBUtils.insertAudioInterval((List<Object>) (Object) sc.get(event), Math.round(intervalSecs * 1000)); //yuk!
-            if (arr != null)
-                return playAudioQueued(arr, wait);
-        }
-        return new OBConditionLock(PROCESS_DONE);
-    }
-
-    public OBConditionLock playAudioQueuedScene(String audioCategory, float intervalSecs, boolean wait) throws Exception {
-        return playAudioQueuedScene(currentEvent(), audioCategory, intervalSecs, wait);
-    }
-
-    public OBConditionLock playAudioQueuedScene(String audioCategory, boolean wait) throws Exception {
-        return playAudioQueuedScene(currentEvent(), audioCategory, wait);
-    }
-
-    public void playAudioScene(String scene, String event, int idx) throws Exception {
-        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
-        if (sc != null) {
-            List<String> arr = sc.get(event); //yuk!
-            if (arr != null && arr.size() > idx)
-                playAudio(arr.get(idx));
-        }
-    }
-
-    public void playAudioScene(String audioCategory, int idx, boolean wait) throws Exception {
-        playAudioScene(currentEvent(), audioCategory, idx);
-        if (wait)
-            waitAudio();
-    }
-
-    public void playAudioQueuedSceneIndex(String scene, String event, int idx, boolean wait) throws Exception {
-        Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
-        if (sc != null) {
-            List<String> arr = sc.get(event); //yuk!
-            if (arr != null)
-                playAudioQueued(Arrays.asList((Object) arr.get(idx)), wait);
-        }
     }
 
     public OBPath StarWithScale(float scale, boolean shadow) {
@@ -385,7 +327,7 @@ public class OC_SectionController extends OBSectionController {
 
 
     public void demoButtons() throws Exception {
-        OBControl trb = MainActivity.mainViewController.topRightButton;
+        OBControl trb = OBMainViewController.getInstance().topRightButton;
         final PointF butPt = OB_Maths.locationForRect(0.5f, 1.1f, trb.frame());
         final PointF offpt = new PointF(butPt.x, butPt.y);
         offpt.y = glView().getHeight();
@@ -466,13 +408,13 @@ public class OC_SectionController extends OBSectionController {
         Map<String, Object> target = objectsdict.get(objectName);
         Map<String, Object> attrs = (Map<String, Object>) target.get("attrs");
         String parentName = (String) attrs.get("parent");
-        PointF relpt = OBUtils.pointFromString((String) attrs.get("pos"));
+        PointF relpt = OBUtils.getInstance().pointFromString((String) attrs.get("pos"));
         RectF r = new RectF(bounds());
         if (parentName != null)
             r = objectDict.get(parentName).frame();
         PointF pt = OB_Maths.locationForRect(relpt, r);
         if (attrs.get("anchor") != null) {
-            PointF anc = OBUtils.pointFromString((String) attrs.get("anchor"));
+            PointF anc = OBUtils.getInstance().pointFromString((String) attrs.get("anchor"));
             OBControl im = objectDict.get(objectName);
             RectF f = OB_Maths.frameForPosition(im.frame(), pt);
             PointF destPoint = OB_Maths.locationForRect(anc, f);
@@ -481,24 +423,6 @@ public class OC_SectionController extends OBSectionController {
             pt = newPoint;
         }
         return pt;
-    }
-
-    public UPath deconstructedPath(String ev, String pathname) {
-        Map<String, Object> event = (Map<String, Object>) eventsDict.get(ev);
-        Map<String, Map<String, Object>> objectsdict = (Map<String, Map<String, Object>>) event.get("objectsdict");
-        Map<String, Object> target = objectsdict.get(pathname);
-        Map<String, Object> attrs = (Map<String, Object>) target.get("attrs");
-        String parentName = (String) attrs.get("parent");
-        RectF r = new RectF(bounds());
-        if (parentName != null)
-            r = objectDict.get(parentName).frame();
-        String pathString = (String) attrs.get("d");
-        UPath p = OBPath.upathFromSVGPath(pathString);
-        Matrix t = new Matrix();
-        t.preTranslate(r.left, r.top);
-        t.preScale(r.width(), r.height());
-        p.transformByMatrix(t);
-        return p;
     }
 
     public void moveScenePointer(PointF point, float angle, float time, String audio, int index, float wait) throws Exception {
@@ -548,29 +472,9 @@ public class OC_SectionController extends OBSectionController {
         waitForSecs(wait);
     }
 
-    public List<String> getAudioForScene(String scene, String category) {
-        Map<String, Object> aud1 = (Map<String, Object>) (getAudioScene(scene));
-        if (aud1 == null)
-            return null;
-
-        List<String> aud2 = (List<String>) (aud1.get(category));
-        if (aud2 == null)
-            return null;
-
-        return aud2;
-    }
-
-    public String getAudioForSceneIndex(String scene, String category, int index) {
-        List<String> audioScene = getAudioForScene(scene, category);
-        if (audioScene == null || audioScene.size() < index)
-            return null;
-
-        return audioScene.get(index);
-    }
-
     public void showScoreHammerScore(int scoreOutOfTen, boolean questionMode) {
         String script = questionMode ? "scorehammer1" : "scorehammer2";
-        Class cls = OBMainViewController.MainViewController().controllerClass("OC_ScoreHammer", "oc-playzone");
+        Class cls = OBMainViewController.getInstance().controllerClass("OC_ScoreHammer", "oc-playzone");
         goToCard(cls, String.format("scorehammer;%s/score=%s", script, scoreOutOfTen), false, "oc-playzone");
     }
 }

@@ -5,18 +5,18 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -91,7 +91,7 @@ public class OC_2dShapes_S3n extends OC_SectionController
             OBPath line2 = (OBPath)line.copy();
             line2.setRotation(radians);
             attachControl(line2);
-            int y = OBUtils.getIntValue(borders[index]);
+            int y = OBUtils.getInstance().getIntValue(borders[index]);
             line2.setPosition(OB_Maths.locationForRect(0.5f,y*1.0f/(subpath.elements.size()+1),objectDict.get("bottombar").frame()));
             if(y == 1)
                 align = line2;

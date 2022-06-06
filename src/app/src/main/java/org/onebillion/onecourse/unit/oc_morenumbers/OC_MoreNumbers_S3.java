@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_count100.OC_Count100_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,11 +39,11 @@ public class OC_MoreNumbers_S3 extends OC_SectionController
         loadEvent("master3");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.checkAndUpdateFinale(this);
-        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        evencolour = OBUtils.colorFromRGBString(eventAttributes.get("evencolour"));
-        oddcolour = OBUtils.colorFromRGBString(eventAttributes.get("oddcolour"));
-        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
+        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        evencolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("evencolour"));
+        oddcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("oddcolour"));
+        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
         targetNums = new ArrayList<>();
         activeBoxes = new ArrayList<>();
         targetBoxes = new ArrayList<>();
@@ -74,7 +74,7 @@ public class OC_MoreNumbers_S3 extends OC_SectionController
         targetNums = OBMisc.stringToIntegerList(eventAttributes.get("num"),",");
         if(eventAttributes.get("target").equals("num"))
         {
-            int rowNum = OBUtils.getIntValue(eventAttributes.get("hiliterow"));
+            int rowNum = OBUtils.getInstance().getIntValue(eventAttributes.get("hiliterow"));
             for(int i=1; i<=10; i++)
                 activeBoxes.add( objectDict.get(String.format("box_%s", (rowNum-1)*10 + i)));
 
@@ -240,7 +240,7 @@ public class OC_MoreNumbers_S3 extends OC_SectionController
             }
             else
             {
-                reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),4);
+                reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),4);
             }
         }
         else
@@ -309,7 +309,7 @@ public class OC_MoreNumbers_S3 extends OC_SectionController
             else
             {
                 gotItRightBigTick(false);
-                reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),4);
+                reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),4);
             }
         }
         else
@@ -371,7 +371,7 @@ public class OC_MoreNumbers_S3 extends OC_SectionController
 
     public void sendReprompt(long startStatusTime)
     {
-        reprompt(startStatusTime,OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),3);
+        reprompt(startStatusTime,OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND"), 300),3);
     }
 
     public void markLastNum(OBLabel label)

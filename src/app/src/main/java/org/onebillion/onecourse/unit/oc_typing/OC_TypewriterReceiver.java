@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.unit.oc_typing;
 
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.widget.OBGroup;
 
 /**
  * Created by michal on 12/06/2018.

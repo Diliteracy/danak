@@ -8,17 +8,17 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.model.OB_MutBoolean;
 import org.onebillion.onecourse.mainui.OC_Tracer;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.model.OB_MutBoolean;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,7 +54,7 @@ public class OC_Count20_S5 extends OC_Tracer {
         float graphicScale = graphicScale();
         float textSize = Float.parseFloat(eventAttributes.get("textsize")) / graphicScale;
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         float x = screenMask.position().x;
         counters = new ArrayList<>();
         numbers = new ArrayList<>();
@@ -66,7 +66,7 @@ public class OC_Count20_S5 extends OC_Tracer {
             Map<String, String> attrs = (Map<String, String>) cou.propertyValue("attrs");
             String colour = attrs.get("col");
             if (colour != null) {
-                int col = OBUtils.colorFromRGBString(colour);
+                int col = OBUtils.getInstance().colorFromRGBString(colour);
                 cou.substituteFillForAllMembers("col.*", col);
             }
             float sc = cou.scale();
@@ -86,7 +86,7 @@ public class OC_Count20_S5 extends OC_Tracer {
         }
         float y = 0;
         targets = new ArrayList<>(counters);
-        randomCounters = OBUtils.randomlySortedArray(counters);
+        randomCounters = OBUtils.getInstance().randomlySortedArray(counters);
         for (OBControl cou : randomCounters) {
             cou.setPosition(x, y);
             cou.setZPosition(5);

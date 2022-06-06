@@ -3,13 +3,13 @@ package org.onebillion.onecourse.unit.generic;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -85,7 +85,7 @@ public class OC_Generic_DragMultipleObjectsToSameContainer extends OC_Generic_Dr
                 OBPath frame = (OBPath) ((OBGroup)container).objectDict.get("frame");
                 if (frame != null)
                 {
-                    frame.setStrokeColor(OBUtils.colorFromRGBString(colourString));
+                    frame.setStrokeColor(OBUtils.getInstance().colorFromRGBString(colourString));
                 }
             }
         }
@@ -102,7 +102,7 @@ public class OC_Generic_DragMultipleObjectsToSameContainer extends OC_Generic_Dr
             OBControl correctContainer = objectDict.get(String.format("%s_%s", value_containerPrefix(), correctContainerString));
             if (correctContainer == null)
             {
-                MainActivity.log("OC_Generic_DragMultipleObjectsToSameContainer:action_isPlacementCorrect:unknown correct container for this event: " + correctContainerString);
+                OBLogger.log("OC_Generic_DragMultipleObjectsToSameContainer:action_isPlacementCorrect:unknown correct container for this event: " + correctContainerString);
                 return false;
             }
             return container.equals(correctContainer);

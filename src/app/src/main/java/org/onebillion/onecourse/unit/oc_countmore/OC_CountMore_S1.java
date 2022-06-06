@@ -6,15 +6,17 @@ import android.util.ArrayMap;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -66,7 +68,7 @@ public class OC_CountMore_S1 extends OC_SectionController
     {
         super.setSceneXX(scene);
 
-        if(OBUtils.getBooleanValue(eventAttributes.get("load_place")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("load_place")))
             loadChildrenPlaces();
     }
 
@@ -211,7 +213,7 @@ public class OC_CountMore_S1 extends OC_SectionController
                 maxDuration = fullDuration;
             child.setProperty("running",true);
             animateFrames(Arrays.asList("run0", "run1"),0,child);
-            anims.add(OBAnim.sequenceAnim(child,OBUtils.getFramesList("run",1,10),duration/100.0f,true));
+            anims.add(OBAnim.sequenceAnim(child,OBUtils.getInstance().getFramesList("run",1,10),duration/100.0f,true));
             anims.add(new OBAnimBlock()
             {
                 @Override
@@ -273,7 +275,7 @@ public class OC_CountMore_S1 extends OC_SectionController
 
         PointF loc = (PointF)child.propertyValue("start_loc");
         child.show();
-        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
+        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getInstance().getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
                 new OBUtils.RunLambda()
                 {
                     @Override
@@ -315,7 +317,7 @@ public class OC_CountMore_S1 extends OC_SectionController
 
     public void loadChildAndWalkIn() throws Exception
     {
-        List<String> loadChildren = OBUtils.randomlySortedArray(Arrays.asList(eventAttributes.get("load_run").split(",")));
+        List<String> loadChildren = OBUtils.getInstance().randomlySortedArray(Arrays.asList(eventAttributes.get("load_run").split(",")));
         boolean audioPlayed = false;
         for(String num : loadChildren)
         {
@@ -326,7 +328,7 @@ public class OC_CountMore_S1 extends OC_SectionController
             audioPlayed= true;
             String childName = String.format("child_%s", num);
             OBGroup child = (OBGroup)objectDict.get(childName);
-            child.setZPosition(5-OBUtils.getIntValue(num));
+            child.setZPosition(5-OBUtils.getInstance().getIntValue(num));
             PointF loc = OC_Generic.copyPoint(child.position());
             OBControl reload = objectDict.get(String.format("reload_%s",child.attributes().get("id")));
             if(reload == null)
@@ -348,7 +350,7 @@ public class OC_CountMore_S1 extends OC_SectionController
         waitForSecs(2f);
         playAudio(null);
         waitForSecs(0.5f);
-        for(String num : OBUtils.randomlySortedArray(loadChildren))
+        for(String num : OBUtils.getInstance().randomlySortedArray(loadChildren))
         {
             String childName = String.format("child_%s", num);
             OBGroup child = (OBGroup)objectDict.get(childName);
@@ -361,7 +363,7 @@ public class OC_CountMore_S1 extends OC_SectionController
     public void walkChildrenIn() throws Exception
     {
 
-        List<OBControl> children = OBUtils.randomlySortedArray(filterControls("child_.*"));
+        List<OBControl> children = OBUtils.getInstance().randomlySortedArray(filterControls("child_.*"));
         for(OBControl child : children)
         {
             walkChildIn((OBGroup)child);
@@ -393,7 +395,7 @@ public class OC_CountMore_S1 extends OC_SectionController
             control.setProperty("animate",true);
             final  List<String> frames = new ArrayList<>();
             frames.add("wave0");
-            frames.addAll(OBUtils.getFramesList(String.format("%s_",control.attributes().get("stand")), 1, 3));
+            frames.addAll(OBUtils.getInstance().getFramesList(String.format("%s_",control.attributes().get("stand")), 1, 3));
             if(control.attributes().get("stand").equals("wave1"))
                 frames.addAll(Arrays.asList("wave1_2", "wave1_1"));
 
@@ -516,7 +518,7 @@ public class OC_CountMore_S1 extends OC_SectionController
                 if (on)
                 {
                     path.setProperty("start_colour", path.fillColor());
-                    path.setFillColor(OBUtils.highlightedColour(path.fillColor()));
+                    path.setFillColor(OBUtils.getInstance().highlightedColour(path.fillColor()));
                 } else
                 {
                     path.setFillColor((int)path.settings.get("start_colour"));

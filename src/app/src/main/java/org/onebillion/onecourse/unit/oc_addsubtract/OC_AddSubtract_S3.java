@@ -5,16 +5,16 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -65,15 +65,15 @@ public class OC_AddSubtract_S3 extends OC_SectionController
         super.setSceneXX(scene);
         if(eventAttributes.get("reload") != null)
         {
-            correct = OBUtils.getIntValue(eventAttributes.get("reload"));
+            correct = OBUtils.getInstance().getIntValue(eventAttributes.get("reload"));
             OBGroup obj1 = (OBGroup)objectDict.get("obj_1");
             OBGroup obj2 = (OBGroup)objectDict.get("obj_2");
 
             OBGroup leftCont = (OBGroup)obj1.copy();
             OBGroup rightCont = (OBGroup)obj2.copy();
 
-            leftColour = OBUtils.colorFromRGBString((String)obj1.attributes().get("fill"));
-            rightColour = OBUtils.colorFromRGBString((String)obj2.attributes().get("fill"));
+            leftColour = OBUtils.getInstance().colorFromRGBString((String)obj1.attributes().get("fill"));
+            rightColour = OBUtils.getInstance().colorFromRGBString((String)obj2.attributes().get("fill"));
             for(int i=0; i<=correct; i++)
             {
                 OBControl eqBox = objectDict.get(String.format("eq_box_%s",i));
@@ -120,7 +120,7 @@ public class OC_AddSubtract_S3 extends OC_SectionController
         }
         if(eventAttributes.get("current") != null)
         {
-            currentNum = OBUtils.getIntValue(eventAttributes.get("current"));
+            currentNum = OBUtils.getInstance().getIntValue(eventAttributes.get("current"));
             try
             {
                 showRow(currentNum);

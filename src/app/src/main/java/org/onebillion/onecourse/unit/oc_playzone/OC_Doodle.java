@@ -1,5 +1,9 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.mediasNamesForNewFile;
+import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.pathToMedia;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -17,26 +21,26 @@ import android.os.Handler;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.cache.PreferencesManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.opengl.OBRenderer;
-import org.onebillion.onecourse.opengl.PixelShaderProgram;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGradientLayer;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.widget.OBRadialGradientLayer;
-import org.onebillion.onecourse.widget.OBRadialGradientPath;
-import org.onebillion.onecourse.widget.OBShaderControl;
+import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.opengl.OBRenderer;
+import org.onebillion.opengl.PixelShaderProgram;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGradientLayer;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.widget.OBRadialGradientLayer;
+import org.onebillion.widget.OBRadialGradientPath;
+import org.onebillion.widget.OBShaderControl;
 
 import java.io.FileOutputStream;
 import java.util.ArrayList;
@@ -45,10 +49,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.MEDIA_DOODLE;
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.mediasNamesForNewFile;
-import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.pathToMedia;
 
 /**
  * Created by alan on 02/03/2017.
@@ -205,7 +205,7 @@ public class OC_Doodle extends OC_SectionController {
                 String filepath = pathToMedia(dood);
                 BitmapFactory.Options opt = new BitmapFactory.Options();
                 opt.inScaled = false;
-                drawBitmap = BitmapFactory.decodeStream(OBUtils.getInputStreamForPath(filepath), null, opt);
+                drawBitmap = BitmapFactory.decodeStream(OBUtils.getInstance().getInputStreamForPath(filepath), null, opt);
                 drawOn = new OBImage();
                 drawOn.setFrame(blackboard.frame());
                 drawOn.setZPosition(blackboard.zPosition() + 0.1f);
@@ -456,7 +456,7 @@ public class OC_Doodle extends OC_SectionController {
     }
 
     public void drawPath(List<PointF> points) {
-        //MainActivity.log(String.format("drawPath %s",points.size()));
+        //OBLogger.log(String.format("drawPath %s",points.size()));
         if (points.size() < 2)
             return;
         if (points.size() == 2) {
@@ -470,12 +470,12 @@ public class OC_Doodle extends OC_SectionController {
             PointF p0 = points.get(0);
             PointF pt0 = this.convertPointToControl(p0, board);
             path.moveTo(pt0.x, pt0.y);
-            // MainActivity.log(String.format("drawPath moveto %g %g %g %g",p0.x, p0.y,pt0.x,pt0.y));
+            // OBLogger.log(String.format("drawPath moveto %g %g %g %g",p0.x, p0.y,pt0.x,pt0.y));
             for (int i = 1; i < points.size(); i++) {
                 PointF p = points.get(i);
                 PointF pt1 = this.convertPointToControl(p, board);
                 path.lineTo(pt1.x, pt1.y);
-                //MainActivity.log(String.format("drawPath lineto %g %g",pt1.x, pt1.y));
+                //OBLogger.log(String.format("drawPath lineto %g %g",pt1.x, pt1.y));
             }
             canvas.drawPath(path, drawingPaint);
             PointF pl = points.get(points.size() - 1);
@@ -490,7 +490,7 @@ public class OC_Doodle extends OC_SectionController {
         PointF pt2 = this.convertPointToControl(toPoint, board);
 
         canvas.drawLine(pt1.x, pt1.y, pt2.x, pt2.y, drawingPaint);
-        //MainActivity.log(String.format("drawPath %g %g %g %g",pt1.x, pt1.y, pt2.x, pt2.y));
+        //OBLogger.log(String.format("drawPath %g %g %g %g",pt1.x, pt1.y, pt2.x, pt2.y));
 
         refreshDrawingBoard();
     }
@@ -579,7 +579,7 @@ public class OC_Doodle extends OC_SectionController {
             thumbnail(name).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            new PreferencesManager(activity).getPlayZoneMediaManager()
+            PreferencesManager.getInstance().getPlayZoneMediaManager()
                     .saveDoodle(thumbname, currentEvent(), name);
         } catch (Exception e) {
             e.printStackTrace();

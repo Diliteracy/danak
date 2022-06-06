@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,8 +48,8 @@ public class OC_Count100_S3 extends OC_SectionController
         largeNums = new ArrayList<>();
 
 
-        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        OC_Count100_Additions.drawGrid(5,this.objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")), numColour, false, false, this);
+        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        OC_Count100_Additions.drawGrid(5,this.objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")), numColour, false, false, this);
 
         objectDict.get("grid_box").setOpacity(0);
 
@@ -99,7 +99,7 @@ public class OC_Count100_S3 extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        if(OBUtils.getBooleanValue(eventAttributes.get("redraw")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("redraw")))
         {
 
             for(OBControl  con : eventObjects)
@@ -122,7 +122,7 @@ public class OC_Count100_S3 extends OC_SectionController
             correctNum = 0;
         }
 
-        if(OBUtils.getBooleanValue(eventAttributes.get("button")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("button")))
         {
             buttonMode = true;
             showControls("button.*");
@@ -350,7 +350,7 @@ public class OC_Count100_S3 extends OC_SectionController
         largeNums.clear();
 
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float fontSize = applyGraphicScale(80);
 
         int index = 1;

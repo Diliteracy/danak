@@ -3,17 +3,17 @@ package org.onebillion.onecourse.unit.oc_2dshapes;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 
@@ -41,7 +41,7 @@ public class OC_2dShapes_S1k extends OC_SectionController
         loadFingers();
         loadEvent("master2");
         this.localisations = loadLocalisations(getLocalPath("_localisations.xml"));
-        textColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_text"));
+        textColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_text"));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         setSceneXX(currentEvent());
     }
@@ -67,7 +67,7 @@ public class OC_2dShapes_S1k extends OC_SectionController
         mainPath.setStrokeEnd(0);
         mainPath.show();
         OBControl box = objectDict.get("text_box");
-        caption = new OBLabel(this.localisations.get(eventAttributes.get("caption")), OBUtils.StandardReadingFontOfSize(90));
+        caption = new OBLabel(this.localisations.get(eventAttributes.get("caption")), OBUtils.getInstance().StandardReadingFontOfSize(90));
         caption.setColour(textColour);
         attachControl(caption);
         caption.setPosition(box.position());

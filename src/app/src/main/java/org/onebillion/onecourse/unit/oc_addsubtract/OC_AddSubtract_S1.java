@@ -6,16 +6,16 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +49,7 @@ public class OC_AddSubtract_S1 extends OC_SectionController
         rightControls = new ArrayList<>();
         dropLocs = new ArrayList<>();
         baggedItems = new ArrayList<>();
-        subtractMode = OBUtils.getBooleanValue(eventAttributes.get("subtract"));
+        subtractMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("subtract"));
         if(subtractMode)
         {
             objectDict.get("bag_back").setZPosition(20);
@@ -254,7 +254,7 @@ public class OC_AddSubtract_S1 extends OC_SectionController
 
     public void startPhase() throws Exception
     {
-        correct = OBUtils.getIntValue(eqParts.get(currentPhase));
+        correct = OBUtils.getInstance().getIntValue(eqParts.get(currentPhase));
         int phase = currentPhase;
         if(!subtractMode)
             phase--;
@@ -302,10 +302,10 @@ public class OC_AddSubtract_S1 extends OC_SectionController
         currentIndex++;
         lockScreen();
         control.setZPosition(21 + 0.01f * currentIndex);
-        if(OBUtils.getBooleanValue((String)control.attributes().get("top_zpos")))
+        if(OBUtils.getInstance().getBooleanValue((String)control.attributes().get("top_zpos")))
             control.setZPosition(control.zPosition() + 0.3f);
 
-        if(OBUtils.getBooleanValue((String)control.attributes().get("rescale")))
+        if(OBUtils.getInstance().getBooleanValue((String)control.attributes().get("rescale")))
             control.setScale(objectDict.get("obj_1").scale());
         unlockScreen();
 

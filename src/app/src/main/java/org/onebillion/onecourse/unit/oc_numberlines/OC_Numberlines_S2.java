@@ -6,15 +6,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,7 +52,7 @@ public class OC_Numberlines_S2 extends OC_SectionController
         float fontSize = 50*objectDict.get("numbox0").height()/62.0f;
         for(int i=0; i<=10; i++)
         {
-            OBLabel num = new OBLabel(String.format("%s",i), OBUtils.standardTypeFace(),fontSize);
+            OBLabel num = new OBLabel(String.format("%s",i), OBUtils.getInstance().standardTypeFace(),fontSize);
             OBControl cont = objectDict.get(String.format("numbox%s", i));
             num.setPosition(cont.position());
             cont.show();
@@ -302,7 +302,7 @@ public class OC_Numberlines_S2 extends OC_SectionController
         mom.show();
         playAudioQueued(Arrays.asList((Object)getAudioForSceneIndex("sfx","footstep",0), 100),false, -1);
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc,mom),
-                OBAnim.sequenceAnim(mom,OBUtils.getFramesList("walk", 1, 8),0.05f,true))
+                OBAnim.sequenceAnim(mom,OBUtils.getInstance().getFramesList("walk", 1, 8),0.05f,true))
                 ,0.5,true,OBAnim.ANIM_LINEAR,this);
         playAudio(null);
         lockScreen();
@@ -324,7 +324,7 @@ public class OC_Numberlines_S2 extends OC_SectionController
         unlockScreen();
         playAudioQueued(Arrays.asList((Object)getAudioForSceneIndex("sfx","footstep",0), 100),false, -1);
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.propertyAnim("right",0,mom),
-                OBAnim.sequenceAnim(mom,OBUtils.getFramesList("walk", 1, 8),0.05f,true))
+                OBAnim.sequenceAnim(mom,OBUtils.getInstance().getFramesList("walk", 1, 8),0.05f,true))
                 ,0.5f,true,OBAnim.ANIM_LINEAR,this);
         playAudio(null);
     }

@@ -5,11 +5,13 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +31,7 @@ public class OC_Count100_Additions
     public static void drawGrid(int count, OBControl rect, int borderColour, int textColour, boolean single, boolean groupOnlyBoxes, OBSectionController controller)
     {
 
-        OBMainViewController mainViewController = OBMainViewController.MainViewController();
+        OBMainViewController mainViewController = OBMainViewController.getInstance();
         while(RectF.intersects(rect.frame(),mainViewController.topRightButton.frame())||
                     RectF.intersects(rect.frame(),mainViewController.topLeftButton.frame()))
             rect.setScale(rect.scale() * 0.99f);
@@ -54,7 +56,7 @@ public class OC_Count100_Additions
             fontSize = textSize * rect.height()/360;
         }
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         int height = Math.round(rect.height() +lineSize);
         int width = Math.round((float)Math.floor(0.1 * rect.width()) +lineSize);
 
@@ -221,7 +223,7 @@ public class OC_Count100_Additions
     {
         Map<String,Object> colourEventDict =  (Map<String,Object>)controller.eventsDict.get("colours");
         Map<String,Object> eventAttrs =  (Map<String,Object>)colourEventDict.get("attrs");
-        return OBUtils.colorFromRGBString((String)eventAttrs.get(String.format("col%s",index)));
+        return OBUtils.getInstance().colorFromRGBString((String)eventAttrs.get(String.format("col%s",index)));
     }
 
 }

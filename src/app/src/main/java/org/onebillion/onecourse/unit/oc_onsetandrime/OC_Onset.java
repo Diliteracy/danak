@@ -1,36 +1,36 @@
 package org.onebillion.onecourse.unit.oc_onsetandrime;
 
+import static org.onebillion.media.OBAudioManager.AM_MAIN_CHANNEL;
+import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
+
+
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.persian_letter_handler.PersianEngineWrapper;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.keepchildreninschool.core.persian_letter_handler.PersianEngineWrapper;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.media.OBAudioManager.AM_MAIN_CHANNEL;
-import static org.onebillion.onecourse.core.utils.OBUtils.LoadWordComponentsXML;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
-import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
 
 /**
  * Created by alan on 15/03/2018.
@@ -64,14 +64,14 @@ public class OC_Onset extends OC_Reading {
 
     public void miscSetUp() {
         loadEvent("mastera");
-        showDemo = OBUtils.coalesce(parameters.get("demo"), "false").equals("true");
-        showPic = OBUtils.coalesce(parameters.get("showpic"), "true").equals("true");
+        showDemo = OBUtils.getInstance().coalesce(parameters.get("demo"), "false").equals("true");
+        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic"), "true").equals("true");
         rime = new PersianEngineWrapper().reshapeRime(parameters.get("rime"),true);
         wordIDs = Arrays.asList(parameters.get("words").split(","));
-        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "56"));
+        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"), "56"));
         letterSpacing = 0;
-        font = StandardReadingFontOfSize(fontSize);
-        wordDict = LoadWordComponentsXML(true);
+        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         currNo = 0;
         events = new ArrayList<>(Arrays.asList("c2,d,e".split(",")));
@@ -192,7 +192,7 @@ public class OC_Onset extends OC_Reading {
     }
 
     public void positionBottomLabels() {
-        List<OBLabel> labs = OBUtils.randomlySortedArray(bottomLabels);
+        List<OBLabel> labs = OBUtils.getInstance().randomlySortedArray(bottomLabels);
         List<OARSpacer> comps = new ArrayList<>();
         comps.add(new OARSpacer(false, 2f, null));
         OARSpacer spacer = null;
@@ -383,14 +383,14 @@ public class OC_Onset extends OC_Reading {
     }
 
     public void setScenei2() {
-        finalList = OBUtils.RandomIndexesTo(labelList.size());
+        finalList = OBUtils.getInstance().RandomIndexesTo(labelList.size());
         currNo = 0;
     }
 
     public void setScenefinale() {
         loadEvent("finale");
-        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "180"));
-        font = StandardReadingFontOfSize(fontSize);
+        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"), "180"));
+        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
 
         OBControl r = objectDict.get("rect0");
         rimeLabel = createLabelText(rime, font, Color.BLACK);
@@ -619,7 +619,7 @@ public class OC_Onset extends OC_Reading {
 
     public void scatterLabels() throws Exception {
         RectF largerect = objectDict.get("largerect").frame();
-        List<OBControl> rects = OBUtils.randomlySortedArray(filterControls("smallrect.*").subList(0, labelList.size()));
+        List<OBControl> rects = OBUtils.getInstance().randomlySortedArray(filterControls("smallrect.*").subList(0, labelList.size()));
         List anims = new ArrayList<>();
         for (int i = 0; i < labelList.size(); i++) {
             OBLabel lab = labelList.get(i);
@@ -631,7 +631,7 @@ public class OC_Onset extends OC_Reading {
             else if (pos.x + w > (largerect.right))
                 pos.x = ((largerect.right) - w);
             float offset = applyGraphicScale(250);
-            Path bez = OBUtils.SimplePath(lab.position(), pos, offset);
+            Path bez = OBUtils.getInstance().SimplePath(lab.position(), pos, offset);
             OBAnim anim = OBAnim.pathMoveAnim(lab, bez, false, 0);
             anims.add(anim);
         }
@@ -669,7 +669,7 @@ public class OC_Onset extends OC_Reading {
 
         PointF butPt;
         lockScreen();
-        butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), MainViewController().topRightButton.frame);
+        butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), OBMainViewController.getInstance().topRightButton.frame);
         unlockScreen();
         movePointerToPoint(butPt, 0, -1, true);
 
@@ -788,7 +788,7 @@ public class OC_Onset extends OC_Reading {
         float offset = applyGraphicScale(140);
         if (startpos.x > bounds().width() / 2)
             offset = -offset;
-        Path bez = OBUtils.SimplePath(startpos, endpos, offset);
+        Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
         OBAnim anim = OBAnim.pathMoveAnim(lab, bez, false, 0);
         OBAnimationGroup.runAnims(Arrays.asList(anim), 0.35, true, OBAnim.ANIM_EASE_IN, null);
     }

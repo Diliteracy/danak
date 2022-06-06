@@ -7,20 +7,20 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -62,7 +62,7 @@ public class OC_Puzzle extends OC_Wordcontroller
     public void miscSetUp()
     {
         firstTimeIn = true;
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         String s = eventAttributes.get("textsize");
         if (s != null)
@@ -71,7 +71,7 @@ public class OC_Puzzle extends OC_Wordcontroller
         words = Arrays.asList(ws.split(","));
         currNo = 0;
         finishLock = new OBConditionLock();
-        swatches = (List<OBPath>)(Object)OBUtils.randomlySortedArray(filterControls("swatch.*"));
+        swatches = (List<OBPath>)(Object)OBUtils.getInstance().randomlySortedArray(filterControls("swatch.*"));
         s = parameters.get("showtext");
         if (s != null)
         {
@@ -209,7 +209,7 @@ public class OC_Puzzle extends OC_Wordcontroller
             super.setSceneXX("puzzle9");
         currWord = words.get(currNo) ;
         positions = (List<OBControl>)(Object)sortedFilteredControls("pos_.*");
-        positions = OBUtils.randomlySortedArray(positions);
+        positions = OBUtils.getInstance().randomlySortedArray(positions);
         OBWord rw = (OBWord) componentDict.get(currWord);
         setUpImage(rw.imageName);
         targets = new ArrayList<>();
@@ -273,7 +273,7 @@ public class OC_Puzzle extends OC_Wordcontroller
 
     public void setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
@@ -302,7 +302,7 @@ public class OC_Puzzle extends OC_Wordcontroller
             float offset = applyGraphicScale(40);
             if(endpos.x > startpos.x)
                 offset = -offset;
-            Path bez = OBUtils.SimplePath(startpos, endpos, offset);
+            Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
             anims.add(OBAnim.pathMoveAnim(p,bez,false,0));
         }
         OBAnimationGroup.runAnims(anims,0.75f,true,OBAnim.ANIM_EASE_IN_EASE_OUT,null);

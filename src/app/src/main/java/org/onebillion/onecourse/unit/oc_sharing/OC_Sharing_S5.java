@@ -7,15 +7,15 @@ import android.view.View;
 
 import com.google.common.collect.Iterables;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,7 +52,7 @@ public class OC_Sharing_S5 extends OC_SectionController {
         for (OBControl con : filterControls("number_.*")) {
             con.hide();
             OBControl numberLabel = new OBLabel(con.attributes().get("number").toString(),
-                    OBUtils.standardTypeFace(), applyGraphicScale(70));
+                    OBUtils.getInstance().standardTypeFace(), applyGraphicScale(70));
             numberLabel.setPosition(con.position());
             numberLabel.hide();
             attachControl(numberLabel);
@@ -82,7 +82,7 @@ public class OC_Sharing_S5 extends OC_SectionController {
         OBControl counterBox = objectDict.get("counter");
         counterBox.hide();
         counter = new OBLabel(counterBox.attributes().get("number").toString(),
-                OBUtils.standardTypeFace(), applyGraphicScale(70));
+                OBUtils.getInstance().standardTypeFace(), applyGraphicScale(70));
         counter.setPosition(counterBox.position());
         attachControl(counter);
         counter.show();

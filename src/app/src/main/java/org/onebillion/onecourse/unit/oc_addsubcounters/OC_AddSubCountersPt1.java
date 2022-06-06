@@ -1,27 +1,27 @@
 package org.onebillion.onecourse.unit.oc_addsubcounters;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.text.TextUtils;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 public class OC_AddSubCountersPt1 extends OC_AddSubCounters
 {
@@ -48,7 +48,7 @@ public class OC_AddSubCountersPt1 extends OC_AddSubCounters
             }
         }
         List<ocasc_equation>mEquations = new ArrayList<>();
-        for(List tuple : OBUtils.randomlySortedArray(tuples).subList(0, num))
+        for(List tuple : OBUtils.getInstance().randomlySortedArray(tuples).subList(0, num))
         {
             ocasc_equation eq = new ocasc_equation();
             eq.isPlus = (isPlus);
@@ -114,10 +114,10 @@ public class OC_AddSubCountersPt1 extends OC_AddSubCounters
         else
             buildEquationList(parameters.get("equations"));
         loadEvent("mastera");
-        equTextSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("equtextsize") ,"42"));
-        equfont = StandardReadingFontOfSize(equTextSize);
-        panelTextSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("paneltextsize") ,"42"));
-        panelfont = StandardReadingFontOfSize(panelTextSize);
+        equTextSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("equtextsize") ,"42"));
+        equfont = OBUtils.getInstance().StandardReadingFontOfSize(equTextSize);
+        panelTextSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("paneltextsize") ,"42"));
+        panelfont = OBUtils.getInstance().StandardReadingFontOfSize(panelTextSize);
         events = new ArrayList<>(Arrays.asList("e","f","g","h"));
         while(events.size() < equations.size() - 1)
             events.add(events.get(events.size()-1));
@@ -125,12 +125,12 @@ public class OC_AddSubCountersPt1 extends OC_AddSubCounters
             events.remove(events.size()-1);
         events.add("i");
         events.add(0,"epref");
-        boolean optDemo = OBUtils.coalesce(parameters.get("optdemo") , "false").equals("true");
+        boolean optDemo = OBUtils.getInstance().coalesce(parameters.get("optdemo") , "false").equals("true");
         if(optDemo)
             events.add(0,"d");
         events.add(0,"c");
-        boolean annaIntro = OBUtils.coalesce(parameters.get("annaintro") , "false").equals("true");
-        standalone = OBUtils.coalesce(parameters.get("standalone") , "false").equals("true");
+        boolean annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro") , "false").equals("true");
+        standalone = OBUtils.getInstance().coalesce(parameters.get("standalone") , "false").equals("true");
         if(standalone)
             annaIntro = false;
         events.add(0,annaIntro?"a":"b");
@@ -208,7 +208,7 @@ public class OC_AddSubCountersPt1 extends OC_AddSubCounters
             labs.add(l);
             l.hide();
         }
-        List<OBLabel> blabs = OBUtils.randomlySortedArray(labs);
+        List<OBLabel> blabs = OBUtils.getInstance().randomlySortedArray(labs);
         List<Map> comps = new ArrayList<>();
         Map ds = new HashMap();
         ds.put("fixed",false);
@@ -286,7 +286,7 @@ public class OC_AddSubCountersPt1 extends OC_AddSubCounters
             if(n >= 0)
                 nos.add((n));
         }
-        List rana = OBUtils.randomlySortedArray(nos);
+        List rana = OBUtils.getInstance().randomlySortedArray(nos);
         return Arrays.asList((correctone) ,rana.get(0) ,rana.get(1));
     }
 

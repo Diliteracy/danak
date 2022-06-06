@@ -1,26 +1,26 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kOptionsNumberRange;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kSequenceLength;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kOptionsNumberRange;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kSequenceLength;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
 
 public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnostics_TouchCorrectNumber
@@ -30,7 +30,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         String number = (String) currentQuestion.correctAnswers.get(0);
         //
-        MainActivity.log("Correct answer is [%s]", number);
+        OBLogger.log("Correct answer is [%s]", number);
         //
         List promptAudio = getAudioForScene(scene, "PROMPT");
         setReplayAudio(promptAudio);
@@ -49,7 +49,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         {
             OBControl numberBox = objectDict.get(String.format("label%s", i + 1));
             String number = currentQuestion.distractors.get(i);
-            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
             numberLabel.setProperty("number", number);
             //
             touchables.add(numberLabel);
@@ -71,7 +71,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
             }
             else
             {
-                OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.standardTypeFace(), missingBox.strokeColor(), this);
+                OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.getInstance().standardTypeFace(), missingBox.strokeColor(), this);
                 numberLabel.setProperty("number", number);
                 //
                 inertObjects.add(numberLabel);
@@ -102,7 +102,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectNumber_MissingNumber:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectNumber_MissingNumber:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         //
@@ -120,9 +120,9 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
             List<String> selectedParameters = allParameters.subList(randomStart, randomStart + sequenceLength);
             //
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
             //
-            List distractors = OBUtils.randomlySortedArray(allParameters);
+            List distractors = OBUtils.getInstance().randomlySortedArray(allParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);
             question.additionalInformation.put("sequence", selectedParameters);

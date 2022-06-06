@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -144,11 +144,11 @@ public class OC_Sharing_S4 extends OC_Generic_Event
     {
         if (value)
         {
-            OC_Generic.colourObject(button, OBUtils.colorFromRGBString("255,50,50"));
+            OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("255,50,50"));
         }
         else
         {
-            OC_Generic.colourObject(button, OBUtils.colorFromRGBString("193,33,40"));
+            OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("193,33,40"));
         }
 
     }

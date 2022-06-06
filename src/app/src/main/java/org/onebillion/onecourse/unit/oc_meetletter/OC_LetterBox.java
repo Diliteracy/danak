@@ -4,16 +4,17 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.UCurve;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.graphic.UCurve;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,14 +60,14 @@ public class OC_LetterBox
     public void openLid(String sfx) throws Exception
     {
         controller.playSfxAudio(sfx,false);
-        controller.animateFrames(OBUtils.getFramesList("lid_", 0, 4), 0.05f, control);
+        controller.animateFrames(OBUtils.getInstance().getFramesList("lid_", 0, 4), 0.05f, control);
         controller.waitSFX();
     }
 
     public void closeLid(String sfx)  throws Exception
     {
         controller.playSfxAudio(sfx,false);
-        controller.animateFrames(OBUtils.getFramesList("lid_", 4, 0), 0.05f, control);
+        controller.animateFrames(OBUtils.getInstance().getFramesList("lid_", 4, 0), 0.05f, control);
         controller.waitSFX();
     }
 
@@ -227,7 +228,7 @@ public class OC_LetterBox
             float distance = OB_Maths.PointDistance(pathStart, pathEnd);
 
             USubPath subPath = new USubPath();
-            UCurve curve = OBUtils.SimpleUCurve(pathStart, pathEnd,(outside ? -1 : 1 ) * distance / 3.0f);
+            UCurve curve = OBUtils.getInstance().SimpleUCurve(pathStart, pathEnd,(outside ? -1 : 1 ) * distance / 3.0f);
 
             if(outside)
             {

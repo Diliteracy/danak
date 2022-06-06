@@ -1,20 +1,20 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberComparison;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberComparisonLarger;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberComparisonSmaller;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kOptionsNumberRange;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC_Diagnostics_TouchCorrectNumber
 {
@@ -23,7 +23,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         String number = (String) currentQuestion.correctAnswers.get(0);
         //
-        MainActivity.log("Correct answer is [%s]", number);
+        OBLogger.log("Correct answer is [%s]", number);
         //
         List promptAudio = getAudioForScene(scene, "PROMPT");
         setReplayAudio(promptAudio);
@@ -49,7 +49,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         int possibleAnswerCount = Integer.parseInt((String) exerciseData.get(kTotalAvailableOptions));
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         List usedPairs = new ArrayList<>();
@@ -57,7 +57,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         {
             List<String> selectedParameters = generateUniqueSet(allParameters, possibleAnswerCount, usedPairs);
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
             //
             if (comparison.equals(kNumberComparisonLarger))
             {

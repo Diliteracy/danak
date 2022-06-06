@@ -3,12 +3,12 @@ package org.onebillion.onecourse.unit.oc_counting5and10;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.List;
 
@@ -110,7 +110,7 @@ public class OC_Counting5and10_S1f extends OC_Generic_SelectCorrectObject
 
     public void action_highlightObject (OBControl selectedObject)
     {
-        selectedObject.setFillColor(OBUtils.colorFromRGBString("89,245,255"));
+        selectedObject.setFillColor(OBUtils.getInstance().colorFromRGBString("89,245,255"));
 
     }
 

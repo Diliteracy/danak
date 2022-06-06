@@ -3,8 +3,8 @@ package org.onebillion.onecourse.unit.generic;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
 
 import java.util.List;
 

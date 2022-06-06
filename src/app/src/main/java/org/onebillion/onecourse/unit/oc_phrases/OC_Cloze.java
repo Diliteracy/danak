@@ -3,15 +3,15 @@ package org.onebillion.onecourse.unit.oc_phrases;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,8 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 /**
  * Created by alan on 02/11/2017.
@@ -111,7 +109,7 @@ List<Integer>indicesFromArray(List<String>arr)
 
     public void createBottomLabels()
     {
-        List<OBLabel>botlabs = new ArrayList<>();OBFont font = StandardReadingFontOfSize(fontSize);
+        List<OBLabel>botlabs = new ArrayList<>();OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
         int labelcol = objectDict.get("bottomlabelswatch").fillColor();
         for(String s : distractors)
         {
@@ -140,7 +138,7 @@ List<Integer>indicesFromArray(List<String>arr)
 
     public void positionBottomLabels()
     {
-        List<OBLabel> labs = OBUtils.randomlySortedArray(bottomLabels);
+        List<OBLabel> labs = OBUtils.getInstance().randomlySortedArray(bottomLabels);
         List<Map> comps = new ArrayList<>();
         Map m = new HashMap();
         m.put("fixed",false);

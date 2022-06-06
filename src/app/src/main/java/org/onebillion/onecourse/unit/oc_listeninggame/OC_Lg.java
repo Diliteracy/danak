@@ -7,21 +7,22 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -95,10 +96,10 @@ public class OC_Lg extends OC_SectionController
         distractors = new ArrayList<>();
 
         maxTrials = -1;
-        rows = OBUtils.getIntValue(eventAttributes.get("rows"));
-        columns = OBUtils.getIntValue(eventAttributes.get("columns"));
+        rows = OBUtils.getInstance().getIntValue(eventAttributes.get("rows"));
+        columns = OBUtils.getInstance().getIntValue(eventAttributes.get("columns"));
 
-        int bgColour = OBUtils.colorFromRGBString(eventAttributes.get("bg_colour"));
+        int bgColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("bg_colour"));
 
         controlsGrid = new ArrayList<>();
         for(int i=0; i<rows; i++)
@@ -230,11 +231,11 @@ public class OC_Lg extends OC_SectionController
 
                     possibleDistractors.add(pho);
 
-            eventDistractors = OBUtils.randomlySortedArray(possibleDistractors);
+            eventDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
             eventDistractors = eventDistractors.subList(0, size - 1);
 
             eventPhonemes.addAll(eventDistractors);
-            eventPhonemes = OBUtils.randomlySortedArray(eventPhonemes);
+            eventPhonemes = OBUtils.getInstance().randomlySortedArray(eventPhonemes);
         }
 
         int r = OB_Maths.randomInt(0,rows-1), c = OB_Maths.randomInt(0, columns-1);
@@ -390,13 +391,13 @@ public class OC_Lg extends OC_SectionController
 
     public OBControl loadTargetForPhoneme(OBPhoneme phon, OBControl bg, int type, Map<String,Object> data)
     {
-        Typeface font  = OBUtils.standardTypeFace();
+        Typeface font  = OBUtils.getInstance().standardTypeFace();
         float fontSize = fontSizeForType(type);
         OBLabel letterLabel = new OBLabel(phon.text,font,fontSize);
         letterLabel.setColour(Color.WHITE);
         PointF loc = OBMisc.copyPoint(bg.position());
         if(!phon.text.substring(0,1).toUpperCase().equals(phon.text.substring(0,1)))
-            loc.y -= OBUtils.getFontCapHeight(font, fontSize) / 2.0 - OBUtils.getFontXHeight(font, fontSize) / 2.0;
+            loc.y -= OBUtils.getInstance().getFontCapHeight(font, fontSize) / 2.0 - OBUtils.getInstance().getFontXHeight(font, fontSize) / 2.0;
 
         letterLabel.setPosition(loc);
         return letterLabel;
@@ -468,7 +469,7 @@ public class OC_Lg extends OC_SectionController
             distractors.add(phoneme);
 
 
-        phonemeList = OBUtils.randomlySortedArray(phonemeList);
+        phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
         for(int i=0; i<phonemeList.size(); i++)
         {
             for(int j=2; j<size; j++)
@@ -477,7 +478,7 @@ public class OC_Lg extends OC_SectionController
             for(int j=size-1; j<=size; j++)
                 events2.add(eventDataSize(j,phonemeList.get(i)));
         }
-        events1.addAll(OBUtils.randomlySortedArray(events2));
+        events1.addAll(OBUtils.getInstance().randomlySortedArray(events2));
         addToEventData(events1);
     }
 
@@ -490,13 +491,13 @@ public class OC_Lg extends OC_SectionController
         for(int i=0; i<maxTrials; i++)
         {
             if(i%phonemeList.size() == 0)
-                phonemeList = OBUtils.randomlySortedArray(phonemeList);
+                phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
 
             events1.add(eventDataSize(OB_Maths.randomInt(size-1, size),
                     phonemeList.get(i%phonemeList.size())));
         }
 
-        addToEventData(OBUtils.randomlySortedArray(events1));
+        addToEventData(OBUtils.getInstance().randomlySortedArray(events1));
     }
 
     public void finalisePrepare()
@@ -712,7 +713,7 @@ public class OC_Lg extends OC_SectionController
                     if(shutter.propertyValue("colour") != null)
                     {
                         starPath.setFillColor((int) shutter.propertyValue("colour"));
-                        starPath.setStrokeColor(OBUtils.highlightedColour((int) shutter.propertyValue("colour")));
+                        starPath.setStrokeColor(OBUtils.getInstance().highlightedColour((int) shutter.propertyValue("colour")));
                     }
 
                     attachControl(starCopy);
@@ -808,7 +809,7 @@ public class OC_Lg extends OC_SectionController
         playAudio(audio2.get(0));
         waitAudio();
         waitForSecs(0.3f);
-        movePointerToPoint(OB_Maths.locationForRect(new PointF(0.5f,1.1f), MainViewController().topRightButton.frame),0.5f,true);
+        movePointerToPoint(OB_Maths.locationForRect(new PointF(0.5f,1.1f), OBMainViewController.getInstance().topRightButton.frame),0.5f,true);
         playAudio(audio2.get(1));
         waitAudio();
         waitForSecs(0.5f);

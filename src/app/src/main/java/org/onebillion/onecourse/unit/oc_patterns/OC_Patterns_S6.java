@@ -3,14 +3,14 @@ package org.onebillion.onecourse.unit.oc_patterns;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -192,7 +192,7 @@ public class OC_Patterns_S6 extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Patterns_S6:checkDragAtPoint:exception caught");
+            OBLogger.log("OC_Patterns_S6:checkDragAtPoint:exception caught");
             e.printStackTrace();
         }
         //

@@ -3,10 +3,11 @@ package org.onebillion.onecourse.unit.oc_typing;
 import android.graphics.PointF;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -28,11 +29,11 @@ public class OC_Twrd4 extends OC_Twrd_Text
     public void prepare()
     {
         super.prepare();
-        withDemo = OBUtils.getBooleanValue(parameters.get("demo"));
-        keyAudio = OBUtils.getBooleanValue(parameters.get("keyaudio"));
+        withDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        keyAudio = OBUtils.getInstance().getBooleanValue(parameters.get("keyaudio"));
         if(!withDemo)
             mergeAudioScenesForPrefix("ALT");
-        Map<String,OBPhoneme> wordComponents = OBUtils.LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
         eventsData = new ArrayList<>();
         String[] words = parameters.get("words").split(",");
         int index = withDemo ? 1 : 2;
@@ -102,7 +103,7 @@ public class OC_Twrd4 extends OC_Twrd_Text
         hideText();
         waitForSecs(0.3f);
         moveScenePointer(OB_Maths.locationForRect(0.9f,0.45f,this.bounds()),-5,0.5f,"DEMO",3,0.3f);
-        moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , MainViewController() .topRightButton.frame),0,0.5f,"DEMO",4,0.5f);
+        moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , OBMainViewController.getInstance() .topRightButton.frame),0,0.5f,"DEMO",4,0.5f);
         thePointer.hide();
         waitForSecs(0.5f);
         nextText();

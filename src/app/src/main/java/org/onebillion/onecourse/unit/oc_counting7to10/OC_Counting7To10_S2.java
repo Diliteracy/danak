@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_counting7to10;
 
-import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_ColourObjectsWithoutPaintpots;
+import org.onebillion.widget.OBControl;
 
 /**
  * Created by pedroloureiro on 17/01/2017.

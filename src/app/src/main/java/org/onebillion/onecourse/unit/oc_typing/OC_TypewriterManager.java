@@ -6,15 +6,15 @@ import android.graphics.PointF;
 import android.os.Handler;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -169,7 +169,7 @@ public class OC_TypewriterManager
         float minTop = keyboardRect.top() + buttonDistance;
         float maxBottom = minTop;
 
-        OBFont font = new OBFont(OBUtils.standardTypeFace(),60.0f * buttonSize/87.0f);
+        OBFont font = new OBFont(OBUtils.getInstance().standardTypeFace(),60.0f * buttonSize/87.0f);
         for(int i=0; i<letters.size(); i++)
         {
             List<String> lettersRow = letters.get(i);
@@ -358,13 +358,13 @@ public class OC_TypewriterManager
         OBLabel label =(OBLabel ) key.objectDict.get("label");
         if(label != null && targetButton.attributes().containsKey("font_colour"))
         {
-            label.setColour(OBUtils.colorFromRGBString((String)targetButton.attributes().get("font_colour")));
+            label.setColour(OBUtils.getInstance().colorFromRGBString((String)targetButton.attributes().get("font_colour")));
 
         }
         OBLabel labelUpper =(OBLabel)key.objectDict.get("label_upper");
         if(labelUpper != null && targetButton.attributes().containsKey("font_colour"))
         {
-            labelUpper.setColour(OBUtils.colorFromRGBString((String)targetButton.attributes().get("font_colour")));
+            labelUpper.setColour(OBUtils.getInstance().colorFromRGBString((String)targetButton.attributes().get("font_colour")));
         }
     }
 

@@ -7,10 +7,10 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBStroke;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBStroke;
 
 import java.util.ArrayList;
 import java.util.List;

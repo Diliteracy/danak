@@ -7,21 +7,21 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_meetletter.OC_LetterBox;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -57,9 +57,9 @@ public class OC_MakeSylWord extends OC_SectionController
         presenter.control.setProperty("startloc", OC_Generic.copyPoint(presenter.control.position()));
         presenter.control.setRight(0);
 
-        showDemo = OBUtils.getBooleanValue(parameters.get("demo"));
-        showPicture = OBUtils.getBooleanValue(parameters.get("picture"));
-        useSyllables = OBUtils.getBooleanValue(parameters.get("syllables"));
+        showDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        showPicture = OBUtils.getInstance().getBooleanValue(parameters.get("picture"));
+        useSyllables = OBUtils.getInstance().getBooleanValue(parameters.get("syllables"));
         box = new OC_LetterBox((OBGroup)objectDict.get("box"),this);
         if(showDemo)
         {
@@ -69,8 +69,8 @@ public class OC_MakeSylWord extends OC_SectionController
 
         wordEventDicts = new ArrayList<>();
         parts = new ArrayList<>();
-        totalRepeats = OBUtils.getIntValue(parameters.get("repeats"));
-        Map<String, OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
+        totalRepeats = OBUtils.getInstance().getIntValue(parameters.get("repeats"));
+        Map<String, OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         List<OBPhoneme> phonemes = new ArrayList<>();
         String[] wordList = parameters.get("words").split(",");
@@ -155,7 +155,7 @@ public class OC_MakeSylWord extends OC_SectionController
 
         currentMode = (int)curWord.get("mode");
         List<OBPhoneme> textParts = (List<OBPhoneme>)curWord.get("parts");
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float fontSize = applyGraphicScale((currentMode == MODE_WORD) ? 120 : 140);
 
         OBControl textBox = objectDict.get("textbox");
@@ -184,8 +184,8 @@ public class OC_MakeSylWord extends OC_SectionController
 //            int rangeStart = segmentedWord.indexOf(textPart.text,searchStart);
             //end
 
-//            RectF bb = OBUtils.getBoundsForSelectionInLabel(rangeStart,rangeStart+textPart.text.length(),fullWordLabel);
-                RectF bb = OBUtils.getBoundsForSelectionInLabel(i,i+textPart.text.length(),fullWordLabel);
+//            RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(rangeStart,rangeStart+textPart.text.length(),fullWordLabel);
+                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(i,i+textPart.text.length(),fullWordLabel);
 
                 float left = bb.left;
 
@@ -281,7 +281,7 @@ public class OC_MakeSylWord extends OC_SectionController
 
             box.closeLid("lid_open");
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
 
             SessionController.getInstance().unitCompleted(this);
 
@@ -647,7 +647,7 @@ public class OC_MakeSylWord extends OC_SectionController
         if(list == null)
             return null;
 
-        return OBUtils.insertAudioInterval(list, 300);
+        return OBUtils.getInstance().insertAudioInterval(list, 300);
     }
 
     public List<String> audioForScene(String scene, String audio)
@@ -746,7 +746,7 @@ public class OC_MakeSylWord extends OC_SectionController
         }
         else
         {
-            playAudioQueued(OBUtils.insertAudioInterval(audioForScene("introduction", "DEMO"), 300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audioForScene("introduction", "DEMO"), 300),true);
         }
         if(currentWord < 2)
         {

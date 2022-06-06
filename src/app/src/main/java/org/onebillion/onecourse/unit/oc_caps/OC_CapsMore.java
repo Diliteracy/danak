@@ -5,13 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -28,7 +30,7 @@ public class OC_CapsMore extends OC_Wordcontroller
     float fontSize;
     OBConditionLock audioLock;
 
-    public void positionLabel(OBLabel lab,OBLabel cap,OBControl box)
+    public void positionLabel(OBLabel lab, OBLabel cap, OBControl box)
     {
         float space = box.width() -(lab.width() + cap.width());
         lab.setTop(box.top());
@@ -50,7 +52,7 @@ public class OC_CapsMore extends OC_Wordcontroller
         List caps = new ArrayList<>();
         List labs = new ArrayList<>();
         List caplabs = new ArrayList<>();
-        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
         int i = 0;
         for(String s : letters)
         {
@@ -119,7 +121,7 @@ public class OC_CapsMore extends OC_Wordcontroller
 
     public void mixUpLabels()
     {
-        List<OBLabel> mixedlabs = OBUtils.VeryRandomlySortedArray(capLabels);
+        List<OBLabel> mixedlabs = OBUtils.getInstance().VeryRandomlySortedArray(capLabels);
         RectF f = objectDict.get("letterline").frame();
         float left = f.left;
         float interval = f.width() /(mixedlabs.size() - 1);
@@ -180,7 +182,7 @@ public class OC_CapsMore extends OC_Wordcontroller
             p.set(c.position());
             poses.add(p);
         }
-        List<PointF> vposes = OBUtils.VeryRandomlySortedArray(poses);
+        List<PointF> vposes = OBUtils.getInstance().VeryRandomlySortedArray(poses);
         anims.clear();
         for(int i = 0;i < labels.size();i++)
         {

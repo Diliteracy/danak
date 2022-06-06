@@ -1,25 +1,25 @@
 package org.onebillion.onecourse.unit.oc_comprehension;
 
+import static org.onebillion.utils.OB_Maths.clamp01;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.clamp01;
 
 public class OC_ListeningComprehension extends OC_Comprehension {
     boolean listenTwice;
@@ -27,8 +27,8 @@ public class OC_ListeningComprehension extends OC_Comprehension {
 
     public void miscSetUp() {
         super.miscSetUp();
-        boolean showAnnaintro = OBUtils.coalesce(parameters.get("annaintro"), "false").equals("true");
-        listenTwice = OBUtils.coalesce(parameters.get("listentwice"), "false").equals("true");
+        boolean showAnnaintro = OBUtils.getInstance().coalesce(parameters.get("annaintro"), "false").equals("true");
+        listenTwice = OBUtils.getInstance().coalesce(parameters.get("listentwice"), "false").equals("true");
         maxStoryPlays = listenTwice ? 2 : 1;
         events = new ArrayList<>();
         events.add(showAnnaintro ? "a" : "b");

@@ -5,20 +5,20 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBTextLayer;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,7 +48,7 @@ public class OC_BubbleWrap extends OC_SectionController
         loadFingers();
         loadEvent("master");
         if(parameters.containsKey("image"))
-            currentObjectId = OBUtils.getIntValue(parameters.get("image"));
+            currentObjectId = OBUtils.getInstance().getIntValue(parameters.get("image"));
 
         if(!parameters.containsKey("image") || currentObjectId < 1)
             currentObjectId = OB_Maths.randomInt(1, 51);
@@ -398,7 +398,7 @@ public class OC_BubbleWrap extends OC_SectionController
         try
         {
             OBXMLManager xmlman = new OBXMLManager();
-            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(getLocalPath("bubblewrapdata.xml")));
+            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("bubblewrapdata.xml")));
 
             OBXMLNode rootNode = xl.get(0);
 
@@ -430,7 +430,7 @@ public class OC_BubbleWrap extends OC_SectionController
         float fitHeight = textBox.height()*0.45f;
         textLabels = new ArrayList<>();
         float textLeftDist = 0.015f * textBox.width();
-        OBLabel titleLabel = new OBLabel(titleNode.contents,OBUtils.StandardReadingFontOfSize(50));
+        OBLabel titleLabel = new OBLabel(titleNode.contents,OBUtils.getInstance().StandardReadingFontOfSize(50));
         if(titleLabel.width() > fitWidth)
             titleLabel.setScale(fitWidth/titleLabel.width());
         titleLabel.setPosition(OB_Maths.locationForRect(0.5f,0.12f,textBox.frame()));
@@ -440,7 +440,7 @@ public class OC_BubbleWrap extends OC_SectionController
         titleLabel.hide();
         attachControl(titleLabel);
         textLabels.add(titleLabel);
-        OBLabel locationLabel = new OBLabel(locationNode.contents,OBUtils.StandardReadingFontOfSize(titleLabel.scale()*38));
+        OBLabel locationLabel = new OBLabel(locationNode.contents,OBUtils.getInstance().StandardReadingFontOfSize(titleLabel.scale()*38));
         if(locationLabel.width() > fitWidth)
             locationLabel.setScale(fitWidth/locationLabel.width());
 
@@ -452,7 +452,7 @@ public class OC_BubbleWrap extends OC_SectionController
         locationLabel.setTop(titleLabel.bottom());
         attachControl(locationLabel);
         textLabels.add(locationLabel);
-        OBLabel descLabel = new OBLabel(descNode.contents,OBUtils.StandardReadingFontOfSize(titleLabel.scale()*locationLabel.scale()*30));
+        OBLabel descLabel = new OBLabel(descNode.contents,OBUtils.getInstance().StandardReadingFontOfSize(titleLabel.scale()*locationLabel.scale()*30));
         descLabel.setMaxWidth(textBox.width()*0.7f);
         OBTextLayer textLayer = (OBTextLayer)descLabel.layer;
         textLayer.justification = OBTextLayer.JUST_LEFT;
@@ -677,8 +677,8 @@ public class OC_BubbleWrap extends OC_SectionController
             lockScreen();
             textLabels.get(0).hide();
             textLabels.get(0).show();
-            MainViewController().topRightButton.show();
-            MainViewController().topRightButton.setOpacity(1);
+            OBMainViewController.getInstance().topRightButton.show();
+            OBMainViewController.getInstance().topRightButton.setOpacity(1);
             unlockScreen();
         }
     }

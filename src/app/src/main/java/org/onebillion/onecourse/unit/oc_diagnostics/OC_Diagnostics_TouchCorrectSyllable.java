@@ -1,19 +1,19 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
 public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCorrectObject
 {
@@ -31,12 +31,12 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectSyllable:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectSyllable:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         List pickedAnswers = new ArrayList<>();
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
+        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
         List<List<String>> syllableExclusions = new ArrayList<>();
         for (OBXMLNode node : syllableExclusionsXML.children)
         {
@@ -45,7 +45,7 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
         }
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             for (String randomSyllable : randomParameters)
             {
@@ -85,12 +85,12 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
             String correctAnswer;
             do
             {
-                correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+                correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
             }
             while (pickedAnswers.contains(correctAnswer));
             pickedAnswers.add(correctAnswer);
             //
-            List distractors = OBUtils.randomlySortedArray(selectedParameters);
+            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

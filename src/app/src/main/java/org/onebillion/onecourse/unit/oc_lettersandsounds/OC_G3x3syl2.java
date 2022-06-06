@@ -1,11 +1,11 @@
 package org.onebillion.onecourse.unit.oc_lettersandsounds;
 
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,7 +19,7 @@ public class OC_G3x3syl2 extends OC_G3x3syl1
 {
     public void processWords()
     {
-        Map wd = OBUtils.LoadWordComponentsXML(true);
+        Map wd = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(";"));
         List mw = new ArrayList<>();

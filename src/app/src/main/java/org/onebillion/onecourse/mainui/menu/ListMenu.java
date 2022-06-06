@@ -7,12 +7,13 @@ import android.graphics.Typeface;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -57,7 +58,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, true, true,
                             parameters, false);
         }
@@ -142,7 +143,7 @@ public class ListMenu extends OC_Menu implements IListMenu {
             group.show();
             attachControl(group);
 
-            Typeface font = OBUtils.standardTypeFace();
+            Typeface font = OBUtils.getInstance().standardTypeFace();
             float textSize = applyGraphicScale(50);
             OBFont obFont = new OBFont(font,textSize);
             OBLabel groupName = new OBLabel(groupNames.get(index), obFont);

@@ -1,15 +1,21 @@
 package org.onebillion.onecourse.unit.oc_phrases;
+
+import static org.onebillion.word.OBReadingWord.WORD_SPEAKABLE;
+
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,8 +23,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.word.OBReadingWord.WORD_SPEAKABLE;
 
 /**
  * Created by alan on 14/12/17.
@@ -78,7 +82,7 @@ public class OC_PhraseSentenceMake extends OC_PhraseSentence
     {
         if(words.size()  <= 2)
         {
-            List a = OBUtils.randomlySortedArray(words);
+            List a = OBUtils.getInstance().randomlySortedArray(words);
             return Arrays.asList(a,new ArrayList());
         }
 
@@ -102,7 +106,7 @@ public class OC_PhraseSentenceMake extends OC_PhraseSentence
             sizeWords.remove(0);
         }
 
-        return Arrays.asList(OBUtils.randomlySortedArray(arr1),OBUtils.randomlySortedArray(arr2));
+        return Arrays.asList(OBUtils.getInstance().randomlySortedArray(arr1),OBUtils.getInstance().randomlySortedArray(arr2));
     }
 
     void positionLabels(List<OBReadingWord>wds,RectF f)

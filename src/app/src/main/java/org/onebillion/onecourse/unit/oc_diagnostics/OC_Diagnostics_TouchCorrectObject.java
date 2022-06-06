@@ -1,25 +1,25 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
 /**
  * Created by pedroloureiro on 03/05/2018.
@@ -54,13 +54,13 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectObject:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectObject:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         List pickedAnswers = new ArrayList<>();
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             for (String phonemeUUID : randomParameters)
             {
@@ -89,13 +89,13 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             String correctAnswer;
             do
             {
-                correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+                correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
             }
             while (pickedAnswers.contains(correctAnswer));
             //
             pickedAnswers.add(correctAnswer);
             //
-            List distractors = OBUtils.randomlySortedArray(selectedParameters);
+            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);
@@ -115,7 +115,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         replayAudio.add(phoneme.audio());
         //
         setReplayAudio(replayAudio);
-        MainActivity.log("Correct answer is [%s]", phoneme.text);
+        OBLogger.log("Correct answer is [%s]", phoneme.text);
         playAudioQueuedScene("PROMPT", 0.3f, true);
         //
         phoneme.playAudio(this, false);
@@ -130,7 +130,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         float fontSize = bestFontSize();
         //
-        MainActivity.log("OC_Diagnostics_TouchCorrectObject --> using font size %f.()", fontSize);
+        OBLogger.log("OC_Diagnostics_TouchCorrectObject --> using font size %f.()", fontSize);
         for (int i = 0; i < totalParameters; i++)
         {
             OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
@@ -138,10 +138,10 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(phonemeUUID);
             if (phoneme == null)
             {
-                MainActivity.log("OC_Diagnostics_TouchCorrectObject --> ERROR: unable to find phoneme with UUID [%s]", phonemeUUID);
+                OBLogger.log("OC_Diagnostics_TouchCorrectObject --> ERROR: unable to find phoneme with UUID [%s]", phonemeUUID);
                 return;
             }
-            OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, false, OBUtils.standardTypeFace(), fontSize, Color.BLACK, this);
+            OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, false, OBUtils.getInstance().standardTypeFace(), fontSize, Color.BLACK, this);
             phonemeLabel.setFontSize(fontSize);
             phonemeLabel.sizeToBoundingBox();
             phonemeLabel.setProperty("phoneme", phoneme);
@@ -161,7 +161,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             for (String distractor : question.distractors)
             {
                 OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
-                OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+                OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > phonemeLabel.fontSize()) ? phonemeLabel.fontSize() : fontSize;
                 detachControl(phonemeLabel);
             }
