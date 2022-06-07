@@ -1,6 +1,9 @@
 package org.keepchildreninschool.core;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_FOLDER;
+
 import android.content.Context;
+import android.graphics.Typeface;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -10,13 +13,13 @@ import java.util.logging.Logger;
 
 public class FileUtils {
     private static FileUtils instance;
-    private Context context;
+    private final Context context;
 
     private FileUtils(Context context) {
         this.context = context;
     }
 
-    public void createInstance(Context context) {
+    public static void createInstance(Context context) {
         instance = new FileUtils(context);
     }
 
@@ -55,5 +58,14 @@ public class FileUtils {
         for (File file : files) {
             file.delete();
         }
+    }
+
+    public String pathToMedia(String fileName) {
+        File dir = context.getDir(MEDIA_FOLDER, Context.MODE_PRIVATE);
+        return dir.getAbsolutePath() + "/" + fileName;
+    }
+
+    public Typeface createTypeFaceFromAssets(String fontPath) {
+        return Typeface.createFromAsset(context.getAssets(), fontPath);
     }
 }
