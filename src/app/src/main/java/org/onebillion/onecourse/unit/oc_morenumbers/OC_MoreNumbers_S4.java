@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -88,7 +88,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
     {
         super.setSceneXX(scene);
         currentNum = 0;
-        targetNum = OBUtils.getIntValue(eventAttributes.get("num"));
+        targetNum = OBUtils.getInstance().getIntValue(eventAttributes.get("num"));
         if(buttonMode)
         {
             buttonMode = true;
@@ -365,7 +365,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
         OBMisc.colourObjectFromAttributes(button);
         button.objectDict.get("reflection").hide();
         OC_MoreNumbers_Additions.insertIntoGroup(button,num, applyGraphicScale(70),
-                OBUtils.colorFromRGBString((String)button.attributes().get("num_colour")),OB_Maths.locationForRect(0.5f,0.5f,button.frame()), this);
+                OBUtils.getInstance().colorFromRGBString((String)button.attributes().get("num_colour")),OB_Maths.locationForRect(0.5f,0.5f,button.frame()), this);
         button.objectDict.get("hilight").setZPosition(2);
         button.objectDict.get("number").setZPosition(1.5f);
 
@@ -386,7 +386,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
     {
         OBControl box = objectDict.get("numbox");
         float fontSize = 90 * box.height() / 120.0f;
-        counter = new OBLabel(String.format("%s", 888), OBUtils.standardTypeFace(), fontSize);
+        counter = new OBLabel(String.format("%s", 888), OBUtils.getInstance().standardTypeFace(), fontSize);
         counter.setPosition(box.position().x, box.position().y + 10);
         counter.setColour(colour);
         attachControl(counter);
@@ -441,7 +441,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
 
         if(full)
         {
-            if (OBUtils.getBooleanValue(eventAttributes.get("reset")))
+            if (OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
             {
                 detachControl(objectDict.get("numbox"));
                 detachControl(counter);

@@ -1,28 +1,28 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.onebillion.utils.OB_Maths.rndom;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.rndom;
 
 /**
  * Created by alan on 12/09/2017.
@@ -113,7 +113,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         textPosRight.set(textboxr.position());
         OBControl smallrect = objectDict.get("rectnuml_0");
         labScale = smallrect.height()  / textboxl.height();
-        font = OBUtils.StandardReadingFontOfSize(textSize);
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         for(OBControl c : filterControls("count.*"))
         {
             PointF pt = c.position();
@@ -343,7 +343,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         }
         if(combos.size()  > 0)
         {
-            idxs = OBUtils.RandomObjectFromArray(combos);
+            idxs = OBUtils.getInstance().RandomObjectFromArray(combos);
             n1 = idxs.get(0);
             n2 = idxs.get(1);
         }
@@ -689,7 +689,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         loadEvent("finale");
         float txsize = (Float.parseFloat(eventAttributes.get("textsize")));
 
-        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
         OBGroup machine = (OBGroup)objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

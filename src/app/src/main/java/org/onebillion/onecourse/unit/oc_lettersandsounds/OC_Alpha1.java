@@ -6,13 +6,13 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,7 +134,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
 
     public void layOutLabels()
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         List<OBLabel> mlabels = new ArrayList<>();
         //
         float fontSize = textSize * 0.85f;

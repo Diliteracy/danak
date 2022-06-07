@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 
@@ -33,10 +33,10 @@ public class OC_MoreAddSubtract_S1 extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master1");
-        textcolour1 = OBUtils.colorFromRGBString(eventAttributes.get("textcolour1"));
-        textcolour2 = OBUtils.colorFromRGBString(eventAttributes.get("textcolour2"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        buttoncolour = OBUtils.colorFromRGBString(eventAttributes.get("buttoncolour"));
+        textcolour1 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour1"));
+        textcolour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour2"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        buttoncolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("buttoncolour"));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         loadEquations();
         loadNumbers();
@@ -62,7 +62,7 @@ public class OC_MoreAddSubtract_S1 extends OC_SectionController
         currentTargetType = eventAttributes.get("target");
         if(currentTargetType == null)
             currentTargetType = "";
-        if(OBUtils.getBooleanValue(eventAttributes.get("load")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("load")))
         {
             loadEquations();
             if(currentTargetType.equals("button"))
@@ -77,8 +77,8 @@ public class OC_MoreAddSubtract_S1 extends OC_SectionController
 
         if(currentTargetType.equals("num"))
         {
-            int part = OBUtils.getIntValue(eventAttributes.get("part"));
-            int correct = OBUtils.getIntValue(eventAttributes.get("correct"));
+            int part = OBUtils.getInstance().getIntValue(eventAttributes.get("part"));
+            int correct = OBUtils.getInstance().getIntValue(eventAttributes.get("correct"));
             if(part == 3)
             {
                 currentEquation =correct;
@@ -284,7 +284,7 @@ public class OC_MoreAddSubtract_S1 extends OC_SectionController
         {
             String name = (String)control.attributes().get("id");
             OC_Numberlines_Additions.loadEquation((String)control.attributes().get("equation"), name, control, Color.BLACK, true, 0,
-                    OBUtils.getBooleanValue(eventAttributes.get("large_equation"))? 1.2f : 1.0f, this);
+                    OBUtils.getInstance().getBooleanValue(eventAttributes.get("large_equation"))? 1.2f : 1.0f, this);
             OBGroup box = (OBGroup)objectDict.get(name);
             OC_Numberlines_Additions.colourEquation(box, 1, 1, textcolour1, this);
             OC_Numberlines_Additions.colourEquation(box, 3, 3, textcolour2, this);
@@ -305,7 +305,7 @@ public class OC_MoreAddSubtract_S1 extends OC_SectionController
             box.setBorderWidth(applyGraphicScale(2));
             box.setPosition(OB_Maths.locationForRect(1/11.0f * i,0.5f,numbox.frame()));
             box.setLeft ( numbox.position().x - (5.5f-i)*(box.width() - box.borderWidth));
-            OBLabel label = new OBLabel(String.format("%s",i),OBUtils.standardTypeFace(),105.0f*numbox.height()/130.0f);
+            OBLabel label = new OBLabel(String.format("%s",i),OBUtils.getInstance().standardTypeFace(),105.0f*numbox.height()/130.0f);
             label.setColour(Color.BLACK);
             label.setPosition(OBMisc.copyPoint(box.position()));
             OBGroup group = new OBGroup(Arrays.asList(box,label));

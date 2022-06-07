@@ -4,15 +4,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,7 +72,7 @@ public class OC_Pws3 extends OC_Pws {
         prepareLabelsForPatternDict(patternDict);
         loadTable();
         wordBag.prepareWithObjects((List<OBControl>) (Object) targetLabels);
-        loadEventList(OBUtils.getBooleanValue(parameters.get("pattern")), false);
+        loadEventList(OBUtils.getInstance().getBooleanValue(parameters.get("pattern")), false);
     }
 
     public void prepareLabelsForPatternDict(Map<String, List<String>> patternDict) {
@@ -82,7 +82,7 @@ public class OC_Pws3 extends OC_Pws {
         patternColumns = new LinkedHashMap<>();
         float minScale = 1;
         OBControl fitBox = objectDict.get("word_size");
-        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
         for (String key : patternDict.keySet()) {
             patternColumns.put(key, new ArrayList<OBLabel>());
             tempDict.put(key, new ArrayList<OBLabel>());
@@ -122,7 +122,7 @@ public class OC_Pws3 extends OC_Pws {
                 }
             }
             if (arr.size() > 0)
-                targetLabels.addAll(OBUtils.randomlySortedArray(arr));
+                targetLabels.addAll(OBUtils.getInstance().randomlySortedArray(arr));
             if (!dataFound)
                 scan = false;
         }
@@ -181,7 +181,7 @@ public class OC_Pws3 extends OC_Pws {
             attachControl(headerBox);
             screenColumnsHeaders.put(pattern, headerBox);
             columnBox.setOpacity(0.2f);
-            OBLabel label = new OBLabel(String.format(patternAtEnd ? "_%s" : "%s_", pattern), OBUtils.StandardReadingFontOfSize(fontSize));
+            OBLabel label = new OBLabel(String.format(patternAtEnd ? "_%s" : "%s_", pattern), OBUtils.getInstance().StandardReadingFontOfSize(fontSize));
             label.setColour(eventColours.get("normal"));
             label.setPosition(headerBox.position());
 

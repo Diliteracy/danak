@@ -3,9 +3,9 @@ package org.onebillion.onecourse.unit.oc_addsubcounters;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class OC_AddSubCounters extends OC_SectionController
 
     public void miscSetUp()
     {
-        equAudio = OBUtils.coalesce(parameters.get("equaudio") , "true").equals("true");
+        equAudio = OBUtils.getInstance().coalesce(parameters.get("equaudio") , "true").equals("true");
     }
     public void prepare()
     {

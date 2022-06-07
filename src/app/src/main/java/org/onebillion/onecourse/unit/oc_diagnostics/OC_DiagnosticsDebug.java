@@ -1,17 +1,17 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
+import static org.onebillion.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static org.onebillion.onecourse.mainui.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
 
 /**
  * Created by pedroloureiro on 03/05/2018.
@@ -49,7 +49,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
 
     public void setSceneXX(String  scene)
     {
-        MainActivity.log("Debug Scene %s", scene);
+        OBLogger.log("Debug Scene %s", scene);
         List remedialUnits = OC_DiagnosticsManager.sharedManager().RemedialUnits();
         List remedialUnits_day1 = (List) remedialUnits.get(0);
         List remedialUnits_day2 = (List) remedialUnits.get(remedialUnits.size() - 1);
@@ -64,7 +64,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
             String unit = remedialUnits_day1.size() >= i ? (String) remedialUnits_day1.get(i-1) : "";
             if (unit.length() == 0) continue;
             //
-            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
             attachControl(label);
             label.setLeft(labelBox.left());
             labelBox.hide();
@@ -78,7 +78,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
             String unit = remedialUnits_day2.size() >= i ? (String) remedialUnits_day2.get(i-1) : "";
             if (unit.length() == 0) continue;
             //
-            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
             attachControl(label);
             label.setLeft(labelBox.left());
             labelBox.hide();

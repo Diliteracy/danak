@@ -1,9 +1,16 @@
 package org.onebillion.onecourse.unit.oc_phrases;
+
 import android.graphics.PointF;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+
+import org.onebillion.animation.OBAnim;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBReadingWord;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -19,7 +26,7 @@ public class OC_PhraseMake extends OC_PhraseSentenceMake
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.coalesce(parameters.get("demo"),"false").equals("true");
+        showIntro = OBUtils.getInstance().coalesce(parameters.get("demo"),"false").equals("true");
         componentDict = loadComponent("phrase",getLocalPath("phrases.xml"));
         OBControl tb = objectDict.get("textbox");
         textBoxOriginalPos = new PointF();
@@ -117,7 +124,7 @@ public class OC_PhraseMake extends OC_PhraseSentenceMake
         movePointerToPoint(destpoint,-1,true);
         playAudioQueuedScene("DEMO2",true);
 
-        PointF butPt = OB_Maths.locationForRect(0.5f,1.1f, MainViewController().topRightButton.frame);
+        PointF butPt = OB_Maths.locationForRect(0.5f,1.1f, OBMainViewController.getInstance().topRightButton.frame);
 
         movePointerToPoint(butPt,0,-1,true);
 

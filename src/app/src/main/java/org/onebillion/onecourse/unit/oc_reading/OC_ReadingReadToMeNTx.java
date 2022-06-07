@@ -9,28 +9,26 @@ import android.graphics.RectF;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBEmitter;
-import org.onebillion.onecourse.widget.OBEmitterCell;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBEmitter;
+import org.onebillion.widget.OBEmitterCell;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.coalesce;
 
 /**
  * Created by alan on 07/06/16.
@@ -162,7 +160,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     public void replayAudio()
     {
-        if (_aborting || MainViewController().navigating || status() == STATUS_FINISHING)
+        if (_aborting || OBMainViewController.getInstance().navigating || status() == STATUS_FINISHING)
             return;
         if (pageNo == 0)
         {
@@ -201,7 +199,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
         presenter.walk((PointF) presenter.control.propertyValue("restpos"));
         presenter.faceFront();
         waitForSecs(0.2f);
-        boolean usecq = OBUtils.coalesce(parameters.get("cq"),"false").equals("true");
+        boolean usecq = OBUtils.getInstance().coalesce(parameters.get("cq"),"false").equals("true");
 
         Map<String,List> eventd = (Map<String, List>) getAudioScene("a");
 
@@ -216,7 +214,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     public void democ() throws Exception
     {
-        PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, MainActivity.mainViewController.bottomRightButton.frame());
+        PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, OBMainViewController.getInstance().bottomRightButton.frame());
         loadPointerStartPoint(OB_Maths.locationForRect(0.5f, 1.1f,new RectF(bounds())),destPoint);
         movePointerToPoint(destPoint,-1,true);
         playAudioQueuedScene("c","DEMO",true);
@@ -358,7 +356,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
             if (token == sequenceToken)
             {
                 List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("PROMPT");
-                //audl = OBUtils.insertAudioInterval(audl,300);
+                //audl = OBUtils.getInstance().insertAudioInterval(audl,300);
                 presenter.speakWithToken(audl,token,this);
                 waitForSecs(0.4f);
                 OBPath answer1 = (OBPath) objectDict.get("answer1");
@@ -506,7 +504,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
     }
     void setAnswerButtonActive(OBPath c)
     {
-        if ("act".equals(coalesce(c.propertyValue("st"),"--")))
+        if ("act".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.setFillColor((Integer)c.propertyValue("fillcolour"));
@@ -518,7 +516,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     void setAnswerButtonInActive(OBPath c)
     {
-        if ("inact".equals(coalesce(c.propertyValue("st"),"--")))
+        if ("inact".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.lowlight();
@@ -530,7 +528,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     void setAnswerButtonSelected(OBPath c)
     {
-        if ("sel".equals(coalesce(c.propertyValue("st"),"--")))
+        if ("sel".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.setFillColor((Integer)c.propertyValue("selcolour"));
@@ -573,10 +571,10 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 int selcol = Color.argb(255,Color.red(col)/2,Color.green(col)/2,Color.blue(col)/2);
                 c.setProperty("fillcolour", col);
                 c.setProperty("selcolour", selcol);
-                c.setProperty("desatfillcolour", OBUtils.DesaturatedColour(col, 0.2f));
+                c.setProperty("desatfillcolour", OBUtils.getInstance().DesaturatedColour(col, 0.2f));
                 col = c.strokeColor();
                 c.setProperty("strokecolour", col);
-                c.setProperty("desatstrokecolour", OBUtils.DesaturatedColour(col, 0.2f));
+                c.setProperty("desatstrokecolour", OBUtils.getInstance().DesaturatedColour(col, 0.2f));
                 setAnswerButtonInActive(c);
             }
         }

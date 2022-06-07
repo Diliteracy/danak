@@ -1,24 +1,24 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
+import static org.onebillion.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
+import static org.onebillion.controller.OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
+
 import android.graphics.PointF;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.mainui.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
-import static org.onebillion.onecourse.mainui.controller.OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
 /**
  * Created by pedroloureiro on 03/05/2018.
@@ -103,7 +103,7 @@ public class OC_Diagnostics extends OC_SectionController
         }
         else
         {
-            MainActivity.log("OC_Diagnostics --> WARNING: unable to find event in parameters");
+            OBLogger.log("OC_Diagnostics --> WARNING: unable to find event in parameters");
         }
         try
         {
@@ -111,7 +111,7 @@ public class OC_Diagnostics extends OC_SectionController
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Diagnostics --> ERROR: exception caught: " + e.toString());
+            OBLogger.log("OC_Diagnostics --> ERROR: exception caught: " + e.toString());
             e.printStackTrace();
         }
     }
@@ -134,7 +134,7 @@ public class OC_Diagnostics extends OC_SectionController
                 }
                 catch (Exception e)
                 {
-                    MainActivity.log("OC_Diagnostics --> Exception caught %s", e.toString());
+                    OBLogger.log("OC_Diagnostics --> Exception caught %s", e.toString());
                     e.printStackTrace();
                 }
             }
@@ -158,10 +158,10 @@ public class OC_Diagnostics extends OC_SectionController
                 {
                     if (promptAudioLock != null)
                     {
-                        MainActivity.log("OC_Diagnotics.waiting for promptAudioLock to finish");
+                        OBLogger.log("OC_Diagnotics.waiting for promptAudioLock to finish");
                         waitAudioQueue(promptAudioLock);
                         //
-                        MainActivity.log("OC_Diagnotics.promptAudioLock finished");
+                        OBLogger.log("OC_Diagnotics.promptAudioLock finished");
                         updateLastActionTimeStamp(true);
                     }
                     //
@@ -187,24 +187,24 @@ public class OC_Diagnostics extends OC_SectionController
                             {
                                 if (promptWasRepeated)
                                 {
-                                    MainActivity.log("OC_Diagnostics:doMainXX:Timeout occurred, marking as wrong answer");
+                                    OBLogger.log("OC_Diagnostics:doMainXX:Timeout occurred, marking as wrong answer");
                                     gotItWrongWithSfx();
                                     OC_DiagnosticsManager.sharedManager().markQuestion(currentEventUUID, false, Arrays.asList());
                                     return;
                                 }
                                 else
                                 {
-                                    MainActivity.log("OC_Diagnostics:doMainXX:Timeout occurred, repeating PROMPT");
+                                    OBLogger.log("OC_Diagnostics:doMainXX:Timeout occurred, repeating PROMPT");
                                     updateLastActionTimeStamp(false);
                                     //
                                     doAudio(currentEvent());
                                     //
                                     if (promptAudioLock != null)
                                     {
-                                        MainActivity.log("OC_Diagnotics.waiting for promptAudioLock to finish");
+                                        OBLogger.log("OC_Diagnotics.waiting for promptAudioLock to finish");
                                         waitAudioQueue(promptAudioLock);
                                         //
-                                        MainActivity.log("OC_Diagnotics.promptAudioLock finished");
+                                        OBLogger.log("OC_Diagnotics.promptAudioLock finished");
                                     }
                                     //
                                     promptWasRepeated = true;
@@ -214,7 +214,7 @@ public class OC_Diagnostics extends OC_SectionController
                         }
                         Thread.sleep(250);
                     }
-                    MainActivity.log("Prompt loop now killed for event " + currentEventUUID + "/" + eventUUID + " aborting? " + _aborting);
+                    OBLogger.log("Prompt loop now killed for event " + currentEventUUID + "/" + eventUUID + " aborting? " + _aborting);
                 }
             });
         }
@@ -401,7 +401,7 @@ public class OC_Diagnostics extends OC_SectionController
         boolean alreadyUsed;
         do
         {
-            randomParameters = OBUtils.randomlySortedArray(sourceSet);
+            randomParameters = OBUtils.getInstance().randomlySortedArray(sourceSet);
             selectedParameters = randomParameters.subList(0, Math.min(randomParameters.size(), setLength));
             alreadyUsed = false;
             for (List<String> usedPair : usedSets)
@@ -436,8 +436,8 @@ public class OC_Diagnostics extends OC_SectionController
         //
         do
         {
-            randomParameters1 = OBUtils.randomlySortedArray(sourceSet1);
-            randomParameters2 = OBUtils.randomlySortedArray(sourceSet2);
+            randomParameters1 = OBUtils.getInstance().randomlySortedArray(sourceSet1);
+            randomParameters2 = OBUtils.getInstance().randomlySortedArray(sourceSet2);
             selectedParameters = Arrays.asList(randomParameters1.get(0), randomParameters2.get(0));
             alreadyUsed = false;
             //

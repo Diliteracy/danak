@@ -12,17 +12,22 @@ import android.graphics.RectF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,7 +90,7 @@ public class OC_Hw extends OC_SectionController {
         drawOn.setZPosition(10);
         attachControl(drawOn);
 
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         arrowButton.show();
         arrowButton.highlight();
@@ -340,7 +345,7 @@ public class OC_Hw extends OC_SectionController {
     public void startScene() throws Exception {
         setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
         playAudioQueuedScene("PROMPT", true);
-        reprompt(setStatus(STATUS_WAITING_FOR_DRAG), OBUtils.insertAudioInterval(currentAudio("REMIND"), 300), 4);
+        reprompt(setStatus(STATUS_WAITING_FOR_DRAG), OBUtils.getInstance().insertAudioInterval(currentAudio("REMIND"), 300), 4);
     }
 
     public void drawPoint(PointF point) {
@@ -471,7 +476,7 @@ public class OC_Hw extends OC_SectionController {
                 xboxeswidth += f.width();
                 List<OBPath> arr = letterPaths.get(i);
                 if (arr.size() > 0) {
-                    RectF fp = OBUtils.PathsUnionRect(arr);
+                    RectF fp = OBUtils.getInstance().PathsUnionRect(arr);
                     fp.bottom -= f.bottom;
                     if (fp.bottom > miny)
                         miny = fp.bottom;
@@ -614,7 +619,7 @@ public class OC_Hw extends OC_SectionController {
 
     // mohammad: use OBLabel for hw2
     protected OBGroup loadPaths_persian(String text, int color, float size) {
-        OBLabel label = new OBLabel(text, OBUtils.standardTypeFace(), size);
+        OBLabel label = new OBLabel(text, OBUtils.getInstance().standardTypeFace(), size);
         label.setColour(color);
         label.show();
         return new OBGroup(new ArrayList<>(Collections.singletonList(label)));

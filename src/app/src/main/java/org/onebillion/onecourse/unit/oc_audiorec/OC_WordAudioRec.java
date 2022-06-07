@@ -6,15 +6,15 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,7 +45,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
     {
         super.prepare();
 
-        Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         objectDict.get("frame").setZPosition(12);
         OBControl shutter = objectDict.get("shutter");
@@ -73,7 +73,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
 
         eventsData = new ArrayList<>();
 
-        wordFeedback = OBUtils.getBooleanValue(parameters.get("wordfeedback"));
+        wordFeedback = OBUtils.getInstance().getBooleanValue(parameters.get("wordfeedback"));
 
         loadAudioXML(getConfigPath(currentMode == MODE_WORD ? "wrec1audio.xml" : "wrec2audio.xml"));
 
@@ -116,7 +116,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         super.setSceneXX(scene);
         Map<String,Object> curWord = eventsData.get(eventIndex);
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float textSize = currentMode == MODE_WORD ? applyGraphicScale(120) : applyGraphicScale(140);
         OBFont obFont = new OBFont(font,textSize);
         if(screenImage != null)
@@ -140,7 +140,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
             {
                 int index = feedbackPhoneme.text.indexOf(targetPhoneme.text);
                 int len = targetPhoneme.text.length();
-                RectF bb = OBUtils.getBoundsForSelectionInLabel(index,index+len,feedbackLabel);
+                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index,index+len,feedbackLabel);
                 float left = bb.left;
 
                 feedbackLabel.setHighRange(index,index+len,Color.BLUE);
@@ -189,7 +189,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         try
         {
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
 
             SessionController.getInstance().unitCompleted(this);
         }
@@ -405,8 +405,8 @@ public class OC_WordAudioRec extends OC_AudioRecSection
 
     public void playStartAudio(String name,boolean wait) throws Exception
     {
-        setReplayAudio(OBUtils.insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)) , 300));
-        playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio(name) , 300),wait);
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)) , 300));
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio(name) , 300),wait);
     }
 
     public String audioNameForCategory(String category)

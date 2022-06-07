@@ -5,14 +5,16 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,7 +45,7 @@ public class OC_CountMore_S1n extends OC_SectionController
         OBGroup stop = (OBGroup)objectDict.get("bus_stop");
         bottomLoc = objectDict.get("child_1").bottom();
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float fontSize = 70.0f * stop.height()/338.0f;
         for(int i=0; i<5; i++)
         {
@@ -155,7 +157,7 @@ public class OC_CountMore_S1n extends OC_SectionController
         if(child == objectDict.get(String.format("child_%s",eventAttributes.get("correct"))))
         {
             gotItRight();
-            if(OBUtils.getBooleanValue(eventAttributes.get("tick")))
+            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("tick")))
             {
                 displayTick();
             }
@@ -181,7 +183,7 @@ public class OC_CountMore_S1n extends OC_SectionController
 
             OC_CountMore_S1.hiliteClothes(child,false,this);
             waitForSecs(0.3f);
-            if(!OBUtils.getBooleanValue(eventAttributes.get("tick")))
+            if(!OBUtils.getInstance().getBooleanValue(eventAttributes.get("tick")))
             {
                 displayTick();
                 waitForSecs(0.3f);
@@ -268,7 +270,7 @@ public class OC_CountMore_S1n extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        OBMisc.doSceneAudio(4, setStatus(OBUtils.getBooleanValue(eventAttributes.get("drag")) ? STATUS_WAITING_FOR_DRAG : STATUS_AWAITING_CLICK), this);
+        OBMisc.doSceneAudio(4, setStatus(OBUtils.getInstance().getBooleanValue(eventAttributes.get("drag")) ? STATUS_WAITING_FOR_DRAG : STATUS_AWAITING_CLICK), this);
     }
 
 

@@ -3,17 +3,18 @@ package org.onebillion.onecourse.mainui.menu;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.core.date.DayHelper;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -71,7 +72,7 @@ public class DisallowHourMenu extends OC_Menu implements IDisallowHourMenu {
 
         ConfigManager.getInstance()
                 .updateConfigPaths("menu", true, "fa");
-        MainViewController()
+        OBMainViewController.getInstance()
                 .pushViewControllerWithInstance(this, false, true,
                         parameters, true);
     }

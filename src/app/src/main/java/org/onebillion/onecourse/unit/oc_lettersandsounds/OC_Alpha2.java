@@ -4,14 +4,14 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -74,7 +74,7 @@ public class OC_Alpha2 extends OC_Alpha1
         float offset = applyGraphicScale(140);
         if(endpos.x > startpos.x)
             offset = -offset;
-        Path bez = OBUtils.SimplePath(startpos, endpos, offset);
+        Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
         anims.add(OBAnim.pathMoveAnim(lab,bez,false,0));
         float angle = (float)(2.0 * Math.PI);
         if(endpos.x < bounds().width() / 2.0)
@@ -84,7 +84,7 @@ public class OC_Alpha2 extends OC_Alpha1
 
     public void tumbleOut() throws Exception
     {
-        List<String> looseletters = OBUtils.randomlySortedArray(targetLetters);
+        List<String> looseletters = OBUtils.getInstance().randomlySortedArray(targetLetters);
         List<OBLabel> looselabels = new ArrayList<>();
         List<OBAnim> anims = new ArrayList<>();
         int i = 0;

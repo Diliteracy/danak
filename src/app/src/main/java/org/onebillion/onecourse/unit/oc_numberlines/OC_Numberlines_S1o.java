@@ -4,17 +4,18 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,8 +44,8 @@ public class OC_Numberlines_S1o extends OC_SectionController
         ((OBPath)bottomBar).sizeToBoundingBoxIncludingStroke();
         OBGroup workrect = (OBGroup) objectDict.get("workrect");
         workrect.setScale(1);
-        float newHeight = bottomBar.top() - (MainViewController().topRightButton.position().y +
-                MainViewController().topRightButton.height()) - bounds().height() * 0.03f;
+        float newHeight = bottomBar.top() - (OBMainViewController.getInstance().topRightButton.position().y +
+                OBMainViewController.getInstance().topRightButton.height()) - bounds().height() * 0.03f;
         float newWidth = workrect.width() * newHeight / workrect.height();
         workrect.setAnchorPoint(new PointF(0.5f, 1));
         if (newWidth < 0.96 * bounds().width())
@@ -326,7 +327,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        if(OBUtils.getBooleanValue(eventAttributes.get("drag")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("drag")))
         {
             OBMisc.doSceneAudio(4,setStatus(STATUS_WAITING_FOR_DRAG),this);
         }
@@ -425,7 +426,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
     {
         ((OBPath)control).sizeToBoundingBoxIncludingStroke();
         control.setBottom(objectDict.get("bottombar").top());
-        int size = OBUtils.getIntValue((String)control.attributes().get("size"));
+        int size = OBUtils.getInstance().getIntValue((String)control.attributes().get("size"));
         List<OBControl> arr = new ArrayList<>();
         for(int i = 1; i <= size; i++)
         {
@@ -443,7 +444,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
             arr.add(con);
         }
 
-        OBLabel label = new OBLabel(String.format("%s",size), OBUtils.standardTypeFace(), 60*arr.get(0).height()/41.5f);
+        OBLabel label = new OBLabel(String.format("%s",size), OBUtils.getInstance().standardTypeFace(), 60*arr.get(0).height()/41.5f);
         label.setPosition(OB_Maths.locationForRect(0.5f,2f,arr.get(0).getWorldFrame()));
         label.setZPosition(1.5f);
         label.setColour(Color.BLACK);

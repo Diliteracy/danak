@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,7 +40,7 @@ public class OC_PrepM3 extends OC_PrepMWithVideo
         loadEvent("master");
         eventColours = OBMisc.loadEventColours(this);
         additionMode = parameters.get("mode").equals("add");
-        maxNum = OBUtils.getIntValue(parameters.get("max"));
+        maxNum = OBUtils.getInstance().getIntValue(parameters.get("max"));
         loadEquationList();
         events = new ArrayList<>();
         for(int i=1; i<=equationList.size(); i++)

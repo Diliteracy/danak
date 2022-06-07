@@ -1,22 +1,22 @@
 package org.onebillion.onecourse.unit.oc_lettersandsounds;
 
+import static org.onebillion.utils.OB_Maths.randomInt;
+
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.randomInt;
 
 /**
  * Created by pedroloureiro on 12/02/2018.
@@ -29,7 +29,7 @@ public class OC_Th7 extends OC_TalkingHead
 
     public void miscSetUp ()
     {
-        wordComponents = OBUtils.LoadWordComponentsXML(true);
+        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
         //
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         breakdown_syllable = parameters.get("breakdown").equals("syllable");

@@ -1,21 +1,20 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.onebillion.utils.OB_Maths.OffsetPoint;
+
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.LoadWordComponentsXML;
-import static org.onebillion.onecourse.core.utils.OB_Maths.OffsetPoint;
 
 public class OC_PlayZoneTrace2 extends OC_PlayZoneTrace
 {
@@ -31,8 +30,8 @@ public class OC_PlayZoneTrace2 extends OC_PlayZoneTrace
     public void miscSetUp()
     {
         groupList = new ArrayList<>();
-        word = OBUtils.coalesce(parameters.get("word") , "fc_dog");
-        wordDict = LoadWordComponentsXML(true);
+        word = OBUtils.getInstance().coalesce(parameters.get("word") , "fc_dog");
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         wordText = wordDict.get(word).text;
 
         events = new ArrayList(Arrays.asList("word","b","worddone"));

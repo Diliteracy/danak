@@ -1,19 +1,19 @@
 package org.onebillion.onecourse.unit.oc_counting4to6;
 
+import static org.onebillion.utils.OB_Maths.PointDistance;
+
 import android.graphics.Path;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_DragNumbersToSlots;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
 
 import java.util.Collections;
 import java.util.EnumSet;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.SimplePath;
-import static org.onebillion.onecourse.core.utils.OB_Maths.PointDistance;
 
 /**
  * Created by pedroloureiro on 30/03/2017.
@@ -65,7 +65,7 @@ public class OC_Counting4To6_S4 extends OC_Generic_DragNumbersToSlots
                 OBControl number = objectDict.get(String.format("number_%s", i));
                 PointF originalPosition = (PointF) number.propertyValue("originalPosition");
                 float distance = PointDistance(number.position(), originalPosition);
-                Path path = SimplePath(number.position(), originalPosition, -distance / 5);
+                Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, -distance / 5);
                 OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
                 OBAnimationGroup.runAnims(Collections.singletonList(anim), 0.3, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
                 waitForSecs(0.1f);
@@ -98,7 +98,7 @@ public class OC_Counting4To6_S4 extends OC_Generic_DragNumbersToSlots
             //
             PointF originalPosition = (PointF) number.propertyValue("originalPosition");
             float distance = PointDistance(number.position(), originalPosition);
-            Path path = SimplePath(number.position(), originalPosition, -distance / 5);
+            Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, -distance / 5);
             OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
             OBAnimationGroup.runAnims(Collections.singletonList(anim), 0.3, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
             //

@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_shapes;
 
-import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
+import org.onebillion.widget.OBControl;
 
 import java.util.EnumSet;
 

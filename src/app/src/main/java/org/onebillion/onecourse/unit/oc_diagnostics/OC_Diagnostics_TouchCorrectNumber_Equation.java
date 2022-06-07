@@ -1,19 +1,5 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
-import android.graphics.Color;
-
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kDistractorsNumberRange;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberOperator;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberOperatorAddition;
@@ -21,6 +7,20 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kOptionsNumberRange;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
+import android.graphics.Color;
+
+import org.onebillion.onecourse.unit.generic.OC_Generic;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 
 public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_TouchCorrectNumber
@@ -32,7 +32,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         String number = (String) currentQuestion.correctAnswers.get(0);
         //
-        MainActivity.log("Correct answer is [%s]", number);
+        OBLogger.log("Correct answer is [%s]", number);
         //
         List promptAudio = getAudioForScene(scene, "PROMPT");
         setReplayAudio(promptAudio);
@@ -52,7 +52,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
         OBControl equationBox = objectDict.get("equation");
         if (equationBox == null) return;
         //
-        OBLabel equationLabel = OC_Generic.action_createLabelForControl(equationBox, equation, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+        OBLabel equationLabel = OC_Generic.action_createLabelForControl(equationBox, equation, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
         inertObjects.add(equationLabel);
         //
         attachControl(equationLabel);
@@ -81,7 +81,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectNumber_Equation:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectNumber_Equation:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         //
@@ -144,11 +144,11 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
             List possibleDistractors = new ArrayList();
             possibleDistractors.addAll(allDistractors);
             possibleDistractors.remove(correctAnswer);
-            possibleDistractors = OBUtils.randomlySortedArray(possibleDistractors);
+            possibleDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
             //
             List distractors = possibleDistractors.subList(0, possibleAnswerCount - 1);
             distractors.add(correctAnswer);
-            distractors = OBUtils.randomlySortedArray(distractors);
+            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
             //
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

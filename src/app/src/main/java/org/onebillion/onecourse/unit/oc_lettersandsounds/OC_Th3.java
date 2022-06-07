@@ -3,10 +3,11 @@ package org.onebillion.onecourse.unit.oc_lettersandsounds;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -151,7 +152,7 @@ public class OC_Th3 extends OC_Th2
         waitForSecs(0.3);
         //
         action_playNextDemoSentence(false); // Remember, this lets you listen again.
-        PointF replayAudioPosition = OB_Maths.locationForRect(0.5f, 1.1f, new RectF(MainViewController().topRightButton.frame));
+        PointF replayAudioPosition = OB_Maths.locationForRect(0.5f, 1.1f, new RectF(OBMainViewController.getInstance().topRightButton.frame));
         movePointerToPoint(replayAudioPosition, 10f, 1.2f, true);
         waitAudio();
         waitForSecs(0.7);

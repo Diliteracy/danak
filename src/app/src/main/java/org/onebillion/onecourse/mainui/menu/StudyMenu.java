@@ -9,22 +9,23 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.core.date.DayHelper;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.model.OB_MutFloat;
+import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -62,7 +63,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         localisations = loadLocalisations(getLocalPath("_localisations.xml"));
 
         // bottom right label
-        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.standardTypeFace(),
+        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.getInstance().standardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
         bottomRightLabel.setString("---");
@@ -90,7 +91,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }
@@ -166,7 +167,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         OBGroup star = (OBGroup) objectDict.get("top_bar_star_1").copy();
         box.setFrame(box.left(), star.height(), box.right(), box.bottom() + star.height());
         @SuppressLint("DefaultLocale") String dayName = this.localisations.get(String.format("day_%s", dayNum));
-        OBLabel label = new OBLabel(dayName, OBUtils.standardTypeFace(), box.height() / 82.0f * 80);
+        OBLabel label = new OBLabel(dayName, OBUtils.getInstance().standardTypeFace(), box.height() / 82.0f * 80);
         label.setColour(Color.BLACK);
         label.setPosition(box.position());
         label.hide();
@@ -345,7 +346,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
             path.setStrokeColor(Color.TRANSPARENT);
         } else {
             path.setFillColor(Color.WHITE);
-            path.setStrokeColor(OBUtils.colorFromRGBString(
+            path.setStrokeColor(OBUtils.getInstance().colorFromRGBString(
                     ConfigManager.getInstance().getStarBorderColor()
             ));
         }

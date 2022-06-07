@@ -1,5 +1,9 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_TEXT;
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.Path;
@@ -8,28 +12,29 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.opengl.OBRenderer;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
 import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBScrollingText;
-import org.onebillion.onecourse.widget.OBShaderControl;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
+import org.onebillion.opengl.OBRenderer;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBScrollingText;
+import org.onebillion.widget.OBShaderControl;
+import org.onebillion.widget.OBVideoPlayer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -75,7 +80,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
-                MainViewController()
+                OBMainViewController.getInstance()
                         .pushViewControllerWithInstance(PlayZoneMenu.this, false,
                                 true, parameters, false);
             }
@@ -142,7 +147,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         backButton.setProperty("activated", false);
 
         if (parameters != null)
-            boxTouchMode = OBUtils.getBooleanValue(parameters.get("intro"));
+            boxTouchMode = OBUtils.getInstance().getBooleanValue(parameters.get("intro"));
         else
             boxTouchMode = false;
 
@@ -362,7 +367,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 playAudio(null);
                 goBack();
                 SessionController.getInstance().onBackButtonClicked(this,
-                        OBMainViewController.MainViewController().topController());
+                        OBMainViewController.getInstance().topController());
                 return true;
 
             } else {
@@ -425,7 +430,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 videoPlayer.stop();
                 finishVideoPlaying(videoPlayer);
             } catch (Exception e) {
-                MainActivity.log("Error stopping video: " + e.getMessage());
+                OBLogger.log("Error stopping video: " + e.getMessage());
             }
         } else {
             animateMedia(currentMediaLayer, false);
@@ -866,7 +871,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         PointF videoIconLoc = thumbnail.getWorldPosition();
         String videoFilePath = PlayZoneMediaUtils.pathToMedia(parameters.get("video"));
 
-        AssetFileDescriptor afd = OBUtils.getAssetFileDescriptorForPath(videoFilePath);
+        AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
         videoPlayer.setPosition(videoIconLoc);
         videoPlayer.setScale(targetScale);
 
@@ -973,7 +978,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
 
     private void doButtonDemo(List<String> audio, long time) throws Exception {
         OBControl backButton = objectDict.get("button_back");
-        if (MainViewController().topController() != this)
+        if (OBMainViewController.getInstance().topController() != this)
             return;
         playAudio(audio.get(0));
         for (int i = 0; i < 3; i++) {
@@ -1024,7 +1029,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             try {
                 viewLock.lock();
 
-                boolean firstEnter = OBUtils.getBooleanValue(parameters.get("first"));
+                boolean firstEnter = OBUtils.getInstance().getBooleanValue(parameters.get("first"));
                 String scene = firstEnter ? "playzone_1" : "playzone_default";
 
                 final OBGroup box = (OBGroup) objectDict.get("box");
@@ -1050,7 +1055,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 playAudioQueued((List<Object>) (Object) getAudioForScene(scene, "DEMO"), true);
 
                 playSfxAudio("lid_open", false);
-                animateFrames(OBUtils.getFramesList("lid_", 0, 4),
+                animateFrames(OBUtils.getInstance().getFramesList("lid_", 0, 4),
                         0.05f, box);
                 waitSFX();
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(1, box.objectDict.get("glow")))
@@ -1081,7 +1086,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 waitForSecs(0.5f);
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(0, box.objectDict.get("glow")))
                         , 0.2, true, OBAnim.ANIM_LINEAR, this);
-                animateFrames(OBUtils.getFramesList("lid_", 4, 0), 0.05f, box);
+                animateFrames(OBUtils.getInstance().getFramesList("lid_", 4, 0), 0.05f, box);
 
                 waitForSecs(0.3f);
                 boolean animateMediaIcons = mediaThumbnails.size() > 0;
@@ -1215,7 +1220,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             attachControl(newIcon);
             OBControl vidFrame = mediaThumbnails.get(0);
             float distance = OB_Maths.PointDistance(newIcon.position(), vidFrame.getWorldPosition());
-            Path bezPath = OBUtils.SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance / 5);
+            Path bezPath = OBUtils.getInstance().SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance / 5);
 
             OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(newIcon, bezPath, false, 0),
                     OBAnim.scaleAnim(1f, newIcon),
@@ -1258,18 +1263,18 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     public void playMedia(int typeId, Map<String, String> parameters, int thumbnailIndex) {
         OBUtils.runOnOtherThread(() -> {
             OBGroup thumbnail = mediaThumbnails.get(thumbnailIndex);
-            if (typeId == PlayZoneMediaUtils.MEDIA_VIDEO) {
+            if (typeId == MEDIA_VIDEO) {
                 loadVideoForMedia(parameters, thumbnail);
                 mediaIsPlaying = true;
                 setStatus(STATUS_AWAITING_CLICK);
-            } else if (typeId == PlayZoneMediaUtils.MEDIA_TEXT) {
+            } else if (typeId == MEDIA_TEXT) {
                 OBUtils.runOnMainThread(
                         () -> {
                             if (parameters.containsKey("theme") && parameters.containsKey("text")) {
                                 String params = "typewrite/readonly=true";
                                 params += "/theme=" + parameters.get("theme");
                                 params += "/text=" + parameters.get("text");
-                                MainViewController().pushViewController(OC_PlayZoneTypewrite.class,
+                                OBMainViewController.getInstance().pushViewController(OC_PlayZoneTypewrite.class,
                                         true, true, params, false, true,
                                         new RectF(thumbnail.getWorldFrame()));
                             } else {
@@ -1278,14 +1283,14 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                         }
                 );
 
-            } else if (typeId == PlayZoneMediaUtils.MEDIA_DOODLE) {
+            } else if (typeId == MEDIA_DOODLE) {
                 OBUtils.runOnMainThread(
                         () -> {
                             if (parameters.containsKey("theme") && parameters.containsKey("doodle")) {
                                 String params = "doodle/readonly=true";
                                 params += "/theme=" + parameters.get("theme");
                                 params += "/doodle=" + parameters.get("doodle");
-                                MainViewController().pushViewController(OC_Doodle.class,
+                                OBMainViewController.getInstance().pushViewController(OC_Doodle.class,
                                         true, true, params, false, true,
                                         new RectF(thumbnail.getWorldFrame()));
 

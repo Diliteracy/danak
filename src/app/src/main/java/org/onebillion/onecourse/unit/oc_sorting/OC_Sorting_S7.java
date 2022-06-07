@@ -5,12 +5,12 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -94,7 +94,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         }
         cards = crds;
         //deleteControls("group.*");
-        List<OBControl> rcards = OBUtils.randomlySortedArray(cards);
+        List<OBControl> rcards = OBUtils.getInstance().randomlySortedArray(cards);
         if (adjustTable)
         {
             rcards.remove(cards.get(0));

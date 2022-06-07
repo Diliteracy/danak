@@ -1,8 +1,12 @@
 package org.onebillion.onecourse.unit.oc_echobox;
 
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import static org.onebillion.media.OBGeneralAudioPlayer.OBAP_FINISHED;
+import static org.onebillion.media.OBGeneralAudioPlayer.OBAP_PLAYING;
+import static org.onebillion.media.OBGeneralAudioPlayer.OBAP_PREPARING;
+import static org.onebillion.utils.OBUtils.runOnMainThread;
+import static org.onebillion.utils.OBUtils.runOnOtherThread;
+import static org.onebillion.utils.OB_Maths.randomInt;
+import static org.onebillion.utils.OB_Maths.rndom;
 
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
@@ -10,35 +14,29 @@ import android.graphics.PointF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioBufferPlayer;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.media.OBGeneralAudioRecorder;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBTimer;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.keepchildreninschool.core.FileUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioBufferPlayer;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.media.OBGeneralAudioRecorder;
+import org.onebillion.model.OBFont;
+import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBTimer;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.media.OBGeneralAudioPlayer.OBAP_FINISHED;
-import static org.onebillion.onecourse.core.media.OBGeneralAudioPlayer.OBAP_PLAYING;
-import static org.onebillion.onecourse.core.media.OBGeneralAudioPlayer.OBAP_PREPARING;
-import static org.onebillion.onecourse.core.utils.OBUtils.LoadWordComponentsXML;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
-import static org.onebillion.onecourse.core.utils.OBUtils.runOnMainThread;
-import static org.onebillion.onecourse.core.utils.OBUtils.runOnOtherThread;
-import static org.onebillion.onecourse.core.utils.OB_Maths.randomInt;
-import static org.onebillion.onecourse.core.utils.OB_Maths.rndom;
 
 public class OC_EchoBox extends OC_SectionController
 {
@@ -67,7 +65,7 @@ public class OC_EchoBox extends OC_SectionController
         try {
             if (xmlPath != null) {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 OBXMLNode root = xl.get(0);
 
                 List<OBXMLNode> nodes = root.childrenOfType("prompt");
@@ -95,7 +93,7 @@ public class OC_EchoBox extends OC_SectionController
             if(xmlPath != null)
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
                 xmlNode = xl.get(0);
                 for(OBXMLNode phrasenode : xmlNode.childrenOfType(comp))
                 {
@@ -250,7 +248,7 @@ public class OC_EchoBox extends OC_SectionController
         try
         {
             long token = takeSequenceLockInterrupt(true);
-            AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(audioFile);
+            AssetFileDescriptor fd = OBUtils.getInstance().getAssetFileDescriptorForPath(audioFile);
             playFile(fd,fromSecs,toSecs,2.0f);
             int idx = 0;
             while(effectPlayer.getState() < OBAP_PLAYING)
@@ -262,7 +260,7 @@ public class OC_EchoBox extends OC_SectionController
             while(effectPlayer.getState() == OBAP_PLAYING && playToken == effectPlayer.playToken)
             {
                 float av = effectPlayer.averagePower();
-                MainActivity.log("av %g",av);
+                OBLogger.log("av %g",av);
                 if(av < 0.01)
                     idx = 0;
                 int fno = indices.get(idx);
@@ -567,7 +565,7 @@ public class OC_EchoBox extends OC_SectionController
 
     public void setUpLabel(String txt)
     {
-        OBFont font = StandardReadingFontOfSize(textSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         if(mainLabel != null)
         {
             detachControl(mainLabel);
@@ -742,7 +740,7 @@ public class OC_EchoBox extends OC_SectionController
                     recorder.stopRecording();
                 timeRecordingStart = SystemClock.uptimeMillis();
                 timeFirstSound = timeLastSound = 0;
-                recorder.startRecordingToPath(OBUtils.getFilePathForTempFile(weakthis),10);
+                recorder.startRecordingToPath(FileUtils.getInstance().getFilePathForTempFile(),10);
                 startTimer();
                 shouldFlickEars = true;
                 runOnOtherThread(new OBUtils.RunLambda()
@@ -864,7 +862,7 @@ public class OC_EchoBox extends OC_SectionController
 
     public void setUpPart2()
     {
-        wordDict = LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String s = parameters.get("words");
         words = Arrays.asList(s.split(","));
         sentenceDict = loadComponent("sentence",getLocalPath("sentences.xml"));
@@ -968,10 +966,10 @@ public class OC_EchoBox extends OC_SectionController
             long currentTime = SystemClock.uptimeMillis();
             recordingDuration = currentTime - timeRecordingStart;
             float val = recorder.getAveragePower();
-            MainActivity.log("%g",val);
+            OBLogger.log("%g",val);
             if(val > AUDIBLE_THRESHOLD)
             {
-                MainActivity.log("currenttime %s",recordingDuration);
+                OBLogger.log("currenttime %s",recordingDuration);
                 timeLastSound = currentTime;
                 if(timeFirstSound == 0)
                     timeFirstSound = timeLastSound;
@@ -1063,7 +1061,7 @@ public class OC_EchoBox extends OC_SectionController
 
     public void touchDownAtPoint(final PointF pt,View v)
     {
-        //MainActivity.log(">>>>>>>>>>>>>");
+        //OBLogger.log(">>>>>>>>>>>>>");
         if(status() == STATUS_AWAITING_CLICK)
         {
             setStatus(STATUS_CHECKING);

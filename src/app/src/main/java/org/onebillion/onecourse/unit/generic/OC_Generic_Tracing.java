@@ -7,17 +7,17 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBStroke;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.OC_Tracer;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBStroke;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -346,7 +346,7 @@ public class OC_Generic_Tracing extends OC_Tracer
 
     public void tracing_setup (final Integer number)
     {
-//        MainActivity.log("tracing_setup: " + number);
+//        OBLogger.log("tracing_setup: " + number);
         new OBRunnableSyncUI()
         {
             public void ex ()
@@ -417,7 +417,7 @@ public class OC_Generic_Tracing extends OC_Tracer
             newOBPath.setFillColor(0);
             newOBPath.setLineWidth(swollenLineWidth);
         }
-        MainActivity.log("Now serving " + newOBPaths.size());
+        OBLogger.log("Now serving " + newOBPaths.size());
         OBGroup grp = new OBGroup((List<OBControl>) (Object) newOBPaths);
         return grp;
     }

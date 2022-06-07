@@ -6,18 +6,18 @@ import android.graphics.Typeface;
 import android.util.ArraySet;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,7 +52,7 @@ public class OC_Grid33Sp extends OC_Grid33S
         events.add("c");
         events.add("d");
         events.add("e");
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         letterDict = LoadLetterXML(getLocalPath("letters.xml"));
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
         bigTextSize = textSize;
@@ -96,7 +96,7 @@ public class OC_Grid33Sp extends OC_Grid33S
             usedSet.add(rw.text.substring(i, i + 1));
         int target =(int)squares.size();
         List<String> ls = (List<String>)(Object)Arrays.asList(letterDict.keySet().toArray());
-        List<String> someLetters = OBUtils.randomlySortedArray(ls);
+        List<String> someLetters = OBUtils.getInstance().randomlySortedArray(ls);
         for(String l : someLetters)
         {
             if(!usedSet.contains(l))
@@ -129,7 +129,7 @@ public class OC_Grid33Sp extends OC_Grid33S
             }
             i++;
         }
-        return OBUtils.randomlySortedArray(Arrays.asList(usedSet.toArray()));
+        return OBUtils.getInstance().randomlySortedArray(Arrays.asList(usedSet.toArray()));
     }
 
     public void highlightDash(int i)
@@ -142,7 +142,7 @@ public class OC_Grid33Sp extends OC_Grid33S
 
     public OBLabel setUpWordLabel(String tx)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         OBLabel label = new OBLabel(tx,tf,bigTextSize);
         label.setColour(Color.BLACK);
         float h = label.baselineOffset();
@@ -153,7 +153,7 @@ public class OC_Grid33Sp extends OC_Grid33S
 
     public void setUpWordLabels()
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         OBLabel label = new OBLabel(currWord,tf,textSize);
         List<Float> lefts = new ArrayList<>();
         for(int i = 0;i < currWord.length();i++)
@@ -188,7 +188,7 @@ public class OC_Grid33Sp extends OC_Grid33S
     {
         if(mainLabel != null)
             detachControl(mainLabel);
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         mainLabel = new OBLabel(tx,tf,bigTextSize);
         mainLabel.setColour(Color.BLACK);
         float h = mainLabel.baselineOffset();

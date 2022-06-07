@@ -4,14 +4,14 @@ import android.graphics.PointF;
 import android.util.Log;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,9 +39,9 @@ public class OC_Sm1 extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         highlightswatch = (OBPath)objectDict.get("highlightswatch");
         needDemo = false;
@@ -97,7 +97,7 @@ public class OC_Sm1 extends OC_Wordcontroller
     public List<String> wordsNotStartingWith(int nowords,String sound)
     {
         List<String> result = new ArrayList<>();
-        List<String> wids = OBUtils.VeryRandomlySortedArray(words);
+        List<String> wids = OBUtils.getInstance().VeryRandomlySortedArray(words);
         for(String wid : wids)
         {
             OBWord rw =(OBWord )wordDict.get(wid);
@@ -136,7 +136,7 @@ public class OC_Sm1 extends OC_Wordcontroller
             im.setProperty("word",s);
         }
         int i = 0;
-        screenPics = OBUtils.randomlySortedArray(pics);
+        screenPics = OBUtils.getInstance().randomlySortedArray(pics);
         List screenWords = new ArrayList<>();
         for(OBImage img : screenPics)
         {
@@ -198,7 +198,7 @@ public class OC_Sm1 extends OC_Wordcontroller
         List audio = currentAudio("PROMPT");
         if(audio != null)
         {
-            playAudioQueued(OBUtils.insertAudioInterval(audio, 300));
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio, 300));
             waitForSecs(0.1);
             waitAudio();
         }

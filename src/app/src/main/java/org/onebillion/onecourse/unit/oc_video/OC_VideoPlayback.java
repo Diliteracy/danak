@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.unit.oc_video;
 
+import static org.onebillion.animation.OBAnim.ANIM_EASE_IN_EASE_OUT;
+
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -9,26 +11,29 @@ import android.media.MediaPlayer;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.core.utils.Constants;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBTextLayer;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
-import org.onebillion.onecourse.opengl.OBRenderer;
+import com.yandex.metrica.YandexMetrica;
+
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.opengl.OBRenderer;
+import org.onebillion.utils.Constants;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.widget.OBVideoPlayer;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,10 +41,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-
-import static org.onebillion.onecourse.core.animation.OBAnim.ANIM_EASE_IN_EASE_OUT;
-
-import com.yandex.metrica.YandexMetrica;
 
 /**
  * Created by pedroloureiro on 07/02/2017.
@@ -89,7 +90,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface plainFont ()
     {
         if (plain == null)
-            plain = OBUtils.standardTypeFace();
+            plain = OBUtils.getInstance().standardTypeFace();
         return plain;
     }
 
@@ -97,7 +98,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface boldFont ()
     {
         if (bold == null)
-            bold = OBUtils.standardTypeFace();
+            bold = OBUtils.getInstance().standardTypeFace();
         return bold;
     }
 
@@ -105,7 +106,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface italicFont ()
     {
         if (italic == null)
-            italic = OBUtils.standardTypeFace();
+            italic = OBUtils.getInstance().standardTypeFace();
         return italic;
     }
 
@@ -113,7 +114,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface boldItalicFont ()
     {
         if (boldItalic == null)
-            boldItalic = OBUtils.standardTypeFace();
+            boldItalic = OBUtils.getInstance().standardTypeFace();
         return boldItalic;
     }
 
@@ -154,7 +155,7 @@ public class OC_VideoPlayback extends OC_SectionController
 
     public void cleanUp ()
     {
-        MainActivity.log("OC_VideoPlayback:cleanUp");
+        OBLogger.log("OC_VideoPlayback:cleanUp");
         //
         if (videoPlayer != null)
         {
@@ -170,7 +171,7 @@ public class OC_VideoPlayback extends OC_SectionController
         currentVideoIndex++;
         if (currentVideoIndex >= videoPlaylist.size())
         {
-            MainActivity.log("OC_VideoPlayback:playNextVideo:reached the end of the playlist");
+            OBLogger.log("OC_VideoPlayback:playNextVideo:reached the end of the playlist");
             return;
         }
         //
@@ -205,7 +206,7 @@ public class OC_VideoPlayback extends OC_SectionController
     {
         if (subtitleIndex >= subtitleList.size())
         {
-            MainActivity.log("OC_VideoPlayback:nextSubtitleHasPause:reached the end of the subtitle for this video");
+            OBLogger.log("OC_VideoPlayback:nextSubtitleHasPause:reached the end of the subtitle for this video");
             return false;
         }
         //
@@ -219,7 +220,7 @@ public class OC_VideoPlayback extends OC_SectionController
     {
         if (currentVideoIndex != videoIndex)
         {
-            MainActivity.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
+            OBLogger.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
             return;
         }
         //
@@ -231,7 +232,7 @@ public class OC_VideoPlayback extends OC_SectionController
             //
             if (subtitleIndex >= subtitleList.size())
             {
-                MainActivity.log("OC_VideoPlayback:showSubtitle:reached the end of the subtitle for this video");
+                OBLogger.log("OC_VideoPlayback:showSubtitle:reached the end of the subtitle for this video");
                 return;
             }
             //
@@ -265,7 +266,7 @@ public class OC_VideoPlayback extends OC_SectionController
             //
             objectDict.put("subtitle", label);
             //
-            //MainActivity.log("OC_VideoPlayback:showSubtitle:attaching new subtitle");
+            //OBLogger.log("OC_VideoPlayback:showSubtitle:attaching new subtitle");
             //
             OBUtils.runOnMainThread(new OBUtils.RunLambda()
             {
@@ -292,7 +293,7 @@ public class OC_VideoPlayback extends OC_SectionController
                     //
                     if (currentVideoIndex != videoIndex)
                     {
-                        MainActivity.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
+                        OBLogger.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
                         return;
                     }
                 }
@@ -321,7 +322,7 @@ public class OC_VideoPlayback extends OC_SectionController
                 int excess = end - currentPosition;
                 if (currentPosition == -1) excess = 10;
                 //
-                MainActivity.log("OC_VideoPlayback:showSubtitle:waiting for subtitle:" + excess);
+                OBLogger.log("OC_VideoPlayback:showSubtitle:waiting for subtitle:" + excess);
                 //
                 try
                 {
@@ -332,7 +333,7 @@ public class OC_VideoPlayback extends OC_SectionController
                         //
                         if (currentVideoIndex != videoIndex)
                         {
-                            MainActivity.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
+                            OBLogger.log("OC_VideoPLayback:showSubtitle:mismatch of video index and current video index in scene. aborting");
                             return;
                         }
                         //
@@ -341,7 +342,7 @@ public class OC_VideoPlayback extends OC_SectionController
                 }
                 catch (Exception e)
                 {
-                    MainActivity.log("OC_VideoPlayback:showSubtitle:exception caught");
+                    OBLogger.log("OC_VideoPlayback:showSubtitle:exception caught");
                     e.printStackTrace();
                 }
                 //
@@ -366,7 +367,7 @@ public class OC_VideoPlayback extends OC_SectionController
         String subtitles = videoXMLDict.get(videoID).attributeStringValue("subtitles");
         if (subtitles == null || subtitles.equalsIgnoreCase(""))
         {
-            MainActivity.log("OC_VideoPlayback:loadSubtitles: subtitles not set for video " + videoID);
+            OBLogger.log("OC_VideoPlayback:loadSubtitles: subtitles not set for video " + videoID);
             return;
         }
         //
@@ -374,13 +375,13 @@ public class OC_VideoPlayback extends OC_SectionController
         //
         if (srtPath == null)
         {
-            MainActivity.log("OC_VideoPlayback:loadSubtitles: couldn't find subtitles for video " + videoID);
+            OBLogger.log("OC_VideoPlayback:loadSubtitles: couldn't find subtitles for video " + videoID);
             return;
         }
         //
         try
         {
-            Scanner scanner = new Scanner(OBUtils.getInputStreamForPath(srtPath));
+            Scanner scanner = new Scanner(OBUtils.getInstance().getInputStreamForPath(srtPath));
             String line;
             //
             while (scanner.hasNextLine() && !_aborting)
@@ -397,8 +398,8 @@ public class OC_VideoPlayback extends OC_SectionController
                 String[] timestamps = line.split(" --> ");
                 if (timestamps.length != 2)
                 {
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 timestamps in line: " + line);
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 timestamps in line: " + line);
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
                     return;
                 }
                 //
@@ -417,15 +418,15 @@ public class OC_VideoPlayback extends OC_SectionController
                 String[] topParts = timestamps[0].split(",");
                 if (topParts.length != 2)
                 {
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 components separated by , in timestamp: " + timestamps[0]);
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 components separated by , in timestamp: " + timestamps[0]);
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
                     return;
                 }
                 String[] parts = topParts[0].split(":");
                 if (parts.length != 3)
                 {
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles --> unable to find 3 components separated by : in timestamp: " + timestamps[0]);
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles --> unable to find 3 components separated by : in timestamp: " + timestamps[0]);
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
                     return;
                 }
                 int hours = Integer.parseInt(parts[0]);
@@ -450,15 +451,15 @@ public class OC_VideoPlayback extends OC_SectionController
                 topParts = timestamps[1].split(",");
                 if (topParts.length != 2)
                 {
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 components separated by , in timestamp: " + timestamps[1]);
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles --> unable to find 2 components separated by , in timestamp: " + timestamps[1]);
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
                     return;
                 }
                 parts = topParts[0].split(":");
                 if (parts.length != 3)
                 {
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles --> unable to find 3 components separated by : in timestamp: " + timestamps[1]);
-                    MainActivity.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles --> unable to find 3 components separated by : in timestamp: " + timestamps[1]);
+                    OBLogger.log("OC_VideoPlayback:loadSubtitles.Unable to continue loading subtitles");
                     return;
                 }
                 hours = Integer.parseInt(parts[0]);
@@ -491,7 +492,7 @@ public class OC_VideoPlayback extends OC_SectionController
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_VideoPlayback:loadSubtitles:exception caught while reading srt " + srtPath);
+            OBLogger.log("OC_VideoPlayback:loadSubtitles:exception caught while reading srt " + srtPath);
             e.printStackTrace();
         }
     }
@@ -506,7 +507,7 @@ public class OC_VideoPlayback extends OC_SectionController
         try
         {
             OBXMLManager xmlManager = new OBXMLManager();
-            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
             OBXMLNode xmlNode = xl.get(0);
             List<OBXMLNode> videoXMLs = xmlNode.childrenOfType("video");
             for (OBXMLNode n : videoXMLs)
@@ -518,7 +519,7 @@ public class OC_VideoPlayback extends OC_SectionController
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_VideoPlayback:loadPlaylist:exception caught while loading " + playlistxml);
+            OBLogger.log("OC_VideoPlayback:loadPlaylist:exception caught while loading " + playlistxml);
             e.printStackTrace();
         }
     }
@@ -547,18 +548,18 @@ public class OC_VideoPlayback extends OC_SectionController
             OBImage im = loadImageWithName(frame, new PointF(), new RectF(), false);
             if (im == null)
             {
-                MainActivity.log("NULL IMAGE " + frame);
+                OBLogger.log("NULL IMAGE " + frame);
             }
             if (movieFolder == null)
             {
                 String f = OBImageManager.sharedImageManager().getImgPath(frame);
-                f = OBUtils.stringByDeletingLastPathComponent(f);
-                f = OBUtils.stringByDeletingLastPathComponent(f);
+                f = OBUtils.getInstance().stringByDeletingLastPathComponent(f);
+                f = OBUtils.getInstance().stringByDeletingLastPathComponent(f);
                 // mohammad: if thumbnail is a placeholder, search in default video folder for the actual video file
                 if (f.equals("placeholders"))
                     movieFolder = "oc-video/img/movies";
                 else
-                    movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
+                    movieFolder = OBUtils.getInstance().stringByAppendingPathComponent(f, "movies");
             }
             videoPreviewImages.add(im);
             im.setPosition(videoPreviewX + idx * videoPreviewXOffset, videoPreviewTopY);
@@ -624,7 +625,7 @@ public class OC_VideoPlayback extends OC_SectionController
                         }
                         catch (Exception e)
                         {
-                            MainActivity.log("OC_VideoPlayback:videoinit:exception caught");
+                            OBLogger.log("OC_VideoPlayback:videoinit:exception caught");
                             e.printStackTrace();
                         }
                     }
@@ -707,7 +708,7 @@ public class OC_VideoPlayback extends OC_SectionController
 //        if(shouldCollectMiscData())
 //            watchedVideos.put(System.currentTimeMillis()/1000,videoID);
         //
-        String movieName = OBUtils.stringByAppendingPathComponent(movieFolder, movie);
+        String movieName = OBUtils.getInstance().stringByAppendingPathComponent(movieFolder, movie);
         OBControl placeHolder = objectDict.get("video_video");
         //
         loadSubtitles(idx);
@@ -746,17 +747,17 @@ public class OC_VideoPlayback extends OC_SectionController
         //
         videoPlayer.playAfterPrepare = play;
         // mohammad: use placeholder if movie not found.
-        AssetFileDescriptor fd = OBUtils.getAssetFileDescriptorForPath(movieName);
+        AssetFileDescriptor fd = OBUtils.getInstance().getAssetFileDescriptorForPath(movieName);
         if (fd == null) {
             YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, movieName);
-            fd = OBUtils.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
+            fd = OBUtils.getInstance().getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
         }
         videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()
         {
             @Override
             public void onPrepared (MediaPlayer mp)
             {
-                MainActivity.log("OC_VideoPlayback:setUpVideoPlayerForIndex:onPrepared");
+                OBLogger.log("OC_VideoPlayback:setUpVideoPlayerForIndex:onPrepared");
                 //
                 videoPlayer.onPrepared(mp);
                 //
@@ -921,7 +922,7 @@ public class OC_VideoPlayback extends OC_SectionController
     {
         if (status() == 0)
         {
-            MainActivity.log("OC_VideoPlayback:touchMovedToPoint:status 0");
+            OBLogger.log("OC_VideoPlayback:touchMovedToPoint:status 0");
             return;
         }
         //
@@ -1038,7 +1039,7 @@ public class OC_VideoPlayback extends OC_SectionController
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_VideoPlayback:onPause:exception caught");
+            OBLogger.log("OC_VideoPlayback:onPause:exception caught");
             e.printStackTrace();
         }
 

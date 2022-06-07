@@ -8,18 +8,19 @@ import android.os.SystemClock;
 import android.util.Pair;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -330,7 +331,7 @@ public class OC_MissingNumbers extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_MissingNumbers:doAudio:Exception caught");
+            OBLogger.log("OC_MissingNumbers:doAudio:Exception caught");
             e.printStackTrace();
         }
     }
@@ -1108,7 +1109,7 @@ public class OC_MissingNumbers extends OC_Generic_Event
             OBLabel targetLabel = (OBLabel) target;
             OBControl emptyNumberBox = numberBoxes.get(hiddenNumberIndex);
             OBLabel emptyNumberBoxLabel = (OBLabel) emptyNumberBox.propertyValue("label");
-            float overlap = OBUtils.RectOverlapRatio(target.frame, emptyNumberBox.frame);
+            float overlap = OBUtils.getInstance().RectOverlapRatio(target.frame, emptyNumberBox.frame);
             if (overlap > 0.3)
             {
                 if (targetLabel.text().equals(correctAnswer))
@@ -1481,7 +1482,7 @@ public class OC_MissingNumbers extends OC_Generic_Event
                 waitForSecs(0.3f);
                 //
                 playAudioScene("DEMO", 2, false); // This might help!;
-                PointF butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), MainViewController().topRightButton.frame);
+                PointF butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), OBMainViewController.getInstance().topRightButton.frame);
                 movePointerToPoint(butPt, 0.6f, false);
                 waitAudio();
                 waitForSecs(0.3f);
@@ -1527,7 +1528,7 @@ public class OC_MissingNumbers extends OC_Generic_Event
                 waitForSecs(0.3f);
                 //
                 playAudioScene("DEMO", 2, false); // This might help!
-                PointF butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), MainViewController().topRightButton.frame);
+                PointF butPt = OB_Maths.locationForRect(new PointF(0.5f, 1.1f), OBMainViewController.getInstance().topRightButton.frame);
                 movePointerToPoint(butPt, 0.6f, false);
                 waitAudio();
                 waitForSecs(0.3f);

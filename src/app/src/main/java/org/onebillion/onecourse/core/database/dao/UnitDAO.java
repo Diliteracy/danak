@@ -1,6 +1,9 @@
 package org.onebillion.onecourse.core.database.dao;
 
-import androidx.room.*;
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
+import androidx.room.Query;
 
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
 

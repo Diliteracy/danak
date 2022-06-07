@@ -4,20 +4,21 @@ import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBVideoPlayer;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBVideoPlayer;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -73,7 +74,7 @@ public class OC_PrepMWithVideo extends OC_SectionController
         OBControl videoBox = objectDict.get("video_box");
         String videoFilePath = getLocalPath(String.format("%s.mp4",videoName));
         videoPlayer = new OBVideoPlayer(videoBox.frame(), this, false, false);
-        AssetFileDescriptor afd = OBUtils.getAssetFileDescriptorForPath(videoFilePath);
+        AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
         videoPlayer.prepareForPlaying(afd,0,null);
         videoPlayer.playAfterPrepare = false;
         videoPlayer.stopOnCompletion = false;
@@ -92,12 +93,12 @@ public class OC_PrepMWithVideo extends OC_SectionController
         OBXMLManager xmlman =  new OBXMLManager();
         try
         {
-            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(getLocalPath(String.format("%s.xml", videoName))));
+            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath(String.format("%s.xml", videoName))));
 
             OBXMLNode rootNode = xl.get(0);
             for (OBXMLNode partNode : rootNode.childrenOfType("part"))
             {
-                int number = OBUtils.getIntValue(partNode.contents);
+                int number = OBUtils.getInstance().getIntValue(partNode.contents);
                 int startTime = partNode.attributeIntValue("start");
                 int endTime = partNode.attributeIntValue("end");
                 int midTime = partNode.attributeIntValue("mid");
@@ -110,7 +111,7 @@ public class OC_PrepMWithVideo extends OC_SectionController
         }
         catch (Exception e)
         {
-            MainActivity.log(e.getMessage());
+            OBLogger.log(e.getMessage());
         }
     }
 
@@ -140,7 +141,7 @@ public class OC_PrepMWithVideo extends OC_SectionController
         {
             final int audioDuration = videoPlayer.mediaPlayer().getDuration();
             String videoFilePath = getLocalPath(String.format("%s-reversed.mp4",videoName));
-            AssetFileDescriptor afd = OBUtils.getAssetFileDescriptorForPath(videoFilePath);
+            AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
 
             videoPlayer.stop();
             videoPlayer.prepareForPlaying(afd,audioDuration-start,new OBUtils.RunLambda()
@@ -228,8 +229,8 @@ public class OC_PrepMWithVideo extends OC_SectionController
             if(i!=result && i>0)
                 choices.add(i);
         }
-        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
-        List<Integer> randAnswers = OBUtils.randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,result));
+        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
+        List<Integer> randAnswers = OBUtils.getInstance().randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,result));
         OBFont font = OC_Numberlines_Additions.getLabelForEquation(1,currentEquation).font();
         int index = 1;
         for(int answer : randAnswers)

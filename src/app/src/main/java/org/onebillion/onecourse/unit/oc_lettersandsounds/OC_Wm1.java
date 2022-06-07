@@ -6,18 +6,18 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,7 +48,7 @@ public class OC_Wm1 extends OC_Wordcontroller
     public void miscSetUp()
     {
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         String[] wss = ws.split(";");
         wordSets = new ArrayList<>();
@@ -89,7 +89,7 @@ public class OC_Wm1 extends OC_Wordcontroller
 
     public OBLabel setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         OBLabel label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         return label;
@@ -161,13 +161,13 @@ public class OC_Wm1 extends OC_Wordcontroller
             OBWord rw = (OBWord) wordDict.get(wid);
             labs.add(setUpLabel(rw.text));
         }
-        distributeLabels(OBUtils.randomlySortedArray(labs),wordsRect.frame());
+        distributeLabels(OBUtils.getInstance().randomlySortedArray(labs),wordsRect.frame());
         labels = labs;
         if(dashTargetPosition.equals(new PointF()))
         {
-            float h = baselineOffsetForText("My",OBUtils.standardTypeFace(),textSize);
+            float h = baselineOffsetForText("My",OBUtils.getInstance().standardTypeFace(),textSize);
             dashTargetPosition = new PointF(wordLine.position().x,wordLine.position().y);
-            RectF b = boundingBoxForText("My",OBUtils.standardTypeFace(),textSize);
+            RectF b = boundingBoxForText("My",OBUtils.getInstance().standardTypeFace(),textSize);
             dashTargetPosition.y -= (h - b.height() / 2 + applyGraphicScale(12));
         }
         targets = (List<OBControl>)(Object)labels;
@@ -221,7 +221,7 @@ public class OC_Wm1 extends OC_Wordcontroller
         setReplayAudio((List<Object>)(Object)currentAudio("PROMPT.REPEAT"));
         List audio = currentAudio("PROMPT");
         if(audio != null)
-            playAudioQueued(OBUtils.insertAudioInterval(audio,300),false);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),false);
     }
 
     public void doMainc() throws Exception

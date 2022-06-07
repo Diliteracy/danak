@@ -3,9 +3,9 @@ package org.onebillion.onecourse.unit.generic;
 import android.graphics.Color;
 import android.graphics.Typeface;
 
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.Map;
 
@@ -30,7 +30,7 @@ public class OC_Generic_WordsEvent extends OC_Generic_Event
 
     public void miscSetup()
     {
-        wordComponents = OBUtils.LoadWordComponentsXML(true);
+        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
     }
 
 
@@ -58,7 +58,7 @@ public class OC_Generic_WordsEvent extends OC_Generic_Event
 
     public OBLabel action_setupLabel (String text)
     {
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         OBLabel label = new OBLabel(text, tf, applyGraphicScale(textSize));
         label.setColour(Color.BLACK);
         label.setZPosition(OC_Generic.getNextZPosition(this));

@@ -3,11 +3,15 @@ package org.onebillion.onecourse.unit.oc_phrases;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.widget.*;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,10 +55,10 @@ public class OC_SentenceRead extends OC_PhraseSentenceRead
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.coalesce(parameters.get("intro"),"false").equals("true");
-        optDemoRequired = OBUtils.coalesce(parameters.get("optdemo"),"false").equals("true");
-        lrDemoRequired = OBUtils.coalesce(parameters.get("lrdemo"),"false").equals("true");
-        String s = OBUtils.coalesce(parameters.get("mode"),"caps");
+        showIntro = OBUtils.getInstance().coalesce(parameters.get("intro"),"false").equals("true");
+        optDemoRequired = OBUtils.getInstance().coalesce(parameters.get("optdemo"),"false").equals("true");
+        lrDemoRequired = OBUtils.getInstance().coalesce(parameters.get("lrdemo"),"false").equals("true");
+        String s = OBUtils.getInstance().coalesce(parameters.get("mode"),"caps");
         sentenceMode = Arrays.asList("caps","comma","question","exclamation","quote").indexOf(s);
         if(sentenceMode < 0)
             sentenceMode = 0;
@@ -245,7 +249,7 @@ public class OC_SentenceRead extends OC_PhraseSentenceRead
         nextScene();
     }
 
-    public RectF boundingBoxForLabel(OBLabel lab,int rngst,int rngend)
+    public RectF boundingBoxForLabel(OBLabel lab, int rngst, int rngend)
     {
         RectF r = new RectF(lab.bounds());
         float l = 0,w = 0;

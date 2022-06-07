@@ -5,16 +5,16 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,8 +35,8 @@ public class OC_MoreNumbers_S3na extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master3na");
-        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
         eventTargets = new ArrayList<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         setSceneXX(currentEvent());
@@ -191,9 +191,9 @@ public class OC_MoreNumbers_S3na extends OC_SectionController
         {
 
             float fontSize = 58*control.height()/62.0f;
-            int val = OBUtils.getIntValue((String)control.attributes().get("num"));
-            boolean correct = OBUtils.getBooleanValue((String)control.attributes().get("correct"));
-            OBLabel numLabel = new OBLabel(String.format("%s",val),OBUtils.standardTypeFace(),fontSize);
+            int val = OBUtils.getInstance().getIntValue((String)control.attributes().get("num"));
+            boolean correct = OBUtils.getInstance().getBooleanValue((String)control.attributes().get("correct"));
+            OBLabel numLabel = new OBLabel(String.format("%s",val),OBUtils.getInstance().standardTypeFace(),fontSize);
             control.setZPosition(1);
             numLabel.setZPosition(2);
             numLabel.setColour(textcolour);

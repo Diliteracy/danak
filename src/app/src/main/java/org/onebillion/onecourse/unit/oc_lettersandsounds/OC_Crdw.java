@@ -7,17 +7,17 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,9 +40,9 @@ public class OC_Crdw extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         needDemo = false;
         String s = parameters.get("demo");
@@ -82,7 +82,7 @@ public class OC_Crdw extends OC_Wordcontroller
     {
         bigTextSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("bigtextsize")));
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         pos0 = objectDict.get("front1").position();
         pos11 = objectDict.get("front2").position();
         OBControl front = objectDict.get("front1");
@@ -131,7 +131,7 @@ public class OC_Crdw extends OC_Wordcontroller
         }
         cards = crds;
         deleteControls("front.*");
-        randomCards = OBUtils.randomlySortedArray(cards);
+        randomCards = OBUtils.getInstance().randomlySortedArray(cards);
         int i = 0;
         for(OBControl c : randomCards)
         {
@@ -187,7 +187,7 @@ public class OC_Crdw extends OC_Wordcontroller
 
     public void showStuff() throws Exception
     {
-        for(OBControl c : OBUtils.randomlySortedArray(targets))
+        for(OBControl c : OBUtils.getInstance().randomlySortedArray(targets))
         {
             c.show();
             playSfxAudio("splat",false);

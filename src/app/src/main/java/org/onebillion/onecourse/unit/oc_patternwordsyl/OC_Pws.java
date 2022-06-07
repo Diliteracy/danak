@@ -5,20 +5,20 @@ import android.graphics.RectF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,10 +54,10 @@ public class OC_Pws extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master");
-        showDemo = OBUtils.getBooleanValue(parameters.get("demo"));
+        showDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
         eventColours = new ArrayMap<>();
         eventColours = OBMisc.loadEventColours(this);
-        componentDict = OBUtils.LoadWordComponentsXML(true);
+        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         loadEvent(eventName());
         eventColours.putAll(OBMisc.loadEventColours(this));
         wordBag = new OC_WordBag((OBGroup)objectDict.get("word_bag"),this);
@@ -95,7 +95,7 @@ public class OC_Pws extends OC_SectionController
     public void setScenefind_1()
     {
         currentMode = MODE_FIND;
-        targetLabels = OBUtils.randomlySortedArray(targetLabels);
+        targetLabels = OBUtils.getInstance().randomlySortedArray(targetLabels);
         for(OBControl con : targetLabels)
             con.enable();
         targetIndex = 0;
@@ -404,7 +404,7 @@ public class OC_Pws extends OC_SectionController
         if(sceneAudio != null)
             audios.addAll(sceneAudio);
         audios.add(wordAudio);
-        return OBUtils.insertAudioInterval(audios, 300);
+        return OBUtils.getInstance().insertAudioInterval(audios, 300);
     }
 
     public void animateTargetWobble() throws Exception
@@ -456,7 +456,7 @@ public class OC_Pws extends OC_SectionController
         screenLabels = new ArrayList<>();
         targetLabels = new ArrayList<>();
         targetLabelsDict = new ArrayMap<>();
-        OBFont font = OBUtils.StandardReadingFontOfSize(60);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(60);
         int index = 1;
         float minScale = 1;
         for(String phonemeid : phonemes)
@@ -500,7 +500,7 @@ public class OC_Pws extends OC_SectionController
         }
         scaleLabels(targetLabels,minScale);
         scaleLabels(screenLabels,minScale);
-        targetLabels = OBUtils.randomlySortedArray(targetLabels);
+        targetLabels = OBUtils.getInstance().randomlySortedArray(targetLabels);
         wordBag.prepareWithObjects((List<OBControl>)(Object)targetLabels);
     }
 

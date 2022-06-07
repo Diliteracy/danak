@@ -1,30 +1,29 @@
 package org.onebillion.onecourse.unit.oc_countingpractice;
 
+import static org.onebillion.onecourse.unit.generic.OC_Generic.adjustColour;
+import static org.onebillion.onecourse.unit.generic.OC_Generic.hidePointer;
+import static org.onebillion.onecourse.unit.generic.OC_Generic.movePointerToRestingPosition;
+
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-
-import static org.onebillion.onecourse.unit.generic.OC_Generic.adjustColour;
-import static org.onebillion.onecourse.unit.generic.OC_Generic.hidePointer;
-import static org.onebillion.onecourse.unit.generic.OC_Generic.movePointerToRestingPosition;
 
 public class OC_CountingPractice_Grid extends OC_SectionController
 {
@@ -112,16 +111,16 @@ public class OC_CountingPractice_Grid extends OC_SectionController
         dragNumberEvents = Arrays.asList("e".split(","));
         //
         totalQuestionsPhase2 = 6;
-        numbersForPhase2 = OBUtils.randomlySortedArray(numbers).subList(0, totalQuestionsPhase2);
+        numbersForPhase2 = OBUtils.getInstance().randomlySortedArray(numbers).subList(0, totalQuestionsPhase2);
         phase2QuestionIndex = 0;
         phase2WrongAnswerCount = 0;
         //
         List<String> phase3 = new ArrayList<>();
-        phase3.addAll(OBUtils.randomlySortedArray(numbers.subList(0, 10)).subList(0, 3));
-        phase3.addAll(OBUtils.randomlySortedArray(numbers.subList(10, 20)).subList(0, 3));
-        phase3.addAll(OBUtils.randomlySortedArray(numbers.subList(20, 30)).subList(0, 3));
+        phase3.addAll(OBUtils.getInstance().randomlySortedArray(numbers.subList(0, 10)).subList(0, 3));
+        phase3.addAll(OBUtils.getInstance().randomlySortedArray(numbers.subList(10, 20)).subList(0, 3));
+        phase3.addAll(OBUtils.getInstance().randomlySortedArray(numbers.subList(20, 30)).subList(0, 3));
         //
-        numbersForPhase3 = OBUtils.randomlySortedArray(phase3);
+        numbersForPhase3 = OBUtils.getInstance().randomlySortedArray(phase3);
         phase3QuestionIndex = 0;
         //
         List<OBLabel> labelsForPhase3 = new ArrayList<>();
@@ -152,7 +151,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
                 }
                 catch (Exception exception)
                 {
-                    MainActivity.log("OC_CountingPractice_Grid --> Exception caught " + exception.toString());
+                    OBLogger.log("OC_CountingPractice_Grid --> Exception caught " + exception.toString());
                     exception.printStackTrace();
                 }
             }
@@ -268,7 +267,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
     private void buildGrid(int totalCells, int cellsPerRow, int start, int increment)
     {
         numberBox = (OBPath) objectDict.get("number_box");
-        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "0000", 0.9f, false, OBUtils.standardTypeFace(), colourTextNormal, this);
+        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "0000", 0.9f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
         numberGrid = new ArrayList<>();
         numberGridLabels = new ArrayList<>();
         numbers = new ArrayList<>();
@@ -530,7 +529,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
                     }
                 }
                 String wrongAudio = getAudioForSceneIndex(currentEvent(), "INCORRECT", 0);                   //  It's this one;
-                List<Object> audio = OBUtils.insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", numbersForPhase2.get(phase2QuestionIndex))), 300);
+                List<Object> audio = OBUtils.getInstance().insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", numbersForPhase2.get(phase2QuestionIndex))), 300);
                 OBConditionLock audioLock = playAudioQueued(audio, false);
                 while (audioLock.conditionValue() != PROCESS_DONE)
                 {
@@ -553,13 +552,13 @@ public class OC_CountingPractice_Grid extends OC_SectionController
                 {
                     String numberAudio = String.format("n_%s", numbersForPhase2.get(phase2QuestionIndex));
                     wrongAudio = getAudioForSceneIndex(currentEvent(), "INCORRECT", 1);                     // Now find the next one!;
-                    audio = OBUtils.insertAudioInterval(Arrays.asList(wrongAudio, numberAudio), 300);
+                    audio = OBUtils.getInstance().insertAudioInterval(Arrays.asList(wrongAudio, numberAudio), 300);
                     //
                     List<String> replayAudio = new ArrayList<>();
                     replayAudio.addAll(getAudioForScene(currentEvent(), "REPEAT"));
                     replayAudio.add(numberAudio);
                     //
-                    setReplayAudio(OBUtils.insertAudioInterval(replayAudio, 300));
+                    setReplayAudio(OBUtils.getInstance().insertAudioInterval(replayAudio, 300));
                     //
                     phase2WrongAnswerCount = 0;
                     playAudioQueued(audio);
@@ -700,7 +699,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
         replayAudio.addAll(getAudioForScene(currentEvent(), "REPEAT"));
         replayAudio.add(number);
         //
-        setReplayAudio(OBUtils.insertAudioInterval(replayAudio, 300));
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(replayAudio, 300));
     }
 
     public void demointro1() throws Exception

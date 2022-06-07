@@ -5,11 +5,12 @@ import android.graphics.RectF;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -120,7 +121,7 @@ public class OC_SectionIT extends OC_SectionController {
         playAudioQueuedSceneIndex(currentEvent(),"DEMO",0,true);
         waitForSecs(0.5f);
 
-        PointF butPt = OB_Maths.locationForRect(0.5f, 1.1f, MainViewController().topRightButton.frame);
+        PointF butPt = OB_Maths.locationForRect(0.5f, 1.1f, OBMainViewController.getInstance().topRightButton.frame);
 
         float angle = thePointer.rotation();
         float angle2 = angle - (float) Math.toRadians(5);

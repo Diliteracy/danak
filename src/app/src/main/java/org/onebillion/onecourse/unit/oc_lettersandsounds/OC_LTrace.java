@@ -6,20 +6,20 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.widget.OBStroke;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.model.OB_MutFloat;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
+import org.onebillion.model.OB_MutFloat;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.widget.OBStroke;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -142,7 +142,7 @@ public class OC_LTrace extends OC_Wordcontroller
 //                RectF f = xb .frame();
 //                xboxeswidth += f.width();
 //                List<OBPath> arr = letterPaths.get(i);
-//                RectF fp = OBUtils.PathsUnionRect(arr);
+//                RectF fp = OBUtils.getInstance().PathsUnionRect(arr);
 //                fp.offset(0,-f.top);
 //                //fp.top -= f.top;
 //                if(fp.top < miny)

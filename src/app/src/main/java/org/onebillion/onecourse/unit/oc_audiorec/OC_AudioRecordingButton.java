@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_audiorec;
 
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBGroup;
 
 import java.util.Arrays;
 import java.util.List;

@@ -2,12 +2,12 @@ package org.onebillion.onecourse.unit.oc_counting7to10;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Tracing;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

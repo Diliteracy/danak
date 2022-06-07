@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,7 +60,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
     {
         super.setSceneXX(scene);
         targets.clear();
-        if (!OBUtils.getBooleanValue(eventAttributes.get("touch_mode")) && eventAttributes.get("line") != null)
+        if (!OBUtils.getInstance().getBooleanValue(eventAttributes.get("touch_mode")) && eventAttributes.get("line") != null)
         {
             currentLine = objectDict.get(eventAttributes.get("line"));
             if(objectDict.get("drop") != null)
@@ -191,7 +191,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
                 targ.setZPosition(targ.zPosition()-10);
                 displayTick();
                 waitForSecs(0.3f);
-                if(targets.size() > 1 && !OBUtils.getBooleanValue(eventAttributes.get("skip_drop")))
+                if(targets.size() > 1 && !OBUtils.getInstance().getBooleanValue(eventAttributes.get("skip_drop")))
                     flyTargetsBack();
                 nextScene();
             }
@@ -217,7 +217,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
 
     public void startScene(boolean showLine) throws Exception
     {
-        boolean touchMode = OBUtils.getBooleanValue(eventAttributes.get("touch_mode"));
+        boolean touchMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("touch_mode"));
         if(targets.size() == 1 && !touchMode && showLine)
         {
             showLine();
@@ -263,7 +263,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
         objectDict.get("bottombar").show();
         playSfxAudio("multi_pops",false);
         List<OBControl> objs = filterControls("obj_.*");
-        objs = OBUtils.randomlySortedArray(objs);
+        objs = OBUtils.getInstance().randomlySortedArray(objs);
         for(int i=0; i<objs.size(); i++)
         {
             OBControl control = objs.get(i);

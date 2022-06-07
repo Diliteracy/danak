@@ -1,28 +1,27 @@
 package org.onebillion.onecourse.unit.oc_addsubcounters;
 
+import static org.onebillion.media.OBAudioManager.AM_MAIN_CHANNEL;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.text.TextUtils;
 import android.view.View;
 
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.media.OBAudioManager.AM_MAIN_CHANNEL;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 public class OC_AddSubCountersPt2 extends OC_AddSubCounters
 {
@@ -67,8 +66,8 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
         super.miscSetUp();
         buildEquationList(parameters.get("equations"));
         loadEvent("mastera");
-        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"42"));
-        font = StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"42"));
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
         events = new ArrayList<>(Arrays.asList("m","n","o"));
         while(events.size() < equations.size())
             events.add(events.get(events.size()-1));
@@ -76,12 +75,12 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
             events.remove(events.size()-1);
         events.add("p");
         events.add(0,"mpref");
-        boolean annaIntro = OBUtils.coalesce(parameters.get("annaintro") , "false").equals("true");
-        standalone = OBUtils.coalesce(parameters.get("standalone") , "false").equals("true");
+        boolean annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro") , "false").equals("true");
+        standalone = OBUtils.getInstance().coalesce(parameters.get("standalone") , "false").equals("true");
         if(!standalone)
             annaIntro = false;
         events.add(0,annaIntro?"k":"l");
-        equaudio = OBUtils.coalesce(parameters.get("equaudio"), "true").equals("true");
+        equaudio = OBUtils.getInstance().coalesce(parameters.get("equaudio"), "true").equals("true");
         final OBPath button = (OBPath) objectDict.get("button");
         float outset = applyGraphicScale(20);
         button.outdent(outset);

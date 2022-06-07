@@ -5,18 +5,21 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.*;
+import org.keepchildreninschool.core.persian_letter_handler.PersianEngineWrapper;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.persian_letter_handler.PersianEngineWrapper;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,8 +27,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 /**
  * Created by alan on 12/12/17.
@@ -65,13 +66,13 @@ public class OC_Spell extends OC_Wordcontroller
     //end
     public void miscSetUp()
     {
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(";"));
         currNo = 0;
-        needDemo = OBUtils.coalesce(parameters.get("demo"),"false").equals("true");
-        showPic = OBUtils.coalesce(parameters.get("showpic"),"true").equals("true");
-        RADemo = OBUtils.coalesce(parameters.get("rademo"),"false").equals("true");
+        needDemo = OBUtils.getInstance().coalesce(parameters.get("demo"),"false").equals("true");
+        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic"),"true").equals("true");
+        RADemo = OBUtils.getInstance().coalesce(parameters.get("rademo"),"false").equals("true");
 
         letterAudio = OCSP_LETTER_AUDIO_NAME;
         //shaheen: bcz we only want to pronounce alph_* letters
@@ -84,8 +85,8 @@ public class OC_Spell extends OC_Wordcontroller
 //                letterAudio = OCSP_LETTER_AUDIO_SOUND;
 //        }
 //end
-        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"),"112"));
-        font = StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"),"112"));
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
 
         if(showPic)
         {
@@ -139,7 +140,7 @@ public class OC_Spell extends OC_Wordcontroller
 
     public void determineMixedUpPositionsForLabels(List<OBLabel>labs)
     {
-        labs = OBUtils.randomlySortedArray(labs);
+        labs = OBUtils.getInstance().randomlySortedArray(labs);
         List<Map> comps = new ArrayList<>();
         Map ds = new HashMap();
         ds.put("fixed",false);
@@ -833,7 +834,7 @@ public class OC_Spell extends OC_Wordcontroller
 
     public void buttonDemo() throws Exception
     {
-        PointF butPt = OB_Maths.locationForRect(0.5f,1.1f, MainViewController().topRightButton.frame);
+        PointF butPt = OB_Maths.locationForRect(0.5f,1.1f, OBMainViewController.getInstance().topRightButton.frame);
         PointF offpt = new PointF();
         offpt.set(butPt);
         offpt.y = (boundsf().height() + 1);

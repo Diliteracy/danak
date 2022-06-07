@@ -1,7 +1,7 @@
 package org.onebillion.onecourse.core.database.mapper;
 
 import org.onebillion.onecourse.core.database.entity.UnitEntity;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.onebillion.xml.OBXMLNode;
 
 public class UnitMapper {
     OBXMLNode unit;

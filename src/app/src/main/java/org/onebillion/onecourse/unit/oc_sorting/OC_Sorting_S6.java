@@ -5,13 +5,13 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -110,7 +110,7 @@ public class OC_Sorting_S6 extends OC_SectionController
 
             Map<String,Object> target = (Map<String, Object>) objectsdict.get(k);
             Map<String,String> attrs = (Map<String, String>) target.get("attrs");
-            PointF relpt = OBUtils.pointFromString(attrs.get("pos"));
+            PointF relpt = OBUtils.getInstance().pointFromString(attrs.get("pos"));
 
             c.setProperty("destpos",new PointF(relpt.x,relpt.y));
         }
@@ -118,7 +118,7 @@ public class OC_Sorting_S6 extends OC_SectionController
 
     public void demo6a() throws Exception
     {
-        MainActivity.log("Demo6a begin!");
+        OBLogger.log("Demo6a begin!");
         RectF r = new RectF(0,0,right(),bottom());
         PointF restPt = OB_Maths.locationForRect(0.6f,0.5f,r);
         PointF startPt = OB_Maths.locationForRect(0.6f,1.01f,r);

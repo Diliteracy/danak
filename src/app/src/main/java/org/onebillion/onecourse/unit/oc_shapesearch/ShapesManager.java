@@ -5,14 +5,14 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +39,7 @@ public class ShapesManager
             currentColourIndex = 0;
             shapesDict = new ArrayMap();
             OBXMLManager xmlman = new OBXMLManager();
-            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInputStreamForPath(xmlPath));
+            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
             OBXMLNode rootNode = xl.get(0);
             OBXMLNode shapeNodes = rootNode.childrenOfType("shapes").get(0);
             for (OBXMLNode shapeNode : shapeNodes.childrenOfType("shape")) {
@@ -55,7 +55,7 @@ public class ShapesManager
                 for (OBXMLNode imgNode : shapeNode.childrenOfType("img")) {
                     images.add(imgNode.attributeStringValue("name"));
                 }
-                shapeData.put("images", OBUtils.randomlySortedArray(images));
+                shapeData.put("images", OBUtils.getInstance().randomlySortedArray(images));
                 shapeData.put("image_index", 0);
                 shapesDict.put(shapeId, shapeData);
             }
@@ -63,9 +63,9 @@ public class ShapesManager
             List<Integer> coloursArray = new ArrayList<>();
             for (OBXMLNode colourNode : colourNodes.childrenOfType("colour")) {
                 String rgbValue = colourNode.attributeStringValue("value");
-                coloursArray.add(OBUtils.colorFromRGBString(rgbValue));
+                coloursArray.add(OBUtils.getInstance().colorFromRGBString(rgbValue));
             }
-            colours = OBUtils.randomlySortedArray(coloursArray);
+            colours = OBUtils.getInstance().randomlySortedArray(coloursArray);
             outlineColour = Color.TRANSPARENT;
             fillColour = Color.TRANSPARENT;
             randomFill = true;
@@ -73,7 +73,7 @@ public class ShapesManager
         }
         catch (Exception e)
         {
-            MainActivity.log("Error loading ShapesManager: "+e.getMessage());
+            OBLogger.log("Error loading ShapesManager: "+e.getMessage());
         }
     }
 
@@ -108,7 +108,7 @@ public class ShapesManager
         if(imageIndex >= images.size())
         {
             imageIndex = 0;
-            shapeData.put("images",OBUtils.randomlySortedArray(images));
+            shapeData.put("images",OBUtils.getInstance().randomlySortedArray(images));
 
         }
         shapeData.put("image_index",imageIndex);
@@ -118,7 +118,7 @@ public class ShapesManager
             if(currentColourIndex >= colours.size())
             {
                 currentColourIndex = 0;
-                colours = OBUtils.randomlySortedArray(colours);
+                colours = OBUtils.getInstance().randomlySortedArray(colours);
             }
         }
         return shapeForImageName(imageName,1.0f,OB_Maths.randomInt(0,7)*45.0f,fill,

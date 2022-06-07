@@ -1,20 +1,20 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kScenarios;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kScenarios;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
 public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Diagnostics_TouchCorrectObject
 {
@@ -27,8 +27,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
         List replayAudio = new ArrayList();
         replayAudio.addAll(getAudioForScene(scenario, "PROMPT"));
         //
-        MainActivity.log("Correct answer is [%s]", currentQuestion.correctAnswers);
-        MainActivity.log("Prompt Audio is [%s]", replayAudio);
+        OBLogger.log("Correct answer is [%s]", currentQuestion.correctAnswers);
+        OBLogger.log("Prompt Audio is [%s]", replayAudio);
         promptAudioLock = playAudioQueued(replayAudio, false);
     }
 
@@ -68,7 +68,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             String shapeType = (String) shape.attributes().get("type");
             if (shapeType == null)
             {
-                MainActivity.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
+                OBLogger.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
             }
             else if ((Boolean) shape.propertyValue("selected"))
             {
@@ -109,7 +109,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             String shapeType = (String) shape.attributes().get("type");
             if (shapeType == null)
             {
-                MainActivity.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
+                OBLogger.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
 
             }
             else if ((Boolean) shape.propertyValue("selected"))
@@ -168,7 +168,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            String randomScenario = (String) OBUtils.randomlySortedArray(scenarios).get(0);
+            String randomScenario = (String) OBUtils.getInstance().randomlySortedArray(scenarios).get(0);
             List correctAnswer = (List) scenarioCorrectAnswer.get(randomScenario);
             List unitsUsed = new ArrayList<>();
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
@@ -196,7 +196,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             String shapeType = (String) shape.attributes().get("type");
             if (shapeType == null)
             {
-                MainActivity.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification.checkObject --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
+                OBLogger.log("OC_Diagnostics_TouchCorrectObject_ShapeIdentification.checkObject --> ERROR: shape type is null for shape [%s]", shape.attributes().get("id"));
             }
             else if ((Boolean) shape.propertyValue("selected"))
             {

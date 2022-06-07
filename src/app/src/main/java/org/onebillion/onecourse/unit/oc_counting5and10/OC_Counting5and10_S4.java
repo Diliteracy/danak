@@ -3,14 +3,14 @@ package org.onebillion.onecourse.unit.oc_counting5and10;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -268,7 +268,7 @@ public class OC_Counting5and10_S4 extends OC_Generic_SelectCorrectObject
             //
             lockScreen();
             action_showHands(i * 5, false);
-            box.setFillColor(OBUtils.colorFromRGBString("255,234,121"));
+            box.setFillColor(OBUtils.getInstance().colorFromRGBString("255,234,121"));
             unlockScreen();
             //
             playSceneAudioIndex(audioScene, offset + i - 1, true); // FIVE. TEN. FIFTEEN. TWENTY. TWENTY-FIVE. THIRTY. THIRTY-FIVE. FORTY. FORTY-FIVE. FIFTY.

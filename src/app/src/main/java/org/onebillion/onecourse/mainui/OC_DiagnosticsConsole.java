@@ -1,5 +1,8 @@
 package org.onebillion.onecourse.mainui;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,13 +14,15 @@ import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,9 +30,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static android.view.View.INVISIBLE;
-import static android.view.View.VISIBLE;
 
 /**
  * Created by pedroloureiro on 2018.06.18
@@ -49,7 +51,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
 
     public OC_DiagnosticsConsole()
     {
-        super(MainActivity.mainActivity, false);
+        super(false);
     }
 
     public void prepare()
@@ -76,10 +78,10 @@ public class OC_DiagnosticsConsole extends OBSectionController
             @Override
             public void onClick(View v)
             {
-                MainActivity.log("Running Diagnostics");
+                OBLogger.log("Running Diagnostics");
                 //
                 String params = String.format("diagnostics/debug=true/questions=10/week=%s", week_slider.getProgress());
-                MainActivity.mainViewController.pushViewControllerWithNameConfig("OC_DiagnosticsIntro", "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true, true, params);
+                OBMainViewController.getInstance().pushViewControllerWithNameConfig("OC_DiagnosticsIntro", "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen", true, true, params);
             }
         });
         //
@@ -89,7 +91,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
             @Override
             public void onClick(View v)
             {
-                MainActivity.log("Running Tests");
+                OBLogger.log("Running Tests");
                 question_list.setVisibility(INVISIBLE);
                 remedialUnits_list.setVisibility(INVISIBLE);
                 //
@@ -430,7 +432,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
                     Map<String,Object> unitAttributes = OC_DiagnosticsManager.sharedManager().getUnitAttributes(unit);
                     if (unitAttributes == null)
                     {
-                        MainActivity.log("ERROR --> found empty unit for " + questionUUID + " " + entry);
+                        OBLogger.log("ERROR --> found empty unit for " + questionUUID + " " + entry);
                         continue;
                     }
                     //
@@ -438,7 +440,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
                     String output = String.format("%02.2f%% (%03d) - %s - %s", percentage, usages, unit, parameters);
                     //
                     testResultsForEntry.add(output);
-                    //MainActivity.log(questionUUID + " " + output);
+                    //OBLogger.log(questionUUID + " " + output);
                 }
                 //
                 testResultsForQuestion.put(entry, testResultsForEntry);
@@ -454,7 +456,7 @@ public class OC_DiagnosticsConsole extends OBSectionController
             //
             int averageMS = Math.round((float)averageLoadTime * 1000.0f);
             //
-            MainActivity.log(questionUUID + " " + averageMS + "ms");
+            OBLogger.log(questionUUID + " " + averageMS + "ms");
         }
         //
         OBUtils.runOnMainThread(new OBUtils.RunLambda()

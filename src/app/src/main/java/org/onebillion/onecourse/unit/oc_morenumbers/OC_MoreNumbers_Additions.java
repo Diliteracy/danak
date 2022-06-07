@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.oc_morenumbers;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.Arrays;
 
@@ -19,7 +19,7 @@ public class OC_MoreNumbers_Additions
 {
     public static void insertIntoGroup(OBGroup group, int num, float size, int colour, PointF position, OC_SectionController sectionController)
     {
-        Typeface typeface = OBUtils.standardTypeFace();
+        Typeface typeface = OBUtils.getInstance().standardTypeFace();
         OBLabel label = new OBLabel(String.format("%s",num),typeface,size);
         label.setColour(colour);
         label.setScale(1.0f/group.scale());

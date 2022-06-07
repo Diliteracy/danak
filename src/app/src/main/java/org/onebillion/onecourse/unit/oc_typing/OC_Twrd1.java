@@ -4,15 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.os.Handler;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,7 +44,7 @@ public class OC_Twrd1 extends OC_Twrd
         events = Arrays.asList("1");
         OBControl box = objectDict.get("word_box");
 
-        OBFont font = new OBFont(OBUtils.standardTypeFace(), 100.0f * box.height()/350.0f);
+        OBFont font = new OBFont(OBUtils.getInstance().standardTypeFace(), 100.0f * box.height()/350.0f);
         reminderHandler = new Handler();
         labels = new ArrayList<>();
         labels.add(setupLabelforLine((OBPath)objectDict.get("line_1"),font));
@@ -76,7 +76,7 @@ public class OC_Twrd1 extends OC_Twrd
         label.setAlignment(OBLabel.OBLABEL_ALIGN_LEFT);
         label.setColour(Color.BLACK);
         PointF loc = OBMisc.copyPoint(line.getWorldPosition());
-        loc.y -= OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + line.lineWidth();
+        loc.y -= OBUtils.getInstance().getFontCapHeight(font.typeFace, font.size)/2.0f + line.lineWidth();
         label.setPosition(loc);
         label.setLeft(line.left());
         label.setString("");
@@ -102,7 +102,7 @@ public class OC_Twrd1 extends OC_Twrd
             appendLabel(currentLabel,letter,lastLabel);
         }
         unlockScreen();
-        MainActivity.log("before");
+        OBLogger.log("before");
         targetKeys.remove(key);
         if(targetKeys.size() == 0)
         {
@@ -111,7 +111,7 @@ public class OC_Twrd1 extends OC_Twrd
             OBUtils.runOnOtherThread(new OBUtils.RunLambda()
             {
                 public void run() throws Exception {
-                    MainActivity.log("after");
+                    OBLogger.log("after");
                     waitForSecs(0.2f);
                     lockScreen();
                     typewriterManager.disableKey(key);
@@ -163,7 +163,7 @@ public class OC_Twrd1 extends OC_Twrd
 
     public void startScene() throws Exception
     {
-        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene("1","PROMPT.REPEAT") ,300));
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene("1","PROMPT.REPEAT") ,300));
         long time =  typewriterManager.unlock();
         playAudioQueuedScene("PROMPT",0.3f,true);
         prepareReminder(time);

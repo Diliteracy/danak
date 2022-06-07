@@ -2,10 +2,10 @@ package org.onebillion.onecourse.unit.oc_egrid;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,9 +29,9 @@ public class OC_Egrid2 extends OC_Egrid
         loadAudioXML(getConfigPath("egrid2audio.xml"));
         currentPhonemeIndex = 0;
         targetPhonemes = new ArrayList<>();
-        demo = OBUtils.getBooleanValue(parameters.get("demo"));
+        demo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
         demoLabel = null;
-        for(OBLabel label : OBUtils.randomlySortedArray(wordLabels))
+        for(OBLabel label : OBUtils.getInstance().randomlySortedArray(wordLabels))
         {
             if(demoLabel == null && demo)
                 demoLabel = label;

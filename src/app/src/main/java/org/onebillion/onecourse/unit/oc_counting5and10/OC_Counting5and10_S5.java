@@ -4,20 +4,18 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.RectOverlapRatio;
 
 /**
  * Created by pedroloureiro on 16/03/2017.
@@ -146,7 +144,7 @@ public class OC_Counting5and10_S5 extends OC_Generic_Event
             RectF rect1 = new RectF(pt.x, pt.y, group.width(), group.height());
             PointF worldPosition = group.getWorldPosition();
             RectF rect2 = new RectF(worldPosition.x, worldPosition.y, group.width(), group.height());
-            if (RectOverlapRatio(rect1, rect2) > 0.05) return false;
+            if (OBUtils.getInstance().RectOverlapRatio(rect1, rect2) > 0.05) return false;
             if (pt.y - 0.5 * group.height() < container.top()) return false;
             if (pt.y + 0.5 * group.height() > container.bottom()) return false;
         }

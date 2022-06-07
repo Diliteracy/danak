@@ -5,12 +5,12 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,10 +40,10 @@ public class OC_Morphology_A extends OC_Morphology
             scrs.add(scr);
         }
         screens = scrs;
-        mtype = OBUtils.coalesce(parameters.get("mtype") ,"");
+        mtype = OBUtils.getInstance().coalesce(parameters.get("mtype") ,"");
         screenNo = 0;
-        boolean annaIntro = OBUtils.coalesce(parameters.get("annaintro") ,"false").equals("true");
-        boolean partTwo = OBUtils.coalesce(parameters.get("parttwo") ,"false").equals("true");
+        boolean annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro") ,"false").equals("true");
+        boolean partTwo = OBUtils.getInstance().coalesce(parameters.get("parttwo") ,"false").equals("true");
         events = new ArrayList<>();
         if(annaIntro)
             events.add("a");

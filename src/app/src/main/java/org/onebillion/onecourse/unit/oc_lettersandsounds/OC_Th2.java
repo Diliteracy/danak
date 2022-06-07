@@ -5,22 +5,23 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_WordsEvent;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,7 +86,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
             presenter.control.show();
         }
         //
-        wordComponents = OBUtils.LoadWordComponentsXML(true);
+        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         mode = parameters.get("mode");
         needDemo = parameters.get("demo") != null && parameters.get("demo").equals("true");
@@ -264,7 +265,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
             @Override
             public void run () throws Exception
             {
-                OBControl ra = MainViewController().topRightButton;
+                OBControl ra = OBMainViewController.getInstance().topRightButton;
                 try
                 {
                     for (int i = 0; i < 3; i++)
@@ -524,7 +525,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
         waitForSecs(0.3);
         //
         action_playNextDemoSentence(false); // Remember, this lets you listen again.
-        PointF replayAudioPosition = OB_Maths.locationForRect(0.5f, 1.1f, new RectF(MainViewController().topRightButton.frame));
+        PointF replayAudioPosition = OB_Maths.locationForRect(0.5f, 1.1f, new RectF(OBMainViewController.getInstance().topRightButton.frame));
         movePointerToPoint(replayAudioPosition, 10f, 1.2f, true);
         waitAudio();
         waitForSecs(0.7);
@@ -574,7 +575,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
         {
             if (mode.equals("word") && parameters.get("answers") != null)
             {
-                colour = OBUtils.colorFromRGBString("124,201,119");
+                colour = OBUtils.getInstance().colorFromRGBString("124,201,119");
             }
             else
             {

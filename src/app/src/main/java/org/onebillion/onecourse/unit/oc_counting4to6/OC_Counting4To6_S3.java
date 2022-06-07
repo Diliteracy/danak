@@ -1,10 +1,10 @@
 package org.onebillion.onecourse.unit.oc_counting4to6;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -58,7 +58,7 @@ public class OC_Counting4To6_S3 extends OC_Generic_SelectCorrectObject
             String strokeColour = (String) control.attributes().get("colour_stroke");
             if (strokeColour != null)
             {
-                control.substituteStrokeForAllMembers(".*", OBUtils.colorFromRGBString(strokeColour));
+                control.substituteStrokeForAllMembers(".*", OBUtils.getInstance().colorFromRGBString(strokeColour));
             }
         }
     }

@@ -2,12 +2,12 @@ package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -74,7 +74,7 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
     public void setSceneXX(String scene)
     {
-        MainActivity.log("Intro Scene %s", scene);
+        OBLogger.log("Intro Scene %s", scene);
         showQuestionProgress(!endSequence);
     }
 
@@ -98,12 +98,12 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
         {
             if (endSequence)
             {
-                MainActivity.log("OC_DiagnosticsIntro --> fixed events detected --> exit event");
+                OBLogger.log("OC_DiagnosticsIntro --> fixed events detected --> exit event");
                 finishEvent();
             }
             else
             {
-                MainActivity.log("OC_DiagnosticsIntro --> fixed events detected --> loading first question");
+                OBLogger.log("OC_DiagnosticsIntro --> fixed events detected --> loading first question");
                 OC_DiagnosticsManager.sharedManager().loadCurrentQuestion();
             }
         }
@@ -122,7 +122,7 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
                     }
                     catch (Exception e)
                     {
-                        MainActivity.log("OC_DiagnosticsIntro --> Exception caught %s", e.toString());
+                        OBLogger.log("OC_DiagnosticsIntro --> Exception caught %s", e.toString());
                         e.printStackTrace();
                     }
                 }

@@ -1,25 +1,25 @@
 package org.onebillion.onecourse.unit.oc_reading;
 
+import static org.onebillion.media.OBAudioBufferPlayer.OBAP_FINISHED;
+
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.Handler;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.media.OBAudioBufferPlayer;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.media.OBAudioBufferPlayer;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.media.OBAudioBufferPlayer.OBAP_FINISHED;
 
 /**
  * Created by alan on 20/04/2017.
@@ -218,7 +218,7 @@ public class OC_BedtimeStory extends OC_SectionController
     {
         player.getCurrentBufferFloats(dftArea);
         OB_Maths.dlDFT(dftArea);
-        //MainActivity.log(String.format("max after dft %g",maxInFloatArray(dftArea,0,dftArea.length)));
+        //OBLogger.log(String.format("max after dft %g",maxInFloatArray(dftArea,0,dftArea.length)));
         //int[] thresholdindexes = {512-256,512-128,512-64,512};
         //int[] thresholdindexes = {512-128,512-64,512-32,512-2};
         int[] thresholdindexes = {512-160,512-32,512-6,512-2};
@@ -231,7 +231,7 @@ public class OC_BedtimeStory extends OC_SectionController
             OBControl c = objectDict.get(String.format("bar%s",noBuckets-i));
             float val = (float)Math.log10(outBuckets[i] + 1);
             //float val = (outBuckets[i]);
-            //MainActivity.log(String.format("%g",val));
+            //OBLogger.log(String.format("%g",val));
             //sc = OB_Maths.clamp(0.1f,2,sc);
             setObjectVal(c,val * 0.4f);
         }

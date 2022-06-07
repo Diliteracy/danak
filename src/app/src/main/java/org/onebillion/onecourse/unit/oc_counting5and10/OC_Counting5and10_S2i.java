@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -41,7 +41,7 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
     @Override
     public void setSceneXX (String scene)
     {
-        MainActivity.log("OC_Counting5and10_S2i:setSceneXX");
+        OBLogger.log("OC_Counting5and10_S2i:setSceneXX");
         //
         super.setSceneXX(scene);
         //
@@ -119,7 +119,7 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Counting5and10_S2i:exception caught");
+            OBLogger.log("OC_Counting5and10_S2i:exception caught");
             e.printStackTrace();
         }
     }
@@ -305,19 +305,19 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
                 double remainingTime = timePerRound - elapsedTime;
                 if (remainingTime > 0)
                 {
-//                    MainActivity.log("OC_Counting5and10_S2i:remaining time:" + remainingTime);
+//                    OBLogger.log("OC_Counting5and10_S2i:remaining time:" + remainingTime);
                     waitForSecs(remainingTime);
                 }
                 else
                 {
-//                    MainActivity.log("OC_Counting5and10_S2i:negative remaining time:elapsed:" + elapsedTime);
+//                    OBLogger.log("OC_Counting5and10_S2i:negative remaining time:elapsed:" + elapsedTime);
                     waitForSecs(0.001);
                 }
             }
         }
         catch (Exception e)
         {
-            MainActivity.log("OC_Counting5and10_S2i:exception caught");
+            OBLogger.log("OC_Counting5and10_S2i:exception caught");
             e.printStackTrace();
         }
     }
@@ -328,21 +328,21 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
     {
         OBControl button = objectDict.get("button");
         button.disable();
-        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("171,97,99"));
+        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("171,97,99"));
     }
 
     public void action_button_enable()
     {
         OBControl button = objectDict.get("button");
         button.enable();
-        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("192,34,40"));
+        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("192,34,40"));
     }
 
 
     public void action_button_hilite()
     {
         OBControl button = objectDict.get("button");
-        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("120,14,20"));
+        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("120,14,20"));
     }
 
 
@@ -354,11 +354,11 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
         {
             if (number.equals(box))
             {
-                number.setFillColor(OBUtils.colorFromRGBString("189,255,124"));
+                number.setFillColor(OBUtils.getInstance().colorFromRGBString("189,255,124"));
             }
             else
             {
-                number.setFillColor(OBUtils.colorFromRGBString("255,255,255"));
+                number.setFillColor(OBUtils.getInstance().colorFromRGBString("255,255,255"));
             }
         }
         unlockScreen();

@@ -1,9 +1,14 @@
 package org.onebillion.onecourse.unit.oc_phrases;
+
 import android.graphics.PointF;
 import android.graphics.RectF;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.widget.*;
-import org.onebillion.onecourse.core.utils.*;
+
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,8 +24,8 @@ public class OC_PhraseRead extends OC_PhraseSentenceRead
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.coalesce(parameters.get("intro"),"false").equals("true");
-        lrDemoRequired = OBUtils.coalesce(parameters.get("lrdemo"),"false").equals("true");
+        showIntro = OBUtils.getInstance().coalesce(parameters.get("intro"),"false").equals("true");
+        lrDemoRequired = OBUtils.getInstance().coalesce(parameters.get("lrdemo"),"false").equals("true");
 
         componentDict = loadComponent("phrase",getLocalPath("phrases.xml"));
         OBControl tb = objectDict.get("textbox");

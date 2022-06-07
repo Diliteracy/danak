@@ -4,13 +4,13 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.media.OBImageManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,7 +52,7 @@ public class OC_Sm3a extends OC_Sm3 {
             im.setProperty("word", s);
         }
         int i = 0;
-        screenPics = OBUtils.randomlySortedArray(pics);
+        screenPics = OBUtils.getInstance().randomlySortedArray(pics);
         List screenWords = new ArrayList<>();
         for (OBImage img : screenPics) {
             img.setPosition(picrects.get(i).position());

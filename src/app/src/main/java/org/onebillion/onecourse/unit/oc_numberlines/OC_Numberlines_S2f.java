@@ -6,18 +6,18 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,11 +48,11 @@ public class OC_Numberlines_S2f extends OC_SectionController
         divPositions = new ArrayList<>();
         correctNums = new ArrayList<>();
         singleMode = orderMode = false;
-        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        numColour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
         //objectDict.get("workrect").show();
-        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),11,0,OBUtils.colorFromRGBString(eventAttributes.get("maincolour")),
-                OBUtils.colorFromRGBString(eventAttributes.get("divcolour")),numColour, this);
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),11,0,OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maincolour")),
+                OBUtils.getInstance().colorFromRGBString(eventAttributes.get("divcolour")),numColour, this);
         OBPath mainline = (OBPath)objectDict.get("mainline");
         mainline.hide();
         mainline.setStrokeEnd(0);
@@ -122,7 +122,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         }
         else if(eventAttributes.get("target").equals("num"))
         {
-            if(OBUtils.getBooleanValue(eventAttributes.get("order")))
+            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("order")))
                 orderMode = true;
             else
                 orderMode = false;
@@ -135,7 +135,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         {
             eventTargets.addAll(filterControls("num_.*"));
             hiliteNum = objectDict.get(String.format("num_%s",eventAttributes.get("hilitenum")));
-            if(OBUtils.getBooleanValue(eventAttributes.get("single")))
+            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("single")))
                 singleMode = true;
             else
                 singleMode = false;
@@ -147,7 +147,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         else if(eventAttributes.get("target").equals("box"))
         {
             String[] dropLocs = eventAttributes.get("droplocs").split(",");
-            int startnum = OBUtils.getIntValue(eventAttributes.get("startnum"));
+            int startnum = OBUtils.getInstance().getIntValue(eventAttributes.get("startnum"));
             for(int i=0; i<=10; i++)
             {
                 PointF startPoint = OB_Maths.locationForRect(Float.valueOf(dropLocs[i*2]),Float.valueOf(dropLocs[(i*2)+1]), objectDict.get("bottombar").frame());
@@ -339,7 +339,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void checkDot(OBPath cont) throws Exception
     {
         playAudio(null);
-        cont.setFillColor(OBUtils.highlightedColour(cont.fillColor()));
+        cont.setFillColor(OBUtils.getInstance().highlightedColour(cont.fillColor()));
         playSfxAudio("dot_touch", false);
         eventTargets.remove(cont);
         if (eventTargets.size() == 0)
@@ -665,7 +665,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         loadPointer(POINTER_LEFT);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.3f);
-        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",1,true);
         waitForSecs(0.3f);
         pointerPoint(3,hiliteColour);
@@ -686,7 +686,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2p() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -702,7 +702,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2r() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -763,7 +763,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         loadPointer(POINTER_LEFT);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.3f);
-        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",1,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -779,7 +779,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2za() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();

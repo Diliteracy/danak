@@ -1,31 +1,28 @@
 package org.onebillion.onecourse.unit.oc_phrases;
 
+import static org.onebillion.word.OBReadingWord.WORD_SPEAKABLE;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.word.OBReadingWord.WORD_SPEAKABLE;
-import static org.onebillion.onecourse.core.utils.OBUtils.LoadWordComponentsXML;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
-import static org.onebillion.onecourse.core.utils.OBUtils.coalesce;
 
 /**
  * Created by alan on 03/11/2017.
@@ -37,10 +34,10 @@ public class OC_ClozePhrase extends OC_Cloze
     {
         loadEvent("mastera");
         currNo = -1;
-        needDemo = coalesce(parameters.get("demo"),"false").equals("true");
-        showPic = coalesce(parameters.get("showpic"),"true").equals("true");
+        needDemo = OBUtils.getInstance().coalesce(parameters.get("demo"),"false").equals("true");
+        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic"),"true").equals("true");
 
-        wordDict = LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         OBControl tb = objectDict.get("textbox");
         detachControl(tb);
@@ -63,7 +60,7 @@ public class OC_ClozePhrase extends OC_Cloze
             loadEvent("sentence");
         }
 
-        fontSize  = Float.parseFloat(coalesce(eventAttributes.get("textsize"), "60"));
+        fontSize  = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"), "60"));
 
         OBControl greyswatch = objectDict.get("greyswatch");
         OBControl bottomRect = objectDict.get("bottomrect");
@@ -193,22 +190,22 @@ public class OC_ClozePhrase extends OC_Cloze
         float offset = 0;
         for(OBReadingWord rw : wds)
         {
-            float startx = coalesce((Float)rw.settings.get("startx"),0f);
+            float startx = OBUtils.getInstance().coalesce((Float)rw.settings.get("startx"),0f);
             rw.settings.put("startx",(startx + offset));
             if((rw.flags & WORD_SPEAKABLE) != 0)
             {
-                if(coalesce(((Boolean)rw.settings.get("missing")),false))
+                if(OBUtils.getInstance().coalesce(((Boolean)rw.settings.get("missing")),false))
                 {
                     rw.settings.put("width",(dashWidth));
-                    offset += (dashWidth - coalesce((Float)rw.settings.get("wordwidth"),0f));
+                    offset += (dashWidth - OBUtils.getInstance().coalesce((Float)rw.settings.get("wordwidth"),0f));
                 }
                 else
-                    rw.settings.put("width",coalesce(rw.settings.get("wordwidth"),new Float(0)));
+                    rw.settings.put("width",OBUtils.getInstance().coalesce(rw.settings.get("wordwidth"),new Float(0)));
                 idx++;
             }
         }
         OBReadingWord rw = wds.get(wds.size()-1);
-        return coalesce((Float)rw.settings.get("startx"),0f) + coalesce((Float)rw.settings.get("width"),0f);
+        return OBUtils.getInstance().coalesce((Float)rw.settings.get("startx"),0f) + OBUtils.getInstance().coalesce((Float)rw.settings.get("width"),0f);
     }
 
     public List array(List arr,Object element)
@@ -260,7 +257,7 @@ public class OC_ClozePhrase extends OC_Cloze
             pos.x = rightEdge - (((Float)rw.settings.get("startx") + lineStart + rw.label.width()  / 2));
             //end
             rw.label.setProperty("pos",new PointF(pos.x,pos.y));
-            if(coalesce((Boolean)rw.settings.get("missing"),false))
+            if(OBUtils.getInstance().coalesce((Boolean)rw.settings.get("missing"),false))
             {
                 rw.label.hide();
                 OBControl dash = (OBControl) rw.settings.get("dash");
@@ -358,7 +355,7 @@ public class OC_ClozePhrase extends OC_Cloze
 
     public float layOutText()
     {
-        OBFont font = StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
         Map attributes = lineAttributes(font);
         float lineHeight = applyGraphicScale(fontSize);
         float topY = 0;
@@ -630,8 +627,8 @@ public class OC_ClozePhrase extends OC_Cloze
     {
         showStuff();
         boolean plural = dashes().size() > 1;
-        setReplayAudio((List<Object>)(Object) coalesce(plural?currentAudio("PROMPT2.REPEAT"):null,currentAudio("PROMPT.REPEAT")));
-        List<String>aud = coalesce(plural?currentAudio("PROMPT2"):null,currentAudio("PROMPT"));
+        setReplayAudio((List<Object>)(Object) OBUtils.getInstance().coalesce(plural?currentAudio("PROMPT2.REPEAT"):null,currentAudio("PROMPT.REPEAT")));
+        List<String>aud = OBUtils.getInstance().coalesce(plural?currentAudio("PROMPT2"):null,currentAudio("PROMPT"));
         if(aud != null)
             playAudioQueued((List<Object>)(Object)aud,false);
     }

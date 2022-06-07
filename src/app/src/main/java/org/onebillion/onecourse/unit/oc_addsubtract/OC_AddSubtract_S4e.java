@@ -5,17 +5,17 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -62,7 +62,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
         {
             targets.clear();
             for (int i = 1; i <= 6; i++)
@@ -175,7 +175,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
             startAnimation();
 
         long  time = setStatus(STATUS_AWAITING_CLICK);
@@ -186,7 +186,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
 
     public void startAnimation()
     {
-        List<Integer> angleArray = OBUtils.randomlySortedArray(Arrays.asList(0,60,120,180,240,300));
+        List<Integer> angleArray = OBUtils.getInstance().randomlySortedArray(Arrays.asList(0,60,120,180,240,300));
         final Map<OBGroup,List<PointF>> rotationPoints = new ArrayMap<>();
         final Map<OBGroup,List<Integer>> rotationAngles = new ArrayMap<>();
         final Map<OBGroup,Float> rotationRadius = new ArrayMap<>();

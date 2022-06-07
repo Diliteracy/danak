@@ -4,18 +4,18 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,13 +58,13 @@ public class OC_AddSubtract_S6 extends OC_SectionController
         alien.setScreenMaskControl(alienMask);
         float fontSize = 60 * objectDict.get("eq_background").height()/79.0f;
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        List<OBControl> controls =  OBUtils.randomlySortedArray(filterControls("obj_.*"));
+        List<OBControl> controls =  OBUtils.getInstance().randomlySortedArray(filterControls("obj_.*"));
 
         for(OBControl control : controls)
         {
             ((OBPath)control).sizeToBoundingBoxIncludingStroke();
             String[] eqParts = ((String)control.attributes().get("equation")).split(" ");
-            OBLabel label = new OBLabel(eqParts[eqParts.length-1],OBUtils.standardTypeFace(),fontSize); label.setColour(eventColour.get("num"));
+            OBLabel label = new OBLabel(eqParts[eqParts.length-1],OBUtils.getInstance().standardTypeFace(),fontSize); label.setColour(eventColour.get("num"));
             String[] loc = ((String)control.attributes().get("num_loc")).split(",");
             label.setPosition(OB_Maths.locationForRect(Float.valueOf(loc[0]),Float.valueOf(loc[1]), control.getWorldFrame()));
             attachControl(label);
@@ -90,7 +90,7 @@ public class OC_AddSubtract_S6 extends OC_SectionController
 
         OBPath path = (OBPath)puzzleTargets.get(0);
         lowlightColour = path.fillColor();
-        highlightColour = OBUtils.highlightedColour(path.fillColor());
+        highlightColour = OBUtils.getInstance().highlightedColour(path.fillColor());
         setSceneXX(currentEvent());
     }
 

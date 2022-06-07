@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -250,7 +250,7 @@ public class OC_CountMore_S6k extends OC_SectionController
         int index = 0;
         for(String num : nums)
         {
-            OBLabel label = new OBLabel(num, OBUtils.standardTypeFace(), 70.0f * objectDict.get("box_1").height()/250.0f);
+            OBLabel label = new OBLabel(num, OBUtils.getInstance().standardTypeFace(), 70.0f * objectDict.get("box_1").height()/250.0f);
             label.setColour(Color.BLACK);
             label.setPosition(OB_Maths.locationForRect(Float.valueOf(locs[index]),Float.valueOf(locs[index+1]), objectDict.get("bottombar").frame()));
             attachControl(label);

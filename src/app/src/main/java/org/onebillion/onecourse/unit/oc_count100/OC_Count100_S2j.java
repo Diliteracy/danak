@@ -5,16 +5,16 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -43,10 +43,10 @@ public class OC_Count100_S2j extends OC_SectionController
         loadEvent("master2");
 
         events = Arrays.asList(eventAttributes.get("scenes2").split(","));
-        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
 
-        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
+        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
 
         OC_Count100_Additions.loadNumbersAudio(this);
 
@@ -245,7 +245,7 @@ public class OC_Count100_S2j extends OC_SectionController
         float posY = objectDict.get("workrect").bottom() + (bounds().height() - objectDict.get("workrect").bottom())/2;
 
         int count = 1;
-        for(String index : OBUtils.randomlySortedArray(indexList))
+        for(String index : OBUtils.getInstance().randomlySortedArray(indexList))
         {
             OBControl control = objectDict.get(String.format("cover%s",index));
             String[] nums = ((String)control.attributes().get("num")).split(",");
@@ -386,7 +386,7 @@ public class OC_Count100_S2j extends OC_SectionController
     private void checkDrop() throws Exception
     {
         OBControl cover = objectDict.get(String.format("cover%s", target.settings.get("targetIndex")));
-        if(OBUtils.RectOverlapRatio(target.frame(), cover.frame()) > 0.15 )
+        if(OBUtils.getInstance().RectOverlapRatio(target.frame(), cover.frame()) > 0.15 )
         {
 
             OBAnimationGroup.runAnims(Collections.singletonList(OBAnim.moveAnim((PointF)target.propertyValue("targetpos"),target)),0.1,true,OBAnim.ANIM_EASE_OUT,this);

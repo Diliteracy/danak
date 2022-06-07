@@ -1,27 +1,27 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
 public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnostics_TouchCorrectObject
 {
@@ -38,7 +38,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         replayAudio.add(firstSyllable.audio());
         //
         setReplayAudio(replayAudio);
-        MainActivity.log("Correct answer is [%s]", word.text);
+        OBLogger.log("Correct answer is [%s]", word.text);
         playAudioQueuedScene("PROMPT", 0.3f, true);
         firstSyllable.playAudio(this, false);
     }
@@ -65,7 +65,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         float fontSize = bestFontSize();
         //
-        MainActivity.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> using font size %f.()", fontSize);
+        OBLogger.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> using font size %f.()", fontSize);
         for (int i = 0; i < totalParameters; i++)
         {
             OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
@@ -73,10 +73,10 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(wordUUID);
             if (word == null)
             {
-                MainActivity.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> ERROR: unable to find word with UUID [%s]", wordUUID);
+                OBLogger.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> ERROR: unable to find word with UUID [%s]", wordUUID);
                 return;
             }
-            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, OBUtils.standardTypeFace(), fontSize, Color.BLACK, this);
+            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, OBUtils.getInstance().standardTypeFace(), fontSize, Color.BLACK, this);
             wordLabel.setProperty("word", word);
             touchables.add(wordLabel);
             attachControl(wordLabel);
@@ -94,7 +94,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             for (String distractor : question.distractors)
             {
                 OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
-                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > label.fontSize()) ? label.fontSize() : fontSize;
                 detachControl(label);
             }
@@ -116,11 +116,11 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectWord_InitialSyllable:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectWord_InitialSyllable:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
+        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
         //
         List<List<String>> syllableExclusions = new ArrayList<>();
         for (OBXMLNode node : syllableExclusionsXML.children)
@@ -131,7 +131,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             List selectedInitialSyllables = new ArrayList<>();
             //
@@ -205,8 +205,8 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             {
                 unitsUsed.addAll((List) availableParameters.get(parameter));
             }
-            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
-            List distractors = OBUtils.randomlySortedArray(selectedParameters);
+            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);
