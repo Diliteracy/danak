@@ -35,6 +35,7 @@ import androidx.work.WorkManager;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.keepchildreninschool.core.FileUtils;
 import org.keepchildreninschool.core.cache.PreferencesManager;
 import org.keepchildreninschool.core.download.AssetManager;
 import org.keepchildreninschool.core.download.IAssetManager;
@@ -139,6 +140,7 @@ public class MainActivity extends AppCompatActivity {
                         "onebillionreader-Regular.otf"),
                 getResources()
         );
+        FileUtils.createInstance(this);
 
         OBLogger.log("MainActivity.onCreate");
 
@@ -316,8 +318,20 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onSectionPopped(OBSectionController nextController) {
+                    public void onSectionPopped(OBSectionController currentController,
+                                                OBSectionController nextController) {
                         SessionController.getInstance().onSectionPopped(nextController);
+                        SessionController.getInstance().onSectionExited(currentController);
+                    }
+
+                    @Override
+                    public void onSectionFin(OBSectionController controller) {
+                        SessionController.getInstance().unitCompleted(controller);
+                    }
+
+                    @Override
+                    public void onBackToPlayZoneMenu(String thumbnail) {
+                        SessionController.getInstance().onBackToPlayZoneMenu(thumbnail);
                     }
 
                     @Override
