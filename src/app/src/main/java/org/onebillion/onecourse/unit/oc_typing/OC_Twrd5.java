@@ -3,9 +3,9 @@ package org.onebillion.onecourse.unit.oc_typing;
 import android.graphics.Color;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -27,7 +27,7 @@ public class OC_Twrd5 extends OC_Twrd_Text
     public void prepare()
     {
         super.prepare();
-        withDemo = OBUtils.getBooleanValue(parameters.get("demo"));
+        withDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
         keyAudio = false;
         replayAudioOnCorrect = false;
         eventsData = new ArrayList<>();

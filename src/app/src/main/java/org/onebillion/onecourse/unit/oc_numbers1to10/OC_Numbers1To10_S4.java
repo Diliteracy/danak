@@ -1,12 +1,12 @@
 package org.onebillion.onecourse.unit.oc_numbers1to10;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.HashMap;

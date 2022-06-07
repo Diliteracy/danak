@@ -1,38 +1,37 @@
 package org.onebillion.onecourse.unit.generic;
 
+import static org.onebillion.utils.OB_Maths.PointDistance;
+import static org.onebillion.utils.OB_Maths.randomInt;
+import static org.onebillion.utils.OB_Maths.relativePointInRectForLocation;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.media.OBGeneralAudioPlayer;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.media.OBGeneralAudioPlayer;
-import org.onebillion.onecourse.core.utils.OBUserPressedBackException;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUserPressedBackException;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.PointDistance;
-import static org.onebillion.onecourse.core.utils.OB_Maths.randomInt;
-import static org.onebillion.onecourse.core.utils.OB_Maths.relativePointInRectForLocation;
 
 /**
  * OC_Generic_Event
@@ -194,7 +193,7 @@ public class OC_Generic_Event extends OC_SectionController {
 
     @Override
     public void setSceneXX(String scene) {
-        MainActivity.log("OC_Generic_Event.setSceneXX");
+        OBLogger.log("OC_Generic_Event.setSceneXX");
         //
         ArrayList<OBControl> oldControls = new ArrayList<>(objectDict.values());
         //
@@ -705,7 +704,7 @@ public class OC_Generic_Event extends OC_SectionController {
                 waitForSecs(0.01);
             }
         } catch (Exception e) {
-            MainActivity.log("OC_Generic_Event:physics_verticalDrop:exception caught");
+            OBLogger.log("OC_Generic_Event:physics_verticalDrop:exception caught");
             e.printStackTrace();
         }
     }
@@ -756,7 +755,7 @@ public class OC_Generic_Event extends OC_SectionController {
                 Map<String, Object> sfx_map = (Map<String, Object>) getAudioScene("sfx");
                 List<String> sfx_array = (List<String>) sfx_map.get(soundEffectOnFloorCollision);
                 String soundEffect = sfx_array.get(0);
-//                MainActivity.log("OC_Generic_Event:physics:bounceObjectsWithPlacements:soundEffect:" + soundEffect);
+//                OBLogger.log("OC_Generic_Event:physics:bounceObjectsWithPlacements:soundEffect:" + soundEffect);
                 OBAudioManager.audioManager.prepareForChannel(soundEffect, String.format("bounce_%s", i));
             }
             //
@@ -819,7 +818,7 @@ public class OC_Generic_Event extends OC_SectionController {
                 waitForSecs(0.01f);
             }
         } catch (Exception e) {
-            MainActivity.log("OC_Generic_Event:physics_bounce:exception caught");
+            OBLogger.log("OC_Generic_Event:physics_bounce:exception caught");
             e.printStackTrace();
         }
     }

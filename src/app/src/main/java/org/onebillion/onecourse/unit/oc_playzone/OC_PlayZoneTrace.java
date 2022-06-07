@@ -8,14 +8,14 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBTimer;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBTimer;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,7 +61,7 @@ public class OC_PlayZoneTrace extends OC_SectionController
     public void miscSetUp()
     {
         groupList = new ArrayList<>();
-        letter = OBUtils.coalesce(parameters.get("letter") , "c");
+        letter = OBUtils.getInstance().coalesce(parameters.get("letter") , "c");
         events = new ArrayList<>(Arrays.asList("a","b","remaining"));
         Map ed = loadXML(getConfigPath(String.format("%s.xml",tracingFileName())));
         eventsDict.putAll(ed);
@@ -220,7 +220,7 @@ public class OC_PlayZoneTrace extends OC_SectionController
                 memberlist.add(p);
                 RectF f2 = p.boundingBox();
                 //f.union(f2);
-                f = OBUtils.corRectUnion(f,f2);
+                f = OBUtils.getInstance().corRectUnion(f,f2);
             }
         }
         f.inset(-lineWidth,-lineWidth);

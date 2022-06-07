@@ -4,12 +4,12 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,9 +39,9 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
         screenLine =(OBPath)objectDict.get("line");
         screenLine.sizeToBoundingBoxIncludingStroke();
         highlightColour = Color.BLUE;
-        flashColour = OBUtils.colorFromRGBString("0,180,100");
+        flashColour = OBUtils.getInstance().colorFromRGBString("0,180,100");
         lineColour = screenLine.strokeColor();
-        int group = OBUtils.getIntValue(parameters.get("group"));
+        int group = OBUtils.getInstance().getIntValue(parameters.get("group"));
         loadEventDataForGroup(group);
         //audioRecorder.setSoundTimming(2.5);
         setSceneXX(currentEvent());
@@ -57,7 +57,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
         Map<String,Object> eventData = eventsData.get(eventIndex);
         List<Integer> nums =(List<Integer>) eventData.get("numbers");
         int maxNum = -1;
-        OBFont font = OBUtils.StandardReadingFontOfSize(160);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(160);
         List<OBLabel> numLabels = new ArrayList<>();
         PointF centerPoint = OB_Maths.locationForRect(0.5f,0.5f,objectDict.get("work_rect") .frame());
         float halfDist =0;
@@ -206,7 +206,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
     public List<Integer> numListFrom(int from,int to,int size)
     {
         List<Integer> numList = OBMisc.integerList(from,to);
-        return OBUtils.randomlySortedArray(numList).subList(0,size);
+        return OBUtils.getInstance().randomlySortedArray(numList).subList(0,size);
     }
 
     @Override

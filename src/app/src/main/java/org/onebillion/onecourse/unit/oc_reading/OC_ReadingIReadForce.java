@@ -5,12 +5,13 @@ import android.graphics.RectF;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.Collections;
 import java.util.List;
@@ -139,7 +140,7 @@ public class OC_ReadingIReadForce extends OC_ReadingIRead
         if (doArrowDemo)
         {
             waitForSecs(0.3f);
-            PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, MainViewController().bottomRightButton.frame());
+            PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, OBMainViewController.getInstance().bottomRightButton.frame());
             loadPointerStartPoint(OB_Maths.locationForRect(0.5f, 1.1f, new RectF(bounds())),destPoint);
             movePointerToPoint(destPoint,-1,true);
             waitForSecs(0.05f);

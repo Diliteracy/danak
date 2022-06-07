@@ -2,11 +2,11 @@ package org.onebillion.onecourse.unit.oc_audiorec;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.model.OBFont;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ public class OC_NumberAudioRec extends OC_AudioRecSection
     {
         super.setSceneXX(scene);
         OBPhoneme pho = eventsData.get(eventIndex);
-        OBFont font = OBUtils.StandardReadingFontOfSize(250);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(250);
         OBControl textBox = objectDict.get("textbox");
         numberLabel = new OBLabel(pho.text,font);
         numberLabel.setColour(Color.BLACK);
@@ -75,7 +75,7 @@ public class OC_NumberAudioRec extends OC_AudioRecSection
 
     public void prepareForRecordingEvent(String audio)
     {
-        int num = OBUtils.getIntValue(currentPhoneme.text);
+        int num = OBUtils.getInstance().getIntValue(currentPhoneme.text);
         if(num <= 10)
             recordDuration = 3;
         else if(num <100)

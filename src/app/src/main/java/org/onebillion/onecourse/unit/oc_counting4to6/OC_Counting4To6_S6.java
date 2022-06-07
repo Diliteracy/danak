@@ -1,9 +1,9 @@
 package org.onebillion.onecourse.unit.oc_counting4to6;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Tracing;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.EnumSet;
 import java.util.List;

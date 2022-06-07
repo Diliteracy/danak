@@ -7,20 +7,20 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.mainui.controller.SessionController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
+import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -79,14 +79,14 @@ public class OC_Mgp extends OC_SectionController
         presenter.control.setRight(0);
 
         box = new OC_LetterBox((OBGroup)objectDict.get("box"),this);
-        presenterShow = OBUtils.getBooleanValue(parameters.get("presenter")) || parameters.get("phasea") != null;
+        presenterShow = OBUtils.getInstance().getBooleanValue(parameters.get("presenter")) || parameters.get("phasea") != null;
         if(presenterShow)
         {
             box.control.hide();
             presenter.control.show();
         }
 
-        Map<String, OBPhoneme> componentsDict = OBUtils.LoadWordComponentsXML(true);
+        Map<String, OBPhoneme> componentsDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         String targAudString = parameters.get("targetletter");
         targetPhoneme = componentsDict.get(targAudString);
@@ -103,7 +103,7 @@ public class OC_Mgp extends OC_SectionController
             if(letters.size() >5)
                 letters = letters.subList(0,5);
 
-            addEventPhase(PHASE_A1, phaseDict.get(PHASE_A1),OBUtils.randomlySortedArray(letters),null);
+            addEventPhase(PHASE_A1, phaseDict.get(PHASE_A1),OBUtils.getInstance().randomlySortedArray(letters),null);
 
             for(int i=0; i<letters.size(); i++)
             {
@@ -165,10 +165,10 @@ public class OC_Mgp extends OC_SectionController
         {
             List<OBPhoneme> disct = new ArrayList<>();
             int letCount = order.get(i);
-            distractors = OBUtils.randomlySortedArray(distractors);
+            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
             disct.addAll(distractors.subList(0,letCount-1));
             disct.add(targetPhoneme);
-            List<OBPhoneme> lets = OBUtils.randomlySortedArray(disct);
+            List<OBPhoneme> lets = OBUtils.getInstance().randomlySortedArray(disct);
             List<PointF> locs = letterLocs.get(String.format("loc_c_%s",letCount));
             PointF targetLoc = locs.get(lets.indexOf(targetPhoneme));
             if(lastLoc.equals(targetLoc))
@@ -222,7 +222,7 @@ public class OC_Mgp extends OC_SectionController
 
             box.closeLid("lid_open");
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.insertAudioInterval(((Map<String,List<String>>)getAudioScene("finale")).get(targetPhoneme.text.length() == 1 ? "DEMO" : "ALT.DEMO"),300), true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(((Map<String,List<String>>)getAudioScene("finale")).get(targetPhoneme.text.length() == 1 ? "DEMO" : "ALT.DEMO"),300), true);
             waitForSecs(0.3f);
             playTargetLetter();
             waitForSecs(0.3f);
@@ -412,7 +412,7 @@ public class OC_Mgp extends OC_SectionController
 
                                     if(time == statusTime)
                                     {
-                                        playAudioQueued(OBUtils.insertAudioInterval(wrongAudio,300), true);
+                                        playAudioQueued(OBUtils.getInstance().insertAudioInterval(wrongAudio,300), true);
                                         if(time == statusTime)
                                             playTargetLetter();
                                     }
@@ -448,7 +448,7 @@ public class OC_Mgp extends OC_SectionController
             box.flyObjects(eventTargets,true,false,"letters_out");
 
 
-        setReplayAudio(OBUtils.insertAudioInterval(getCurrentAudio("PROMPT.REPEAT"),300));
+        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("PROMPT.REPEAT"),300));
 
         final long time = setStatus(STATUS_AWAITING_CLICK);
         List<String> aud = getCurrentAudio("PROMPT");
@@ -471,7 +471,7 @@ public class OC_Mgp extends OC_SectionController
         else
         {
             final List<String> remind = getCurrentAudio("REMINDER");
-            playAudioQueued(OBUtils.insertAudioInterval(aud,300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(aud,300),true);
             if(currentPhase == PHASE_C && statusTime == time)
                 playTargetLetter();
 
@@ -486,7 +486,7 @@ public class OC_Mgp extends OC_SectionController
                     if(statusTime == time)
                     {
                         if(remind != null)
-                            playAudioQueued(OBUtils.insertAudioInterval(remind,300),true);
+                            playAudioQueued(OBUtils.getInstance().insertAudioInterval(remind,300),true);
 
                         if(currentPhase == PHASE_C && statusTime == time)
                             playTargetLetter();
@@ -508,7 +508,7 @@ public class OC_Mgp extends OC_SectionController
         if(currentPhase == PHASE_A1)
         {
             float fontSize = applyGraphicScale(140);
-            Typeface font = OBUtils.standardTypeFace();
+            Typeface font = OBUtils.getInstance().standardTypeFace();
             List<OBPhoneme> letters = (List<OBPhoneme>)data.get("letters");
             List<PointF> locs = letterLocs.get("loc_a");
             prepareTargets(letters,locs,font,fontSize);
@@ -556,25 +556,25 @@ public class OC_Mgp extends OC_SectionController
             switch(fontmode)
             {
                 case 1:
-                    font = OBUtils.standardTypeFace();
+                    font = OBUtils.getInstance().standardTypeFace();
                     fontSize = applyGraphicScale(180);
                     break;
                 case 2:
                     //// mohammad: keep using default font for entire unit
                     // font  = Typeface.createFromAsset(MainActivity.mainActivity.getAssets(), "Sen-Bold.otf");
-                    font = OBUtils.standardTypeFace();
+                    font = OBUtils.getInstance().standardTypeFace();
                     //// end
                     fontSize = applyGraphicScale(140);
                     break;
                 case 3:
                     //// mohammad: keep using default font for entire unit
                     // font  = Typeface.createFromAsset(MainActivity.mainActivity.getAssets(), "Sen-Bold.otf");
-                    font = OBUtils.standardTypeFace();
+                    font = OBUtils.getInstance().standardTypeFace();
                     //// end
                     fontSize = applyGraphicScale(160);
                     break;
                 default:
-                    font = OBUtils.standardTypeFace();
+                    font = OBUtils.getInstance().standardTypeFace();
                     fontSize = applyGraphicScale(140);
                     break;
             }
@@ -600,12 +600,12 @@ public class OC_Mgp extends OC_SectionController
 
     public void setSingleTarget(OBPhoneme letter)
     {
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float fontSize = applyGraphicScale(160);
         clearTargets();
         OBControl textBox = objectDict.get("textbox");
         PointF loc = OC_Generic.copyPoint(textBox.position());
-        loc.y-=OBUtils.getFontCapHeight(font,fontSize)/2.0 - OBUtils.getFontXHeight(font,fontSize)/2.0;
+        loc.y-=OBUtils.getInstance().getFontCapHeight(font,fontSize)/2.0 - OBUtils.getInstance().getFontXHeight(font,fontSize)/2.0;
         prepareTargets(Collections.singletonList(letter), Collections.singletonList(loc), font, fontSize);
 
     }
@@ -810,7 +810,7 @@ public class OC_Mgp extends OC_SectionController
         presenter.walk(loc);
         loadPointer(POINTER_LEFT);
         movePointerToPoint(OB_Maths.locationForRect(0.8f,0.8f,bounds()),0.5f,true);
-        playAudioQueued(OBUtils.insertAudioInterval(getCurrentAudio("FINAL2"), 300), true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("FINAL2"), 300), true);
         waitForSecs(0.5f);
         thePointer.hide();
     }
@@ -861,7 +861,7 @@ public class OC_Mgp extends OC_SectionController
 
         loadPointer(POINTER_LEFT);
         movePointerToPoint(OB_Maths.locationForRect(0.75f,1.05f,objectDict.get("textbox").frame()),0.5f,true);
-        playAudioQueued(OBUtils.insertAudioInterval(getCurrentAudio("DEMO"),300),true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("DEMO"),300),true);
         waitForSecs(0.5f);
         thePointer.hide();
 
@@ -880,7 +880,7 @@ public class OC_Mgp extends OC_SectionController
         waitAudio();
         waitForSecs(0.5f);
 
-        playAudioQueued(OBUtils.insertAudioInterval(getCurrentAudio("DEMO2"),300),true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("DEMO2"),300),true);
         waitForSecs(0.5f);
 
         thePointer.hide();
@@ -891,7 +891,7 @@ public class OC_Mgp extends OC_SectionController
     {
         loadPointer(POINTER_LEFT);
         movePointerToPoint(OB_Maths.locationForRect(0.85f,0.8f,box.control.frame()), 0.5f, true);
-        playAudioQueued(OBUtils.insertAudioInterval(getCurrentAudio("DEMO"),300),true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("DEMO"),300),true);
         waitAudio();
         waitForSecs(0.5f);
         thePointer.hide();
@@ -900,7 +900,7 @@ public class OC_Mgp extends OC_SectionController
 
     public void demoFinb(OBLabel label) throws Exception
     {
-        playAudioQueued(OBUtils.insertAudioInterval(getCurrentAudio("FINAL"),300),true);
+        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getCurrentAudio("FINAL"),300),true);
         waitForSecs(1f);
         lockScreen();
         label.setColour( Color.BLACK);

@@ -4,14 +4,14 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,7 +60,7 @@ public class OC_MoreNumbers_S5k extends OC_SectionController
         for(int i=1; i<=count; i++)
         {
             OBGroup flag = (OBGroup)objectDict.get(String.format("obj_%s", i));
-            flag.substituteFillForAllMembers("colour_.*", OBUtils.colorFromRGBString((String)flag.attributes().get("colour_background")));
+            flag.substituteFillForAllMembers("colour_.*", OBUtils.getInstance().colorFromRGBString((String)flag.attributes().get("colour_background")));
             OC_MoreNumbers_Additions.insertIntoGroup(flag,Integer.valueOf((String)flag.attributes().get("num")), 90*flag.height()/300.0f, Color.BLACK,flag.objectDict.get("colour_1").getWorldPosition(), this );
             flag.setTop(objectDict.get("workrect").bottom());
             PointF loc = OBMisc.copyPoint(flag.position());

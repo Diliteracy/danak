@@ -5,16 +5,16 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,7 +40,7 @@ public class OC_CountMore_S5 extends OC_SectionController
         loadFingers();
         loadEvent("master");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        topLabel = new OBLabel("888", OBUtils.standardTypeFace(), 50.0f * objectDict.get("loop").height() / 250.0f);
+        topLabel = new OBLabel("888", OBUtils.getInstance().standardTypeFace(), 50.0f * objectDict.get("loop").height() / 250.0f);
         topLabel.setColour(Color.BLACK);
         topLabel.setPosition(OB_Maths.locationForRect(0.5f, 1.1f, objectDict.get("loop").frame()));
         topLabel.setBottom(objectDict.get("loop").top() - topLabel.height() * 0.1f);
@@ -76,7 +76,7 @@ public class OC_CountMore_S5 extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
         {
             for(OBControl control : filterControls("obj_.*"))
             {
@@ -84,14 +84,14 @@ public class OC_CountMore_S5 extends OC_SectionController
                 ((OBGroup)control).recalculateFrameForPath(((OBGroup)control).members);
             }
         }
-        correct = OBUtils.getIntValue(eventAttributes.get("correct"));
+        correct = OBUtils.getInstance().getIntValue(eventAttributes.get("correct"));
         topLabel.setString(String.format("%s",correct));
         topLabel.setColour(Color.BLACK);
     }
 
     public void doMainXX() throws Exception
     {
-        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
         {
             lockScreen();
             topLabel.show();
@@ -183,7 +183,7 @@ public class OC_CountMore_S5 extends OC_SectionController
             waitForSecs(0.3f);
             if (events.get(events.size()-1) != currentEvent())
             {
-                if (OBUtils.getBooleanValue(eventAttributes.get("delete")))
+                if (OBUtils.getInstance().getBooleanValue(eventAttributes.get("delete")))
                 {
                     lockScreen();
                     topLabel.hide();
@@ -244,7 +244,7 @@ public class OC_CountMore_S5 extends OC_SectionController
             drop.setZPosition(drop.zPosition() - 10);
             long time = setStatus(STATUS_WAITING_FOR_DRAG);
             if(dropObjs.size()*2 == correct && getAudioForScene(currentEvent(),"REMIND2") != null)
-                reprompt(time, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMIND2"), 300),4);
+                reprompt(time, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMIND2"), 300),4);
 
         }
         else

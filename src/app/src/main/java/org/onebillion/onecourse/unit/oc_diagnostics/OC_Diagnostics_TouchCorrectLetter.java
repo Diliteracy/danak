@@ -1,15 +1,21 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kLetterCase;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kLowercase;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
+import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kUppercase;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,12 +23,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
-
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kLetterCase;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kLowercase;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
-import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kUppercase;
 
 public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorrectObject
 {
@@ -41,7 +41,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         replayAudio.add(phonemeAudio);
         setReplayAudio(replayAudio);
         //
-        MainActivity.log("Correct answer is [%s]", letterName);
+        OBLogger.log("Correct answer is [%s]", letterName);
         //
         promptAudioLock = playAudioQueued(replayAudio, false);
     }
@@ -67,7 +67,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             {
                 letterName = letterName.toLowerCase();
             }
-            OBLabel letterLabel = OC_Generic.action_createLabelForControl(labelBox, letterName, 1.0f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+            OBLabel letterLabel = OC_Generic.action_createLabelForControl(labelBox, letterName, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
             letterLabel.setProperty("letter", letterName);
             //
             touchables.add(letterLabel);
@@ -122,11 +122,11 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         //
         if (allParameters.size() < possibleAnswerCount)
         {
-            MainActivity.log("OC_Diagnostics_TouchCorrectLetter:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
+            OBLogger.log("OC_Diagnostics_TouchCorrectLetter:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode letterExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
+        OBXMLNode letterExclusionsXML = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
         List<List<String>> letterExclusions = new ArrayList<>();
         for (OBXMLNode node : letterExclusionsXML.children)
         {
@@ -136,7 +136,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
             List selectedParameters = new ArrayList<>();
             for (String letterName : randomParameters)
             {
@@ -179,8 +179,8 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             }
             //
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = (String) OBUtils.randomlySortedArray(selectedParameters).get(0);
-            List distractors = OBUtils.randomlySortedArray(selectedParameters);
+            String correctAnswer = (String) OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID,Arrays.asList(correctAnswer), distractors, uniqueUnits);
             result.add(question);

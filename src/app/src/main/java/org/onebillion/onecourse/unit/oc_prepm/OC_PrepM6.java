@@ -4,16 +4,16 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -69,11 +69,11 @@ public class OC_PrepM6 extends OC_SectionController
         multiplyMode = mode.equals("mul");
         List<String> eq1Arr = Arrays.asList(eventAttributes.get("str").split(","));
         List<String> eq2Arr = Arrays.asList(eventAttributes.get(mode).split(","));
-        eq1Arr = OBUtils.randomlySortedArray(eq1Arr);
-        eq2Arr = OBUtils.randomlySortedArray(eq2Arr);
-        int num1 = OBUtils.getIntValue(eq1Arr.get(0));
-        int num2 = OBUtils.getIntValue(eq2Arr.get(0));
-        maxNum = OBUtils.getIntValue(eventAttributes.get("max"));
+        eq1Arr = OBUtils.getInstance().randomlySortedArray(eq1Arr);
+        eq2Arr = OBUtils.getInstance().randomlySortedArray(eq2Arr);
+        int num1 = OBUtils.getInstance().getIntValue(eq1Arr.get(0));
+        int num2 = OBUtils.getInstance().getIntValue(eq2Arr.get(0));
+        maxNum = OBUtils.getInstance().getIntValue(eventAttributes.get("max"));
         correctAnswer = multiplyMode ?(num1 * num2) : num2/num1;
         List<Integer> choices = new ArrayList<>();
         for(int i=correctAnswer-4; i<=correctAnswer+4; i++)
@@ -82,14 +82,14 @@ public class OC_PrepM6 extends OC_SectionController
                 choices.add(i);
         }
         currentButtons = new ArrayList<>();
-        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
-        List<Integer> randAnswers = OBUtils.randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,correctAnswer));
+        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
+        List<Integer> randAnswers = OBUtils.getInstance().randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,correctAnswer));
         OBControl button = objectDict.get("button");
         for(int i=0; i<randAnswers.size(); i++)
         {
             int num = randAnswers.get(i);
             OBControl buttonCopy = button.copy();
-            OBLabel numLabel = new OBLabel(String.format("%s", num) , OBUtils.StandardReadingFontOfSize(60));
+            OBLabel numLabel = new OBLabel(String.format("%s", num) , OBUtils.getInstance().StandardReadingFontOfSize(60));
             numLabel.setColour(Color.BLACK);
             numLabel.setPosition(buttonCopy.position());
             numLabel.show();
@@ -207,7 +207,7 @@ public class OC_PrepM6 extends OC_SectionController
                     {
                         playAudio(null);
                         if(objectDict.get("q_image").frame().contains(pt.x, pt.y))
-                            playAudioQueued(OBUtils.insertAudioInterval(currentQuestionAudio, 600));
+                            playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentQuestionAudio, 600));
                     }
                 });
             }
@@ -234,7 +234,7 @@ public class OC_PrepM6 extends OC_SectionController
         unlockScreen();
         waitSFX();
         waitForSecs(0.3f);
-        List<Object> audios = OBUtils.insertAudioInterval(currentQuestionAudio, 600);
+        List<Object> audios = OBUtils.getInstance().insertAudioInterval(currentQuestionAudio, 600);
         setReplayAudio(audios);
         playAudioQueued(audios,true);
         lockScreen();

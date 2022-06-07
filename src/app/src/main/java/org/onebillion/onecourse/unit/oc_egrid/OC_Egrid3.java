@@ -2,11 +2,11 @@ package org.onebillion.onecourse.unit.oc_egrid;
 
 import android.graphics.Color;
 
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;

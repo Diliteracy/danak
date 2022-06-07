@@ -4,13 +4,13 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBImage;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Tracing;
-import org.onebillion.onecourse.core.thread.OBRunnableSyncUI;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -90,25 +90,25 @@ public class OC_Counting7To10_S7 extends OC_Generic_Tracing
         super.action_prepareScene(scene, redraw);
         //
         numberSequence = new ArrayList();
-        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
-        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
-        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
+        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
+        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
+        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(7, 8, 9, 10)));
         sequenceIndex = 0;
         //
         colourSequence = new ArrayList();
-        colourSequence.add(OBUtils.colorFromRGBString("226,028,035"));
-        colourSequence.add(OBUtils.colorFromRGBString("013,118,185"));
-        colourSequence.add(OBUtils.colorFromRGBString("230,089,041"));
-        colourSequence.add(OBUtils.colorFromRGBString("135,039,141"));
-        colourSequence.add(OBUtils.colorFromRGBString("128,094,058"));
-        colourSequence.add(OBUtils.colorFromRGBString("217,000,138"));
-        colourSequence.add(OBUtils.colorFromRGBString("124,198,063"));
-        colourSequence.add(OBUtils.colorFromRGBString("004,104,057"));
-        colourSequence.add(OBUtils.colorFromRGBString("218,148,030"));
-        colourSequence.add(OBUtils.colorFromRGBString("214,242,000"));
-        colourSequence.add(OBUtils.colorFromRGBString("161,030,046"));
-        colourSequence.add(OBUtils.colorFromRGBString("027,064,153"));
-        colourSequence = OBUtils.randomlySortedArray(colourSequence);
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("226,028,035"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("013,118,185"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("230,089,041"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("135,039,141"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("128,094,058"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("217,000,138"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("124,198,063"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("004,104,057"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("218,148,030"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("214,242,000"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("161,030,046"));
+        colourSequence.add(OBUtils.getInstance().colorFromRGBString("027,064,153"));
+        colourSequence = OBUtils.getInstance().randomlySortedArray(colourSequence);
         //
         deleteControls("trace");
         deleteControls("dash");
@@ -193,7 +193,7 @@ public class OC_Counting7To10_S7 extends OC_Generic_Tracing
 
     public void tracing_setup (final Integer number)
     {
-//        MainActivity.log("tracing_setup: " + number);
+//        OBLogger.log("tracing_setup: " + number);
         new OBRunnableSyncUI()
         {
             public void ex ()

@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.generic;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.Arrays;
 
@@ -221,7 +221,7 @@ public class OC_Generic_AddRemoveObjectsToScene extends OC_Generic_Event
         {
             if (control.hidden()) count++;
         }
-//        MainActivity.log("hidden objects " + count);
+//        OBLogger.log("hidden objects " + count);
         return count;
     }
 
@@ -233,7 +233,7 @@ public class OC_Generic_AddRemoveObjectsToScene extends OC_Generic_Event
         {
             if (!control.hidden()) count++;
         }
-//        MainActivity.log("shown objects " + count);
+//        OBLogger.log("shown objects " + count);
         return count;
     }
 

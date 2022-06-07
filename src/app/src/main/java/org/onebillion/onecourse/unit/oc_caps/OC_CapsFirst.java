@@ -4,15 +4,20 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.widget.*;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller;
-import org.onebillion.onecourse.core.utils.*;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.Arrays;
 import java.util.List;
@@ -57,7 +62,7 @@ public class OC_CapsFirst extends OC_Wordcontroller
             persons = Arrays.asList(s.split(";"));
         if((s = eventAttributes.get("textsize")) != null)
             fontSize = Float.parseFloat(s);
-        wordDict = OBUtils.LoadWordComponentsXML(true);
+        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
 
         (picBox = objectDict.get("picbox")).hide();
         (textBox = objectDict.get("textbox")).hide();
@@ -80,7 +85,7 @@ public class OC_CapsFirst extends OC_Wordcontroller
 
     public void setUpLabel(String tx)
     {
-        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
         mainLabel = new OBLabel(tx,font);
         mainLabel.setColour(Color.BLACK);
         mainLabel.setPosition(textBox.position());

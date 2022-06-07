@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.oc_where;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
 
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -7,21 +7,21 @@ import android.os.Handler;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.controller.OBMainViewController;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_typing.OC_TypewriterManager;
 import org.onebillion.onecourse.unit.oc_typing.OC_TypewriterReceiver;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.word.OBReadingPara;
-import org.onebillion.onecourse.core.word.OBReadingWord;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.word.OBReadingPara;
+import org.onebillion.word.OBReadingWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -66,10 +66,10 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         screenLine =(OBPath)objectDict.get("line");
         screenLine.sizeToBoundingBoxIncludingStroke();
         lineColour = screenLine.strokeColor();
-        showExample = OBUtils.getBooleanValue(parameters.get("example"));
-        showPresenter = OBUtils.getBooleanValue(parameters.get("presenter"));
-        currentMode = OBUtils.getIntValue(parameters.get("type"));
-        lowlightColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_lowlight"));
+        showExample = OBUtils.getInstance().getBooleanValue(parameters.get("example"));
+        showPresenter = OBUtils.getInstance().getBooleanValue(parameters.get("presenter"));
+        currentMode = OBUtils.getInstance().getIntValue(parameters.get("type"));
+        lowlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_lowlight"));
         reminderHandler = new Handler();
         screenLine.hide();
         Map<String,Map<String,Object>> components = new ArrayMap<>();
@@ -216,7 +216,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
                 doIntro();
                 List<String> repeat = getAudioForScene(currentEvent(), "PROMPT.REPEAT");
                 if (repeat != null)
-                    setReplayAudio(OBUtils.insertAudioInterval(repeat,300));
+                    setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeat,300));
                 showScreenLine(false);
                 flashLineTime(typewriterManager.unlock(), 5);
             }
@@ -232,7 +232,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             {
                 if (hiddenMode)
                 {
-                    playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300));
+                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300));
                 }
                 else
                 {
@@ -403,7 +403,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
 
         if(hiddenMode)
         {
-            playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300),true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300),true);
         }
         else
         {
@@ -577,12 +577,12 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             }
         }
         PointF lineLoc = OBMisc.copyPoint(currentLabel.getWorldPosition());
-        lineLoc.y += OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
+        lineLoc.y += OBUtils.getInstance().getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
         for(Map<String,Object> letterDict : currentWordData)
         {
             String letter = (String)letterDict.get("display");
             int index = (int)letterDict.get("range");
-            RectF selectionRect = OBUtils.getBoundsForSelectionInLabel(index, index + letter.length(), readingWord.label);
+            RectF selectionRect = OBUtils.getInstance().getBoundsForSelectionInLabel(index, index + letter.length(), readingWord.label);
             letterDict.put("line_width", selectionRect.width());
             letterDict.put("line_loc", new PointF(selectionRect.centerX(),lineLoc.y));
         }
@@ -949,7 +949,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
                 loadPointer(POINTER_LEFT);
             moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()) ,-20,0.5f,"DEMO",0,0.3f);
             moveScenePointer(OB_Maths.locationForRect(0.85f,0.8f,this.bounds()) ,-20,0.5f,"DEMO",1,0.3f);
-            moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , MainViewController() .topRightButton.frame),0,0.5f,"DEMO",2,0.5f);
+            moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , OBMainViewController.getInstance() .topRightButton.frame),0,0.5f,"DEMO",2,0.5f);
             thePointer.hide();
         }
     }
@@ -959,7 +959,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         if(thePointer == null || thePointer.hidden)
             loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(0.9f,0.8f,this.bounds()) ,-20,0.5f,"DEMO",0,0.3f);
-        moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , MainViewController() .topRightButton.frame),0,0.5f,"DEMO",1,0.5f);
+        moveScenePointer(OB_Maths.locationForRect(new PointF(0.5f,1.1f) , OBMainViewController.getInstance() .topRightButton.frame),0,0.5f,"DEMO",1,0.5f);
         thePointer.hide();
     }
 

@@ -4,14 +4,15 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.Map;
 
@@ -73,7 +74,7 @@ public class OC_Menu extends OC_SectionController implements IMenu {
                 background.disable();
                 attachControl(background);
                 //
-                OBLabel label = OC_Generic.action_createLabelForControl(but, labelValue, 0.9f, false, OBUtils.standardTypeFace(), Color.BLACK, this);
+                OBLabel label = OC_Generic.action_createLabelForControl(but, labelValue, 0.9f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
                 label.setZPosition(6.0f);
                 label.disable();
                 label.sizeToBoundingBox();
@@ -134,7 +135,7 @@ public class OC_Menu extends OC_SectionController implements IMenu {
                 } else {
                     ConfigManager.getInstance().updateConfigPaths(configName, false, lang);
                 }
-                if (!MainActivity.mainViewController.pushViewControllerWithNameConfig(target, configName, true, true, parm))
+                if (!OBMainViewController.getInstance().pushViewControllerWithNameConfig(target, configName, true, true, parm))
                     setStatus(STATUS_IDLE);
                 c.lowlight();
             }

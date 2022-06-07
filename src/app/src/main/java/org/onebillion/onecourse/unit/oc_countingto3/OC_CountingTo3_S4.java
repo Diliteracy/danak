@@ -3,14 +3,14 @@ package org.onebillion.onecourse.unit.oc_countingto3;
 import android.graphics.Path;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_DragObjectsToCorrectPlace;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -133,7 +133,7 @@ public class OC_CountingTo3_S4 extends OC_Generic_DragObjectsToCorrectPlace
         {
             PointF originalPosition = OC_Generic.copyPoint((PointF)number.propertyValue("originalPosition"));
             float distance = OB_Maths.PointDistance(originalPosition, number.position());
-            Path path = OBUtils.SimplePath(number.position(), originalPosition, distance / 5f);
+            Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, distance / 5f);
             OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
             OBAnimationGroup.runAnims(Arrays.asList(anim), 0.3, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         }
@@ -175,7 +175,7 @@ public class OC_CountingTo3_S4 extends OC_Generic_DragObjectsToCorrectPlace
         //
         PointF originalPosition = OC_Generic.copyPoint((PointF)number.propertyValue("originalPosition"));
         float distance = OB_Maths.PointDistance(originalPosition, number.position());
-        Path path = OBUtils.SimplePath(number.position(), originalPosition, distance / 5f);
+        Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, distance / 5f);
         OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
         OBAnimationGroup.runAnims(Arrays.asList(anim), 0.3, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         waitForSecs(0.3f);

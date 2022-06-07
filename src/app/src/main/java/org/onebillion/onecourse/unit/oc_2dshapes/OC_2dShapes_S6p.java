@@ -5,13 +5,13 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -75,7 +75,7 @@ public class OC_2dShapes_S6p extends OC_SectionController
                 ((OBPath)con).sizeToBoundingBoxIncludingStroke();
         currentPot = null;
         currentColour = 0;
-        limitedMode = OBUtils.getBooleanValue(eventAttributes.get("limited"));
+        limitedMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("limited"));
     }
 
     public void doMainXX() throws Exception
@@ -213,7 +213,7 @@ public class OC_2dShapes_S6p extends OC_SectionController
 
         unlockScreen();
         currentPot = pot;
-        currentColour = OBUtils.colorFromRGBString((String)pot.attributes().get("fill"));
+        currentColour = OBUtils.getInstance().colorFromRGBString((String)pot.attributes().get("fill"));
     }
 
     public void pointerClickOnPot(int potNum) throws Exception

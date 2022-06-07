@@ -5,12 +5,13 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.DisplayMetrics;
 
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
     public static String ClassName = "AboutUsMenu";
@@ -44,7 +45,7 @@ public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
         int screenWidth = displayMetrics.widthPixels;
         int screenHeight = displayMetrics.heightPixels;
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         float textSize = applyGraphicScale(30);
         OBFont obFont = new OBFont(font,textSize);
         OBLabel text = new OBLabel("نرم\u200Cافزار داناک بومی\u200Cسازی\u200Cشده\u200Cی نرم\u200Cافزاری به نام onecourse  و بخشی از یک پروژه\u200Cی سوادآموزی\n" +
@@ -77,7 +78,7 @@ public class AboutUsMenu extends OC_Menu implements IAboutUsMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }

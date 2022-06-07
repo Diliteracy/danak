@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.core.database.converter;
 
 import androidx.room.TypeConverter;
+
 import org.onebillion.onecourse.core.database.entity.ListTypeEntity;
 
 public class EnumConverter {

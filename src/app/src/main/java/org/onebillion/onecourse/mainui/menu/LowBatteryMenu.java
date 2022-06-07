@@ -3,21 +3,20 @@ package org.onebillion.onecourse.mainui.menu;
 import android.annotation.SuppressLint;
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBSystemsManager;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBSystemsManager;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     public static String ClassName = "LowBatteryMenu";
@@ -69,7 +68,7 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
-            MainViewController()
+            OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
         }

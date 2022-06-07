@@ -1,22 +1,22 @@
 package org.onebillion.onecourse.unit.oc_patterns;
 
+import static org.onebillion.onecourse.unit.generic.OC_Generic.randomInt;
+
 import android.graphics.Color;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimBlock;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimBlock;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import static org.onebillion.onecourse.unit.generic.OC_Generic.randomInt;
 
 /**
  * Created by pedroloureiro on 16/03/2017.
@@ -95,11 +95,11 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         line.sizeToBox(boundsf());
         start.setPosition(line.firstPoint());
         //
-        start.setFillColor(OBUtils.colorFromRGBString(strokeColour));
+        start.setFillColor(OBUtils.getInstance().colorFromRGBString(strokeColour));
         stop.setPosition(line.lastPoint());
         //
         line.setStrokeEnd(0.0f);
-        line.setStrokeColor(OBUtils.colorFromRGBString(strokeColour));
+        line.setStrokeColor(OBUtils.getInstance().colorFromRGBString(strokeColour));
         frac = 0.0f;
         //
         start.show();

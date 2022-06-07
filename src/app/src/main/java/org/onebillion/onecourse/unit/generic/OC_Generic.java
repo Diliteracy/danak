@@ -1,5 +1,12 @@
 package org.onebillion.onecourse.unit.generic;
 
+import static org.onebillion.utils.OB_Maths.AddPoints;
+import static org.onebillion.utils.OB_Maths.NormalisedVector;
+import static org.onebillion.utils.OB_Maths.PointDistance;
+import static org.onebillion.utils.OB_Maths.ScalarTimesPoint;
+import static org.onebillion.utils.OB_Maths.lperp;
+import static org.onebillion.utils.OB_Maths.rperp;
+
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
@@ -7,21 +14,21 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.SystemClock;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBTextLayer;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.xml.OBXMLManager;
-import org.onebillion.onecourse.core.xml.OBXMLNode;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,13 +39,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static org.onebillion.onecourse.core.utils.OB_Maths.AddPoints;
-import static org.onebillion.onecourse.core.utils.OB_Maths.NormalisedVector;
-import static org.onebillion.onecourse.core.utils.OB_Maths.PointDistance;
-import static org.onebillion.onecourse.core.utils.OB_Maths.ScalarTimesPoint;
-import static org.onebillion.onecourse.core.utils.OB_Maths.lperp;
-import static org.onebillion.onecourse.core.utils.OB_Maths.rperp;
 
 /**
  * OC_Generic
@@ -143,7 +143,7 @@ public class OC_Generic
         try
         {
             OBXMLManager xmlManager = new OBXMLManager();
-            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInputStreamForPath(filePath));
+            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(filePath));
 //            List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(filePath));
             xmlNode = xl.get(0);
             List<OBXMLNode> xml_objects = xmlNode.childrenOfType("object");
@@ -256,7 +256,7 @@ public class OC_Generic
                         boolean layerWasColoured = false;
                         for (String layerID : layers.keySet())
                         {
-                            int colour = OBUtils.colorFromRGBString((String) layers.get(layerID));
+                            int colour = OBUtils.getInstance().colorFromRGBString((String) layers.get(layerID));
                             OBControl layer = group.objectDict.get(layerID);
                             if (layer != null)
                             {
@@ -270,7 +270,7 @@ public class OC_Generic
                             String colourString = (String) layers.get("normal");
                             if (colourString != null)
                             {
-                                int colour = OBUtils.colorFromRGBString(colourString);
+                                int colour = OBUtils.getInstance().colorFromRGBString(colourString);
                                 colourObject(group, colour);
                             }
                         }
@@ -401,7 +401,7 @@ public class OC_Generic
 
     public static OBLabel action_createLabelForControl(OBControl control, float finalResizeFactor, Boolean insertIntoGroup, OC_SectionController sc)
     {
-        return action_createLabelForControl(control, finalResizeFactor, insertIntoGroup, OBUtils.standardTypeFace(), sc);
+        return action_createLabelForControl(control, finalResizeFactor, insertIntoGroup, OBUtils.getInstance().standardTypeFace(), sc);
     }
 
     public static OBLabel action_createLabelForControl(OBControl control, float finalResizeFactor, Boolean insertIntoGroup, Typeface tf, OC_SectionController sc)
@@ -544,7 +544,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)
@@ -593,7 +593,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)
@@ -638,7 +638,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)

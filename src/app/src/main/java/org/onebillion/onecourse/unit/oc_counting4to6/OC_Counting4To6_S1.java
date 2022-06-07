@@ -1,10 +1,10 @@
 package org.onebillion.onecourse.unit.oc_counting4to6;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -27,7 +27,7 @@ public class OC_Counting4To6_S1 extends OC_Generic_SelectCorrectObject
                     if (attribute.contains("colour_"))
                     {
                         String layer = attribute.replace("colour_", "");
-                        control.substituteFillForAllMembers(String.format("%s.*", layer), OBUtils.colorFromRGBString((String)control.attributes().get(attribute)));
+                        control.substituteFillForAllMembers(String.format("%s.*", layer), OBUtils.getInstance().colorFromRGBString((String)control.attributes().get(attribute)));
                     }
                 }
             }

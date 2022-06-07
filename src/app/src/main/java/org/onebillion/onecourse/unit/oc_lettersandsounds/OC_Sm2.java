@@ -2,19 +2,17 @@ package org.onebillion.onecourse.unit.oc_lettersandsounds;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBPresenter;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.coalesce;
 
 /**
  * Created by alan on 09/08/16.
@@ -27,7 +25,7 @@ public class OC_Sm2 extends OC_Sm1
     public void miscSetUp()
     {
         super.miscSetUp();
-        demoType = coalesce(parameters.get("demotype"),"a2");
+        demoType = OBUtils.getInstance().coalesce(parameters.get("demotype"),"a2");
         String audioMode = parameters.get("audiomode");
         if(audioMode != null)
         {
@@ -84,7 +82,7 @@ public class OC_Sm2 extends OC_Sm1
         if(audio != null)
         {
             waitForSecs(0.2f);
-            playAudioQueued(OBUtils.insertAudioInterval(audio, 300), true);
+            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio, 300), true);
             waitForSecs(0.2f);
         }
         waitForSecs(0.3f);

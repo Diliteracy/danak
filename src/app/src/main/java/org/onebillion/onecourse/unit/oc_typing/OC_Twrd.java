@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.oc_typing;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPath;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 import java.util.List;
@@ -33,7 +33,7 @@ public class OC_Twrd extends OC_SectionController implements OC_TypewriterReceiv
         typewriterManager = new OC_TypewriterManager((String)parameters.get("keyboard"), objectDict.get("keyboard_rect"),
                 (OBPath)objectDict.get("button_normal"), (OBPath)objectDict.get("button_disabled"),
                 sfxList != null ? sfxList.get(0) : null, this);
-        boolean capitalMode = OBUtils.getBooleanValue(parameters.get("capitalmode"));
+        boolean capitalMode = OBUtils.getInstance().getBooleanValue(parameters.get("capitalmode"));
         typewriterManager.setCapitalMode(capitalMode);
         if(parameters.containsKey("locked"))
             typewriterManager.lockKeysForString(parameters.get("locked"));

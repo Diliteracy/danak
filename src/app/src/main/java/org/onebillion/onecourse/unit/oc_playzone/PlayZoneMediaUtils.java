@@ -1,9 +1,14 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_FOLDER;
+import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.opengl.GLSurfaceView;
 
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
 
 import java.io.File;
@@ -13,8 +18,6 @@ import java.util.Date;
 import java.util.List;
 
 public class PlayZoneMediaUtils {
-    public static String MEDIA_FOLDER = "pzmedias";
-    public static int MEDIA_VIDEO = 1, MEDIA_TEXT = 2, MEDIA_DOODLE = 3;
 
     public static List<String> mediasNamesForNewFile(int type) {
         @SuppressLint("SimpleDateFormat") String dateString =
@@ -56,7 +59,7 @@ public class PlayZoneMediaUtils {
     }
 
     public static int[] thumbnailSize() {
-        GLSurfaceView gls = MainActivity.mainViewController.glView();
+        GLSurfaceView gls = OBMainViewController.getInstance().glView();
         return new int[]{(int) (gls.getRight() * 0.15), (int) (gls.getBottom() * 0.15)};
     }
 }

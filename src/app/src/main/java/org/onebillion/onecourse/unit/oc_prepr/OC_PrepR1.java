@@ -3,11 +3,11 @@ package org.onebillion.onecourse.unit.oc_prepr;
 import android.graphics.Color;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBLabel;
 import org.onebillion.onecourse.unit.oc_egrid.OC_Egrid;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,9 +33,9 @@ public class OC_PrepR1 extends OC_Egrid
         loadAudioXML(getConfigPath(String.format("prepr1%saudio.xml",mode)));
         currentPhonemeIndex = 0;
         targetPhonemes = new ArrayList<>();
-        int maxAttempts = OBUtils.getIntValue(parameters.get("max"));
+        int maxAttempts = OBUtils.getInstance().getIntValue(parameters.get("max"));
         currentScore = 0;
-        List<OBLabel> randomLabels = OBUtils.randomlySortedArray(wordLabels);
+        List<OBLabel> randomLabels = OBUtils.getInstance().randomlySortedArray(wordLabels);
         for(OBLabel label : randomLabels.subList(0, maxAttempts))
         {
             targetPhonemes.add((OBPhoneme)label.propertyValue("phoneme"));

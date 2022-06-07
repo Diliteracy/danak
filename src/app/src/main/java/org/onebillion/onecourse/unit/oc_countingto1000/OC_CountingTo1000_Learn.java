@@ -1,25 +1,25 @@
 package org.onebillion.onecourse.unit.oc_countingto1000;
 
+import static org.onebillion.animation.OBAnim.ANIM_EASE_IN_EASE_OUT;
+import static org.onebillion.onecourse.unit.generic.OC_Generic.hidePointer;
+import static org.onebillion.onecourse.unit.generic.OC_Generic.movePointerToRestingPosition;
+
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import static org.onebillion.onecourse.unit.generic.OC_Generic.hidePointer;
-import static org.onebillion.onecourse.unit.generic.OC_Generic.movePointerToRestingPosition;
-import static org.onebillion.onecourse.core.animation.OBAnim.ANIM_EASE_IN_EASE_OUT;
 
 public class OC_CountingTo1000_Learn extends OC_CountingTo1000
 {
@@ -57,7 +57,7 @@ public class OC_CountingTo1000_Learn extends OC_CountingTo1000
                 }
                 catch (Exception exception)
                 {
-                    MainActivity.log("OC_CountingTo1000 --> Exception caught: ", exception.toString());
+                    OBLogger.log("OC_CountingTo1000 --> Exception caught: ", exception.toString());
                     exception.printStackTrace();
                 }
             }

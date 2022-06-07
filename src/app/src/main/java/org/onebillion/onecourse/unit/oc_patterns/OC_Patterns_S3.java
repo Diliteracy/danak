@@ -3,9 +3,9 @@ package org.onebillion.onecourse.unit.oc_patterns;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_CompleteSequence;
+import org.onebillion.widget.OBControl;
 
 import java.util.Arrays;
 import java.util.EnumSet;

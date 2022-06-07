@@ -5,21 +5,21 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBTextLayer;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_WordsEvent;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.media.OBAudioManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.word.OBSyllable;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
+import org.onebillion.utils.ConfigManager;
+import org.onebillion.utils.OBLogger;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,7 +53,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
 
     public void miscSetup()
     {
-        wordComponents = OBUtils.LoadWordComponentsXML(true);
+        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
         //
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         //
@@ -909,14 +909,14 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                     }
                     else
                     {
-                        MainActivity.log("OC_TalkingHead: Replay Audio is empty");
+                        OBLogger.log("OC_TalkingHead: Replay Audio is empty");
                     }
                 }
             });
         }
         else
         {
-            MainActivity.log("OC_TalkingHead: Replay Audio is still playing or status is not waiting for click");
+            OBLogger.log("OC_TalkingHead: Replay Audio is still playing or status is not waiting for click");
         }
     }
 

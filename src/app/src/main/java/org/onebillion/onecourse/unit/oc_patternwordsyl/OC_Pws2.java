@@ -2,12 +2,12 @@ package org.onebillion.onecourse.unit.oc_patternwordsyl;
 
 import android.graphics.PointF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,8 +61,8 @@ public class OC_Pws2 extends OC_Pws
             syllablesOrder.add(layout);
 
         }
-        prepareLabelsForPhonemeIds(OBUtils.randomlySortedArray(syllables),false);
-        loadEventList(OBUtils.getBooleanValue(parameters.get("pattern")),true);
+        prepareLabelsForPhonemeIds(OBUtils.getInstance().randomlySortedArray(syllables),false);
+        loadEventList(OBUtils.getInstance().getBooleanValue(parameters.get("pattern")),true);
     }
 
     public void demopattern() throws Exception

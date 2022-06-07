@@ -1,25 +1,24 @@
 package org.onebillion.onecourse.unit.oc_onsetandrime;
 
+import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.word.OBPhoneme;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.SessionController;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
-import static org.onebillion.onecourse.unit.oc_lettersandsounds.OC_Wordcontroller.boundingBoxForText;
 
 /**
  * Created by alan on 15/03/2018.
@@ -99,8 +98,8 @@ public class OC_IdenticalOnset extends OC_Onset
     public void setScenefinale()
     {
         loadEvent("finale");
-        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"),"180"));
-        font = StandardReadingFontOfSize(fontSize);
+        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"),"180"));
+        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
 
         OBControl r = objectDict.get("rect0");
         rimeLabel = createLabelText(onset,font,Color.BLACK);

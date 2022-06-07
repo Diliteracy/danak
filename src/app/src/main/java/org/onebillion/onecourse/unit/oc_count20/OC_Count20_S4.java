@@ -7,16 +7,16 @@ import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimParabola;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimParabola;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,7 +37,7 @@ public class OC_Count20_S4 extends OC_SectionController
     void createNumbers()
     {
         float textSize = Float.parseFloat(eventAttributes.get("textsize"));
-        Typeface tf = OBUtils.standardTypeFace();
+        Typeface tf = OBUtils.getInstance().standardTypeFace();
         numbers = new ArrayList<>();
         circles = new ArrayList<>();
         for (int i = 0;i < 10;i++)
@@ -117,7 +117,7 @@ public class OC_Count20_S4 extends OC_SectionController
             PointF offset = OB_Maths.DiffPoints(origPos, currPos);
             f.offset(offset.x, offset.y);
             OBControl dottedline = objectDict.get("dottedline");
-            PointF pt = OBUtils.pointFromString(((Map<String,String>)dottedline.propertyValue("attrs")).get("pos"));
+            PointF pt = OBUtils.getInstance().pointFromString(((Map<String,String>)dottedline.propertyValue("attrs")).get("pos"));
             pt = OB_Maths.locationForRect(pt, f );
             dottedline.setPosition(pt);
             dottedline.show();
@@ -160,7 +160,7 @@ public class OC_Count20_S4 extends OC_SectionController
         Map<String,Object> target = objectsdict.get(objectName);
         Map<String,Object> attrs = (Map<String,Object>)target.get("attrs");
         String parentName = (String)attrs.get("parent");
-        PointF relpt = OBUtils.pointFromString((String)attrs.get("pos"));
+        PointF relpt = OBUtils.getInstance().pointFromString((String)attrs.get("pos"));
         View v = glView();
         RectF r = new RectF(v.getLeft(),v.getTop(),v.getRight(),v.getBottom());
         if (parentName != null)
@@ -168,7 +168,7 @@ public class OC_Count20_S4 extends OC_SectionController
         PointF pt = OB_Maths.locationForRect(relpt, r);
         if (attrs.get("anchor") != null)
         {
-            PointF anc = OBUtils.pointFromString((String) attrs.get("anchor"));
+            PointF anc = OBUtils.getInstance().pointFromString((String) attrs.get("anchor"));
             OBControl im = objectDict.get(objectName);
             RectF f = OB_Maths.frameForPosition(im.frame(), pt);
             PointF destPoint = OB_Maths.locationForRect(anc, f);
@@ -204,7 +204,7 @@ public class OC_Count20_S4 extends OC_SectionController
             playAudioQueuedSceneIndex(currentEvent(), "DEMO2", i, true);
         }
         waitForSecs(0.3);
-        List<OBControl> objs = OBUtils.randomlySortedArray(filterControls("obj.*"));
+        List<OBControl> objs = OBUtils.getInstance().randomlySortedArray(filterControls("obj.*"));
         float delay = 0.9f;
         for (OBControl obj : objs)
         {

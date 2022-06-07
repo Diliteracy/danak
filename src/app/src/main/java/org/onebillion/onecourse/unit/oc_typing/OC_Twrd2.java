@@ -2,10 +2,10 @@ package org.onebillion.onecourse.unit.oc_typing;
 
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.word.OBWord;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBWord;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -27,11 +27,11 @@ public class OC_Twrd2 extends OC_Twrd_Text
     public void prepare()
     {
         super.prepare();
-        withDemo = OBUtils.getBooleanValue(parameters.get("demo"));
-        keyAudio = OBUtils.getBooleanValue(parameters.get("keyaudio"));
+        withDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        keyAudio = OBUtils.getInstance().getBooleanValue(parameters.get("keyaudio"));
         if(!withDemo)
             mergeAudioScenesForPrefix("ALT");
-        Map<String,OBPhoneme> wordComponents = OBUtils.LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
         eventsData = new ArrayList<>();
         String[] words = parameters.get("words").split(",");
         int index = withDemo ? 1 : 2;

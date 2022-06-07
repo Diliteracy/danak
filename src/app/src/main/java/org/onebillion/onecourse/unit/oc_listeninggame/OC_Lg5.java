@@ -3,12 +3,12 @@ package org.onebillion.onecourse.unit.oc_listeninggame;
 import android.graphics.Color;
 import android.util.ArrayMap;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
 import org.onebillion.onecourse.unit.oc_shapesearch.ShapesManager;
-import org.onebillion.onecourse.core.word.OBPhoneme;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.word.OBPhoneme;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,8 +35,8 @@ public class OC_Lg5 extends OC_Lg
         super.prepare();
         shapesManager = new ShapesManager(getConfigPath(String.format("%s.xml","shapes")));
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
-        if(OBUtils.getBooleanValue(parameters.get("outlines")))
+            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
+        if(OBUtils.getInstance().getBooleanValue(parameters.get("outlines")))
         {
             shapesManager.outlineWidth = applyGraphicScale(4);
             shapesManager.outlineColour = Color.BLACK;
@@ -58,7 +58,7 @@ public class OC_Lg5 extends OC_Lg
              shapeParams1b = parameters.get("mode1b").split(",");
         if(parameters.containsKey("distractors"))
             addToDistrators(shapesWithPicturesForIds(parameters.get("distractors").split(",")));
-        int size = OBUtils.getIntValue(parameters.get("size"));
+        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
         if(shapeParams1a != null)
         {
             setupEventForLearning(shapesWithPicturesForIds(shapeParams1a),size);

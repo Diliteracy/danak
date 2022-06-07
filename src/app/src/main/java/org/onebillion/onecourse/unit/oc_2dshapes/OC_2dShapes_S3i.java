@@ -5,15 +5,15 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.Arrays;
 
@@ -55,8 +55,8 @@ public class OC_2dShapes_S3i extends OC_SectionController
         for(String num : nums)
         {
             OBControl drop = objectDict.get(String.format("drop_%s",index));
-            drop.setProperty("num_val",OBUtils.getIntValue(num));
-            OBLabel label = new OBLabel(num,OBUtils.StandardReadingFontOfSize(70));
+            drop.setProperty("num_val",OBUtils.getInstance().getIntValue(num));
+            OBLabel label = new OBLabel(num,OBUtils.getInstance().StandardReadingFontOfSize(70));
             label.setColour(Color.BLACK);
             PointF loc = OBMisc.copyPoint(objectDict.get(String.format("line_%s",index)).position());
             loc.y = OB_Maths.locationForRect(0f,0.5f,objectDict.get("bottombar").frame()).y;
@@ -137,7 +137,7 @@ public class OC_2dShapes_S3i extends OC_SectionController
                 break;
             }
         }
-        if(drop != null && OBUtils.getIntValue((String)targ.attributes().get("sides")) == (int)drop.propertyValue("num_val"))
+        if(drop != null && OBUtils.getInstance().getIntValue((String)targ.attributes().get("sides")) == (int)drop.propertyValue("num_val"))
         {
             targ.disable();
             drop.disable();

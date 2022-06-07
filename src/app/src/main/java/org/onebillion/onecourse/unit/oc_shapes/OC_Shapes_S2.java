@@ -6,16 +6,16 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.util.Log;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.graphic.ULine;
-import org.onebillion.onecourse.core.graphic.UPath;
-import org.onebillion.onecourse.core.graphic.USubPath;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -104,7 +104,7 @@ public class OC_Shapes_S2 extends OC_Generic_SelectCorrectObject
         {
             OBPath clone = (OBPath) shape.copy();
             clone.setLineWidth(applyGraphicScale(10));
-            clone.setFillColor(OBUtils.colorFromRGBString("251,9,250"));
+            clone.setFillColor(OBUtils.getInstance().colorFromRGBString("251,9,250"));
             shape.setProperty("clone", clone);
             clone.disable();
             clone.sizeToBoundingBoxIncludingStroke();

@@ -5,17 +5,17 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPath;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,7 +48,7 @@ public class OC_Cwys1 extends OC_Cwys
         super.prepare();
         events = new ArrayList<>();
         currentMode = parameters.get("mode");
-        boolean demo = OBUtils.getBooleanValue(parameters.get("demo"));
+        boolean demo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
         eventNumbers = new ArrayList<>();
         loadEvent(String.format("cwys1%s",currentMode));
         eventColours = OBMisc.loadEventColours(this);
@@ -109,10 +109,10 @@ public class OC_Cwys1 extends OC_Cwys
             phase1 = false;
         }
         currentTargets = new ArrayList<>();
-        OBFont font = OBUtils.StandardReadingFontOfSize(70);
+        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(70);
         correctNum = eventNumbers.get(eventIndex).get(0).intValue();
         List<Integer> targNums = eventNumbers.get(eventIndex);
-        targNums = OBUtils.randomlySortedArray(targNums);
+        targNums = OBUtils.getInstance().randomlySortedArray(targNums);
         for(int i=0; i<targNums.size(); i++)
         {
             int num = targNums.get(i).intValue();

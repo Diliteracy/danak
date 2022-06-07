@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.unit.oc_patterns;
 
-import org.onebillion.onecourse.widget.OBControl;
 import org.onebillion.onecourse.unit.generic.OC_Generic_SelectCorrectObject;
-import org.onebillion.onecourse.core.utils.OBUtils;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.widget.OBControl;
 
 /**
  * Created by pedroloureiro on 17/03/2017.

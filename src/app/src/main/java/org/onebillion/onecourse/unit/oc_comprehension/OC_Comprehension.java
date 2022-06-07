@@ -1,28 +1,27 @@
 package org.onebillion.onecourse.unit.oc_comprehension;
 
+import static org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3.LoadPassagesXML;
+import static org.onebillion.widget.OBLabel.OBLABEL_ALIGN_LEFT;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
-import org.onebillion.onecourse.widget.OBPresenter;
+import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3;
-import org.onebillion.onecourse.core.thread.OBConditionLock;
-import org.onebillion.onecourse.core.model.OBFont;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import static org.onebillion.onecourse.widget.OBLabel.OBLABEL_ALIGN_LEFT;
-import static org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3.LoadPassagesXML;
-import static org.onebillion.onecourse.core.utils.OBUtils.StandardReadingFontOfSize;
 
 public class OC_Comprehension extends OC_SectionController
 {
@@ -45,11 +44,11 @@ public class OC_Comprehension extends OC_SectionController
         audioPrefix = "comp";
         storyDict = LoadPassagesXML(getLocalPath("passages.xml"));
         loadEvent("mastera");
-        playQuestionAudio = OBUtils.coalesce(parameters.get("quaudio") ,"false").equals("true");
-        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"56"));
-        lineSpacing = applyGraphicScale(Float.parseFloat(OBUtils.coalesce(eventAttributes.get("linespacing") ,"27")));
-        storyID = OBUtils.coalesce(parameters.get("storyid") ,"1");
-        font = StandardReadingFontOfSize(textSize);
+        playQuestionAudio = OBUtils.getInstance().coalesce(parameters.get("quaudio") ,"false").equals("true");
+        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"56"));
+        lineSpacing = applyGraphicScale(Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("linespacing") ,"27")));
+        storyID = OBUtils.getInstance().coalesce(parameters.get("storyid") ,"1");
+        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
     }
     public void prepare()
     {
@@ -166,7 +165,7 @@ public class OC_Comprehension extends OC_SectionController
             questionLabel.setPosition(pos);
         }
         idx = 0;
-        screenOrderedAnswerControls = OBUtils.randomlySortedArray(anss);
+        screenOrderedAnswerControls = OBUtils.getInstance().randomlySortedArray(anss);
         for(OBControl c : screenOrderedAnswerControls)
         {
             PointF pos = c.position();

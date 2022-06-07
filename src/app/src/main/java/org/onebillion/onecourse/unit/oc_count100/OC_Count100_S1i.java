@@ -6,15 +6,15 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBLabel;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,15 +41,15 @@ public class OC_Count100_S1i extends OC_SectionController
         largenums = new ArrayList<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
 
-        numcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
-        maxrow = OBUtils.getIntValue(eventAttributes.get("rowcount"));
+        numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        maxrow = OBUtils.getInstance().getIntValue(eventAttributes.get("rowcount"));
 
-        OC_Count100_Additions.drawGrid(maxrow,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
+        OC_Count100_Additions.drawGrid(maxrow,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
 
         OBLabel label = (OBLabel)objectDict.get("num_1");
 
-        Typeface font = OBUtils.standardTypeFace();
+        Typeface font = OBUtils.getInstance().standardTypeFace();
         for(int i=0; i<maxrow; i++)
         {
             float fontSize =label.fontSize()+applyGraphicScale((i+2)*10);
@@ -191,7 +191,7 @@ public class OC_Count100_S1i extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        currentrow = OBUtils.getIntValue(eventAttributes.get("row"));
+        currentrow = OBUtils.getInstance().getIntValue(eventAttributes.get("row"));
 
     }
 

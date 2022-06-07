@@ -1,8 +1,6 @@
 package org.onebillion.onecourse.core.database.old;
 
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
@@ -13,7 +11,7 @@ import android.text.format.DateFormat;
 import org.apache.commons.io.comparator.SizeFileComparator;
 import org.onebillion.onecourse.R;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
+import org.onebillion.utils.OBLogger;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -100,7 +98,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
 
     public boolean runConsistencyChecks ()
     {
-        MainActivity.log("OBSQLiteHelper running consistency checks");
+        OBLogger.log("OBSQLiteHelper running consistency checks");
         //
         DBSQL db = null;
         boolean isConsistent = true;
@@ -110,13 +108,13 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
             Cursor checkResult = runVacuum(db);
             if (checkResult != null)
             {
-                MainActivity.log("OBSQLiteHelper Vacuum FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                OBLogger.log("OBSQLiteHelper Vacuum FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
                 checkResult.close();
                 isConsistent =  false;
             }
             else
             {
-                MainActivity.log("OBSQLiteHelper Vacuum PASSED");
+                OBLogger.log("OBSQLiteHelper Vacuum PASSED");
             }
             //
             if(isConsistent)
@@ -124,12 +122,12 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                 checkResult = integrityCheck(db);
                 if (checkResult != null)
                 {
-                    MainActivity.log("OBSQLiteHelper Integrity check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    OBLogger.log("OBSQLiteHelper Integrity check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
                     checkResult.close();
                     isConsistent = false;
                 } else
                 {
-                    MainActivity.log("OBSQLiteHelper Integrity check PASSED");
+                    OBLogger.log("OBSQLiteHelper Integrity check PASSED");
                 }
             }
             //
@@ -138,12 +136,12 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                 checkResult = quickCheck(db);
                 if (checkResult != null)
                 {
-                    MainActivity.log("OBSQLiteHelper Quick check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    OBLogger.log("OBSQLiteHelper Quick check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
                     checkResult.close();
                     isConsistent = false;
                 } else
                 {
-                    MainActivity.log("OBSQLiteHelper Quick check PASSED");
+                    OBLogger.log("OBSQLiteHelper Quick check PASSED");
                 }
             }
             //
@@ -152,12 +150,12 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                 checkResult = foreignKeyCheck(db);
                 if (checkResult != null)
                 {
-                    MainActivity.mainActivity.log("OBSQLiteHelper Foreign key check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
+                    OBLogger.log("OBSQLiteHelper Foreign key check FAILED: " + DatabaseUtils.dumpCursorToString(checkResult));
                     checkResult.close();
                     isConsistent = false;
                 } else
                 {
-                    MainActivity.log("OBSQLiteHelper Foreign key check PASSED");
+                    OBLogger.log("OBSQLiteHelper Foreign key check PASSED");
                 }
             }
             //
@@ -246,7 +244,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                             if(file.isFile())
                                 file.delete();
                         }
-                        MainActivity.log("Database backup folder clean up done");
+                        OBLogger.log("Database backup folder clean up done");
                     }
                 }
             }
@@ -277,7 +275,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                     src.close();
                     dst.close();
                     //
-                    MainActivity.log("Database backup successful!. New database backup " + backupDB.getName());
+                    OBLogger.log("Database backup successful!. New database backup " + backupDB.getName());
 //                Toast toast = Toast.makeText(MainActivity.mainActivity.getApplicationContext(), "Database backup successful!", Toast.LENGTH_SHORT);
 //                toast.setDuration(Toast.LENGTH_SHORT);
 //                toast.show();
@@ -285,7 +283,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                 }
                 catch (Exception e)
                 {
-                    MainActivity.log("OBSQLiteHelper.backupDatabase. database hasn't been created yet. Nothing to do here");
+                    OBLogger.log("OBSQLiteHelper.backupDatabase. database hasn't been created yet. Nothing to do here");
                     return null;
                 }
             }
@@ -293,7 +291,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
         catch (Exception e)
         {
             e.printStackTrace();
-            MainActivity.log("Database backup failed!");
+            OBLogger.log("Database backup failed!");
 //            Toast toast = Toast.makeText(MainActivity.mainActivity.getApplicationContext(), "Database backup failed!", Toast.LENGTH_SHORT);
 //            toast.setDuration(Toast.LENGTH_SHORT);
 //            toast.show();
@@ -357,7 +355,7 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                     //
                     if (runConsistencyChecks())
                     {
-                        MainActivity.log("Database restored successfully using backup " + backupDB.getName());
+                        OBLogger.log("Database restored successfully using backup " + backupDB.getName());
                         //
 //                        Toast toast = Toast.makeText(MainActivity.mainActivity.getApplicationContext(), "Database restored successfully!", Toast.LENGTH_SHORT);
 //                        toast.setDuration(Toast.LENGTH_SHORT);
@@ -366,14 +364,14 @@ public class OBSQLiteHelper extends SQLiteOpenHelper
                     }
                     else
                     {
-                        MainActivity.log("Backup " + backupDB.getName() + " failed consistency checks, grabbing older version of database");
+                        OBLogger.log("Backup " + backupDB.getName() + " failed consistency checks, grabbing older version of database");
                     }
                 }
             }
         }
         catch (Exception e)
         {
-            MainActivity.log("Database restoration failed!");
+            OBLogger.log("Database restoration failed!");
 //            Toast toast = Toast.makeText(MainActivity.mainActivity.getApplicationContext(), "Database restoration failed!", Toast.LENGTH_SHORT);
 //            toast.setDuration(Toast.LENGTH_SHORT);
 //            toast.show();

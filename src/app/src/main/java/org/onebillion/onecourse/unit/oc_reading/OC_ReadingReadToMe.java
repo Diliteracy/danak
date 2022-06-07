@@ -4,11 +4,12 @@ import android.graphics.PointF;
 import android.os.AsyncTask;
 import android.view.View;
 
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
-import org.onebillion.onecourse.widget.OBPresenter;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
+import org.onebillion.controller.OBMainViewController;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBPresenter;
 
 import java.util.List;
 import java.util.Map;
@@ -31,7 +32,7 @@ public class OC_ReadingReadToMe extends OC_Reading
                     if (pageNo == 0)
                     {
                         setStatus(STATUS_DOING_DEMO);
-                        if (OBUtils.coalesce(parameters.get("demo"),"").equals("true"))
+                        if (OBUtils.getInstance().coalesce(parameters.get("demo"),"").equals("true"))
                             demoa();
                         waitForSecs(0.7);
                         readPage();
@@ -105,7 +106,7 @@ public class OC_ReadingReadToMe extends OC_Reading
 
     public void democ() throws Exception
     {
-        PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, MainViewController().bottomRightButton .frame());
+        PointF destPoint = OB_Maths.locationForRect(-0.1f, 0.3f, OBMainViewController.getInstance().bottomRightButton .frame());
         loadPointerStartPoint(OB_Maths.locationForRect(0.5f, 1.1f, bounds()),destPoint);
         movePointerToPoint(destPoint,-1,true);
         List aud = (List) ((Map<String,Object>)getAudioScene("c")).get("DEMO");
@@ -141,7 +142,7 @@ public class OC_ReadingReadToMe extends OC_Reading
 
     public void readingReplayAudio()
     {
-        if (!_aborting && !MainViewController().navigating && status()!= STATUS_FINISHING && status() != STATUS_DOING_DEMO)
+        if (!_aborting && !OBMainViewController.getInstance().navigating && status()!= STATUS_FINISHING && status() != STATUS_DOING_DEMO)
         {
             new AsyncTask<Void, Void, Void>()
             {
