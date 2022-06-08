@@ -12,17 +12,18 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.keepchildreninschool.core.FileUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
+import org.onebillion.onecourse.OC_Menu;
+import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.onecourse.mainui.activity.MainActivity;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
 import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
 import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
-import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils;
 import org.onebillion.opengl.OBRenderer;
 import org.onebillion.thread.OBRunnableSyncUI;
 import org.onebillion.utils.OBLogger;
@@ -869,7 +870,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         RectF videoIconFrame = thumbnail.getWorldFrame();
         float targetScale = videoIconFrame.height() / videoPlayer.height();
         PointF videoIconLoc = thumbnail.getWorldPosition();
-        String videoFilePath = PlayZoneMediaUtils.pathToMedia(parameters.get("video"));
+        String videoFilePath = FileUtils.getInstance().pathToMedia(parameters.get("video"));
 
         AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
         videoPlayer.setPosition(videoIconLoc);
@@ -1356,7 +1357,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         mbg.setZPosition(0.5f);
 
         OBControl thumbnail = OBImageManager.sharedImageManager().imageForPath(
-                PlayZoneMediaUtils.pathToMedia(thumbnailFileName));
+                FileUtils.getInstance().pathToMedia(thumbnailFileName));
         mbg.setFillColor(borderColor);
 
         mrect.setPosition(thumbnail.position());

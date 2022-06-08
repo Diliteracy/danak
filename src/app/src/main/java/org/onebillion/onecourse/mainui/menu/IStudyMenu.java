@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import org.onebillion.onecourse.IMenu;
+
 import java.util.List;
 
 public interface IStudyMenu extends IMenu {

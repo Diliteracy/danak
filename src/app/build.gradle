@@ -188,6 +188,7 @@ android {
 dependencies {
     implementation project(path: ':core')
     implementation project(path: ':onebillion')
+    implementation project(path: ':onecourse')
 
     implementation files('libs/commons-io-2.5.jar')
     implementation files('libs/commons-net-3.6.jar')
