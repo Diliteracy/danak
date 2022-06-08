@@ -123,6 +123,14 @@ public class OBMainViewController extends OBViewController {
         this.buttonFlags = buttonFlags;
     }
 
+    public void sectionFin(OBSectionController controller) {
+        listener.onSectionFin(controller);
+    }
+
+    public void backToPlayZoneMenu(String thumbnail) {
+        listener.onBackToPlayZoneMenu(thumbnail);
+    }
+
     public void addButtons() {
         if (topLeftButton != null)
             return;
@@ -575,7 +583,7 @@ public class OBMainViewController extends OBViewController {
         viewControllers.remove(viewControllers.size() - 1);
         showButtons(nextvc.buttonFlagsWithSessionController());
         showHideButtons(nextvc.buttonFlagsWithSessionController());
-        listener.onSectionPopped(nextvc);
+        listener.onSectionPopped(topvc, nextvc);
         nextvc.start();
     }
 
@@ -587,7 +595,7 @@ public class OBMainViewController extends OBViewController {
         viewControllers.remove(viewControllers.size() - 1);
         showButtons(nextvc.buttonFlagsWithSessionController());
         showHideButtons(nextvc.buttonFlagsWithSessionController());
-        listener.onSectionPopped(nextvc);
+        listener.onSectionPopped(topvc, nextvc);
         nextvc.start();
     }
 
@@ -676,7 +684,10 @@ public class OBMainViewController extends OBViewController {
         void onSectionStarted(OBSectionController controller);
         void onBackButtonClicked(OBSectionController previousSection,
                                  OBSectionController currentSection);
-        void onSectionPopped(OBSectionController nextController);
+        void onSectionPopped(OBSectionController currentController,
+                             OBSectionController nextController);
+        void onSectionFin(OBSectionController controller);
+        void onBackToPlayZoneMenu(String thumbnail);
         void onBatteryStatusReceived();
     }
 }

@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import org.onebillion.onecourse.IMenu;
 import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
 
 import java.util.List;

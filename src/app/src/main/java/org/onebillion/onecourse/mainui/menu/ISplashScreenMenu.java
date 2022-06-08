@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.mainui.menu;
 
+import org.onebillion.onecourse.IMenu;
+
 public interface ISplashScreenMenu extends IMenu {
     /**
      * Make Presenter say proper instructions. This can have some animations too.

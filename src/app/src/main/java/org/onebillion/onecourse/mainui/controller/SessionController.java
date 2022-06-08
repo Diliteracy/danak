@@ -42,7 +42,7 @@ import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
 import org.onebillion.onecourse.mainui.menu.IListMenu;
 import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
-import org.onebillion.onecourse.mainui.menu.IMenu;
+import org.onebillion.onecourse.IMenu;
 import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.IStudyMenu;

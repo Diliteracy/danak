@@ -6,6 +6,7 @@ import android.view.View;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
+import org.onebillion.onecourse.OC_Menu;
 import org.onebillion.onecourse.core.date.DayHelper;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
