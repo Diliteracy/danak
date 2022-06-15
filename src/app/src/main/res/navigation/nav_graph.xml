@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/startupFragment">
+
+    <fragment
+        android:id="@+id/startupFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.StartupFragment"
+        android:label="StartupFragment" >
+        <action
+            android:id="@+id/action_startupFragment_to_splashScreenFragment"
+            app:destination="@id/splashScreenFragment" />
+        <action
+            android:id="@+id/action_startupFragment_to_gridFragment"
+            app:destination="@id/gridFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/assetManagementFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.AssetManagementFragment"
+        android:label="AssetManagementFragment" >
+        <action
+            android:id="@+id/action_assetManagementFragment_to_userManagementFragment"
+            app:destination="@id/userManagementFragment" />
+        <action
+            android:id="@+id/action_assetManagementFragment_to_listManagementFragment"
+            app:destination="@id/listManagementFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/listManagementFragment"
+        android:name="org.onebillion.onecourse.feature.list_management.presentation.ListManagementFragment"
+        android:label="ListManagementFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+        <action
+            android:id="@+id/action_listManagementFragment_to_splashScreenFragment"
+            app:destination="@id/splashScreenFragment" />
+        <action
+            android:id="@+id/action_listManagementFragment_to_gridFragment"
+            app:destination="@id/gridFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/userManagementFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UserManagementFragment"
+        android:label="UserManagementFragment" >
+        <action
+            android:id="@+id/action_userManagementFragment_to_listManagementFragment"
+            app:destination="@id/listManagementFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+        <action
+            android:id="@+id/action_userManagementFragment_to_splashScreenFragment"
+            app:destination="@id/splashScreenFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/gridFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.GridFragment"
+        android:label="GridFragment" >
+        <action
+            android:id="@+id/action_gridFragment_to_splashScreenFragment"
+            app:destination="@id/splashScreenFragment" />
+        <action
+            android:id="@+id/action_gridFragment_to_playZoneFragment"
+            app:destination="@id/playZoneFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/splashScreenFragment"
+        android:name="org.onebillion.onecourse.feature.splash_screen.presentation.SplashScreenFragment"
+        android:label="SplashScreenFragment" >
+        <action
+            android:id="@+id/action_splashScreenFragment_to_studyFragment"
+            app:destination="@id/studyFragment" />
+        <action
+            android:id="@+id/action_splashScreenFragment_to_gridFragment"
+            app:destination="@id/gridFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/studyFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.StudyFragment"
+        android:label="StudyFragment" >
+        <action
+            android:id="@+id/action_studyFragment_to_gridFragment"
+            app:destination="@id/gridFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/exploreFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ExploreFragment"
+        android:label="ExploreFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/playZoneFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.PlayZoneFragment"
+        android:label="PlayZoneFragment" >
+        <action
+            android:id="@+id/action_playZoneFragment_to_libraryFragment"
+            app:destination="@id/libraryFragment" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/libraryFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.LibraryFragment"
+        android:label="LibraryFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/nightFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.NightFragment"
+        android:label="NightFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/unitFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UnitFragment"
+        android:label="UnitFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.SettingsFragment"
+        android:label="SettingsFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.keepchildreninschool.core.SessionData" />
+    </fragment>
+    <action android:id="@+id/action_global_assetManagementFragment2" app:destination="@id/assetManagementFragment" />
+    <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
+    <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
+    <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />
+    <action android:id="@+id/action_global_unitFragment" app:destination="@id/unitFragment" />
+    <action android:id="@+id/action_global_settingsFragment" app:destination="@id/settingsFragment" />
+    <action android:id="@+id/action_global_nightFragment" app:destination="@id/nightFragment" />
+</navigation>

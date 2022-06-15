@@ -3,9 +3,9 @@ package org.onebillion.onecourse.core.manager.user;
 import static org.onebillion.thread.RxThreadUtils.doOnIoThread;
 
 import org.keepchildreninschool.core.cache.PreferencesManager;
-import org.onebillion.onecourse.core.database.ApplicationDatabase;
-import org.onebillion.onecourse.core.database.entity.UserEntity;
-import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
+import org.keepchildreninschool.core.database.ApplicationDatabase;
+import org.keepchildreninschool.core.database.entity.UserEntity;
+import org.keepchildreninschool.core.database.entity.UserWithActivenessEntity;
 
 import java.util.ArrayList;
 import java.util.List;
