@@ -16,7 +16,7 @@ import android.widget.EditText;
 import androidx.appcompat.app.AlertDialog;
 
 import org.onebillion.onecourse.OC_Menu;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.utils.OBUtils;
 
 import java.util.ArrayList;

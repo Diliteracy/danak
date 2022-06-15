@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
+import org.keepchildreninschool.core.database.entity.UserWithActivenessEntity;
 
 public class UserListAdapter extends ListAdapter<UserWithActivenessEntity, UserListAdapter.UserListViewHolder> {
     private IUserMenu.OnItemClickListener onItemClickListener;

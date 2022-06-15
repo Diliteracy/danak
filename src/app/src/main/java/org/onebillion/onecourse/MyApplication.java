@@ -5,7 +5,10 @@ import android.app.Application;
 import com.yandex.metrica.YandexMetrica;
 import com.yandex.metrica.YandexMetricaConfig;
 
+import dagger.hilt.android.HiltAndroidApp;
 
+
+@HiltAndroidApp
 public class MyApplication extends Application {
     @Override
     public void onCreate() {

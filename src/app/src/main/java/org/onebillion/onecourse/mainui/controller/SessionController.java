@@ -2,37 +2,27 @@ package org.onebillion.onecourse.mainui.controller;
 
 import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
 import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
-import static org.onebillion.onecourse.core.database.entity.ListStatusEntity.COMPLETED;
+import static org.keepchildreninschool.core.database.entity.ListStatusEntity.COMPLETED;
 import static org.onebillion.thread.RxThreadUtils.doOnIoThread;
 
-import android.database.Cursor;
 import android.os.Handler;
 import android.widget.Toast;
 
-import androidx.work.OneTimeWorkRequest;
-import androidx.work.Operation;
-import androidx.work.WorkManager;
-import androidx.work.WorkRequest;
-
-import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.apache.commons.lang3.StringUtils;
 import org.keepchildreninschool.core.cache.PreferencesManager;
+import org.keepchildreninschool.core.database.ApplicationDatabase;
+import org.keepchildreninschool.core.database.entity.ListEntity;
+import org.keepchildreninschool.core.database.entity.ListStatusEntity;
+import org.keepchildreninschool.core.database.entity.UnitEntity;
+import org.keepchildreninschool.core.database.entity.UserActivityEntity;
+import org.keepchildreninschool.core.database.entity.UserEntity;
+import org.keepchildreninschool.core.date.DayHelper;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
-import org.onebillion.onecourse.core.database.ApplicationDatabase;
-import org.onebillion.onecourse.core.database.backup.BackupDatabaseWorker;
-import org.onebillion.onecourse.core.database.backup.DatabaseRestore;
-import org.onebillion.onecourse.core.database.entity.ListEntity;
-import org.onebillion.onecourse.core.database.entity.ListStatusEntity;
-import org.onebillion.onecourse.core.database.entity.UnitEntity;
-import org.onebillion.onecourse.core.database.entity.UnitListEntity;
-import org.onebillion.onecourse.core.database.entity.UserActivityEntity;
-import org.onebillion.onecourse.core.database.entity.UserEntity;
-import org.onebillion.onecourse.core.database.old.DBSQL;
-import org.onebillion.onecourse.core.date.DayHelper;
+import org.onebillion.onecourse.IMenu;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.onecourse.core.manager.unit.UnitManager;
 import org.onebillion.onecourse.core.manager.user.UserManager;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
 import org.onebillion.onecourse.mainui.menu.AboutUsMenu;
 import org.onebillion.onecourse.mainui.menu.DisallowHourMenu;
 import org.onebillion.onecourse.mainui.menu.GridMenu;
@@ -42,7 +32,6 @@ import org.onebillion.onecourse.mainui.menu.IGridMenu;
 import org.onebillion.onecourse.mainui.menu.ILibraryMenu;
 import org.onebillion.onecourse.mainui.menu.IListMenu;
 import org.onebillion.onecourse.mainui.menu.ILowBatteryMenu;
-import org.onebillion.onecourse.IMenu;
 import org.onebillion.onecourse.mainui.menu.IPlayZoneMenu;
 import org.onebillion.onecourse.mainui.menu.ISplashScreenMenu;
 import org.onebillion.onecourse.mainui.menu.IStudyMenu;
@@ -60,11 +49,9 @@ import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBSystemsManager;
 import org.onebillion.utils.OBUtils;
 
-import java.io.File;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -75,6 +62,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import javax.inject.Inject;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
@@ -180,8 +169,6 @@ public class SessionController {
             currentUserId = doOnIoThread(() ->
                     database.userDAO().createUser(new UserEntity("کاربر", "پیش‌فرض")));
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
-
-            setUserActivityFromOldDatabase();
         }
         long finalCurrentUserId = currentUserId;
         UserEntity userEntity = doOnIoThread(() ->
@@ -1128,38 +1115,38 @@ public class SessionController {
                         Toast.LENGTH_SHORT).show();
             }
         } else if (ConfigManager.getInstance().getBackupDatabasePassword().equals(password)) {
-            WorkRequest backupWorkRequest = OneTimeWorkRequest.from(BackupDatabaseWorker.class);
-            WorkManager.getInstance(MainActivity.mainActivity).enqueue(backupWorkRequest)
-                    .getState().observe(MainActivity.mainActivity, state -> {
-                if (state instanceof Operation.State.SUCCESS) {
-                    Toast.makeText(MainActivity.mainActivity,
-                            "بک‌آپ انجام شد.", Toast.LENGTH_LONG).show();
-                } else if (state instanceof Operation.State.FAILURE) {
-                    Toast.makeText(MainActivity.mainActivity,
-                            "بک‌آپ انجام نشد!", Toast.LENGTH_LONG).show();
-                }
-            });
+//            WorkRequest backupWorkRequest = OneTimeWorkRequest.from(BackupDatabaseWorker.class);
+//            WorkManager.getInstance(MainActivity.mainActivity).enqueue(backupWorkRequest)
+//                    .getState().observe(MainActivity.mainActivity, state -> {
+//                if (state instanceof Operation.State.SUCCESS) {
+//                    Toast.makeText(MainActivity.mainActivity,
+//                            "بک‌آپ انجام شد.", Toast.LENGTH_LONG).show();
+//                } else if (state instanceof Operation.State.FAILURE) {
+//                    Toast.makeText(MainActivity.mainActivity,
+//                            "بک‌آپ انجام نشد!", Toast.LENGTH_LONG).show();
+//                }
+//            });
         } else if (ConfigManager.getInstance().getRestoreDatabasePassword().equals(password)) {
-            File backupDirectory = new File(MainActivity.mainActivity.getExternalFilesDir(null),
-                    "backup");
-            File[] backupFiles = backupDirectory.listFiles();
-            if (backupFiles != null) {
-                Arrays.sort(backupFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-
-                boolean result = DatabaseRestore.restore(database,
-                        MainActivity.mainActivity.getDatabasePath("danak_db"), backupFiles[0]);
-                if (result) {
-                    OBSystemsManager.sharedManager.restartApp();
-                } else {
-                    Toast.makeText(MainActivity.mainActivity,
-                            "ری‌استور انجام نشد.",
-                            Toast.LENGTH_LONG).show();
-                }
-            } else {
-                Toast.makeText(MainActivity.mainActivity,
-                        "فایل بک‌آپ یافت نشد.",
-                        Toast.LENGTH_LONG).show();
-            }
+//            File backupDirectory = new File(MainActivity.mainActivity.getExternalFilesDir(null),
+//                    "backup");
+//            File[] backupFiles = backupDirectory.listFiles();
+//            if (backupFiles != null) {
+//                Arrays.sort(backupFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+//
+//                boolean result = DatabaseRestore.restore(database,
+//                        MainActivity.mainActivity.getDatabasePath("danak_db"), backupFiles[0]);
+//                if (result) {
+//                    OBSystemsManager.sharedManager.restartApp();
+//                } else {
+//                    Toast.makeText(MainActivity.mainActivity,
+//                            "ری‌استور انجام نشد.",
+//                            Toast.LENGTH_LONG).show();
+//                }
+//            } else {
+//                Toast.makeText(MainActivity.mainActivity,
+//                        "فایل بک‌آپ یافت نشد.",
+//                        Toast.LENGTH_LONG).show();
+//            }
         }
     }
 
@@ -1444,42 +1431,6 @@ public class SessionController {
                     "presenterName=" + getPresenterNameOfActiveList());
         }
 
-    }
-
-    private void setUserActivityFromOldDatabase() {
-        doOnIoThread(() -> {
-            DBSQL db = null;
-            int lastVersionUnitStep = -1;
-            String key = "";
-            try {
-                db = new DBSQL(false);
-                db.beginTransaction();
-                Cursor cursor1 = db.select("SELECT MAX(unitid) FROM unitinstances");
-                if (cursor1.moveToFirst())
-                    lastVersionUnitStep = cursor1.getInt(0);
-                Cursor cursor2 = db.select("SELECT key FROM units WHERE unitid = 1");
-                if (cursor2.moveToFirst())
-                    key = cursor2.getString(0);
-            } catch (Exception e) {
-                e.printStackTrace();
-            } finally {
-                if (db != null)
-                    db.commitTransaction();
-            }
-
-            if (lastVersionUnitStep != -1 && !key.equals("")) {
-                String listName = key.startsWith("1.1.1") ? "danak1.xml" : "danak2.xml";
-                long listId = database.listDAO().getListIdByName(listName);
-                UnitListEntity unitListEntity = database.unitListDAO()
-                        .getUnitList(listId, lastVersionUnitStep);
-                long currentUserId = preferencesManager
-                        .getUnitExtraDataManager().getCurrentUser();
-                database.userActivityDAO().setUserActivity(
-                        new UserActivityEntity(currentUserId,
-                                unitListEntity.getId(),
-                                System.currentTimeMillis(), false));
-            }
-        });
     }
 
     /**

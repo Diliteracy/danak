@@ -20,7 +20,7 @@ import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.OC_Menu;
 import org.onebillion.onecourse.OC_SectionController;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
 import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;

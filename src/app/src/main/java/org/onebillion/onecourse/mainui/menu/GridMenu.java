@@ -17,7 +17,7 @@ import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.OC_Menu;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;

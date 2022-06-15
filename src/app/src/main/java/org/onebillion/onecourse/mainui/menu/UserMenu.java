@@ -21,8 +21,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.onebillion.onecourse.R;
-import org.onebillion.onecourse.core.database.entity.UserWithActivenessEntity;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.keepchildreninschool.core.database.entity.UserWithActivenessEntity;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.onecourse.mainui.controller.SessionController;
 
 import java.util.ArrayList;
