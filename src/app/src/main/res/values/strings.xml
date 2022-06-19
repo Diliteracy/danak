@@ -2,4 +2,7 @@
     <string name="device_admin_label">onebillion</string>
     <string name="device_admin_description">Admin Device Policies Description</string>
     <string name="acra_toast_text">متاسفانه برنامه متوقف شد. لطفا یک گزارش برای ما ارسال کنید.</string>
+    <string name="loading">در حال آماده‌سازی …</string>
+    <string name="error_get_active_study_list">خطا در هنگام بررسی لیست فعال</string>
+    <string name="error_get_active_user">خطا در هنگام بررسی کاربر فعال</string>
 </resources>
