@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/startupFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.StartupFragment"
+        android:name="org.onebillion.onecourse.feature.startup.presentation.StartupFragment"
         android:label="StartupFragment" >
         <action
             android:id="@+id/action_startupFragment_to_splashScreenFragment"
@@ -147,7 +147,7 @@
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
     </fragment>
-    <action android:id="@+id/action_global_assetManagementFragment2" app:destination="@id/assetManagementFragment" />
+    <action android:id="@+id/action_global_assetManagementFragment" app:destination="@id/assetManagementFragment" />
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
     <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
     <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />

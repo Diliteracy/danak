@@ -6,7 +6,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
-import org.onebillion.onecourse.feature.list_management.domain.usecase.GetPresenterNameOfActiveList
 import javax.inject.Inject
 
 @HiltViewModel

@@ -6,14 +6,14 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SessionData(
-    val isAllAssetsAvailable: Boolean,
-    val activeUser: User?,
-    val activeList: List?,
-    val isWorkDayCompleted: Boolean
+    val isAllAssetsAvailable: Boolean = false,
+    val activeUser: SessionDataUser? = null,
+    val activeList: SessionDataList? = null,
+    val isWorkDayCompleted: Boolean = false
 ) : Parcelable
 
 @Parcelize
-data class User(
+data class SessionDataUser(
     val id: Long,
     val firstName: String,
     val lastName: String,
@@ -21,8 +21,9 @@ data class User(
 ) : Parcelable
 
 @Parcelize
-data class List(
+data class SessionDataList(
     val id: Long,
-    val name: String,
-    val presenterName: String
+    val persianName: String,
+    val presenterName: String,
+    val unitCountPerSession: Int
 ) : Parcelable
