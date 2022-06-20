@@ -1,10 +1,6 @@
 package org.onebillion.onecourse.feature.splash_screen.presentation
 
-import android.content.Context
-import android.hardware.camera2.CameraManager
-import android.opengl.GLSurfaceView
 import android.os.Bundle
-import android.renderscript.RenderScript
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,12 +12,10 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.controller.OBMainViewController
-import org.onebillion.controller.OBMainViewController.MainViewControllerStatusListener
-import org.onebillion.controller.OBSectionController
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
-import org.onebillion.opengl.OBRenderer
 import java.util.concurrent.locks.ReentrantLock
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
@@ -29,22 +23,16 @@ class SplashScreenFragment : Fragment() {
     private val viewModel: SplashScreenViewModel by viewModels()
     private val args: SplashScreenFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()
-    private val renderer = OBRenderer()
-    private val suspendLock = ReentrantLock()
-    private lateinit var glSurfaceView: OBGLView
+
+    @Inject lateinit var suspendLock: ReentrantLock
+    @Inject lateinit var glSurfaceView: OBGLView
+    @Inject lateinit var mainViewController: OBMainViewController
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View {
-        glSurfaceView = OBGLView(requireActivity())
-        glSurfaceView.preserveEGLContextOnPause = true
-        glSurfaceView.setEGLContextClientVersion(2)
-        glSurfaceView.setRenderer(renderer)
-        glSurfaceView.renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-        return glSurfaceView
-    }
+    ): View = glSurfaceView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
@@ -60,60 +48,31 @@ class SplashScreenFragment : Fragment() {
             }
         }
 
-        OBMainViewController.createInstance(
-            glSurfaceView,
-            renderer,
-            null,
-            RenderScript.create(requireContext()),
-            requireContext().getSystemService(Context.CAMERA_SERVICE) as CameraManager?,
-            suspendLock,
-            object : MainViewControllerStatusListener {
-                override fun onPrepared() {
-                    // TODO: use presenterName from sessionData
+        mainViewController.setOnPrepareListener {
+            // TODO: use presenterName from sessionData
+
 //                    menu.open(
 //                        0, "presenterName=${args.sessionData.activeList!!.presenterName}"
 //                    )
-                    menu.open(
-                        0, "presenterName="
-                    )
-                }
-
-                override fun onSectionStarted(controller: OBSectionController) {
-                    menu.sayTouchTheBigButton()
-                }
-
-                override fun onBackButtonClicked(
-                    previousSection: OBSectionController,
-                    currentSection: OBSectionController
-                ) {
-                }
-
-                override fun onSectionPopped(
-                    currentController: OBSectionController,
-                    nextController: OBSectionController
-                ) {
-                }
-
-                override fun onSectionFin(controller: OBSectionController) {
-                }
-
-                override fun onBackToPlayZoneMenu(thumbnail: String) {
-                }
-
-                override fun onBatteryStatusReceived() {
-                }
+            menu.open(
+                0, "presenterName="
+            )
+        }
+        mainViewController.setOnSectionStartListener {
+            menu.setOnClickListener {
+                viewModel.onBigButtonClick()
             }
-        )
+            menu.secretDialog.setOnPasswordEnterListener {
 
-        menu.setOnClickListener {
-            viewModel.onBigButtonClick()
+            }
+            menu.sayTouchTheBigButton()
         }
     }
 
     override fun onPause() {
         super.onPause()
 
-        OBMainViewController.getInstance().onPause()
+        mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
     }
@@ -121,7 +80,7 @@ class SplashScreenFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        OBMainViewController.getInstance().onResume()
+        mainViewController.onResume()
         glSurfaceView.onResume()
         try {
             suspendLock.unlock()
