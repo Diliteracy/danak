@@ -1,8 +1,6 @@
 package org.onebillion.onecourse.feature.user_management.domain.usecase
 
 import com.yandex.metrica.YandexMetrica
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.StringResource
 import org.onebillion.onecourse.R

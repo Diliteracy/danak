@@ -5,7 +5,10 @@ import android.content.Context
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.components.ActivityComponent
 import dagger.hilt.android.qualifiers.ActivityContext
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.android.scopes.ActivityScoped
 import dagger.hilt.components.SingletonComponent
 import org.keepchildreninschool.core.cache.PlayZoneMediaManager
 import org.keepchildreninschool.core.cache.PreferencesManager
@@ -14,11 +17,11 @@ import javax.inject.Singleton
 
 @InstallIn(SingletonComponent::class)
 @Module
-class PreferencesModule {
+object PreferencesModule {
     @Provides
     @Singleton
-    fun providePreferencesManager(@ActivityContext activity: Activity): PreferencesManager {
-        PreferencesManager.createInstance(activity)
+    fun providePreferencesManager(@ApplicationContext context: Context): PreferencesManager {
+        PreferencesManager.createInstance(context)
         return PreferencesManager.getInstance()
     }
 

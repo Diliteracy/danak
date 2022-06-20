@@ -12,7 +12,7 @@ import org.keepchildreninschool.core.database.dao.*
 
 @InstallIn(SingletonComponent::class)
 @Module
-class DatabaseModule {
+object DatabaseModule {
     @Provides
     fun provideApplicationDatabase(
         @ApplicationContext context: Context

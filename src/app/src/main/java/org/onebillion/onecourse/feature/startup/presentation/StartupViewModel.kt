@@ -13,9 +13,10 @@ import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActive
 import org.onebillion.onecourse.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.onebillion.onecourse.feature.user_management.domain.model.toSessionDataUser
 import org.onebillion.onecourse.feature.user_management.domain.usecase.GetActiveUser
+import javax.inject.Inject
 
 @HiltViewModel
-class StartupViewModel(
+class StartupViewModel @Inject constructor(
     private val getActiveStudyList: GetActiveStudyList,
     private val getActiveUser: GetActiveUser,
     private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete

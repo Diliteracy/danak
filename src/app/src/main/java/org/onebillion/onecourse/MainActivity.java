@@ -129,7 +129,7 @@ public class MainActivity extends AppCompatActivity {
 
         OBSystemsManager.printBuildVersion(BuildConfig.VERSION_NAME);
 
-        doGLStuff();
+//        doGLStuff();
 
         setupWindowVisibilityFlags();
 
@@ -139,9 +139,9 @@ public class MainActivity extends AppCompatActivity {
             new OBAudioManager();
 
             setUpConfig();
-            if (isAllPermissionGranted()) {
-                setUpData();
-            }
+//            if (isAllPermissionGranted()) {
+//                setUpData();
+//            }
 
             ((ThreadPoolExecutor) AsyncTask.THREAD_POOL_EXECUTOR).setCorePoolSize(20);
             OBLogger.log("onCreate ended");
@@ -225,7 +225,7 @@ public class MainActivity extends AppCompatActivity {
             if (isAllPermissionGranted()) {
                 // TODO
 //                if (downloadFilesNeeded()) {
-                setUpData();
+               // setUpData();
 //                }
             }
         }
@@ -333,54 +333,54 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadMainViewController() {
-        OBMainViewController.createInstance(
-                glSurfaceView,
-                renderer,
-                findViewById(android.R.id.content),
-                RenderScript.create(this),
-                (CameraManager) getSystemService(Context.CAMERA_SERVICE),
-                suspendLock,
-                new OBMainViewController.MainViewControllerStatusListener() {
-                    @Override
-                    public void onPrepared() {
-                        SessionController.getInstance().initialize();
-                    }
-
-                    @Override
-                    public void onSectionStarted(OBSectionController controller) {
-                        SessionController.getInstance().onSectionStarted(controller);
-                    }
-
-                    @Override
-                    public void onBackButtonClicked(OBSectionController previousSection,
-                                                    OBSectionController currentSection) {
-                        SessionController.getInstance()
-                                .onBackButtonClicked(previousSection, currentSection);
-                    }
-
-                    @Override
-                    public void onSectionPopped(OBSectionController currentController,
-                                                OBSectionController nextController) {
-                        SessionController.getInstance().onSectionPopped(nextController);
-                        SessionController.getInstance().onSectionExited(currentController);
-                    }
-
-                    @Override
-                    public void onSectionFin(OBSectionController controller) {
-                        SessionController.getInstance().unitCompleted(controller);
-                    }
-
-                    @Override
-                    public void onBackToPlayZoneMenu(String thumbnail) {
-                        SessionController.getInstance().onBackToPlayZoneMenu(thumbnail);
-                    }
-
-                    @Override
-                    public void onBatteryStatusReceived() {
-                        SessionController.getInstance().onBatteryStatusReceived();
-                    }
-                }
-        );
+//        OBMainViewController.createInstance(
+//                glSurfaceView,
+//                renderer,
+//                findViewById(android.R.id.content),
+//                RenderScript.create(this),
+//                (CameraManager) getSystemService(Context.CAMERA_SERVICE),
+//                suspendLock,
+//                new OBMainViewController.MainViewControllerStatusListener() {
+//                    @Override
+//                    public void onPrepared() {
+//                        SessionController.getInstance().initialize();
+//                    }
+//
+//                    @Override
+//                    public void onSectionStarted(OBSectionController controller) {
+//                        SessionController.getInstance().onSectionStarted(controller);
+//                    }
+//
+//                    @Override
+//                    public void onBackButtonClicked(OBSectionController previousSection,
+//                                                    OBSectionController currentSection) {
+//                        SessionController.getInstance()
+//                                .onBackButtonClicked(previousSection, currentSection);
+//                    }
+//
+//                    @Override
+//                    public void onSectionPopped(OBSectionController currentController,
+//                                                OBSectionController nextController) {
+//                        SessionController.getInstance().onSectionPopped(nextController);
+//                        SessionController.getInstance().onSectionExited(currentController);
+//                    }
+//
+//                    @Override
+//                    public void onSectionFin(OBSectionController controller) {
+//                        SessionController.getInstance().unitCompleted(controller);
+//                    }
+//
+//                    @Override
+//                    public void onBackToPlayZoneMenu(String thumbnail) {
+//                        SessionController.getInstance().onBackToPlayZoneMenu(thumbnail);
+//                    }
+//
+//                    @Override
+//                    public void onBatteryStatusReceived() {
+//                        SessionController.getInstance().onBatteryStatusReceived();
+//                    }
+//                }
+//        );
         mainViewController = OBMainViewController.getInstance();
     }
 
