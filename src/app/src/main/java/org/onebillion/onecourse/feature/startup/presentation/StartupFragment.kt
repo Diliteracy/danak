@@ -7,13 +7,14 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.onecourse.R
 
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
-    private val startupViewModel: StartupViewModel by viewModels()
+    private val viewModel: StartupViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -25,14 +26,16 @@ class StartupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
-            startupViewModel.uiEvents.collectLatest { event ->
-                when (event) {
+            viewModel.uiEvents.collectLatest { event ->
+                val destination = when (event) {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
+//                        StartupFragmentDirections
+//                            .actionGlobalUserManagementFragment(event.sessionData)
                         StartupFragmentDirections
-                            .actionGlobalUserManagementFragment(event.sessionData)
+                            .actionStartupFragmentToSplashScreenFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
                         StartupFragmentDirections
                             .actionGlobalListManagementFragment(event.sessionData)
@@ -43,7 +46,9 @@ class StartupFragment : Fragment() {
                         StartupFragmentDirections
                             .actionStartupFragmentToSplashScreenFragment(event.sessionData)
                 }
+                findNavController().navigate(destination)
             }
         }
+        viewModel.retrieveSessionData()
     }
 }

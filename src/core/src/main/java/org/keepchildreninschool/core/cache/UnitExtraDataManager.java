@@ -25,8 +25,8 @@ public class UnitExtraDataManager {
     private final String UNIT_INDEX_IN_GRID_MENU = "unit_index_in_grid_menu";
     private final SharedPreferences prefs;
 
-    protected UnitExtraDataManager(Activity activity) {
-        this.prefs = activity.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+    protected UnitExtraDataManager(Context context) {
+        this.prefs = context.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     public void setActiveStudyList(long userId, long listId) {
