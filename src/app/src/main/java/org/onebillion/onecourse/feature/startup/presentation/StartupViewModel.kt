@@ -10,19 +10,22 @@ import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.SessionData
 import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDataList
 import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
+import org.onebillion.onecourse.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.onebillion.onecourse.feature.user_management.domain.model.toSessionDataUser
 import org.onebillion.onecourse.feature.user_management.domain.usecase.GetActiveUser
 
 @HiltViewModel
 class StartupViewModel(
     private val getActiveStudyList: GetActiveStudyList,
-    private val getActiveUser: GetActiveUser
+    private val getActiveUser: GetActiveUser,
+    private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     fun retrieveSessionData() {
-        var sessionData = SessionData()
+        // TODO: check for assets availability first
+        var sessionData = SessionData(isAllAssetsAvailable = true)
         viewModelScope.launch {
             when (val userResource = getActiveUser()) {
                 is Resource.Error -> {
@@ -33,7 +36,8 @@ class StartupViewModel(
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     sessionData = sessionData.copy(
-                        activeUser = userResource.data!!.toSessionDataUser())
+                        activeUser = userResource.data!!.toSessionDataUser()
+                    )
                 }
             }
             when (val listResource = getActiveStudyList(sessionData.activeUser!!.id)) {
@@ -45,10 +49,32 @@ class StartupViewModel(
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     sessionData = sessionData.copy(
-                        activeList = listResource.data!!.toSessionDataList())
+                        activeList = listResource.data!!.toSessionDataList()
+                    )
                 }
             }
-            //
+            when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
+                sessionData.activeUser!!.id,
+                sessionData.activeList!!.id
+            )) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = false
+                    )
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = checkWorkDayResource.data!!
+                    )
+                    if (sessionData.isWorkDayCompleted) {
+                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
+                    } else {
+                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                    }
+                }
+            }
         }
     }
 
