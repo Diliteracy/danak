@@ -35,14 +35,12 @@ import java.security.NoSuchAlgorithmException;
 public class OBSystemsManager {
 
     public static void init(Activity activity,
-                            OBBatteryReceiver batteryReceiver,
                             String versionName) {
-        sharedManager = new OBSystemsManager(activity, batteryReceiver, versionName);
+        sharedManager = new OBSystemsManager(activity, versionName);
     }
 
     public static OBSystemsManager sharedManager;
 
-    private final OBBatteryReceiver batteryReceiver;
     private final Activity activity;
     private final String versionName;
 
@@ -53,6 +51,8 @@ public class OBSystemsManager {
     private boolean suspended;
     private boolean needsToRunChecksAfterResume;
 
+    private OBBatteryReceiver batteryReceiver;
+
     private String currentUnit;
     private String currentWeek;
     private String currentDay;
@@ -61,9 +61,7 @@ public class OBSystemsManager {
     private String currentListProgressPercentage;
 
     private OBSystemsManager(Activity activity,
-                             OBBatteryReceiver batteryReceiver,
                              String versionName) {
-        this.batteryReceiver = batteryReceiver;
         this.activity = activity;
         this.versionName = versionName;
         //
@@ -191,9 +189,9 @@ public class OBSystemsManager {
 
     public void refreshStatus() {
         if (statusLabel != null) {
-            String info = String.format("نسخه: %s   میزان باتری: %s   %s%s%s%s%s%s",
+            String info = String.format("نسخه: %s   %s   %s%s%s%s%s%s",
                     versionName,
-                    batteryReceiver.printStatus(),
+                    batteryReceiver != null ? String.format("میزان باتری: %s", batteryReceiver.printStatus()) : "",
                     currentList != null ? String.format("|   %s   ", currentList) : "",
                     currentListProgressPercentage != null ? String.format("%s   ", currentListProgressPercentage) : "",
                     currentListProgress != null ? String.format("%s   ", currentListProgress) : "",
