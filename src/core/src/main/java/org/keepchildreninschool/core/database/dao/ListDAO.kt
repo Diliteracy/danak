@@ -21,7 +21,7 @@ interface ListDAO {
     val studyList: List<ListEntity?>?
 
     @Query("SELECT * FROM ListEntity WHERE id = :id")
-    fun getListById(id: Long): ListEntity?
+    suspend fun getListById(id: Long): ListEntity?
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
     fun getListIdByName(name: String?): Long

@@ -15,7 +15,7 @@ interface UserDAO {
     val users: List<UserEntity?>?
 
     @Query("SELECT * FROM UserEntity WHERE id = :id")
-    fun getUser(id: Long): UserEntity?
+    suspend fun getUser(id: Long): UserEntity?
 
     @Query(
         "SELECT EXISTS(SELECT * FROM UserEntity " +

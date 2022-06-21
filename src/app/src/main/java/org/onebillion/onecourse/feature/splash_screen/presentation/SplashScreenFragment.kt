@@ -24,9 +24,14 @@ class SplashScreenFragment : Fragment() {
     private val args: SplashScreenFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()
 
-    @Inject lateinit var suspendLock: ReentrantLock
-    @Inject lateinit var glSurfaceView: OBGLView
-    @Inject lateinit var mainViewController: OBMainViewController
+    @Inject
+    lateinit var suspendLock: ReentrantLock
+
+    @Inject
+    lateinit var glSurfaceView: OBGLView
+
+    @Inject
+    lateinit var mainViewController: OBMainViewController
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -49,14 +54,13 @@ class SplashScreenFragment : Fragment() {
         }
 
         mainViewController.setOnPrepareListener {
-            // TODO: use presenterName from sessionData
-
-//                    menu.open(
-//                        0, "presenterName=${args.sessionData.activeList!!.presenterName}"
-//                    )
             menu.open(
-                0, "presenterName="
+                0, "presenterName=${args.sessionData.activeList!!.presenterName}"
             )
+            mainViewController.setBottomLeftLabel(
+                "${args.sessionData.activeUser!!.firstName} ${args.sessionData.activeUser!!.lastName}"
+            )
+            mainViewController.setBottomLeftLabelVisibility(true)
         }
         mainViewController.setOnSectionStartListener {
             menu.setOnClickListener {
