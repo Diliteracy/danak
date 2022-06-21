@@ -56,10 +56,8 @@ class StartupFragment : Fragment() {
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
-//                        StartupFragmentDirections
-//                            .actionGlobalUserManagementFragment(event.sessionData)
                         StartupFragmentDirections
-                            .actionStartupFragmentToSplashScreenFragment(event.sessionData)
+                            .actionGlobalUserManagementFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
                         StartupFragmentDirections
                             .actionGlobalListManagementFragment(event.sessionData)

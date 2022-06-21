@@ -171,8 +171,9 @@ public class SessionController {
             preferencesManager.getUnitExtraDataManager().setCurrentUser(currentUserId);
         }
         long finalCurrentUserId = currentUserId;
-        UserEntity userEntity = doOnIoThread(() ->
-                database.userDAO().getUser(finalCurrentUserId));
+//        UserEntity userEntity = doOnIoThread(() ->
+//                database.userDAO().getUser(finalCurrentUserId));
+        UserEntity userEntity = null;
         if (userEntity.getFirstName().equals("danak") &&
                 userEntity.getLastName().equals("user")) {
             userEntity.setFirstName("کاربر");
@@ -924,7 +925,8 @@ public class SessionController {
     private void userMenuOnUserSelected(long userId) {
         preferencesManager.getUnitExtraDataManager().setCurrentUser(userId);
         userMenu.setUsers(userManager.getUsersWithActivness());
-        UserEntity userEntity = doOnIoThread(() -> database.userDAO().getUser(userId));
+//        UserEntity userEntity = doOnIoThread(() -> database.userDAO().getUser(userId));
+        UserEntity userEntity = null;
         OBMainViewController.getInstance().setBottomLeftLabel(userEntity.toString());
     }
 
