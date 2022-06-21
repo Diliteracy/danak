@@ -6,4 +6,5 @@
     <string name="error_get_active_study_list">خطا در هنگام بررسی لیست فعال</string>
     <string name="error_get_active_user">خطا در هنگام بررسی کاربر فعال</string>
     <string name="error_check_if_study_work_day_is_complete">خطا در هنگام بررسی تکمیل بودن روز کاری</string>
+    <string name="permissions_needed">داناک برای اجرا به مجوزهای خواسته شده نیاز دارد.</string>
 </resources>

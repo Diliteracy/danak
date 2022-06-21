@@ -32,7 +32,8 @@
             android:launchMode="singleTask"
             android:screenOrientation="landscape"
             android:configChanges="locale|layoutDirection|orientation|screenSize|keyboardHidden"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/SplashScreen">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
