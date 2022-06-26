@@ -198,6 +198,30 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    fun onUnitIconClick(userId: Long, listId: Long) {
+        viewModelScope.launch {
+            var currentStudyUnitIndex = 1
+            when (val resource = getStudyUnitIndex(userId, listId)) {
+                is Resource.Error -> {
+                    _studyUiEvents.send(
+                        StudyUiEvents.ErrorPreparingNextStudyUnit(
+                            resource.message ?: StringResource(R.string.error)
+                        )
+                    )
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    currentStudyUnitIndex = resource.data!!
+                }
+            }
+
+            val unit = _sessionUnits.value!![currentStudyUnitIndex - 1]
+
+            _studyUiEvents.send(StudyUiEvents.ReadyForStartUnit(unit.id))
+        }
+    }
+
     private fun getStudyUnitIconPath(iconName: String): String {
         return "masterlists/community_fa/icons/$iconName.png"
     }
@@ -216,6 +240,8 @@ class StudyViewModel @Inject constructor(
             val currentStudyUnitIndex: Int,
             val sessionUnitsCount: Int
         ) : StudyUiEvents()
+
+        data class ReadyForStartUnit(val unitId: String) : StudyUiEvents()
 
         data class FirstUnitOfTheDayForUserWithExperience(val unitIcon: String) : StudyUiEvents()
 

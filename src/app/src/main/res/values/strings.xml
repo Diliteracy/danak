@@ -12,4 +12,5 @@
     <string name="error_get_session_star_colors">خطا در هنگام دریافت رنگ ستاره‌ها</string>
     <string name="error">خطا</string>
     <string name="error_get_last_completed_unit_step">خطا در هنگام بررسی آخرین یونیت انجام شده</string>
+    <string name="error_get_unit_detail">خطا در هنگام دریافت اطلاعات کامل یکانه</string>
 </resources>

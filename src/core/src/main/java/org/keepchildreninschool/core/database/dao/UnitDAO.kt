@@ -21,5 +21,5 @@ interface UnitDAO {
     fun deleteAllUnits()
 
     @Query("SELECT * FROM UnitEntity WHERE id = :id")
-    fun getUnit(id: String?): UnitEntity?
+    suspend fun getUnit(id: String?): UnitEntity?
 }

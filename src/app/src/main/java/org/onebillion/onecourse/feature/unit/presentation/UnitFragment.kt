@@ -1,8 +1,69 @@
 package org.onebillion.onecourse.feature.asset_management.presentation
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.setFragmentResult
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import org.keepchildreninschool.core.Constants
+import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.unit.presentation.UnitViewModel
+import org.onebillion.opengl.OBGLView
+import org.onebillion.utils.ConfigManager
+import java.util.concurrent.locks.ReentrantLock
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
+    private val viewModel: UnitViewModel by viewModels()
+    private val args: UnitFragmentArgs by navArgs()
+
+    @Inject
+    lateinit var suspendLock: ReentrantLock
+
+    @Inject
+    lateinit var glSurfaceView: OBGLView
+
+    @Inject
+    lateinit var mainViewController: OBMainViewController
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View = glSurfaceView
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        lifecycleScope.launchWhenStarted {
+            viewModel.unitUiEvents.collectLatest {
+                when (it) {
+                    is UnitViewModel.UnitUiEvents.ReadyToStartUnit -> {
+                        ConfigManager.getInstance().updateConfigPaths(
+                            it.unit.config, false, "fa");
+                        mainViewController.pushViewControllerWithNameConfig(
+                            it.unit.target, it.unit.config,
+                            false, false, it.unit.params)
+                    }
+                }
+            }
+        }
+
+        mainViewController.setOnSectionFinListener {
+            setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
+            findNavController().popBackStack()
+        }
+
+        mainViewController.setOnPrepareListener {
+            viewModel.prepareUnit(args.unitId)
+        }
+    }
 }

@@ -6,11 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.study.presentation.StudyViewModel
 import org.onebillion.onecourse.mainui.menu.StudyMenu
@@ -95,6 +97,19 @@ class StudyFragment : Fragment() {
                         menu.animateBigIcon(it.unitIcon, true)
                         menu.sayTouchTheBigButton()
                     }
+                    is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
+                        setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
+                            if (bundle.get("unitCompleted") as Boolean) {
+                                viewModel.prepareNextStudyUnit(
+                                    args.sessionData.activeUser!!.id,
+                                    args.sessionData.activeList!!.id
+                                )
+                            }
+                        }
+                        findNavController().navigate(
+                            StudyFragmentDirections.actionGlobalUnitFragment(it.unitId)
+                        )
+                    }
                 }
             }
         }
@@ -110,7 +125,10 @@ class StudyFragment : Fragment() {
         }
         mainViewController.setOnSectionStartListener {
             menu.setOnBigIconClickListener {
-
+                viewModel.onUnitIconClick(
+                    args.sessionData.activeUser!!.id,
+                    args.sessionData.activeList!!.id
+                )
             }
             menu.secretDialog.setOnPasswordEnterListener {
 

@@ -148,8 +148,8 @@
         android:name="org.onebillion.onecourse.feature.asset_management.presentation.UnitFragment"
         android:label="UnitFragment" >
         <argument
-            android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            android:name="unitId"
+            app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
@@ -163,7 +163,13 @@
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
     <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
     <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />
-    <action android:id="@+id/action_global_unitFragment" app:destination="@id/unitFragment" />
+    <action
+        android:id="@+id/action_global_unitFragment"
+        app:destination="@id/unitFragment"
+        app:enterAnim="@android:anim/slide_in_left"
+        app:exitAnim="@android:anim/slide_out_right"
+        app:popEnterAnim="@android:anim/slide_in_left"
+        app:popExitAnim="@android:anim/slide_out_right" />
     <action android:id="@+id/action_global_settingsFragment" app:destination="@id/settingsFragment" />
     <action android:id="@+id/action_global_nightFragment" app:destination="@id/nightFragment" />
 </navigation>
