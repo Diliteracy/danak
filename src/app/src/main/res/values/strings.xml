@@ -7,4 +7,9 @@
     <string name="error_get_active_user">خطا در هنگام بررسی کاربر فعال</string>
     <string name="error_check_if_study_work_day_is_complete">خطا در هنگام بررسی تکمیل بودن روز کاری</string>
     <string name="permissions_needed">داناک برای اجرا به مجوزهای خواسته شده نیاز دارد.</string>
+    <string name="error_get_study_unit_index">خطا در هنگام بررسی ایندکس آخرین یونیت انجام شده‌ی روز</string>
+    <string name="error_get_session_study_units">خطا در هنگام دریافت یکانه‌های نشست فعلی</string>
+    <string name="error_get_session_star_colors">خطا در هنگام دریافت رنگ ستاره‌ها</string>
+    <string name="error">خطا</string>
+    <string name="error_get_last_completed_unit_step">خطا در هنگام بررسی آخرین یونیت انجام شده</string>
 </resources>

@@ -10,10 +10,12 @@
         android:label="StartupFragment" >
         <action
             android:id="@+id/action_startupFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment" />
+            app:destination="@id/splashScreenFragment"
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_startupFragment_to_gridFragment"
-            app:destination="@id/gridFragment" />
+            app:destination="@id/reviewFragment" />
     </fragment>
     <fragment
         android:id="@+id/assetManagementFragment"
@@ -41,7 +43,7 @@
             app:destination="@id/splashScreenFragment" />
         <action
             android:id="@+id/action_listManagementFragment_to_gridFragment"
-            app:destination="@id/gridFragment" />
+            app:destination="@id/reviewFragment" />
     </fragment>
     <fragment
         android:id="@+id/userManagementFragment"
@@ -58,9 +60,9 @@
             app:destination="@id/splashScreenFragment" />
     </fragment>
     <fragment
-        android:id="@+id/gridFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.GridFragment"
-        android:label="GridFragment" >
+        android:id="@+id/reviewFragment"
+        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ReviewFragment"
+        android:label="ReviewFragment">
         <action
             android:id="@+id/action_gridFragment_to_splashScreenFragment"
             app:destination="@id/splashScreenFragment" />
@@ -70,6 +72,10 @@
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
+        <argument
+            android:name="withPresenter"
+            app:argType="boolean"
+            android:defaultValue="false" />
     </fragment>
     <fragment
         android:id="@+id/splashScreenFragment"
@@ -77,10 +83,16 @@
         android:label="SplashScreenFragment" >
         <action
             android:id="@+id/action_splashScreenFragment_to_studyFragment"
-            app:destination="@id/studyFragment" />
+            app:destination="@id/studyFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popEnterAnim="@android:anim/fade_in"
+            app:popExitAnim="@android:anim/fade_out"
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_splashScreenFragment_to_gridFragment"
-            app:destination="@id/gridFragment" />
+            app:destination="@id/reviewFragment" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -90,8 +102,8 @@
         android:name="org.onebillion.onecourse.feature.asset_management.presentation.StudyFragment"
         android:label="StudyFragment" >
         <action
-            android:id="@+id/action_studyFragment_to_gridFragment"
-            app:destination="@id/gridFragment" />
+            android:id="@+id/action_studyFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />

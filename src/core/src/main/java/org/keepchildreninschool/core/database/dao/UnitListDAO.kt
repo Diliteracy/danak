@@ -49,18 +49,8 @@ interface UnitListDAO {
                 "ON UnitEntity.id = UnitListEntity.unitId " +
                 "WHERE listId = :listId AND step >= :startStep AND step < :startStep + :unitCount"
     )
-    fun getStudyUnits(listId: Long, startStep: Int, unitCount: Int): List<UnitEntity?>?
+    suspend fun getStudyUnits(listId: Long, startStep: Int, unitCount: Int): List<UnitEntity>
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId")
-    fun getUnitsByListId(listId: Long): List<UnitListEntity?>? //    @Insert
-    //    @Insert
-    //    void createUnitList();
-    //    @Delete
-    //    void deleteUnitList();
-    //    @Update
-    //    void updateUnitList();
-    //    @Query("")
-    //    void getUnitList();
-    //    @Query("")
-    //    void getAllUnitList();
+    fun getUnitsByListId(listId: Long): List<UnitListEntity?>?
 }
