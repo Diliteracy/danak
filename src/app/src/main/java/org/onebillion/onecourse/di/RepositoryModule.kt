@@ -8,6 +8,8 @@ import org.onebillion.onecourse.feature.list_management.data.repository.LocalLis
 import org.onebillion.onecourse.feature.list_management.domain.repository.ListRepository
 import org.onebillion.onecourse.feature.study.data.repository.LocalStudyRepository
 import org.onebillion.onecourse.feature.study.domain.repository.StudyRepository
+import org.onebillion.onecourse.feature.unit.data.repository.LocalUnitRepository
+import org.onebillion.onecourse.feature.unit.domain.repository.UnitRepository
 import org.onebillion.onecourse.feature.user_management.data.repository.LocalUserRepository
 import org.onebillion.onecourse.feature.user_management.domain.repository.UserRepository
 import javax.inject.Singleton
@@ -32,4 +34,10 @@ abstract class RepositoryModule {
     abstract fun bindStudyRepository(
         localStudyRepository: LocalStudyRepository
     ): StudyRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUnitRepository(
+        localUnitRepository: LocalUnitRepository
+    ): UnitRepository
 }
