@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.feature.study.domain.repository
 
+import org.keepchildreninschool.core.database.entity.UnitEntity
+
 interface StudyRepository {
     /**
      * Checks and returns study work day status of an user.
@@ -9,4 +11,75 @@ interface StudyRepository {
      * @return true if work day is complete false otherwise.
      */
     suspend fun isStudyWorkDayComplete(userId: Long, listId: Long): Boolean
+
+    /**
+     * Checks and returns whatever study work day has changed or not from last session.
+     *
+     * @param userId
+     * @param listId
+     * @return true if work day has changed false otherwise.
+     */
+    suspend fun isStudyWorkDayChanged(userId: Long, listId: Long): Boolean
+
+    /**
+     * Resets study work day for an user. This changes work day and resets indexes.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetStudyWorkDay(userId: Long, listId: Long)
+
+    /**
+     * Sets work day complete.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun setStudyWorkDayComplete(userId: Long, listId: Long)
+
+    /**
+     * Returns the study unit index using given userId and listId
+     *
+     * @param userId
+     * @param listId
+     * @return study unit index
+     */
+    suspend fun getStudyUnitIndex(userId: Long, listId: Long): Int
+
+    /**
+     * Sets study unit index.
+     *
+     * @param userId
+     * @param listId
+     * @param index
+     */
+    suspend fun setStudyUnitIndex(userId: Long, listId: Long, index: Int)
+
+    /**
+     * Returns n number of units starting of an step (inclusive)
+     *
+     * @param listId id of the list which units will be retrieved from
+     * @param startStep the starting step. the unit with startStep
+     * will be included in the result list
+     * @param unitCount number of units which will be in the result list
+     * @return a list of units
+     */
+    suspend fun getStudyUnits(listId: Long, startStep: Int, unitCount: Int): List<UnitEntity>
+
+    /**
+     * Returns the last step the user completed in a given list.
+     *
+     * @param userId
+     * @param listId
+     * @return an int represent the last completed step
+     */
+    suspend fun getLastCompletedUnitStep(userId: Long, listId: Long): Int
+
+    /**
+     * Returns specific number of random star colors.
+     *
+     * @param starCount
+     * @return a list of star color
+     */
+    suspend fun getRandomStarColors(starCount: Int): List<Int>
 }

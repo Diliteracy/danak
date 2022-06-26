@@ -1,8 +1,125 @@
 package org.onebillion.onecourse.feature.asset_management.presentation
 
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.study.presentation.StudyViewModel
+import org.onebillion.onecourse.mainui.menu.StudyMenu
+import org.onebillion.opengl.OBGLView
+import java.util.concurrent.locks.ReentrantLock
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class StudyFragment : Fragment() {
+    private val viewModel: StudyViewModel by activityViewModels()
+    private val args: StudyFragmentArgs by navArgs()
+    private val menu = StudyMenu()
+
+    @Inject
+    lateinit var suspendLock: ReentrantLock
+
+    @Inject
+    lateinit var glSurfaceView: OBGLView
+
+    @Inject
+    lateinit var mainViewController: OBMainViewController
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View = glSurfaceView
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        lifecycleScope.launchWhenStarted {
+            viewModel.studyUiEvents.collectLatest {
+                when (it) {
+                    is StudyViewModel.StudyUiEvents.StudyStarted -> {
+                        menu.resetStarBar(it.currentSessionUnitsCount)
+                        if (it.currentStudyUnitIndex > 1) {
+                            menu.setStarBarColors(it.starColors)
+                            menu.showStarBar()
+                        }
+                    }
+                    is StudyViewModel.StudyUiEvents.ErrorStartTeaching -> {
+
+                    }
+                    is StudyViewModel.StudyUiEvents.StudyCompleted -> {
+                        findNavController().navigate(
+                            StudyFragmentDirections.actionStudyFragmentToReviewFragment(
+                                args.sessionData,
+                                true
+                            )
+                        )
+                    }
+                    is StudyViewModel.StudyUiEvents.ReadyForStudyUnit -> {
+                        menu.setBottomRightLabel(
+                            "${it.currentStudyUnitIndex} از ${it.sessionUnitsCount}"
+                        )
+                        viewModel.prepareStudyUnit(
+                            args.sessionData.activeUser!!.id,
+                            args.sessionData.activeList!!.id,
+                            args.sessionData.activeList!!.unitCountPerSession
+                        )
+                    }
+                    is StudyViewModel.StudyUiEvents.ErrorPreparingNextStudyUnit -> {
+
+                    }
+                    is StudyViewModel.StudyUiEvents.FirstUnitOfTheDayForUserWithExperience -> {
+                        menu.sayGreetingAndDay(it.unitIcon)
+                    }
+                    is StudyViewModel.StudyUiEvents.FirstUnitOfTheDayForUserWithoutExperience -> {
+                        menu.sayIntroduction(it.unitIcon)
+                    }
+                    is StudyViewModel.StudyUiEvents.SecondUnitOfTheDayForUserWithoutExperience -> {
+                        menu.sayNowTouchThisBigButton(it.unitIcon)
+                    }
+                    is StudyViewModel.StudyUiEvents.ThirdUnitOfTheDayForUserWithoutExperience -> {
+                        menu.animateBigIcon(it.unitIcon, true)
+                        menu.sayLetsSeeWhatsNext()
+                    }
+                    is StudyViewModel.StudyUiEvents.FourthUnitOfTheDayForUserWithoutExperience -> {
+                        menu.animateBigIcon(it.unitIcon, true)
+                        menu.sayYouKnowWhatToDo()
+                    }
+                    is StudyViewModel.StudyUiEvents.OtherUnitsOfTheDay -> {
+                        menu.animateBigIcon(it.unitIcon, true)
+                        menu.sayTouchTheBigButton()
+                    }
+                }
+            }
+        }
+
+        mainViewController.setOnPrepareListener {
+            menu.open(
+                0, "presenterName=${args.sessionData.activeList!!.presenterName}"
+            )
+            mainViewController.setBottomLeftLabel(
+                "${args.sessionData.activeUser!!.firstName} ${args.sessionData.activeUser!!.lastName}"
+            )
+            mainViewController.setBottomLeftLabelVisibility(true)
+        }
+        mainViewController.setOnSectionStartListener {
+            menu.setOnBigIconClickListener {
+
+            }
+            menu.secretDialog.setOnPasswordEnterListener {
+
+            }
+            viewModel.startTeach(
+                args.sessionData.activeUser!!.id,
+                args.sessionData.activeList!!.id,
+                args.sessionData.activeList!!.unitCountPerSession
+            )
+        }
+    }
 }

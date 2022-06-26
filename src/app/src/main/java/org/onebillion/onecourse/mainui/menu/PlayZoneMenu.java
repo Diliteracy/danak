@@ -18,10 +18,9 @@ import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.onecourse.OC_Menu;
 import org.onebillion.onecourse.OC_SectionController;
-import org.onebillion.onecourse.MainActivity;
-import org.onebillion.onecourse.mainui.controller.SessionController;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
 import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
 import org.onebillion.opengl.OBRenderer;
@@ -367,8 +366,8 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             if (finger(0, 1, Arrays.asList(backButton), pt) != null) {
                 playAudio(null);
                 goBack();
-                SessionController.getInstance().onBackButtonClicked(this,
-                        OBMainViewController.getInstance().topController());
+//                SessionController.getInstance().onBackButtonClicked(this,
+//                        OBMainViewController.getInstance().topController());
                 return true;
 
             } else {
