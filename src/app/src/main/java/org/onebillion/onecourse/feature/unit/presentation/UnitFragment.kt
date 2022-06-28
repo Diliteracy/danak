@@ -63,6 +63,10 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnPrepareListener {
+            if (!args.isBackButtonVisible) {
+                mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
+            }
+
             viewModel.prepareUnit(args.unitId)
         }
     }
