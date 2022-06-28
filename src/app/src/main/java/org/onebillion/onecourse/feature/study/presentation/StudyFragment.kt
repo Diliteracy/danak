@@ -107,7 +107,7 @@ class StudyFragment : Fragment() {
                             }
                         }
                         findNavController().navigate(
-                            StudyFragmentDirections.actionGlobalUnitFragment(it.unitId)
+                            StudyFragmentDirections.actionGlobalUnitFragment(it.unitId, false)
                         )
                     }
                 }

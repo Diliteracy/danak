@@ -65,7 +65,7 @@ class StudyViewModel @Inject constructor(
                 }
             }
 
-            when (val resource = getSessionStarColors(currentStudyUnitIndex)) {
+            when (val resource = getSessionStarColors(_sessionUnits.value!!.size)) {
                 is Resource.Error -> {
                     _studyUiEvents.send(
                         StudyUiEvents.ErrorStartTeaching(
@@ -84,7 +84,7 @@ class StudyViewModel @Inject constructor(
                 StudyUiEvents.StudyStarted(
                     _sessionUnits.value!!.size,
                     currentStudyUnitIndex,
-                    _sessionStarColors.value!!
+                    _sessionStarColors.value!!.subList(0, currentStudyUnitIndex - 1)
                 )
             )
 
