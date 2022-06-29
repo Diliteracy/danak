@@ -22,7 +22,8 @@ class StudyViewModel @Inject constructor(
     private val increaseAndGetStudyUnitIndex: IncreaseAndGetStudyUnitIndex,
     private val getSessionStarColors: GetSessionStarColors,
     private val setStudyWorkDayComplete: SetStudyWorkDayComplete,
-    private val getLastCompletedStudyUnitStep: GetLastCompletedStudyUnitStep
+    private val getLastCompletedStudyUnitStep: GetLastCompletedStudyUnitStep,
+    private val advanceUserProgress: AdvanceUserProgress
 ) : ViewModel() {
     private val _sessionUnits = MutableStateFlow<List<Unit>?>(null)
     val sessionUnits = _sessionUnits.asStateFlow()
@@ -32,12 +33,12 @@ class StudyViewModel @Inject constructor(
     private val _studyUiEvents = Channel<StudyUiEvents>()
     val studyUiEvents = _studyUiEvents.receiveAsFlow()
 
-    fun startTeach(userId: Long, listId: Long, listUnitCountPerSession: Int) {
+    fun startStudy(userId: Long, listId: Long, listUnitCountPerSession: Int) {
         viewModelScope.launch {
             when (val resource = getSessionStudyUnits(userId, listId, listUnitCountPerSession)) {
                 is Resource.Error -> {
                     _studyUiEvents.send(
-                        StudyUiEvents.ErrorStartTeaching(
+                        StudyUiEvents.ErrorStartingStudy(
                             resource.message ?: StringResource(R.string.error)
                         )
                     )
@@ -53,7 +54,7 @@ class StudyViewModel @Inject constructor(
             when (val resource = getStudyUnitIndex(userId, listId)) {
                 is Resource.Error -> {
                     _studyUiEvents.send(
-                        StudyUiEvents.ErrorStartTeaching(
+                        StudyUiEvents.ErrorStartingStudy(
                             resource.message ?: StringResource(R.string.error)
                         )
                     )
@@ -68,7 +69,7 @@ class StudyViewModel @Inject constructor(
             when (val resource = getSessionStarColors(_sessionUnits.value!!.size)) {
                 is Resource.Error -> {
                     _studyUiEvents.send(
-                        StudyUiEvents.ErrorStartTeaching(
+                        StudyUiEvents.ErrorStartingStudy(
                             resource.message ?: StringResource(R.string.error)
                         )
                     )
@@ -171,33 +172,6 @@ class StudyViewModel @Inject constructor(
         }
     }
 
-    fun prepareNextStudyUnit(userId: Long, listId: Long) {
-        viewModelScope.launch {
-            var currentStudyUnitIndex = 1
-            when (val resource = increaseAndGetStudyUnitIndex(userId, listId)) {
-                is Resource.Error -> {
-                    _studyUiEvents.send(
-                        StudyUiEvents.ErrorPreparingNextStudyUnit(
-                            resource.message ?: StringResource(R.string.error)
-                        )
-                    )
-                    return@launch
-                }
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    currentStudyUnitIndex = resource.data!!
-                }
-            }
-
-            _studyUiEvents.send(
-                StudyUiEvents.ReadyForStudyUnit(
-                    currentStudyUnitIndex,
-                    _sessionUnits.value!!.size
-                )
-            )
-        }
-    }
-
     fun onUnitIconClick(userId: Long, listId: Long) {
         viewModelScope.launch {
             var currentStudyUnitIndex = 1
@@ -218,8 +192,78 @@ class StudyViewModel @Inject constructor(
 
             val unit = _sessionUnits.value!![currentStudyUnitIndex - 1]
 
-            _studyUiEvents.send(StudyUiEvents.ReadyForStartUnit(unit.id))
+            _studyUiEvents.send(
+                StudyUiEvents.ReadyForStartUnit(
+                    unit.id,
+                    _sessionStarColors.value!![currentStudyUnitIndex - 1]
+                )
+            )
         }
+    }
+
+    fun submitUserProgress(userId: Long, listId: Long) {
+        viewModelScope.launch {
+            var currentStudyUnitIndex = 1
+            when (val resource = getStudyUnitIndex(userId, listId)) {
+                is Resource.Error -> {
+                    _studyUiEvents.send(
+                        StudyUiEvents.ErrorPreparingNextStudyUnit(
+                            resource.message ?: StringResource(R.string.error)
+                        )
+                    )
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    currentStudyUnitIndex = resource.data!!
+                }
+            }
+
+            when (val resource = advanceUserProgress(userId, listId)) {
+                is Resource.Error -> {
+                    _studyUiEvents.send(
+                        StudyUiEvents.ErrorSubmittingUserProgress(
+                            resource.message ?: StringResource(R.string.error)
+                        )
+                    )
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    _studyUiEvents.send(
+                        StudyUiEvents.StudyUnitCompleted(
+                            currentStudyUnitIndex - 1,
+                            _sessionStarColors.value!![currentStudyUnitIndex - 1]
+                        )
+                    )
+                    prepareNextStudyUnit(userId, listId)
+                }
+            }
+        }
+    }
+
+    private suspend fun prepareNextStudyUnit(userId: Long, listId: Long) {
+        var currentStudyUnitIndex = 1
+        when (val resource = increaseAndGetStudyUnitIndex(userId, listId)) {
+            is Resource.Error -> {
+                _studyUiEvents.send(
+                    StudyUiEvents.ErrorPreparingNextStudyUnit(
+                        resource.message ?: StringResource(R.string.error)
+                    )
+                )
+                return
+            }
+            is Resource.Loading -> {}
+            is Resource.Success -> {
+                currentStudyUnitIndex = resource.data!!
+            }
+        }
+
+        _studyUiEvents.send(
+            StudyUiEvents.ReadyForStudyUnit(
+                currentStudyUnitIndex,
+                _sessionUnits.value!!.size
+            )
+        )
     }
 
     private fun getStudyUnitIconPath(iconName: String): String {
@@ -241,7 +285,9 @@ class StudyViewModel @Inject constructor(
             val sessionUnitsCount: Int
         ) : StudyUiEvents()
 
-        data class ReadyForStartUnit(val unitId: String) : StudyUiEvents()
+        data class ReadyForStartUnit(val unitId: String, val starColor: Int) : StudyUiEvents()
+
+        data class StudyUnitCompleted(val starIndex: Int, val starColor: Int) : StudyUiEvents()
 
         data class FirstUnitOfTheDayForUserWithExperience(val unitIcon: String) : StudyUiEvents()
 
@@ -257,10 +303,13 @@ class StudyViewModel @Inject constructor(
 
         data class OtherUnitsOfTheDay(val unitIcon: String) : StudyUiEvents()
 
-        data class ErrorStartTeaching(val errorMessage: StringResource) :
+        data class ErrorStartingStudy(val errorMessage: StringResource) :
             StudyUiEvents()
 
         data class ErrorPreparingNextStudyUnit(val errorMessage: StringResource) :
+            StudyUiEvents()
+
+        data class ErrorSubmittingUserProgress(val errorMessage: StringResource) :
             StudyUiEvents()
     }
 }

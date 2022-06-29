@@ -13,7 +13,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.unit.presentation.UnitViewModel
@@ -58,8 +60,19 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
+            try {
+                it.displayAward2(args.starColor)
+            } catch (e: Exception) {
+                e.printStackTrace();
+            }
+
+            if (!it._aborting)
+                it.exitEvent()
+
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
-            findNavController().popBackStack()
+            lifecycleScope.launchWhenStarted {
+                findNavController().popBackStack()
+            }
         }
 
         mainViewController.setOnPrepareListener {
@@ -67,7 +80,30 @@ class UnitFragment : Fragment() {
                 mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
             }
 
-            viewModel.prepareUnit(args.unitId)
+//            viewModel.prepareUnit(args.unitId)
+            lifecycleScope.launchWhenStarted {
+                findNavController().popBackStack()
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        mainViewController.onPause()
+        glSurfaceView.onPause()
+        suspendLock.lock()
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        mainViewController.onResume()
+        glSurfaceView.onResume()
+        try {
+            suspendLock.unlock()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }

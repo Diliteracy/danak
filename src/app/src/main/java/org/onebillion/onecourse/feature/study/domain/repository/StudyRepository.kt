@@ -82,4 +82,21 @@ interface StudyRepository {
      * @return a list of star color
      */
     suspend fun getRandomStarColors(starCount: Int): List<Int>
+
+    /**
+     * Returns id of an unit list entity.
+     *
+     * @param listId
+     * @param step
+     * @return
+     */
+    suspend fun getUnitListId(listId: Long, step: Int): Long?
+
+    /**
+     * Sets given unitList as completed for given user.
+     *
+     * @param userId
+     * @param unitListId
+     */
+    suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long)
 }

@@ -9,7 +9,7 @@ import org.keepchildreninschool.core.database.entity.UserActivityEntity
 @Dao
 interface UserActivityDAO {
     @Insert
-    fun setUserActivity(userActivity: UserActivityEntity?): Long
+    suspend fun setUserActivity(userActivity: UserActivityEntity?): Long
 
     @Query(
         "SELECT step FROM USERACTIVITYENTITY " +

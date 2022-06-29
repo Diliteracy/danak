@@ -3,6 +3,7 @@ package org.onebillion.onecourse.feature.study.data.repository
 import org.keepchildreninschool.core.cache.UnitExtraDataManager
 import org.keepchildreninschool.core.database.dao.UnitListDAO
 import org.keepchildreninschool.core.database.dao.UserActivityDAO
+import org.keepchildreninschool.core.database.entity.UserActivityEntity
 import org.keepchildreninschool.core.date.DayHelper
 import org.onebillion.onecourse.feature.study.domain.repository.StudyRepository
 import org.onebillion.utils.ConfigManager
@@ -52,5 +53,20 @@ class LocalStudyRepository @Inject constructor(
             starColors.add(OBUtils.getInstance().colorFromRGBString(colorString))
         }
         return starColors
+    }
+
+    override suspend fun getUnitListId(listId: Long, step: Int): Long? {
+        return unitListDAO.getUnitList(listId, step.toLong())?.id
+    }
+
+    override suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long) {
+        userActivityDAO.setUserActivity(
+            UserActivityEntity(
+                userId,
+                unitListId,
+                System.currentTimeMillis(),
+                false
+            )
+        )
     }
 }

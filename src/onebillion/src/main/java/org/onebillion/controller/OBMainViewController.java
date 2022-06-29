@@ -592,19 +592,19 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void popViewController() {
-        OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
-        OBSectionController nextvc = viewControllers.get(viewControllers.size() - 2);
-        nextvc.viewWillAppear(false);
-        if (glMode() && !nextvc.requiresOpenGL) {
-            exitGLMode();
-        } else
-            transition(nextvc, topvc, false, 0.5);
-        viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithSessionController());
-        showHideButtons(nextvc.buttonFlagsWithSessionController());
-        if (onSectionPopListener != null)
-            onSectionPopListener.onSectionPopped(topvc, nextvc);
-        nextvc.start();
+//        OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
+//        OBSectionController nextvc = viewControllers.get(viewControllers.size() - 2);
+//        nextvc.viewWillAppear(false);
+//        if (glMode() && !nextvc.requiresOpenGL) {
+//            exitGLMode();
+//        } else
+//            transition(nextvc, topvc, false, 0.5);
+//        viewControllers.remove(viewControllers.size() - 1);
+//        showButtons(nextvc.buttonFlagsWithSessionController());
+//        showHideButtons(nextvc.buttonFlagsWithSessionController());
+//        if (onSectionPopListener != null)
+//            onSectionPopListener.onSectionPopped(topvc, nextvc);
+//        nextvc.start();
     }
 
     public void popViewControllerZoom(RectF zoomRect) {
