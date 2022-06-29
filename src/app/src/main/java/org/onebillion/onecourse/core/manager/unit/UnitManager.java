@@ -185,8 +185,9 @@ public class UnitManager {
             for (int j = 0; j < jsonListEntity.getUnits().get(i).size(); j++) {
                 String unitId = jsonListEntity.getUnits().get(i).get(j);
                 int finalStep = step;
-                UnitListEntity unitListEntity = doOnIoThread(() ->
-                        database.unitListDAO().getUnitList(listId, finalStep), true);
+//                UnitListEntity unitListEntity = doOnIoThread(() ->
+//                        database.unitListDAO().getUnitList(listId, finalStep), true);
+                UnitListEntity unitListEntity = null;
                 if (unitListEntity == null) {
                     unitListEntities.add(new UnitListEntity(listId, unitId, step, level));
                 } else {

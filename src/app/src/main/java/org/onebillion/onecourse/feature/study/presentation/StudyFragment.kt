@@ -11,7 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.study.presentation.StudyViewModel
@@ -52,7 +54,7 @@ class StudyFragment : Fragment() {
                             menu.showStarBar()
                         }
                     }
-                    is StudyViewModel.StudyUiEvents.ErrorStartTeaching -> {
+                    is StudyViewModel.StudyUiEvents.ErrorStartingStudy -> {
 
                     }
                     is StudyViewModel.StudyUiEvents.StudyCompleted -> {
@@ -100,15 +102,23 @@ class StudyFragment : Fragment() {
                     is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
                         setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
                             if (bundle.get("unitCompleted") as Boolean) {
-                                viewModel.prepareNextStudyUnit(
+                                viewModel.submitUserProgress(
                                     args.sessionData.activeUser!!.id,
                                     args.sessionData.activeList!!.id
                                 )
                             }
                         }
                         findNavController().navigate(
-                            StudyFragmentDirections.actionGlobalUnitFragment(it.unitId, false)
+                            StudyFragmentDirections.actionGlobalUnitFragment(
+                                it.unitId,
+                                it.starColor,
+                                false,
+                            )
                         )
+                    }
+                    is StudyViewModel.StudyUiEvents.ErrorSubmittingUserProgress -> {}
+                    is StudyViewModel.StudyUiEvents.StudyUnitCompleted -> {
+                        menu.animateStarToPosition(it.starIndex, it.starColor)
                     }
                 }
             }
@@ -133,11 +143,31 @@ class StudyFragment : Fragment() {
             menu.secretDialog.setOnPasswordEnterListener {
 
             }
-            viewModel.startTeach(
+            viewModel.startStudy(
                 args.sessionData.activeUser!!.id,
                 args.sessionData.activeList!!.id,
                 args.sessionData.activeList!!.unitCountPerSession
             )
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        mainViewController.onPause()
+        glSurfaceView.onPause()
+        suspendLock.lock()
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        mainViewController.onResume()
+        glSurfaceView.onResume()
+        try {
+            suspendLock.unlock()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }

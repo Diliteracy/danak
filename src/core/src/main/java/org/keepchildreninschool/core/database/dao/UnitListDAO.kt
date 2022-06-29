@@ -39,7 +39,7 @@ interface UnitListDAO {
     fun getPlayZoneUnits(listId: Long): List<UnitEntity?>?
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
-    fun getUnitList(listId: Long, step: Long): UnitListEntity?
+    suspend fun getUnitList(listId: Long, step: Long): UnitListEntity?
 
     @get:Query("SELECT DISTINCT id FROM ListEntity WHERE type = 'STUDY'")
     val studyLists: List<Long?>?
