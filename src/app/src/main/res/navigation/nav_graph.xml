@@ -172,7 +172,11 @@
     <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />
     <action
         android:id="@+id/action_global_unitFragment"
-        app:destination="@id/unitFragment" />
+        app:destination="@id/unitFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <action android:id="@+id/action_global_settingsFragment" app:destination="@id/settingsFragment" />
     <action android:id="@+id/action_global_nightFragment" app:destination="@id/nightFragment" />
 </navigation>

@@ -37,7 +37,10 @@ class SplashScreenFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View = glSurfaceView
+    ): View {
+        OBMainViewController.setInstance(mainViewController)
+        return glSurfaceView
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {

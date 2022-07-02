@@ -6,16 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.unit.presentation.UnitViewModel
@@ -42,7 +39,10 @@ class UnitFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View = glSurfaceView
+    ): View {
+        OBMainViewController.setInstance(mainViewController)
+        return glSurfaceView
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
@@ -71,7 +71,7 @@ class UnitFragment : Fragment() {
 
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
             lifecycleScope.launchWhenStarted {
-                findNavController().popBackStack()
+                findNavController().navigateUp()
             }
         }
 
@@ -80,10 +80,7 @@ class UnitFragment : Fragment() {
                 mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
             }
 
-//            viewModel.prepareUnit(args.unitId)
-            lifecycleScope.launchWhenStarted {
-                findNavController().popBackStack()
-            }
+            viewModel.prepareUnit(args.unitId)
         }
     }
 
