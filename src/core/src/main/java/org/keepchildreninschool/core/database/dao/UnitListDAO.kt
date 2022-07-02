@@ -26,7 +26,7 @@ interface UnitListDAO {
     fun getLibraryUnits(listId: Long, level: Int): List<UnitEntity?>?
 
     @Query("SELECT COUNT() FROM UnitListEntity where listId = :listId")
-    fun getUnitCountByListId(listId: Long): Long
+    suspend fun getUnitCountByListId(listId: Long): Long
 
     @Query("SELECT DISTINCT COUNT(listId) FROM UnitListEntity where listId = :listId")
     fun getUnitDistinctCountByListId(listId: Long): Long
