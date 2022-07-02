@@ -50,12 +50,21 @@ class UnitFragment : Fragment() {
                 when (it) {
                     is UnitViewModel.UnitUiEvents.ReadyToStartUnit -> {
                         ConfigManager.getInstance().updateConfigPaths(
-                            it.unit.config, false, "fa");
+                            it.unit.config, false, "fa"
+                        )
                         mainViewController.pushViewControllerWithNameConfig(
                             it.unit.target, it.unit.config,
-                            false, false, it.unit.params)
+                            true, false, it.unit.params
+                        )
                     }
                 }
+            }
+        }
+
+        mainViewController.setOnBackButtonClickListener { previousSection, currentSection ->
+            setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("backButtonClicked" to true))
+            lifecycleScope.launchWhenStarted {
+                findNavController().navigateUp()
             }
         }
 
@@ -76,6 +85,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnPrepareListener {
+            mainViewController.showHideButtons(0)
             if (!args.isBackButtonVisible) {
                 mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
             }

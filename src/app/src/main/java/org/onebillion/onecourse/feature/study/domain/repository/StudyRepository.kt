@@ -99,4 +99,64 @@ interface StudyRepository {
      * @param unitListId
      */
     suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long)
+
+    /**
+     * Returns specific number of random level colors.
+     *
+     * @param levelCount
+     * @return a list of level color
+     */
+    suspend fun getRandomLevelColors(levelCount: Int): List<Int>
+
+    /**
+     * Returns total level count of the given list.
+     *
+     * @param listId
+     * @return
+     */
+    suspend fun getTotalLevelCount(listId: Long): Int
+
+    /**
+     * Returns true if user reached a new level.
+     *
+     * @param userId
+     * @param listId
+     * @return
+     */
+    suspend fun isNewLevelReached(userId: Long, listId: Long): Boolean
+
+    /**
+     * Returns current level of user in list.
+     *
+     * @param userId
+     * @param listId
+     * @return
+     */
+    suspend fun getCurrentReachedLevel(userId: Long, listId: Long): Int
+
+    /**
+     * Sets last reached level for given user in given list
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun setLastReachedLevel(userId: Long, listId: Long, level: Int)
+
+    /**
+     * Returns a list of unit indexes which reviewed.
+     *
+     * @param userId
+     * @param listId
+     * @return
+     */
+    suspend fun getReviewedUnitIndexes(userId: Long, listId: Long): List<Int>
+
+    /**
+     * Sets reviewed unit index.
+     *
+     * @param userId
+     * @param listId
+     * @param unitIndex
+     */
+    suspend fun setReviewedUnitIndex(userId: Long, listId: Long, unitIndex: Int)
 }

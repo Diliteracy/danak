@@ -5,8 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -22,7 +22,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class StudyFragment : Fragment() {
-    private val viewModel: StudyViewModel by activityViewModels()
+    private val viewModel: StudyViewModel by viewModels()
     private val args: StudyFragmentArgs by navArgs()
     private val menu = StudyMenu()
 
@@ -46,11 +46,11 @@ class StudyFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
-            viewModel.studyUiEvents.collectLatest {
+            viewModel.uiEvents.collectLatest {
                 when (it) {
                     is StudyViewModel.StudyUiEvents.StudyStarted -> {
                         menu.resetStarBar(it.currentSessionUnitsCount)
-                        if (it.currentStudyUnitIndex > 1) {
+                        if (it.starColors.isNotEmpty()) {
                             menu.setStarBarColors(it.starColors)
                             menu.showStarBar()
                         }
@@ -70,11 +70,7 @@ class StudyFragment : Fragment() {
                         menu.setBottomRightLabel(
                             "${it.currentStudyUnitIndex} از ${it.sessionUnitsCount}"
                         )
-                        viewModel.prepareStudyUnit(
-                            args.sessionData.activeUser!!.id,
-                            args.sessionData.activeList!!.id,
-                            args.sessionData.activeList!!.unitCountPerSession
-                        )
+                        viewModel.prepareStudyUnit()
                     }
                     is StudyViewModel.StudyUiEvents.ErrorPreparingNextStudyUnit -> {
 
@@ -103,10 +99,7 @@ class StudyFragment : Fragment() {
                     is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
                         setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
                             if (bundle.get("unitCompleted") as Boolean) {
-                                viewModel.submitUserProgress(
-                                    args.sessionData.activeUser!!.id,
-                                    args.sessionData.activeList!!.id
-                                )
+                                viewModel.submitUserProgress()
                             }
                         }
                         findNavController().navigate(
@@ -136,19 +129,12 @@ class StudyFragment : Fragment() {
         }
         mainViewController.setOnSectionStartListener {
             menu.setOnBigIconClickListener {
-                viewModel.onUnitIconClick(
-                    args.sessionData.activeUser!!.id,
-                    args.sessionData.activeList!!.id
-                )
+                viewModel.onUnitIconClick()
             }
             menu.secretDialog.setOnPasswordEnterListener {
 
             }
-            viewModel.startStudy(
-                args.sessionData.activeUser!!.id,
-                args.sessionData.activeList!!.id,
-                args.sessionData.activeList!!.unitCountPerSession
-            )
+            viewModel.startStudy()
         }
     }
 
