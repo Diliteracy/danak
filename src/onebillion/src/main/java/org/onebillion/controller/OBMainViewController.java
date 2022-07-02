@@ -84,6 +84,10 @@ public class OBMainViewController extends OBViewController {
         return instance;
     }
 
+    public static void setInstance(OBMainViewController mainViewController) {
+        instance = mainViewController;
+    }
+
     public OBRenderer getRenderer() {
         return renderer;
     }
@@ -358,15 +362,15 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void enterGLMode() {
-        if (!glMode()) {
-            addView(glView());
-        }
+//        if (!glMode()) {
+//            addView(glView());
+//        }
     }
 
     public void exitGLMode() {
-        if (glMode()) {
-            removeView(glView());
-        }
+//        if (glMode()) {
+//            removeView(glView());
+//        }
     }
 
     public void addView(View v) {

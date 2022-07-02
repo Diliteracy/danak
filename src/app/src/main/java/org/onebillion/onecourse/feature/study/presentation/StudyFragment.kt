@@ -11,9 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.study.presentation.StudyViewModel
@@ -41,7 +39,10 @@ class StudyFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View = glSurfaceView
+    ): View {
+        OBMainViewController.setInstance(mainViewController)
+        return glSurfaceView
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
