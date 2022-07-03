@@ -12,8 +12,10 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.asset_management.presentation.StudyFragmentDirections
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
+import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -69,8 +71,21 @@ class SplashScreenFragment : Fragment() {
             menu.setOnClickListener {
                 viewModel.onBigButtonClick()
             }
-            menu.secretDialog.setOnPasswordEnterListener {
-
+            menu.secretDialog.setOnSecretAreaClickListener {
+                findNavController().navigate(
+                    SplashScreenFragmentDirections.actionGlobalSettingsFragment(
+                        args.sessionData,
+                        arrayOf(
+                            ConfigManager.getInstance().reviewPassword,
+                            ConfigManager.getInstance().exitNightModePassword,
+                            ConfigManager.getInstance().listManagementPassword,
+                            ConfigManager.getInstance().userManagementPassword,
+                            "startUnit",
+                            "explorer",
+                            "progress"
+                        )
+                    )
+                )
             }
             menu.sayTouchTheBigButton()
         }

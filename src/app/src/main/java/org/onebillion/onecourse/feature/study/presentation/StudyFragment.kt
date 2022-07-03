@@ -17,6 +17,7 @@ import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.study.presentation.StudyViewModel
 import org.onebillion.onecourse.mainui.menu.StudyMenu
 import org.onebillion.opengl.OBGLView
+import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -131,8 +132,21 @@ class StudyFragment : Fragment() {
             menu.setOnBigIconClickListener {
                 viewModel.onUnitIconClick()
             }
-            menu.secretDialog.setOnPasswordEnterListener {
-
+            menu.secretDialog.setOnSecretAreaClickListener {
+                findNavController().navigate(
+                    StudyFragmentDirections.actionGlobalSettingsFragment(
+                        args.sessionData,
+                        arrayOf(
+                            ConfigManager.getInstance().reviewPassword,
+                            ConfigManager.getInstance().exitNightModePassword,
+                            ConfigManager.getInstance().listManagementPassword,
+                            ConfigManager.getInstance().userManagementPassword,
+                            "startUnit",
+                            "explorer",
+                            "progress"
+                        )
+                    )
+                )
             }
             viewModel.startStudy()
         }

@@ -158,14 +158,35 @@
             android:name="starColor"
             app:argType="integer" />
     </fragment>
-    <fragment
+    <dialog
         android:id="@+id/settingsFragment"
         android:name="org.onebillion.onecourse.feature.asset_management.presentation.SettingsFragment"
         android:label="SettingsFragment" >
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
-    </fragment>
+        <argument
+            android:name="availablePasswords"
+            app:argType="string[]" />
+        <action
+            android:id="@+id/action_settingsFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"
+            app:popUpTo="@id/settingsFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_settingsFragment_to_splashScreenFragment"
+            app:destination="@id/splashScreenFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"
+            app:popUpTo="@id/settingsFragment"
+            app:popUpToInclusive="true" />
+    </dialog>
     <action android:id="@+id/action_global_assetManagementFragment" app:destination="@id/assetManagementFragment" />
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
     <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
