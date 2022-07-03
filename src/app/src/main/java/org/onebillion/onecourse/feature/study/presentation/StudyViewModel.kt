@@ -7,6 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.SessionData
 import org.keepchildreninschool.core.StringResource
@@ -29,20 +30,23 @@ class StudyViewModel @Inject constructor(
     private val _sessionUnits = MutableStateFlow<List<Unit>?>(null)
     val sessionUnits = _sessionUnits.asStateFlow()
 
-    private val _sessionStudyUnitIndex = flow {
-        val sessionData = sessionState.get<SessionData>("sessionData")!!
-        val userId = sessionData.activeUser!!.id
-        val listId = sessionData.activeList!!.id
-        when (val resource = getStudyUnitIndex(userId, listId)) {
-            is Resource.Error -> {
-                resource
+    private val _sessionStudyUnitIndex: Int
+        get() {
+            var result = 1
+            runBlocking {
+                val sessionData = sessionState.get<SessionData>("sessionData")!!
+                val userId = sessionData.activeUser!!.id
+                val listId = sessionData.activeList!!.id
+                when (val resource = getStudyUnitIndex(userId, listId)) {
+                    is Resource.Error -> {}
+                    is Resource.Loading -> {}
+                    is Resource.Success -> {
+                        result = resource.data!!
+                    }
+                }
             }
-            is Resource.Loading -> {}
-            is Resource.Success -> {
-                emit(resource.data!!)
-            }
+            return result
         }
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, 1)
 
     private val _sessionStarColors = MutableStateFlow<List<Int>?>(null)
 
@@ -93,11 +97,11 @@ class StudyViewModel @Inject constructor(
             _uiEvents.send(
                 StudyUiEvents.StudyStarted(
                     _sessionUnits.value!!.size,
-                    _sessionStarColors.value!!.subList(0, _sessionStudyUnitIndex.value - 1)
+                    _sessionStarColors.value!!.subList(0, _sessionStudyUnitIndex - 1)
                 )
             )
 
-            if (_sessionStudyUnitIndex.value > _sessionUnits.value!!.size) {
+            if (_sessionStudyUnitIndex > _sessionUnits.value!!.size) {
                 setStudyWorkDayComplete(userId, listId)
                 _uiEvents.send(StudyUiEvents.StudyCompleted)
                 return@launch
@@ -105,7 +109,7 @@ class StudyViewModel @Inject constructor(
 
             _uiEvents.send(
                 StudyUiEvents.ReadyForStudyUnit(
-                    _sessionStudyUnitIndex.value,
+                    _sessionStudyUnitIndex,
                     _sessionUnits.value!!.size
                 )
             )
@@ -119,7 +123,7 @@ class StudyViewModel @Inject constructor(
         val listUnitCountPerSession = sessionData.activeList!!.unitCountPerSession
         viewModelScope.launch {
             val unitIcon =
-                getStudyUnitIconPath(_sessionUnits.value!![_sessionStudyUnitIndex.value - 1].icon)
+                getStudyUnitIconPath(_sessionUnits.value!![_sessionStudyUnitIndex - 1].icon)
 
             when (val resource = getLastCompletedStudyUnitStep(userId, listId)) {
                 is Resource.Error -> {
@@ -132,27 +136,27 @@ class StudyViewModel @Inject constructor(
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     when {
-                        resource.data!! >= listUnitCountPerSession * 4 && _sessionStudyUnitIndex.value == 1 -> {
+                        resource.data!! >= listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
                             _uiEvents.send(
                                 StudyUiEvents.FirstUnitOfTheDayForUserWithExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex.value == 1 -> {
+                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
                             _uiEvents.send(
                                 StudyUiEvents.FirstUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex.value == 2 -> {
+                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 2 -> {
                             _uiEvents.send(
                                 StudyUiEvents.SecondUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex.value == 3 -> {
+                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 3 -> {
                             _uiEvents.send(
                                 StudyUiEvents.ThirdUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex.value == 4 -> {
+                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 4 -> {
                             _uiEvents.send(
                                 StudyUiEvents.FourthUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
@@ -170,12 +174,12 @@ class StudyViewModel @Inject constructor(
 
     fun onUnitIconClick() {
         viewModelScope.launch {
-            val unit = _sessionUnits.value!![_sessionStudyUnitIndex.value - 1]
+            val unit = _sessionUnits.value!![_sessionStudyUnitIndex - 1]
 
             _uiEvents.send(
                 StudyUiEvents.ReadyForStartUnit(
                     unit.id,
-                    _sessionStarColors.value!![_sessionStudyUnitIndex.value - 1]
+                    _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
                 )
             )
         }
@@ -198,8 +202,8 @@ class StudyViewModel @Inject constructor(
                 is Resource.Success -> {
                     _uiEvents.send(
                         StudyUiEvents.StudyUnitCompleted(
-                            _sessionStudyUnitIndex.value - 1,
-                            _sessionStarColors.value!![_sessionStudyUnitIndex.value - 1]
+                            _sessionStudyUnitIndex - 1,
+                            _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
                         )
                     )
                     prepareNextStudyUnit()
@@ -213,13 +217,13 @@ class StudyViewModel @Inject constructor(
         val userId = sessionData.activeUser!!.id
         val listId = sessionData.activeList!!.id
         increaseStudyUnitIndex(userId, listId)
-        if (_sessionStudyUnitIndex.value > _sessionUnits.value!!.size) {
+        if (_sessionStudyUnitIndex > _sessionUnits.value!!.size) {
             setStudyWorkDayComplete(userId, listId)
             _uiEvents.send(StudyUiEvents.StudyCompleted)
         } else {
             _uiEvents.send(
                 StudyUiEvents.ReadyForStudyUnit(
-                    _sessionStudyUnitIndex.value,
+                    _sessionStudyUnitIndex,
                     _sessionUnits.value!!.size
                 )
             )
