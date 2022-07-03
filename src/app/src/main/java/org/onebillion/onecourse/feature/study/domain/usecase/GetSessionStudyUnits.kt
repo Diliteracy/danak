@@ -28,7 +28,6 @@ class GetSessionStudyUnits @Inject constructor(
                         lastCompletedUnitStep + 1,
                         sessionUnitCount
                     ).map { it.toUnit() })
-                studyRepository.resetStudyWorkDay(userId, listId)
             } else {
                 val currentStudyUnitIndex = studyRepository.getStudyUnitIndex(userId, listId)
                 val startStep = max(lastCompletedUnitStep - (currentStudyUnitIndex - 2), 1)
