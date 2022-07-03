@@ -17,6 +17,7 @@ import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.study.presentation.ReviewViewModel
 import org.onebillion.onecourse.mainui.menu.GridMenu
 import org.onebillion.opengl.OBGLView
+import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -109,8 +110,21 @@ class ReviewFragment : Fragment() {
             menu.setOnSmallIconClickListener { unitIndex ->
                 viewModel.onUnitIconClick(unitIndex)
             }
-            menu.secretDialog.setOnPasswordEnterListener {
-
+            menu.secretDialog.setOnSecretAreaClickListener {
+                findNavController().navigate(
+                    ReviewFragmentDirections.actionGlobalSettingsFragment(
+                        args.sessionData,
+                        arrayOf(
+                            ConfigManager.getInstance().returnFromReviewPassword,
+                            ConfigManager.getInstance().exitNightModePassword,
+                            ConfigManager.getInstance().listManagementPassword,
+                            ConfigManager.getInstance().userManagementPassword,
+                            "startUnit",
+                            "explorer",
+                            "progress"
+                        )
+                    )
+                )
             }
             viewModel.startReview()
         }

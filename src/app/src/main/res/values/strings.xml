@@ -19,4 +19,6 @@
     <string name="error_check_if_new_level_reached">خطا در هنگام بررسی کامل شدن مرحله</string>
     <string name="error_get_session_level_count">خطا در هنگام بررسی تعداد کل مراحل</string>
     <string name="error_get_reviewed_unit_indexes">خطا در هنگام دریافت ایندکس یونیت های مرور شده</string>
+    <string name="settings_password">کلمه عبور</string>
+    <string name="submit">تایید</string>
 </resources>
