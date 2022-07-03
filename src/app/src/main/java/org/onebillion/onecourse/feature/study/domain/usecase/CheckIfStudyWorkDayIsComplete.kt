@@ -12,6 +12,10 @@ class CheckIfStudyWorkDayIsComplete @Inject constructor(
 ) {
     suspend operator fun invoke(userId: Long, listId: Long): Resource<Boolean> {
         try {
+            if (studyRepository.isStudyWorkDayChanged(userId, listId)) {
+                studyRepository.resetStudyWorkDay(userId, listId)
+                return Resource.Success(false)
+            }
             return Resource.Success(studyRepository.isStudyWorkDayComplete(userId, listId))
         } catch (e: Exception) {
             YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
