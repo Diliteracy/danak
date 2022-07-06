@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.Typeface;
+import android.os.Bundle;
 import android.text.DynamicLayout;
 import android.text.SpannableStringBuilder;
 import android.view.View;
@@ -764,10 +765,12 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (!_aborting)
-            exitEvent();
 
-        OBMainViewController.getInstance().backToPlayZoneMenu(thumbname);
+        Bundle additionalData = new Bundle();
+        additionalData.putString("thumbnail", thumbname);
+
+        if (!_aborting)
+            OBMainViewController.getInstance().sectionFin(this, additionalData);
     }
 
     public void touchUpKey(OBGroup key) {

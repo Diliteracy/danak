@@ -166,6 +166,10 @@
             android:name="starColor"
             app:argType="integer"
             android:defaultValue="-1" />
+        <argument
+            android:name="withStar"
+            app:argType="boolean"
+            android:defaultValue="true" />
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"

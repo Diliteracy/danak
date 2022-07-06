@@ -9,6 +9,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.hardware.camera2.CameraManager;
 import android.opengl.GLSurfaceView;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.renderscript.RenderScript;
@@ -29,6 +30,7 @@ import org.onebillion.widget.OBTextLayer;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -59,7 +61,7 @@ public class OBMainViewController extends OBViewController {
     private OnBackButtonClickListener onBackButtonClickListener;
     private OnSectionPopListener onSectionPopListener;
     private OnSectionFinListener onSectionFinListener;
-    private OnBackToPlayZoneMenuListener onBackToPlayZoneMenuListener;
+    private OnSectionFinWithAdditionalDataListener onSectionFinWithAdditionalDataListener;
     private OnBatteryStatusListener onBatteryStatusListener;
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
@@ -137,8 +139,8 @@ public class OBMainViewController extends OBViewController {
         this.onSectionFinListener = onSectionFinListener;
     }
 
-    public void setOnBackToPlayZoneMenuListener(OnBackToPlayZoneMenuListener onBackToPlayZoneMenuListener) {
-        this.onBackToPlayZoneMenuListener = onBackToPlayZoneMenuListener;
+    public void setOnSectionFinWithAdditionalDataListener(OnSectionFinWithAdditionalDataListener onSectionFinWithAdditionalDataListener) {
+        this.onSectionFinWithAdditionalDataListener = onSectionFinWithAdditionalDataListener;
     }
 
     public void setOnBatteryStatusListener(OnBatteryStatusListener onBatteryStatusListener) {
@@ -150,9 +152,9 @@ public class OBMainViewController extends OBViewController {
             onSectionFinListener.onSectionFin(controller);
     }
 
-    public void backToPlayZoneMenu(String thumbnail) {
-        if (onBackToPlayZoneMenuListener != null)
-            onBackToPlayZoneMenuListener.onBackToPlayZoneMenu(thumbnail);
+    public void sectionFin(OBSectionController controller, Bundle additionalData) {
+        if (onSectionFinWithAdditionalDataListener != null)
+            onSectionFinWithAdditionalDataListener.onSectionFin(controller, additionalData);
     }
 
     public void addButtons() {
@@ -726,8 +728,8 @@ public class OBMainViewController extends OBViewController {
         void onSectionFin(OBSectionController sectionController);
     }
 
-    public interface OnBackToPlayZoneMenuListener {
-        void onBackToPlayZoneMenu(String mediaThumbnail);
+    public interface OnSectionFinWithAdditionalDataListener {
+        void onSectionFin(OBSectionController sectionController, Bundle additionalData);
     }
 
     public interface OnBatteryStatusListener {

@@ -88,6 +88,25 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    fun prepareNewMedia() {
+        viewModelScope.launch {
+            when (val resource = getUserPlayZoneMedia()) {
+                is Resource.Error -> {}
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    _playZoneMedias.value = resource.data
+                }
+            }
+
+            _uiEvents.send(
+                PlayZoneUiEvents.NewMediaPrepared(
+                    _playZoneMedias.value!![0].thumbnail,
+                    _playZoneMedias.value!![0].borderColor
+                )
+            )
+        }
+    }
+
     fun deleteMedia() {
 
     }
@@ -112,6 +131,11 @@ class PlayZoneViewModel @Inject constructor(
             val mediaType: Int,
             val mediaDetail: HashMap<String, String>,
             val mediaIndex: Int
+        ) : PlayZoneUiEvents()
+
+        data class NewMediaPrepared(
+            val thumbnail: String,
+            val borderColor: Int
         ) : PlayZoneUiEvents()
     }
 }
