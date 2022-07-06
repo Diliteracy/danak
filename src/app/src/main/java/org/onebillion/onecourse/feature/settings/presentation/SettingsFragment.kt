@@ -45,7 +45,7 @@ class SettingsFragment : DialogFragment() {
                     SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
                     SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
                         findNavController().navigate(
-                            SettingsFragmentDirections.actionSettingsFragmentToSplashScreenFragment(
+                            SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
                                 args.sessionData
                             )
                         )

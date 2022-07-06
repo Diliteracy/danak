@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.feature.splash_screen.presentation
+package org.onebillion.onecourse.feature.home.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,7 +12,6 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.controller.OBMainViewController
-import org.onebillion.onecourse.feature.asset_management.presentation.StudyFragmentDirections
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -21,9 +20,9 @@ import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class SplashScreenFragment : Fragment() {
-    private val viewModel: SplashScreenViewModel by viewModels()
-    private val args: SplashScreenFragmentArgs by navArgs()
+class HomeFragment : Fragment() {
+    private val viewModel: HomeViewModel by viewModels()
+    private val args: HomeFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()
 
     @Inject
@@ -48,10 +47,10 @@ class SplashScreenFragment : Fragment() {
         lifecycleScope.launchWhenStarted {
             viewModel.uiEvents.collectLatest { event ->
                 when (event) {
-                    is SplashScreenViewModel.SplashScreenUiEvents.UserReadyForStudy -> {
+                    is HomeViewModel.SplashScreenUiEvents.UserReadyForStudy -> {
                         findNavController().navigate(
-                            SplashScreenFragmentDirections
-                                .actionSplashScreenFragmentToStudyFragment(args.sessionData)
+                            HomeFragmentDirections
+                                .actionHomeFragmentToStudyFragment(args.sessionData)
                         )
                     }
                 }
@@ -73,7 +72,7 @@ class SplashScreenFragment : Fragment() {
             }
             menu.secretDialog.setOnSecretAreaClickListener {
                 findNavController().navigate(
-                    SplashScreenFragmentDirections.actionGlobalSettingsFragment(
+                    HomeFragmentDirections.actionGlobalSettingsFragment(
                         args.sessionData,
                         arrayOf(
                             ConfigManager.getInstance().reviewPassword,
