@@ -684,7 +684,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
 
     public void touchUpAtPoint(PointF pt, View v) {
         if (readOnly && shouldExit(pt)) {
-            exitEvent();
+            OBMainViewController.getInstance().popViewControllerZoom(popAnimationZoomRect);
             return;
         }
         if (!dragMode && lastKey != null) {

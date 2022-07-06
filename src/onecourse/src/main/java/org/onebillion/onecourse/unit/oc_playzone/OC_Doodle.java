@@ -601,7 +601,7 @@ public class OC_Doodle extends OC_SectionController {
 
     public void touchDownAtPoint(PointF pt, View v) {
         if (readOnly) {
-            exitEvent();
+            OBMainViewController.getInstance().popViewControllerZoom(popAnimationZoomRect);
             return;
         }
         if (status() == STATUS_WAITING_FOR_DRAG) {
