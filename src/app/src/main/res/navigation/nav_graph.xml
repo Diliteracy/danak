@@ -9,12 +9,12 @@
         android:name="org.onebillion.onecourse.feature.startup.presentation.StartupFragment"
         android:label="StartupFragment" >
         <action
-            android:id="@+id/action_startupFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment"
+            android:id="@+id/action_startupFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
             app:popUpTo="@id/startupFragment"
             app:popUpToInclusive="true" />
         <action
-            android:id="@+id/action_startupFragment_to_gridFragment"
+            android:id="@+id/action_startupFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
     </fragment>
     <fragment
@@ -39,10 +39,10 @@
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
         <action
-            android:id="@+id/action_listManagementFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment" />
+            android:id="@+id/action_listManagementFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
         <action
-            android:id="@+id/action_listManagementFragment_to_gridFragment"
+            android:id="@+id/action_listManagementFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
     </fragment>
     <fragment
@@ -56,18 +56,18 @@
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
         <action
-            android:id="@+id/action_userManagementFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment" />
+            android:id="@+id/action_userManagementFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/reviewFragment"
         android:name="org.onebillion.onecourse.feature.asset_management.presentation.ReviewFragment"
         android:label="ReviewFragment">
         <action
-            android:id="@+id/action_gridFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment" />
+            android:id="@+id/action_reviewFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
         <action
-            android:id="@+id/action_gridFragment_to_playZoneFragment"
+            android:id="@+id/action_reviewFragment_to_playZoneFragment"
             app:destination="@id/playZoneFragment"
             app:enterAnim="@anim/nav_default_enter_anim"
             app:exitAnim="@anim/nav_default_exit_anim"
@@ -82,11 +82,11 @@
             android:defaultValue="false" />
     </fragment>
     <fragment
-        android:id="@+id/splashScreenFragment"
-        android:name="org.onebillion.onecourse.feature.splash_screen.presentation.SplashScreenFragment"
-        android:label="SplashScreenFragment" >
+        android:id="@+id/homeFragment"
+        android:name="org.onebillion.onecourse.feature.home.presentation.HomeFragment"
+        android:label="homeFragment" >
         <action
-            android:id="@+id/action_splashScreenFragment_to_studyFragment"
+            android:id="@+id/action_homeFragment_to_studyFragment"
             app:destination="@id/studyFragment"
             app:enterAnim="@android:anim/fade_in"
             app:exitAnim="@android:anim/fade_out"
@@ -95,7 +95,7 @@
             app:popUpTo="@id/startupFragment"
             app:popUpToInclusive="true" />
         <action
-            android:id="@+id/action_splashScreenFragment_to_gridFragment"
+            android:id="@+id/action_homeFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
         <argument
             android:name="sessionData"
@@ -191,8 +191,8 @@
             app:popUpTo="@id/settingsFragment"
             app:popUpToInclusive="true" />
         <action
-            android:id="@+id/action_settingsFragment_to_splashScreenFragment"
-            app:destination="@id/splashScreenFragment"
+            android:id="@+id/action_settingsFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
             app:enterAnim="@anim/nav_default_enter_anim"
             app:exitAnim="@anim/nav_default_exit_anim"
             app:popEnterAnim="@anim/nav_default_pop_enter_anim"

@@ -66,10 +66,10 @@ class StartupFragment : Fragment() {
                             .actionGlobalListManagementFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
                         StartupFragmentDirections
-                            .actionStartupFragmentToGridFragment(event.sessionData)
+                            .actionStartupFragmentToReviewFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
                         StartupFragmentDirections
-                            .actionStartupFragmentToGridFragment(event.sessionData)
+                            .actionStartupFragmentToHomeFragment(event.sessionData)
                 }
                 findNavController().navigate(destination)
             }

@@ -110,7 +110,7 @@ class ReviewFragment : Fragment() {
                             }
                         }
                         findNavController().navigate(
-                            ReviewFragmentDirections.actionGridFragmentToPlayZoneFragment(
+                            ReviewFragmentDirections.actionReviewFragmentToPlayZoneFragment(
                                 args.sessionData
                             )
                         )
