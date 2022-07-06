@@ -94,6 +94,9 @@ class PlayZoneFragment : Fragment() {
                     is PlayZoneViewModel.PlayZoneUiEvents.NewMediaPrepared -> {
                         menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
                     }
+                    is PlayZoneViewModel.PlayZoneUiEvents.MediaDeleted -> {
+                        menu.deleteMediaThumbnail(it.mediaIndex)
+                    }
                 }
             }
         }
@@ -119,6 +122,9 @@ class PlayZoneFragment : Fragment() {
                 }
                 menu.setOnMediaThumbnailClickEventListener {
                     viewModel.onMediaThumbnailClick(it)
+                }
+                menu.setOnMediaDeleteButtonClickEventListener {
+                    viewModel.deleteMedia(it)
                 }
 
                 viewModel.startPlayZone()
