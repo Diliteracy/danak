@@ -4,6 +4,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.onebillion.onecourse.feature.library.data.repository.LocalLibraryRepository
+import org.onebillion.onecourse.feature.library.domain.repository.LibraryRepository
 import org.onebillion.onecourse.feature.list_management.data.repository.LocalListRepository
 import org.onebillion.onecourse.feature.list_management.domain.repository.ListRepository
 import org.onebillion.onecourse.feature.play_zone.data.repository.LocalPlayZoneRepository
@@ -48,4 +50,10 @@ abstract class RepositoryModule {
     abstract fun bindPlayZoneRepository(
         localPlayZoneRepository: LocalPlayZoneRepository
     ): PlayZoneRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLibraryRepository(
+        localLibraryRepository: LocalLibraryRepository
+    ): LibraryRepository
 }

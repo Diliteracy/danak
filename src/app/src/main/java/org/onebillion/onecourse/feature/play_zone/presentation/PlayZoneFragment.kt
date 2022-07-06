@@ -56,7 +56,23 @@ class PlayZoneFragment : Fragment() {
                         menu.sayIntroduction()
                     }
                     is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
-
+                        setFragmentResultListener(
+                            Constants.LIBRARY_REQUEST_KEY
+                        ) { _, bundle ->
+                            if (bundle.getBoolean("backButtonClicked", false)) {
+                                ConfigManager.getInstance().updateConfigPaths(
+                                    "menu",
+                                    true,
+                                    "fa"
+                                )
+                                menu.resetCircleButtonStatus()
+                            }
+                        }
+                        findNavController().navigate(
+                            PlayZoneFragmentDirections.actionPlayZoneFragmentToLibraryFragment(
+                                args.sessionData
+                            )
+                        )
                     }
                     is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
                         setFragmentResultListener(
