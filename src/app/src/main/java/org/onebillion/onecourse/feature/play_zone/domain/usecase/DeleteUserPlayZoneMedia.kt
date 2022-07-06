@@ -13,17 +13,8 @@ class DeleteUserPlayZoneMedia @Inject constructor(
 ) {
     suspend operator fun invoke(playZoneMedia: PlayZoneMedia): Resource<Unit?> {
         try {
-            val media = when (playZoneMedia) {
-                is Doodle -> playZoneMedia.toHashMap()
-                is TypeWrite -> playZoneMedia.toHashMap()
-                is Video -> playZoneMedia.toHashMap()
-                else -> null
-            }
-            media?.let {
-                playZoneRepository.deleteUserPlayZoneMedia(media)
-                return Resource.Success(null)
-            }
-            return Resource.Error(StringResource(R.string.error_delete_play_zone_media))
+            playZoneRepository.deleteUserPlayZoneMedia(playZoneMedia.toHashMap())
+            return Resource.Success(null)
         } catch (e: Exception) {
             YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
             return Resource.Error(StringResource(R.string.error_delete_play_zone_media))

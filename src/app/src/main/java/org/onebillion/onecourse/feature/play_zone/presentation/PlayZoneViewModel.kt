@@ -9,8 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Resource
-import org.onebillion.onecourse.feature.play_zone.domain.model.PlayZoneMedia
-import org.onebillion.onecourse.feature.play_zone.domain.model.PlayZoneUnit
+import org.onebillion.onecourse.feature.play_zone.domain.model.*
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.DeleteUserPlayZoneMedia
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetSessionPlayZoneUnits
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetUserPlayZoneMedia
@@ -76,6 +75,19 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    fun onMediaThumbnailClick(mediaIndex: Int) {
+        viewModelScope.launch {
+            val media = _playZoneMedias.value!![mediaIndex]
+            _uiEvents.send(
+                PlayZoneUiEvents.ReadyForPlayMedia(
+                    media.type.toInt(),
+                    media.toHashMap(),
+                    mediaIndex
+                )
+            )
+        }
+    }
+
     fun deleteMedia() {
 
     }
@@ -95,5 +107,11 @@ class PlayZoneViewModel @Inject constructor(
         ) : PlayZoneUiEvents()
 
         object ReadyForOpenLibrary : PlayZoneUiEvents()
+
+        data class ReadyForPlayMedia(
+            val mediaType: Int,
+            val mediaDetail: HashMap<String, String>,
+            val mediaIndex: Int
+        ) : PlayZoneUiEvents()
     }
 }

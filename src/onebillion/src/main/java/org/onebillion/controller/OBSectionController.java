@@ -131,7 +131,7 @@ public class OBSectionController extends OBViewController {
     protected ReentrantLock sequenceLock;
 
     private boolean popAnimationZoom;
-    private RectF popAnimationZoomRect;
+    public RectF popAnimationZoomRect;
 
     private String saveConfig;
     private String saveLanguage;

@@ -6,6 +6,7 @@ abstract class PlayZoneMedia {
     abstract val type: String
     abstract val thumbnail: String
     abstract val borderColor: Int
+    abstract fun toHashMap(): HashMap<String, String>
 }
 
 data class Doodle(
@@ -14,7 +15,14 @@ data class Doodle(
     override val borderColor: Int,
     val theme: String,
     val doodle: String
-) : PlayZoneMedia()
+) : PlayZoneMedia() {
+    override fun toHashMap(): HashMap<String, String> = hashMapOf(
+        "type" to this.type,
+        "thumbnail" to this.thumbnail,
+        "theme" to this.theme,
+        "doodle" to this.doodle
+    )
+}
 
 data class TypeWrite(
     override val type: String,
@@ -23,7 +31,15 @@ data class TypeWrite(
     val theme: String,
     val font: String,
     val text: String
-) : PlayZoneMedia()
+) : PlayZoneMedia() {
+    override fun toHashMap(): HashMap<String, String> = hashMapOf(
+        "type" to this.type,
+        "thumbnail" to this.thumbnail,
+        "theme" to this.theme,
+        "font" to this.font,
+        "text" to this.text
+    )
+}
 
 data class Video(
     override val type: String,
@@ -31,7 +47,14 @@ data class Video(
     override val borderColor: Int,
     val video: String,
     val mirrored: String
-) : PlayZoneMedia()
+) : PlayZoneMedia() {
+    override fun toHashMap(): HashMap<String, String> = hashMapOf(
+        "type" to this.type,
+        "thumbnail" to this.thumbnail,
+        "video" to this.video,
+        "mirrored" to this.mirrored
+    )
+}
 
 fun toDoodleMedia(hashMap: HashMap<String, String>) = Doodle(
     hashMap["type"]!!,
@@ -56,26 +79,4 @@ fun toVideoMedia(hashMap: HashMap<String, String>) = Video(
     OBUtils.getInstance().colorFromRGBString(hashMap["borderColor"]!!),
     hashMap["video"]!!,
     hashMap["mirrored"]!!
-)
-
-fun Doodle.toHashMap() = hashMapOf(
-    "type" to this.type,
-    "thumbnail" to this.thumbnail,
-    "theme" to this.theme,
-    "doodle" to this.doodle
-)
-
-fun TypeWrite.toHashMap() = hashMapOf(
-    "type" to this.type,
-    "thumbnail" to this.thumbnail,
-    "theme" to this.theme,
-    "font" to this.font,
-    "text" to this.text
-)
-
-fun Video.toHashMap() = hashMapOf(
-    "type" to this.type,
-    "thumbnail" to this.thumbnail,
-    "video" to this.video,
-    "mirrored" to this.mirrored
 )

@@ -14,9 +14,7 @@ import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneViewModel
-import org.onebillion.onecourse.feature.settings.presentation.SettingsViewModel
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu
-import org.onebillion.onecourse.mainui.menu.StudyMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
@@ -79,6 +77,9 @@ class PlayZoneFragment : Fragment() {
                             )
                         )
                     }
+                    is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
+                        menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
+                    }
                 }
             }
         }
@@ -98,11 +99,19 @@ class PlayZoneFragment : Fragment() {
             }
         }
         mainViewController.setOnSectionStartListener {
-            menu.setOnCircleButtonClickEventListener {
-                viewModel.onUnitButtonClick(it)
-            }
+            if (mainViewController.topController() is PlayZoneMenu) {
+                menu.setOnCircleButtonClickEventListener {
+                    viewModel.onUnitButtonClick(it)
+                }
+                menu.setOnMediaThumbnailClickEventListener {
+                    viewModel.onMediaThumbnailClick(it)
+                }
 
-            viewModel.startPlayZone()
+                viewModel.startPlayZone()
+            }
+        }
+        mainViewController.setOnSectionPopListener { _, _ ->
+            menu.resetCircleButtonStatus()
         }
     }
 
