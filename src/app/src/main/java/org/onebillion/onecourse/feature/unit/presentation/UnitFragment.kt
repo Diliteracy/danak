@@ -18,6 +18,7 @@ import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.unit.presentation.UnitViewModel
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
+import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -61,8 +62,11 @@ class UnitFragment : Fragment() {
             }
         }
 
-        mainViewController.setOnBackButtonClickListener { previousSection, currentSection ->
-            setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("backButtonClicked" to true))
+        mainViewController.setOnBackButtonClickListener { _, _ ->
+            setFragmentResult(
+                Constants.UNIT_REQUEST_KEY,
+                bundleOf("backButtonClicked" to true)
+            )
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
             }
@@ -70,13 +74,16 @@ class UnitFragment : Fragment() {
 
         mainViewController.setOnSectionFinListener {
             try {
-                it.displayAward2(args.starColor)
+                val starColor =
+                    if (args.starColor == -1)
+                        OBUtils.getInstance()
+                            .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
+                    else
+                        args.starColor
+                it.displayAward2(starColor)
             } catch (e: Exception) {
-                e.printStackTrace();
+                e.printStackTrace()
             }
-
-            if (!it._aborting)
-                it.exitEvent()
 
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
             lifecycleScope.launchWhenStarted {

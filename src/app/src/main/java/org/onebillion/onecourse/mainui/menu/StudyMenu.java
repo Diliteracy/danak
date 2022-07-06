@@ -92,6 +92,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
+            ConfigManager.getInstance()
+                    .updateConfigPaths("menu", true, "fa");
             OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);

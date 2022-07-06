@@ -14,6 +14,7 @@ import org.onebillion.media.OBImageManager;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.OC_Menu;
 import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
@@ -48,6 +49,8 @@ public class LibraryMenu extends OC_Menu implements ILibraryMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
+                ConfigManager.getInstance()
+                        .updateConfigPaths("menu", true, "fa");
                 OBMainViewController.getInstance()
                         .pushViewControllerWithInstance(LibraryMenu.this, true,
                                 true, parameters, false);

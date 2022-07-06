@@ -128,6 +128,8 @@ public class GridMenu extends OC_Menu implements IGridMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
+            ConfigManager.getInstance()
+                    .updateConfigPaths("menu", true, "fa");
             OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);

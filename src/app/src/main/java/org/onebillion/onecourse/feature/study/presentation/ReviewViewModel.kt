@@ -136,6 +136,12 @@ class ReviewViewModel @Inject constructor(
         }
     }
 
+    fun onPlayZoneBoxClick() {
+        viewModelScope.launch {
+            _uiEvents.send(ReviewUiEvents.ReadyForOpenPlayZone)
+        }
+    }
+
     private fun getStudyUnitSmallIconPath(iconName: String): String {
         return "masterlists/community_fa/icons/${iconName}_small.png"
     }
@@ -160,6 +166,8 @@ class ReviewViewModel @Inject constructor(
 
         data class ReadyForStartUnit(val unitId: String, val starColor: Int) :
             ReviewUiEvents()
+
+        object ReadyForOpenPlayZone : ReviewUiEvents()
 
         data class ReviewUnitCompleted(val unitIndex: Int, val starColor: Int) : ReviewUiEvents()
     }

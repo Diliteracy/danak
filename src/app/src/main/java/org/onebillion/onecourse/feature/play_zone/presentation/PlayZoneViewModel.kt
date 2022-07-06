@@ -1,0 +1,99 @@
+package org.onebillion.onecourse.feature.play_zone.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import org.keepchildreninschool.core.Resource
+import org.onebillion.onecourse.feature.play_zone.domain.model.PlayZoneMedia
+import org.onebillion.onecourse.feature.play_zone.domain.model.PlayZoneUnit
+import org.onebillion.onecourse.feature.play_zone.domain.usecase.DeleteUserPlayZoneMedia
+import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetSessionPlayZoneUnits
+import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetUserPlayZoneMedia
+import javax.inject.Inject
+
+@HiltViewModel
+class PlayZoneViewModel @Inject constructor(
+    private val getSessionPlayZoneUnits: GetSessionPlayZoneUnits,
+    private val getUserPlayZoneMedia: GetUserPlayZoneMedia,
+    private val deleteUserPlayZoneMedia: DeleteUserPlayZoneMedia
+) : ViewModel() {
+    private val _playZoneUnits = MutableStateFlow<List<PlayZoneUnit>?>(null)
+    val playZoneUnits = _playZoneUnits.asStateFlow()
+
+    private val _playZoneMedias = MutableStateFlow<List<PlayZoneMedia>?>(null)
+    val playZoneMedias = _playZoneMedias.asStateFlow()
+
+    private val _uiEvents = Channel<PlayZoneUiEvents>()
+    val uiEvents = _uiEvents.receiveAsFlow()
+
+    fun startPlayZone() {
+        viewModelScope.launch {
+            if (_playZoneUnits.value == null) {
+                when (val resource = getSessionPlayZoneUnits()) {
+                    is Resource.Error -> {}
+                    is Resource.Loading -> {}
+                    is Resource.Success -> {
+                        _playZoneUnits.value = resource.data
+                    }
+                }
+            }
+
+            if (_playZoneMedias.value == null) {
+                when (val resource = getUserPlayZoneMedia()) {
+                    is Resource.Error -> {}
+                    is Resource.Loading -> {}
+                    is Resource.Success -> {
+                        _playZoneMedias.value = resource.data
+                    }
+                }
+            }
+
+            _uiEvents.send(
+                PlayZoneUiEvents.ReadyToStart(
+                    _playZoneUnits.value!!.map { getPlayZoneUnitIconPath(it.icon) },
+                    _playZoneMedias.value!!.map { it.thumbnail },
+                    _playZoneMedias.value!!.map { it.borderColor }
+                )
+            )
+        }
+    }
+
+    fun onUnitButtonClick(unitIndex: Int) {
+        viewModelScope.launch {
+            val unit = _playZoneUnits.value!![unitIndex]
+            if (unit.isLibrary) {
+                _uiEvents.send(PlayZoneUiEvents.ReadyForOpenLibrary)
+            } else {
+                _uiEvents.send(
+                    PlayZoneUiEvents.ReadyForStartUnit(unit.id)
+                )
+            }
+        }
+    }
+
+    fun deleteMedia() {
+
+    }
+
+    private fun getPlayZoneUnitIconPath(iconName: String) =
+        "masterlists/playzone_fa/icons/$iconName.png"
+
+    sealed class PlayZoneUiEvents {
+        data class ReadyToStart(
+            val unitIcons: List<String>,
+            val mediaThumbnails: List<String>,
+            val mediaBorderColors: List<Int>
+        ) : PlayZoneUiEvents()
+
+        data class ReadyForStartUnit(
+            val unitId: String
+        ) : PlayZoneUiEvents()
+
+        object ReadyForOpenLibrary : PlayZoneUiEvents()
+    }
+}

@@ -79,19 +79,41 @@ class ReviewFragment : Fragment() {
                             if (bundle.getBoolean("unitCompleted", false)) {
                                 viewModel.completeReviewUnit(it.unitId)
                             } else if (bundle.getBoolean("backButtonClicked", false)) {
+                                ConfigManager.getInstance().updateConfigPaths(
+                                    "menu",
+                                    true,
+                                    "fa"
+                                )
                                 menu.makeMenuClickable()
                             }
                         }
                         findNavController().navigate(
                             StudyFragmentDirections.actionGlobalUnitFragment(
                                 it.unitId,
-                                it.starColor,
                                 true,
+                                it.starColor
                             )
                         )
                     }
                     is ReviewViewModel.ReviewUiEvents.ReviewUnitCompleted -> {
                         menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
+                    }
+                    ReviewViewModel.ReviewUiEvents.ReadyForOpenPlayZone -> {
+                        setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
+                            if (bundle.getBoolean("backButtonClicked", false)) {
+                                ConfigManager.getInstance().updateConfigPaths(
+                                    "menu",
+                                    true,
+                                    "fa"
+                                )
+                                menu.sayReturnedFromPlayZoneMenu()
+                            }
+                        }
+                        findNavController().navigate(
+                            ReviewFragmentDirections.actionGridFragmentToPlayZoneFragment(
+                                args.sessionData
+                            )
+                        )
                     }
                 }
             }
@@ -109,6 +131,9 @@ class ReviewFragment : Fragment() {
         mainViewController.setOnSectionStartListener {
             menu.setOnSmallIconClickListener { unitIndex ->
                 viewModel.onUnitIconClick(unitIndex)
+            }
+            menu.setPlayZoneBoxClickListener {
+                viewModel.onPlayZoneBoxClick()
             }
             menu.secretDialog.setOnSecretAreaClickListener {
                 findNavController().navigate(

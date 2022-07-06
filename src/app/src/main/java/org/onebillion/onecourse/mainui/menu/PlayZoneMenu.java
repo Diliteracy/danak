@@ -25,6 +25,7 @@ import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
 import org.onebillion.onecourse.unit.oc_playzone.OC_PlayZoneTypewrite;
 import org.onebillion.opengl.OBRenderer;
 import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
@@ -80,6 +81,8 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         new OBRunnableSyncUI() {
             @Override
             public void ex() {
+                ConfigManager.getInstance()
+                        .updateConfigPaths("menu", true, "fa");
                 OBMainViewController.getInstance()
                         .pushViewControllerWithInstance(PlayZoneMenu.this, false,
                                 true, parameters, false);
@@ -190,7 +193,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
 
     @Override
     public void start() {
-        resetCircleButtonStatus();
+//        resetCircleButtonStatus();
     }
 
     @Override
@@ -366,8 +369,8 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             if (finger(0, 1, Arrays.asList(backButton), pt) != null) {
                 playAudio(null);
                 goBack();
-//                SessionController.getInstance().onBackButtonClicked(this,
-//                        OBMainViewController.getInstance().topController());
+                OBMainViewController.getInstance().clickBackButton(this,
+                        OBMainViewController.getInstance().topController());
                 return true;
 
             } else {
@@ -1173,7 +1176,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         onCircleButtonClickEvent = action;
     }
 
-    private void resetCircleButtonStatus() {
+    public void resetCircleButtonStatus() {
         for (OBImage btn : circleButtons) {
             btn.setProperty("animate", true);
         }

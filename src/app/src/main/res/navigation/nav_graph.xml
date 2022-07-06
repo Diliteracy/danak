@@ -68,7 +68,11 @@
             app:destination="@id/splashScreenFragment" />
         <action
             android:id="@+id/action_gridFragment_to_playZoneFragment"
-            app:destination="@id/playZoneFragment" />
+            app:destination="@id/playZoneFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -122,7 +126,11 @@
         android:label="PlayZoneFragment" >
         <action
             android:id="@+id/action_playZoneFragment_to_libraryFragment"
-            app:destination="@id/libraryFragment" />
+            app:destination="@id/libraryFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -156,7 +164,8 @@
             android:defaultValue="true" />
         <argument
             android:name="starColor"
-            app:argType="integer" />
+            app:argType="integer"
+            android:defaultValue="-1" />
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"
