@@ -65,6 +65,9 @@ class SettingsViewModel @Inject constructor(
                         && password.startsWith("progress") -> {
                             // TODO
                 }
+                else -> {
+                    _uiEvents.send(SettingsUiEvents.ErrorWrongPassword)
+                }
             }
         }
     }
@@ -83,5 +86,7 @@ class SettingsViewModel @Inject constructor(
         object ExplorerErrorPageNotFound : SettingsUiEvents()
 
         object ProgressErrorWrongNumber : SettingsUiEvents()
+
+        object ErrorWrongPassword : SettingsUiEvents()
     }
 }

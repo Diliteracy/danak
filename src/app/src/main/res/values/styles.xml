@@ -6,6 +6,7 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowDisablePreview">true</item>
+        <item name="android:fontFamily">@font/amoozak_regular</item>
         <!-- Customize your theme here. -->
     </style>
 
