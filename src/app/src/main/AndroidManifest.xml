@@ -24,7 +24,7 @@
         android:showOnLockScreen="true"
         android:supportsRtl="false"
         tools:replace="android:supportsRtl"
-        android:theme="@style/AppTheme"
+        android:theme="@style/SplashScreen"
         android:usesCleartextTraffic="true">
 
         <activity
