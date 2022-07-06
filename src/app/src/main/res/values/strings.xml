@@ -24,4 +24,5 @@
     <string name="error_get_play_zone_units">خطا در هنگام دریافت یکانه‌های بخش بازی‌ها</string>
     <string name="error_get_play_zone_media">خطا در هنگام دریافت مدیاهای ذخیره شده بخش بازی‌ها</string>
     <string name="error_delete_play_zone_media">خطا در هنگام پاک کردن مدیای بخش بازی‌ها</string>
+    <string name="error_get_library_units">خطا در هنگام دریافت یکانه‌های کتابخانه</string>
 </resources>

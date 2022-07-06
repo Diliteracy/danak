@@ -23,7 +23,7 @@ interface UnitListDAO {
                 "ON UnitEntity.id = UnitListEntity.unitId " +
                 "WHERE listId = :listId AND level = :level"
     )
-    fun getLibraryUnits(listId: Long, level: Int): List<UnitEntity?>?
+    suspend fun getLibraryUnits(listId: Long, level: Int): List<UnitEntity?>?
 
     @Query("SELECT COUNT() FROM UnitListEntity where listId = :listId")
     suspend fun getUnitCountByListId(listId: Long): Long
