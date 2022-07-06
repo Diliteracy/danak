@@ -43,13 +43,7 @@ class PlayZoneViewModel @Inject constructor(
             }
 
             if (_playZoneMedias.value == null) {
-                when (val resource = getUserPlayZoneMedia()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _playZoneMedias.value = resource.data
-                    }
-                }
+                retrievePlayZoneMedia()
             }
 
             _uiEvents.send(
@@ -90,13 +84,7 @@ class PlayZoneViewModel @Inject constructor(
 
     fun prepareNewMedia() {
         viewModelScope.launch {
-            when (val resource = getUserPlayZoneMedia()) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    _playZoneMedias.value = resource.data
-                }
-            }
+            retrievePlayZoneMedia()
 
             _uiEvents.send(
                 PlayZoneUiEvents.NewMediaPrepared(
@@ -107,8 +95,26 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
-    fun deleteMedia() {
+    fun deleteMedia(mediaIndex: Int) {
+        viewModelScope.launch {
+            deleteUserPlayZoneMedia(_playZoneMedias.value!![mediaIndex])
 
+            retrievePlayZoneMedia()
+
+            _uiEvents.send(
+                PlayZoneUiEvents.MediaDeleted(mediaIndex)
+            )
+        }
+    }
+
+    private suspend fun retrievePlayZoneMedia() {
+        when (val resource = getUserPlayZoneMedia()) {
+            is Resource.Error -> {}
+            is Resource.Loading -> {}
+            is Resource.Success -> {
+                _playZoneMedias.value = resource.data
+            }
+        }
     }
 
     private fun getPlayZoneUnitIconPath(iconName: String) =
@@ -136,6 +142,10 @@ class PlayZoneViewModel @Inject constructor(
         data class NewMediaPrepared(
             val thumbnail: String,
             val borderColor: Int
+        ) : PlayZoneUiEvents()
+
+        data class MediaDeleted(
+            val mediaIndex: Int
         ) : PlayZoneUiEvents()
     }
 }
