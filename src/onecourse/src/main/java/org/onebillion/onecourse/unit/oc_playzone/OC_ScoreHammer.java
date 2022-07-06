@@ -5,6 +5,7 @@ import android.graphics.PointF;
 
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.thread.OBConditionLock;
@@ -106,7 +107,7 @@ public class OC_ScoreHammer extends OC_SectionController
         waitForSecs(0.5f);
         animateFinale();
         waitForSecs(0.5f);
-        exitEvent();
+        OBMainViewController.getInstance().sectionFin(this);
     }
 
     public void animateHammerStrike() throws Exception

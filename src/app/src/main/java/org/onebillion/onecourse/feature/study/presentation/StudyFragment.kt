@@ -106,13 +106,18 @@ class StudyFragment : Fragment() {
                         findNavController().navigate(
                             StudyFragmentDirections.actionGlobalUnitFragment(
                                 it.unitId,
-                                it.starColor,
                                 false,
+                                it.starColor
                             )
                         )
                     }
                     is StudyViewModel.StudyUiEvents.ErrorSubmittingUserProgress -> {}
                     is StudyViewModel.StudyUiEvents.StudyUnitCompleted -> {
+                        ConfigManager.getInstance().updateConfigPaths(
+                            "menu",
+                            true,
+                            "fa"
+                        )
                         menu.animateStarToPosition(it.starIndex, it.starColor)
                     }
                 }

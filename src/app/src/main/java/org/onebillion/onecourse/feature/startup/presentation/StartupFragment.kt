@@ -69,7 +69,7 @@ class StartupFragment : Fragment() {
                             .actionStartupFragmentToGridFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
                         StartupFragmentDirections
-                            .actionStartupFragmentToSplashScreenFragment(event.sessionData)
+                            .actionStartupFragmentToGridFragment(event.sessionData)
                 }
                 findNavController().navigate(destination)
             }

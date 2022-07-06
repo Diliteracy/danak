@@ -112,6 +112,11 @@ public class OBMainViewController extends OBViewController {
         this.buttonFlags = buttonFlags;
     }
 
+    public void clickBackButton(OBSectionController previousSection,
+                                OBSectionController currentSection) {
+        onBackButtonClickListener.onBackButtonClicked(previousSection, currentSection);
+    }
+
     public void setOnPrepareListener(OnPrepareListener onPrepareListener) {
         this.onPrepareListener = onPrepareListener;
     }
@@ -647,10 +652,10 @@ public class OBMainViewController extends OBViewController {
     public void render(OBRenderer renderer) {
         TextureShaderProgram textureShader = (TextureShaderProgram) renderer.textureProgram;
         textureShader.useProgram();
-        topLeftButton.render(renderer, this, renderer.projectionMatrix);
-        topRightButton.render(renderer, this, renderer.projectionMatrix);
-        bottomRightButton.render(renderer, this, renderer.projectionMatrix);
-        bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
+        if (topLeftButton != null) topLeftButton.render(renderer, this, renderer.projectionMatrix);
+        if (topRightButton != null) topRightButton.render(renderer, this, renderer.projectionMatrix);
+        if (bottomRightButton != null) bottomRightButton.render(renderer, this, renderer.projectionMatrix);
+        if (bottomLeftButton != null) bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
         if (topLabel != null) {
             topLabel.render(renderer, this, renderer.projectionMatrix);
         }

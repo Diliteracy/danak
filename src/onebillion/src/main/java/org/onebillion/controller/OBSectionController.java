@@ -1966,15 +1966,6 @@ public class OBSectionController extends OBViewController {
         //playAudio(null);
         if (!_aborting) {
             cleanUp();
-            new OBRunnableUI() {
-                public void ex() {
-                    if (popAnimationZoom == true) {
-                        OBMainViewController.getInstance().popViewControllerZoom(popAnimationZoomRect);
-                    } else {
-                        OBMainViewController.getInstance().popViewController();
-                    }
-                }
-            }.run();
         }
     }
 

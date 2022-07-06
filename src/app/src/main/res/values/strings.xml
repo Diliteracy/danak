@@ -21,4 +21,7 @@
     <string name="error_get_reviewed_unit_indexes">خطا در هنگام دریافت ایندکس یونیت های مرور شده</string>
     <string name="settings_password">کلمه عبور</string>
     <string name="submit">تایید</string>
+    <string name="error_get_play_zone_units">خطا در هنگام دریافت یکانه‌های بخش بازی‌ها</string>
+    <string name="error_get_play_zone_media">خطا در هنگام دریافت مدیاهای ذخیره شده بخش بازی‌ها</string>
+    <string name="error_delete_play_zone_media">خطا در هنگام پاک کردن مدیای بخش بازی‌ها</string>
 </resources>
