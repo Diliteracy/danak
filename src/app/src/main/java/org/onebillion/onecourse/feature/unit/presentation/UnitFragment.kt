@@ -73,19 +73,43 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
-            try {
-                val starColor =
-                    if (args.starColor == -1)
-                        OBUtils.getInstance()
-                            .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
-                    else
-                        args.starColor
-                it.displayAward2(starColor)
-            } catch (e: Exception) {
-                e.printStackTrace()
+            if (args.withStar) {
+                try {
+                    val starColor =
+                        if (args.starColor == -1)
+                            OBUtils.getInstance()
+                                .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
+                        else
+                            args.starColor
+                    it.displayAward2(starColor)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             }
 
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
+            lifecycleScope.launchWhenStarted {
+                findNavController().navigateUp()
+            }
+        }
+
+        mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
+            if (args.withStar) {
+                try {
+                    val starColor =
+                        if (args.starColor == -1)
+                            OBUtils.getInstance()
+                                .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
+                        else
+                            args.starColor
+                    controller.displayAward2(starColor)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+
+            additionalData.putBoolean("unitCompleted", true)
+            setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
             }

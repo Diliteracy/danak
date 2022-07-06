@@ -8,6 +8,7 @@ import android.graphics.Matrix;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.media.MediaMetadataRetriever;
+import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 
@@ -201,7 +202,10 @@ public class OC_PlayZoneVideo extends OC_SectionController {
 
                 OBUtils.runOnOtherThread(this::animateRecordFinish);
 
-                OBMainViewController.getInstance().backToPlayZoneMenu(thumbnalFileName);
+                Bundle additionalData = new Bundle();
+                additionalData.putString("thumbnail", thumbnalFileName);
+
+                OBMainViewController.getInstance().sectionFin(this, additionalData);
             } catch (Exception e) {
                 exitEvent();
             }

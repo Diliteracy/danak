@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.feature.asset_management.presentation
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,7 @@ import org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneViewModel
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
+import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -60,9 +62,14 @@ class PlayZoneFragment : Fragment() {
                         setFragmentResultListener(
                             Constants.UNIT_REQUEST_KEY
                         ) { _, bundle ->
-                            if (bundle.getBoolean("backButtonClicked", false) ||
+                            val isBackButtonClicked =
+                                bundle.getBoolean("backButtonClicked", false)
+                            val isUnitCompleted =
                                 bundle.getBoolean("unitCompleted", false)
-                            ) {
+                            val mediaThumbnail =
+                                bundle.getString("thumbnail", null)
+
+                            if (isBackButtonClicked || isUnitCompleted) {
                                 ConfigManager.getInstance().updateConfigPaths(
                                     "menu",
                                     true,
@@ -70,15 +77,22 @@ class PlayZoneFragment : Fragment() {
                                 )
                                 menu.resetCircleButtonStatus()
                             }
+                            if (isUnitCompleted && mediaThumbnail != null) {
+                                viewModel.prepareNewMedia()
+                            }
                         }
                         findNavController().navigate(
                             StudyFragmentDirections.actionGlobalUnitFragment(
-                                it.unitId
+                                unitId = it.unitId,
+                                withStar = false
                             )
                         )
                     }
                     is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
                         menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
+                    }
+                    is PlayZoneViewModel.PlayZoneUiEvents.NewMediaPrepared -> {
+                        menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
                     }
                 }
             }
