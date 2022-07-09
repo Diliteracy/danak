@@ -15,8 +15,8 @@ import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.OC_Menu;
-import org.onebillion.onecourse.core.date.DayHelper;
-import org.onebillion.onecourse.mainui.activity.MainActivity;
+import org.keepchildreninschool.core.date.DayHelper;
+import org.onebillion.onecourse.MainActivity;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
@@ -92,6 +92,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
+            ConfigManager.getInstance()
+                    .updateConfigPaths("menu", true, "fa");
             OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);

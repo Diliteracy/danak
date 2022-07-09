@@ -16,6 +16,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.os.AsyncTask;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.view.View;
@@ -593,15 +594,18 @@ public class OC_Doodle extends OC_SectionController {
         // KCIS_ConfigManager.getInstance().setValue("oc_doodle", drawOn);
         String thumbnail = saveContentsToDisk();
 
-        if (!_aborting)
-            OBUtils.runOnOtherThread(this::exitEvent);
+        Bundle additionalData = new Bundle();
+        additionalData.putString("thumbnail", thumbnail);
 
-        OBMainViewController.getInstance().backToPlayZoneMenu(thumbnail);
+        if (!_aborting) {
+            OBUtils.runOnOtherThread(() ->
+                    OBMainViewController.getInstance().sectionFin(this, additionalData));
+        }
     }
 
     public void touchDownAtPoint(PointF pt, View v) {
         if (readOnly) {
-            exitEvent();
+            OBMainViewController.getInstance().popViewControllerZoom(popAnimationZoomRect);
             return;
         }
         if (status() == STATUS_WAITING_FOR_DRAG) {

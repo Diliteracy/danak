@@ -60,8 +60,8 @@ public class ConfigManager {
     private final int nightModeEndHour = 6;
 
     // Passwords
-    private final String overviewPassword = "moroor";
-    private final String returnFromOverviewPassword = "bazgasht";
+    private final String reviewPassword = "moroor";
+    private final String returnFromReviewPassword = "bazgasht";
     private final String listManagementPassword = "danak";
     private final String userManagementPassword = "karbar";
     private final String exitNightModePassword = "zaman";
@@ -350,12 +350,12 @@ public class ConfigManager {
         return nightModeEndHour;
     }
 
-    public String getOverviewPassword() {
-        return overviewPassword;
+    public String getReviewPassword() {
+        return reviewPassword;
     }
 
-    public String getReturnFromOverviewPassword() {
-        return returnFromOverviewPassword;
+    public String getReturnFromReviewPassword() {
+        return returnFromReviewPassword;
     }
 
     public String getListManagementPassword() {

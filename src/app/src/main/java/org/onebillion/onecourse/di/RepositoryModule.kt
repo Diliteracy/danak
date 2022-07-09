@@ -1,0 +1,59 @@
+package org.onebillion.onecourse.di
+
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import org.onebillion.onecourse.feature.library.data.repository.LocalLibraryRepository
+import org.onebillion.onecourse.feature.library.domain.repository.LibraryRepository
+import org.onebillion.onecourse.feature.list_management.data.repository.LocalListRepository
+import org.onebillion.onecourse.feature.list_management.domain.repository.ListRepository
+import org.onebillion.onecourse.feature.play_zone.data.repository.LocalPlayZoneRepository
+import org.onebillion.onecourse.feature.play_zone.domain.repository.PlayZoneRepository
+import org.onebillion.onecourse.feature.study.data.repository.LocalStudyRepository
+import org.onebillion.onecourse.feature.study.domain.repository.StudyRepository
+import org.onebillion.onecourse.feature.unit.data.repository.LocalUnitRepository
+import org.onebillion.onecourse.feature.unit.domain.repository.UnitRepository
+import org.onebillion.onecourse.feature.user_management.data.repository.LocalUserRepository
+import org.onebillion.onecourse.feature.user_management.domain.repository.UserRepository
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+    @Binds
+    @Singleton
+    abstract fun bindListRepository(
+        localListRepository: LocalListRepository
+    ): ListRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserRepository(
+        localUserRepository: LocalUserRepository
+    ): UserRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStudyRepository(
+        localStudyRepository: LocalStudyRepository
+    ): StudyRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUnitRepository(
+        localUnitRepository: LocalUnitRepository
+    ): UnitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPlayZoneRepository(
+        localPlayZoneRepository: LocalPlayZoneRepository
+    ): PlayZoneRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindLibraryRepository(
+        localLibraryRepository: LocalLibraryRepository
+    ): LibraryRepository
+}

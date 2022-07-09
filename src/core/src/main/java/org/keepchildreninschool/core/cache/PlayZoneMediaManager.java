@@ -18,8 +18,8 @@ public class PlayZoneMediaManager {
     private final String MEDIAS = "medias";
     private final SharedPreferences prefs;
 
-    protected PlayZoneMediaManager(Activity activity) {
-        this.prefs = activity.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+    protected PlayZoneMediaManager(Context context) {
+        this.prefs = context.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     public void saveDoodle(String thumbnail, String theme, String doodle) {
