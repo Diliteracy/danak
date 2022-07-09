@@ -10,16 +10,16 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor() : ViewModel() {
-    private val _uiEvents = Channel<SplashScreenUiEvents>()
+    private val _uiEvents = Channel<HomeUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     fun onBigButtonClick() {
         viewModelScope.launch {
-            _uiEvents.send(SplashScreenUiEvents.UserReadyForStudy)
+            _uiEvents.send(HomeUiEvents.UserReadyForStudy)
         }
     }
 
-    sealed class SplashScreenUiEvents {
-        object UserReadyForStudy : SplashScreenUiEvents()
+    sealed class HomeUiEvents {
+        object UserReadyForStudy : HomeUiEvents()
     }
 }
