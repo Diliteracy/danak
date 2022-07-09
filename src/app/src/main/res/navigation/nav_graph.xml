@@ -47,7 +47,7 @@
     </fragment>
     <fragment
         android:id="@+id/userManagementFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UserManagementFragment"
+        android:name="org.onebillion.onecourse.feature.user_management.presentation.UserManagementFragment"
         android:label="UserManagementFragment" >
         <action
             android:id="@+id/action_userManagementFragment_to_listManagementFragment"
@@ -61,7 +61,7 @@
     </fragment>
     <fragment
         android:id="@+id/reviewFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ReviewFragment"
+        android:name="org.onebillion.onecourse.feature.study.presentation.ReviewFragment"
         android:label="ReviewFragment">
         <action
             android:id="@+id/action_reviewFragment_to_homeFragment"
@@ -103,7 +103,7 @@
     </fragment>
     <fragment
         android:id="@+id/studyFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.StudyFragment"
+        android:name="org.onebillion.onecourse.feature.study.presentation.StudyFragment"
         android:label="StudyFragment" >
         <action
             android:id="@+id/action_studyFragment_to_reviewFragment"
@@ -114,7 +114,7 @@
     </fragment>
     <fragment
         android:id="@+id/exploreFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ExploreFragment"
+        android:name="org.onebillion.onecourse.feature.explore.presentation.ExploreFragment"
         android:label="ExploreFragment" >
         <argument
             android:name="sessionData"
@@ -122,7 +122,7 @@
     </fragment>
     <fragment
         android:id="@+id/playZoneFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.PlayZoneFragment"
+        android:name="org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneFragment"
         android:label="PlayZoneFragment" >
         <action
             android:id="@+id/action_playZoneFragment_to_libraryFragment"
@@ -137,7 +137,7 @@
     </fragment>
     <fragment
         android:id="@+id/libraryFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.LibraryFragment"
+        android:name="org.onebillion.onecourse.feature.library.presentation.LibraryFragment"
         android:label="LibraryFragment" >
         <argument
             android:name="sessionData"
@@ -145,7 +145,7 @@
     </fragment>
     <fragment
         android:id="@+id/nightFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.NightFragment"
+        android:name="org.onebillion.onecourse.feature.night.presentation.NightFragment"
         android:label="NightFragment" >
         <argument
             android:name="sessionData"
@@ -153,7 +153,7 @@
     </fragment>
     <fragment
         android:id="@+id/unitFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UnitFragment"
+        android:name="org.onebillion.onecourse.feature.unit.presentation.UnitFragment"
         android:label="UnitFragment" >
         <argument
             android:name="unitId"
@@ -173,7 +173,7 @@
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.SettingsFragment"
+        android:name="org.onebillion.onecourse.feature.settings.presentation.SettingsFragment"
         android:label="SettingsFragment" >
         <argument
             android:name="sessionData"
