@@ -1,19 +1,20 @@
 package org.keepchildreninschool.core.cache;
 
 import android.app.Activity;
+import android.content.Context;
 
 public class PreferencesManager {
     private static PreferencesManager instance;
     private final PlayZoneMediaManager playZoneMediaManager;
     private final UnitExtraDataManager unitExtraDataManager;
 
-    private PreferencesManager(Activity activity) {
-        playZoneMediaManager = new PlayZoneMediaManager(activity);
-        unitExtraDataManager = new UnitExtraDataManager(activity);
+    private PreferencesManager(Context context) {
+        playZoneMediaManager = new PlayZoneMediaManager(context);
+        unitExtraDataManager = new UnitExtraDataManager(context);
     }
 
-    public static void createInstance(Activity activity) {
-        instance = new PreferencesManager(activity);
+    public static void createInstance(Context context) {
+        instance = new PreferencesManager(context);
     }
 
     public static PreferencesManager getInstance() {

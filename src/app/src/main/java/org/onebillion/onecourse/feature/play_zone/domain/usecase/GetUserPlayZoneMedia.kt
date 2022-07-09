@@ -1,0 +1,31 @@
+package org.onebillion.onecourse.feature.play_zone.domain.usecase
+
+import com.yandex.metrica.YandexMetrica
+import org.keepchildreninschool.core.Resource
+import org.keepchildreninschool.core.StringResource
+import org.keepchildreninschool.core.cache.PlayZoneMediaManager
+import org.onebillion.onecourse.R
+import org.onebillion.onecourse.feature.play_zone.domain.model.*
+import org.onebillion.onecourse.feature.play_zone.domain.repository.PlayZoneRepository
+import javax.inject.Inject
+
+class GetUserPlayZoneMedia @Inject constructor(
+    private val playZoneRepository: PlayZoneRepository
+) {
+    suspend operator fun invoke(): Resource<List<PlayZoneMedia>> {
+        try {
+            val medias = playZoneRepository.getUserPlayZoneMedias().map {
+                when (it["type"]) {
+                    PlayZoneMediaManager.MEDIA_DOODLE.toString() -> toDoodleMedia(it)
+                    PlayZoneMediaManager.MEDIA_TEXT.toString() -> toTypeWriteMedia(it)
+                    PlayZoneMediaManager.MEDIA_VIDEO.toString() -> toVideoMedia(it)
+                    else -> null
+                }
+            }
+            return Resource.Success(medias.filterNotNull())
+        } catch (e: Exception) {
+            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
+            return Resource.Error(StringResource(R.string.error_get_play_zone_media))
+        }
+    }
+}

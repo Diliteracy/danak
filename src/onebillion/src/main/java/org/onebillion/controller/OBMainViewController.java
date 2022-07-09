@@ -9,6 +9,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.hardware.camera2.CameraManager;
 import android.opengl.GLSurfaceView;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.renderscript.RenderScript;
@@ -29,6 +30,7 @@ import org.onebillion.widget.OBTextLayer;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -50,53 +52,42 @@ public class OBMainViewController extends OBViewController {
     private static OBMainViewController instance;
     private final OBGLView glSurfaceView;
     private final OBRenderer renderer;
-    private final ViewGroup rootView;
+    private final ViewGroup rootView = null;
     private final RenderScript renderScript;
     private final CameraManager cameraManager;
     private final ReentrantLock suspendLock;
-    private final MainViewControllerStatusListener listener;
+    private OnPrepareListener onPrepareListener;
+    private OnSectionStartListener onSectionStartListener;
+    private OnBackButtonClickListener onBackButtonClickListener;
+    private OnSectionPopListener onSectionPopListener;
+    private OnSectionFinListener onSectionFinListener;
+    private OnSectionFinWithAdditionalDataListener onSectionFinWithAdditionalDataListener;
+    private OnBatteryStatusListener onBatteryStatusListener;
     private int buttonFlags = OBMainViewController.SHOW_TOP_LEFT_BUTTON
             | OBMainViewController.SHOW_TOP_RIGHT_BUTTON;
 
-    private OBMainViewController(OBGLView glSurfaceView,
+    public OBMainViewController(OBGLView glSurfaceView,
                                 OBRenderer renderer,
-                                ViewGroup rootView,
                                 RenderScript renderScript,
                                 CameraManager cameraManager,
-                                ReentrantLock suspendLock,
-                                MainViewControllerStatusListener listener) {
-        this.listener = listener;
+                                ReentrantLock suspendLock) {
         this.glSurfaceView = glSurfaceView;
         this.renderer = renderer;
-        this.rootView = rootView;
         this.renderScript = renderScript;
         this.cameraManager = cameraManager;
         this.suspendLock = suspendLock;
         viewControllers = new ArrayList<>();
         glView().controller = this;
-        //
-        enterGLMode();
         navigating = false;
+        instance = this;
     }
 
     public static OBMainViewController getInstance() {
         return instance;
     }
 
-    public static void createInstance(OBGLView glSurfaceView,
-                                      OBRenderer renderer,
-                                      ViewGroup rootView,
-                                      RenderScript renderScript,
-                                      CameraManager cameraManager,
-                                      ReentrantLock suspendLock,
-                                      MainViewControllerStatusListener listener) {
-        instance = new OBMainViewController(glSurfaceView,
-                renderer,
-                rootView,
-                renderScript,
-                cameraManager,
-                suspendLock,
-                listener);
+    public static void setInstance(OBMainViewController mainViewController) {
+        instance = mainViewController;
     }
 
     public OBRenderer getRenderer() {
@@ -123,12 +114,47 @@ public class OBMainViewController extends OBViewController {
         this.buttonFlags = buttonFlags;
     }
 
-    public void sectionFin(OBSectionController controller) {
-        listener.onSectionFin(controller);
+    public void clickBackButton(OBSectionController previousSection,
+                                OBSectionController currentSection) {
+        onBackButtonClickListener.onBackButtonClicked(previousSection, currentSection);
     }
 
-    public void backToPlayZoneMenu(String thumbnail) {
-        listener.onBackToPlayZoneMenu(thumbnail);
+    public void setOnPrepareListener(OnPrepareListener onPrepareListener) {
+        this.onPrepareListener = onPrepareListener;
+    }
+
+    public void setOnSectionStartListener(OnSectionStartListener onSectionStartListener) {
+        this.onSectionStartListener = onSectionStartListener;
+    }
+
+    public void setOnBackButtonClickListener(OnBackButtonClickListener onBackButtonClickListener) {
+        this.onBackButtonClickListener = onBackButtonClickListener;
+    }
+
+    public void setOnSectionPopListener(OnSectionPopListener onSectionPopListener) {
+        this.onSectionPopListener = onSectionPopListener;
+    }
+
+    public void setOnSectionFinListener(OnSectionFinListener onSectionFinListener) {
+        this.onSectionFinListener = onSectionFinListener;
+    }
+
+    public void setOnSectionFinWithAdditionalDataListener(OnSectionFinWithAdditionalDataListener onSectionFinWithAdditionalDataListener) {
+        this.onSectionFinWithAdditionalDataListener = onSectionFinWithAdditionalDataListener;
+    }
+
+    public void setOnBatteryStatusListener(OnBatteryStatusListener onBatteryStatusListener) {
+        this.onBatteryStatusListener = onBatteryStatusListener;
+    }
+
+    public void sectionFin(OBSectionController controller) {
+        if (onSectionFinListener != null)
+            onSectionFinListener.onSectionFin(controller);
+    }
+
+    public void sectionFin(OBSectionController controller, Bundle additionalData) {
+        if (onSectionFinWithAdditionalDataListener != null)
+            onSectionFinWithAdditionalDataListener.onSectionFin(controller, additionalData);
     }
 
     public void addButtons() {
@@ -312,7 +338,8 @@ public class OBMainViewController extends OBViewController {
             if (but == topLeftButton) {
                 OBSectionController previousSection = topController();
                 topController().goBack();
-                listener.onBackButtonClicked(previousSection, topController());
+                if (onBackButtonClickListener != null)
+                    onBackButtonClickListener.onBackButtonClicked(previousSection, topController());
             } else if (but == topRightButton) {
                 // todo-rewrite
 //                MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
@@ -329,7 +356,8 @@ public class OBMainViewController extends OBViewController {
     public void prepare() {
         addButtons();
         glView().setOnTouchListener(this::onTouch);
-        listener.onPrepared();
+        if (onPrepareListener != null)
+            onPrepareListener.onPrepared();
     }
 
     public OBGLView glView() {
@@ -341,15 +369,15 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void enterGLMode() {
-        if (!glMode()) {
-            addView(glView());
-        }
+//        if (!glMode()) {
+//            addView(glView());
+//        }
     }
 
     public void exitGLMode() {
-        if (glMode()) {
-            removeView(glView());
-        }
+//        if (glMode()) {
+//            removeView(glView());
+//        }
     }
 
     public void addView(View v) {
@@ -457,7 +485,8 @@ public class OBMainViewController extends OBViewController {
             }
         }
         final OBSectionController vc = controller;
-        listener.onSectionStarted(controller);
+        if (onSectionStartListener != null)
+            onSectionStartListener.onSectionStarted(controller);
         new Handler().post(vc::start);
     }
 
@@ -502,7 +531,8 @@ public class OBMainViewController extends OBViewController {
                 vg.removeView(glView());
             }
         }
-        listener.onSectionStarted(controller);
+        if (onSectionStartListener != null)
+            onSectionStartListener.onSectionStarted(controller);
         new Handler().post(controller::start);
     }
 
@@ -573,18 +603,19 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void popViewController() {
-        OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
-        OBSectionController nextvc = viewControllers.get(viewControllers.size() - 2);
-        nextvc.viewWillAppear(false);
-        if (glMode() && !nextvc.requiresOpenGL) {
-            exitGLMode();
-        } else
-            transition(nextvc, topvc, false, 0.5);
-        viewControllers.remove(viewControllers.size() - 1);
-        showButtons(nextvc.buttonFlagsWithSessionController());
-        showHideButtons(nextvc.buttonFlagsWithSessionController());
-        listener.onSectionPopped(topvc, nextvc);
-        nextvc.start();
+//        OBSectionController topvc = viewControllers.get(viewControllers.size() - 1);
+//        OBSectionController nextvc = viewControllers.get(viewControllers.size() - 2);
+//        nextvc.viewWillAppear(false);
+//        if (glMode() && !nextvc.requiresOpenGL) {
+//            exitGLMode();
+//        } else
+//            transition(nextvc, topvc, false, 0.5);
+//        viewControllers.remove(viewControllers.size() - 1);
+//        showButtons(nextvc.buttonFlagsWithSessionController());
+//        showHideButtons(nextvc.buttonFlagsWithSessionController());
+//        if (onSectionPopListener != null)
+//            onSectionPopListener.onSectionPopped(topvc, nextvc);
+//        nextvc.start();
     }
 
     public void popViewControllerZoom(RectF zoomRect) {
@@ -595,7 +626,8 @@ public class OBMainViewController extends OBViewController {
         viewControllers.remove(viewControllers.size() - 1);
         showButtons(nextvc.buttonFlagsWithSessionController());
         showHideButtons(nextvc.buttonFlagsWithSessionController());
-        listener.onSectionPopped(topvc, nextvc);
+        if (onSectionPopListener != null)
+            onSectionPopListener.onSectionPopped(topvc, nextvc);
         nextvc.start();
     }
 
@@ -622,10 +654,10 @@ public class OBMainViewController extends OBViewController {
     public void render(OBRenderer renderer) {
         TextureShaderProgram textureShader = (TextureShaderProgram) renderer.textureProgram;
         textureShader.useProgram();
-        topLeftButton.render(renderer, this, renderer.projectionMatrix);
-        topRightButton.render(renderer, this, renderer.projectionMatrix);
-        bottomRightButton.render(renderer, this, renderer.projectionMatrix);
-        bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
+        if (topLeftButton != null) topLeftButton.render(renderer, this, renderer.projectionMatrix);
+        if (topRightButton != null) topRightButton.render(renderer, this, renderer.projectionMatrix);
+        if (bottomRightButton != null) bottomRightButton.render(renderer, this, renderer.projectionMatrix);
+        if (bottomLeftButton != null) bottomLeftButton.render(renderer, this, renderer.projectionMatrix);
         if (topLabel != null) {
             topLabel.render(renderer, this, renderer.projectionMatrix);
         }
@@ -652,13 +684,8 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void onBatteryStatusReceived() {
-        listener.onBatteryStatusReceived();
-//        if (viewControllers != null && viewControllers.size() > 0) {
-//            OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
-//            if (controller != null) {
-//                controller.onBatteryStatusReceived(level, charging);
-//            }
-//        }
+        if (onBatteryStatusListener != null)
+            onBatteryStatusListener.onBatteryStatusReceived();
     }
 
     private boolean onTouch(View v, MotionEvent event) {
@@ -679,15 +706,33 @@ public class OBMainViewController extends OBViewController {
         return true;
     }
 
-    public interface MainViewControllerStatusListener {
+    public interface OnPrepareListener {
         void onPrepared();
-        void onSectionStarted(OBSectionController controller);
-        void onBackButtonClicked(OBSectionController previousSection,
-                                 OBSectionController currentSection);
-        void onSectionPopped(OBSectionController currentController,
-                             OBSectionController nextController);
-        void onSectionFin(OBSectionController controller);
-        void onBackToPlayZoneMenu(String thumbnail);
+    }
+
+    public interface OnSectionStartListener {
+        void onSectionStarted(OBSectionController sectionController);
+    }
+
+    public interface OnBackButtonClickListener {
+        void onBackButtonClicked(OBSectionController previousSectionController,
+                                 OBSectionController currentSectionController);
+    }
+
+    public interface OnSectionPopListener {
+        void onSectionPopped(OBSectionController currentSectionController,
+                             OBSectionController nextSectionController);
+    }
+
+    public interface OnSectionFinListener {
+        void onSectionFin(OBSectionController sectionController);
+    }
+
+    public interface OnSectionFinWithAdditionalDataListener {
+        void onSectionFin(OBSectionController sectionController, Bundle additionalData);
+    }
+
+    public interface OnBatteryStatusListener {
         void onBatteryStatusReceived();
     }
 }

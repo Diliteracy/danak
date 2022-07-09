@@ -38,6 +38,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 
+import javax.inject.Inject;
+
 public class AssetManager implements IAssetManager {
     private static final int DOWNLOAD_RETRY = 2;
 
@@ -60,6 +62,9 @@ public class AssetManager implements IAssetManager {
     private int totalItems;
     private int doneItems;
     private boolean alreadyAskedAboutOfflineInstallation = false;
+
+    @Inject
+    PreferencesManager preferencesManager;
 
     /**
      * @param context
@@ -354,14 +359,14 @@ public class AssetManager implements IAssetManager {
         // if there are no operations to be done, then end this
         if (items.size() == 0) {
             // mohammad
-            PreferencesManager.getInstance()
+            preferencesManager
                     .getUnitExtraDataManager().setShouldUpdateUnitsInDb(false);
             // end
             assetsChecked(true);
             return;
         } else {
             // mohammad
-            PreferencesManager.getInstance()
+            preferencesManager
                     .getUnitExtraDataManager().setShouldUpdateUnitsInDb(true);
             // end
         }

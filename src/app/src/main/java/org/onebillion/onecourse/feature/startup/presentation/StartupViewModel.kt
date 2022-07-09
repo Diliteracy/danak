@@ -1,0 +1,95 @@
+package org.onebillion.onecourse.feature.startup.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import org.keepchildreninschool.core.Resource
+import org.keepchildreninschool.core.SessionData
+import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDataList
+import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
+import org.onebillion.onecourse.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
+import org.onebillion.onecourse.feature.user_management.domain.model.toSessionDataUser
+import org.onebillion.onecourse.feature.user_management.domain.usecase.GetActiveUser
+import javax.inject.Inject
+
+@HiltViewModel
+class StartupViewModel @Inject constructor(
+    private val getActiveStudyList: GetActiveStudyList,
+    private val getActiveUser: GetActiveUser,
+    private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete
+) : ViewModel() {
+    private val _uiEvents = Channel<StartupUiEvents>()
+    val uiEvents = _uiEvents.receiveAsFlow()
+
+    fun retrieveSessionData() {
+        // TODO: check for assets availability first
+        var sessionData = SessionData(isAllAssetsAvailable = true)
+        viewModelScope.launch {
+            when (val userResource = getActiveUser()) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(activeUser = null)
+                    _uiEvents.send(StartupUiEvents.ActiveUserNotFound(sessionData))
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    sessionData = sessionData.copy(
+                        activeUser = userResource.data!!.toSessionDataUser()
+                    )
+                }
+            }
+            when (val listResource = getActiveStudyList(sessionData.activeUser!!.id)) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(activeList = null)
+                    _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    sessionData = sessionData.copy(
+                        activeList = listResource.data!!.toSessionDataList()
+                    )
+                }
+            }
+            when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
+                sessionData.activeUser!!.id,
+                sessionData.activeList!!.id
+            )) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = false
+                    )
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = checkWorkDayResource.data!!
+                    )
+                    if (sessionData.isWorkDayCompleted) {
+                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
+                    } else {
+                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                    }
+                }
+            }
+        }
+    }
+
+    sealed class StartupUiEvents {
+        data class AssetsNotComplete(val sessionData: SessionData) : StartupUiEvents()
+
+        data class ActiveUserNotFound(val sessionData: SessionData) : StartupUiEvents()
+
+        data class ActiveListNotFound(val sessionData: SessionData) : StartupUiEvents()
+
+        data class StudyWorkDayIsComplete(val sessionData: SessionData) :
+            StartupUiEvents()
+
+        data class StudyWorkDayIsNotComplete(val sessionData: SessionData) :
+            StartupUiEvents()
+    }
+}

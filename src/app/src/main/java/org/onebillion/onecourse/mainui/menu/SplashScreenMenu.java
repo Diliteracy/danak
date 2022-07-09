@@ -69,6 +69,8 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
 
         String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
         if (appCode != null) {
+            ConfigManager.getInstance()
+                    .updateConfigPaths("menu", true, "fa");
             OBMainViewController.getInstance()
                     .pushViewControllerWithInstance(this, false, true,
                             parameters, true);
