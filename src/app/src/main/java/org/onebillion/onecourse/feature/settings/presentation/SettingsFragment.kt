@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.feature.asset_management.presentation
+package org.onebillion.onecourse.feature.settings.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,7 +15,6 @@ import com.google.android.material.textfield.TextInputLayout
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.onecourse.R
-import org.onebillion.onecourse.feature.settings.presentation.SettingsViewModel
 
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
@@ -41,7 +40,13 @@ class SettingsFragment : DialogFragment() {
                     SettingsViewModel.SettingsUiEvents.ExitNightModePasswordEntered -> {}
                     SettingsViewModel.SettingsUiEvents.ExplorerErrorPageNotFound -> {}
                     is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {}
-                    SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {}
+                    SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
+                        findNavController().navigate(
+                            SettingsFragmentDirections.actionGlobalListManagementFragment(
+                                args.sessionData
+                            )
+                        )
+                    }
                     SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
                     SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
                         findNavController().navigate(

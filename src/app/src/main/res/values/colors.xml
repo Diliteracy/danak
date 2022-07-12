@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="green">#12b500</color>
+    <color name="green">#00A654</color>
+    <color name="blue">#0072BB</color>
+    <color name="red">#ED2124</color>
+    <color name="yellow">#F7EC14</color>
+    <color name="gray">#CFCFCF</color>
     <color name="white">#FFFFFF</color>
 </resources>

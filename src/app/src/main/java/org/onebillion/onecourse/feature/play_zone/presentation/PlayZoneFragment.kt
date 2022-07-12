@@ -1,6 +1,5 @@
-package org.onebillion.onecourse.feature.asset_management.presentation
+package org.onebillion.onecourse.feature.play_zone.presentation
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,11 +13,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
-import org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneViewModel
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
-import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
@@ -98,7 +95,7 @@ class PlayZoneFragment : Fragment() {
                             }
                         }
                         findNavController().navigate(
-                            StudyFragmentDirections.actionGlobalUnitFragment(
+                            PlayZoneFragmentDirections.actionGlobalUnitFragment(
                                 unitId = it.unitId,
                                 withStar = false
                             )
