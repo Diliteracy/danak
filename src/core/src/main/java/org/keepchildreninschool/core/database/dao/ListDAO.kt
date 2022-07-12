@@ -17,8 +17,8 @@ interface ListDAO {
     @Query("SELECT * FROM ListEntity WHERE type = 'PLAY_ZONE'")
     suspend fun getPlayZoneLists(): List<ListEntity?>?
 
-    @get:Query("SELECT * FROM ListEntity WHERE type='STUDY'")
-    val studyList: List<ListEntity?>?
+    @Query("SELECT * FROM ListEntity WHERE type='STUDY'")
+    suspend fun getStudyLists(): List<ListEntity?>?
 
     @Query("SELECT * FROM ListEntity WHERE id = :id")
     suspend fun getListById(id: Long): ListEntity?

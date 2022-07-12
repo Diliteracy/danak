@@ -3,6 +3,7 @@ package org.keepchildreninschool.core.database.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import org.keepchildreninschool.core.database.entity.ListWithProgressEntity
 import org.keepchildreninschool.core.database.entity.OccurrenceEntity
 import org.keepchildreninschool.core.database.entity.UserActivityEntity
 
@@ -25,6 +26,16 @@ interface UserActivityDAO {
     )
     fun getUserCompletedUnitsCountInList(userId: Long, listId: Long): Long
 
+    @Query(
+        "SELECT *, (SELECT COUNT() FROM UnitListEntity " +
+                "WHERE UnitListEntity.listId == ListEntity.id) AS 'totalUnits', " +
+                "(SELECT COUNT() FROM UserActivityEntity " +
+                "JOIN UnitListEntity ON UnitListEntity.id == UserActivityEntity.unitListId " +
+                "WHERE userId = :userId AND listId = ListEntity.id) AS 'completedUnits' " +
+                "FROM ListEntity WHERE type='STUDY' ORDER BY ListEntity.`order`"
+    )
+    suspend fun getStudyListsWithUserProgress(userId: Long): List<ListWithProgressEntity>
+
     @Query("SELECT listId,Count(*) as 'occurrence' FROM USERACTIVITYENTITY  JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id  WHERE userId=:userId GROUP BY listId")
     fun getHowManyOfEachListExistInUserActivity(userId: Long): List<OccurrenceEntity?>?
 
@@ -42,7 +53,7 @@ interface UserActivityDAO {
                   WHERE S.id = UserActivityEntity.unitListId
                         AND userId = :userId                        AND listId = :listId)"""
     )
-    fun clearUserActivity(userId: Long, listId: Long) //
+    suspend fun clearUserActivity(userId: Long, listId: Long) //
     //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")
     //    List<OccurrenceEntity> getHowManyOfEachListExistInUnitList(long userId);
 }
