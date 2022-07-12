@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.feature.user_management.domain.usecase
 
 import com.yandex.metrica.YandexMetrica
+import kotlinx.coroutines.CancellationException
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.StringResource
 import org.onebillion.onecourse.R
@@ -19,7 +20,10 @@ class GetActiveUser @Inject constructor(
             val user = userEntity.toUser()
             return Resource.Success(user)
         } catch (e: Exception) {
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
+            if (e is CancellationException) {
+                throw e
+            }
+            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             return Resource.Error(StringResource(R.string.error_get_active_user))
         }
     }

@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.feature.unit.domain.usecase
 
 import com.yandex.metrica.YandexMetrica
+import kotlinx.coroutines.CancellationException
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.StringResource
 import org.onebillion.onecourse.R
@@ -21,7 +22,10 @@ class GetUnitDetail @Inject constructor(
             val unit = unitEntity.toUnit()
             return Resource.Success(unit)
         } catch (e: Exception) {
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
+            if (e is CancellationException) {
+                throw e
+            }
+            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             return Resource.Error(StringResource(R.string.error_get_unit_detail))
         }
     }

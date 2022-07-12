@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.feature.list_management.domain.usecase
 
 import com.yandex.metrica.YandexMetrica
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import org.keepchildreninschool.core.Resource
@@ -21,7 +22,10 @@ class GetActiveStudyList @Inject constructor(
             val list = listEntity.toList()
             return Resource.Success(list)
         } catch (e: Exception) {
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e.cause)
+            if (e is CancellationException) {
+                throw e
+            }
+            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             return Resource.Error(StringResource(R.string.error_get_active_study_list))
         }
     }
