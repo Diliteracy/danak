@@ -40,7 +40,13 @@ class SettingsFragment : DialogFragment() {
                     SettingsViewModel.SettingsUiEvents.ExitNightModePasswordEntered -> {}
                     SettingsViewModel.SettingsUiEvents.ExplorerErrorPageNotFound -> {}
                     is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {}
-                    SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {}
+                    SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
+                        findNavController().navigate(
+                            SettingsFragmentDirections.actionGlobalListManagementFragment(
+                                args.sessionData
+                            )
+                        )
+                    }
                     SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
                     SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
                         findNavController().navigate(

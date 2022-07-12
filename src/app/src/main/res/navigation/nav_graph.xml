@@ -10,9 +10,7 @@
         android:label="StartupFragment" >
         <action
             android:id="@+id/action_startupFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/startupFragment"
-            app:popUpToInclusive="true" />
+            app:destination="@id/homeFragment" />
         <action
             android:id="@+id/action_startupFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
@@ -26,7 +24,11 @@
             app:destination="@id/userManagementFragment" />
         <action
             android:id="@+id/action_assetManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment" />
+            app:destination="@id/listManagementFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -51,7 +53,11 @@
         android:label="UserManagementFragment" >
         <action
             android:id="@+id/action_userManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment" />
+            app:destination="@id/listManagementFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -202,7 +208,13 @@
     </dialog>
     <action android:id="@+id/action_global_assetManagementFragment" app:destination="@id/assetManagementFragment" />
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
-    <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
+    <action
+        android:id="@+id/action_global_listManagementFragment"
+        app:destination="@id/listManagementFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />
     <action
         android:id="@+id/action_global_unitFragment"
