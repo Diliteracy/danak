@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.feature.asset_management.presentation
+package org.onebillion.onecourse.feature.library.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -16,7 +16,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
-import org.onebillion.onecourse.feature.library.presentation.LibraryViewModel
 import org.onebillion.onecourse.mainui.menu.LibraryMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -74,7 +73,7 @@ class LibraryFragment : Fragment() {
                             }
                         }
                         findNavController().navigate(
-                            StudyFragmentDirections.actionGlobalUnitFragment(
+                            LibraryFragmentDirections.actionGlobalUnitFragment(
                                 unitId = it.unitId
                             )
                         )

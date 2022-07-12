@@ -10,9 +10,7 @@
         android:label="StartupFragment" >
         <action
             android:id="@+id/action_startupFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/startupFragment"
-            app:popUpToInclusive="true" />
+            app:destination="@id/homeFragment" />
         <action
             android:id="@+id/action_startupFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
@@ -26,7 +24,11 @@
             app:destination="@id/userManagementFragment" />
         <action
             android:id="@+id/action_assetManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment" />
+            app:destination="@id/listManagementFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -47,11 +49,15 @@
     </fragment>
     <fragment
         android:id="@+id/userManagementFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UserManagementFragment"
+        android:name="org.onebillion.onecourse.feature.user_management.presentation.UserManagementFragment"
         android:label="UserManagementFragment" >
         <action
             android:id="@+id/action_userManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment" />
+            app:destination="@id/listManagementFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim"
+            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.keepchildreninschool.core.SessionData" />
@@ -61,7 +67,7 @@
     </fragment>
     <fragment
         android:id="@+id/reviewFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ReviewFragment"
+        android:name="org.onebillion.onecourse.feature.study.presentation.ReviewFragment"
         android:label="ReviewFragment">
         <action
             android:id="@+id/action_reviewFragment_to_homeFragment"
@@ -103,7 +109,7 @@
     </fragment>
     <fragment
         android:id="@+id/studyFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.StudyFragment"
+        android:name="org.onebillion.onecourse.feature.study.presentation.StudyFragment"
         android:label="StudyFragment" >
         <action
             android:id="@+id/action_studyFragment_to_reviewFragment"
@@ -114,7 +120,7 @@
     </fragment>
     <fragment
         android:id="@+id/exploreFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.ExploreFragment"
+        android:name="org.onebillion.onecourse.feature.explore.presentation.ExploreFragment"
         android:label="ExploreFragment" >
         <argument
             android:name="sessionData"
@@ -122,7 +128,7 @@
     </fragment>
     <fragment
         android:id="@+id/playZoneFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.PlayZoneFragment"
+        android:name="org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneFragment"
         android:label="PlayZoneFragment" >
         <action
             android:id="@+id/action_playZoneFragment_to_libraryFragment"
@@ -137,7 +143,7 @@
     </fragment>
     <fragment
         android:id="@+id/libraryFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.LibraryFragment"
+        android:name="org.onebillion.onecourse.feature.library.presentation.LibraryFragment"
         android:label="LibraryFragment" >
         <argument
             android:name="sessionData"
@@ -145,7 +151,7 @@
     </fragment>
     <fragment
         android:id="@+id/nightFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.NightFragment"
+        android:name="org.onebillion.onecourse.feature.night.presentation.NightFragment"
         android:label="NightFragment" >
         <argument
             android:name="sessionData"
@@ -153,7 +159,7 @@
     </fragment>
     <fragment
         android:id="@+id/unitFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.UnitFragment"
+        android:name="org.onebillion.onecourse.feature.unit.presentation.UnitFragment"
         android:label="UnitFragment" >
         <argument
             android:name="unitId"
@@ -173,7 +179,7 @@
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.SettingsFragment"
+        android:name="org.onebillion.onecourse.feature.settings.presentation.SettingsFragment"
         android:label="SettingsFragment" >
         <argument
             android:name="sessionData"
@@ -202,7 +208,13 @@
     </dialog>
     <action android:id="@+id/action_global_assetManagementFragment" app:destination="@id/assetManagementFragment" />
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
-    <action android:id="@+id/action_global_listManagementFragment" app:destination="@id/listManagementFragment" />
+    <action
+        android:id="@+id/action_global_listManagementFragment"
+        app:destination="@id/listManagementFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <action android:id="@+id/action_global_exploreFragment" app:destination="@id/exploreFragment" />
     <action
         android:id="@+id/action_global_unitFragment"

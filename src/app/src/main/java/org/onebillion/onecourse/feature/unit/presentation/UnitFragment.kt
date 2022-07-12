@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.feature.asset_management.presentation
+package org.onebillion.onecourse.feature.unit.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,7 +15,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
-import org.onebillion.onecourse.feature.unit.presentation.UnitViewModel
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBUtils

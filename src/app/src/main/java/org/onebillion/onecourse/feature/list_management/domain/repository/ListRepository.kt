@@ -1,6 +1,7 @@
 package org.onebillion.onecourse.feature.list_management.domain.repository
 
 import org.keepchildreninschool.core.database.entity.ListEntity
+import org.keepchildreninschool.core.database.entity.ListWithProgressEntity
 
 interface ListRepository {
     /**
@@ -10,4 +11,28 @@ interface ListRepository {
      * @return active study list
      */
     suspend fun getActiveStudyList(userId: Long): ListEntity?
+
+    /**
+     * Changes active study list of given user with given list id.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun setActiveStudyList(userId: Long, listId: Long)
+
+    /**
+     * Returns all study lists with user progress in them.
+     *
+     * @param userId
+     * @return
+     */
+    suspend fun getStudyListsWithUserProgressStatus(userId: Long): List<ListWithProgressEntity>
+
+    /**
+     * Removes user progress in given list.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun removeUserProgress(userId: Long, listId: Long)
 }

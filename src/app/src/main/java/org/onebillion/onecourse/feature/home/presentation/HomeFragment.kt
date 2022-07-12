@@ -47,7 +47,7 @@ class HomeFragment : Fragment() {
         lifecycleScope.launchWhenStarted {
             viewModel.uiEvents.collectLatest { event ->
                 when (event) {
-                    is HomeViewModel.SplashScreenUiEvents.UserReadyForStudy -> {
+                    is HomeViewModel.HomeUiEvents.UserReadyForStudy -> {
                         findNavController().navigate(
                             HomeFragmentDirections
                                 .actionHomeFragmentToStudyFragment(args.sessionData)
