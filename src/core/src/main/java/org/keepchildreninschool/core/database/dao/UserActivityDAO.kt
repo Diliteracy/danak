@@ -17,7 +17,7 @@ interface UserActivityDAO {
                 "JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id " +
                 "WHERE userId=:userId AND listId=:listId ORDER BY step DESC LIMIT 1"
     )
-    suspend fun getLastUserActivityStepInList(userId: Long, listId: Long): Long
+    suspend fun getLastUserActivityStepInList(userId: Long, listId: Long): Long?
 
     @Query(
         "SELECT COUNT(*) FROM UserActivityEntity JOIN UnitListEntity " +
