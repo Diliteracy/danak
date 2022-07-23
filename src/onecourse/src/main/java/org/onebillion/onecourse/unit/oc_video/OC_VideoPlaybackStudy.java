@@ -81,7 +81,7 @@ public class OC_VideoPlaybackStudy extends OC_SectionController
         videoPlayer = new OBVideoPlayer(video.frame(),this,false,true);
         videoPlayer.setZPosition(video.zPosition()+1);
 //        joker: original value was OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL
-        videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL);    //
+        videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FIT);    //
         attachControl(videoPlayer);
         videoPlayer.prepareForPlaying(OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath),0,null);
         videoPlayer.playAfterPrepare = false;
@@ -204,6 +204,8 @@ public class OC_VideoPlaybackStudy extends OC_SectionController
         presenter.showOnly("mouth_0");
         //
         video = objectDict.get("video");
+        video.setHeight(video.height() + 60f);
+        video.setBottom(video.bottom() + 50f);
     }
 
     public void  presenter_show()
