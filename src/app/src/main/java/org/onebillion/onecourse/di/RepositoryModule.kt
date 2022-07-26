@@ -8,6 +8,8 @@ import org.onebillion.onecourse.feature.library.data.repository.LocalLibraryRepo
 import org.onebillion.onecourse.feature.library.domain.repository.LibraryRepository
 import org.onebillion.onecourse.feature.list_management.data.repository.LocalListRepository
 import org.onebillion.onecourse.feature.list_management.domain.repository.ListRepository
+import org.onebillion.onecourse.feature.night.data.repository.LocalNightRepository
+import org.onebillion.onecourse.feature.night.domain.repository.NightRepository
 import org.onebillion.onecourse.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.onebillion.onecourse.feature.play_zone.domain.repository.PlayZoneRepository
 import org.onebillion.onecourse.feature.study.data.repository.LocalStudyRepository
@@ -56,4 +58,10 @@ abstract class RepositoryModule {
     abstract fun bindLibraryRepository(
         localLibraryRepository: LocalLibraryRepository
     ): LibraryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNightRepository(
+        localNightRepository: LocalNightRepository
+    ): NightRepository
 }

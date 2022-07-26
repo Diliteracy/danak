@@ -1,19 +1,26 @@
 package org.onebillion.onecourse.feature.study.presentation
 
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.night.presentation.NightViewModel
 import org.onebillion.onecourse.mainui.menu.GridMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -22,6 +29,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class ReviewFragment : Fragment() {
+    private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: ReviewViewModel by viewModels()
     private val args: ReviewFragmentArgs by navArgs()
     private val menu = GridMenu()
@@ -45,74 +53,92 @@ class ReviewFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest {
-                when (it) {
-                    is ReviewViewModel.ReviewUiEvents.ErrorStartingReview -> {}
-                    is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithPresenter -> {
-                        menu.resetStarBar(it.starColors.size)
-                        menu.setStarBarColors(it.starColors)
-                        menu.showStarBar()
-
-                        menu.resetGrid(it.unitIcons)
-
-                        menu.resetRectBar(it.totalLevelCount)
-
-                        menu.sayWorkDayCompleted(
-                            it.isNewLevelReached,
-                            true,
-                            it.totalLevelCount,
-                            it.levelColors
-                        )
-                    }
-                    is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithoutPresenter -> {
-                        menu.resetGrid(it.unitIcons)
-                        menu.showGrid()
-
-                        menu.showPlayZoneBox()
-
-                        menu.setIconsStarColor(it.reviewedUnitIndexes, it.starColors)
-                    }
-                    is ReviewViewModel.ReviewUiEvents.ReadyForStartUnit -> {
-                        setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
-                            if (bundle.getBoolean("unitCompleted", false)) {
-                                viewModel.completeReviewUnit(it.unitId)
-                            } else if (bundle.getBoolean("backButtonClicked", false)) {
-                                ConfigManager.getInstance().updateConfigPaths(
-                                    "menu",
-                                    true,
-                                    "fa"
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    nightViewModel.uiEvents.collectLatest {
+                        when (it) {
+                            NightViewModel.UiEvents.ItIsNightTime -> {
+                                findNavController().navigate(
+                                    ReviewFragmentDirections.actionGlobalNightFragment(
+                                        args.sessionData
+                                    )
                                 )
-                                menu.makeMenuClickable()
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+                launch {
+                    viewModel.uiEvents.collectLatest {
+                        when (it) {
+                            is ReviewViewModel.ReviewUiEvents.ErrorStartingReview -> {}
+                            is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithPresenter -> {
+                                menu.resetStarBar(it.starColors.size)
+                                menu.setStarBarColors(it.starColors)
+                                menu.showStarBar()
+
+                                menu.resetGrid(it.unitIcons)
+
+                                menu.resetRectBar(it.totalLevelCount)
+
+                                menu.sayWorkDayCompleted(
+                                    it.isNewLevelReached,
+                                    true,
+                                    it.totalLevelCount,
+                                    it.levelColors
+                                )
+                            }
+                            is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithoutPresenter -> {
+                                menu.resetGrid(it.unitIcons)
+                                menu.showGrid()
+
+                                menu.showPlayZoneBox()
+
+                                menu.setIconsStarColor(it.reviewedUnitIndexes, it.starColors)
+                            }
+                            is ReviewViewModel.ReviewUiEvents.ReadyForStartUnit -> {
+                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
+                                    if (bundle.getBoolean("unitCompleted", false)) {
+                                        viewModel.completeReviewUnit(it.unitId)
+                                    } else if (bundle.getBoolean("backButtonClicked", false)) {
+                                        ConfigManager.getInstance().updateConfigPaths(
+                                            "menu",
+                                            true,
+                                            "fa"
+                                        )
+                                        menu.makeMenuClickable()
+                                    }
+                                }
+                                findNavController().navigate(
+                                    ReviewFragmentDirections.actionGlobalUnitFragment(
+                                        it.unitId,
+                                        true,
+                                        it.starColor
+                                    )
+                                )
+                            }
+                            is ReviewViewModel.ReviewUiEvents.ReviewUnitCompleted -> {
+                                menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
+                            }
+                            ReviewViewModel.ReviewUiEvents.ReadyForOpenPlayZone -> {
+                                setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
+                                    if (bundle.getBoolean("backButtonClicked", false)) {
+                                        ConfigManager.getInstance().updateConfigPaths(
+                                            "menu",
+                                            true,
+                                            "fa"
+                                        )
+                                        menu.sayReturnedFromPlayZoneMenu()
+                                    }
+                                }
+                                findNavController().navigate(
+                                    ReviewFragmentDirections.actionReviewFragmentToPlayZoneFragment(
+                                        args.sessionData
+                                    )
+                                )
                             }
                         }
-                        findNavController().navigate(
-                            ReviewFragmentDirections.actionGlobalUnitFragment(
-                                it.unitId,
-                                true,
-                                it.starColor
-                            )
-                        )
-                    }
-                    is ReviewViewModel.ReviewUiEvents.ReviewUnitCompleted -> {
-                        menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
-                    }
-                    ReviewViewModel.ReviewUiEvents.ReadyForOpenPlayZone -> {
-                        setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
-                            if (bundle.getBoolean("backButtonClicked", false)) {
-                                ConfigManager.getInstance().updateConfigPaths(
-                                    "menu",
-                                    true,
-                                    "fa"
-                                )
-                                menu.sayReturnedFromPlayZoneMenu()
-                            }
-                        }
-                        findNavController().navigate(
-                            ReviewFragmentDirections.actionReviewFragmentToPlayZoneFragment(
-                                args.sessionData
-                            )
-                        )
                     }
                 }
             }
@@ -160,6 +186,7 @@ class ReviewFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
+        requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
     }
 
     override fun onResume() {
@@ -172,5 +199,9 @@ class ReviewFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        requireActivity().registerReceiver(
+            nightViewModel.timeReceiver,
+            IntentFilter(Intent.ACTION_TIME_TICK)
+        )
     }
 }
