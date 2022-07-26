@@ -10,6 +10,7 @@ import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.SessionData
 import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDataList
 import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
+import org.onebillion.onecourse.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.onebillion.onecourse.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.onebillion.onecourse.feature.user_management.domain.model.toSessionDataUser
 import org.onebillion.onecourse.feature.user_management.domain.usecase.GetActiveUser
@@ -19,12 +20,13 @@ import javax.inject.Inject
 class StartupViewModel @Inject constructor(
     private val getActiveStudyList: GetActiveStudyList,
     private val getActiveUser: GetActiveUser,
-    private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete
+    private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete,
+    private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    fun retrieveSessionData() {
+    fun retrieveSessionData(isNightModeEnable: Boolean) {
         // TODO: check for assets availability first
         var sessionData = SessionData(isAllAssetsAvailable = true)
         viewModelScope.launch {
@@ -52,6 +54,20 @@ class StartupViewModel @Inject constructor(
                     sessionData = sessionData.copy(
                         activeList = listResource.data!!.toSessionDataList()
                     )
+                }
+            }
+            if (isNightModeEnable) {
+                when (val nightHourResource = isCurrentTimeInNightHours()) {
+                    is Resource.Error -> {}
+                    is Resource.Loading -> {}
+                    is Resource.Success -> {
+                        if (nightHourResource.data!!) {
+                            _uiEvents.send(
+                                StartupUiEvents.ItIsNightTime(sessionData)
+                            )
+                            return@launch
+                        }
+                    }
                 }
             }
             when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
@@ -85,6 +101,8 @@ class StartupViewModel @Inject constructor(
         data class ActiveUserNotFound(val sessionData: SessionData) : StartupUiEvents()
 
         data class ActiveListNotFound(val sessionData: SessionData) : StartupUiEvents()
+
+        data class ItIsNightTime(val sessionData: SessionData) : StartupUiEvents()
 
         data class StudyWorkDayIsComplete(val sessionData: SessionData) :
             StartupUiEvents()

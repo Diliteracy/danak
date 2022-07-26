@@ -1,18 +1,25 @@
 package org.onebillion.onecourse.feature.play_zone.presentation
 
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.fragment.app.*
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.night.presentation.NightViewModel
+import org.onebillion.onecourse.feature.study.presentation.StudyFragmentDirections
 import org.onebillion.onecourse.mainui.menu.PlayZoneMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -21,6 +28,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class PlayZoneFragment : Fragment() {
+    private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: PlayZoneViewModel by viewModels()
     private val args: PlayZoneFragmentArgs by navArgs()
     private val menu = PlayZoneMenu()
@@ -44,71 +52,89 @@ class PlayZoneFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest {
-                when (it) {
-                    is PlayZoneViewModel.PlayZoneUiEvents.ReadyToStart -> {
-                        menu.createCircleButtons(it.unitIcons)
-                        menu.loadMediaThumbnails(it.mediaThumbnails, it.mediaBorderColors)
-                        menu.sayIntroduction()
-                    }
-                    is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
-                        setFragmentResultListener(
-                            Constants.LIBRARY_REQUEST_KEY
-                        ) { _, bundle ->
-                            if (bundle.getBoolean("backButtonClicked", false)) {
-                                ConfigManager.getInstance().updateConfigPaths(
-                                    "menu",
-                                    true,
-                                    "fa"
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    nightViewModel.uiEvents.collectLatest {
+                        when (it) {
+                            NightViewModel.UiEvents.ItIsNightTime -> {
+                                findNavController().navigate(
+                                    PlayZoneFragmentDirections.actionGlobalNightFragment(
+                                        args.sessionData
+                                    )
                                 )
-                                menu.resetCircleButtonStatus()
                             }
+                            else -> {}
                         }
-                        findNavController().navigate(
-                            PlayZoneFragmentDirections.actionPlayZoneFragmentToLibraryFragment(
-                                args.sessionData
-                            )
-                        )
                     }
-                    is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
-                        setFragmentResultListener(
-                            Constants.UNIT_REQUEST_KEY
-                        ) { _, bundle ->
-                            val isBackButtonClicked =
-                                bundle.getBoolean("backButtonClicked", false)
-                            val isUnitCompleted =
-                                bundle.getBoolean("unitCompleted", false)
-                            val mediaThumbnail =
-                                bundle.getString("thumbnail", null)
+                }
+                launch {
+                    viewModel.uiEvents.collectLatest {
+                        when (it) {
+                            is PlayZoneViewModel.PlayZoneUiEvents.ReadyToStart -> {
+                                menu.createCircleButtons(it.unitIcons)
+                                menu.loadMediaThumbnails(it.mediaThumbnails, it.mediaBorderColors)
+                                menu.sayIntroduction()
+                            }
+                            is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
+                                setFragmentResultListener(
+                                    Constants.LIBRARY_REQUEST_KEY
+                                ) { _, bundle ->
+                                    if (bundle.getBoolean("backButtonClicked", false)) {
+                                        ConfigManager.getInstance().updateConfigPaths(
+                                            "menu",
+                                            true,
+                                            "fa"
+                                        )
+                                        menu.resetCircleButtonStatus()
+                                    }
+                                }
+                                findNavController().navigate(
+                                    PlayZoneFragmentDirections.actionPlayZoneFragmentToLibraryFragment(
+                                        args.sessionData
+                                    )
+                                )
+                            }
+                            is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
+                                setFragmentResultListener(
+                                    Constants.UNIT_REQUEST_KEY
+                                ) { _, bundle ->
+                                    val isBackButtonClicked =
+                                        bundle.getBoolean("backButtonClicked", false)
+                                    val isUnitCompleted =
+                                        bundle.getBoolean("unitCompleted", false)
+                                    val mediaThumbnail =
+                                        bundle.getString("thumbnail", null)
 
-                            if (isBackButtonClicked || isUnitCompleted) {
-                                ConfigManager.getInstance().updateConfigPaths(
-                                    "menu",
-                                    true,
-                                    "fa"
+                                    if (isBackButtonClicked || isUnitCompleted) {
+                                        ConfigManager.getInstance().updateConfigPaths(
+                                            "menu",
+                                            true,
+                                            "fa"
+                                        )
+                                        menu.resetCircleButtonStatus()
+                                    }
+                                    if (isUnitCompleted && mediaThumbnail != null) {
+                                        viewModel.prepareNewMedia()
+                                    }
+                                }
+                                findNavController().navigate(
+                                    PlayZoneFragmentDirections.actionGlobalUnitFragment(
+                                        unitId = it.unitId,
+                                        withStar = false
+                                    )
                                 )
-                                menu.resetCircleButtonStatus()
                             }
-                            if (isUnitCompleted && mediaThumbnail != null) {
-                                viewModel.prepareNewMedia()
+                            is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
+                                menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
+                            }
+                            is PlayZoneViewModel.PlayZoneUiEvents.NewMediaPrepared -> {
+                                menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
+                            }
+                            is PlayZoneViewModel.PlayZoneUiEvents.MediaDeleted -> {
+                                menu.deleteMediaThumbnail(it.mediaIndex)
                             }
                         }
-                        findNavController().navigate(
-                            PlayZoneFragmentDirections.actionGlobalUnitFragment(
-                                unitId = it.unitId,
-                                withStar = false
-                            )
-                        )
-                    }
-                    is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
-                        menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
-                    }
-                    is PlayZoneViewModel.PlayZoneUiEvents.NewMediaPrepared -> {
-                        menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
-                    }
-                    is PlayZoneViewModel.PlayZoneUiEvents.MediaDeleted -> {
-                        menu.deleteMediaThumbnail(it.mediaIndex)
                     }
                 }
             }
@@ -154,6 +180,7 @@ class PlayZoneFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
+        requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
     }
 
     override fun onResume() {
@@ -166,5 +193,9 @@ class PlayZoneFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        requireActivity().registerReceiver(
+            nightViewModel.timeReceiver,
+            IntentFilter(Intent.ACTION_TIME_TICK)
+        )
     }
 }

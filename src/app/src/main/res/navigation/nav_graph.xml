@@ -205,6 +205,10 @@
             app:popExitAnim="@anim/nav_default_pop_exit_anim"
             app:popUpTo="@id/settingsFragment"
             app:popUpToInclusive="true" />
+        <argument
+            android:name="restartAfterExitNightMode"
+            app:argType="boolean"
+            android:defaultValue="false" />
     </dialog>
     <action android:id="@+id/action_global_assetManagementFragment" app:destination="@id/assetManagementFragment" />
     <action android:id="@+id/action_global_userManagementFragment" app:destination="@id/userManagementFragment" />
