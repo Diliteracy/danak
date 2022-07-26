@@ -4,9 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.button.MaterialButton
@@ -14,10 +18,13 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.onebillion.onecourse.R
+import org.onebillion.onecourse.feature.night.presentation.NightViewModel
 
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
+    private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SettingsFragmentArgs by navArgs()
 
@@ -34,47 +41,62 @@ class SettingsFragment : DialogFragment() {
         val passwordEditText = view.findViewById<TextInputEditText>(R.id.et_settings_password)
         val submitButton = view.findViewById<MaterialButton>(R.id.bt_settings_submit)
 
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest {
-                when (it) {
-                    SettingsViewModel.SettingsUiEvents.ExitNightModePasswordEntered -> {}
-                    SettingsViewModel.SettingsUiEvents.ExplorerErrorPageNotFound -> {}
-                    is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {}
-                    SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
-                        findNavController().navigate(
-                            SettingsFragmentDirections.actionGlobalListManagementFragment(
-                                args.sessionData
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiEvents.collectLatest {
+                    when (it) {
+                        SettingsViewModel.SettingsUiEvents.ExitNightModePasswordEntered -> {
+                            nightViewModel.disableNightMode()
+                            Toast.makeText(
+                                requireContext(),
+                                getString(R.string.time_limit_disabled),
+                                Toast.LENGTH_LONG
+                            ).show()
+                            if (args.restartAfterExitNightMode)
+                                findNavController().popBackStack(
+                                    R.id.startupFragment, false
+                                )
+                        }
+                        SettingsViewModel.SettingsUiEvents.ExplorerErrorPageNotFound -> {}
+                        is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {}
+                        SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionGlobalListManagementFragment(
+                                    args.sessionData
+                                )
                             )
-                        )
-                    }
-                    SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
-                    SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
-                        findNavController().navigate(
-                            SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
-                                args.sessionData
+                        }
+                        SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
+                        SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
+                                    args.sessionData
+                                )
                             )
-                        )
-                    }
-                    SettingsViewModel.SettingsUiEvents.ReviewPasswordEntered -> {
-                        findNavController().navigate(
-                            SettingsFragmentDirections.actionSettingsFragmentToReviewFragment(
-                                args.sessionData, false
+                        }
+                        SettingsViewModel.SettingsUiEvents.ReviewPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionSettingsFragmentToReviewFragment(
+                                    args.sessionData, false
+                                )
                             )
-                        )
-                    }
-                    SettingsViewModel.SettingsUiEvents.StartUnitErrorUnitNotFound -> {
-                        passwordInputLayout.error = resources.getString(R.string.error_unit_not_found)
-                    }
-                    is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
-                        findNavController().navigate(
-                            SettingsFragmentDirections.actionGlobalUnitFragment(
-                                it.unitId
+                        }
+                        SettingsViewModel.SettingsUiEvents.StartUnitErrorUnitNotFound -> {
+                            passwordInputLayout.error =
+                                resources.getString(R.string.error_unit_not_found)
+                        }
+                        is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionGlobalUnitFragment(
+                                    it.unitId
+                                )
                             )
-                        )
-                    }
-                    SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {}
-                    SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
-                        passwordInputLayout.error = resources.getString(R.string.error_wrong_password)
+                        }
+                        SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {}
+                        SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
+                            passwordInputLayout.error =
+                                resources.getString(R.string.error_wrong_password)
+                        }
                     }
                 }
             }
