@@ -1,17 +1,25 @@
 package org.onebillion.onecourse.feature.home.presentation
 
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.night.presentation.NightViewModel
+import org.onebillion.onecourse.feature.study.presentation.StudyFragmentDirections
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -21,6 +29,7 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class HomeFragment : Fragment() {
+    private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: HomeViewModel by viewModels()
     private val args: HomeFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()
@@ -44,14 +53,32 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest { event ->
-                when (event) {
-                    is HomeViewModel.HomeUiEvents.UserReadyForStudy -> {
-                        findNavController().navigate(
-                            HomeFragmentDirections
-                                .actionHomeFragmentToStudyFragment(args.sessionData)
-                        )
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    nightViewModel.uiEvents.collectLatest {
+                        when (it) {
+                            NightViewModel.UiEvents.ItIsNightTime -> {
+                                findNavController().navigate(
+                                    HomeFragmentDirections.actionGlobalNightFragment(
+                                        args.sessionData
+                                    )
+                                )
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+                launch {
+                    viewModel.uiEvents.collectLatest { event ->
+                        when (event) {
+                            is HomeViewModel.HomeUiEvents.UserReadyForStudy -> {
+                                findNavController().navigate(
+                                    HomeFragmentDirections
+                                        .actionHomeFragmentToStudyFragment(args.sessionData)
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -96,6 +123,7 @@ class HomeFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
+        requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
     }
 
     override fun onResume() {
@@ -108,5 +136,9 @@ class HomeFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        requireActivity().registerReceiver(
+            nightViewModel.timeReceiver,
+            IntentFilter(Intent.ACTION_TIME_TICK)
+        )
     }
 }

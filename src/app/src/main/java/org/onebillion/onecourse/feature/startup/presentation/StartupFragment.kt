@@ -15,17 +15,20 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.onebillion.onecourse.R
+import org.onebillion.onecourse.feature.night.presentation.NightViewModel
 import org.onebillion.utils.OBLogger
 
 
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
+    private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: StartupViewModel by viewModels()
 
     private val allPermissions = arrayOf(
@@ -64,6 +67,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
                         StartupFragmentDirections
                             .actionGlobalListManagementFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.ItIsNightTime ->
+                        StartupFragmentDirections
+                            .actionGlobalNightFragment(event.sessionData)
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
                         StartupFragmentDirections
                             .actionStartupFragmentToReviewFragment(event.sessionData)
@@ -79,7 +85,7 @@ class StartupFragment : Fragment() {
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissionRequestsResult ->
             if (permissionRequestsResult.values.all { isGranted -> isGranted == true }) {
-                viewModel.retrieveSessionData()
+                viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -97,7 +103,7 @@ class StartupFragment : Fragment() {
             }
         }
         if (isAllPermissionGranted()) {
-            viewModel.retrieveSessionData()
+            viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }
