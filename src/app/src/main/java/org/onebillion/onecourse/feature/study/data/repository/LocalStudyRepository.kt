@@ -46,7 +46,7 @@ class LocalStudyRepository @Inject constructor(
     ) = unitListDAO.getStudyUnits(listId, startStep, unitCount)
 
     override suspend fun getLastCompletedUnitStep(userId: Long, listId: Long) =
-        userActivityDAO.getLastUserActivityStepInList(userId, listId).toInt()
+        userActivityDAO.getLastUserActivityStepInList(userId, listId)?.toInt() ?: 0
 
     override suspend fun getRandomStarColors(starCount: Int): List<Int> {
         val starColors = arrayListOf<Int>()
@@ -89,7 +89,8 @@ class LocalStudyRepository @Inject constructor(
 
     override suspend fun isNewLevelReached(userId: Long, listId: Long): Boolean {
         val sessionUnitCount = listDAO.getListById(listId)!!.sessionUnitCount
-        val lastCompletedStep = userActivityDAO.getLastUserActivityStepInList(userId, listId).toInt()
+        val lastCompletedStep =
+            userActivityDAO.getLastUserActivityStepInList(userId, listId)?.toInt() ?: 0
         val currentReachedLevel = lastCompletedStep / (sessionUnitCount * 7)
         val lastReachedLevel = unitExtraDataManager.getLastReachedLevel(userId, listId)
         return currentReachedLevel > lastReachedLevel
@@ -97,7 +98,8 @@ class LocalStudyRepository @Inject constructor(
 
     override suspend fun getCurrentReachedLevel(userId: Long, listId: Long): Int {
         val sessionUnitCount = listDAO.getListById(listId)!!.sessionUnitCount
-        val lastCompletedStep = userActivityDAO.getLastUserActivityStepInList(userId, listId).toInt()
+        val lastCompletedStep =
+            userActivityDAO.getLastUserActivityStepInList(userId, listId)?.toInt() ?: 0
         return lastCompletedStep / (sessionUnitCount * 7)
     }
 
