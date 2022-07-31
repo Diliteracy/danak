@@ -52,7 +52,7 @@ public class ConfigManager {
     private final String localisationFallbackLanguageId = "en_GB";
 
     // Battery
-    private final int lowBatteryLevel = 10;
+    private final int lowBatteryLevel = 15;
     private final int enoughBatteryLevel = 30;
 
     // Night Mode

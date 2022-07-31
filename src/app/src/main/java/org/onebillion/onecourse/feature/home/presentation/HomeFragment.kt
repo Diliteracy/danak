@@ -18,8 +18,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.battery.presentation.BatteryViewModel
 import org.onebillion.onecourse.feature.night.presentation.NightViewModel
-import org.onebillion.onecourse.feature.study.presentation.StudyFragmentDirections
 import org.onebillion.onecourse.mainui.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -30,6 +30,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class HomeFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val batteryViewModel: BatteryViewModel by activityViewModels()
     private val viewModel: HomeViewModel by viewModels()
     private val args: HomeFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()
@@ -61,6 +62,20 @@ class HomeFragment : Fragment() {
                             NightViewModel.UiEvents.ItIsNightTime -> {
                                 findNavController().navigate(
                                     HomeFragmentDirections.actionGlobalNightFragment(
+                                        args.sessionData
+                                    )
+                                )
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+                launch {
+                    batteryViewModel.uiEvents.collectLatest {
+                        when (it) {
+                            BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
+                                findNavController().navigate(
+                                    HomeFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
                                 )
@@ -124,6 +139,7 @@ class HomeFragment : Fragment() {
         glSurfaceView.onPause()
         suspendLock.lock()
         requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
+        requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
     override fun onResume() {
@@ -139,6 +155,10 @@ class HomeFragment : Fragment() {
         requireActivity().registerReceiver(
             nightViewModel.timeReceiver,
             IntentFilter(Intent.ACTION_TIME_TICK)
+        )
+        requireActivity().registerReceiver(
+            batteryViewModel.batteryReceiver,
+            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         )
     }
 }

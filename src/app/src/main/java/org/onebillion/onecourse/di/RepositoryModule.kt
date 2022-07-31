@@ -4,6 +4,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import org.onebillion.onecourse.feature.battery.data.repository.LocalBatteryRepository
+import org.onebillion.onecourse.feature.battery.domain.repository.BatteryRepository
 import org.onebillion.onecourse.feature.library.data.repository.LocalLibraryRepository
 import org.onebillion.onecourse.feature.library.domain.repository.LibraryRepository
 import org.onebillion.onecourse.feature.list_management.data.repository.LocalListRepository
@@ -64,4 +66,10 @@ abstract class RepositoryModule {
     abstract fun bindNightRepository(
         localNightRepository: LocalNightRepository
     ): NightRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBatteryRepository(
+        localBatteryRepository: LocalBatteryRepository
+    ): BatteryRepository
 }
