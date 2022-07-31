@@ -356,7 +356,7 @@ public class OBVideoPlayer extends OBControl
         try
         {
             player.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
-            player.prepareAsync();
+            player.prepare();
 
         }
         catch (Exception e)
