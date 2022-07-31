@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.feature.battery.presentation.BatteryViewModel
 import org.onebillion.onecourse.feature.night.presentation.NightViewModel
 import org.onebillion.onecourse.mainui.menu.StudyMenu
 import org.onebillion.opengl.OBGLView
@@ -30,6 +31,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class StudyFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val batteryViewModel: BatteryViewModel by activityViewModels()
     private val viewModel: StudyViewModel by viewModels()
     private val args: StudyFragmentArgs by navArgs()
     private val menu = StudyMenu()
@@ -61,6 +63,20 @@ class StudyFragment : Fragment() {
                             NightViewModel.UiEvents.ItIsNightTime -> {
                                 findNavController().navigate(
                                     StudyFragmentDirections.actionGlobalNightFragment(
+                                        args.sessionData
+                                    )
+                                )
+                            }
+                            else -> {}
+                        }
+                    }
+                }
+                launch {
+                    batteryViewModel.uiEvents.collectLatest {
+                        when (it) {
+                            BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
+                                findNavController().navigate(
+                                    StudyFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
                                 )
@@ -197,6 +213,7 @@ class StudyFragment : Fragment() {
         glSurfaceView.onPause()
         suspendLock.lock()
         requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
+        requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
     override fun onResume() {
@@ -212,6 +229,10 @@ class StudyFragment : Fragment() {
         requireActivity().registerReceiver(
             nightViewModel.timeReceiver,
             IntentFilter(Intent.ACTION_TIME_TICK)
+        )
+        requireActivity().registerReceiver(
+            batteryViewModel.batteryReceiver,
+            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         )
     }
 }
