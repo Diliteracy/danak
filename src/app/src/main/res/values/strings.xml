@@ -38,4 +38,5 @@
     <string name="error_remove_user_progress">خطا در هنگام حذف پیشرفت کاربر</string>
     <string name="time_limit_disabled">محدودیت زمانی تا اجرای بعدی غیرفعال شد.</string>
     <string name="error_check_if_current_time_in_night_hours">خطا هنگام بررسی ساعت کاری اپ</string>
+    <string name="error_check_battery_level">خطا هنگام بررسی مقدار باتری</string>
 </resources>
