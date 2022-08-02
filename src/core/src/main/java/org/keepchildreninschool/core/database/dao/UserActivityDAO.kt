@@ -29,9 +29,10 @@ interface UserActivityDAO {
     @Query(
         "SELECT *, (SELECT COUNT() FROM UnitListEntity " +
                 "WHERE UnitListEntity.listId == ListEntity.id) AS 'totalUnits', " +
-                "(SELECT COUNT() FROM UserActivityEntity " +
+                "(SELECT step FROM UserActivityEntity " +
                 "JOIN UnitListEntity ON UnitListEntity.id == UserActivityEntity.unitListId " +
-                "WHERE userId = :userId AND listId = ListEntity.id) AS 'completedUnits' " +
+                "WHERE userId = :userId AND listId = ListEntity.id " +
+                "ORDER BY step DESC LIMIT 1) AS 'completedUnits' " +
                 "FROM ListEntity WHERE type='STUDY' ORDER BY ListEntity.`order`"
     )
     suspend fun getStudyListsWithUserProgress(userId: Long): List<ListWithProgressEntity>
