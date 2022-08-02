@@ -14,6 +14,8 @@ import org.onebillion.onecourse.feature.night.data.repository.LocalNightReposito
 import org.onebillion.onecourse.feature.night.domain.repository.NightRepository
 import org.onebillion.onecourse.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.onebillion.onecourse.feature.play_zone.domain.repository.PlayZoneRepository
+import org.onebillion.onecourse.feature.settings.data.repository.LocalSettingsRepository
+import org.onebillion.onecourse.feature.settings.domain.repository.SettingsRepository
 import org.onebillion.onecourse.feature.study.data.repository.LocalStudyRepository
 import org.onebillion.onecourse.feature.study.domain.repository.StudyRepository
 import org.onebillion.onecourse.feature.unit.data.repository.LocalUnitRepository
@@ -72,4 +74,10 @@ abstract class RepositoryModule {
     abstract fun bindBatteryRepository(
         localBatteryRepository: LocalBatteryRepository
     ): BatteryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(
+        localSettingsRepository: LocalSettingsRepository
+    ): SettingsRepository
 }

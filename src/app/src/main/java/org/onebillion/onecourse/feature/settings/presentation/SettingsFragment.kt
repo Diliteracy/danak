@@ -66,7 +66,14 @@ class SettingsFragment : DialogFragment() {
                                 )
                             )
                         }
-                        SettingsViewModel.SettingsUiEvents.ProgressErrorWrongNumber -> {}
+                        is SettingsViewModel.SettingsUiEvents.ProgressError -> {
+                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
+                        }
+                        SettingsViewModel.SettingsUiEvents.ProgressUpdated -> {
+                            findNavController().popBackStack(
+                                R.id.startupFragment, false
+                            )
+                        }
                         SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
                             findNavController().navigate(
                                 SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(

@@ -39,4 +39,10 @@
     <string name="time_limit_disabled">محدودیت زمانی تا اجرای بعدی غیرفعال شد.</string>
     <string name="error_check_if_current_time_in_night_hours">خطا هنگام بررسی ساعت کاری اپ</string>
     <string name="error_check_battery_level">خطا هنگام بررسی مقدار باتری</string>
+    <string name="error_check_if_progress_password_is_correct">خطا هنگام بررسی درست بودن پسورد پروگرس</string>
+    <string name="error_progress_cannot_be_empty">مقدار پیشرفت نمی‌تواند خالی باشد.</string>
+    <string name="error_progress_must_be_numeric">مقدار پیشرفت باید عددی باشد.</string>
+    <string name="error_progress_cannot_be_less_than_zero">مقدار پیشرفت نمی‌تواند کمتر از صفر باشد.</string>
+    <string name="error_progress_cannot_be_more_than_list_size">مقدار پیشرفت نمی‌تواند بیشتر از تعداد یکانه‌های لیست فعال باشد.</string>
+    <string name="error_update_user_progress">خطا هنگام تغییر مقدار پیشرفت کاربر</string>
 </resources>
