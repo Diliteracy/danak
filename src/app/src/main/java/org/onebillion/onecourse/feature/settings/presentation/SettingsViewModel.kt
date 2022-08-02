@@ -8,6 +8,11 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Resource
+import org.keepchildreninschool.core.SessionData
+import org.keepchildreninschool.core.StringResource
+import org.onebillion.onecourse.R
+import org.onebillion.onecourse.feature.settings.domain.usecase.UpdateUserProgress
+import org.onebillion.onecourse.feature.settings.domain.usecase.ValidateProgressPassword
 import org.onebillion.onecourse.feature.unit.domain.usecase.GetUnitDetail
 import org.onebillion.utils.ConfigManager
 import javax.inject.Inject
@@ -15,13 +20,18 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
-    private val getUnitDetail: GetUnitDetail
+    private val getUnitDetail: GetUnitDetail,
+    private val validateProgressPassword: ValidateProgressPassword,
+    private val updateUserProgress: UpdateUserProgress
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     fun submitPassword(password: String) {
         val availablePasswords = stateHandle.get<Array<String>>("availablePasswords")!!
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        val activeListId = sessionData.activeList!!.id
         viewModelScope.launch {
             when {
                 availablePasswords.contains(ConfigManager.getInstance().reviewPassword)
@@ -59,11 +69,39 @@ class SettingsViewModel @Inject constructor(
                 }
                 availablePasswords.contains("explorer")
                         && password.startsWith("explorer") -> {
-                            // TODO
+                    // TODO
                 }
                 availablePasswords.contains("progress")
                         && password.startsWith("progress") -> {
-                            // TODO
+                    when (val validateResult = validateProgressPassword(password, activeListId)) {
+                        is Resource.Error -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    validateResult.message ?: StringResource(R.string.error)
+                                )
+                            )
+                        }
+                        is Resource.Loading -> {}
+                        is Resource.Success -> {
+                            when (val updateResult = updateUserProgress(
+                                Integer.parseInt(password.substring(8)),
+                                userId,
+                                activeListId
+                            )) {
+                                is Resource.Error -> {
+                                    _uiEvents.send(
+                                        SettingsUiEvents.ProgressError(
+                                            updateResult.message ?: StringResource(R.string.error)
+                                        )
+                                    )
+                                }
+                                is Resource.Loading -> {}
+                                is Resource.Success -> {
+                                    _uiEvents.send(SettingsUiEvents.ProgressUpdated)
+                                }
+                            }
+                        }
+                    }
                 }
                 else -> {
                     _uiEvents.send(SettingsUiEvents.ErrorWrongPassword)
@@ -85,7 +123,8 @@ class SettingsViewModel @Inject constructor(
         data class ExplorerPasswordEntered(val pageNumber: Int) : SettingsUiEvents()
         object ExplorerErrorPageNotFound : SettingsUiEvents()
 
-        object ProgressErrorWrongNumber : SettingsUiEvents()
+        object ProgressUpdated : SettingsUiEvents()
+        data class ProgressError(val errorMessage: StringResource) : SettingsUiEvents()
 
         object ErrorWrongPassword : SettingsUiEvents()
     }
