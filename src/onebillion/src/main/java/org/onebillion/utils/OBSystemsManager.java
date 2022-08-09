@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.hardware.display.DisplayManager;
 import android.os.Handler;
 import android.text.TextUtils;
@@ -13,7 +12,6 @@ import android.view.Display;
 
 import org.apache.commons.net.ntp.NTPUDPClient;
 import org.apache.commons.net.ntp.TimeInfo;
-import org.onebillion.receiver.OBBatteryReceiver;
 import org.onebillion.widget.OBLabel;
 
 import java.io.BufferedReader;
@@ -50,8 +48,6 @@ public class OBSystemsManager {
     private boolean AppIsInForeground;
     private boolean suspended;
     private boolean needsToRunChecksAfterResume;
-
-    private OBBatteryReceiver batteryReceiver;
 
     private String currentUnit;
     private String currentWeek;
@@ -132,9 +128,6 @@ public class OBSystemsManager {
             runChecksAfterResume();
         }
         //
-        if (batteryReceiver != null) {
-            registerBatteryReceiver();
-        }
     }
 
 
@@ -145,9 +138,6 @@ public class OBSystemsManager {
         //
 //        startForegroundCheck();
         //
-        if (batteryReceiver != null) {
-            activity.unregisterReceiver(batteryReceiver);
-        }
     }
 
 
@@ -189,16 +179,15 @@ public class OBSystemsManager {
 
     public void refreshStatus() {
         if (statusLabel != null) {
-            String info = String.format("نسخه: %s   %s   %s%s%s%s%s%s",
-                    versionName,
-                    batteryReceiver != null ? String.format("میزان باتری: %s", batteryReceiver.printStatus()) : "",
-                    currentList != null ? String.format("|   %s   ", currentList) : "",
-                    currentListProgressPercentage != null ? String.format("%s   ", currentListProgressPercentage) : "",
-                    currentListProgress != null ? String.format("%s   ", currentListProgress) : "",
-                    currentUnit != null ? String.format("یکانه: %s   ", currentUnit) : "",
-                    currentWeek != null ? String.format("هفته: %s   ", currentWeek) : "",
-                    currentDay != null ? String.format("روز: %s   ", currentDay) : "");
+            String info = String.format("%s",
+                    currentUnit != null ? String.format("یکانه: %s   ", currentUnit) : "");
             statusLabel.setString(info);
+        }
+    }
+
+    public void clearStatus() {
+        if (statusLabel != null) {
+            statusLabel.setString("");
         }
     }
 
@@ -233,14 +222,6 @@ public class OBSystemsManager {
     public void setStatusLabel(OBLabel label) {
         statusLabel = label;
         refreshStatus();
-    }
-
-    public void registerBatteryReceiver() {
-        Intent intent = activity.registerReceiver(batteryReceiver, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        activity.registerReceiver(batteryReceiver, new IntentFilter(Intent.ACTION_BATTERY_LOW));
-        activity.registerReceiver(batteryReceiver, new IntentFilter(Intent.ACTION_BATTERY_OKAY));
-        activity.registerReceiver(batteryReceiver, new IntentFilter(Intent.ACTION_POWER_CONNECTED));
-        activity.registerReceiver(batteryReceiver, new IntentFilter(Intent.ACTION_POWER_DISCONNECTED));
     }
 
     public static boolean checkMD5(String md5, InputStream is) {
@@ -386,27 +367,6 @@ public class OBSystemsManager {
         }
 
     }
-
-    /**
-     * @return battery level on 0.0-100.0 scale, -1 if no battery data
-     */
-    public float getBatteryLevel() {
-        if (batteryReceiver != null) {
-            return batteryReceiver.getBatteryLevel();
-        }
-        return -1;
-    }
-
-    /**
-     * @return true if battery is charging(cable is plugged in)
-     */
-    public boolean isBatteryCharging() {
-        if (batteryReceiver != null) {
-            return batteryReceiver.cablePluggedIn();
-        }
-        return false;
-    }
-
 
     public long getNTPTimestamp(String timeServerURL) {
         long timestamp = -1;

@@ -17,6 +17,7 @@ import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
+import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
@@ -62,6 +63,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
+            OBSystemsManager.sharedManager.clearStatus()
+
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -86,6 +89,8 @@ class UnitFragment : Fragment() {
                 }
             }
 
+            OBSystemsManager.sharedManager.clearStatus()
+
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
@@ -107,6 +112,8 @@ class UnitFragment : Fragment() {
                 }
             }
 
+            OBSystemsManager.sharedManager.clearStatus()
+
             additionalData.putBoolean("unitCompleted", true)
             setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
             lifecycleScope.launchWhenStarted {
@@ -119,6 +126,7 @@ class UnitFragment : Fragment() {
             if (!args.isBackButtonVisible) {
                 mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
             }
+            OBSystemsManager.sharedManager.setCurrentUnit(args.unitId)
 
             viewModel.prepareUnit(args.unitId)
         }
