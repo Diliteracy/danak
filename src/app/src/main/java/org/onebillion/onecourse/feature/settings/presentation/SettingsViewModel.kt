@@ -12,6 +12,7 @@ import org.keepchildreninschool.core.SessionData
 import org.keepchildreninschool.core.StringResource
 import org.onebillion.onecourse.R
 import org.onebillion.onecourse.feature.settings.domain.usecase.UpdateUserProgress
+import org.onebillion.onecourse.feature.settings.domain.usecase.ValidateExplorerPassword
 import org.onebillion.onecourse.feature.settings.domain.usecase.ValidateProgressPassword
 import org.onebillion.onecourse.feature.unit.domain.usecase.GetUnitDetail
 import org.onebillion.utils.ConfigManager
@@ -22,7 +23,8 @@ class SettingsViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
     private val getUnitDetail: GetUnitDetail,
     private val validateProgressPassword: ValidateProgressPassword,
-    private val updateUserProgress: UpdateUserProgress
+    private val updateUserProgress: UpdateUserProgress,
+    private val validateExplorerPassword: ValidateExplorerPassword
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -32,6 +34,7 @@ class SettingsViewModel @Inject constructor(
         val sessionData = stateHandle.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         val activeListId = sessionData.activeList!!.id
+        val unitsCountPerSession = sessionData.activeList!!.unitCountPerSession
         viewModelScope.launch {
             when {
                 availablePasswords.contains(ConfigManager.getInstance().reviewPassword)
@@ -69,7 +72,22 @@ class SettingsViewModel @Inject constructor(
                 }
                 availablePasswords.contains("explorer")
                         && password.startsWith("explorer") -> {
-                    // TODO
+                    when (val validateResult =
+                        validateExplorerPassword(password, activeListId, unitsCountPerSession)) {
+                        is Resource.Error -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerError(
+                                    validateResult.message ?: StringResource(R.string.error)
+                                )
+                            )
+                        }
+                        is Resource.Loading -> {}
+                        is Resource.Success -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerPasswordEntered(validateResult.data!!)
+                            )
+                        }
+                    }
                 }
                 availablePasswords.contains("progress")
                         && password.startsWith("progress") -> {
@@ -121,7 +139,7 @@ class SettingsViewModel @Inject constructor(
         object StartUnitErrorUnitNotFound : SettingsUiEvents()
 
         data class ExplorerPasswordEntered(val pageNumber: Int) : SettingsUiEvents()
-        object ExplorerErrorPageNotFound : SettingsUiEvents()
+        data class ExplorerError(val errorMessage: StringResource) : SettingsUiEvents()
 
         object ProgressUpdated : SettingsUiEvents()
         data class ProgressError(val errorMessage: StringResource) : SettingsUiEvents()
