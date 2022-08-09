@@ -45,4 +45,10 @@
     <string name="error_progress_cannot_be_less_than_zero">مقدار پیشرفت نمی‌تواند کمتر از صفر باشد.</string>
     <string name="error_progress_cannot_be_more_than_list_size">مقدار پیشرفت نمی‌تواند بیشتر از تعداد یکانه‌های لیست فعال باشد.</string>
     <string name="error_update_user_progress">خطا هنگام تغییر مقدار پیشرفت کاربر</string>
+    <string name="error_page_number_must_be_numeric">شماره‌ی صفحه باید عددی باشد.</string>
+    <string name="error_page_number_cannot_be_less_than_zero">شماره‌ی صفحه نمی‌تواند از صفر کمتر باشد.</string>
+    <string name="error_page_number_cannot_be_more_than_pages_count">شماره‌ی صفحه نمی‌تواند بیشتر از تعداد کل صفحه‌ها باشد.</string>
+    <string name="error_check_if_explorer_password_is_correct">خطا هنگام بررسی درست بودن پسورد اکسپلورر</string>
+    <string name="error_get_pages_count">خطا هنگام دریافت تعداد صفحه‌های اکسپلورر</string>
+    <string name="error_get_explore_units">خطا هنگام دریافت یکانه‌های اکسپلورر</string>
 </resources>
