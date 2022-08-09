@@ -57,8 +57,16 @@ class SettingsFragment : DialogFragment() {
                                     R.id.startupFragment, false
                                 )
                         }
-                        SettingsViewModel.SettingsUiEvents.ExplorerErrorPageNotFound -> {}
-                        is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {}
+                        is SettingsViewModel.SettingsUiEvents.ExplorerError -> {
+                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
+                        }
+                        is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionGlobalExploreFragment(
+                                    args.sessionData, it.pageNumber
+                                )
+                            )
+                        }
                         SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
                             findNavController().navigate(
                                 SettingsFragmentDirections.actionGlobalListManagementFragment(
