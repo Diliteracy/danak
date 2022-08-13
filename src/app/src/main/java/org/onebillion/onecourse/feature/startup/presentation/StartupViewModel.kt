@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.SessionData
+import org.onebillion.onecourse.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDataList
 import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
 import org.onebillion.onecourse.feature.night.domain.usecase.IsCurrentTimeInNightHours
@@ -21,7 +22,8 @@ class StartupViewModel @Inject constructor(
     private val getActiveStudyList: GetActiveStudyList,
     private val getActiveUser: GetActiveUser,
     private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete,
-    private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours
+    private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours,
+    private val shouldShowAboutUs: ShouldShowAboutUs
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -70,6 +72,16 @@ class StartupViewModel @Inject constructor(
                     }
                 }
             }
+            when (val shouldShowAboutUsResource = shouldShowAboutUs()) {
+                is Resource.Error -> {}
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    if (shouldShowAboutUsResource.data!!) {
+                        _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                        return@launch
+                    }
+                }
+            }
             when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
                 sessionData.activeUser!!.id,
                 sessionData.activeList!!.id
@@ -103,6 +115,8 @@ class StartupViewModel @Inject constructor(
         data class ActiveListNotFound(val sessionData: SessionData) : StartupUiEvents()
 
         data class ItIsNightTime(val sessionData: SessionData) : StartupUiEvents()
+
+        data class AboutUsDoesNotAlreadyShown(val sessionData: SessionData) : StartupUiEvents()
 
         data class StudyWorkDayIsComplete(val sessionData: SessionData) :
             StartupUiEvents()
