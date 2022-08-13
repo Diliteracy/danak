@@ -76,6 +76,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
                         StartupFragmentDirections
                             .actionStartupFragmentToHomeFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
+                        StartupFragmentDirections
+                            .actionGlobalAboutUsFragment(event.sessionData)
                 }
                 findNavController().navigate(destination)
             }
