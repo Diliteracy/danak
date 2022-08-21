@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.SessionData
 import org.onebillion.onecourse.feature.about_us.domain.usecase.ShouldShowAboutUs
+import org.onebillion.onecourse.feature.asset_management.domain.usecase.CheckAssetsAvailability
 import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDataList
 import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
 import org.onebillion.onecourse.feature.night.domain.usecase.IsCurrentTimeInNightHours
@@ -23,15 +24,32 @@ class StartupViewModel @Inject constructor(
     private val getActiveUser: GetActiveUser,
     private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete,
     private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours,
-    private val shouldShowAboutUs: ShouldShowAboutUs
+    private val shouldShowAboutUs: ShouldShowAboutUs,
+    private val checkAssetsAvailability: CheckAssetsAvailability
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     fun retrieveSessionData(isNightModeEnable: Boolean) {
-        // TODO: check for assets availability first
-        var sessionData = SessionData(isAllAssetsAvailable = true)
+        var sessionData = SessionData()
+
         viewModelScope.launch {
+            when (val assetsResource = checkAssetsAvailability()) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(isAllAssetsAvailable = false)
+                    _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    val isAssetsAvailable = assetsResource.data!!
+                    sessionData = sessionData.copy(isAllAssetsAvailable = isAssetsAvailable)
+                    if (!isAssetsAvailable) {
+                        _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
+                        return@launch
+                    }
+                }
+            }
             when (val userResource = getActiveUser()) {
                 is Resource.Error -> {
                     sessionData = sessionData.copy(activeUser = null)

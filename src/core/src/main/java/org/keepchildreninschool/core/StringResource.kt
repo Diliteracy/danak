@@ -8,6 +8,6 @@ class StringResource(
     private vararg val args: Any
 ) {
     fun asString(context: Context): String {
-        return context.getString(resId, args)
+        return context.getString(resId, *args)
     }
 }
