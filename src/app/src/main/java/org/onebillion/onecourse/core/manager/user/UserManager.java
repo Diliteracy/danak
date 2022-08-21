@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.core.manager.user;
 
-import static org.onebillion.thread.RxThreadUtils.doOnIoThread;
+import static org.keepchildreninschool.core.RxThreadUtils.doOnIoThread;
 
 import org.keepchildreninschool.core.cache.PreferencesManager;
 import org.keepchildreninschool.core.database.ApplicationDatabase;

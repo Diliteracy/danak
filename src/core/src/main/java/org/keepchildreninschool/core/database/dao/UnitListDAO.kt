@@ -43,6 +43,9 @@ interface UnitListDAO {
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
     suspend fun getUnitList(listId: Long, step: Long): UnitListEntity?
 
+    @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
+    fun getUnitList(listId: Long, step: Int): UnitListEntity?
+
     @get:Query("SELECT DISTINCT id FROM ListEntity WHERE type = 'STUDY'")
     val studyLists: List<Long?>?
 
