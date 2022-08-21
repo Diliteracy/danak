@@ -189,7 +189,6 @@
 	<event id="1p" target="num" correct="0" part="1" reset="full" >
 	</event>
 	<event id="1q" load="true" correct="0" large_equation="true" >
-		<image id="1q" pos="0.5,0.5" src="1q" zpos="3" />
 		<rectangle id="workrect" pos="0.347483,0.53732" src="workrect" fill="255,255,255" zpos="4" hidden="true" widthtracksheight="true" x="0.144958" y="0.201981" width="0.405048" height="0.67068" pxwidth="414.77" pxheight="515.082" />
 		<rectangle id="box_0" pos="1.55456,0.0402356" parent="workrect" src="box_0" fill="255,255,255" stroke="222,180,71" strokewidth="2" zpos="4.111" widthtracksheight="true" equation="10 + 0 = 10" x="1.13577" y="-0.0241315" width="0.837579" height="0.128734" pxwidth="347.402" pxheight="66.3086" />
 		<rectangle id="box_1" pos="1.55456,0.131606" parent="workrect" src="box_1" fill="255,255,255" stroke="222,180,71" strokewidth="2" zpos="4.112" widthtracksheight="true" equation="9 + 1 = 10" x="1.13577" y="0.0672389" width="0.837579" height="0.128734" pxwidth="347.402" pxheight="66.3086" />
