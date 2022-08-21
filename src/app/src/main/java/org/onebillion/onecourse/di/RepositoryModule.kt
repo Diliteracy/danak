@@ -6,6 +6,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.onebillion.onecourse.feature.about_us.data.repository.LocalAboutUsRepository
 import org.onebillion.onecourse.feature.about_us.domain.repository.AboutUsRepository
+import org.onebillion.onecourse.feature.asset_management.data.repository.DropboxAssetManagementRepository
+import org.onebillion.onecourse.feature.asset_management.data.repository.LocalUnitListRepository
+import org.onebillion.onecourse.feature.asset_management.domain.repository.AssetManagementRepository
+import org.onebillion.onecourse.feature.asset_management.domain.repository.UnitListRepository
 import org.onebillion.onecourse.feature.battery.data.repository.LocalBatteryRepository
 import org.onebillion.onecourse.feature.battery.domain.repository.BatteryRepository
 import org.onebillion.onecourse.feature.explore.data.repository.LocalExploreRepository
@@ -96,4 +100,16 @@ abstract class RepositoryModule {
     abstract fun bindAboutUsRepository(
         localAboutUsRepository: LocalAboutUsRepository
     ): AboutUsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAssetManagementRepository(
+        dropboxAssetManagementRepository: DropboxAssetManagementRepository
+    ): AssetManagementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUnitListRepository(
+        localUnitListRepository: LocalUnitListRepository
+    ): UnitListRepository
 }

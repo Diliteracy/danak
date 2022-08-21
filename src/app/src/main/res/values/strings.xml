@@ -54,4 +54,17 @@
     <string name="about_us">نرم‌افزار داناک بومی‌سازی‌شده‌ی نرم‌افزاری به نام onecourse  و بخشی از یک پروژه‌ی سوادآموزی به نام سوادآموزی D یا سوادآموزی دیجیتال است که با هدف گسترش سوادآموزی در جغرافیای زبان فارسی در سرتاسر جهان و به ویژه برای کودکان در مناطق کم‌برخوردار ایران، افغانستان و تاجیکستان طراحی و برنامه‌ریزی شده است. سازمان KCIS و انجمن یاران دانش و مهر پشتیبان مالی و معنوی این برنامه ‌اند و هدف بزرگ‌تر آن‌ها گسترش علم و دانش از راه نرم‌افزارهای دیجیتال و افزارهای هوشمند و دسترس‌پذیر کردن آن برای همه‌ی کودکان در این مناطق است.\n\nمدیر پروژه\nمحسن دیبایی\n\nمدیر تیم فنی\nپویان بهنام قادر\n\nمدیران تیم محتوا\nآزاده خلیفی- عادله خلیفی</string>
     <string name="error_disable_about_us">خطا هنگام غیر فعال کردن درباره‌ی ما</string>
     <string name="error_check_should_show_about_us">خطا هنگام بررسی امکان نمایش درباره‌ی ما</string>
+    <string name="checking_necessary_asset_files">در حال بررسی فایل های مورد نیاز…</string>
+    <string name="retry">تلاش مجدد</string>
+    <string name="error_check_assets_availability">خطا هنگام بررسی وجود فایل‌های مورد نیاز</string>
+    <string name="error_check_offline_installation_availability">خطا هنگام بررسی امکان نصب آفلاین</string>
+    <string name="batch_folder_found_on_device">پوشه‌ی batch-%d در حافظه‌ی دستگاه یافت شد.</string>
+    <string name="install_online">نصب آنلاین</string>
+    <string name="install_offline">نصب آفلاین</string>
+    <string name="custom">%1$s</string>
+    <string name="installing_assets">در حال نصب فایل‌های مورد نیاز…</string>
+    <string name="error_install_assets">خطا هنگام نصب فایل‌های مورد نیاز</string>
+    <string name="error_updating_units_and_lists_in_database">خطا هنگام بروزرسانی یکانه‌ها و لیست‌ها در دیتابیس</string>
+    <string name="please_wait">لطفا صبر کنید</string>
+    <string name="finishing_installation">در حال تکمیل فرآیند نصب</string>
 </resources>
