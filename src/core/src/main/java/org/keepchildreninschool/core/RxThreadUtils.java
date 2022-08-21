@@ -1,4 +1,4 @@
-package org.onebillion.thread;
+package org.keepchildreninschool.core;
 
 import android.util.Log;
 

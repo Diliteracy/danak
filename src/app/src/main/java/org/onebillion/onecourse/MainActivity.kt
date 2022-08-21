@@ -26,34 +26,12 @@ import org.onebillion.utils.OBUtils
 import java.util.*
 import java.util.concurrent.Executors
 import java.util.concurrent.ThreadPoolExecutor
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    // joker: executors for async operations in favor of AsyncTask
-    private val executorService = Executors.newFixedThreadPool(32)
-    private val mainThreadHandler = HandlerCompat.createAsync(Looper.getMainLooper())
-
-    // joker: provide IAssetManager
-    private var assetManager: IAssetManager? = null
-        get() {
-            if (field == null) {
-                field = try {
-                    AssetManager(
-                        mainActivity,
-                        mainThreadHandler,
-                        executorService,
-                        BuildConfig.ASSETS_SERVER,
-                        BuildConfig.VERSION_CODE,
-                        BuildConfig.ASSETS_TYPE,
-                        supportFragmentManager
-                    )
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    return null
-                }
-            }
-            return field
-        }
+    @Inject
+    lateinit var assetManager: AssetManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // joker moved this to here to prevent nullpointer exception in OBSQLiteHelper.java constructor

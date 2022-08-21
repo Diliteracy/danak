@@ -161,14 +161,14 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
         setCancelable(false);
         getDialog().setCanceledOnTouchOutside(false);
 
-        View view = inflater.inflate(R.layout.fragment_download_dialog, container, false);
-
-        messageView = view.findViewById(R.id.message_textview);
-        percentageView = view.findViewById(R.id.percentage_textview);
-        progressView = view.findViewById(R.id.progress_textview);
-        progressBar = view.findViewById(R.id.download_progressbar);
-        retryView = view.findViewById(R.id.retry_button);
-        gifView = view.findViewById(R.id.gifview);
+//        View view = inflater.inflate(R.layout.fragment_download_dialog, container, false);
+//
+//        messageView = view.findViewById(R.id.message_textview);
+//        percentageView = view.findViewById(R.id.percentage_textview);
+//        progressView = view.findViewById(R.id.progress_textview);
+//        progressBar = view.findViewById(R.id.download_progressbar);
+//        retryView = view.findViewById(R.id.retry_button);
+//        gifView = view.findViewById(R.id.gifview);
 
         // start media cycle. if dialog starts while device doesn't have internet connection,
         // this cycle stops immediately. so we avoid potential memory leaks or crashes
@@ -189,7 +189,7 @@ public class DownloadDialog extends DialogFragment implements IDownloadUI {
                 .setIndeterminateProgress(true)
                 .hideGif();
 
-        return view;
+        return null;
     }
 
     @Override
