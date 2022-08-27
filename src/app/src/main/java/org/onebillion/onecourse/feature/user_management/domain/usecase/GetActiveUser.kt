@@ -5,8 +5,8 @@ import kotlinx.coroutines.CancellationException
 import org.keepchildreninschool.core.Resource
 import org.keepchildreninschool.core.StringResource
 import org.onebillion.onecourse.R
+import org.onebillion.onecourse.feature.user_management.data.toUser
 import org.onebillion.onecourse.feature.user_management.domain.model.User
-import org.onebillion.onecourse.feature.user_management.domain.model.toUser
 import org.onebillion.onecourse.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
 

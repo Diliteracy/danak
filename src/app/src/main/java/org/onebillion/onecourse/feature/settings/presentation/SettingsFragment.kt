@@ -107,7 +107,13 @@ class SettingsFragment : DialogFragment() {
                                 )
                             )
                         }
-                        SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {}
+                        SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections.actionGlobalUserManagementFragment(
+                                    args.sessionData
+                                )
+                            )
+                        }
                         SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
                             passwordInputLayout.error =
                                 resources.getString(R.string.error_wrong_password)

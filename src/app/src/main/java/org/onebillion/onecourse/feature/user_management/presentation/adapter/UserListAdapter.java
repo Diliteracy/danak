@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.feature.user_management.presentation.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,12 +11,12 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.onebillion.onecourse.R;
-import org.keepchildreninschool.core.database.entity.UserWithActivenessEntity;
+import org.onebillion.onecourse.feature.user_management.domain.model.UserWithActiveness;
 
-public class UserListAdapter extends ListAdapter<UserWithActivenessEntity, UserListAdapter.UserListViewHolder> {
-    private IUserMenu.OnItemClickListener onItemClickListener;
+public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAdapter.UserListViewHolder> {
+    private OnItemClickListener onItemClickListener;
 
-    protected UserListAdapter(@NonNull DiffCallback diffCallback) {
+    public UserListAdapter(@NonNull DiffCallback diffCallback) {
         super(diffCallback);
     }
 
@@ -30,14 +30,14 @@ public class UserListAdapter extends ListAdapter<UserWithActivenessEntity, UserL
 
     @Override
     public void onBindViewHolder(@NonNull UserListViewHolder holder, int position) {
-        UserWithActivenessEntity item = getItem(position);
-        holder.setName(item.getUserEntity().toString());
+        UserWithActiveness item = getItem(position);
+        holder.setName(String.format("%s %s", item.getUser().getFirstName(), item.getUser().getLastName()));
         holder.setStatus(item.isActive());
 
         holder.itemView.setOnClickListener((view) -> onItemClickListener.onClick(position));
     }
 
-    public void setOnItemClickListener(IUserMenu.OnItemClickListener onItemClickListener) {
+    public void setOnItemClickListener(OnItemClickListener onItemClickListener) {
         this.onItemClickListener = onItemClickListener;
     }
 
@@ -61,21 +61,25 @@ public class UserListAdapter extends ListAdapter<UserWithActivenessEntity, UserL
         }
     }
 
-    static class DiffCallback extends DiffUtil.ItemCallback<UserWithActivenessEntity> {
+    public static class DiffCallback extends DiffUtil.ItemCallback<UserWithActiveness> {
         @Override
-        public boolean areItemsTheSame(@NonNull UserWithActivenessEntity oldItem,
-                                       @NonNull UserWithActivenessEntity newItem) {
-            return oldItem.getUserEntity().getId() == newItem.getUserEntity().getId();
+        public boolean areItemsTheSame(@NonNull UserWithActiveness oldItem,
+                                       @NonNull UserWithActiveness newItem) {
+            return oldItem.getUser().getId() == newItem.getUser().getId();
         }
 
         @Override
-        public boolean areContentsTheSame(@NonNull UserWithActivenessEntity oldItem,
-                                          @NonNull UserWithActivenessEntity newItem) {
-            return oldItem.getUserEntity().getFirstName().equals(
-                    newItem.getUserEntity().getFirstName()
-            ) && oldItem.getUserEntity().getLastName().equals(
-                    newItem.getUserEntity().getLastName()
+        public boolean areContentsTheSame(@NonNull UserWithActiveness oldItem,
+                                          @NonNull UserWithActiveness newItem) {
+            return oldItem.getUser().getFirstName().equals(
+                    newItem.getUser().getFirstName()
+            ) && oldItem.getUser().getLastName().equals(
+                    newItem.getUser().getLastName()
             ) && oldItem.isActive() == newItem.isActive();
         }
+    }
+
+    public interface OnItemClickListener {
+        void onClick(int index);
     }
 }
