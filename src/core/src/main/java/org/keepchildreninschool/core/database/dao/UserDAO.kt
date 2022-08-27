@@ -9,10 +9,10 @@ import org.keepchildreninschool.core.database.entity.UserEntity
 @Dao
 interface UserDAO {
     @Insert
-    fun createUser(user: UserEntity?): Long?
+    suspend fun createUser(user: UserEntity?): Long?
 
-    @get:Query("SELECT * FROM UserEntity")
-    val users: List<UserEntity?>?
+    @Query("SELECT * FROM UserEntity")
+    suspend fun getUsers(): List<UserEntity?>?
 
     @Query("SELECT * FROM UserEntity WHERE id = :id")
     suspend fun getUser(id: Long): UserEntity?
@@ -21,8 +21,8 @@ interface UserDAO {
         "SELECT EXISTS(SELECT * FROM UserEntity " +
                 "WHERE firstName = :firstName AND lastName = :lastName)"
     )
-    fun isUserExists(firstName: String?, lastName: String?): Boolean?
+    suspend fun isUserExists(firstName: String?, lastName: String?): Boolean?
 
     @Update
-    fun updateUser(userEntity: UserEntity?)
+    suspend fun updateUser(userEntity: UserEntity?)
 }

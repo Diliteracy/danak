@@ -9,17 +9,3 @@ data class User(
     val lastName: String,
     val avatar: String? = null
 )
-
-fun UserEntity.toUser() = User(
-    this.id,
-    this.firstName,
-    this.lastName,
-    null
-)
-
-fun User.toSessionDataUser() = SessionDataUser(
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.avatar
-)

@@ -3,6 +3,7 @@ package org.onebillion.onecourse.feature.user_management.data.repository
 import org.keepchildreninschool.core.cache.UnitExtraDataManager
 import org.keepchildreninschool.core.database.dao.UserDAO
 import org.keepchildreninschool.core.database.entity.UserEntity
+import org.keepchildreninschool.core.database.entity.UserWithActivenessEntity
 import org.onebillion.onecourse.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
 
@@ -16,5 +17,42 @@ class LocalUserRepository @Inject constructor(
             return null
         }
         return userDAO.getUser(activeUserId)
+    }
+
+    override suspend fun getUsers(): List<UserWithActivenessEntity> {
+        val userEntities = userDAO.getUsers()
+        val activeUserId: Long = unitExtraDataManager.currentUser
+        val userWithActivenessEntities: MutableList<UserWithActivenessEntity> = ArrayList()
+        userEntities?.let {
+            for (userEntity in userEntities) {
+                userEntity?.let {
+                    val user = UserWithActivenessEntity(
+                        userEntity,
+                        userEntity.getId() == activeUserId
+                    )
+                    userWithActivenessEntities.add(user)
+                }
+            }
+        }
+        return userWithActivenessEntities
+    }
+
+    override fun changeActiveUser(userId: Long) {
+        unitExtraDataManager.currentUser = userId
+    }
+
+    override suspend fun isUserExist(firstName: String, lastName: String): Boolean {
+        return userDAO.isUserExists(firstName, lastName) ?: false
+    }
+
+    override suspend fun updateUser(userId: Long, firstName: String, lastName: String) {
+        val userEntity = UserEntity(userId, firstName, lastName)
+        userDAO.updateUser(userEntity)
+    }
+
+    override suspend fun createUser(firstName: String, lastName: String) {
+        val userEntity = UserEntity(firstName, lastName)
+        val createdUserId = userDAO.createUser(userEntity)
+        changeActiveUser(createdUserId!!)
     }
 }
