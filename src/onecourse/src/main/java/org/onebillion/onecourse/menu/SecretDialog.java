@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import static org.onebillion.controller.OBSectionController.STATUS_AWAITING_CLICK;
 import static org.onebillion.controller.OBSectionController.STATUS_BUSY;

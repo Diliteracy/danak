@@ -1,6 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
-
-import org.onebillion.onecourse.IMenu;
+package org.onebillion.onecourse.menu;
 
 import java.util.List;
 import java.util.Map;
