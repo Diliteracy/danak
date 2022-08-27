@@ -67,4 +67,16 @@
     <string name="error_updating_units_and_lists_in_database">خطا هنگام بروزرسانی یکانه‌ها و لیست‌ها در دیتابیس</string>
     <string name="please_wait">لطفا صبر کنید</string>
     <string name="finishing_installation">در حال تکمیل فرآیند نصب</string>
+    <string name="add_user">افزودن کاربر</string>
+    <string name="first_name">نام</string>
+    <string name="last_name">نام خانوادگی</string>
+    <string name="save">ذخیره</string>
+    <string name="edit_user">ویرایش کاربر</string>
+    <string name="error_get_all_users">خطا در هنگام دریافت اطلاعات تمام کاربرها</string>
+    <string name="error_change_active_user">خطا هنگام تغییر کاربر فعال</string>
+    <string name="error_user_already_exist">نام و نام خانوادگی تکراری است.</string>
+    <string name="user_created">کاربر افزوده شد.</string>
+    <string name="user_updated">کاربر ویرایش شد.</string>
+    <string name="error_save_user">خطا هنگام ذخیره‌ی کاربر</string>
+    <string name="active">فعال ✓</string>
 </resources>

@@ -14,7 +14,7 @@ import org.onebillion.onecourse.feature.list_management.domain.model.toSessionDa
 import org.onebillion.onecourse.feature.list_management.domain.usecase.GetActiveStudyList
 import org.onebillion.onecourse.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.onebillion.onecourse.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
-import org.onebillion.onecourse.feature.user_management.domain.model.toSessionDataUser
+import org.onebillion.onecourse.feature.user_management.data.toSessionDataUser
 import org.onebillion.onecourse.feature.user_management.domain.usecase.GetActiveUser
 import javax.inject.Inject
 
