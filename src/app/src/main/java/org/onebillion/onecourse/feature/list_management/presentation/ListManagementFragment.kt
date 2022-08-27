@@ -77,7 +77,7 @@ class ListManagementFragment : Fragment() {
         }
 
         backButton.visibility =
-            if (findNavController().previousBackStackEntry != null) View.VISIBLE else View.GONE
+            if (args.sessionData.activeList != null) View.VISIBLE else View.INVISIBLE
         backButton.setOnClickListener {
             findNavController().navigateUp()
         }
