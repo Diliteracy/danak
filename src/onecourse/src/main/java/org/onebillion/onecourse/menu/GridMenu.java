@@ -1,7 +1,8 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import static org.onebillion.widget.OBControl.LCC_DISABLED;
 
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -17,7 +18,6 @@ import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.OC_Menu;
-import org.onebillion.onecourse.MainActivity;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
@@ -280,8 +280,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             for (int index = 0; index < stars.size(); index++) {
                 OBGroup star = stars.get(index);
 
-                DisplayMetrics displayMetrics = new DisplayMetrics();
-                MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
                 int width = displayMetrics.widthPixels;
                 int height = Math.round(objectDict.get("icon_big").copy().frame.top);
 
@@ -921,8 +920,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         } else {
             OBControl workrect = objectDict.get("work_rect");
             workrect.setScale(1.2f);
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+            DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
             int width = displayMetrics.widthPixels;
             OBControl templateControl = objectDict.get("icon_small");
             workrect.setWidth(width - (templateControl.width() + templateControl.width() / 1.5f));
@@ -971,8 +969,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private void addSmallIcon(int index, String iconPath, int totalIconCount) {
         OBControl workrect = objectDict.get("work_rect");
         workrect.setScale(1.2f);
-        DisplayMetrics displayMetrics = new DisplayMetrics();
-        MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+        DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
         int width = displayMetrics.widthPixels;
         OBControl templateControl = objectDict.get("icon_small");
         workrect.setWidth(width - (templateControl.width() + templateControl.width() / 1.5f));

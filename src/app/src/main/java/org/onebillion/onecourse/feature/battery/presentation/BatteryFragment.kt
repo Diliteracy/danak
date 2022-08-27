@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.R
-import org.onebillion.onecourse.mainui.menu.LowBatteryMenu
+import org.onebillion.onecourse.menu.LowBatteryMenu
 import org.onebillion.opengl.OBGLView
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject

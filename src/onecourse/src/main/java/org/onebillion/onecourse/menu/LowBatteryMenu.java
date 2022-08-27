@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import android.annotation.SuppressLint;
 import android.graphics.PointF;

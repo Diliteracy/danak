@@ -22,7 +22,7 @@ import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.feature.battery.presentation.BatteryViewModel
 import org.onebillion.onecourse.feature.night.presentation.NightViewModel
-import org.onebillion.onecourse.mainui.menu.StudyMenu
+import org.onebillion.onecourse.menu.StudyMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock

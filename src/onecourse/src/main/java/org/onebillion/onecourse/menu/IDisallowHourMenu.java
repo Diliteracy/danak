@@ -1,6 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
-
-import org.onebillion.onecourse.IMenu;
+package org.onebillion.onecourse.menu;
 
 public interface IDisallowHourMenu extends IMenu {
 

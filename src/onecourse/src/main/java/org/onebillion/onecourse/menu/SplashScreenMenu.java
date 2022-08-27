@@ -1,4 +1,4 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import android.graphics.Color;
 import android.graphics.PointF;

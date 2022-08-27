@@ -1,10 +1,11 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
 import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_TEXT;
 import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
 
 import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
@@ -18,7 +19,6 @@ import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
-import org.onebillion.onecourse.MainActivity;
 import org.onebillion.onecourse.OC_Menu;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_playzone.OC_Doodle;
@@ -1153,8 +1153,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                         "masterlists/playzone_fa/icons/icon_trace.png");
             }
 
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+            DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
             int height = displayMetrics.heightPixels;
             int width = displayMetrics.widthPixels;
 
