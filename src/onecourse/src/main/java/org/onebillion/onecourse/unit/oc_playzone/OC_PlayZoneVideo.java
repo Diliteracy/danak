@@ -193,8 +193,8 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                 dst.compress(Bitmap.CompressFormat.JPEG, 90, out);
                 out.close();
 
-                PreferencesManager.getInstance().getPlayZoneMediaManager()
-                        .saveVideo(
+                String mediaData = PreferencesManager.getInstance().getPlayZoneMediaManager()
+                        .getVideoDataString(
                                 thumbnalFileName,
                                 videoFileName,
                                 String.valueOf(videoOrientationFront)
@@ -203,7 +203,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                 OBUtils.runOnOtherThread(this::animateRecordFinish);
 
                 Bundle additionalData = new Bundle();
-                additionalData.putString("thumbnail", thumbnalFileName);
+                additionalData.putString("mediaData", mediaData);
 
                 OBMainViewController.getInstance().sectionFin(this, additionalData);
             } catch (Exception e) {

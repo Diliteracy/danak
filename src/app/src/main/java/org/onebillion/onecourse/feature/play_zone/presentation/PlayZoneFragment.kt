@@ -118,8 +118,8 @@ class PlayZoneFragment : Fragment() {
                                         bundle.getBoolean("backButtonClicked", false)
                                     val isUnitCompleted =
                                         bundle.getBoolean("unitCompleted", false)
-                                    val mediaThumbnail =
-                                        bundle.getString("thumbnail", null)
+                                    val mediaData =
+                                        bundle.getString("mediaData", null)
 
                                     if (isBackButtonClicked || isUnitCompleted) {
                                         ConfigManager.getInstance().updateConfigPaths(
@@ -129,8 +129,8 @@ class PlayZoneFragment : Fragment() {
                                         )
                                         menu.resetCircleButtonStatus()
                                     }
-                                    if (isUnitCompleted && mediaThumbnail != null) {
-                                        viewModel.prepareNewMedia()
+                                    if (isUnitCompleted && mediaData != null) {
+                                        viewModel.saveNewMedia(mediaData)
                                     }
                                 }
                                 findNavController().navigate(
@@ -143,7 +143,7 @@ class PlayZoneFragment : Fragment() {
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
                                 menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
                             }
-                            is PlayZoneViewModel.PlayZoneUiEvents.NewMediaPrepared -> {
+                            is PlayZoneViewModel.PlayZoneUiEvents.NewMediaSaved -> {
                                 menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.MediaDeleted -> {
