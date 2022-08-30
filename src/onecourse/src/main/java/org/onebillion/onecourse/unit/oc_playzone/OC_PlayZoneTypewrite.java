@@ -729,14 +729,15 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         List<String> names = mediasNamesForNewFile(MEDIA_TEXT);
         String thumbname = names.get(0);
         String thumbpath = FileUtils.getInstance().pathToMedia(thumbname);
+        String mediaData = null;
 
         try {
             FileOutputStream out = new FileOutputStream(thumbpath);
             thumbnail(txt).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            PreferencesManager.getInstance().getPlayZoneMediaManager()
-                    .saveTypeWrite(
+            mediaData = PreferencesManager.getInstance().getPlayZoneMediaManager()
+                    .getTypeWriteDataString(
                             thumbname,
                             currentTheme,
                             (String) (themesData.get(currentTheme)).get("font"),
@@ -767,7 +768,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         }
 
         Bundle additionalData = new Bundle();
-        additionalData.putString("thumbnail", thumbname);
+        additionalData.putString("mediaData", mediaData);
 
         if (!_aborting)
             OBMainViewController.getInstance().sectionFin(this, additionalData);

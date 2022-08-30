@@ -579,12 +579,12 @@ public class OC_Doodle extends OC_SectionController {
             thumbnail(name).compress(Bitmap.CompressFormat.PNG, 90, out);
             out.close();
 
-            PreferencesManager.getInstance().getPlayZoneMediaManager()
-                    .saveDoodle(thumbname, currentEvent(), name);
+            return PreferencesManager.getInstance().getPlayZoneMediaManager()
+                    .getDoodleDataString(thumbname, currentEvent(), name);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return thumbname;
+        return null;
     }
 
     public void saveDoodle() {
@@ -592,10 +592,10 @@ public class OC_Doodle extends OC_SectionController {
         params.put("theme", currentEvent());
         //  Bitmap bm = drawn(null,true);
         // KCIS_ConfigManager.getInstance().setValue("oc_doodle", drawOn);
-        String thumbnail = saveContentsToDisk();
+        String mediaData = saveContentsToDisk();
 
         Bundle additionalData = new Bundle();
-        additionalData.putString("thumbnail", thumbnail);
+        additionalData.putString("mediaData", mediaData);
 
         if (!_aborting) {
             OBUtils.runOnOtherThread(() ->
