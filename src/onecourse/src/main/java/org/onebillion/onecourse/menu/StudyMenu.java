@@ -1,6 +1,7 @@
-package org.onebillion.onecourse.mainui.menu;
+package org.onebillion.onecourse.menu;
 
 import android.annotation.SuppressLint;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Path;
@@ -9,14 +10,13 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.keepchildreninschool.core.date.DayHelper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.onecourse.OC_Menu;
-import org.keepchildreninschool.core.date.DayHelper;
-import org.onebillion.onecourse.MainActivity;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
@@ -283,8 +283,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
             for (int index = 0; index < stars.size(); index++) {
                 OBGroup star = stars.get(index);
 
-                DisplayMetrics displayMetrics = new DisplayMetrics();
-                MainActivity.mainActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+                DisplayMetrics displayMetrics = Resources.getSystem().getDisplayMetrics();
                 int width = displayMetrics.widthPixels;
                 int height = Math.round(objectDict.get("icon_big").copy().frame.top);
 

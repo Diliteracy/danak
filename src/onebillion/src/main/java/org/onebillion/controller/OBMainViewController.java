@@ -678,8 +678,12 @@ public class OBMainViewController extends OBViewController {
     public void onPause() {
         if (viewControllers != null && viewControllers.size() > 0) {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
-            if (controller != null)
+            if (controller != null) {
                 controller.onPause();
+                controller.playAudio(null);
+                controller._aborting = true;
+                controller.stopAllAudio();
+            }
         }
     }
 
