@@ -1,5 +1,7 @@
 package org.onebillion.onecourse.feature.play_zone.domain.model
 
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import org.onebillion.utils.OBUtils
 
 abstract class PlayZoneMedia {
@@ -80,3 +82,10 @@ fun toVideoMedia(hashMap: HashMap<String, String>) = Video(
     hashMap["video"]!!,
     hashMap["mirrored"]!!
 )
+
+fun mediaStringToHashMap(mediaString: String): HashMap<String, String> {
+    return Gson().fromJson(
+        mediaString,
+        object : TypeToken<HashMap<String, String>>() {}.type
+    )
+}

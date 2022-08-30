@@ -13,9 +13,9 @@ import javax.inject.Inject
 class GetUserPlayZoneMedia @Inject constructor(
     private val playZoneRepository: PlayZoneRepository
 ) {
-    suspend operator fun invoke(): Resource<List<PlayZoneMedia>> {
+    suspend operator fun invoke(userId: Long): Resource<List<PlayZoneMedia>> {
         try {
-            val medias = playZoneRepository.getUserPlayZoneMedias().map {
+            val medias = playZoneRepository.getUserPlayZoneMedias(userId).map {
                 when (it["type"]) {
                     PlayZoneMediaManager.MEDIA_DOODLE.toString() -> toDoodleMedia(it)
                     PlayZoneMediaManager.MEDIA_TEXT.toString() -> toTypeWriteMedia(it)
