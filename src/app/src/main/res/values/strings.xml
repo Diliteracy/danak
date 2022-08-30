@@ -79,4 +79,5 @@
     <string name="user_updated">کاربر ویرایش شد.</string>
     <string name="error_save_user">خطا هنگام ذخیره‌ی کاربر</string>
     <string name="active">فعال ✓</string>
+    <string name="error_save_play_zone_media">خطا در هنگام ذخیره مدیا در بخش بازی‌ها</string>
 </resources>

@@ -12,16 +12,16 @@ import javax.inject.Inject
 class DeleteUserPlayZoneMedia @Inject constructor(
     private val playZoneRepository: PlayZoneRepository
 ) {
-    suspend operator fun invoke(playZoneMedia: PlayZoneMedia): Resource<Unit?> {
-        try {
-            playZoneRepository.deleteUserPlayZoneMedia(playZoneMedia.toHashMap())
-            return Resource.Success(null)
+    suspend operator fun invoke(userId: Long, playZoneMedia: PlayZoneMedia): Resource<Unit?> {
+        return try {
+            playZoneRepository.deleteUserPlayZoneMedia(userId, playZoneMedia.toHashMap())
+            Resource.Success(null)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_delete_play_zone_media))
+            Resource.Error(StringResource(R.string.error_delete_play_zone_media))
         }
     }
 }

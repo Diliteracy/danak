@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.feature.play_zone.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -9,17 +10,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.core.Resource
+import org.keepchildreninschool.core.SessionData
 import org.onebillion.onecourse.feature.play_zone.domain.model.*
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.DeleteUserPlayZoneMedia
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetSessionPlayZoneUnits
 import org.onebillion.onecourse.feature.play_zone.domain.usecase.GetUserPlayZoneMedia
+import org.onebillion.onecourse.feature.play_zone.domain.usecase.SaveUserPlayZoneMedia
 import javax.inject.Inject
 
 @HiltViewModel
 class PlayZoneViewModel @Inject constructor(
+    private val sessionState: SavedStateHandle,
     private val getSessionPlayZoneUnits: GetSessionPlayZoneUnits,
     private val getUserPlayZoneMedia: GetUserPlayZoneMedia,
-    private val deleteUserPlayZoneMedia: DeleteUserPlayZoneMedia
+    private val deleteUserPlayZoneMedia: DeleteUserPlayZoneMedia,
+    private val saveUserPlayZoneMedia: SaveUserPlayZoneMedia
 ) : ViewModel() {
     private val _playZoneUnits = MutableStateFlow<List<PlayZoneUnit>?>(null)
     val playZoneUnits = _playZoneUnits.asStateFlow()
@@ -82,12 +87,16 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
-    fun prepareNewMedia() {
+    fun saveNewMedia(mediaData: String) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
         viewModelScope.launch {
+            saveUserPlayZoneMedia(userId, mediaData)
+
             retrievePlayZoneMedia()
 
             _uiEvents.send(
-                PlayZoneUiEvents.NewMediaPrepared(
+                PlayZoneUiEvents.NewMediaSaved(
                     _playZoneMedias.value!![0].thumbnail,
                     _playZoneMedias.value!![0].borderColor
                 )
@@ -96,8 +105,10 @@ class PlayZoneViewModel @Inject constructor(
     }
 
     fun deleteMedia(mediaIndex: Int) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
         viewModelScope.launch {
-            deleteUserPlayZoneMedia(_playZoneMedias.value!![mediaIndex])
+            deleteUserPlayZoneMedia(userId, _playZoneMedias.value!![mediaIndex])
 
             retrievePlayZoneMedia()
 
@@ -108,7 +119,9 @@ class PlayZoneViewModel @Inject constructor(
     }
 
     private suspend fun retrievePlayZoneMedia() {
-        when (val resource = getUserPlayZoneMedia()) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        when (val resource = getUserPlayZoneMedia(userId)) {
             is Resource.Error -> {}
             is Resource.Loading -> {}
             is Resource.Success -> {
@@ -139,7 +152,7 @@ class PlayZoneViewModel @Inject constructor(
             val mediaIndex: Int
         ) : PlayZoneUiEvents()
 
-        data class NewMediaPrepared(
+        data class NewMediaSaved(
             val thumbnail: String,
             val borderColor: Int
         ) : PlayZoneUiEvents()

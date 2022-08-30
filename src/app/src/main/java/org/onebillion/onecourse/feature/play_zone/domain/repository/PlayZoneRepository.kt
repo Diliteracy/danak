@@ -13,15 +13,25 @@ interface PlayZoneRepository {
     /**
      * Returns data about user's saved play zone medias.
      *
+     * @param userId
      * @return a hashmap contains data about play zone medias.
      * each type of media has unique properties.
      */
-    suspend fun getUserPlayZoneMedias(): List<HashMap<String, String>>
+    suspend fun getUserPlayZoneMedias(userId: Long): List<HashMap<String, String>>
 
     /**
      * Deletes a play zone media using given data.
      *
+     * @param userId
      * @param playZoneMediaData
      */
-    suspend fun deleteUserPlayZoneMedia(playZoneMediaData: HashMap<String, String>)
+    suspend fun deleteUserPlayZoneMedia(userId: Long, playZoneMediaData: HashMap<String, String>)
+
+    /**
+     * Saves a new play zone media for user.
+     *
+     * @param userId
+     * @param playZoneMediaData
+     */
+    suspend fun saveUserPlayZoneMedia(userId: Long, playZoneMediaData: HashMap<String, String>)
 }
