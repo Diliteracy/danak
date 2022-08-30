@@ -19,8 +19,7 @@ import kotlinx.coroutines.launch
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.R
 import org.onebillion.onecourse.feature.study.presentation.StudyFragmentDirections
-import org.onebillion.onecourse.mainui.menu.DisallowHourMenu
-import org.onebillion.onecourse.mainui.menu.LibraryMenu
+import org.onebillion.onecourse.menu.DisallowHourMenu
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock

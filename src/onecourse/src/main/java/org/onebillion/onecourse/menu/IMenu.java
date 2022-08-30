@@ -1,4 +1,4 @@
-package org.onebillion.onecourse;
+package org.onebillion.onecourse.menu;
 
 public interface IMenu {
     /**
