@@ -15,6 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.core.Constants
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.R
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBSystemsManager
@@ -126,7 +127,7 @@ class UnitFragment : Fragment() {
             if (!args.isBackButtonVisible) {
                 mainViewController.buttonFlags = OBMainViewController.SHOW_TOP_RIGHT_BUTTON
             }
-            OBSystemsManager.sharedManager.setCurrentUnit(args.unitId)
+            mainViewController.setTopLabel(getString(R.string.unit_information, args.unitId))
 
             viewModel.prepareUnit(args.unitId)
         }

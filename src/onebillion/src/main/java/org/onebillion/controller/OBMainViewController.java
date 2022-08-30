@@ -213,6 +213,10 @@ public class OBMainViewController extends OBViewController {
         bottomLeftLabel.setOpacity(visible ? 1.0f : 0.0f);
     }
 
+    public void setTopLabel(String text) {
+        topLabel.setString(text);
+    }
+
     public void setBottomRightButton(String itype) {
         String k = (itype.equals("std")) ? "next" : "next_star";
         if (bottomRightButton != null && k.equals(bottomRightButton.textureKey))
@@ -669,8 +673,10 @@ public class OBMainViewController extends OBViewController {
     public void onResume() {
         if (viewControllers != null && viewControllers.size() > 0) {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
-            if (controller != null)
+            if (controller != null) {
                 controller.onResume();
+                controller._aborting = false;
+            }
         }
 
     }
