@@ -16,7 +16,9 @@
 #   public *;
 #}
 
--keep class org.onebillion.onecourse.** { *; }
--keep interface org.onebillion.onecourse.** { *; }
+-keepnames class androidx.navigation.fragment.NavHostFragment
+
+-keep class org.keepchildreninschool.danak.** { *; }
+-keep interface org.keepchildreninschool.danak.** { *; }
 -dontshrink
 -dontoptimize
