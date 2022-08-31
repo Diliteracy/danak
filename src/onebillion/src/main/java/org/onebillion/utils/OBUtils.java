@@ -1,0 +1,1107 @@
+package org.onebillion.utils;
+
+import android.content.ContentResolver;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Environment;
+import android.text.TextPaint;
+
+import org.keepchildreninschool.danak.core.download.IAssetManager;
+import org.onebillion.controller.OBSectionController;
+import org.onebillion.graphic.UCurve;
+import org.onebillion.graphic.ULine;
+import org.onebillion.graphic.UPath;
+import org.onebillion.graphic.USubPath;
+import org.onebillion.media.OBAudioManager;
+import org.onebillion.media.OBImageManager;
+import org.onebillion.model.OBFont;
+import org.onebillion.thread.OBRunnableSyncUI;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
+import org.onebillion.widget.OBImage;
+import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBPath;
+import org.onebillion.widget.OBTextLayer;
+import org.onebillion.word.OBPhoneme;
+import org.onebillion.word.OBSyllable;
+import org.onebillion.word.OBWord;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+
+public class OBUtils {
+    private static OBUtils instance;
+    private final IAssetManager assetManager;
+    private final ContentResolver contentResolver;
+    private final Typeface standardTypeFace;
+    private final Resources resources;
+
+    private OBUtils(IAssetManager assetManager,
+                    ContentResolver contentResolver,
+                    Typeface standardTypeFace,
+                    Resources resources) {
+        this.assetManager = assetManager;
+        this.contentResolver = contentResolver;
+        this.standardTypeFace = standardTypeFace;
+        this.resources = resources;
+    }
+
+    public static void createInstance(IAssetManager assetManager,
+                               ContentResolver contentResolver,
+                               Typeface standardTypeFace,
+                               Resources resources) {
+        instance = new OBUtils(assetManager,
+                contentResolver,
+                standardTypeFace,
+                resources);
+    }
+
+    public static OBUtils getInstance() {
+        return instance;
+    }
+
+    public ContentResolver getContentResolver() {
+        return contentResolver;
+    }
+
+    public IAssetManager getAssetManager() {
+        return assetManager;
+    }
+
+    public String lastPathComponent(String path) {
+        int idx = path.lastIndexOf("/");
+        if (idx == -1)
+            return path;
+        if (idx == path.length() - 1)
+            return lastPathComponent(path.substring(0, path.length() - 1));
+        return path.substring(idx + 1, path.length());
+    }
+
+    public String stringByDeletingLastPathComponent(String path) {
+        int idx = path.lastIndexOf("/");
+        if (idx == -1)
+            return path;
+        if (idx == path.length() - 1)
+            return stringByDeletingLastPathComponent(path.substring(0, path.length() - 1));
+        return path.substring(0, idx);
+    }
+
+    public String stringByAppendingPathComponent(String path, String component) {
+        int idx = path.lastIndexOf("/");
+        if (idx == path.length() - 1)
+            return path + component;
+//        joker ensure there's no // in final path
+        idx = component.indexOf("/");
+        if (idx != 0)
+            return path + "/" + component;
+        return path + component;
+    }
+
+    public String pathExtension(String path) {
+        String lastcomp = lastPathComponent(path);
+        int idx = lastcomp.lastIndexOf(".");
+        if (idx == -1)
+            return "";
+        if (idx == lastcomp.length() - 1)
+            return "";
+        return lastcomp.substring(idx + 1, lastcomp.length());
+    }
+
+    public Boolean fileExistsAtPath(String path) {
+        Boolean result = getInputStreamForPath(path) != null;
+        return result;
+    }
+
+    // joker: ASSET MANAGEMENT ////////////////////////////////////////////////
+
+    public InputStream getInputStreamForPath(String path) {
+        if (path == null) return null;
+
+        try {
+            InputStream res = assetManager.getInputStream(path);
+            if (res != null) {
+                return res;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        try {
+            File f = new File(path);
+            if (f.exists()) {
+                AssetFileDescriptor fd = contentResolver
+                        .openAssetFileDescriptor(Uri.fromFile(f), "r");
+                return fd.createInputStream();
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
+        return null;
+    }
+
+
+    public AssetFileDescriptor getAssetFileDescriptorForPath(String path) {
+        AssetFileDescriptor res = null;
+        try {
+            res = assetManager.getAssetFileDescriptor(path);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        if (res == null) {
+            //shaheen bcz of problem with finding files in downloads assets
+            try {
+                return contentResolver
+                        .openAssetFileDescriptor(Uri.fromFile(new
+                                File(path)), "r");
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            //shaheen:end
+        }
+        return res;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    public void getFloatColour(int col, float outcol[]) {
+        outcol[0] = Color.red(col) / 255f;
+        outcol[1] = Color.green(col) / 255f;
+        outcol[2] = Color.blue(col) / 255f;
+        outcol[3] = Color.alpha(col) / 255f;
+    }
+
+    public void setFloatColour(float r, float g, float b, float a, float outcol[]) {
+        outcol[0] = r;
+        outcol[1] = g;
+        outcol[2] = b;
+        outcol[3] = a;
+    }
+
+    public int parseColourComponent(String comp) {
+        int i = comp.indexOf("%");
+        if (i == 0)
+            return 0;
+        if (i > -1) {
+            float f = Float.parseFloat(comp.substring(0, i - 1));
+            return (int) Math.round(f / 100f * 255f);
+        }
+        i = comp.indexOf(".");
+        if (i > -1) {
+            float f = Float.parseFloat(comp);
+            return (int) Math.round(f * 255f);
+        }
+        return Integer.parseInt(comp);
+    }
+
+    public int colorFromRGBString(String colstr) {
+        String strings[] = colstr.split(",");
+        return Color.argb(255, parseColourComponent(strings[0]), parseColourComponent(strings[1]), parseColourComponent(strings[2]));
+    }
+
+    public int svgColorFromRGBString(String str) {
+        if (str.equals("none"))
+            return 0;
+        if (str.length() < 4)
+            return 0;
+        if (str.startsWith("#")) {
+            str = str.substring(1).toLowerCase();
+            if (str.length() == 3) {
+                int rgb[] = {0, 0, 0};
+                for (int i = 0; i < 3; i++) {
+                    int ch = str.codePointAt(i);
+                    int val = 0;
+                    if (Character.isDigit(ch))
+                        val = ch - '0';
+                    else if (ch >= 'a' && ch <= 'f')
+                        val = ch - 'a' + 10;
+                    rgb[i] = val;
+                }
+                return Color.argb(255, Math.round(rgb[0] / 15f * 255f), Math.round(rgb[1] / 15f * 255f), Math.round(rgb[2] / 15f * 255f));
+            } else if (str.length() == 6) {
+                int rrggbb[] = {0, 0, 0, 0, 0, 0};
+                for (int i = 0; i < 6; i++) {
+                    int ch = str.codePointAt(i);
+                    int val = 0;
+                    if (Character.isDigit(ch))
+                        val = ch - '0';
+                    else if (ch >= 'a' && ch <= 'f')
+                        val = ch - 'a' + 10;
+                    rrggbb[i] = val;
+                }
+                return Color.argb(255, (rrggbb[0] * 16 + rrggbb[1]), (rrggbb[2] * 16 + rrggbb[3]), (rrggbb[4] * 16 + rrggbb[5]));
+            }
+        } else if (str.startsWith("rgb(") && str.substring(str.length() - 1).equals(")")) {
+            str = str.substring(4, str.length() - 1);
+            String components[] = str.split(",");
+            if (components.length == 3) {
+                int rgb[] = {0, 0, 0};
+                for (int i = 0; i < 3; i++) {
+                    String comp = components[i];
+                    float f;
+                    if (comp.endsWith("%"))
+                        f = Float.parseFloat(comp.substring(0, comp.length() - 1)) / 100f * 255f;
+                    else
+                        f = Float.parseFloat(comp);
+                    rgb[i] = Math.round(f);
+                }
+                return Color.argb(255, rgb[0], rgb[1], rgb[2]);
+            }
+        }
+        return 0;
+    }
+
+    public PointF pointFromString(String str) {
+        try {
+            String strings[] = str.split(",");
+            return new PointF(Float.parseFloat(strings[0]), Float.parseFloat(strings[1]));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+
+    }
+
+    public Point roundPoint(PointF ptf) {
+        return new Point((int) ptf.x, (int) ptf.y);
+    }
+
+    public OBImage buttonFromImageName(String imageName) {
+        OBImage im = OBImageManager.sharedImageManager().imageForName(imageName);
+        float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
+        im.setScale(imageScale);
+        return im;
+    }
+
+    public OBControl buttonFromSVGName(String imageName) {
+        OBGroup im = OBImageManager.sharedImageManager().vectorForName(imageName);
+        float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
+        im.setScale(imageScale);
+        im.setRasterScale(imageScale);
+        im.textureKey = imageName;
+        return im;
+    }
+
+    public List<String> stringSplitByCharType(String str) {
+        List<String> arr = new ArrayList<String>();
+        if (str.length() > 0) {
+            int idx = 1, startindex = 0;
+            while (idx < str.length()) {
+                while (idx < str.length() && Character.isDigit(str.charAt(idx)) == Character.isDigit(str.charAt(idx - 1)))
+                    idx++;
+                if (idx > startindex)
+                    arr.add(str.substring(startindex, idx));
+                startindex = idx;
+                idx++;
+            }
+            if (startindex < str.length())
+                arr.add(str.substring(startindex));
+        }
+        return arr;
+    }
+
+    boolean isInteger(String s) {
+        try {
+            int v1 = Integer.parseInt(s);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    public int orderStringArray(List<String> a1, List<String> a2) {
+        for (int idx = 0; true; idx++) {
+            if (idx >= a1.size()) {
+                if (idx >= a2.size())
+                    return 0;
+                else
+                    return -1;
+            }
+            if (idx >= a2.size()) {
+                return 1;
+            }
+            String s1 = a1.get(idx), s2 = a2.get(idx);
+            int res;
+            if (isInteger(s1) && isInteger(s2)) {
+                int v1 = Integer.parseInt(s1);
+                int v2 = Integer.parseInt(s2);
+                if (v1 < v2)
+                    res = -1;
+                else if (v1 > v2)
+                    res = 1;
+                else
+                    res = 0;
+            } else
+                res = s1.compareToIgnoreCase(s2);
+            if (res != 0)
+                return res;
+        }
+    }
+
+    public int caseInsensitiveCompareWithNumbers(String s1, String s2) {
+        return orderStringArray(stringSplitByCharType(s1), stringSplitByCharType(s2));
+    }
+
+    public String StrAndNo(String s, int n) {
+        if (n == 1)
+            return s;
+        return s + n;
+    }
+
+    public float floatOrPercentage(String str) {
+        str = str.trim();
+        if (str.length() == 0)
+            return 0;
+        boolean ispc = false;
+        if (str.substring(str.length() - 1).equals("%")) {
+            ispc = true;
+            str = str.substring(0, str.length() - 1);
+        }
+        float f = Float.parseFloat(str);
+        if (ispc)
+            f = f / 100;
+        return f;
+    }
+
+    public Typeface standardTypeFace() {
+        return standardTypeFace;
+    }
+
+    public OBFont StandardReadingFontOfSize(float size) {
+        float graphicScale = ConfigManager.getInstance().getInternalGraphicScale();
+        OBFont font = new OBFont(standardTypeFace(), size * graphicScale);
+        return font;
+    }
+
+    public OBFont UnscaledReadingFontOfSize(float size) {
+        OBFont font = new OBFont(standardTypeFace(), size);
+        return font;
+    }
+
+    public int setColourOpacity(int colour, float opacity) {
+        int intop = Math.round(opacity * 255f);
+        colour = colour | (intop << 24);
+        return colour;
+    }
+
+    public int applyColourOpacity(int colour, float opacity) {
+        if (opacity == 1)
+            return colour;
+        int opac = Color.alpha(colour);
+        float fopac = opac / 255f;
+        fopac = fopac * opacity;
+        int intop = Math.round(fopac * 255f);
+        //colour = colour | (intop << 24);
+        colour = Color.argb(intop, Color.red(colour), Color.green(colour), Color.blue(colour));
+        return colour;
+    }
+
+    public float durationForPointDist(PointF p0, PointF p1, float speed) {
+        return OB_Maths.PointDistance(p0, p1) / speed;
+    }
+
+    public <T> List<T> randomlySortedArray(List<T> sofar, List<T> inarray) {
+        if (inarray.size() == 0)
+            return sofar;
+        if (inarray.size() == 1) {
+            sofar.add(inarray.get(0));
+            return sofar;
+        }
+        int idx = OB_Maths.randomInt(0, (int) inarray.size() - 1);
+        T obj = inarray.get(idx);
+        inarray.remove(idx);
+        sofar.add(obj);
+        return randomlySortedArray(sofar, inarray);
+    }
+
+    public <T> List<T> randomlySortedArray(List<T> inarray) {
+        return randomlySortedArray(new ArrayList<T>(), new ArrayList<T>(inarray));
+    }
+
+    <T> boolean VeryRandomlySortedArray(List<T> result, List<T> inArray, int idx, List<T> unused) {
+        if (unused.size() == 0)
+            return true;
+        for (int i = 0; i < unused.size(); i++) {
+            if (!unused.get(i).equals(inArray.get(idx))) {
+                result.add(unused.get(i));
+                List<T> arr = new ArrayList<>(unused);
+                arr.remove(i);
+                if (VeryRandomlySortedArray(result, inArray, idx + 1, arr))
+                    return true;
+                else {
+                    result.remove(result.size() - 1);
+                }
+            }
+        }
+        return false;
+    }
+
+    public <T> List VeryRandomlySortedArray(List<T> inArray) {
+        List<T> result = new ArrayList<>();
+        List<T> rarray = randomlySortedArray(inArray);
+        if (VeryRandomlySortedArray(result, inArray, 0, rarray))
+            return result;
+        return rarray;
+    }
+
+
+    public String readTextFileFromResource(int resourceId) {
+        StringBuilder body = new StringBuilder();
+
+        try {
+            InputStream inputStream = resources.openRawResource(resourceId);
+            InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
+            BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+
+            String nextLine;
+
+            while ((nextLine = bufferedReader.readLine()) != null) {
+                body.append(nextLine);
+                body.append('\n');
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(
+                    "Could not open resource: " + resourceId, e);
+        } catch (Resources.NotFoundException nfe) {
+            throw new RuntimeException("Resource not found: " + resourceId, nfe);
+        }
+
+        return body.toString();
+    }
+
+    public float scaleFromTransform(Matrix t) {
+        float values[] = new float[9];
+        t.getValues(values);
+        float a = values[0];
+        float b = values[3];
+        float c = values[1];
+        float d = values[4];
+        float sx = (float) Math.sqrt(a * a + c * c);
+        float sy = (float) Math.sqrt(b * b + d * d);
+        return Math.max(sx, sy);
+    }
+
+    public List<Object> insertAudioInterval(Object audios, int interval) {
+        List<Object> arr = new ArrayList<>();
+        //
+        if (audios == null)
+            return null;
+
+        if (audios instanceof String) {
+            String audioFile = (String) audios;
+            arr.add(audioFile);
+        } else {
+            List<Object> ls = (List<Object>) audios;
+            for (Object audio : ls) {
+                arr.add(audio);
+                if (ls.get(ls.size() - 1) != audio) {
+                    arr.add(interval);
+                }
+            }
+        }
+        return arr;
+    }
+
+    public static void runOnMainThread(final RunLambda lamb) {
+        new OBRunnableSyncUI() {
+            @Override
+            public void ex() {
+                try {
+                    lamb.run();
+                } catch (OBUserPressedBackException e) {
+                    OBAudioManager.audioManager.stopAllAudio();
+                } catch (Exception exception) {
+                    Logger logger = Logger.getAnonymousLogger();
+                    logger.log(Level.SEVERE, "Error in runOnMainThread", exception);
+                }
+            }
+        }.run();
+    }
+
+    public static void runOnOtherThread(final RunLambda lamb) {
+        new AsyncTask<Void, Void, Void>() {
+            protected Void doInBackground(Void... params) {
+                try {
+                 lamb.run();
+                } catch (OBUserPressedBackException e) {
+                    OBAudioManager.audioManager.stopAllAudio();
+                } catch (Exception exception) {
+                    Logger logger = Logger.getAnonymousLogger();
+                    logger.log(Level.SEVERE, "Error in runOnOtherThread", exception);
+                }
+                return null;
+            }
+        }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, (Void[]) null);
+    }
+
+    public static void runOnOtherThreadDelayed(final float delay, final RunLambda lamb) {
+        new AsyncTask<Void, Void, Void>() {
+            protected Void doInBackground(Void... params) {
+                try {
+                    Thread.sleep(Math.round(delay * 1000));
+                    lamb.run();
+                } catch (OBUserPressedBackException e) {
+                    OBAudioManager.audioManager.stopAllAudio();
+                } catch (Exception exception) {
+                    Logger logger = Logger.getAnonymousLogger();
+                    logger.log(Level.SEVERE, "Error in runOnOtherThreadDelayed", exception);
+                }
+                return null;
+            }
+        }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, (Void[]) null);
+    }
+
+    public Path SimplePath(PointF from, PointF to, float offset) {
+        Path path = new Path();
+        path.moveTo(from.x, from.y);
+        PointF c1 = OB_Maths.tPointAlongLine(0.33f, from, to);
+        PointF c2 = OB_Maths.tPointAlongLine(0.66f, from, to);
+        PointF lp = OB_Maths.ScalarTimesPoint(offset, OB_Maths.NormalisedVector(OB_Maths.lperp(OB_Maths.DiffPoints(to, from))));
+        PointF cp1 = OB_Maths.AddPoints(c1, lp);
+        PointF cp2 = OB_Maths.AddPoints(c2, lp);
+        path.cubicTo(cp1.x, cp1.y, cp2.x, cp2.y, to.x, to.y);
+        return path;
+    }
+
+    public UCurve SimpleUCurve(PointF from, PointF to, float offset) {
+        PointF c1 = OB_Maths.tPointAlongLine(0.33f, from, to);
+        PointF c2 = OB_Maths.tPointAlongLine(0.66f, from, to);
+        PointF lp = OB_Maths.ScalarTimesPoint(offset, OB_Maths.NormalisedVector(OB_Maths.lperp(OB_Maths.DiffPoints(to, from))));
+        PointF cp1 = OB_Maths.AddPoints(c1, lp);
+        PointF cp2 = OB_Maths.AddPoints(c2, lp);
+        return new UCurve(from.x, from.y, to.x, to.y, cp1.x, cp1.y, cp2.x, cp2.y);
+    }
+
+    public int DesaturatedColour(int colour, float sat) {
+        float components[] = {0, 0, 0, 1};
+        components[0] = Color.red(colour) / 255f;
+        components[1] = Color.green(colour) / 255f;
+        components[2] = Color.blue(colour) / 255f;
+        components[3] = Color.alpha(colour) / 255f;
+        float weights[] = {0.299f, 0.587f, 0.114f};
+        float greyVal = 0;
+        for (int i = 0; i < 3; i++)
+            greyVal += weights[i] * components[i];
+        float dscomponents[] = new float[4];
+        for (int i = 0; i < 3; i++)
+            dscomponents[i] = components[i] * sat + greyVal * (1 - sat);
+        dscomponents[3] = components[3];
+        int outcol = Color.argb((int) (dscomponents[3] * 255), (int) (dscomponents[0] * 255), (int) (dscomponents[1] * 255), (int) (dscomponents[2] * 255));
+        return outcol;
+    }
+
+    public int highlightedColour(int colour) {
+        return Color.argb(255,
+                Math.round(Color.red(colour) * 0.8f),
+                Math.round(Color.green(colour) * 0.8f),
+                Math.round(Color.blue(colour) * 0.8f));
+    }
+
+    public String getConfigFile(String fileName) {
+        for (String path : ConfigManager.getInstance().getInternalConfigSearchPaths()) {
+            String fullPath = stringByAppendingPathComponent(path, fileName);
+            if (fileExistsAtPath(fullPath)) {
+                return fullPath;
+            }
+        }
+        return null;
+    }
+
+    String getLocalFile(String fileName) {
+        for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths()) {
+            String fullPath = stringByAppendingPathComponent(path, fileName);
+            if (fileExistsAtPath(fullPath)) {
+                return fullPath;
+            }
+        }
+        return null;
+    }
+
+    String getFilePath(String fileName) {
+        if (fileExistsAtPath(fileName)) {
+            return fileName;
+        } else {
+            String filePath = getConfigFile(fileName);
+            if (filePath != null) {
+                return filePath;
+            } else {
+                filePath = getLocalFile(fileName);
+                if (filePath != null) {
+                    return filePath;
+                }
+            }
+        }
+        return null;
+    }
+
+    public List<List<Double>> ComponentTimingsForWord(String xmlPath) {
+        List<List<Double>> timings = new ArrayList<List<Double>>();
+        if (xmlPath == null)
+            return timings;
+        //
+        xmlPath = getFilePath(xmlPath);
+        //
+        if (xmlPath != null) {
+            OBXMLNode xmlNode = null;
+            try {
+                OBXMLManager xmlManager = new OBXMLManager();
+                List<OBXMLNode> xl = xmlManager.parseFile(getInputStreamForPath(xmlPath));
+//                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
+                xmlNode = xl.get(0);
+                OBXMLNode timingsNode = xmlNode.childrenOfType("timings").get(0);
+                for (OBXMLNode xtiming : timingsNode.childrenOfType("timing")) {
+                    double start = xtiming.attributeFloatValue("start");
+                    double end = xtiming.attributeFloatValue("end");
+                    timings.add(Arrays.asList(start, end));
+                }
+            } catch (Exception e) {
+                System.out.println("OBUtils.getInstance().ComponentTimingsForWord.exception caught " + e.toString());
+                e.printStackTrace();
+            }
+        }
+        //
+        return timings;
+    }
+
+    public String stringJoin(String[] aArr, String sSep) {
+        StringBuilder sbStr = new StringBuilder();
+        for (int i = 0, il = aArr.length; i < il; i++) {
+            if (i > 0) {
+                sbStr.append(sSep);
+            }
+            sbStr.append(aArr[i]);
+        }
+        return sbStr.toString();
+    }
+
+    public Map<String, OBPhoneme> LoadWordComponentsXML(Boolean includeWords) {
+        Map<String, Object> dictionary = new HashMap<String, Object>();
+        String xmlPath = getLocalFile("wordcomponents.xml");
+        if (xmlPath != null) {
+            OBXMLNode xmlNode = null;
+            try {
+                OBXMLManager xmlManager = new OBXMLManager();
+                List<OBXMLNode> xl = xmlManager.parseFile(getInputStreamForPath(xmlPath));
+//                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
+                xmlNode = xl.get(0);
+                //
+                OBXMLNode phonemesNode = xmlNode.childrenOfType("phonemes").get(0);
+                for (OBXMLNode phonemeNode : phonemesNode.childrenOfType("phoneme")) {
+                    String audioID = phonemeNode.attributeStringValue("id");
+                    String content = phonemeNode.contents;
+                    OBPhoneme pho = new OBPhoneme(content, audioID, null);
+                    dictionary.put(audioID, pho);
+                }
+                //
+                OBXMLNode syllablesNode = xmlNode.childrenOfType("syllables").get(0);
+                for (OBXMLNode syllableNode : syllablesNode.childrenOfType("syllable")) {
+                    String audioID = syllableNode.attributeStringValue("id");
+                    String content = syllableNode.contents;
+                    String lets[] = content.split("/");
+                    List<String> phonemeIDs = new ArrayList<String>();
+                    String phonemeAttr = syllableNode.attributeStringValue("phonemes");
+                    if (phonemeAttr != null) {
+                        for (String phoneme : phonemeAttr.split("/")) {
+                            phonemeIDs.add(phoneme);
+                        }
+                    } else {
+                        for (String let : lets) {
+                            phonemeIDs.add(String.format("is_%s", let));
+                        }
+                    }
+                    //
+                    List phonemes = new ArrayList();
+                    for (String phonemeID : phonemeIDs) {
+                        phonemes.add(dictionary.get(phonemeID));
+                    }
+                    //
+                    OBSyllable syl = new OBSyllable(stringJoin(lets, ""), audioID, null, phonemes);
+                    dictionary.put(audioID, syl);
+                }
+                //
+                if (includeWords) {
+                    OBXMLNode wordsNode = xmlNode.childrenOfType("words").get(0);
+                    for (OBXMLNode wordNode : wordsNode.childrenOfType("word")) {
+                        String audioID = wordNode.attributeStringValue("id");
+                        String content = wordNode.contents;
+                        String sylls[] = content.split("/");
+                        String fullText = stringJoin(sylls, "");
+                        List<OBSyllable> syllables = new ArrayList<OBSyllable>();
+                        //
+                        String syllableAttr = wordNode.attributeStringValue("syllables");
+                        if (syllableAttr != null) {
+                            for (String syllableID : syllableAttr.split("/")) {
+                                OBSyllable syl = (OBSyllable) dictionary.get(syllableID);
+                                if (syl != null) {
+                                    syllables.add(syl);
+                                }
+                            }
+                        } else {
+                            for (String syllString : sylls) {
+                                String syllID = String.format("isyl_%s", syllString);
+                                OBSyllable syl = (OBSyllable) dictionary.get(syllID);
+                                if (syl != null) {
+                                    syllables.add(syl);
+                                } else {
+                                    OBSyllable obSyllable = new OBSyllable(syllString);
+                                    List<OBPhoneme> sylPhos = new ArrayList<>();
+                                    for (int i = 0; i < obSyllable.text.length(); i++) {
+                                        String letter = obSyllable.text.substring(i, i + 1);
+                                        String letterId = String.format("is_%s", letter);
+
+                                        if (dictionary.get(letterId) != null) {
+                                            sylPhos.add((OBPhoneme) dictionary.get(letterId));
+                                        } else {
+                                            sylPhos.add(new OBPhoneme(letter));
+                                        }
+                                    }
+                                    obSyllable.phonemes = sylPhos;
+                                    syllables.add(obSyllable);
+                                }
+                            }
+                        }
+
+                        List<OBPhoneme> phonemes = null;
+                        String phonemeAttr = wordNode.attributeStringValue("phonemes");
+                        if (phonemeAttr != null) {
+                            phonemes = new ArrayList<>();
+                            for (String phonemeID : phonemeAttr.split("/")) {
+                                OBPhoneme pho = (OBPhoneme) dictionary.get(phonemeID);
+                                if (pho != null) {
+                                    phonemes.add(pho);
+                                }
+                            }
+                        }
+
+                        String image = wordNode.attributeStringValue("image");
+                        OBWord wor = new OBWord(fullText, audioID, null, phonemes, syllables, image);
+                        //
+                        String root = wordNode.attributeStringValue("root");
+                        if (root != null) {
+                            wor.Root = root;
+                        }
+                        //
+                        dictionary.put(audioID, wor);
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("OBUtils.getInstance().LoadWordComponentsXML.exception caught " + e.toString());
+                e.printStackTrace();
+            }
+        }
+        //
+        return (Map<String, OBPhoneme>) (Object) dictionary;
+    }
+
+    public List<String> getFramesList(String prefix, int from, int to) {
+        List<String> list = new ArrayList<>();
+        if (from < to) {
+            for (int i = from; i <= to; i++)
+                list.add(String.format("%s%s", prefix, i));
+        } else {
+            for (int i = from; i >= to; i--)
+                list.add(String.format("%s%s", prefix, i));
+        }
+
+        return list;
+
+    }
+
+    public boolean getBooleanValue(String val) {
+        if (val == null)
+            return false;
+        if (val.equalsIgnoreCase("true"))
+            return true;
+        else
+            return false;
+    }
+
+    public int getIntValue(String val) {
+        if (val == null)
+            return 0;
+
+        try {
+            return Integer.valueOf(val);
+        } catch (Exception e) {
+            return 0;
+        }
+
+    }
+
+    public RectF getBoundsForSelectionInLabel(int start, int end, OBLabel label) {
+        OBTextLayer textLayer = (OBTextLayer) label.layer;
+        Path path = new Path();
+        textLayer.getSelectionPath(start, end, path);
+        RectF pathBounds = new RectF();
+        path.computeBounds(pathBounds, true);
+        return label.convertRectToControl(pathBounds, null);
+    }
+
+    public float getFontXHeight(Typeface font, float fontSize) {
+        TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        textPaint.setTypeface(font);
+        textPaint.setTextSize(fontSize);
+        Rect tempRect = new Rect();
+        textPaint.getTextBounds("x", 0, 1, tempRect);
+        return tempRect.height();
+    }
+
+    public float getFontCapHeight(Typeface font, float fontSize) {
+        TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        textPaint.setTypeface(font);
+        textPaint.setTextSize(fontSize);
+        Rect tempRect = new Rect();
+        textPaint.getTextBounds("H", 0, 1, tempRect);
+        return tempRect.height();
+    }
+
+    public String getExternalFilePathForFolder(String fileName, String folderName, OBSectionController controller) {
+        try {
+            File outputDir = new File(Environment.getExternalStorageDirectory(), folderName);
+            boolean folderCreated = outputDir.mkdir();
+            File outputFile = new File(outputDir, fileName);
+            return outputFile.getAbsolutePath();
+        } catch (Exception exception) {
+            Logger logger = Logger.getAnonymousLogger();
+            logger.log(Level.SEVERE, "Error in getExternalFilePathForFolder", exception);
+        }
+        return null;
+    }
+
+    public RectF unionBounds(OBGroup group) {
+        if (group.members.size() == 0)
+            return new RectF(group.bounds().left, group.bounds().top, group.bounds().right, group.bounds().bottom);
+        else {
+            RectF result = new RectF();
+            for (OBControl c : group.members) {
+                if (OBGroup.class.isInstance(c)) {
+                    OBGroup subGroup = (OBGroup) c;
+                    result.union(unionBounds(subGroup));
+                } else {
+                    result.union(c.bounds());
+                }
+            }
+            return result;
+        }
+    }
+
+    public RectF unionFrame(OBGroup group) {
+        if (group.members.size() == 0)
+            return new RectF(group.frame().left, group.frame().top, group.frame().right, group.frame().bottom);
+        else {
+            RectF result = new RectF();
+            for (OBControl c : group.members) {
+                if (OBGroup.class.isInstance(c)) {
+                    OBGroup subGroup = (OBGroup) c;
+                    result.union(unionBounds(subGroup));
+                } else {
+                    result.union(c.frame());
+                }
+            }
+            return result;
+        }
+    }
+
+    public boolean AreAntiClockWise(PointF p0, PointF p1, PointF p2) {
+        PointF pts[] = {p0, p1, p2};
+        return OB_Maths.PolygonArea(pts, 3) > 0;
+    }
+
+    public boolean LastThreeAntiClockWise(List<PointF> arr) {
+        int ct = arr.size();
+        if (ct < 3)
+            return false;
+        return AreAntiClockWise(arr.get(ct - 3), arr.get(ct - 2), arr.get(ct - 1));
+    }
+
+    public List<PointF> convexHullFromPoints(List<PointF> pts) {
+        List<PointF> points = new ArrayList<>(pts);
+        Collections.sort(points, new Comparator<PointF>() {
+            @Override
+            public int compare(PointF p1, PointF p2) {
+                if (p1.x < p2.x)
+                    return -1;
+                if (p1.x > p2.x)
+                    return 1;
+                if (p1.y < p2.y)
+                    return -1;
+                if (p1.y > p2.y)
+                    return 1;
+                return 0;
+            }
+        });
+
+        for (int i = points.size() - 1; i > 0; i--)
+            if (points.get(i).equals(points.get(i - 1)))
+                points.remove(i);
+        if (points.size() < 3)
+            return points;
+        List<PointF> upperHull = new ArrayList<>();
+        upperHull.add(points.get(0));
+        upperHull.add(points.get(1));
+        for (int i = 2; i < points.size(); i++) {
+            upperHull.add(points.get(i));
+            while (upperHull.size() >= 3 && LastThreeAntiClockWise(upperHull))
+                upperHull.remove(upperHull.size() - 2);
+        }
+        int n = points.size();
+        List<PointF> lowerHull = new ArrayList<>();
+        lowerHull.add(points.get(n - 1));
+        lowerHull.add(points.get(n - 2));
+        for (int i = n - 3; i >= 0; i--) {
+            lowerHull.add(points.get(i));
+            while (lowerHull.size() >= 3 && LastThreeAntiClockWise(lowerHull))
+                lowerHull.remove(lowerHull.size() - 2);
+        }
+        List<PointF> hull = new ArrayList<>();
+        hull.addAll(upperHull);
+        hull.addAll(lowerHull.subList(1, lowerHull.size() - 1));
+        return hull;
+    }
+
+    public RectF PathsUnionRect(List<OBPath> paths) {
+        RectF r = new RectF(paths.get(0).frame());
+        for (OBPath p : paths)
+            r.union(p.frame());
+        return r;
+    }
+
+    private RectF RectIntersection(RectF r1, RectF r2) {
+        RectF r1copy = new RectF(r1);
+        if (r1copy.intersect(r2)) {
+            return r1copy;
+        } else {
+            return null;
+        }
+    }
+
+    public float RectOverlapRatio(RectF rect1, RectF rect2) {
+        RectF intersect = RectIntersection(rect1, rect2);
+        if (intersect != null) {
+            return (intersect.width() * intersect.height()) / (rect1.height() * rect1.width());
+        }
+        return 0;
+    }
+
+    public interface RunLambdaWithSuccess {
+        public void run(boolean success) throws Exception;
+    }
+
+
+    public interface RunLambda {
+        public void run() throws Exception;
+    }
+
+    public List<Integer> RandomIndexesTo(int num) {
+        List<Integer> indexes = new ArrayList<>();
+        for (int i = 0; i < num; i++)
+            indexes.add(i);
+
+        return randomlySortedArray(indexes);
+    }
+
+    public <T> T coalesce(T t1, T t2) {
+        if (t1 == null)
+            return t2;
+        return t1;
+    }
+
+    public <T> T RandomObjectFromArray(List<T> arr) {
+        int i = OB_Maths.randomInt(0, (int) arr.size() - 1);
+        return arr.get(i);
+    }
+
+    public void copyInputStreamToFile(InputStream in, File file) {
+        OutputStream out = null;
+        try {
+            out = new FileOutputStream(file);
+            byte[] buf = new byte[1024];
+            int len;
+            while ((len = in.read(buf)) > 0) {
+                out.write(buf, 0, len);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (out != null) {
+                    out.close();
+                }
+                in.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public long timestampForDateOnly(long timestamp) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(timestamp);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTimeInMillis();
+    }
+
+    public PointF centroidForPath(String event, String pathName, OBSectionController controller) {
+        UPath deconPath = controller.deconstructedPath(event, pathName);
+        USubPath subPath = deconPath.subPaths.get(deconPath.subPaths.size() - 1);
+        List<ULine> elements = subPath.elements;
+        if (elements.size() == 0)
+            return new PointF(0, 0);
+        PointF[] pts = new PointF[elements.size() + 1];
+        pts[0] = elements.get(0).pt0;
+        int i = 1;
+        for (ULine l : elements)
+            pts[i++] = l.pt1;
+        PointF centroid = OB_Maths.Centroid(pts, (int) elements.size() + 1);
+        return centroid;
+
+    }
+
+    public RectF corRectUnion(RectF f1, RectF f2) {
+        if (f1 == null) {
+            f1 = new RectF(f2);
+            return f1;
+        }
+        float minx = Math.min(f1.left, f2.left);
+        float miny = Math.min(f1.top, f2.top);
+        float maxx = Math.max(f1.right, f2.right);
+        float maxy = Math.max(f1.bottom, f2.bottom);
+        f1.set(minx, miny, maxx, maxy);
+        return f1;
+    }
+
+}
