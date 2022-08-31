@@ -1,12 +1,12 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
-import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
-import static org.keepchildreninschool.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
 
 import android.annotation.SuppressLint;
 import android.opengl.GLSurfaceView;
 
-import org.keepchildreninschool.core.FileUtils;
+import org.keepchildreninschool.danak.core.FileUtils;
 import org.onebillion.controller.OBMainViewController;
 
 import java.io.File;
