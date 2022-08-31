@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/startupFragment"
-        android:name="org.onebillion.onecourse.feature.startup.presentation.StartupFragment"
+        android:name="org.keepchildreninschool.danak.feature.startup.presentation.StartupFragment"
         android:label="StartupFragment" >
         <action
             android:id="@+id/action_startupFragment_to_homeFragment"
@@ -17,7 +17,7 @@
     </fragment>
     <fragment
         android:id="@+id/assetManagementFragment"
-        android:name="org.onebillion.onecourse.feature.asset_management.presentation.AssetManagementFragment"
+        android:name="org.keepchildreninschool.danak.feature.asset_management.presentation.AssetManagementFragment"
         android:label="AssetManagementFragment" >
         <action
             android:id="@+id/action_assetManagementFragment_to_userManagementFragment"
@@ -31,15 +31,15 @@
             app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/listManagementFragment"
-        android:name="org.onebillion.onecourse.feature.list_management.presentation.ListManagementFragment"
+        android:name="org.keepchildreninschool.danak.feature.list_management.presentation.ListManagementFragment"
         android:label="ListManagementFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
         <action
             android:id="@+id/action_listManagementFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
@@ -49,7 +49,7 @@
     </fragment>
     <fragment
         android:id="@+id/userManagementFragment"
-        android:name="org.onebillion.onecourse.feature.user_management.presentation.UserManagementFragment"
+        android:name="org.keepchildreninschool.danak.feature.user_management.presentation.UserManagementFragment"
         android:label="UserManagementFragment" >
         <action
             android:id="@+id/action_userManagementFragment_to_listManagementFragment"
@@ -60,14 +60,14 @@
             app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
         <action
             android:id="@+id/action_userManagementFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
     </fragment>
     <fragment
         android:id="@+id/reviewFragment"
-        android:name="org.onebillion.onecourse.feature.study.presentation.ReviewFragment"
+        android:name="org.keepchildreninschool.danak.feature.study.presentation.ReviewFragment"
         android:label="ReviewFragment">
         <action
             android:id="@+id/action_reviewFragment_to_homeFragment"
@@ -81,7 +81,7 @@
             app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
         <argument
             android:name="withPresenter"
             app:argType="boolean"
@@ -89,7 +89,7 @@
     </fragment>
     <fragment
         android:id="@+id/homeFragment"
-        android:name="org.onebillion.onecourse.feature.home.presentation.HomeFragment"
+        android:name="org.keepchildreninschool.danak.feature.home.presentation.HomeFragment"
         android:label="homeFragment" >
         <action
             android:id="@+id/action_homeFragment_to_studyFragment"
@@ -103,26 +103,26 @@
             app:destination="@id/reviewFragment" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/studyFragment"
-        android:name="org.onebillion.onecourse.feature.study.presentation.StudyFragment"
+        android:name="org.keepchildreninschool.danak.feature.study.presentation.StudyFragment"
         android:label="StudyFragment" >
         <action
             android:id="@+id/action_studyFragment_to_reviewFragment"
             app:destination="@id/reviewFragment" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/exploreFragment"
-        android:name="org.onebillion.onecourse.feature.explore.presentation.ExploreFragment"
+        android:name="org.keepchildreninschool.danak.feature.explore.presentation.ExploreFragment"
         android:label="ExploreFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
         <argument
             android:name="initialPageNumber"
             app:argType="integer"
@@ -137,7 +137,7 @@
     </fragment>
     <fragment
         android:id="@+id/playZoneFragment"
-        android:name="org.onebillion.onecourse.feature.play_zone.presentation.PlayZoneFragment"
+        android:name="org.keepchildreninschool.danak.feature.play_zone.presentation.PlayZoneFragment"
         android:label="PlayZoneFragment" >
         <action
             android:id="@+id/action_playZoneFragment_to_libraryFragment"
@@ -148,27 +148,27 @@
             app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/libraryFragment"
-        android:name="org.onebillion.onecourse.feature.library.presentation.LibraryFragment"
+        android:name="org.keepchildreninschool.danak.feature.library.presentation.LibraryFragment"
         android:label="LibraryFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/nightFragment"
-        android:name="org.onebillion.onecourse.feature.night.presentation.NightFragment"
+        android:name="org.keepchildreninschool.danak.feature.night.presentation.NightFragment"
         android:label="NightFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <fragment
         android:id="@+id/unitFragment"
-        android:name="org.onebillion.onecourse.feature.unit.presentation.UnitFragment"
+        android:name="org.keepchildreninschool.danak.feature.unit.presentation.UnitFragment"
         android:label="UnitFragment" >
         <argument
             android:name="unitId"
@@ -188,11 +188,11 @@
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"
-        android:name="org.onebillion.onecourse.feature.settings.presentation.SettingsFragment"
+        android:name="org.keepchildreninschool.danak.feature.settings.presentation.SettingsFragment"
         android:label="SettingsFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
         <argument
             android:name="availablePasswords"
             app:argType="string[]" />
@@ -240,11 +240,11 @@
     <action android:id="@+id/action_global_nightFragment" app:destination="@id/nightFragment" />
     <fragment
         android:id="@+id/batteryFragment"
-        android:name="org.onebillion.onecourse.feature.battery.presentation.BatteryFragment"
+        android:name="org.keepchildreninschool.danak.feature.battery.presentation.BatteryFragment"
         android:label="BatteryFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <action
         android:id="@+id/action_global_batteryFragment"
@@ -255,11 +255,11 @@
         app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <fragment
         android:id="@+id/aboutUsFragment"
-        android:name="org.onebillion.onecourse.feature.about_us.presentation.AboutUsFragment"
+        android:name="org.keepchildreninschool.danak.feature.about_us.presentation.AboutUsFragment"
         android:label="AboutUsFragment" >
         <argument
             android:name="sessionData"
-            app:argType="org.keepchildreninschool.core.SessionData" />
+            app:argType="org.keepchildreninschool.danak.core.SessionData" />
     </fragment>
     <action
         android:id="@+id/action_global_aboutUsFragment"

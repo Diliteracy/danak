@@ -1,6 +1,6 @@
 package org.onebillion.word;
 
-import org.keepchildreninschool.core.persian_letter_handler.PersianEngineWrapper;
+import org.keepchildreninschool.danak.core.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBLogger;

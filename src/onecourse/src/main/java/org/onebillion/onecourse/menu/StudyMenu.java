@@ -10,7 +10,7 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.keepchildreninschool.core.date.DayHelper;
+import org.keepchildreninschool.danak.core.date.DayHelper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
