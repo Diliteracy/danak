@@ -16,10 +16,12 @@ import androidx.navigation.fragment.navArgs
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
+import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
 
 @AndroidEntryPoint
@@ -103,7 +105,9 @@ class SettingsFragment : DialogFragment() {
                         is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
                             findNavController().navigate(
                                 SettingsFragmentDirections.actionGlobalUnitFragment(
-                                    it.unitId
+                                    it.unitId,
+                                    args.sessionData,
+                                    OpenType.PASSWORD
                                 )
                             )
                         }
@@ -126,5 +130,12 @@ class SettingsFragment : DialogFragment() {
         submitButton.setOnClickListener {
             viewModel.submitPassword(passwordEditText.text.toString())
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }

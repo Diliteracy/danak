@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.textview.MaterialTextView
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -100,5 +101,12 @@ class ListManagementFragment : Fragment() {
         }
 
         viewModel.startListManagement()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }

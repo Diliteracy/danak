@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -175,5 +176,12 @@ class UserManagementFragment : Fragment() {
         addNewUserButton.setOnClickListener {
             viewModel.onNewUserButtonClick()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }
