@@ -101,6 +101,7 @@ class PlayZoneFragment : Fragment() {
                                             true,
                                             "fa"
                                         )
+                                        mainViewController.onResume()
                                         menu.resetCircleButtonStatus()
                                     }
                                 }

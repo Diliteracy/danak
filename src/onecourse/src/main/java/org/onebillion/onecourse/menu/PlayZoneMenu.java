@@ -1191,8 +1191,6 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
     @Override
     public void animateMediaThumbnailOn(String thumbnailFileName, int borderColor) {
         OBUtils.runOnOtherThread(() -> {
-            viewLock.lock();
-
             lockScreen();
             List<String> thumbnails = new ArrayList<>();
             List<Integer> borderColors = new ArrayList<>();
@@ -1231,8 +1229,6 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             detachControl(newIcon);
 
             resetCircleButtonStatus();
-
-            viewLock.unlock();
         });
     }
 
