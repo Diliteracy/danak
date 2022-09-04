@@ -19,6 +19,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.danak.R
@@ -110,6 +111,11 @@ class StartupFragment : Fragment() {
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
     }
 
     private fun isAllPermissionGranted(): Boolean {

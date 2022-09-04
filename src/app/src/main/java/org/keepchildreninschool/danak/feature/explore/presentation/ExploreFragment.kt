@@ -15,10 +15,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.core.Constants
+import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.battery.presentation.BatteryViewModel
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
 import org.onebillion.controller.OBMainViewController
@@ -112,7 +114,8 @@ class ExploreFragment : Fragment() {
                                 findNavController().navigate(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
-                                        true
+                                        args.sessionData,
+                                        OpenType.EXPLORE
                                     )
                                 )
                             }
@@ -229,6 +232,10 @@ class ExploreFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
 
         mainViewController.onResume()
         glSurfaceView.onResume()

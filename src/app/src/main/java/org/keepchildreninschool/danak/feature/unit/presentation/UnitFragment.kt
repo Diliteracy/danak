@@ -11,6 +11,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.danak.R
@@ -18,7 +19,6 @@ import org.keepchildreninschool.danak.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
-import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
@@ -64,8 +64,6 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
-            OBSystemsManager.sharedManager.clearStatus()
-
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -90,8 +88,6 @@ class UnitFragment : Fragment() {
                 }
             }
 
-            OBSystemsManager.sharedManager.clearStatus()
-
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
@@ -112,8 +108,6 @@ class UnitFragment : Fragment() {
                     e.printStackTrace()
                 }
             }
-
-            OBSystemsManager.sharedManager.clearStatus()
 
             additionalData.putBoolean("unitCompleted", true)
             setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
@@ -143,6 +137,12 @@ class UnitFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        YandexMetrica.putErrorEnvironmentValue("Unit", args.unitId)
+        YandexMetrica.putErrorEnvironmentValue("Unit OpenType", args.openType.name)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

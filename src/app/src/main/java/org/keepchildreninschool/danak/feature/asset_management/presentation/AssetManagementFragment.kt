@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.textview.MaterialTextView
+import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -164,6 +165,11 @@ class AssetManagementFragment : Fragment() {
         }
 
         viewModel.startAssetManager()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
     }
 
     private fun setDefaultValues() {
