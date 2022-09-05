@@ -19,7 +19,8 @@ class DropboxAssetManagementRepository @Inject constructor(
             ?: AssetsDeliveryType.DOWNLOAD
 
     override fun isAssetsAvailableOnDevice(): Boolean {
-        if (assetManager.service.lastBundle == null)
+        val lastBundle = assetManager.service.lastBundle
+        if (lastBundle == null || lastBundle.version < assetManager.versionCode)
             return false
         val items = assetManager.service.getItems(assetManager.versionCode, false)
         return items.isEmpty() && !unitExtraDataManager.shouldUpdateUnitsInDb()
