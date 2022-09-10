@@ -1,15 +1,16 @@
 package org.keepchildreninschool.danak.feature.battery.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
 import org.keepchildreninschool.danak.core.StringResource
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.battery.domain.model.BatteryStatus
 import org.keepchildreninschool.danak.feature.battery.domain.repository.BatteryRepository
 import javax.inject.Inject
 
 class GetBatteryStatus @Inject constructor(
+    private val logger: Logger,
     private val batteryRepository: BatteryRepository
 ) {
     operator fun invoke(batteryLevelPercentage: Int): Resource<BatteryStatus> {
@@ -28,7 +29,7 @@ class GetBatteryStatus @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             Resource.Error(StringResource(R.string.error_check_battery_level))
         }
     }

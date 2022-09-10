@@ -1,14 +1,15 @@
 package org.keepchildreninschool.danak.feature.study.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
 import org.keepchildreninschool.danak.core.StringResource
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
 class GetSessionLevelColors @Inject constructor(
+    private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
     suspend operator fun invoke(levelCount: Int): Resource<List<Int>> {
@@ -18,7 +19,7 @@ class GetSessionLevelColors @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             return Resource.Error(StringResource(R.string.error_get_session_rect_colors))
         }
     }

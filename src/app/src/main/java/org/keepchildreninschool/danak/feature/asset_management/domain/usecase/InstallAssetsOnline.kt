@@ -1,17 +1,18 @@
 package org.keepchildreninschool.danak.feature.asset_management.domain.usecase
 
 import android.text.TextUtils
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flow
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
 import org.keepchildreninschool.danak.core.StringResource
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.keepchildreninschool.danak.feature.asset_management.domain.repository.AssetManagementRepository
 import javax.inject.Inject
 
 class InstallAssetsOnline @Inject constructor(
+    private val logger: Logger,
     private val assetManagementRepository: AssetManagementRepository
 ) {
     operator fun invoke() = flow<Resource<AssetsInstallationStatus>> {
@@ -54,7 +55,7 @@ class InstallAssetsOnline @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             emit(Resource.Error(StringResource(R.string.error_install_assets)))
         }
     }

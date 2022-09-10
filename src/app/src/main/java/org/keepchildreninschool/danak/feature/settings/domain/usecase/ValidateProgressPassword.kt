@@ -1,15 +1,16 @@
 package org.keepchildreninschool.danak.feature.settings.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import org.apache.commons.lang3.StringUtils
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
 import org.keepchildreninschool.danak.core.StringResource
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.settings.domain.repository.SettingsRepository
 import javax.inject.Inject
 
 class ValidateProgressPassword @Inject constructor(
+    private val logger: Logger,
     private val settingsRepository: SettingsRepository
 ) {
     suspend operator fun invoke(password: String, activeListId: Long): Resource<Unit?> {
@@ -31,7 +32,7 @@ class ValidateProgressPassword @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             Resource.Error(StringResource(R.string.error_check_if_progress_password_is_correct))
         }
     }
