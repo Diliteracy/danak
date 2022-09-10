@@ -12,6 +12,7 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -24,15 +25,12 @@ import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.BuildConfig
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.StringResource
-import org.keepchildreninschool.danak.core.logger.Logger
-import javax.inject.Inject
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
-
-    @Inject
-    lateinit var logger: Logger
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
 
     private lateinit var messageView: MaterialTextView
     private lateinit var percentageView: MaterialTextView
@@ -173,7 +171,7 @@ class AssetManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun setDefaultValues() {

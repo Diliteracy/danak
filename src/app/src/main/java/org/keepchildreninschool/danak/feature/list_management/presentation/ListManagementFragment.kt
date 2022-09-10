@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -21,17 +22,14 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
-import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.list_management.presentation.adapter.ListsRecyclerAdapter
-import javax.inject.Inject
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class ListManagementFragment : Fragment() {
     private val viewModel: ListManagementViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
     private val args: ListManagementFragmentArgs by navArgs()
-
-    @Inject
-    lateinit var logger: Logger
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -109,8 +107,6 @@ class ListManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
-        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

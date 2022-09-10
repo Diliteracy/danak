@@ -20,19 +20,16 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
-import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
-import javax.inject.Inject
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SettingsFragmentArgs by navArgs()
-
-    @Inject
-    lateinit var logger: Logger
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -138,8 +135,6 @@ class SettingsFragment : DialogFragment() {
 
     override fun onResume() {
         super.onResume()
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
-        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

@@ -19,10 +19,10 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.core.Constants
-import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.battery.presentation.BatteryViewModel
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.StudyMenu
 import org.onebillion.opengl.OBGLView
@@ -34,12 +34,10 @@ import javax.inject.Inject
 class StudyFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
     private val viewModel: StudyViewModel by viewModels()
     private val args: StudyFragmentArgs by navArgs()
     private val menu = StudyMenu()
-
-    @Inject
-    lateinit var logger: Logger
 
     @Inject
     lateinit var suspendLock: ReentrantLock
@@ -226,9 +224,7 @@ class StudyFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
-        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

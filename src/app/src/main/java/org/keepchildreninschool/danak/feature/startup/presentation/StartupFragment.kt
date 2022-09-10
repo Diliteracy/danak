@@ -22,19 +22,16 @@ import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.danak.R
-import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.utils.OBLogger
-import javax.inject.Inject
 
 
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
     private val viewModel: StartupViewModel by viewModels()
-
-    @Inject
-    lateinit var logger: Logger
 
     private val allPermissions = arrayOf(
         Manifest.permission.ACCESS_WIFI_STATE,
@@ -119,7 +116,7 @@ class StartupFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun isAllPermissionGranted(): Boolean {

@@ -17,7 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
-import org.keepchildreninschool.danak.core.logger.Logger
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.LowBatteryMenu
 import org.onebillion.opengl.OBGLView
@@ -27,11 +27,9 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class BatteryFragment : Fragment() {
     private val viewModel: BatteryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
     private val args: BatteryFragmentArgs by navArgs()
     private val menu = LowBatteryMenu()
-
-    @Inject
-    lateinit var logger: Logger
 
     @Inject
     lateinit var suspendLock: ReentrantLock
@@ -92,9 +90,7 @@ class BatteryFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
-        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

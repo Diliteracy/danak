@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -14,15 +15,12 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
-import org.keepchildreninschool.danak.core.logger.Logger
-import javax.inject.Inject
+import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class AboutUsFragment : Fragment() {
     private val viewModel: AboutUsViewModel by viewModels()
-
-    @Inject
-    lateinit var logger: Logger
+    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -54,6 +52,6 @@ class AboutUsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }
