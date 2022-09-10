@@ -34,7 +34,7 @@ import javax.inject.Inject
 class StudyFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StudyViewModel by viewModels()
     private val args: StudyFragmentArgs by navArgs()
     private val menu = StudyMenu()

@@ -27,7 +27,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: UnitFragmentArgs by navArgs()
 
     @Inject

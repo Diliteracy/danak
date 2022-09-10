@@ -27,7 +27,7 @@ import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryVi
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SettingsFragmentArgs by navArgs()
 

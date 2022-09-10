@@ -30,7 +30,7 @@ import org.onebillion.utils.OBLogger
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
 
     private val allPermissions = arrayOf(

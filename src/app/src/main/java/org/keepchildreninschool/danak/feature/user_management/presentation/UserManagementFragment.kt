@@ -34,7 +34,7 @@ import org.keepchildreninschool.danak.feature.user_management.presentation.adapt
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
     private val viewModel: UserManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: UserManagementFragmentArgs by navArgs()
 
     private lateinit var finishButton: AppCompatImageButton

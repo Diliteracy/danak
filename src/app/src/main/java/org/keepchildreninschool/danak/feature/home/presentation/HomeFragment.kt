@@ -32,7 +32,7 @@ import javax.inject.Inject
 class HomeFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: HomeViewModel by viewModels()
     private val args: HomeFragmentArgs by navArgs()
     private val menu = SplashScreenMenu()

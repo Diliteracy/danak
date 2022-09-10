@@ -30,7 +30,7 @@ import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryVi
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var messageView: MaterialTextView
     private lateinit var percentageView: MaterialTextView

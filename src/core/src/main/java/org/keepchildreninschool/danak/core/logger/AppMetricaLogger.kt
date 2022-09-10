@@ -11,4 +11,8 @@ class AppMetricaLogger @Inject constructor() : Logger {
     override fun putErrorEnvironmentValue(key: String, value: String) {
         YandexMetrica.putErrorEnvironmentValue(key, value)
     }
+
+    override fun reportEvent(eventName: String, attributes: Map<String, Any>) {
+        YandexMetrica.reportEvent(eventName, attributes)
+    }
 }

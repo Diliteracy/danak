@@ -20,7 +20,7 @@ import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryVi
 @AndroidEntryPoint
 class AboutUsFragment : Fragment() {
     private val viewModel: AboutUsViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,

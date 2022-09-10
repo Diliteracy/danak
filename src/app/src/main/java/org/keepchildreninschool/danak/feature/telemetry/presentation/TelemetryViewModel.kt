@@ -2,21 +2,25 @@ package org.keepchildreninschool.danak.feature.telemetry.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import org.keepchildreninschool.danak.core.SessionData
 import org.keepchildreninschool.danak.core.unit.OpenType
+import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportEvent
 import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.SetErrorEnvironmentValues
 import javax.inject.Inject
 
+@HiltViewModel
 class TelemetryViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
-    private val setErrorEnvironmentValues: SetErrorEnvironmentValues
+    private val setErrorEnvironmentValues: SetErrorEnvironmentValues,
+    private val reportEvent: ReportEvent
 ) : ViewModel() {
     fun reportScreenResume(screenName: String) {
-        setErrorEnvironmentValues(populateErrorEnvironmentValues(screenName))
-
+        setErrorEnvironmentValues(populateEnvironmentValues(screenName))
+        reportEvent("$screenName opened", populateEnvironmentValues(screenName))
     }
 
-    private fun populateErrorEnvironmentValues(screenName: String): HashMap<String, String> {
+    private fun populateEnvironmentValues(screenName: String): HashMap<String, String> {
         val errorEnvironmentValues = hashMapOf("Screen" to screenName)
 
         val sessionData = stateHandle.get<SessionData>("sessionData")

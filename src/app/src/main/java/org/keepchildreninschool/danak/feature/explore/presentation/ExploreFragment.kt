@@ -35,7 +35,7 @@ import javax.inject.Inject
 class ExploreFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: ExploreViewModel by viewModels()
     private val args: ExploreFragmentArgs by navArgs()
     private val menu = GridMenu()

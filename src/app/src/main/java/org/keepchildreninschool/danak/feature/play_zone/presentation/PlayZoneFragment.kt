@@ -32,7 +32,7 @@ import javax.inject.Inject
 class PlayZoneFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: PlayZoneViewModel by viewModels()
     private val args: PlayZoneFragmentArgs by navArgs()
     private val menu = PlayZoneMenu()

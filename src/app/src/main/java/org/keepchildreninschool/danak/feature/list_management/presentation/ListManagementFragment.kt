@@ -28,7 +28,7 @@ import org.keepchildreninschool.danak.feature.telemetry.presentation.TelemetryVi
 @AndroidEntryPoint
 class ListManagementFragment : Fragment() {
     private val viewModel: ListManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: ListManagementFragmentArgs by navArgs()
 
     override fun onCreateView(
