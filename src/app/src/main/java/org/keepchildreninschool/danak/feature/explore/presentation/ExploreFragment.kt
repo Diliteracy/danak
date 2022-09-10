@@ -15,11 +15,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.core.Constants
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.battery.presentation.BatteryViewModel
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
@@ -38,6 +38,9 @@ class ExploreFragment : Fragment() {
     private val viewModel: ExploreViewModel by viewModels()
     private val args: ExploreFragmentArgs by navArgs()
     private val menu = GridMenu()
+
+    @Inject
+    lateinit var logger: Logger
 
     @Inject
     lateinit var suspendLock: ReentrantLock
@@ -233,9 +236,9 @@ class ExploreFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
 
         mainViewController.onResume()
         glSurfaceView.onResume()

@@ -10,15 +10,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
+import org.keepchildreninschool.danak.core.logger.Logger
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class AboutUsFragment : Fragment() {
     private val viewModel: AboutUsViewModel by viewModels()
+
+    @Inject
+    lateinit var logger: Logger
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -50,6 +54,6 @@ class AboutUsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
     }
 }

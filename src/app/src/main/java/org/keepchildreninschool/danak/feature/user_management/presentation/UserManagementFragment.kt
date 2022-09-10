@@ -21,19 +21,23 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.user_management.domain.model.UserWithActiveness
 import org.keepchildreninschool.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.keepchildreninschool.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
     private val viewModel: UserManagementViewModel by viewModels()
     private val args: UserManagementFragmentArgs by navArgs()
+
+    @Inject
+    lateinit var logger: Logger
 
     private lateinit var finishButton: AppCompatImageButton
     private lateinit var formTitle: MaterialTextView
@@ -180,8 +184,8 @@ class UserManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }

@@ -16,18 +16,22 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.textview.MaterialTextView
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Resource
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.list_management.presentation.adapter.ListsRecyclerAdapter
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ListManagementFragment : Fragment() {
     private val viewModel: ListManagementViewModel by viewModels()
     private val args: ListManagementFragmentArgs by navArgs()
+
+    @Inject
+    lateinit var logger: Logger
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -105,8 +109,8 @@ class ListManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }

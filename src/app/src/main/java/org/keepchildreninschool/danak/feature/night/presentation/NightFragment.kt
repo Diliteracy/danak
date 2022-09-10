@@ -13,11 +13,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.feature.study.presentation.StudyFragmentDirections
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.DisallowHourMenu
@@ -31,6 +31,9 @@ class NightFragment : Fragment() {
     private val viewModel: NightViewModel by activityViewModels()
     private val args: NightFragmentArgs by navArgs()
     private val menu = DisallowHourMenu()
+
+    @Inject
+    lateinit var logger: Logger
 
     @Inject
     lateinit var suspendLock: ReentrantLock
@@ -99,9 +102,9 @@ class NightFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
 
         mainViewController.onResume()
         glSurfaceView.onResume()

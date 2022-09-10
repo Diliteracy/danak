@@ -16,19 +16,23 @@ import androidx.navigation.fragment.navArgs
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.R
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.night.presentation.NightViewModel
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SettingsFragmentArgs by navArgs()
+
+    @Inject
+    lateinit var logger: Logger
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -134,8 +138,8 @@ class SettingsFragment : DialogFragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
     }
 }

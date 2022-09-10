@@ -18,17 +18,21 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.textview.MaterialTextView
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.keepchildreninschool.danak.BuildConfig
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.StringResource
+import org.keepchildreninschool.danak.core.logger.Logger
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
+
+    @Inject
+    lateinit var logger: Logger
 
     private lateinit var messageView: MaterialTextView
     private lateinit var percentageView: MaterialTextView
@@ -169,7 +173,7 @@ class AssetManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
     }
 
     private fun setDefaultValues() {

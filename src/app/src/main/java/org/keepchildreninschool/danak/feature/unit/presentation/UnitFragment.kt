@@ -11,11 +11,11 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import org.keepchildreninschool.danak.R
 import org.keepchildreninschool.danak.core.Constants
+import org.keepchildreninschool.danak.core.logger.Logger
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
@@ -27,6 +27,9 @@ import javax.inject.Inject
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()
     private val args: UnitFragmentArgs by navArgs()
+
+    @Inject
+    lateinit var logger: Logger
 
     @Inject
     lateinit var suspendLock: ReentrantLock
@@ -138,11 +141,11 @@ class UnitFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
-        YandexMetrica.putErrorEnvironmentValue("Unit", args.unitId)
-        YandexMetrica.putErrorEnvironmentValue("Unit OpenType", args.openType.name)
+        logger.putErrorEnvironmentValue("Screen", javaClass.simpleName)
+        logger.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
+        logger.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
+        logger.putErrorEnvironmentValue("Unit", args.unitId)
+        logger.putErrorEnvironmentValue("Unit OpenType", args.openType.name)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

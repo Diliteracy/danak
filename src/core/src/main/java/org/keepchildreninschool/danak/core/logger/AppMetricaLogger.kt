@@ -7,4 +7,8 @@ class AppMetricaLogger @Inject constructor() : Logger {
     override fun reportError(message: String, throwable: Throwable) {
         YandexMetrica.reportError(throwable.localizedMessage ?: this.javaClass.simpleName, throwable)
     }
+
+    override fun putErrorEnvironmentValue(key: String, value: String) {
+        YandexMetrica.putErrorEnvironmentValue(key, value)
+    }
 }
