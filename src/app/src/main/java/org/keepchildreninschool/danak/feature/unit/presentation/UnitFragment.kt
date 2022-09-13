@@ -66,6 +66,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)

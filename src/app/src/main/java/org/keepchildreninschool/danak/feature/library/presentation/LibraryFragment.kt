@@ -126,6 +126,7 @@ class LibraryFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
             setFragmentResult(
                 Constants.LIBRARY_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)

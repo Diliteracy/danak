@@ -5,7 +5,8 @@ import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.keepchildreninschool.danak.core.SessionData
 import org.keepchildreninschool.danak.core.unit.OpenType
-import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportEvent
+import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportBackButtonClickedEvent
+import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportScreenOpenedEvent
 import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.SetErrorEnvironmentValues
 import javax.inject.Inject
 
@@ -13,11 +14,16 @@ import javax.inject.Inject
 class TelemetryViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
     private val setErrorEnvironmentValues: SetErrorEnvironmentValues,
-    private val reportEvent: ReportEvent
+    private val reportScreenOpenedEvent: ReportScreenOpenedEvent,
+    private val reportBackButtonClickedEvent: ReportBackButtonClickedEvent
 ) : ViewModel() {
     fun reportScreenResume(screenName: String) {
         setErrorEnvironmentValues(populateEnvironmentValues(screenName))
-        reportEvent("$screenName opened", populateEnvironmentValues(screenName))
+        reportScreenOpenedEvent(screenName, populateEnvironmentValues(screenName))
+    }
+
+    fun reportBackButtonClick(screenName: String) {
+        reportBackButtonClickedEvent(screenName, populateEnvironmentValues(screenName))
     }
 
     private fun populateEnvironmentValues(screenName: String): HashMap<String, String> {

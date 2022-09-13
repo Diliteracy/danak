@@ -171,7 +171,10 @@ class PlayZoneFragment : Fragment() {
             mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnBackButtonClickListener { _, _ ->
-            setFragmentResult(Constants.PLAYZONE_REQUEST_KEY, bundleOf("backButtonClicked" to true))
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
+            setFragmentResult(
+                Constants.PLAYZONE_REQUEST_KEY, bundleOf("backButtonClicked" to true)
+            )
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
             }
