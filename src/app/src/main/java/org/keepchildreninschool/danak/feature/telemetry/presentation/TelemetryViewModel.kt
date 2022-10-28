@@ -7,6 +7,7 @@ import org.keepchildreninschool.danak.core.SessionData
 import org.keepchildreninschool.danak.core.unit.OpenType
 import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportBackButtonClickedEvent
 import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportScreenOpenedEvent
+import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.ReportUnitFinishedEvent
 import org.keepchildreninschool.danak.feature.telemetry.domain.usecase.SetErrorEnvironmentValues
 import javax.inject.Inject
 
@@ -15,8 +16,11 @@ class TelemetryViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
     private val setErrorEnvironmentValues: SetErrorEnvironmentValues,
     private val reportScreenOpenedEvent: ReportScreenOpenedEvent,
-    private val reportBackButtonClickedEvent: ReportBackButtonClickedEvent
+    private val reportBackButtonClickedEvent: ReportBackButtonClickedEvent,
+    private val reportUnitFinishedEvent: ReportUnitFinishedEvent
 ) : ViewModel() {
+
+
     fun reportScreenResume(screenName: String) {
         setErrorEnvironmentValues(populateEnvironmentValues(screenName))
         reportScreenOpenedEvent(screenName, populateEnvironmentValues(screenName))
@@ -24,6 +28,10 @@ class TelemetryViewModel @Inject constructor(
 
     fun reportBackButtonClick(screenName: String) {
         reportBackButtonClickedEvent(screenName, populateEnvironmentValues(screenName))
+    }
+
+    fun reportUnitFinished(screenName: String) {
+        reportUnitFinishedEvent(populateEnvironmentValues(screenName))
     }
 
     private fun populateEnvironmentValues(screenName: String): HashMap<String, String> {

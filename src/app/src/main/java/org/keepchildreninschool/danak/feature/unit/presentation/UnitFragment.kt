@@ -77,6 +77,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
@@ -98,6 +100,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
