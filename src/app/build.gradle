@@ -46,12 +46,6 @@ android {
                     appuserid: ""
             ]
         }
-//        DebugFull {
-//            debuggable true
-//            manifestPlaceholders = [
-//                    appuserid: ""
-//            ]
-//        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -59,28 +53,6 @@ android {
                     appuserid: "android.uid.system"
             ]
         }
-//        ReleaseFull {
-//            minifyEnabled false
-//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-//            manifestPlaceholders = [
-//                    appuserid: "android.uid.system"
-//            ]
-//        }
-
-//        distribution {
-//            minifyEnabled false
-//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-//            manifestPlaceholders = [
-//                    appuserid: ""
-//            ]
-//        }
-//        DistributionFull {
-//            minifyEnabled false
-//            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-//            manifestPlaceholders = [
-//                    appuserid: ""
-//            ]
-//        }
     }
     sourceSets {
         main {
@@ -88,15 +60,9 @@ android {
 
             // debug
             debug.assets.srcDirs = ['src/main/config', 'src/main/fonts/']
-//            DebugFull.assets.srcDirs = ['src/main/config', 'src/main/fonts/', 'src/main/content']
 
             // release
             release.assets.srcDirs = ['src/main/config', 'src/main/fonts/']
-//            ReleaseFull.assets.srcDirs = ['src/main/config', 'src/main/fonts/', 'src/main/content']
-
-            // distribution
-//            distribution.assets.srcDirs = ['src/main/config', 'src/main/fonts/']
-//            DistributionFull.assets.srcDirs = ['src/main/config', 'src/main/fonts/', 'src/main/content']
         }
     }
     productFlavors {
@@ -121,47 +87,6 @@ android {
                     appIcon: "@mipmap/ic_launcher"
             ]
         }
-//        ChildFat {
-//            applicationId 'org.kcis.savadd.child_fat_fa'
-//            resValue "string", "app_name", "سواد دی"
-//            buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
-//            buildConfigField 'String', 'ASSETS_TYPE', '"bundled"'
-//            buildConfigField 'String', 'ASSETS_SERVER', '""'
-//            manifestPlaceholders = [
-//                    appIcon: "@mipmap/ic_launcher"
-//            ]
-//        }
-        Instructor {
-            applicationId 'org.kcis.savadd.instructor_fa'
-            resValue "string", "app_name", "داناک تسهیلگر"
-            buildConfigField 'String', 'SETTINGS_FILE', '"instructor_fa.plist"'
-            buildConfigField 'String', 'ASSETS_TYPE', '"download"'
-//            buildConfigField 'String', 'ASSETS_SERVER', '"http|http://192.168.43.85:11555"'
-            buildConfigField 'String', 'ASSETS_SERVER', '"dropbox|' + localProperties['DROPBOX_API_KEY'] + '"'
-            manifestPlaceholders = [
-                    appIcon: "@mipmap/ic_launcher"
-            ]
-        }
-        InstructorDev {
-            applicationId 'org.kcis.savadd.instructor_dev_fa'
-            resValue "string", "app_name", "تسهیلگر-dev"
-            buildConfigField 'String', 'SETTINGS_FILE', '"instructor_fa.plist"'
-            buildConfigField 'String', 'ASSETS_TYPE', '"none"'
-            buildConfigField 'String', 'ASSETS_SERVER', '""'
-            manifestPlaceholders = [
-                    appIcon: "@mipmap/ic_launcher"
-            ]
-        }
-//        InstructorFat {
-//            applicationId 'org.kcis.savadd.instructor_fat_fa'
-//            resValue "string", "app_name", "سواد مربی"
-//            buildConfigField 'String', 'SETTINGS_FILE', '"instructor_fa.plist"'
-//            buildConfigField 'String', 'ASSETS_TYPE', '"bundled"'
-//            buildConfigField 'String', 'ASSETS_SERVER', '""'
-//            manifestPlaceholders = [
-//                    appIcon: "@mipmap/ic_launcher"
-//            ]
-//        }
     }
 
     packagingOptions {
