@@ -33,5 +33,5 @@ jobs:
         run: python docs-scripts/asset-management-v2/create-files.py
 
       - name: Deploy to Dropbox
-        run: python docs-scripts/asset-management-v2/upload-to-dropbox.py
+        run: python docs-scripts/asset-management-v2/upload-to-dropbox.py ${{ secrets.DROPBOX_API_KEY }}
  
