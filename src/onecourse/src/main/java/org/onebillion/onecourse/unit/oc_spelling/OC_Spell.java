@@ -5,7 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.keepchildreninschool.danak.core.persian_letter_handler.PersianEngineWrapper;
+import org.danakapp.danak.core.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;

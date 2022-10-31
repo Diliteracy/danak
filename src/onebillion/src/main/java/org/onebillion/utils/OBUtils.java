@@ -17,7 +17,7 @@ import android.os.AsyncTask;
 import android.os.Environment;
 import android.text.TextPaint;
 
-import org.keepchildreninschool.danak.core.download.IAssetManager;
+import org.danakapp.danak.core.download.IAssetManager;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.graphic.UCurve;
 import org.onebillion.graphic.ULine;

@@ -1,0 +1,25 @@
+package org.danakapp.danak.feature.study.domain.usecase
+
+import com.yandex.metrica.YandexMetrica
+import kotlinx.coroutines.CancellationException
+import org.danakapp.danak.R
+import org.danakapp.danak.core.Resource
+import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.study.domain.repository.StudyRepository
+import javax.inject.Inject
+
+class GetTotalLevelCount @Inject constructor(
+    private val studyRepository: StudyRepository
+) {
+    suspend operator fun invoke(listId: Long): Resource<Int> {
+        try {
+            return Resource.Success(studyRepository.getTotalLevelCount(listId))
+        } catch (e: Exception) {
+            if (e is CancellationException) {
+                throw e
+            }
+            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            return Resource.Error(StringResource(R.string.error_get_session_level_count))
+        }
+    }
+}

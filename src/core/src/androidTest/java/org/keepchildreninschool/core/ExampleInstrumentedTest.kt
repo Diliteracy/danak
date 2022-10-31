@@ -1,4 +1,4 @@
-package org.keepchildreninschool.core
+package org.danakapp.core
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("org.keepchildreninschool.core.test", appContext.packageName)
+        assertEquals("org.danakapp.core.test", appContext.packageName)
     }
 }

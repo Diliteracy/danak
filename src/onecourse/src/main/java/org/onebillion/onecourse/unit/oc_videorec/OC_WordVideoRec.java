@@ -7,7 +7,7 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.keepchildreninschool.danak.core.FileUtils;
+import org.danakapp.danak.core.FileUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;

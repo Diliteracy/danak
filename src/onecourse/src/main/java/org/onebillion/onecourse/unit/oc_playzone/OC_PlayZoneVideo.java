@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
-import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
 
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
@@ -12,8 +12,8 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.keepchildreninschool.danak.core.FileUtils;
-import org.keepchildreninschool.danak.core.cache.PreferencesManager;
+import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;

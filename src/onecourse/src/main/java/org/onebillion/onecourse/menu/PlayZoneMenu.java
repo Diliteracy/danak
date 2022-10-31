@@ -1,8 +1,8 @@
 package org.onebillion.onecourse.menu;
 
-import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
-import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_TEXT;
-import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
+import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_TEXT;
+import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
 
 import android.content.res.AssetFileDescriptor;
 import android.content.res.Resources;
@@ -13,7 +13,7 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.keepchildreninschool.danak.core.FileUtils;
+import org.danakapp.danak.core.FileUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
