@@ -14,7 +14,7 @@ class DanakApplication : Application() {
 
     private fun activateAppMetrica() {
         val appMetricaConfig =
-            YandexMetricaConfig.newConfigBuilder("268e8168-12fb-45c7-910e-e339f40c4390")
+            YandexMetricaConfig.newConfigBuilder(BuildConfig.APPMETRICA_API_KEY)
                 .withLocationTracking(true)
                 .withStatisticsSending(true)
                 .withSessionTimeout(15)

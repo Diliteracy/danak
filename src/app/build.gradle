@@ -73,6 +73,7 @@ android {
             buildConfigField 'String', 'ASSETS_TYPE', '"download"'
 //            buildConfigField 'String', 'ASSETS_SERVER', '"http|http://192.168.43.85:11555"'
             buildConfigField 'String', 'ASSETS_SERVER', '"dropbox|' + localProperties['DROPBOX_API_KEY'] + '"'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -83,6 +84,7 @@ android {
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"dev"'
             buildConfigField 'String', 'ASSETS_SERVER', '""'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -103,7 +105,7 @@ android {
     }
 
     appmetrica {
-        postApiKey = { applicationVariant -> '5c9bece0-3d2d-42df-804e-5e37789a0874' }
+        postApiKey = { applicationVariant -> localProperties['APPMETRICA_POST_API_KEY'] }
         // or postApiKey = "Post Api key"
         enable = { applicationVariant -> true }    // Optional.
         mappingBuildTypes = ['release']            // Optional.
