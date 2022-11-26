@@ -1,6 +1,6 @@
 package org.onebillion.onecourse.unit.oc_playzone;
 
-import static org.keepchildreninschool.danak.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
+import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_DOODLE;
 import static org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils.mediasNamesForNewFile;
 
 import android.annotation.SuppressLint;
@@ -21,8 +21,8 @@ import android.os.Handler;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.keepchildreninschool.danak.core.FileUtils;
-import org.keepchildreninschool.danak.core.cache.PreferencesManager;
+import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -212,7 +212,6 @@ public class OC_Doodle extends OC_SectionController {
                 drawOn.setContents(drawBitmap);
             }
             if (drawOn == null) {
-//                drawOn = (OBImage) KCIS_ConfigManager.getInstance().getValue("oc_doodle");
             }
         }
         if (drawOn == null) {
@@ -591,7 +590,6 @@ public class OC_Doodle extends OC_SectionController {
         Map<String, String> params = new HashMap<>();
         params.put("theme", currentEvent());
         //  Bitmap bm = drawn(null,true);
-        // KCIS_ConfigManager.getInstance().setValue("oc_doodle", drawOn);
         String mediaData = saveContentsToDisk();
 
         Bundle additionalData = new Bundle();

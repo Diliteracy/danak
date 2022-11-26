@@ -18,7 +18,7 @@
 
 -keepnames class androidx.navigation.fragment.NavHostFragment
 
--keep class org.keepchildreninschool.danak.** { *; }
--keep interface org.keepchildreninschool.danak.** { *; }
+-keep class org.danakapp.danak.** { *; }
+-keep interface org.danakapp.danak.** { *; }
 -dontshrink
 -dontoptimize
