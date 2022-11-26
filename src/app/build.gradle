@@ -1,0 +1,167 @@
+plugins {
+    id 'com.android.application'
+    id 'appmetrica-plugin'
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'dagger.hilt.android.plugin'
+    id 'kotlin-parcelize'
+    id 'androidx.navigation.safeargs.kotlin'
+}
+
+repositories {
+    google()
+//    maven { url "https://jcenter.bintray.com" }
+    maven { url 'https://maven.google.com' }
+}
+
+def localPropertiesFile = rootProject.file("local.properties")
+def localProperties = new Properties()
+localProperties.load(new FileInputStream(localPropertiesFile))
+
+android {
+    compileSdkVersion 32
+    buildToolsVersion '30.0.3'
+    defaultConfig {
+        multiDexEnabled true
+        applicationId 'org.kcis.savadd'
+        minSdkVersion 22
+        targetSdkVersion 32
+        versionCode 64
+        versionName "0.63"
+        resValue "string", "app_name", "onecourse"
+        signingConfig signingConfigs.debug
+    }
+    dependencies {
+        implementation fileTree(dir: 'libs', include: ['*.jar'])
+        implementation "androidx.appcompat:appcompat:1.3.1"
+    }
+    dexOptions {
+        javaMaxHeapSize "4096M" //8192M, 512M, 1024M
+    }
+    flavorDimensions "savadd"
+    buildTypes {
+        debug {
+            debuggable true
+            manifestPlaceholders = [
+                    appuserid: ""
+            ]
+        }
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            manifestPlaceholders = [
+                    appuserid: "android.uid.system"
+            ]
+        }
+    }
+    sourceSets {
+        main {
+            res.srcDirs = ['src/main/res']
+
+            // debug
+            debug.assets.srcDirs = ['src/main/config', 'src/main/fonts/']
+
+            // release
+            release.assets.srcDirs = ['src/main/config', 'src/main/fonts/']
+        }
+    }
+    productFlavors {
+        Child {
+            applicationId 'org.kcis.savadd.child_fa'
+            resValue "string", "app_name", "داناک"
+            buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
+            buildConfigField 'String', 'ASSETS_TYPE', '"download"'
+//            buildConfigField 'String', 'ASSETS_SERVER', '"http|http://192.168.43.85:11555"'
+            buildConfigField 'String', 'ASSETS_SERVER', '"dropbox|' + localProperties['DROPBOX_API_KEY'] + '"'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            manifestPlaceholders = [
+                    appIcon: "@mipmap/ic_launcher"
+            ]
+        }
+        ChildDev {
+            applicationId 'org.kcis.savadd.child_dev_fa'
+            resValue "string", "app_name", "کودک-dev"
+            buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
+            buildConfigField 'String', 'ASSETS_TYPE', '"dev"'
+            buildConfigField 'String', 'ASSETS_SERVER', '""'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            manifestPlaceholders = [
+                    appIcon: "@mipmap/ic_launcher"
+            ]
+        }
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        pickFirst 'META-INF/license.txt'
+    }
+    compileOptions {
+        sourceCompatibility = 1.8
+        targetCompatibility = 1.8
+    }
+
+    appmetrica {
+        postApiKey = { applicationVariant -> localProperties['APPMETRICA_POST_API_KEY'] }
+        // or postApiKey = "Post Api key"
+        enable = { applicationVariant -> true }    // Optional.
+        mappingBuildTypes = ['release']            // Optional.
+        offline = false                            // Optional.
+        enableAnalytics = true                     // Optional.
+        ndk {    // Optional.
+            enable = { applicationVariant -> true }
+            soFiles = { applicationVariant -> listOfSoFiles }             // Optional.
+            additionalSoFiles = { applicationVariant -> listOfSoFiles }   // Optional.
+        }
+    }
+}
+
+
+dependencies {
+    implementation project(path: ':core')
+    implementation project(path: ':onebillion')
+    implementation project(path: ':onecourse')
+
+    implementation files('libs/commons-io-2.5.jar')
+    implementation files('libs/commons-net-3.6.jar')
+
+    implementation "androidx.constraintlayout:constraintlayout:2.0.4"
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.parse:parse-android:1.15.8'
+    implementation 'com.google.code.gson:gson:2.8.6'
+
+    implementation 'com.dropbox.core:dropbox-core-sdk:3.1.3'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.19'
+
+    implementation 'org.apache.commons:commons-lang3:3.11'
+    implementation 'com.google.guava:guava:30.0-android'
+
+    kapt "androidx.room:room-compiler:2.4.2"
+    implementation "androidx.room:room-runtime:2.4.2"
+    implementation "androidx.room:room-rxjava3:2.5.0-alpha02"
+    implementation "androidx.room:room-ktx:2.4.2"
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.0'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
+
+    implementation 'net.lingala.zip4j:zip4j:2.9.0'
+
+    implementation "androidx.tonyodev.fetch2rx:xfetch2rx:3.1.6"
+    implementation 'com.yandex.android:mobmetricalib:4.0.0'
+
+    implementation "androidx.work:work-runtime:2.7.1"
+
+    implementation "com.google.dagger:hilt-android:2.38.1"
+    kapt "com.google.dagger:hilt-compiler:2.38.1"
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.0'
+    implementation 'androidx.fragment:fragment-ktx:1.4.1'
+
+    implementation "androidx.navigation:navigation-fragment-ktx:2.4.2"
+    implementation "androidx.navigation:navigation-ui-ktx:2.4.2"
+}
