@@ -32,9 +32,9 @@ Release and debug are self explanatory. The only difference between `Child` and 
 Danak needs lots of audio, video, image and config files so it can function properly. These files are stored in `src/app/src/main/content/` directory.
 
 ### Preparing Assets
-While `ChildDev` will work with assets as they are, `Child` flavor needs assets to be in a specific format and structure. `docs-scripts/asset-management-v2/create-files.py` will create some zip files out of assets in the correct structure. This script will use git tags for versioning assets so make sure to create a tag before running the script.
-Files created by this script must uploaded to a provider such as Dropbox so app can download assets it needs from that provider. See [here](#online-installation) for more info. `docs-scripts/asset-management-v2/upload-to-dropbox.py` can be used to upload files to Dropbox. Just remember to pass your Dropbox API key to it.
-`docs-scripts/asset-management-v2/create-files.py` will also create `batch` directory for `offline installation`. See [here](#offline-installation) for more info.
+While `ChildDev` will work with assets as they are, `Child` flavor needs assets to be in a specific format and structure. `scripts/asset-management-v2/create-files.py` will create some zip files out of assets in the correct structure. This script will use git tags for versioning assets so make sure to create a tag before running the script.
+Files created by this script must uploaded to a provider such as Dropbox so app can download assets it needs from that provider. See [here](#online-installation) for more info. `scripts/asset-management-v2/upload-to-dropbox.py` can be used to upload files to Dropbox. Just remember to pass your Dropbox API key to it.
+`scripts/asset-management-v2/create-files.py` will also create `batch` directory for `offline installation`. See [here](#offline-installation) for more info.
 
 ### Providing Assets
 There are three ways to provide asset files to the app.
@@ -53,7 +53,7 @@ For installing app on a device using this method follow these steps:
 5. After that installation is completed you can remove `Android/data/org.kcis.savadd.child_fa/files/batch-<versionCode>/` from the device as asset files are already copied to internal storage.
 
 #### Pushing Assets Via ADB
-This solution for providing assets **works with `ChildDev` flavor** and is useful for developers as it will make updates faster and easier. `Danak Utilities` is a command line application designed for automating some tasks needed for developing `Danak`. You can find it in `docs-scripts/danak-utilities-script/`.
+This solution for providing assets **works with `ChildDev` flavor** and is useful for developers as it will make updates faster and easier. `Danak Utilities` is a command line application designed for automating some tasks needed for developing `Danak`. You can find it in `scripts/danak-utilities-script/`.
 For running this utility application simply run the jar file found in that directory. After running the utility app, in `Asset Menu` you can find bunch of commands for pushing assets to your android device. Remember to enable `usb debugging` on your android device as these commands use `adb` for pushing asset files.
 
 # Application Structure
