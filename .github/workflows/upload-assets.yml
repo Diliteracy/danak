@@ -30,8 +30,8 @@ jobs:
             pip install dropbox
       
       - name: Create necessary files
-        run: python docs-scripts/asset-management-v2/create-files.py
+        run: python scripts/asset-management-v2/create-files.py
 
       - name: Deploy to Dropbox
-        run: python docs-scripts/asset-management-v2/upload-to-dropbox.py ${{ secrets.DROPBOX_API_KEY }}
+        run: python scripts/asset-management-v2/upload-to-dropbox.py ${{ secrets.DROPBOX_API_KEY }}
  
