@@ -37,8 +37,6 @@ class AssetManagementFragment : Fragment() {
     private lateinit var retryView: AppCompatButton
     private lateinit var imageView: AppCompatImageView
 
-    private var progressDialog: ProgressDialog? = null
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -77,6 +75,7 @@ class AssetManagementFragment : Fragment() {
                                     .setPositiveButton(getString(R.string.install_offline)) { _, _ ->
                                         viewModel.startOfflineInstallation()
                                     }
+                                    .show()
                             }
                             AssetManagementViewModel.UiEvents.OfflineInstallationNotAvailable -> {
                                 viewModel.startOnlineInstallation()
@@ -143,17 +142,14 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.updatingDatabase.collectLatest {
+                    viewModel.isDatabaseBeingUpdated.collectLatest {
                         if (it) {
-                            progressDialog = ProgressDialog.show(
-                                requireContext(),
-                                getString(R.string.please_wait),
-                                getString(R.string.finishing_installation),
-                                true,
-                                false
+                            setIndeterminateProgress(true)
+                            setMessage(
+                                StringResource(R.string.finishing_installation).asString(
+                                    requireContext()
+                                ), ContextCompat.getColor(requireContext(), R.color.blue)
                             )
-                        } else {
-                            progressDialog?.dismiss()
                         }
                     }
                 }

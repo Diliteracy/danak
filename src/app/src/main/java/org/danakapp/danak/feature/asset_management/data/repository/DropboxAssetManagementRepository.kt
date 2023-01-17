@@ -43,41 +43,29 @@ class DropboxAssetManagementRepository @Inject constructor(
         return callbackFlow {
             assetManager.startOfflineInstallation(
                 {
-                    launch {
-                        status = status.copy(isCurrentItemDone = true)
-                        send(status)
+                    status = status.copy(isCurrentItemDone = true)
+                    trySend(status)
+                }, {
+                    if (it) {
+                        status = status.copy(isAllItemsDone = true)
+                        trySend(status)
+                    }
+                    else {
+                        status = status.copy(errors = arrayListOf(""))
+                        trySend(status)
                     }
                 }, {
-                    if (it)
-                        launch {
-                            status = status.copy(isAllItemsDone = true)
-                            send(status)
-                        }
-                    else
-                        launch {
-                            status = status.copy(errors = arrayListOf(""))
-                            send(status)
-                        }
+                    status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
-                        send(status)
-                    }
+                    status = status.copy(totalItems = it)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(totalItems = it)
-                        send(status)
-                    }
+                    status = status.copy(doneItems = it)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(doneItems = it)
-                        send(status)
-                    }
-                }, {
-                    launch {
-                        status = status.copy(errors = it)
-                        send(status)
-                    }
+                    status = status.copy(errors = it)
+                    trySend(status)
                 }
             )
             awaitClose {
@@ -91,41 +79,29 @@ class DropboxAssetManagementRepository @Inject constructor(
         return callbackFlow {
             assetManager.startOnlineInstallation(
                 {
-                    launch {
-                        status = status.copy(isCurrentItemDone = true)
-                        send(status)
+                    status = status.copy(isCurrentItemDone = true)
+                    trySend(status)
+                }, {
+                    if (it) {
+                        status = status.copy(isAllItemsDone = true)
+                        trySend(status)
+                    }
+                    else {
+                        status = status.copy(errors = arrayListOf(""))
+                        trySend(status)
                     }
                 }, {
-                    if (it)
-                        launch {
-                            status = status.copy(isAllItemsDone = true)
-                            send(status)
-                        }
-                    else
-                        launch {
-                            status = status.copy(errors = arrayListOf(""))
-                            send(status)
-                        }
+                    status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
-                        send(status)
-                    }
+                    status = status.copy(totalItems = it)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(totalItems = it)
-                        send(status)
-                    }
+                    status = status.copy(doneItems = it)
+                    trySend(status)
                 }, {
-                    launch {
-                        status = status.copy(doneItems = it)
-                        send(status)
-                    }
-                }, {
-                    launch {
-                        status = status.copy(errors = it)
-                        send(status)
-                    }
+                    status = status.copy(errors = it)
+                    trySend(status)
                 }
             )
             awaitClose {
