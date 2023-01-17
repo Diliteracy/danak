@@ -67,8 +67,8 @@ class AssetManagementViewModel @Inject constructor(
     )
     private var imageJob: Job? = null
 
-    private val _updatingDatabase = MutableStateFlow(false)
-    val updatingDatabase = _updatingDatabase.asStateFlow()
+    private val _isDatabaseBeingUpdated = MutableStateFlow(false)
+    val isDatabaseBeingUpdated = _isDatabaseBeingUpdated.asStateFlow()
 
     fun startAssetManager() {
         startImageSlider()
@@ -144,10 +144,10 @@ class AssetManagementViewModel @Inject constructor(
             when (it) {
                 is Resource.Error -> {}
                 is Resource.Loading -> {
-                    _updatingDatabase.value = true
+                    _isDatabaseBeingUpdated.value = true
                 }
                 is Resource.Success -> {
-                    _updatingDatabase.value = false
+                    _isDatabaseBeingUpdated.value = false
                     _uiEvents.send(UiEvents.InstallationFinished)
                 }
             }
