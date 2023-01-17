@@ -20,7 +20,7 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class org.onebillion.** { *; }
--keep interface org.onebillion.** { *; }
+-keep class org.onebillion.**,** { *; }
+-keep interface org.onebillion.**,** { *; }
 -dontshrink
 -dontoptimize
