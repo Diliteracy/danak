@@ -1,4 +1,4 @@
-import json, subprocess, re, hashlib, os, zipfile
+import json, subprocess, re, hashlib, os, zipfile, yaml
 
 
 PIPE = subprocess.PIPE
@@ -9,6 +9,8 @@ buildGradleFilePath = "src/app/build.gradle"
 contentPath = "src/app/src/main/content/"
 files_folder = "files_to_upload/"
 
+config = yaml.safe_load(open("scripts/asset-management-v2/config.yml"))
+
 
 def getTags():
     process = subprocess.Popen(['git', 'tag'], stdout=PIPE, stderr=PIPE, universal_newlines=True)
@@ -18,9 +20,14 @@ def getTags():
 
 
 def getVersionCode(tag):
-    process = subprocess.Popen(['git', 'show', '{}:{}'.format(tag, buildGradleFilePath)], stdout=PIPE, stderr=PIPE, universal_newlines=True)
-    stdoutput, stderroutput = process.communicate()
-    return int(re.search(r'versionCode (\d+)', stdoutput).group(1))
+    result = -1
+    try:
+        process = subprocess.Popen(['git', 'show', '{}:{}'.format(tag, buildGradleFilePath)], stdout=PIPE, stderr=PIPE, universal_newlines=True)
+        stdoutput, stderroutput = process.communicate()
+        result = int(re.search(r'versionCode (\d+)', stdoutput).group(1))
+    except:
+        result = config["tagVersionCodePairFallback"][tag]
+    return result
 
 
 def getCorrectTagVersionCodePair(tags):
