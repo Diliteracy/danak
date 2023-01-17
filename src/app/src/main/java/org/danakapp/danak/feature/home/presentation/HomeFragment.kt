@@ -18,6 +18,7 @@ import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.onebillion.controller.OBMainViewController
@@ -117,15 +118,16 @@ class HomeFragment : Fragment() {
                 findNavController().navigate(
                     HomeFragmentDirections.actionGlobalSettingsFragment(
                         args.sessionData,
-                        arrayOf(
-                            ConfigManager.getInstance().reviewPassword,
-                            ConfigManager.getInstance().exitNightModePassword,
-                            ConfigManager.getInstance().listManagementPassword,
-                            ConfigManager.getInstance().userManagementPassword,
-                            "startUnit",
-                            "explorer",
-                            "progress"
-                        )
+                        buildList {
+                            add(ConfigManager.getInstance().reviewPassword)
+                            add(ConfigManager.getInstance().exitNightModePassword)
+                            add(ConfigManager.getInstance().listManagementPassword)
+                            add(ConfigManager.getInstance().userManagementPassword)
+                            add("startUnit")
+                            add("explorer")
+                            add("progress")
+                            if (BuildConfig.FLAVOR == "ChildDev") add("refreshDB")
+                        }.toTypedArray()
                     )
                 )
             }
