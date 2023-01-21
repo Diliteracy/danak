@@ -2,8 +2,10 @@ package org.danakapp.danak.feature.unit.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
@@ -35,6 +37,9 @@ class UnitFragment : Fragment() {
     lateinit var glSurfaceView: OBGLView
 
     @Inject
+    lateinit var modelSurfaceView: SurfaceView
+
+    @Inject
     lateinit var mainViewController: OBMainViewController
 
     override fun onCreateView(
@@ -43,7 +48,10 @@ class UnitFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
-        return glSurfaceView
+        val frameLayout = FrameLayout(requireContext())
+        frameLayout.addView(glSurfaceView)
+        frameLayout.addView(modelSurfaceView)
+        return frameLayout
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -151,5 +159,11 @@ class UnitFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        mainViewController.onDestroy()
     }
 }
