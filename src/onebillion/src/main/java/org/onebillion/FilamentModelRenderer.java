@@ -1,11 +1,14 @@
 package org.onebillion;
 
+import android.content.res.AssetFileDescriptor;
 import android.view.Choreographer;
 import android.view.SurfaceView;
 
 import com.google.android.filament.Colors;
 import com.google.android.filament.Engine;
 import com.google.android.filament.LightManager;
+import com.google.android.filament.Material;
+import com.google.android.filament.MaterialInstance;
 import com.google.android.filament.Renderer;
 import com.google.android.filament.TransformManager;
 import com.google.android.filament.View;
@@ -19,12 +22,16 @@ import org.onebillion.utils.OBUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Objects;
 
 public class FilamentModelRenderer implements ModelRenderer {
     private final SurfaceView surfaceView;
     private Choreographer choreographer;
     private ModelViewer modelViewer;
     private TransformManager transformManager;
+    private Material material;
 
     private final FrameCallback frameCallback = new FrameCallback();
 
@@ -67,6 +74,12 @@ public class FilamentModelRenderer implements ModelRenderer {
                 100.0f);
 
         transformManager = modelViewer.getEngine().getTransformManager();
+
+        ByteBuffer buffer = Objects.requireNonNull(
+                readUncompressedAsset("oc-3dshapes/img/shared_3/simple.filamat"));
+        material = new Material.Builder()
+                .payload(buffer, buffer.remaining())
+                .build(modelViewer.getEngine());
     }
 
     @Override
@@ -94,7 +107,7 @@ public class FilamentModelRenderer implements ModelRenderer {
     }
 
     @Override
-    public void renderModel(String modelFilePath, float x, float y, float z) {
+    public void renderModel(String modelFilePath, float x, float y, float z, float r, float g, float b) {
         try {
             InputStream inputStream = OBUtils.getInstance().getInputStreamForPath(modelFilePath);
             byte[] bytes = new byte[inputStream.available()];
@@ -102,6 +115,17 @@ public class FilamentModelRenderer implements ModelRenderer {
             ByteBuffer buffer = ByteBuffer.wrap(bytes);
             modelViewer.loadModelGlb(buffer);
             modelViewer.transformToUnitCube(new Float3(x, y, z));
+
+            MaterialInstance materialInstance = material.createInstance();
+            materialInstance.setParameter("baseColor", Colors.RgbType.SRGB, r, g, b);
+            materialInstance.setParameter("metallic", 0.0f);
+            materialInstance.setParameter("roughness", 0.3f);
+
+            int entity = modelViewer.getEngine().getRenderableManager().getInstance(
+                    Objects.requireNonNull(modelViewer.getAsset()).getRenderableEntities()[0]);
+            modelViewer.getEngine().getRenderableManager()
+                    .setMaterialInstanceAt(entity, 0, materialInstance);
+
             choreographer.postFrameCallback(frameCallback);
         } catch (IOException e) {
             e.printStackTrace();
@@ -133,6 +157,23 @@ public class FilamentModelRenderer implements ModelRenderer {
         int entity = transformManager.getInstance(
                 modelViewer.getAsset().getRenderableEntities()[0]);
         transformManager.setTransform(entity, transformMatrix);
+    }
+
+    private ByteBuffer readUncompressedAsset(String assetName) {
+        try {
+            AssetFileDescriptor fd =
+                    OBUtils.getInstance().getAssetFileDescriptorForPath(assetName);
+            InputStream inputStream = fd.createInputStream();
+            ByteBuffer dst = ByteBuffer.allocate((int) fd.getLength());
+            ReadableByteChannel src = Channels.newChannel(inputStream);
+            src.read(dst);
+            src.close();
+            dst.rewind();
+            return dst;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     class FrameCallback implements Choreographer.FrameCallback {
