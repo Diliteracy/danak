@@ -17,6 +17,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
+import org.onebillion.ModelRenderer;
 import org.onebillion.opengl.OBGLView;
 import org.onebillion.opengl.OBRenderer;
 import org.onebillion.opengl.TextureShaderProgram;
@@ -56,6 +57,7 @@ public class OBMainViewController extends OBViewController {
     private final RenderScript renderScript;
     private final CameraManager cameraManager;
     private final ReentrantLock suspendLock;
+    private final ModelRenderer modelRenderer;
     private OnPrepareListener onPrepareListener;
     private OnSectionStartListener onSectionStartListener;
     private OnBackButtonClickListener onBackButtonClickListener;
@@ -70,12 +72,14 @@ public class OBMainViewController extends OBViewController {
                                 OBRenderer renderer,
                                 RenderScript renderScript,
                                 CameraManager cameraManager,
-                                ReentrantLock suspendLock) {
+                                ReentrantLock suspendLock,
+                                ModelRenderer modelRenderer) {
         this.glSurfaceView = glSurfaceView;
         this.renderer = renderer;
         this.renderScript = renderScript;
         this.cameraManager = cameraManager;
         this.suspendLock = suspendLock;
+        this.modelRenderer = modelRenderer;
         viewControllers = new ArrayList<>();
         glView().controller = this;
         navigating = false;
@@ -104,6 +108,10 @@ public class OBMainViewController extends OBViewController {
 
     public CameraManager getCameraManager() {
         return cameraManager;
+    }
+
+    public ModelRenderer getModelRenderer() {
+        return modelRenderer;
     }
 
     public int getButtonFlags() {
@@ -671,6 +679,7 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void onResume() {
+        modelRenderer.onResume();
         if (viewControllers != null && viewControllers.size() > 0) {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
             if (controller != null) {
@@ -682,6 +691,7 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void onPause() {
+        modelRenderer.onPause();
         if (viewControllers != null && viewControllers.size() > 0) {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
             if (controller != null) {
@@ -691,6 +701,10 @@ public class OBMainViewController extends OBViewController {
                 controller.stopAllAudio();
             }
         }
+    }
+
+    public void onDestroy() {
+        modelRenderer.onDestroy();
     }
 
     public void onBatteryStatusReceived() {
