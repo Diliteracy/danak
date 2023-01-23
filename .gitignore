@@ -42,10 +42,12 @@ captures/
 .idea/dictionaries
 .idea/libraries
 .idea/caches
+.idea/
+projectFilesBackup/
 
 # Keystore files
 # Uncomment the following line if you do not want to check your keystore files in.
-#*.jks
+*.jks
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
@@ -69,12 +71,8 @@ fastlane/readme.md
 # linux .directory file
 *.directory
 
-/docs-scripts/word-copier/.idea/
-/docs-scripts/danak-utilities-script/.idea/
-/docs-scripts/kotlin-word-utilities/.idea/
-/docs-scripts/kotlin-word-utilities/lib/
-/.idea/
-/Danak-Content/.idea/
-.vscode/
 # python
-/docs-scripts/kcis-fc-let-creator/venv/
+venv/
+
+# vscode
+.vscode/

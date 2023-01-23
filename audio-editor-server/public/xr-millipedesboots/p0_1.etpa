@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xml>
-	<creator program="KCIS-SavadD"/>
-	<timings text="چکمه‌های هزارپا">
-		<timing id="0" start="0" end="0.9955555555555555" text="چکمه‌های"/>
-		<timing id="1" start="1.1377777777777778" end="1.9236281179138321" text="هزارپا"/>
-	</timings>
-</xml>

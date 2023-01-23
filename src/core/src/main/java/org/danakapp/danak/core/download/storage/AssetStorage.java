@@ -65,7 +65,7 @@ public class AssetStorage implements IAssetStorage {
                     int read = inputStream.read(fileReader);
 
                     if (read == -1) {
-                        updateDownloadProgress.run(0);
+                        updateDownloadProgress.run(-1);
                         break;
                     }
 

@@ -119,6 +119,14 @@ class SettingsFragment : DialogFragment() {
                                 )
                             )
                         }
+                        SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
+                            findNavController().popBackStack(
+                                R.id.startupFragment, false
+                            )
+                        }
+                        is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
+                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
+                        }
                         SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
                             passwordInputLayout.error =
                                 resources.getString(R.string.error_wrong_password)
