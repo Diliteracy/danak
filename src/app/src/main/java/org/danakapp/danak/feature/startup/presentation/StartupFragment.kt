@@ -19,9 +19,9 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.onebillion.utils.OBLogger
@@ -30,6 +30,7 @@ import org.onebillion.utils.OBLogger
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
 
     private val allPermissions = arrayOf(
@@ -115,7 +116,7 @@ class StartupFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun isAllPermissionGranted(): Boolean {

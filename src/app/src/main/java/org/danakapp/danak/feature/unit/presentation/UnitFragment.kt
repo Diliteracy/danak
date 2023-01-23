@@ -8,14 +8,15 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.onebillion.controller.OBMainViewController
@@ -28,6 +29,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: UnitFragmentArgs by navArgs()
 
     @Inject
@@ -72,6 +74,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -82,6 +85,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
@@ -103,6 +108,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
@@ -146,11 +153,7 @@ class UnitFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
-        YandexMetrica.putErrorEnvironmentValue("Active User", args.sessionData.activeUser.toString())
-        YandexMetrica.putErrorEnvironmentValue("Active List", args.sessionData.activeList.toString())
-        YandexMetrica.putErrorEnvironmentValue("Unit", args.unitId)
-        YandexMetrica.putErrorEnvironmentValue("Unit OpenType", args.openType.name)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

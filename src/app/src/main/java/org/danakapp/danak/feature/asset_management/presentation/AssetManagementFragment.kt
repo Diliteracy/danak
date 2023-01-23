@@ -12,16 +12,17 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.textview.MaterialTextView
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.StringResource
@@ -29,6 +30,7 @@ import org.danakapp.danak.core.StringResource
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var messageView: MaterialTextView
     private lateinit var percentageView: MaterialTextView
@@ -165,7 +167,7 @@ class AssetManagementFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun setDefaultValues() {

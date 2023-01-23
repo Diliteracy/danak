@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.user_management.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
@@ -9,6 +9,7 @@ import org.danakapp.danak.feature.user_management.domain.repository.UserReposito
 import javax.inject.Inject
 
 class ChangeActiveUser @Inject constructor(
+    private val logger: Logger,
     private val userRepository: UserRepository
 ) {
     operator fun invoke(userId: Long): Resource<Unit?> {
@@ -19,7 +20,7 @@ class ChangeActiveUser @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             Resource.Error(StringResource(R.string.error_change_active_user))
         }
     }

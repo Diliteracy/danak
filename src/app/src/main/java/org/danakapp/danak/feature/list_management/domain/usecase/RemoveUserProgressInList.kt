@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.list_management.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
@@ -9,6 +9,7 @@ import org.danakapp.danak.feature.list_management.domain.repository.ListReposito
 import javax.inject.Inject
 
 class RemoveUserProgressInList @Inject constructor(
+    private val logger: Logger,
     private val listRepository: ListRepository
 ) {
     suspend operator fun invoke(userId: Long, listId: Long): Resource<Unit?> {
@@ -19,7 +20,7 @@ class RemoveUserProgressInList @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             return Resource.Error(StringResource(R.string.error_remove_user_progress))
         }
     }

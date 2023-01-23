@@ -5,20 +5,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.yandex.metrica.YandexMetrica
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 
 @AndroidEntryPoint
 class AboutUsFragment : Fragment() {
     private val viewModel: AboutUsViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -50,6 +52,6 @@ class AboutUsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        YandexMetrica.putErrorEnvironmentValue("Screen", this::class.simpleName)
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }
