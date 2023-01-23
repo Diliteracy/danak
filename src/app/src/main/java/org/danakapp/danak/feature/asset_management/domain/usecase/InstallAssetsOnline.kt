@@ -3,7 +3,7 @@ package org.danakapp.danak.feature.asset_management.domain.usecase
 import android.text.TextUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flow
-import org.keepchildreninschool.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource

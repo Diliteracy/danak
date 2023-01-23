@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.settings.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-import org.keepchildreninschool.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource

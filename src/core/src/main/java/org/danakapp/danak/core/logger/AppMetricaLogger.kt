@@ -1,4 +1,4 @@
-package org.keepchildreninschool.danak.core.logger
+package org.danakapp.danak.core.logger
 
 import com.yandex.metrica.YandexMetrica
 import javax.inject.Inject

@@ -1,6 +1,6 @@
 package org.danakapp.danak.feature.telemetry.domain.usecase
 
-import org.keepchildreninschool.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.Logger
 import javax.inject.Inject
 
 class ReportBackButtonClickedEvent @Inject constructor(
