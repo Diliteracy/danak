@@ -1,14 +1,20 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import android.provider.Settings
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
 import org.danakapp.danak.core.database.entity.UserActivityEntity
+import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
 import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
 import javax.inject.Inject
 
 class LocalSettingsRepository @Inject constructor(
     private val unitListDAO: UnitListDAO,
-    private val userActivityDAO: UserActivityDAO
+    private val userActivityDAO: UserActivityDAO,
+    private val reportProgressApiService: ReportProgressApiService
 ) : SettingsRepository {
     override suspend fun getUnitsCount(listId: Long) =
         unitListDAO.getUnitCountByListId(listId).toInt()
@@ -24,6 +30,30 @@ class LocalSettingsRepository @Inject constructor(
                 unitList!!.id,
                 System.currentTimeMillis(),
                 true
+            )
+        )
+    }
+
+    override suspend fun reportUsersProgress() {
+        reportProgressApiService.sendProgressReport(
+            ProgressReportDto(
+                tabletId = Settings.Secure.ANDROID_ID,
+                users = userActivityDAO.getUsersActivityInLists()
+                    .groupBy {
+                        it.userFirstName to it.userLastName
+                    }
+                    .map { entry ->
+                        UserDto(
+                            entry.key.first,
+                            entry.key.second,
+                            entry.value.map {
+                                ActivityDto(
+                                    it.listName,
+                                    it.totalUnits,
+                                    it.completedUnits
+                                )
+                            })
+                    }
             )
         )
     }

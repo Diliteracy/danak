@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.presentation
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -126,6 +127,12 @@ class SettingsFragment : DialogFragment() {
                         }
                         is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
                             passwordInputLayout.error = it.errorMessage.asString(requireContext())
+                        }
+                        SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
+                            requireContext().startService(
+                                Intent(requireContext(), ReportProgressService::class.java)
+                            )
+                            findNavController().navigateUp()
                         }
                         SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
                             passwordInputLayout.error =
