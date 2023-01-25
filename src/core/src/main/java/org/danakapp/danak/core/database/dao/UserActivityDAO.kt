@@ -6,6 +6,7 @@ import androidx.room.Query
 import org.danakapp.danak.core.database.entity.ListWithProgressEntity
 import org.danakapp.danak.core.database.entity.OccurrenceEntity
 import org.danakapp.danak.core.database.entity.UserActivityEntity
+import org.danakapp.danak.core.database.entity.UserWithActivityEntity
 
 @Dao
 interface UserActivityDAO {
@@ -36,6 +37,21 @@ interface UserActivityDAO {
                 "FROM ListEntity WHERE type='STUDY' ORDER BY ListEntity.`order`"
     )
     suspend fun getStudyListsWithUserProgress(userId: Long): List<ListWithProgressEntity>
+
+    @Query(
+        "SELECT persianName AS listName, firstName AS userFirstName, lastName AS userLastName, " +
+                "(SELECT COUNT() FROM UnitListEntity " +
+                "WHERE UnitListEntity.listId == ListEntity.id) AS 'totalUnits', " +
+                "(SELECT step FROM UserActivityEntity JOIN UnitListEntity " +
+                "ON UnitListEntity.id == UserActivityEntity.unitListId " +
+                "WHERE userId = UserEntity.id AND listId = ListEntity.id " +
+                "ORDER BY step DESC LIMIT 1) AS 'completedUnits' " +
+                "FROM ListEntity " +
+                "CROSS JOIN UserEntity " +
+                "WHERE type == 'STUDY' " +
+                "ORDER BY firstName, lastName, `order`"
+    )
+    suspend fun getUsersActivityInLists(): List<UserWithActivityEntity>
 
     @Query("SELECT listId,Count(*) as 'occurrence' FROM USERACTIVITYENTITY  JOIN UnitListEntity on USERACTIVITYENTITY.unitListId = UnitListEntity.id  WHERE userId=:userId GROUP BY listId")
     fun getHowManyOfEachListExistInUserActivity(userId: Long): List<OccurrenceEntity?>?

@@ -142,6 +142,9 @@ class SettingsViewModel @Inject constructor(
                         }
                     }.launchIn(viewModelScope)
                 }
+                availablePasswords.contains("report") && password == "report" -> {
+                    _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
+                }
                 else -> {
                     _uiEvents.send(SettingsUiEvents.ErrorWrongPassword)
                 }
@@ -169,5 +172,7 @@ class SettingsViewModel @Inject constructor(
         data class RefreshDatabaseError(val errorMessage: StringResource) : SettingsUiEvents()
 
         object ErrorWrongPassword : SettingsUiEvents()
+
+        object ReportPasswordEntered : SettingsUiEvents()
     }
 }
