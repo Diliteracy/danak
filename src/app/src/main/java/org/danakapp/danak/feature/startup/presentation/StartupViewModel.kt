@@ -4,12 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
+import org.danakapp.danak.feature.asset_management.domain.usecase.CheckShouldUpdateDatabaseForDevFlavor
+import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
 import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
@@ -25,7 +28,9 @@ class StartupViewModel @Inject constructor(
     private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete,
     private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours,
     private val shouldShowAboutUs: ShouldShowAboutUs,
-    private val checkAssetsAvailability: CheckAssetsAvailability
+    private val checkAssetsAvailability: CheckAssetsAvailability,
+    private val checkShouldUpdateDatabaseForDevFlavor: CheckShouldUpdateDatabaseForDevFlavor,
+    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -34,6 +39,15 @@ class StartupViewModel @Inject constructor(
         var sessionData = SessionData()
 
         viewModelScope.launch {
+            when (val shouldUpdateDbForDevResource = checkShouldUpdateDatabaseForDevFlavor()) {
+                is Resource.Error -> {}
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    if (shouldUpdateDbForDevResource.data!!) {
+                        updateUnitsAndListsInDatabase().collectLatest { }
+                    }
+                }
+            }
             when (val assetsResource = checkAssetsAvailability()) {
                 is Resource.Error -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
