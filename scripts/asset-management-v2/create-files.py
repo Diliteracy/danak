@@ -36,6 +36,17 @@ def getCorrectTagVersionCodePair(tags):
         versionCode = getVersionCode(tag)
         if versionCode not in result.values():
             result[tag] = versionCode
+
+    necessary_rcs = {}
+    if "rc" in tags[-2]:
+        necessary_rcs[tags[-2]] = result[tags[-2]]
+    if "rc" in tags[-1]:
+        necessary_rcs[tags[-1]] = result[tags[-1]]
+
+    result = {k:v for k, v in result.items() if "rc" not in k}
+
+    result.update(necessary_rcs)
+
     return result
 
 
