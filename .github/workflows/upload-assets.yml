@@ -34,4 +34,6 @@ jobs:
 
       - name: Deploy to Dropbox
         run: python scripts/asset-management-v2/upload-to-dropbox.py ${{ secrets.DROPBOX_API_KEY }}
- 
+
+      - name: Remove unnecessary release candidates' files from Dropbox
+        run: python scripts/asset-management-v2/remove-old-rc-files.py ${{ secrets.DROPBOX_API_KEY }}
