@@ -5,6 +5,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +41,7 @@ class ReportProgressService : Service() {
         val notificationManager =
             getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        reportUsersProgress()
+        reportUsersProgress(Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID))
             .onEach {
                 when (it) {
                     is Resource.Error -> {

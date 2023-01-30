@@ -29,6 +29,7 @@ interface SettingsRepository {
     /**
      * Reports progress of all users on this device in each list.
      *
+     * @param deviceId
      */
-    suspend fun reportUsersProgress()
+    suspend fun reportUsersProgress(deviceId: String)
 }
