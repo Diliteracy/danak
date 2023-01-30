@@ -13,9 +13,9 @@ class ReportUsersProgress @Inject constructor(
     private val logger: Logger,
     private val settingsRepository: SettingsRepository
 ) {
-    operator fun invoke() = flow<Resource<Unit?>> {
+    operator fun invoke(deviceId: String) = flow<Resource<Unit?>> {
         try {
-            settingsRepository.reportUsersProgress()
+            settingsRepository.reportUsersProgress(deviceId)
             emit(Resource.Success(null))
         } catch (e: Exception) {
             if (e is CancellationException) {

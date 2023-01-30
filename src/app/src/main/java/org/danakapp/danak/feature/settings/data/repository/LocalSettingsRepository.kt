@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.settings.data.repository
 
-import android.provider.Settings
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
 import org.danakapp.danak.core.database.entity.UserActivityEntity
@@ -34,10 +33,10 @@ class LocalSettingsRepository @Inject constructor(
         )
     }
 
-    override suspend fun reportUsersProgress() {
+    override suspend fun reportUsersProgress(deviceId: String) {
         reportProgressApiService.sendProgressReport(
             ProgressReportDto(
-                tabletId = Settings.Secure.ANDROID_ID,
+                tabletId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
                         it.userFirstName to it.userLastName
