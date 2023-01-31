@@ -23,7 +23,7 @@ jobs:
       - name: Config python
         uses: actions/setup-python@v2
         with:
-          python-version: '3.8.10' # Version range or exact version of a Python version to use, using SemVer's version range syntax
+          python-version: '3.x'
       
       - name: Install dependencies
         run: |
@@ -61,7 +61,9 @@ jobs:
         uses: gradle/gradle-build-action@v2
 
       - name: Generate release signed apk
-        run: ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          chmod +x src/gradlew
+          src/gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
 
       - name: Rename generated apk file
         run: | 
