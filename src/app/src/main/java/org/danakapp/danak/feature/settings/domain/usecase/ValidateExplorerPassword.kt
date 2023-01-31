@@ -1,8 +1,8 @@
 package org.danakapp.danak.feature.settings.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import org.apache.commons.lang3.StringUtils
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
@@ -11,6 +11,7 @@ import javax.inject.Inject
 import kotlin.math.ceil
 
 class ValidateExplorerPassword @Inject constructor(
+    private val logger: Logger,
     private val settingsRepository: SettingsRepository
 ) {
     suspend operator fun invoke(
@@ -37,7 +38,7 @@ class ValidateExplorerPassword @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             Resource.Error(StringResource(R.string.error_check_if_explorer_password_is_correct))
         }
     }

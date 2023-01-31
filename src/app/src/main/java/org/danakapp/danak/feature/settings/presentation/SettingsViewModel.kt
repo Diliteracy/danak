@@ -5,12 +5,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import org.danakapp.danak.feature.settings.domain.usecase.UpdateUserProgress
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateExplorerPassword
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateProgressPassword
@@ -24,7 +27,8 @@ class SettingsViewModel @Inject constructor(
     private val getUnitDetail: GetUnitDetail,
     private val validateProgressPassword: ValidateProgressPassword,
     private val updateUserProgress: UpdateUserProgress,
-    private val validateExplorerPassword: ValidateExplorerPassword
+    private val validateExplorerPassword: ValidateExplorerPassword,
+    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -121,6 +125,26 @@ class SettingsViewModel @Inject constructor(
                         }
                     }
                 }
+                availablePasswords.contains("refreshDB") && password == "refreshDB" -> {
+                    updateUnitsAndListsInDatabase().onEach {
+                        when (it) {
+                            is Resource.Error -> {
+                                _uiEvents.send(
+                                    SettingsUiEvents.RefreshDatabaseError(
+                                        it.message ?: StringResource(R.string.error)
+                                    )
+                                )
+                            }
+                            is Resource.Loading -> {}
+                            is Resource.Success -> {
+                                _uiEvents.send(SettingsUiEvents.DatabaseRefreshed)
+                            }
+                        }
+                    }.launchIn(viewModelScope)
+                }
+                availablePasswords.contains("report") && password == "report" -> {
+                    _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
+                }
                 else -> {
                     _uiEvents.send(SettingsUiEvents.ErrorWrongPassword)
                 }
@@ -144,6 +168,11 @@ class SettingsViewModel @Inject constructor(
         object ProgressUpdated : SettingsUiEvents()
         data class ProgressError(val errorMessage: StringResource) : SettingsUiEvents()
 
+        object DatabaseRefreshed : SettingsUiEvents()
+        data class RefreshDatabaseError(val errorMessage: StringResource) : SettingsUiEvents()
+
         object ErrorWrongPassword : SettingsUiEvents()
+
+        object ReportPasswordEntered : SettingsUiEvents()
     }
 }

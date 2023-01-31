@@ -20,7 +20,7 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class org.onebillion.onecourse.** { *; }
--keep interface org.onebillion.onecourse.** { *; }
+-keep class org.onebillion.onecourse.**,** { *; }
+-keep interface org.onebillion.onecourse.**,** { *; }
 -dontshrink
 -dontoptimize

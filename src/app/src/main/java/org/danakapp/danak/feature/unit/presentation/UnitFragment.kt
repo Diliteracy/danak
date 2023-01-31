@@ -2,10 +2,13 @@ package org.danakapp.danak.feature.unit.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -13,12 +16,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
-import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
@@ -26,6 +29,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: UnitFragmentArgs by navArgs()
 
     @Inject
@@ -33,6 +37,9 @@ class UnitFragment : Fragment() {
 
     @Inject
     lateinit var glSurfaceView: OBGLView
+
+    @Inject
+    lateinit var modelSurfaceView: SurfaceView
 
     @Inject
     lateinit var mainViewController: OBMainViewController
@@ -43,7 +50,10 @@ class UnitFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
-        return glSurfaceView
+        val frameLayout = FrameLayout(requireContext())
+        frameLayout.addView(glSurfaceView)
+        frameLayout.addView(modelSurfaceView)
+        return frameLayout
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -64,8 +74,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
-            OBSystemsManager.sharedManager.clearStatus()
-
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -76,6 +85,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
@@ -90,8 +101,6 @@ class UnitFragment : Fragment() {
                 }
             }
 
-            OBSystemsManager.sharedManager.clearStatus()
-
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
             lifecycleScope.launchWhenStarted {
                 findNavController().navigateUp()
@@ -99,6 +108,8 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
+            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+
             if (args.withStar) {
                 try {
                     val starColor =
@@ -112,8 +123,6 @@ class UnitFragment : Fragment() {
                     e.printStackTrace()
                 }
             }
-
-            OBSystemsManager.sharedManager.clearStatus()
 
             additionalData.putBoolean("unitCompleted", true)
             setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
@@ -144,6 +153,8 @@ class UnitFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
+
         mainViewController.onResume()
         glSurfaceView.onResume()
         try {
@@ -151,5 +162,11 @@ class UnitFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        mainViewController.onDestroy()
     }
 }

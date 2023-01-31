@@ -18,6 +18,8 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
@@ -32,6 +34,7 @@ import javax.inject.Inject
 class StudyFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StudyViewModel by viewModels()
     private val args: StudyFragmentArgs by navArgs()
     private val menu = StudyMenu()
@@ -153,6 +156,8 @@ class StudyFragment : Fragment() {
                                 findNavController().navigate(
                                     StudyFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
+                                        sessionData = args.sessionData,
+                                        OpenType.STUDY,
                                         false,
                                         it.starColor
                                     )
@@ -218,6 +223,8 @@ class StudyFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

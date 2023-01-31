@@ -81,4 +81,10 @@
     <string name="active">فعال ✓</string>
     <string name="error_save_play_zone_media">خطا در هنگام ذخیره مدیا در بخش بازی‌ها</string>
     <string name="unit_information">یکانه: %1$s</string>
+    <string name="error_reporting_users_progress">خطا در هنگام ارسال ریپورت پروگرس کاربران</string>
+    <string name="report_children_progress">گزارش پیشرفت کودکان</string>
+    <string name="report_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به گزارش پیشرفت کودکان</string>
+    <string name="sending_children_progress_report">در حال ارسال گزارش پیشرفت کودکان...</string>
+    <string name="children_progress_report_sent">گزارش پیشرفت کودکان ارسال شد.</string>
+    <string name="error_check_should_update_database_for_dev_flavor">خطا هنگام بررسی آپدیت دیتابیس برای نسخه دولوپر</string>
 </resources>

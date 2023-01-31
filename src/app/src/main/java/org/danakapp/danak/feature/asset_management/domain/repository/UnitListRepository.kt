@@ -6,4 +6,11 @@ interface UnitListRepository {
      *
      */
     fun updateUnitsAndListsInDatabase()
+
+    /**
+     * Checks if database should be updated for dev variant.
+     *
+     * @return true if database should be updated, false otherwise.
+     */
+    fun shouldUpdateDatabaseInDevFlavor(): Boolean
 }

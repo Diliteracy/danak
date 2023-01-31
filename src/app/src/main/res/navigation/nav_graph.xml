@@ -185,6 +185,12 @@
             android:name="withStar"
             app:argType="boolean"
             android:defaultValue="true" />
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+        <argument
+            android:name="openType"
+            app:argType="org.danakapp.danak.core.unit.OpenType" />
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"

@@ -13,4 +13,7 @@ class LocalUnitListRepository @Inject constructor(
         unitManager.updateListsAndUnits()
         unitExtraDataManager.setShouldUpdateUnitsInDb(false)
     }
+
+    override fun shouldUpdateDatabaseInDevFlavor() =
+        unitExtraDataManager.shouldUpdateUnitsInDb()
 }

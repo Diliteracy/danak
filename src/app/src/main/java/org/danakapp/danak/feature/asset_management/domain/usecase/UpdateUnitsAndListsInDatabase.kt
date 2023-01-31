@@ -1,8 +1,8 @@
 package org.danakapp.danak.feature.asset_management.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flow
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
@@ -10,6 +10,7 @@ import org.danakapp.danak.feature.asset_management.domain.repository.UnitListRep
 import javax.inject.Inject
 
 class UpdateUnitsAndListsInDatabase @Inject constructor(
+    private val logger: Logger,
     private val unitListRepository: UnitListRepository
 ) {
     operator fun invoke() = flow<Resource<Unit?>> {
@@ -23,7 +24,7 @@ class UpdateUnitsAndListsInDatabase @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             emit(Resource.Error(StringResource(R.string.error_updating_units_and_lists_in_database)))
         }
     }

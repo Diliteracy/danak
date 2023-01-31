@@ -16,6 +16,8 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
@@ -30,6 +32,7 @@ import javax.inject.Inject
 class LibraryFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
     private val batteryViewModel: BatteryViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: LibraryViewModel by viewModels()
     private val args: LibraryFragmentArgs by navArgs()
     private val menu = LibraryMenu()
@@ -110,7 +113,9 @@ class LibraryFragment : Fragment() {
                                 }
                                 findNavController().navigate(
                                     LibraryFragmentDirections.actionGlobalUnitFragment(
-                                        unitId = it.unitId
+                                        it.unitId,
+                                        args.sessionData,
+                                        OpenType.LIBRARY
                                     )
                                 )
                             }
@@ -121,6 +126,7 @@ class LibraryFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
+            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
             setFragmentResult(
                 Constants.LIBRARY_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -155,6 +161,8 @@ class LibraryFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

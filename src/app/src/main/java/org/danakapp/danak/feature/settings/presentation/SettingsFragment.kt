@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.presentation
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,12 +20,15 @@ import com.google.android.material.textfield.TextInputLayout
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SettingsFragmentArgs by navArgs()
 
@@ -103,7 +107,9 @@ class SettingsFragment : DialogFragment() {
                         is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
                             findNavController().navigate(
                                 SettingsFragmentDirections.actionGlobalUnitFragment(
-                                    it.unitId
+                                    it.unitId,
+                                    args.sessionData,
+                                    OpenType.PASSWORD
                                 )
                             )
                         }
@@ -113,6 +119,20 @@ class SettingsFragment : DialogFragment() {
                                     args.sessionData
                                 )
                             )
+                        }
+                        SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
+                            findNavController().popBackStack(
+                                R.id.startupFragment, false
+                            )
+                        }
+                        is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
+                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
+                        }
+                        SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
+                            requireContext().startService(
+                                Intent(requireContext(), ReportProgressService::class.java)
+                            )
+                            findNavController().navigateUp()
                         }
                         SettingsViewModel.SettingsUiEvents.ErrorWrongPassword -> {
                             passwordInputLayout.error =
@@ -126,5 +146,10 @@ class SettingsFragment : DialogFragment() {
         submitButton.setOnClickListener {
             viewModel.submitPassword(passwordEditText.text.toString())
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

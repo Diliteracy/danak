@@ -12,6 +12,7 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -21,6 +22,7 @@ import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.StringResource
@@ -28,6 +30,7 @@ import org.danakapp.danak.core.StringResource
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
+    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var messageView: MaterialTextView
     private lateinit var percentageView: MaterialTextView
@@ -35,8 +38,6 @@ class AssetManagementFragment : Fragment() {
     private lateinit var progressBar: ProgressBar
     private lateinit var retryView: AppCompatButton
     private lateinit var imageView: AppCompatImageView
-
-    private var progressDialog: ProgressDialog? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -76,6 +77,7 @@ class AssetManagementFragment : Fragment() {
                                     .setPositiveButton(getString(R.string.install_offline)) { _, _ ->
                                         viewModel.startOfflineInstallation()
                                     }
+                                    .show()
                             }
                             AssetManagementViewModel.UiEvents.OfflineInstallationNotAvailable -> {
                                 viewModel.startOnlineInstallation()
@@ -142,17 +144,14 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.updatingDatabase.collectLatest {
+                    viewModel.isDatabaseBeingUpdated.collectLatest {
                         if (it) {
-                            progressDialog = ProgressDialog.show(
-                                requireContext(),
-                                getString(R.string.please_wait),
-                                getString(R.string.finishing_installation),
-                                true,
-                                false
+                            setIndeterminateProgress(true)
+                            setMessage(
+                                StringResource(R.string.finishing_installation).asString(
+                                    requireContext()
+                                ), ContextCompat.getColor(requireContext(), R.color.blue)
                             )
-                        } else {
-                            progressDialog?.dismiss()
                         }
                     }
                 }
@@ -164,6 +163,11 @@ class AssetManagementFragment : Fragment() {
         }
 
         viewModel.startAssetManager()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun setDefaultValues() {
