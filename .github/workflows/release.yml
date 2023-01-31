@@ -6,6 +6,7 @@ on: workflow_dispatch
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   upload-assets:
+    name: Upload Assets
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
@@ -37,3 +38,55 @@ jobs:
 
       - name: Remove unnecessary release candidates' files from Dropbox
         run: python scripts/asset-management-v2/remove-old-rc-files.py ${{ secrets.DROPBOX_API_KEY }}
+  
+  build-apks:
+    name: Build APKs
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          fetch-depth: '0'
+
+      - name: Decode Keystore
+        env:
+            ENCODED_STRING: ${{ secrets.KEYSTORE }}
+        run: |
+            TMP_KEYSTORE_FILE_PATH="${RUNNER_TEMP}"/keystore
+            mkdir "${TMP_KEYSTORE_FILE_PATH}"
+            echo $ENCODED_STRING | base64 -di > "${TMP_KEYSTORE_FILE_PATH}"/savadd.jks
+
+      - name: Setup gradle
+        uses: gradle/gradle-build-action@v2
+
+      - name: Generate release signed apk
+        run: ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
+
+      - name: Rename generated apk file
+        run: | 
+          latest_git_tag=$(git describe --abbrev=0)
+          mv src/app/Child/release/app-Child-release.apk src/app/Child/release/Danak-v$latest_git_tag.apk
+
+      - uses: actions/upload-artifact@v3
+        with:
+          name: release-apk
+          path: src/app/Child/release/*.apk
+
+  create-release:
+    name: Create Github Release
+    needs: build-apks
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/download-artifact@v3
+        with:
+          name: release-apk
+
+      - uses: "marvinpinto/action-automatic-releases@latest"
+        with:
+          repo_token: "${{ secrets.GITHUB_TOKEN }}"
+          draft: true
+          files: |
+            *.apk
