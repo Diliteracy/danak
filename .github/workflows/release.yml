@@ -62,8 +62,13 @@ jobs:
         uses: gradle/gradle-build-action@v2
 
       - name: Generate release signed apk
+        env:
+          DROPBOX_API_KEY: ${{ secrets.DROPBOX_API_KEY }}
+          APPMETRICA_API_KEY: ${{ secrets.APPMETRICA_API_KEY }}
+          APPMETRICA_POST_API_KEY: ${{ secrets.APPMETRICA_POST_API_KEY }}
         run: |
           cd src
+          printf "DROPBOX_API_KEY=$DROPBOX_API_KEY\nAPPMETRICA_API_KEY=$APPMETRICA_API_KEY\nAPPMETRICA_POST_API_KEY=$APPMETRICA_POST_API_KEY" >> ./local.properties
           chmod +x ./gradlew
           ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
 
