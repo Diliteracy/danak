@@ -75,12 +75,12 @@ jobs:
       - name: Rename generated apk file
         run: | 
           latest_git_tag=$(git describe --abbrev=0)
-          mv src/app/Child/release/app-Child-release.apk src/app/Child/release/Danak-v$latest_git_tag.apk
+          mv src/app/build/outputs/apk/Child/release/app-Child-release.apk src/app/build/outputs/apk/Child/release/Danak-v$latest_git_tag.apk
 
       - uses: actions/upload-artifact@v3
         with:
           name: release-apk
-          path: src/app/Child/release/*.apk
+          path: src/app/build/outputs/apk/Child/release/*.apk
 
   create-release:
     name: Create Github Release
