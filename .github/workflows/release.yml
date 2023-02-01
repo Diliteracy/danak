@@ -1,7 +1,10 @@
 name: Release
 
 # Controls when the workflow will run
-on: workflow_dispatch
+on:
+  push:
+    tags:
+      - "*"
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -23,11 +26,12 @@ jobs:
       - name: Config python
         uses: actions/setup-python@v2
         with:
-          python-version: '3.8.10' # Version range or exact version of a Python version to use, using SemVer's version range syntax
+          python-version: '3.x'
       
       - name: Install dependencies
         run: |
             python -m pip install --upgrade pip
+            pip install pyyaml
             pip install dropbox
       
       - name: Create necessary files
@@ -61,17 +65,25 @@ jobs:
         uses: gradle/gradle-build-action@v2
 
       - name: Generate release signed apk
-        run: ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
+        env:
+          DROPBOX_API_KEY: ${{ secrets.DROPBOX_API_KEY }}
+          APPMETRICA_API_KEY: ${{ secrets.APPMETRICA_API_KEY }}
+          APPMETRICA_POST_API_KEY: ${{ secrets.APPMETRICA_POST_API_KEY }}
+        run: |
+          cd src
+          printf "DROPBOX_API_KEY=$DROPBOX_API_KEY\nAPPMETRICA_API_KEY=$APPMETRICA_API_KEY\nAPPMETRICA_POST_API_KEY=$APPMETRICA_POST_API_KEY" >> ./local.properties
+          chmod +x ./gradlew
+          ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
 
       - name: Rename generated apk file
         run: | 
           latest_git_tag=$(git describe --abbrev=0)
-          mv src/app/Child/release/app-Child-release.apk src/app/Child/release/Danak-v$latest_git_tag.apk
+          mv src/app/build/outputs/apk/Child/release/app-Child-release.apk src/app/build/outputs/apk/Child/release/Danak-v$latest_git_tag.apk
 
       - uses: actions/upload-artifact@v3
         with:
           name: release-apk
-          path: src/app/Child/release/*.apk
+          path: src/app/build/outputs/apk/Child/release/*.apk
 
   create-release:
     name: Create Github Release
