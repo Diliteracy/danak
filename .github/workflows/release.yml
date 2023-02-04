@@ -77,7 +77,7 @@ jobs:
 
       - name: Rename generated apk file
         run: | 
-          latest_git_tag=$(git describe --abbrev=0)
+          latest_git_tag=$(git describe --tags --abbrev=0)
           mv src/app/build/outputs/apk/Child/release/app-Child-release.apk src/app/build/outputs/apk/Child/release/Danak-v$latest_git_tag.apk
 
       - uses: actions/upload-artifact@v3
@@ -91,14 +91,19 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+
     steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        
       - uses: actions/download-artifact@v3
         with:
           name: release-apk
 
-      - uses: "marvinpinto/action-automatic-releases@latest"
+      - uses: softprops/action-gh-release@v1
         with:
-          repo_token: "${{ secrets.GITHUB_TOKEN }}"
           draft: true
           files: |
             *.apk
