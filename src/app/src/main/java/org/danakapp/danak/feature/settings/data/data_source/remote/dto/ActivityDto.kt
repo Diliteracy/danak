@@ -5,7 +5,8 @@ import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)
 data class ActivityDto(
-    @Json(name = "listName") val listName: String,
+    @Json(name = "uniqueName") val uniqueListName: String,
+    @Json(name = "listName") val persianListName: String,
     @Json(name = "total") val totalUnitsCount: Int,
     @Json(name = "completed") val completedUnitsCount: Int
 )
