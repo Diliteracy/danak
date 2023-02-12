@@ -1,29 +1,22 @@
 package org.onebillion.onecourse.unit.oc_3dshapes;
 
-import static org.onebillion.onecourse.widget.OBPresenter.BouncesForWalk;
-import static org.onebillion.onecourse.widget.OBPresenter.PathForWalk;
-
-import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.onebillion.onecourse.core.animation.OBAnim;
-import org.onebillion.onecourse.core.animation.OBAnimationGroup;
-import org.onebillion.onecourse.core.utils.OBMisc;
-import org.onebillion.onecourse.core.utils.OBUtils;
-import org.onebillion.onecourse.core.utils.OB_Maths;
-import org.onebillion.onecourse.mainui.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.controller.OC_SectionController;
-import org.onebillion.onecourse.mainui.model.ConfigManager;
-import org.onebillion.onecourse.widget.OBControl;
-import org.onebillion.onecourse.widget.OBGroup;
+import org.onebillion.animation.OBAnim;
+import org.onebillion.animation.OBAnimationGroup;
+import org.onebillion.onecourse.OC_SectionController;
+import org.onebillion.utils.OBMisc;
+import org.onebillion.utils.OBUtils;
+import org.onebillion.utils.OB_Maths;
+import org.onebillion.widget.OBControl;
+import org.onebillion.widget.OBGroup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
-public class OC_3dshapes_S2 extends OC_SectionController {
+public class OC_3dShapes_S2 extends OC_SectionController {
 
     private List<OBControl> objects = new ArrayList<>();
     private List<OBControl> targets = new ArrayList<>();
@@ -152,7 +145,7 @@ public class OC_3dshapes_S2 extends OC_SectionController {
         PointF loc = new PointF(0f, 449.3178f);
         child.show();
 
-        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
+        OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(loc, child), OBAnim.sequenceAnim(child, OBUtils.getInstance().getFramesList("walk", 1, 8), 0.1f, true)), 2, false, OBAnim.ANIM_LINEAR,
                 new OBUtils.RunLambda() {
                     @Override
                     public void run() throws Exception {
