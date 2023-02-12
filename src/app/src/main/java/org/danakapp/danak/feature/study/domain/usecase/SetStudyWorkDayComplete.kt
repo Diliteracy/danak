@@ -1,0 +1,22 @@
+package org.danakapp.danak.feature.study.domain.usecase
+
+import kotlinx.coroutines.CancellationException
+import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.feature.study.domain.repository.StudyRepository
+import javax.inject.Inject
+
+class SetStudyWorkDayComplete @Inject constructor(
+    private val logger: Logger,
+    private val studyRepository: StudyRepository
+) {
+    suspend operator fun invoke(userId: Long, listId: Long) {
+        try {
+            studyRepository.setStudyWorkDayComplete(userId, listId)
+        } catch (e: Exception) {
+            if (e is CancellationException) {
+                throw e
+            }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+        }
+    }
+}

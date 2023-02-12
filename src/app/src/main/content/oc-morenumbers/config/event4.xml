@@ -78,7 +78,6 @@
 		<vector id="obj" pos="0.000132927,0.000715271" parent="workrect" src="counter" scalex="0.453885" scaley="0.453885" zpos="6" hidden="true" colour_background="151,2,236" />
 	</event>
 	<event id="master4s" gradienttop="254,240,134" gradientbottom="255,255,190" scenes="4s,4t,4u,4v,4w,4x,4y" >
-		<image id="1" pos="0.499958,0.499924" src="1" zpos="6" />
 		<rectangle id="box_0" pos="0.08008,0.898827" src="box_0" fill="172,251,112" stroke="0,0,0" strokewidth="0.75" shadowcolour="0,0,0" shadowopacity="0.3" shadowradius="0" shadowxoffset="1.14277" shadowyoffset="3" zpos="7.002" hidden="true" widthtracksheight="true" x="0.0508308" y="0.847016" width="0.0584984" height="0.103622" pxwidth="59.9023" pxheight="79.582" cornerradius="0.0480564" />
 		<rectangle id="box_1" pos="0.159948,0.89871" src="box_1" fill="172,251,112" stroke="0,0,0" strokewidth="0.75" shadowcolour="0,0,0" shadowopacity="0.3" shadowradius="0" shadowxoffset="1.14277" shadowyoffset="3" zpos="7.003" hidden="true" widthtracksheight="true" x="0.130699" y="0.846898" width="0.0584984" height="0.103622" pxwidth="59.9023" pxheight="79.582" cornerradius="0.0480564" />
 		<rectangle id="box_2" pos="0.239816,0.898827" src="box_2" fill="172,251,112" stroke="0,0,0" strokewidth="0.75" shadowcolour="0,0,0" shadowopacity="0.3" shadowradius="0" shadowxoffset="1.14277" shadowyoffset="3" zpos="7.004" hidden="true" widthtracksheight="true" x="0.210567" y="0.847016" width="0.0584984" height="0.103622" pxwidth="59.9023" pxheight="79.582" cornerradius="0.0480564" />

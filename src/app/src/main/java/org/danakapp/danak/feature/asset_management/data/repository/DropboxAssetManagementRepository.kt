@@ -1,0 +1,112 @@
+package org.danakapp.danak.feature.asset_management.data.repository
+
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import org.danakapp.danak.core.cache.UnitExtraDataManager
+import org.danakapp.danak.core.download.AssetManager
+import org.danakapp.danak.feature.asset_management.data.model.AssetsDownloadStatus
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
+import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
+import javax.inject.Inject
+
+class DropboxAssetManagementRepository @Inject constructor(
+    private val assetManager: AssetManager,
+    private val unitExtraDataManager: UnitExtraDataManager
+) : AssetManagementRepository {
+    override fun getAssetsDeliveryType() =
+        AssetsDeliveryType.values().firstOrNull { it.value == assetManager.assetType }
+            ?: AssetsDeliveryType.DOWNLOAD
+
+    override fun isAssetsAvailableOnDevice(): Boolean {
+        val lastBundle = assetManager.service.lastBundle
+        if (lastBundle == null || lastBundle.version < assetManager.versionCode)
+            return false
+        val items = assetManager.service.getItems(assetManager.versionCode, false)
+        return items.isEmpty() && !unitExtraDataManager.shouldUpdateUnitsInDb()
+    }
+
+    override fun isOfflineInstallationAvailable(): Boolean {
+        val undoneItems = assetManager.service.getItems(assetManager.versionCode, false)
+        val lastBundle = assetManager.service.lastBundle
+
+        val isBatchFolderExists = assetManager.externalBatchFolder.exists()
+        val isBatchFolderNeeded = lastBundle == null // first time installing the app
+                || lastBundle.version < assetManager.versionCode // updating
+                || (lastBundle.version == assetManager.versionCode && undoneItems.size > 0) // install started before, but it didn't finish
+
+        return isBatchFolderExists && isBatchFolderNeeded
+    }
+
+    override fun startOfflineInstallation(): Flow<AssetsDownloadStatus> {
+        var status = AssetsDownloadStatus()
+        return callbackFlow {
+            assetManager.startOfflineInstallation(
+                {
+                    status = status.copy(isCurrentItemDone = true)
+                    trySend(status)
+                }, {
+                    if (it) {
+                        status = status.copy(isAllItemsDone = true)
+                        trySend(status)
+                    }
+                    else {
+                        status = status.copy(errors = arrayListOf(""))
+                        trySend(status)
+                    }
+                }, {
+                    status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
+                    trySend(status)
+                }, {
+                    status = status.copy(totalItems = it)
+                    trySend(status)
+                }, {
+                    status = status.copy(doneItems = it)
+                    trySend(status)
+                }, {
+                    status = status.copy(errors = it)
+                    trySend(status)
+                }
+            )
+            awaitClose {
+
+            }
+        }
+    }
+
+    override fun startOnlineInstallation(): Flow<AssetsDownloadStatus> {
+        var status = AssetsDownloadStatus()
+        return callbackFlow {
+            assetManager.startOnlineInstallation(
+                {
+                    status = status.copy(isCurrentItemDone = true)
+                    trySend(status)
+                }, {
+                    if (it) {
+                        status = status.copy(isAllItemsDone = true)
+                        trySend(status)
+                    }
+                    else {
+                        status = status.copy(errors = arrayListOf(""))
+                        trySend(status)
+                    }
+                }, {
+                    status = status.copy(currentItemProgress = it, isCurrentItemDone = false)
+                    trySend(status)
+                }, {
+                    status = status.copy(totalItems = it)
+                    trySend(status)
+                }, {
+                    status = status.copy(doneItems = it)
+                    trySend(status)
+                }, {
+                    status = status.copy(errors = it)
+                    trySend(status)
+                }
+            )
+            awaitClose {
+
+            }
+        }
+    }
+}

@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
 	<event id="master6" scenes="6a,6d,6e,6f,6g,6i,6j,6k,6l,6n,6o,6p,6q,6s,6t,6v,6w,6x,6y" maincolour="0,38,255" divcolour="251,2,255" numcolour="0,0,0" gradienttop="183,254,254" gradientbottom="220,255,251" button_correct="66,172,1" button_wrong="184,56,0" button_active="230,78,0" colour="246,246,246" >
-		<image id="Screen Shot 2015-07-29 at 12.43.56" pos="0.500121,0.499349" src="Screen Shot 2015-07-29 at 12.43.56" scalex="0.999217" scaley="0.999217" zpos="0" />
-		<linearGradient id="Gradient16" x1="0.5" y1="1" x2="0.5" y2="0" >
-			<stop offset="0%" stop-color="rgb(84.3137%,99.2157%,49.0196%)" stop-opacity="1"/>
-			<stop offset="100%" stop-color="rgb(62.3529%,99.6078%,30.5882%)" stop-opacity="1"/>
-		</linearGradient>
-		<rectangle id="bottombar" anchor="0.5,1" pos="0.496696,1.02034" src="bottombar" fill="url(#Gradient16)"  stroke="171,201,148" strokewidth="1" zpos="1.002" x="-0.012291" y="0.829351" width="1.01797" height="0.190989" />
+		<rectangle id="bottombar" anchor="0.5,1" pos="0.496696,1.02034" src="bottombar" fill="147,152,1"  stroke="171,201,148" strokewidth="1" zpos="1.002" x="-0.012291" y="0.829351" width="1.01797" height="0.190989" />
 		<vector id="robot" pos="0.501613,-0.696037" parent="bottombar" src="robot" scalex="0.38621" scaley="0.38621" zpos="1.009" />
 		<rectangle id="numberline" pos="0.49983,0.301384" src="numberline" fill="0,234,254" zpos="1" hidden="true" heighttrackswidth="true" x="0.0547142" y="0.157578" width="0.890232" height="0.287613" pxwidth="911.598" pxheight="220.887" />
 		<vector id="robot_arm" pos="0.227078,0.323062" parent="robot" src="robot_arm" scalex="0.433362" scaley="0.433362" zpos="1.008" />

@@ -40,7 +40,6 @@
 	<event id="5g" line="line_6" target="obj_1" >
 	</event>
 	<event id="5h" line="line" target="obj_1,obj_4" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 		<rectangle id="drop" pos="0.500075,0.288336" parent="workrect" src="drop" fill="0,234,254" zpos="4.007" hidden="true" x="0.298905" y="0.113173" width="0.402339" height="0.350325" />
 		<rectangle id="line" pos="0.499411,0.375898" parent="workrect" src="line" fill="218,55,224" stroke="0,0,0" strokewidth="1" zpos="4.006" hidden="true" drop="" x="0.310093" y="0.372602" width="0.378637" height="0.00659283" />
 		<rectangle id="loc_1" pos="0.569383,0.28796" parent="bottombar" src="loc_1" fill="0,234,254" zpos="4" hidden="true" x="0.555425" y="0.236063" width="0.0279144" height="0.103795" />
@@ -51,25 +50,18 @@
 		<rectangle id="loc_6" pos="0.446258,0.60716" parent="bottombar" src="loc_6" fill="0,234,254" zpos="4.005" hidden="true" x="0.4323" y="0.555263" width="0.0279144" height="0.103795" />
 	</event>
 	<event id="5i" line="line" target="obj_2,obj_5" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5j" line="line" target="obj_6,obj_2" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5k" line="line" target="obj_6,obj_2" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5l" line="line" target="obj_3,obj_4" skip_drop="true" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5m" target="obj_3,obj_4" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5n" touch_mode="true" target="obj_4" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="5o" touch_mode="true" target="obj_4" >
-		<image id="5E" pos="0.5,0.5" src="5E" zpos="3" />
 	</event>
 	<event id="master2" gradienttop="253,240,172" gradientbottom="254,255,239" scenes="5p" >
 		<rectangle id="workrect" pos="0.497828,0.569806" src="workrect" fill="0,234,254" zpos="3" hidden="true" widthtracksheight="true" x="0.146339" y="0.336395" width="0.702976" height="0.466822" pxwidth="719.848" pxheight="358.52" />
