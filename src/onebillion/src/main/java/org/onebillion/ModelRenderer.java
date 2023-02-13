@@ -10,4 +10,5 @@ public interface ModelRenderer {
     float[] getCurrentTransformMatrix();
     void transformModel(float[] transformMatrix);
     void setModelColor(float r, float g, float b);
+    void setModelColor(String entityName, float r, float g, float b);
 }

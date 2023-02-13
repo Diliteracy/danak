@@ -171,6 +171,21 @@ public class FilamentModelRenderer implements ModelRenderer {
         }
     }
 
+    @Override
+    public void setModelColor(String entityName, float r, float g, float b) {
+        MaterialInstance materialInstance = material.createInstance();
+        materialInstance.setParameter("baseColor", Colors.RgbType.SRGB, r, g, b);
+        materialInstance.setParameter("metallic", 0.0f);
+        materialInstance.setParameter("roughness", 0.3f);
+
+        int entity =
+                Objects.requireNonNull(modelViewer.getAsset()).getFirstEntityByName(entityName);
+        int entityInstance =
+                modelViewer.getEngine().getRenderableManager().getInstance(entity);
+        modelViewer.getEngine().getRenderableManager()
+                .setMaterialInstanceAt(entityInstance, 0, materialInstance);
+    }
+
     private ByteBuffer readUncompressedAsset(String assetName) {
         try {
             AssetFileDescriptor fd =
