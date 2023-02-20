@@ -47,7 +47,8 @@ class LocalSettingsRepository @Inject constructor(
                             entry.key.second,
                             entry.value.map {
                                 ActivityDto(
-                                    it.listName,
+                                    it.uniqueListName,
+                                    it.persianListName,
                                     it.totalUnits,
                                     it.completedUnits
                                 )
