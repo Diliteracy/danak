@@ -15,6 +15,7 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.CheckShouldUpd
 import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
 import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
+import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
@@ -30,7 +31,8 @@ class StartupViewModel @Inject constructor(
     private val shouldShowAboutUs: ShouldShowAboutUs,
     private val checkAssetsAvailability: CheckAssetsAvailability,
     private val checkShouldUpdateDatabaseForDevFlavor: CheckShouldUpdateDatabaseForDevFlavor,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase
+    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
+    private val isActiveListCompleted: IsActiveListCompleted
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -132,6 +134,22 @@ class StartupViewModel @Inject constructor(
                     if (sessionData.isWorkDayCompleted) {
                         _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
                     } else {
+                        when (val isActiveListCompletedResource =
+                            isActiveListCompleted(sessionData.activeUser!!.id)) {
+                            is Resource.Error -> {
+                                sessionData = sessionData.copy(activeList = null)
+                                _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                                return@launch
+                            }
+                            is Resource.Loading -> {}
+                            is Resource.Success -> {
+                                if (isActiveListCompletedResource.data!!) {
+                                    sessionData = sessionData.copy(activeList = null)
+                                    _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                                    return@launch
+                                }
+                            }
+                        }
                         _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
                     }
                 }

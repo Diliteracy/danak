@@ -35,4 +35,11 @@ interface ListRepository {
      * @param listId
      */
     suspend fun removeUserProgress(userId: Long, listId: Long)
+
+    /**
+     * Returns true if active list for given user is completed.
+     *
+     * @return
+     */
+    suspend fun isActiveStudyListCompleted(userId: Long): Boolean
 }
