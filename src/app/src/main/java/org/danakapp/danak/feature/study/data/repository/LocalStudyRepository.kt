@@ -73,12 +73,10 @@ class LocalStudyRepository @Inject constructor(
     }
 
     override suspend fun getRandomLevelColors(levelCount: Int): List<Int> {
-        val levelColors = arrayListOf<Int>()
-        ConfigManager.getInstance().rectColors.shuffle()
-        for (colorString in ConfigManager.getInstance().rectColors.subList(0, levelCount)) {
-            levelColors.add(OBUtils.getInstance().colorFromRGBString(colorString))
+        return (1..levelCount).map {
+            OBUtils.getInstance()
+                .colorFromRGBString(ConfigManager.getInstance().rectColors.random())
         }
-        return levelColors
     }
 
     override suspend fun getTotalLevelCount(listId: Long): Int {
