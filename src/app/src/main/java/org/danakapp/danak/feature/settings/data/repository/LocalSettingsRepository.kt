@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
 import org.danakapp.danak.core.database.entity.UserActivityEntity
@@ -13,7 +14,8 @@ import javax.inject.Inject
 class LocalSettingsRepository @Inject constructor(
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
-    private val reportProgressApiService: ReportProgressApiService
+    private val reportProgressApiService: ReportProgressApiService,
+    private val unitExtraDataManager: UnitExtraDataManager
 ) : SettingsRepository {
     override suspend fun getUnitsCount(listId: Long) =
         unitListDAO.getUnitCountByListId(listId).toInt()
@@ -56,5 +58,9 @@ class LocalSettingsRepository @Inject constructor(
                     }
             )
         )
+    }
+
+    override suspend fun setActiveStudyList(userId: Long, listId: Long) {
+        unitExtraDataManager.setActiveStudyList(userId, listId)
     }
 }

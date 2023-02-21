@@ -32,4 +32,12 @@ interface SettingsRepository {
      * @param deviceId
      */
     suspend fun reportUsersProgress(deviceId: String)
+
+    /**
+     * Changes active study list of given user with given list id.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun setActiveStudyList(userId: Long, listId: Long)
 }

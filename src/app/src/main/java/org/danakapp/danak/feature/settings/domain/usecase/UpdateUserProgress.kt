@@ -18,6 +18,12 @@ class UpdateUserProgress @Inject constructor(
             if (progress != 0) {
                 settingsRepository.setUserProgress(userId, activeListId, progress)
             }
+
+            // set user's active list id to -1 so list management opens in next startup
+            if (settingsRepository.getUnitsCount(activeListId) <= progress) {
+                settingsRepository.setActiveStudyList(userId, -1)
+            }
+
             Resource.Success(null)
         } catch (e: Exception) {
             if (e is CancellationException) {
