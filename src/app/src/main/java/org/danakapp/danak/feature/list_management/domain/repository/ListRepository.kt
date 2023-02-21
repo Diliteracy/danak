@@ -42,4 +42,20 @@ interface ListRepository {
      * @return
      */
     suspend fun isActiveStudyListCompleted(userId: Long): Boolean
+
+    /**
+     * Resets work day completion status for given user in given list to default value (false).
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetWorkDayCompletionStatus(userId: Long, listId: Long)
+
+    /**
+     * Resets study unit index to default value (1).
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetStudyUnitIndex(userId: Long, listId: Long)
 }

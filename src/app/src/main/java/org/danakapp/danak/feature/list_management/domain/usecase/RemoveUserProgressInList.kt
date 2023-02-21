@@ -15,6 +15,8 @@ class RemoveUserProgressInList @Inject constructor(
     suspend operator fun invoke(userId: Long, listId: Long): Resource<Unit?> {
         try {
             listRepository.removeUserProgress(userId, listId)
+            listRepository.resetWorkDayCompletionStatus(userId, listId)
+            listRepository.resetStudyUnitIndex(userId, listId)
             return Resource.Success(null)
         } catch (e: Exception) {
             if (e is CancellationException) {

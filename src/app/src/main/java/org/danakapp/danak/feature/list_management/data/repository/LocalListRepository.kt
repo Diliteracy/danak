@@ -39,4 +39,14 @@ class LocalListRepository @Inject constructor(
             .getLastUserActivityStepInList(userId, activeList.id)?.toInt() ?: 0
         return completedUnits >= totalUnits
     }
+
+    override suspend fun resetWorkDayCompletionStatus(
+        userId: Long,
+        listId: Long
+    ) {
+        unitExtraDataManager.setWorkDayCompleted(userId, listId, false)
+    }
+
+    override suspend fun resetStudyUnitIndex(userId: Long, listId: Long) =
+        unitExtraDataManager.setCurrentStudyUnitIndex(userId, listId, 1)
 }
