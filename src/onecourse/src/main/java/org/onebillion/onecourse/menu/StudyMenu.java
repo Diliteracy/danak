@@ -540,7 +540,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                                 "greeting",
                                 "DEMO4"), this);
                 waitForSecs(0.3f);
-                if (statusChanged(time)) {
+                if (!statusChanged(time)) {
                     presenter.moveHandfromIndex(3, 0, 0.2f);
                     walkPresenterOut();
                 }
