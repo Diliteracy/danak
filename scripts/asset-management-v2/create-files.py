@@ -177,6 +177,9 @@ def createDiffBatchFiles(firstVersionCode, secondVersionCode, diff):
     files = diff["added"]
     files.extend(diff["updated"])
 
+    if not os.path.exists(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode)):
+        os.mkdir(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode))
+
     batches = []
     i = 0
     while len(files) > 0:
@@ -198,9 +201,6 @@ def createDiffBatchFiles(firstVersionCode, secondVersionCode, diff):
         jsonFileName = "batch-{}-{}/{}.json".format(firstVersionCode, secondVersionCode, i)
         zipFileName = "batch-{}-{}/{}.zip".format(firstVersionCode, secondVersionCode, i)
         batches.append({"json": jsonFileName, "zip": zipFileName})
-
-        if not os.path.exists(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode)):
-            os.mkdir(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode))
         
         with open(files_folder + jsonFileName, "w") as f:
             json.dump(batch, f, ensure_ascii=False, indent=2)
