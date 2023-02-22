@@ -58,4 +58,12 @@ interface ListRepository {
      * @param listId
      */
     suspend fun resetStudyUnitIndex(userId: Long, listId: Long)
+
+    /**
+     * Resets level of given user in given list.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetLevel(userId: Long, listId: Long)
 }

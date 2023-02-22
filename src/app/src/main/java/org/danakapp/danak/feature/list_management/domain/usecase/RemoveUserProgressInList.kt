@@ -17,6 +17,7 @@ class RemoveUserProgressInList @Inject constructor(
             listRepository.removeUserProgress(userId, listId)
             listRepository.resetWorkDayCompletionStatus(userId, listId)
             listRepository.resetStudyUnitIndex(userId, listId)
+            listRepository.resetLevel(userId, listId)
             return Resource.Success(null)
         } catch (e: Exception) {
             if (e is CancellationException) {
