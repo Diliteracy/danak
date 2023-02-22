@@ -49,4 +49,7 @@ class LocalListRepository @Inject constructor(
 
     override suspend fun resetStudyUnitIndex(userId: Long, listId: Long) =
         unitExtraDataManager.setCurrentStudyUnitIndex(userId, listId, 1)
+
+    override suspend fun resetLevel(userId: Long, listId: Long) =
+        unitExtraDataManager.setLastReachedLevel(userId, listId, 0)
 }
