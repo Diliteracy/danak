@@ -312,9 +312,11 @@ public class OBMainViewController extends OBViewController {
     public void touchDownAtPoint(float x, float y, OBGLView v) {
         setTouchTime();
         OBControl but = buttonForPoint(x, y);
-        if (but == null)
-            topController().touchDownAtPoint(new PointF(x, y), v);
-        else {
+        if (but == null) {
+            if (topController() != null) {
+                topController().touchDownAtPoint(new PointF(x, y), v);
+            }
+        } else {
             highlightButton(but);
 
         }
@@ -334,6 +336,10 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void touchUpAtPoint(float x, float y, OBGLView v) {
+        if (topController() == null) {
+            return;
+        }
+
         setTouchTime();
         final OBControl db = downButton;
         if (db != null)
@@ -722,7 +728,9 @@ public class OBMainViewController extends OBViewController {
             touchDownAtPoint(event.getX(), event.getY(), (OBGLView) v);
         } else if (action == MotionEvent.ACTION_MOVE && currentTouchID != null && currentTouchID == pointerID) {
             OBGLView ov = (OBGLView) v;
-            topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            if (topController() != null) {
+                topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            }
         } else if (currentTouchID != null && currentTouchID == pointerID && (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)) {
             currentTouchID = null;
             touchUpAtPoint(event.getX(), event.getY(), (OBGLView) v);
