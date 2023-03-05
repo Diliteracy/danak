@@ -242,4 +242,10 @@ class StudyFragment : Fragment() {
             IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         )
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        mainViewController.onDestroy()
+    }
 }

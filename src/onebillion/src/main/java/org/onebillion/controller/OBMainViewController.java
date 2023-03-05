@@ -690,7 +690,6 @@ public class OBMainViewController extends OBViewController {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
             if (controller != null) {
                 controller.onResume();
-                controller._aborting = false;
             }
         }
 
@@ -703,7 +702,6 @@ public class OBMainViewController extends OBViewController {
             if (controller != null) {
                 controller.onPause();
                 controller.playAudio(null);
-                controller._aborting = true;
                 controller.stopAllAudio();
             }
         }
@@ -711,6 +709,15 @@ public class OBMainViewController extends OBViewController {
 
     public void onDestroy() {
         modelRenderer.onDestroy();
+
+        if (viewControllers != null && viewControllers.size() > 0) {
+            OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
+            if (controller != null) {
+                controller._aborting = true;
+                controller.playAudio(null);
+                controller.stopAllAudio();
+            }
+        }
     }
 
     public void onBatteryStatusReceived() {
