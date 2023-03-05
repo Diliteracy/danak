@@ -10,6 +10,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
+import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
@@ -41,7 +42,13 @@ object NetworkModule {
 
     @Singleton
     @Provides
-    fun provideReportProgressService(retrofit: Retrofit): ReportProgressApiService {
+    fun provideReportProgressApiService(retrofit: Retrofit): ReportProgressApiService {
         return retrofit.create(ReportProgressApiService::class.java)
+    }
+
+    @Singleton
+    @Provides
+    fun provideProgressMonitoringApiService(retrofit: Retrofit): ProgressMonitoringApiService {
+        return retrofit.create(ProgressMonitoringApiService::class.java)
     }
 }

@@ -312,9 +312,11 @@ public class OBMainViewController extends OBViewController {
     public void touchDownAtPoint(float x, float y, OBGLView v) {
         setTouchTime();
         OBControl but = buttonForPoint(x, y);
-        if (but == null)
-            topController().touchDownAtPoint(new PointF(x, y), v);
-        else {
+        if (but == null) {
+            if (topController() != null) {
+                topController().touchDownAtPoint(new PointF(x, y), v);
+            }
+        } else {
             highlightButton(but);
 
         }
@@ -334,6 +336,10 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void touchUpAtPoint(float x, float y, OBGLView v) {
+        if (topController() == null) {
+            return;
+        }
+
         setTouchTime();
         final OBControl db = downButton;
         if (db != null)
@@ -684,7 +690,6 @@ public class OBMainViewController extends OBViewController {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
             if (controller != null) {
                 controller.onResume();
-                controller._aborting = false;
             }
         }
 
@@ -697,7 +702,6 @@ public class OBMainViewController extends OBViewController {
             if (controller != null) {
                 controller.onPause();
                 controller.playAudio(null);
-                controller._aborting = true;
                 controller.stopAllAudio();
             }
         }
@@ -705,6 +709,15 @@ public class OBMainViewController extends OBViewController {
 
     public void onDestroy() {
         modelRenderer.onDestroy();
+
+        if (viewControllers != null && viewControllers.size() > 0) {
+            OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
+            if (controller != null) {
+                controller._aborting = true;
+                controller.playAudio(null);
+                controller.stopAllAudio();
+            }
+        }
     }
 
     public void onBatteryStatusReceived() {
@@ -722,7 +735,9 @@ public class OBMainViewController extends OBViewController {
             touchDownAtPoint(event.getX(), event.getY(), (OBGLView) v);
         } else if (action == MotionEvent.ACTION_MOVE && currentTouchID != null && currentTouchID == pointerID) {
             OBGLView ov = (OBGLView) v;
-            topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            if (topController() != null) {
+                topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            }
         } else if (currentTouchID != null && currentTouchID == pointerID && (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)) {
             currentTouchID = null;
             touchUpAtPoint(event.getX(), event.getY(), (OBGLView) v);
