@@ -2,11 +2,13 @@ package org.danakapp.danak.feature.startup.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.work.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
@@ -20,6 +22,7 @@ import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltViewModel
@@ -32,7 +35,8 @@ class StartupViewModel @Inject constructor(
     private val checkAssetsAvailability: CheckAssetsAvailability,
     private val checkShouldUpdateDatabaseForDevFlavor: CheckShouldUpdateDatabaseForDevFlavor,
     private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
-    private val isActiveListCompleted: IsActiveListCompleted
+    private val isActiveListCompleted: IsActiveListCompleted,
+    private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -155,6 +159,24 @@ class StartupViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun startProgressReportWorker() {
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+
+        val progressReportWorkRequest = PeriodicWorkRequest.Builder(
+            ProgressReportWorker::class.java,
+            30,
+            TimeUnit.MINUTES
+        ).setConstraints(constraints).build()
+
+        workManager.enqueueUniquePeriodicWork(
+            Constants.PROGRESS_REPORT_WORKER,
+            ExistingPeriodicWorkPolicy.KEEP,
+            progressReportWorkRequest
+        )
     }
 
     sealed class StartupUiEvents {

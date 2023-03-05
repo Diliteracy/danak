@@ -91,6 +91,7 @@ class StartupFragment : Fragment() {
         ) { permissionRequestsResult ->
             if (permissionRequestsResult.values.all { isGranted -> isGranted == true }) {
                 viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+                viewModel.startProgressReportWorker()
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -109,6 +110,7 @@ class StartupFragment : Fragment() {
         }
         if (isAllPermissionGranted()) {
             viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+            viewModel.startProgressReportWorker()
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }
