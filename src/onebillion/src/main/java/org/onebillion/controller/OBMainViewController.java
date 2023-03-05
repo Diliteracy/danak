@@ -692,7 +692,7 @@ public class OBMainViewController extends OBViewController {
                 controller.onResume();
             }
         }
-
+        currentTouchID = null;
     }
 
     public void onPause() {
