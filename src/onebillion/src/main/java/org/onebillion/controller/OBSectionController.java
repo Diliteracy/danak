@@ -1947,10 +1947,6 @@ public class OBSectionController extends OBViewController {
             return;
 
         if (_replayAudio != null) {
-            // todo-rewrite
-//            MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
-
-            //
             setStatus(status());
             new AsyncTask<Void, Void, Void>() {
                 protected Void doInBackground(Void... params) {

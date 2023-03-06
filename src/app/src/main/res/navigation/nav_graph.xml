@@ -27,20 +27,6 @@
         android:id="@+id/assetManagementFragment"
         android:name="org.danakapp.danak.feature.asset_management.presentation.AssetManagementFragment"
         android:label="AssetManagementFragment" >
-        <action
-            android:id="@+id/action_assetManagementFragment_to_userManagementFragment"
-            app:destination="@id/userManagementFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
-        <action
-            android:id="@+id/action_assetManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
@@ -52,54 +38,19 @@
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
-        <action
-            android:id="@+id/action_listManagementFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
-        <action
-            android:id="@+id/action_listManagementFragment_to_reviewFragment"
-            app:destination="@id/reviewFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     </fragment>
     <fragment
         android:id="@+id/userManagementFragment"
         android:name="org.danakapp.danak.feature.user_management.presentation.UserManagementFragment"
         android:label="UserManagementFragment" >
-        <action
-            android:id="@+id/action_userManagementFragment_to_listManagementFragment"
-            app:destination="@id/listManagementFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
-        <action
-            android:id="@+id/action_userManagementFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     </fragment>
     <fragment
         android:id="@+id/reviewFragment"
         android:name="org.danakapp.danak.feature.study.presentation.ReviewFragment"
         android:label="ReviewFragment">
-        <action
-            android:id="@+id/action_reviewFragment_to_homeFragment"
-            app:destination="@id/homeFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
         <action
             android:id="@+id/action_reviewFragment_to_playZoneFragment"
             app:destination="@id/playZoneFragment"
@@ -125,14 +76,9 @@
             app:enterAnim="@anim/nav_default_enter_anim"
             app:exitAnim="@anim/nav_default_exit_anim"
             app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
-        <action
-            android:id="@+id/action_homeFragment_to_reviewFragment"
-            app:destination="@id/reviewFragment"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="false" />
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
@@ -147,7 +93,9 @@
             app:enterAnim="@anim/nav_default_enter_anim"
             app:exitAnim="@anim/nav_default_exit_anim"
             app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+            app:popExitAnim="@anim/nav_default_pop_exit_anim"
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="false" />
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
@@ -245,8 +193,8 @@
             app:exitAnim="@anim/nav_default_exit_anim"
             app:popEnterAnim="@anim/nav_default_pop_enter_anim"
             app:popExitAnim="@anim/nav_default_pop_exit_anim"
-            app:popUpTo="@id/settingsFragment"
-            app:popUpToInclusive="true" />
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="false" />
         <action
             android:id="@+id/action_settingsFragment_to_homeFragment"
             app:destination="@id/homeFragment"
@@ -254,8 +202,8 @@
             app:exitAnim="@anim/nav_default_exit_anim"
             app:popEnterAnim="@anim/nav_default_pop_enter_anim"
             app:popExitAnim="@anim/nav_default_pop_exit_anim"
-            app:popUpTo="@id/settingsFragment"
-            app:popUpToInclusive="true" />
+            app:popUpTo="@id/startupFragment"
+            app:popUpToInclusive="false" />
         <argument
             android:name="restartAfterExitNightMode"
             app:argType="boolean"
@@ -274,7 +222,9 @@
         app:enterAnim="@anim/nav_default_enter_anim"
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        app:popExitAnim="@anim/nav_default_pop_exit_anim"
+        app:popUpTo="@id/startupFragment"
+        app:popUpToInclusive="false" />
     <action
         android:id="@+id/action_global_listManagementFragment"
         app:destination="@id/listManagementFragment"
@@ -288,7 +238,9 @@
         app:enterAnim="@anim/nav_default_enter_anim"
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        app:popExitAnim="@anim/nav_default_pop_exit_anim"
+        app:popUpTo="@id/startupFragment"
+        app:popUpToInclusive="false" />
     <action
         android:id="@+id/action_global_unitFragment"
         app:destination="@id/unitFragment"
@@ -310,7 +262,9 @@
         app:enterAnim="@anim/nav_default_enter_anim"
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        app:popExitAnim="@anim/nav_default_pop_exit_anim"
+        app:popUpTo="@id/startupFragment"
+        app:popUpToInclusive="false" />
     <fragment
         android:id="@+id/batteryFragment"
         android:name="org.danakapp.danak.feature.battery.presentation.BatteryFragment"
@@ -325,7 +279,9 @@
         app:enterAnim="@anim/nav_default_enter_anim"
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+        app:popExitAnim="@anim/nav_default_pop_exit_anim"
+        app:popUpTo="@id/startupFragment"
+        app:popUpToInclusive="false" />
     <fragment
         android:id="@+id/aboutUsFragment"
         android:name="org.danakapp.danak.feature.about_us.presentation.AboutUsFragment"

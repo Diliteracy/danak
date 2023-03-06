@@ -30,9 +30,6 @@ class MainActivity : AppCompatActivity() {
     lateinit var assetManager: AssetManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // joker moved this to here to prevent nullpointer exception in OBSQLiteHelper.java constructor
-        mainActivity = this
-
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -49,10 +46,7 @@ class MainActivity : AppCompatActivity() {
         OBUtils.createInstance(
             assetManager,
             contentResolver,
-            Typeface.createFromAsset(
-                mainActivity!!.assets,
-                "onebillionreader-Regular.otf"
-            ),
+            Typeface.createFromAsset(assets, "onebillionreader-Regular.otf"),
             resources
         )
         FileUtils.createInstance(this)
@@ -134,53 +128,6 @@ class MainActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
     }
 
-    // TODO: remove this after asset manager changed
-//    private fun setUpData() {
-//        //  joker: asset handling
-//
-//        // callback
-//        val completion = RunLambda {
-//            if (PreferencesManager.getInstance()
-//                    .unitExtraDataManager.shouldUpdateUnitsInDb()
-//            ) {
-//                OBUtils.runOnMainThread {
-//                    unitManagerLoading = ProgressDialog.show(
-//                        this, "", "در حال تکمیل فرایند نصب. لطفا شکیبا باشید...", true
-//                    )
-//                }
-//                val database = ApplicationDatabase.getInstance(this)
-//                var assetPath = filesDir
-//                assetPath = File(assetPath, "assets")
-//                val manager = UnitManager(database, assetPath)
-//                manager.updateListsAndUnits()
-//                PreferencesManager.getInstance().unitExtraDataManager.setShouldUpdateUnitsInDb(false)
-//                OBUtils.runOnMainThread { unitManagerLoading!!.dismiss() }
-//            }
-//            OBUtils.runOnMainThread {
-//                val config = baseContext.resources.configuration
-//                if (config.layoutDirection == LayoutDirection.RTL) {
-//                    setActivityLanguage()
-//                }
-//            }
-//        }
-//
-//        // check assets and download missing assets
-//        assetManager!!.run {
-//            try {
-//                completion.run()
-//            } catch (e: Exception) {
-//                YandexMetrica.reportError(
-//                    (if (e.message != null) e.message else "Error in setUpData()")!!,
-//                    e.cause
-//                )
-//
-//                // any exception in the process of populating database could cause a crash on next
-//                // launches so we must redo the process to ensure that it was successful
-//                PreferencesManager.getInstance().unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-//            }
-//        }
-//    }
-
     private fun setUpConfig() {
         val metrics = DisplayMetrics()
         windowManager.defaultDisplay.getRealMetrics(metrics)
@@ -199,10 +146,5 @@ class MainActivity : AppCompatActivity() {
         config.setLocale(locale)
         config.setLayoutDirection(locale)
         baseContext.resources.updateConfiguration(config, baseContext.resources.displayMetrics)
-    }
-
-    companion object {
-        @JvmField
-        var mainActivity: MainActivity? = null // TODO: remove this
     }
 }

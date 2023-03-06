@@ -200,13 +200,13 @@ class StudyViewModel @Inject constructor(
                 }
                 is Resource.Loading -> {}
                 is Resource.Success -> {
+                    prepareNextStudyUnit()
                     _uiEvents.send(
                         StudyUiEvents.StudyUnitCompleted(
                             _sessionStudyUnitIndex - 1,
                             _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
                         )
                     )
-                    prepareNextStudyUnit()
                 }
             }
         }
