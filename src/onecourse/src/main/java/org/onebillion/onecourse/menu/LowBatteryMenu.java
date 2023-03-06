@@ -67,12 +67,11 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     public void open(int buttonFlags, String parameters) {
         super.open(buttonFlags, parameters);
 
-        String appCode = ConfigManager.getInstance().getCurrentActivityFolder();
-        if (appCode != null) {
-            OBMainViewController.getInstance()
-                    .pushViewControllerWithInstance(this, false, true,
-                            parameters, true);
-        }
+        ConfigManager.getInstance()
+                .updateConfigPaths("menu", true, "fa");
+        OBMainViewController.getInstance()
+                .pushViewControllerWithInstance(this, false, true,
+                        parameters, true);
     }
 
     public void showChargingCable() {
