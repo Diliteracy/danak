@@ -359,8 +359,6 @@ public class OBMainViewController extends OBViewController {
                 if (onBackButtonClickListener != null)
                     onBackButtonClickListener.onBackButtonClicked(previousSection, topController());
             } else if (but == topRightButton) {
-                // todo-rewrite
-//                MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
                 topController().replayAudio();
             } else if (but == bottomLeftButton)
                 topController().prevPage();
