@@ -136,9 +136,6 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         loadFingers();
         loadAudioXML(getConfigPath("pzdefaultaudio.xml"));
 
-        // todo-rewrite
-//        fatController.loadBatteryIcon(this);
-
         OBControl btmLeft = objectDict.get("bottom_bar_left");
         OBControl btmRight = objectDict.get("bottom_bar_right");
         scrollHitBox = new RectF(btmLeft.right(), btmLeft.top(), btmRight.left(), btmLeft.bottom());

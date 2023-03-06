@@ -347,8 +347,6 @@ public class OC_SectionController extends OBSectionController {
     }
 
     public void gotItRight() {
-        // todo: بعضی یونیت ها برای امتیاز دادن اینو صدا می کنن
-//        MainActivity.mainActivity.fatController.gotAnswerRight(1);
     }
 
     public void gotItRightBigTick(boolean bigTick) throws Exception {
@@ -361,8 +359,6 @@ public class OC_SectionController extends OBSectionController {
     }
 
     public void gotItWrong() {
-        // todo: بعضی یونیت ها برای امتیاز دادن اینو صدا می کنن
-//        MainActivity.mainActivity.fatController.gotAnswerWrong(1);
     }
 
     public void gotItWrongWithSfx() {
