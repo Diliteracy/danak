@@ -5,23 +5,23 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
 class UpdateUserProgress @Inject constructor(
     private val logger: Logger,
-    private val settingsRepository: SettingsRepository
+    private val userListRepository: UserListRepository
 ) {
     suspend operator fun invoke(progress: Int, userId: Long, activeListId: Long): Resource<Unit?> {
         return try {
-            settingsRepository.clearUserProgress(userId, activeListId)
+            userListRepository.clearUserProgress(userId, activeListId)
             if (progress != 0) {
-                settingsRepository.setUserProgress(userId, activeListId, progress)
+                userListRepository.setUserProgress(userId, activeListId, progress)
             }
 
             // set user's active list id to -1 so list management opens in next startup
-            if (settingsRepository.getUnitsCount(activeListId) <= progress) {
-                settingsRepository.setActiveStudyList(userId, -1)
+            if (userListRepository.getUnitsCount(activeListId) <= progress) {
+                userListRepository.setActiveStudyList(userId, -1)
             }
 
             Resource.Success(null)

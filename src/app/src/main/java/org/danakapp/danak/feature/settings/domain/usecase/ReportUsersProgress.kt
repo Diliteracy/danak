@@ -6,16 +6,16 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
 class ReportUsersProgress @Inject constructor(
     private val logger: Logger,
-    private val settingsRepository: SettingsRepository
+    private val userListRepository: UserListRepository
 ) {
     operator fun invoke(deviceId: String) = flow<Resource<Unit?>> {
         try {
-            settingsRepository.reportUsersProgress(deviceId)
+            userListRepository.reportUsersProgress(deviceId)
             emit(Resource.Success(null))
         } catch (e: Exception) {
             if (e is CancellationException) {

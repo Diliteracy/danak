@@ -14,6 +14,8 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
+import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
 import org.danakapp.danak.feature.settings.domain.usecase.UpdateUserProgress
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateExplorerPassword
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateProgressPassword
@@ -28,7 +30,8 @@ class SettingsViewModel @Inject constructor(
     private val validateProgressPassword: ValidateProgressPassword,
     private val updateUserProgress: UpdateUserProgress,
     private val validateExplorerPassword: ValidateExplorerPassword,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase
+    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
+    private val getUserProgressInActiveList: GetUserProgressInActiveList
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -152,6 +155,24 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun retrieveUserProgress() {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        val listId = sessionData.activeList!!.id
+
+        viewModelScope.launch {
+            when (val result = getUserProgressInActiveList(userId, listId)) {
+                is Resource.Error -> {}
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    _uiEvents.send(
+                        SettingsUiEvents.UserProgressInActiveListRetrieved(result.data!!)
+                    )
+                }
+            }
+        }
+    }
+
     sealed class SettingsUiEvents {
         object ReviewPasswordEntered : SettingsUiEvents()
         object ReturnFromReviewPasswordEntered : SettingsUiEvents()
@@ -174,5 +195,8 @@ class SettingsViewModel @Inject constructor(
         object ErrorWrongPassword : SettingsUiEvents()
 
         object ReportPasswordEntered : SettingsUiEvents()
+
+        data class UserProgressInActiveListRetrieved(val listProgress: ListProgress) :
+            SettingsUiEvents()
     }
 }

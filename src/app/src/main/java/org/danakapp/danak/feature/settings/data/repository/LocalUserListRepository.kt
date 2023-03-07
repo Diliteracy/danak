@@ -8,15 +8,16 @@ import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgres
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
-class LocalSettingsRepository @Inject constructor(
+class LocalUserListRepository @Inject constructor(
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     private val reportProgressApiService: ReportProgressApiService,
     private val unitExtraDataManager: UnitExtraDataManager
-) : SettingsRepository {
+) : UserListRepository {
     override suspend fun getUnitsCount(listId: Long) =
         unitListDAO.getUnitCountByListId(listId).toInt()
 
@@ -32,6 +33,14 @@ class LocalSettingsRepository @Inject constructor(
                 System.currentTimeMillis(),
                 true
             )
+        )
+    }
+
+    override suspend fun getUserProgress(userId: Long, listId: Long): ListProgress {
+        return ListProgress(
+            totalUnitsCount = unitListDAO.getUnitCountByListId(listId).toInt(),
+            completedUnitsCount = userActivityDAO
+                .getLastUserActivityStepInList(userId, listId)?.toInt() ?: 0
         )
     }
 
