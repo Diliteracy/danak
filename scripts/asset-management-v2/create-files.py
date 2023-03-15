@@ -13,7 +13,7 @@ config = yaml.safe_load(open("scripts/asset-management-v2/config.yml"))
 
 
 def getTags():
-    process = subprocess.Popen(['git', 'tag'], stdout=PIPE, stderr=PIPE, universal_newlines=True)
+    process = subprocess.Popen(['git', 'tag', '--sort=taggerdate'], stdout=PIPE, stderr=PIPE, universal_newlines=True)
     stdoutput, stderroutput = process.communicate()
     tags = stdoutput.splitlines()
     return tags
