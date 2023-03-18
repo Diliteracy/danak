@@ -44,9 +44,7 @@ class SettingsFragment : DialogFragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val activeUserLayout = view.findViewById<ConstraintLayout>(R.id.cl_active_user)
         val activeUserNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_user_name)
-        val activeListLayout = view.findViewById<ConstraintLayout>(R.id.cl_active_list)
         val activeListNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_list_name)
         val activeListProgressBar = view.findViewById<LinearProgressIndicator>(R.id.lpi_list_progress)
         val activeListProgressTextView = view.findViewById<MaterialTextView>(R.id.tw_list_progress)
@@ -169,20 +167,7 @@ class SettingsFragment : DialogFragment() {
             args.sessionData.activeUser!!.lastName
         )
         activeListNameTextView.text = args.sessionData.activeList!!.persianName
-        activeUserLayout.setOnClickListener {
-            findNavController().navigate(
-                SettingsFragmentDirections.actionGlobalUserManagementFragment(
-                    args.sessionData
-                )
-            )
-        }
-        activeListLayout.setOnClickListener {
-            findNavController().navigate(
-                SettingsFragmentDirections.actionGlobalListManagementFragment(
-                    args.sessionData
-                )
-            )
-        }
+
         submitButton.setOnClickListener {
             viewModel.submitPassword(passwordEditText.text.toString())
         }

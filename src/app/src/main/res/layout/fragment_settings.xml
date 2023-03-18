@@ -13,10 +13,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/div_user_list"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="?attr/selectableItemBackground">
+        app:layout_constraintBottom_toTopOf="@id/div_user_list">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tw_active_user_name"
@@ -49,10 +46,7 @@
         app:layout_constraintTop_toBottomOf="@id/div_user_list"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/div_list_password"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="?attr/selectableItemBackground">
+        app:layout_constraintBottom_toTopOf="@id/div_list_password">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tw_active_list_name"
