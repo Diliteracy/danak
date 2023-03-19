@@ -25,7 +25,7 @@
     <string name="error_get_play_zone_media">خطا در هنگام دریافت مدیاهای ذخیره شده بخش بازی‌ها</string>
     <string name="error_delete_play_zone_media">خطا در هنگام پاک کردن مدیای بخش بازی‌ها</string>
     <string name="error_get_library_units">خطا در هنگام دریافت یکانه‌های کتابخانه</string>
-    <string name="error_wrong_password">کلمه عبور اشتباه است.</string>
+    <string name="error_wrong_answer">پاسخ اشتباه است.</string>
     <string name="error_unit_not_found">یکانه مورد نظر یافت نشد.</string>
     <string name="start">آغاز</string>
     <string name="continue_list">ادامه</string>
@@ -89,4 +89,10 @@
     <string name="error_check_should_update_database_for_dev_flavor">خطا هنگام بررسی آپدیت دیتابیس برای نسخه دولوپر</string>
     <string name="error_check_if_active_list_is_completed">خطا هنگام بررسی اتمام لیست فعال</string>
     <string name="error_get_user_progress_in_active_list">خطا در هنگام دریافت مقدار پیشرفت کاربر در لیست فعال</string>
+    <string name="advanced_settings">تنظیمات پیشرفته</string>
+    <string name="answer">پاسخ…</string>
+    <string-array name="settings_questions">
+        <item>مرکز استان گیلان؟|رشت</item>
+        <item>پایتخت آلمان؟|برلین</item>
+    </string-array>
 </resources>

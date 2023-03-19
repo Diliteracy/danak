@@ -208,6 +208,9 @@
             android:name="restartAfterExitNightMode"
             app:argType="boolean"
             android:defaultValue="false" />
+        <action
+            android:id="@+id/action_settingsFragment_to_settings_nav_graph"
+            app:destination="@id/settings_nav_graph" />
     </dialog>
     <action
         android:id="@+id/action_global_assetManagementFragment"
@@ -297,4 +300,5 @@
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
         app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    <include app:graph="@navigation/settings_nav_graph" />
 </navigation>
