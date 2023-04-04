@@ -23,9 +23,9 @@
             android:id="@+id/action_simpleSettingsFragment_to_advancedSettingsFragment"
             app:destination="@id/advancedSettingsFragment"
             app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
+            app:exitAnim="@android:anim/slide_out_right"
             app:popEnterAnim="@anim/slide_in_right"
-            app:popExitAnim="@anim/slide_out_left" />
+            app:popExitAnim="@android:anim/slide_out_right" />
 
     </fragment>
     <fragment
