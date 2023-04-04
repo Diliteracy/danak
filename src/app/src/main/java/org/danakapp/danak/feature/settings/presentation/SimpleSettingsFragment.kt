@@ -26,6 +26,7 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.findNavControllerById
 
 @AndroidEntryPoint
 class SimpleSettingsFragment : Fragment() {
@@ -66,7 +67,7 @@ class SimpleSettingsFragment : Fragment() {
                                     Toast.LENGTH_LONG
                                 ).show()
                                 if (args.restartAfterExitNightMode)
-                                    findNavController().popBackStack(
+                                    findNavControllerById(R.id.nav_host_fragment).popBackStack(
                                         R.id.startupFragment, false
                                     )
                             }
@@ -74,14 +75,14 @@ class SimpleSettingsFragment : Fragment() {
                                 advancedSettingsAnswerInputLayout.error = it.errorMessage.asString(requireContext())
                             }
                             is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalExploreFragment(
                                         args.sessionData, it.pageNumber
                                     )
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalListManagementFragment(
                                         args.sessionData
                                     )
@@ -91,19 +92,19 @@ class SimpleSettingsFragment : Fragment() {
                                 advancedSettingsAnswerInputLayout.error = it.errorMessage.asString(requireContext())
                             }
                             SettingsViewModel.SettingsUiEvents.ProgressUpdated -> {
-                                findNavController().popBackStack(
+                                findNavControllerById(R.id.nav_host_fragment).popBackStack(
                                     R.id.startupFragment, false
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
                                         args.sessionData
                                     )
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.ReviewPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionSettingsFragmentToReviewFragment(
                                         args.sessionData, false
                                     )
@@ -114,7 +115,7 @@ class SimpleSettingsFragment : Fragment() {
                                     resources.getString(R.string.error_unit_not_found)
                             }
                             is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
                                         args.sessionData,
@@ -123,14 +124,14 @@ class SimpleSettingsFragment : Fragment() {
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalUserManagementFragment(
                                         args.sessionData
                                     )
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
-                                findNavController().popBackStack(
+                                findNavControllerById(R.id.nav_host_fragment).popBackStack(
                                     R.id.startupFragment, false
                                 )
                             }
@@ -141,7 +142,7 @@ class SimpleSettingsFragment : Fragment() {
                                 requireContext().startService(
                                     Intent(requireContext(), ReportProgressService::class.java)
                                 )
-                                findNavController().navigateUp()
+                                findNavControllerById(R.id.nav_host_fragment).navigateUp()
                             }
                             SettingsViewModel.SettingsUiEvents.ErrorWrongAnswer -> {
                                 advancedSettingsAnswerInputLayout.error =
@@ -159,7 +160,9 @@ class SimpleSettingsFragment : Fragment() {
                             SettingsViewModel.SettingsUiEvents.RightAdvancedSettingsAnswerEntered -> {
                                 findNavController().navigate(
                                     SimpleSettingsFragmentDirections
-                                        .actionSimpleSettingsFragmentToAdvancedSettingsFragment()
+                                        .actionSimpleSettingsFragmentToAdvancedSettingsFragment(
+                                            args.sessionData
+                                        )
                                 )
                             }
                         }

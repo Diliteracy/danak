@@ -31,5 +31,11 @@
     <fragment
         android:id="@+id/advancedSettingsFragment"
         android:name="org.danakapp.danak.feature.settings.presentation.AdvancedSettingsFragment"
-        android:label="AdvancedSettingsFragment" />
+        android:label="AdvancedSettingsFragment">
+
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+
+    </fragment>
 </navigation>
