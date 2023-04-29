@@ -19,7 +19,7 @@ public class OC_G3x3syl2 extends OC_G3x3syl1
 {
     public void processWords()
     {
-        Map wd = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map wd = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(";"));
         List mw = new ArrayList<>();

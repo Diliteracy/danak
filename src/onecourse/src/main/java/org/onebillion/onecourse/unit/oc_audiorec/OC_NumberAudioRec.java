@@ -49,7 +49,7 @@ public class OC_NumberAudioRec extends OC_AudioRecSection
     {
         super.setSceneXX(scene);
         OBPhoneme pho = eventsData.get(eventIndex);
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(250);
+        OBFont font = OBUtils.StandardReadingFontOfSize(250);
         OBControl textBox = objectDict.get("textbox");
         numberLabel = new OBLabel(pho.text,font);
         numberLabel.setColour(Color.BLACK);
@@ -75,7 +75,7 @@ public class OC_NumberAudioRec extends OC_AudioRecSection
 
     public void prepareForRecordingEvent(String audio)
     {
-        int num = OBUtils.getInstance().getIntValue(currentPhoneme.text);
+        int num = OBUtils.getIntValue(currentPhoneme.text);
         if(num <= 10)
             recordDuration = 3;
         else if(num <100)

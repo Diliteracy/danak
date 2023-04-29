@@ -60,14 +60,14 @@ public class OC_LetterBox
     public void openLid(String sfx) throws Exception
     {
         controller.playSfxAudio(sfx,false);
-        controller.animateFrames(OBUtils.getInstance().getFramesList("lid_", 0, 4), 0.05f, control);
+        controller.animateFrames(OBUtils.getFramesList("lid_", 0, 4), 0.05f, control);
         controller.waitSFX();
     }
 
     public void closeLid(String sfx)  throws Exception
     {
         controller.playSfxAudio(sfx,false);
-        controller.animateFrames(OBUtils.getInstance().getFramesList("lid_", 4, 0), 0.05f, control);
+        controller.animateFrames(OBUtils.getFramesList("lid_", 4, 0), 0.05f, control);
         controller.waitSFX();
     }
 
@@ -228,7 +228,7 @@ public class OC_LetterBox
             float distance = OB_Maths.PointDistance(pathStart, pathEnd);
 
             USubPath subPath = new USubPath();
-            UCurve curve = OBUtils.getInstance().SimpleUCurve(pathStart, pathEnd,(outside ? -1 : 1 ) * distance / 3.0f);
+            UCurve curve = OBUtils.SimpleUCurve(pathStart, pathEnd,(outside ? -1 : 1 ) * distance / 3.0f);
 
             if(outside)
             {

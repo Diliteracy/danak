@@ -66,8 +66,8 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
         super.miscSetUp();
         buildEquationList(parameters.get("equations"));
         loadEvent("mastera");
-        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"42"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"42"));
+        font = OBUtils.StandardReadingFontOfSize(textSize);
         events = new ArrayList<>(Arrays.asList("m","n","o"));
         while(events.size() < equations.size())
             events.add(events.get(events.size()-1));
@@ -75,12 +75,12 @@ public class OC_AddSubCountersPt2 extends OC_AddSubCounters
             events.remove(events.size()-1);
         events.add("p");
         events.add(0,"mpref");
-        boolean annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro") , "false").equals("true");
-        standalone = OBUtils.getInstance().coalesce(parameters.get("standalone") , "false").equals("true");
+        boolean annaIntro = OBUtils.coalesce(parameters.get("annaintro") , "false").equals("true");
+        standalone = OBUtils.coalesce(parameters.get("standalone") , "false").equals("true");
         if(!standalone)
             annaIntro = false;
         events.add(0,annaIntro?"k":"l");
-        equaudio = OBUtils.getInstance().coalesce(parameters.get("equaudio"), "true").equals("true");
+        equaudio = OBUtils.coalesce(parameters.get("equaudio"), "true").equals("true");
         final OBPath button = (OBPath) objectDict.get("button");
         float outset = applyGraphicScale(20);
         button.outdent(outset);

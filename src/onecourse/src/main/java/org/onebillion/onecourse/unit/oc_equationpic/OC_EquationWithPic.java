@@ -44,8 +44,8 @@ public class OC_EquationWithPic extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master");
-        eqColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_equation"));
-        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
+        eqColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_equation"));
+        int size = OBUtils.getIntValue(parameters.get("size"));
         loadEvent(String.format("grid_%s",size));
         currentMode = MODE_MIXED;
         if(parameters.get("mode").equals("add"))
@@ -62,15 +62,15 @@ public class OC_EquationWithPic extends OC_SectionController
             mergeAudioScenesForPrefix("MIX");
         }
         String[] arr = parameters.get("range").split(",");
-        minVal = OBUtils.getInstance().getIntValue(arr[0]);
-        maxVal = OBUtils.getInstance().getIntValue(arr[1]);
+        minVal = OBUtils.getIntValue(arr[0]);
+        maxVal = OBUtils.getIntValue(arr[1]);
         loadEventsForSize(size,minVal,maxVal);
         OBPath picFrame = (OBPath)objectDict.get("pic_frame");
         picFrame.setZPosition(0.5f);
         String[] picNums = parameters.get("pic").split(",");
 
-        int picFrom = OBUtils.getInstance().getIntValue(picNums[0]);
-        int picTo = OBUtils.getInstance().getIntValue(picNums[1]);
+        int picFrom = OBUtils.getIntValue(picNums[0]);
+        int picTo = OBUtils.getIntValue(picNums[1]);
         if(picFrom>48)
             picFrom = 1;
         if(picTo>48)
@@ -104,7 +104,7 @@ public class OC_EquationWithPic extends OC_SectionController
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
         {
             public void run() throws Exception {
-                if (OBUtils.getInstance().getBooleanValue(parameters.get("presenter"))) {
+                if (OBUtils.getBooleanValue(parameters.get("presenter"))) {
                     demoIntro1();
                 } else {
                     demoIntro2();
@@ -185,7 +185,7 @@ public class OC_EquationWithPic extends OC_SectionController
     public void checkTarget(OBPath targ) throws Exception
     {
         int fillColour = (int)targ.propertyValue("fill_colour");
-        targ.setFillColor(OBUtils.getInstance().highlightedColour(fillColour));
+        targ.setFillColor(OBUtils.highlightedColour(fillColour));
         if(targ == targetControl)
         {
             gotItRightBigTick(false);
@@ -255,7 +255,7 @@ public class OC_EquationWithPic extends OC_SectionController
         List<Integer> numList = new ArrayList<>();
         numList = OBMisc.integerList(from,to);
 
-        List<Integer> randomNumList = OBUtils.getInstance().randomlySortedArray(numList);
+        List<Integer> randomNumList = OBUtils.randomlySortedArray(numList);
         int pickSize = currentMode == MODE_MIXED ? (int)(size/2.0) : size;
         if(currentMode == MODE_MIXED || currentMode == MODE_SUBTRACT)
         {
@@ -297,7 +297,7 @@ public class OC_EquationWithPic extends OC_SectionController
             fullEventData.addAll(eventArr);
         }
 
-        eventData = OBUtils.getInstance().randomlySortedArray(fullEventData);
+        eventData = OBUtils.randomlySortedArray(fullEventData);
         for(int i=0; i<eventData.size(); i++)
         {
             Map<String,Object> eventDict = eventData.get(i);
@@ -310,12 +310,12 @@ public class OC_EquationWithPic extends OC_SectionController
             path.setAnchorPoint(new PointF(0, 0.5f));
 
             int num = (int)eventDict.get("num");
-            OBLabel label = new OBLabel(String.format("%s",num) , OBUtils.getInstance().StandardReadingFontOfSize(size > 10 ? 60 : 80));
+            OBLabel label = new OBLabel(String.format("%s",num) , OBUtils.StandardReadingFontOfSize(size > 10 ? 60 : 80));
             label.setColour(Color.WHITE);
             label.setPosition(path.position());
             attachControl(label);
             label.setZPosition(3);
-            label.setPosition(OBUtils.getInstance().centroidForPath(String.format("grid_%s",size), (String)path.attributes().get("id"), this));
+            label.setPosition(OBUtils.centroidForPath(String.format("grid_%s",size), (String)path.attributes().get("id"), this));
 
             path.setProperty("label",label);
 
@@ -330,7 +330,7 @@ public class OC_EquationWithPic extends OC_SectionController
                 eventList.add("default");
             }
         }
-        eventData = OBUtils.getInstance().randomlySortedArray(eventData);
+        eventData = OBUtils.randomlySortedArray(eventData);
         events = eventList;
     }
 

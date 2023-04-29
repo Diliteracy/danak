@@ -14,7 +14,7 @@ import android.graphics.PointF;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.media.OBAudioBufferPlayer;
@@ -65,7 +65,7 @@ public class OC_EchoBox extends OC_SectionController
         try {
             if (xmlPath != null) {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode root = xl.get(0);
 
                 List<OBXMLNode> nodes = root.childrenOfType("prompt");
@@ -93,7 +93,7 @@ public class OC_EchoBox extends OC_SectionController
             if(xmlPath != null)
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 xmlNode = xl.get(0);
                 for(OBXMLNode phrasenode : xmlNode.childrenOfType(comp))
                 {
@@ -248,7 +248,7 @@ public class OC_EchoBox extends OC_SectionController
         try
         {
             long token = takeSequenceLockInterrupt(true);
-            AssetFileDescriptor fd = OBUtils.getInstance().getAssetFileDescriptorForPath(audioFile);
+            AssetFileDescriptor fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(audioFile);
             playFile(fd,fromSecs,toSecs,2.0f);
             int idx = 0;
             while(effectPlayer.getState() < OBAP_PLAYING)
@@ -565,7 +565,7 @@ public class OC_EchoBox extends OC_SectionController
 
     public void setUpLabel(String txt)
     {
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        OBFont font = OBUtils.StandardReadingFontOfSize(textSize);
         if(mainLabel != null)
         {
             detachControl(mainLabel);
@@ -740,7 +740,7 @@ public class OC_EchoBox extends OC_SectionController
                     recorder.stopRecording();
                 timeRecordingStart = SystemClock.uptimeMillis();
                 timeFirstSound = timeLastSound = 0;
-                recorder.startRecordingToPath(FileUtils.getInstance().getFilePathForTempFile(),10);
+                recorder.startRecordingToPath(AssetUtils.INSTANCE.getFilePathForTempFile(),10);
                 startTimer();
                 shouldFlickEars = true;
                 runOnOtherThread(new OBUtils.RunLambda()
@@ -862,7 +862,7 @@ public class OC_EchoBox extends OC_SectionController
 
     public void setUpPart2()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String s = parameters.get("words");
         words = Arrays.asList(s.split(","));
         sentenceDict = loadComponent("sentence",getLocalPath("sentences.xml"));

@@ -52,7 +52,7 @@ public class OC_CapsMore extends OC_Wordcontroller
         List caps = new ArrayList<>();
         List labs = new ArrayList<>();
         List caplabs = new ArrayList<>();
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
         int i = 0;
         for(String s : letters)
         {
@@ -121,7 +121,7 @@ public class OC_CapsMore extends OC_Wordcontroller
 
     public void mixUpLabels()
     {
-        List<OBLabel> mixedlabs = OBUtils.getInstance().VeryRandomlySortedArray(capLabels);
+        List<OBLabel> mixedlabs = OBUtils.VeryRandomlySortedArray(capLabels);
         RectF f = objectDict.get("letterline").frame();
         float left = f.left;
         float interval = f.width() /(mixedlabs.size() - 1);
@@ -182,7 +182,7 @@ public class OC_CapsMore extends OC_Wordcontroller
             p.set(c.position());
             poses.add(p);
         }
-        List<PointF> vposes = OBUtils.getInstance().VeryRandomlySortedArray(poses);
+        List<PointF> vposes = OBUtils.VeryRandomlySortedArray(poses);
         anims.clear();
         for(int i = 0;i < labels.size();i++)
         {

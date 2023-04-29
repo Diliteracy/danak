@@ -559,14 +559,14 @@ public class OC_CountingPractice extends OC_Generic_Event {
             OBLogger.log("ERROR --> Unable to process clumpOfObjectsForUnit %s", clumpOfObjectsForUnit);
             return null;
         }
-        List<Integer> randomAnswers = (List<Integer>) OBUtils.getInstance().randomlySortedArray(allValues).subList(0, 2);
+        List<Integer> randomAnswers = (List<Integer>) OBUtils.randomlySortedArray(allValues).subList(0, 2);
         randomAnswers.add(correctAnswer);
         //
         for (Integer answer : randomAnswers) {
             OBLabel label = action_createLabelForControl(dragLabel, answer.toString(), colourTextNormal, 1.2f);
             result.add(label);
         }
-        return OBUtils.getInstance().randomlySortedArray(result);
+        return OBUtils.randomlySortedArray(result);
     }
 
 
@@ -1736,7 +1736,7 @@ public class OC_CountingPractice extends OC_Generic_Event {
         waitAudio();
         waitForSecs(0.3f);
         //
-        List<OBGroup> randomArray = OBUtils.getInstance().randomlySortedArray(clumps);
+        List<OBGroup> randomArray = OBUtils.randomlySortedArray(clumps);
         OBGroup clump1 = null;
         for (OBControl control : randomArray) {
             if (control.isEnabled()) {

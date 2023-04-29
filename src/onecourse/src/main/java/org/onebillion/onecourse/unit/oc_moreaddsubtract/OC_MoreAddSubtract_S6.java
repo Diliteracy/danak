@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.onecourse.unit.oc_numberlines.OC_Numberlines_Additions;
 import org.onebillion.utils.OBMisc;
@@ -319,7 +320,7 @@ public class OC_MoreAddSubtract_S6 extends OC_SectionController
         String[] array = list.split(",");
         OBControl numbox = objectDict.get("numbox");
         int index =0;
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         for(String numString : array)
         {
 

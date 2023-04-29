@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -58,7 +59,7 @@ public class OC_Numberlines_Additions
             controller.attachControl(divLine);
             controller.objectDict.put(String.format("divline_%s", start+i),divLine);
 
-            OBLabel numLabel = new OBLabel("000", OBUtils.getInstance().standardTypeFace(), fontSize);
+            OBLabel numLabel = new OBLabel("000", AssetUtils.INSTANCE.getStandardTypeFace(), fontSize);
             numLabel.setString(String.format("%s",start+i));
             numLabel.setPosition(OB_Maths.worldLocationForControl(i*1.0f/(size-1),0.86f,rect));
             numLabel.setColour(numColour);
@@ -76,7 +77,7 @@ public class OC_Numberlines_Additions
 
     public static void animateCurve(int num,boolean clockwise ,float duration, boolean audio, boolean label, OC_SectionController controller) throws Exception
     {
-        animateCurve(num,clockwise,duration,audio, label, clockwise? OBUtils.getInstance().colorFromRGBString("255,252,0") : OBUtils.getInstance().colorFromRGBString("255,83,0"), controller);
+        animateCurve(num,clockwise,duration,audio, label, clockwise? OBUtils.colorFromRGBString("255,252,0") : OBUtils.colorFromRGBString("255,83,0"), controller);
     }
 
     public static void animateCurve(int num, boolean clockwise , float duration, boolean audio, boolean label, int colour, final OC_SectionController controller) throws Exception
@@ -169,7 +170,7 @@ public class OC_Numberlines_Additions
 
     public static void drawCurveLine(int num,boolean clockwise, boolean label, OC_SectionController controller)
     {
-        drawCurveLine(num, clockwise,label,clockwise ? OBUtils.getInstance().colorFromRGBString("255,252,0") : OBUtils.getInstance().colorFromRGBString("255,83,0"), controller);
+        drawCurveLine(num, clockwise,label,clockwise ? OBUtils.colorFromRGBString("255,252,0") : OBUtils.colorFromRGBString("255,83,0"), controller);
     }
 
 
@@ -203,8 +204,8 @@ public class OC_Numberlines_Additions
         {
             float fontSize = (float)mainLine.settings.get("fontsize")*0.7f;
 
-            OBLabel eqLabel = new OBLabel(clockwise ? "+" : "–", OBUtils.getInstance().standardTypeFace(), fontSize);
-            OBLabel numLabel = new OBLabel("1", OBUtils.getInstance().standardTypeFace(), fontSize);
+            OBLabel eqLabel = new OBLabel(clockwise ? "+" : "–", AssetUtils.INSTANCE.getStandardTypeFace(), fontSize);
+            OBLabel numLabel = new OBLabel("1", AssetUtils.INSTANCE.getStandardTypeFace(), fontSize);
             numLabel.setColour(Color.BLACK);
             eqLabel.setColour(Color.BLACK);
             OBGroup eqGroup = new OBGroup(Collections.singletonList((OBControl)eqLabel));
@@ -281,7 +282,7 @@ public class OC_Numberlines_Additions
         float left = boxControl.left();
         int index = 1;
         Map<String,OBControl> parts = new ArrayMap<>();
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel spaceLabel = new OBLabel(" ", font,fontSize);
         float dist = spaceLabel.width()*realign;
         String[] eqParts =  string.split(" ");

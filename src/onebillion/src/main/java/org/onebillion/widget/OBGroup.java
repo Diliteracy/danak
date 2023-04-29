@@ -99,7 +99,7 @@ public class OBGroup extends OBControl
                 return str;
             if (str.startsWith("none"))
                 return str;
-            col = OBUtils.getInstance().svgColorFromRGBString(str);
+            col = OBUtils.svgColorFromRGBString(str);
         }
         float opacity = 1.0f;
         String n = attrs.get("fill-opacity");
@@ -364,7 +364,7 @@ public class OBGroup extends OBControl
             float stopf = floatOrPercentage(s);
             s = stopnode.attributes.get("stop-color");
             if (s != null)
-                col = OBUtils.getInstance().svgColorFromRGBString(s);
+                col = OBUtils.svgColorFromRGBString(s);
             float alpha = 1;
             s = stopnode.attributes.get("stop-opacity");
             if (s != null)
@@ -420,7 +420,7 @@ public class OBGroup extends OBControl
             float stopf = floatOrPercentage(s);
             s = stopnode.attributes.get("stop-color");
             if (s != null)
-                col = OBUtils.getInstance().svgColorFromRGBString(s);
+                col = OBUtils.svgColorFromRGBString(s);
             float alpha = 1;
             s = stopnode.attributes.get("stop-opacity");
             if (s != null)
@@ -612,7 +612,7 @@ public class OBGroup extends OBControl
                         if (idstr.startsWith("skin"))
                             col = ConfigManager.getInstance().getSkinColour(0);
                         else if (idstr.startsWith("cloth"))
-                            col = OBUtils.getInstance().colorFromRGBString(
+                            col = OBUtils.colorFromRGBString(
                                     ConfigManager.getInstance().getLocalisationClothColour()
                             );
                         ((OBShapeLayer) (p.layer)).fillColour = col;
@@ -947,7 +947,7 @@ public class OBGroup extends OBControl
                 @Override
                 public int compare (String lhs, String rhs)
                 {
-                    return OBUtils.getInstance().caseInsensitiveCompareWithNumbers(lhs, rhs);
+                    return OBUtils.caseInsensitiveCompareWithNumbers(lhs, rhs);
                 }
             });
         }

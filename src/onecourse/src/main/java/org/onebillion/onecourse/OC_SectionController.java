@@ -404,13 +404,13 @@ public class OC_SectionController extends OBSectionController {
         Map<String, Object> target = objectsdict.get(objectName);
         Map<String, Object> attrs = (Map<String, Object>) target.get("attrs");
         String parentName = (String) attrs.get("parent");
-        PointF relpt = OBUtils.getInstance().pointFromString((String) attrs.get("pos"));
+        PointF relpt = OBUtils.pointFromString((String) attrs.get("pos"));
         RectF r = new RectF(bounds());
         if (parentName != null)
             r = objectDict.get(parentName).frame();
         PointF pt = OB_Maths.locationForRect(relpt, r);
         if (attrs.get("anchor") != null) {
-            PointF anc = OBUtils.getInstance().pointFromString((String) attrs.get("anchor"));
+            PointF anc = OBUtils.pointFromString((String) attrs.get("anchor"));
             OBControl im = objectDict.get(objectName);
             RectF f = OB_Maths.frameForPosition(im.frame(), pt);
             PointF destPoint = OB_Maths.locationForRect(anc, f);

@@ -91,7 +91,7 @@ class UnitFragment : Fragment() {
                 try {
                     val starColor =
                         if (args.starColor == -1)
-                            OBUtils.getInstance()
+                            OBUtils
                                 .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
                         else
                             args.starColor
@@ -114,7 +114,7 @@ class UnitFragment : Fragment() {
                 try {
                     val starColor =
                         if (args.starColor == -1)
-                            OBUtils.getInstance()
+                            OBUtils
                                 .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
                         else
                             args.starColor

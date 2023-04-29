@@ -72,7 +72,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
             {
                 deleteControls("num_.*");
                 String[] nums = eventAttributes.get("nums").split(",");
-                OBMisc.loadNumbersFrom(OBUtils.getInstance().getIntValue(nums[0]),OBUtils.getInstance().getIntValue(nums[1]),
+                OBMisc.loadNumbersFrom(OBUtils.getIntValue(nums[0]),OBUtils.getIntValue(nums[1]),
                         Color.BLACK,"numbox","num_", this);
                 if(currentEvent() != events.get(0))
                     showControls("num_.*");
@@ -91,7 +91,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
             PointF movePoint = OB_Maths.DiffPoints(pt,path.position());
             path.setProperty("move_loc", movePoint);
             path.setPosition(pt);
-            if(OBUtils.getInstance().getIntValue(eventAttributes.get("correct")) != 0)
+            if(OBUtils.getIntValue(eventAttributes.get("correct")) != 0)
             {
                 UPath upath = deconstructedPath(currentEvent(), "obj");
                 USubPath subpath = upath.subPaths.get(0);
@@ -174,7 +174,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
     {
         playAudio(null);
         targ.setColour(Color.RED);
-        if ((int)targ.propertyValue("num_value") == OBUtils.getInstance().getIntValue(eventAttributes.get("correct")))
+        if ((int)targ.propertyValue("num_value") == OBUtils.getIntValue(eventAttributes.get("correct")))
         {
             gotItRightBigTick(true);
             waitForSecs(0.3f);
@@ -212,8 +212,8 @@ public class OC_2dShapes_S4 extends OC_SectionController
     {
         playAudio(null);
         int fillColour = targ.fillColor();
-        targ.setFillColor(OBUtils.getInstance().highlightedColour(fillColour));
-        if (OBUtils.getInstance().getBooleanValue((String)targ.attributes().get("correct")))
+        targ.setFillColor(OBUtils.highlightedColour(fillColour));
+        if (OBUtils.getBooleanValue((String)targ.attributes().get("correct")))
         {
             targ.disable();
             if (checkComplete())
@@ -285,7 +285,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
         boolean complete = true;
         for(OBControl con : targets)
         {
-            if(con.isEnabled() == OBUtils.getInstance().getBooleanValue((String)con.attributes().get("correct")))
+            if(con.isEnabled() == OBUtils.getBooleanValue((String)con.attributes().get("correct")))
             {
                 complete = false;
                 break;
@@ -297,7 +297,7 @@ public class OC_2dShapes_S4 extends OC_SectionController
     public void showObjs() throws Exception
     {
         List<OBControl> objs = filterControls("obj_.*");
-        objs = OBUtils.getInstance().randomlySortedArray(objs);
+        objs = OBUtils.randomlySortedArray(objs);
         for(int i=0; i<objs.size(); i++)
         {
             objs.get(i).show();

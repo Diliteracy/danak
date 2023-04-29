@@ -14,6 +14,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.os.SystemClock;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.graphic.ULine;
@@ -143,7 +144,7 @@ public class OC_Generic
         try
         {
             OBXMLManager xmlManager = new OBXMLManager();
-            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(filePath));
+            List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(filePath));
 //            List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(filePath));
             xmlNode = xl.get(0);
             List<OBXMLNode> xml_objects = xmlNode.childrenOfType("object");
@@ -256,7 +257,7 @@ public class OC_Generic
                         boolean layerWasColoured = false;
                         for (String layerID : layers.keySet())
                         {
-                            int colour = OBUtils.getInstance().colorFromRGBString((String) layers.get(layerID));
+                            int colour = OBUtils.colorFromRGBString((String) layers.get(layerID));
                             OBControl layer = group.objectDict.get(layerID);
                             if (layer != null)
                             {
@@ -270,7 +271,7 @@ public class OC_Generic
                             String colourString = (String) layers.get("normal");
                             if (colourString != null)
                             {
-                                int colour = OBUtils.getInstance().colorFromRGBString(colourString);
+                                int colour = OBUtils.colorFromRGBString(colourString);
                                 colourObject(group, colour);
                             }
                         }
@@ -401,7 +402,7 @@ public class OC_Generic
 
     public static OBLabel action_createLabelForControl(OBControl control, float finalResizeFactor, Boolean insertIntoGroup, OC_SectionController sc)
     {
-        return action_createLabelForControl(control, finalResizeFactor, insertIntoGroup, OBUtils.getInstance().standardTypeFace(), sc);
+        return action_createLabelForControl(control, finalResizeFactor, insertIntoGroup, AssetUtils.INSTANCE.getStandardTypeFace(), sc);
     }
 
     public static OBLabel action_createLabelForControl(OBControl control, float finalResizeFactor, Boolean insertIntoGroup, Typeface tf, OC_SectionController sc)
@@ -544,7 +545,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)
@@ -593,7 +594,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)
@@ -638,7 +639,7 @@ public class OC_Generic
         {
             if (specificEvent.equals(sc.currentEvent()))
             {
-                List<OBGroup> randomControls = OBUtils.getInstance().randomlySortedArray(controls);
+                List<OBGroup> randomControls = OBUtils.randomlySortedArray(controls);
                 for (OBGroup control : randomControls)
                 {
                     if (animationType == AnimationType.IDLE)

@@ -1,5 +1,6 @@
 package org.onebillion.onecourse.unit.oc_video;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.onecourse.OC_SectionController;
@@ -83,7 +84,7 @@ public class OC_VideoPlaybackStudy extends OC_SectionController
 //        joker: original value was OBVideoPlayer.VP_FILL_TYPE_ASPECT_FILL
         videoPlayer.setFillType(OBVideoPlayer.VP_FILL_TYPE_ASPECT_FIT);    //
         attachControl(videoPlayer);
-        videoPlayer.prepareForPlaying(OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath),0,null);
+        videoPlayer.prepareForPlaying(AssetUtils.INSTANCE.getAssetFileDescriptorForPath(videoFilePath),0,null);
         videoPlayer.playAfterPrepare = false;
         videoPlayer.stopOnCompletion = true;
     }

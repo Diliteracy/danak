@@ -13,7 +13,7 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -147,7 +147,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         backButton.setProperty("activated", false);
 
         if (parameters != null)
-            boxTouchMode = OBUtils.getInstance().getBooleanValue(parameters.get("intro"));
+            boxTouchMode = OBUtils.getBooleanValue(parameters.get("intro"));
         else
             boxTouchMode = false;
 
@@ -869,9 +869,9 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         RectF videoIconFrame = thumbnail.getWorldFrame();
         float targetScale = videoIconFrame.height() / videoPlayer.height();
         PointF videoIconLoc = thumbnail.getWorldPosition();
-        String videoFilePath = FileUtils.getInstance().pathToMedia(parameters.get("video"));
+        String videoFilePath = AssetUtils.INSTANCE.getPathToMedia(parameters.get("video"));
 
-        AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
+        AssetFileDescriptor afd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(videoFilePath);
         videoPlayer.setPosition(videoIconLoc);
         videoPlayer.setScale(targetScale);
 
@@ -1029,7 +1029,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             try {
                 viewLock.lock();
 
-                boolean firstEnter = OBUtils.getInstance().getBooleanValue(parameters.get("first"));
+                boolean firstEnter = OBUtils.getBooleanValue(parameters.get("first"));
                 String scene = firstEnter ? "playzone_1" : "playzone_default";
 
                 final OBGroup box = (OBGroup) objectDict.get("box");
@@ -1055,7 +1055,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 playAudioQueued((List<Object>) (Object) getAudioForScene(scene, "DEMO"), true);
 
                 playSfxAudio("lid_open", false);
-                animateFrames(OBUtils.getInstance().getFramesList("lid_", 0, 4),
+                animateFrames(OBUtils.getFramesList("lid_", 0, 4),
                         0.05f, box);
                 waitSFX();
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(1, box.objectDict.get("glow")))
@@ -1086,7 +1086,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
                 waitForSecs(0.5f);
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.opacityAnim(0, box.objectDict.get("glow")))
                         , 0.2, true, OBAnim.ANIM_LINEAR, this);
-                animateFrames(OBUtils.getInstance().getFramesList("lid_", 4, 0), 0.05f, box);
+                animateFrames(OBUtils.getFramesList("lid_", 4, 0), 0.05f, box);
 
                 waitForSecs(0.3f);
                 boolean animateMediaIcons = mediaThumbnails.size() > 0;
@@ -1217,7 +1217,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             attachControl(newIcon);
             OBControl vidFrame = mediaThumbnails.get(0);
             float distance = OB_Maths.PointDistance(newIcon.position(), vidFrame.getWorldPosition());
-            Path bezPath = OBUtils.getInstance().SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance / 5);
+            Path bezPath = OBUtils.SimplePath(newIcon.position(), vidFrame.getWorldPosition(), distance / 5);
 
             OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(newIcon, bezPath, false, 0),
                     OBAnim.scaleAnim(1f, newIcon),
@@ -1351,7 +1351,7 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
         mbg.setZPosition(0.5f);
 
         OBControl thumbnail = OBImageManager.sharedImageManager().imageForPath(
-                FileUtils.getInstance().pathToMedia(thumbnailFileName));
+                AssetUtils.INSTANCE.getPathToMedia(thumbnailFileName));
         mbg.setFillColor(borderColor);
 
         mrect.setPosition(thumbnail.position());

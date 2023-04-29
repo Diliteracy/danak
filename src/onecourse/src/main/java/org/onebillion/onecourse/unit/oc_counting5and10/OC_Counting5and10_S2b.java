@@ -108,7 +108,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
                     keys.add(label);
                     //
                     OC_Generic.sendObjectToTop(label, this);
-                    label.setColour(OBUtils.getInstance().colorFromRGBString("34,165,0"));
+                    label.setColour(OBUtils.colorFromRGBString("34,165,0"));
                     //
                     label.hide();
                     control.hide();
@@ -301,7 +301,7 @@ public class OC_Counting5and10_S2b extends OC_Generic_Event
 
     public void action_lowliteNumber (OBLabel label)
     {
-        label.setColour(OBUtils.getInstance().colorFromRGBString("34,165,0"));
+        label.setColour(OBUtils.colorFromRGBString("34,165,0"));
     }
 
 

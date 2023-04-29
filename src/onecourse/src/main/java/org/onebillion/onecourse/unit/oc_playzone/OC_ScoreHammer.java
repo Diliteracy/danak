@@ -31,7 +31,7 @@ public class OC_ScoreHammer extends OC_SectionController
 
     public void miscSetUp()
     {
-        score = Integer.parseInt(OBUtils.getInstance().coalesce(parameters.get("score") ,"0"));
+        score = Integer.parseInt(OBUtils.coalesce(parameters.get("score") ,"0"));
     }
 
     public void prepare()
@@ -79,7 +79,7 @@ public class OC_ScoreHammer extends OC_SectionController
     {
         loadEvent("finale");
         float txsize = Float.parseFloat(eventAttributes.get("textsize"));
-        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
         OBGroup machine =(OBGroup) objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.model.OBFont;
@@ -61,8 +62,8 @@ public class OC_Twrd_Text extends OC_Twrd
         lineColour = screenLine.strokeColor();
         screenLine.setZPosition(1);
         screenLine.setProperty("start_width",screenLine.width());
-        lowlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("lowlight_colour"));
-        imageMode = OBUtils.getInstance().getBooleanValue(parameters.get("image"));
+        lowlightColour = OBUtils.colorFromRGBString(eventAttributes.get("lowlight_colour"));
+        imageMode = OBUtils.getBooleanValue(parameters.get("image"));
         keyAudio = false;
         replayAudioOnCorrect = true;
         eventsData = new ArrayList<>();
@@ -97,7 +98,7 @@ public class OC_Twrd_Text extends OC_Twrd
         OBControl box = objectDict.get(imageMode ? "word_box_image" : "word_box");
         List<OBLabel> allLetters = new ArrayList<>();
         float fontSize = getFontSize();
-        OBFont font = new OBFont(OBUtils.getInstance().standardTypeFace(),fontSize);
+        OBFont font = new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         //see if font fits : the box
         Map attributes = new HashMap();
         attributes.put("font",font);
@@ -106,7 +107,7 @@ public class OC_Twrd_Text extends OC_Twrd
         {
             fontSize *= box.width()/textWidth;
         }
-        font = new OBFont(OBUtils.getInstance().standardTypeFace(),fontSize);
+        font = new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         screenLabel = new OBLabel(eventText, font);
         attachControl(screenLabel);
         screenLabel.setPosition(box.position());
@@ -133,12 +134,12 @@ public class OC_Twrd_Text extends OC_Twrd
         }
 
         PointF loc = OBMisc.copyPoint(screenLabel.getWorldPosition());
-        loc.y += OBUtils.getInstance().getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
+        loc.y += OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
         for(Map<String,Object> letterDict : currentWordData)
         {
             String letter = (String)letterDict.get("display");
             int index = (int)letterDict.get("index");
-            RectF selectionRect = OBUtils.getInstance().getBoundsForSelectionInLabel(index, index + letter.length(), screenLabel);
+            RectF selectionRect = OBUtils.getBoundsForSelectionInLabel(index, index + letter.length(), screenLabel);
             letterDict.put("line_width", selectionRect.width());
             letterDict.put("line_loc", new PointF(selectionRect.centerX(),loc.y));
         }
@@ -319,7 +320,7 @@ public class OC_Twrd_Text extends OC_Twrd
 
                     }
                     if (!performSel("demoFin", currentEvent()))
-                        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(), "FINAL"), 300),
+                        playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(), "FINAL"), 300),
                                 true);
                     if (currentEventIndex != eventsData.size() - 1) {
                         waitForSecs(0.5f);
@@ -453,7 +454,7 @@ public class OC_Twrd_Text extends OC_Twrd
         {
             audio = new ArrayList<>(audio);
             audio.add(currentAudio);
-            return OBUtils.getInstance().insertAudioInterval(audio ,300);
+            return OBUtils.insertAudioInterval(audio ,300);
         }
         else
         {

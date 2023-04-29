@@ -61,7 +61,7 @@ data class Video(
 fun toDoodleMedia(hashMap: HashMap<String, String>) = Doodle(
     hashMap["type"]!!,
     hashMap["thumbnail"]!!,
-    OBUtils.getInstance().colorFromRGBString(hashMap["borderColor"]!!),
+    OBUtils.colorFromRGBString(hashMap["borderColor"]!!),
     hashMap["theme"]!!,
     hashMap["doodle"]!!
 )
@@ -69,7 +69,7 @@ fun toDoodleMedia(hashMap: HashMap<String, String>) = Doodle(
 fun toTypeWriteMedia(hashMap: HashMap<String, String>) = TypeWrite(
     hashMap["type"]!!,
     hashMap["thumbnail"]!!,
-    OBUtils.getInstance().colorFromRGBString(hashMap["borderColor"]!!),
+    OBUtils.colorFromRGBString(hashMap["borderColor"]!!),
     hashMap["theme"]!!,
     hashMap["font"]!!,
     hashMap["text"]!!
@@ -78,7 +78,7 @@ fun toTypeWriteMedia(hashMap: HashMap<String, String>) = TypeWrite(
 fun toVideoMedia(hashMap: HashMap<String, String>) = Video(
     hashMap["type"]!!,
     hashMap["thumbnail"]!!,
-    OBUtils.getInstance().colorFromRGBString(hashMap["borderColor"]!!),
+    OBUtils.colorFromRGBString(hashMap["borderColor"]!!),
     hashMap["video"]!!,
     hashMap["mirrored"]!!
 )

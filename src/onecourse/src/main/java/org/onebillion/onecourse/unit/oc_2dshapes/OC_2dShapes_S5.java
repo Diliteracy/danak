@@ -60,7 +60,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
     {
         super.setSceneXX(scene);
         targets.clear();
-        if (!OBUtils.getInstance().getBooleanValue(eventAttributes.get("touch_mode")) && eventAttributes.get("line") != null)
+        if (!OBUtils.getBooleanValue(eventAttributes.get("touch_mode")) && eventAttributes.get("line") != null)
         {
             currentLine = objectDict.get(eventAttributes.get("line"));
             if(objectDict.get("drop") != null)
@@ -191,7 +191,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
                 targ.setZPosition(targ.zPosition()-10);
                 displayTick();
                 waitForSecs(0.3f);
-                if(targets.size() > 1 && !OBUtils.getInstance().getBooleanValue(eventAttributes.get("skip_drop")))
+                if(targets.size() > 1 && !OBUtils.getBooleanValue(eventAttributes.get("skip_drop")))
                     flyTargetsBack();
                 nextScene();
             }
@@ -217,7 +217,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
 
     public void startScene(boolean showLine) throws Exception
     {
-        boolean touchMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("touch_mode"));
+        boolean touchMode = OBUtils.getBooleanValue(eventAttributes.get("touch_mode"));
         if(targets.size() == 1 && !touchMode && showLine)
         {
             showLine();
@@ -263,7 +263,7 @@ public class OC_2dShapes_S5 extends OC_SectionController
         objectDict.get("bottombar").show();
         playSfxAudio("multi_pops",false);
         List<OBControl> objs = filterControls("obj_.*");
-        objs = OBUtils.getInstance().randomlySortedArray(objs);
+        objs = OBUtils.randomlySortedArray(objs);
         for(int i=0; i<objs.size(); i++)
         {
             OBControl control = objs.get(i);

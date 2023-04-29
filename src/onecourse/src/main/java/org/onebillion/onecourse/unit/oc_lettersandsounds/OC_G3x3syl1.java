@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
 import org.onebillion.widget.OBControl;
@@ -69,7 +70,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
 
     public void processWords()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
     }
@@ -138,7 +139,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
 
     public void setUpWordLabels()
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(currWord,tf,bigTextSize);
         List<Float> lefts = new ArrayList<>();
         int i = 0;

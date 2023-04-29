@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 
 import java.io.File;
 import java.util.HashMap;
@@ -103,12 +103,12 @@ public class PlayZoneMediaManager {
                 mediaFileName = null;
             }
             if (thumbnailFileName != null) {
-                File file = new File(FileUtils.getInstance().pathToMedia(thumbnailFileName));
+                File file = new File(AssetUtils.INSTANCE.getPathToMedia(thumbnailFileName));
                 file.delete();
             }
 
             if (typeId == MEDIA_VIDEO || typeId == MEDIA_DOODLE) {
-                File file = new File(FileUtils.getInstance().pathToMedia(mediaFileName));
+                File file = new File(AssetUtils.INSTANCE.getPathToMedia(mediaFileName));
                 file.delete();
             }
         }

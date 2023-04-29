@@ -95,11 +95,11 @@ public class OC_Patterns_S4m extends OC_Patterns_S4f
         line.sizeToBox(boundsf());
         start.setPosition(line.firstPoint());
         //
-        start.setFillColor(OBUtils.getInstance().colorFromRGBString(strokeColour));
+        start.setFillColor(OBUtils.colorFromRGBString(strokeColour));
         stop.setPosition(line.lastPoint());
         //
         line.setStrokeEnd(0.0f);
-        line.setStrokeColor(OBUtils.getInstance().colorFromRGBString(strokeColour));
+        line.setStrokeColor(OBUtils.colorFromRGBString(strokeColour));
         frac = 0.0f;
         //
         start.show();

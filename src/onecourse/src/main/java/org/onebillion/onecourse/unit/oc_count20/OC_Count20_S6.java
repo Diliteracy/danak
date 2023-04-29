@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.ConfigManager;
@@ -37,12 +38,12 @@ public class OC_Count20_S6 extends OC_SectionController
     void createBoxAndNumbers()
     {
         OBControl numberBox = objectDict.get("numberbox");
-        int col0 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("col0"));
-        int col1 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("col1"));
-        int colline = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colline"));
+        int col0 = OBUtils.colorFromRGBString(eventAttributes.get("col0"));
+        int col1 = OBUtils.colorFromRGBString(eventAttributes.get("col1"));
+        int colline = OBUtils.colorFromRGBString(eventAttributes.get("colline"));
         float textSize = Float.parseFloat(eventAttributes.get("textsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         RectF frame = numberBox.frame();
         float minX = frame.left;
         float minY = frame.top;

@@ -61,7 +61,7 @@ public class OC_Shapes_S3 extends OC_Generic_SelectCorrectObject
         lockScreen();
         for (OBLabel label : labels)
         {
-            label.setColour((label.equals(control)) ? OBUtils.getInstance().colorFromRGBString("240,0,0") : Color.BLACK);
+            label.setColour((label.equals(control)) ? OBUtils.colorFromRGBString("240,0,0") : Color.BLACK);
         }
         unlockScreen();
     }

@@ -113,7 +113,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         textPosRight.set(textboxr.position());
         OBControl smallrect = objectDict.get("rectnuml_0");
         labScale = smallrect.height()  / textboxl.height();
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        font = OBUtils.StandardReadingFontOfSize(textSize);
         for(OBControl c : filterControls("count.*"))
         {
             PointF pt = c.position();
@@ -343,7 +343,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         }
         if(combos.size()  > 0)
         {
-            idxs = OBUtils.getInstance().RandomObjectFromArray(combos);
+            idxs = OBUtils.RandomObjectFromArray(combos);
             n1 = idxs.get(0);
             n2 = idxs.get(1);
         }
@@ -689,7 +689,7 @@ public class OC_EgmaSubTest1 extends OC_SectionController
         loadEvent("finale");
         float txsize = (Float.parseFloat(eventAttributes.get("textsize")));
 
-        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
         OBGroup machine = (OBGroup)objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

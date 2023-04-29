@@ -144,11 +144,11 @@ public class OC_Sharing_S4 extends OC_Generic_Event
     {
         if (value)
         {
-            OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("255,50,50"));
+            OC_Generic.colourObject(button, OBUtils.colorFromRGBString("255,50,50"));
         }
         else
         {
-            OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("193,33,40"));
+            OC_Generic.colourObject(button, OBUtils.colorFromRGBString("193,33,40"));
         }
 
     }

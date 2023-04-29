@@ -82,7 +82,7 @@ public class OBShapeLayer extends OBLayer
         {
             strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             strokePaint.setStrokeWidth(stroke.lineWidth);
-            //int col = OBUtils.getInstance().applyColourOpacity(stroke.colour,opacity);
+            //int col = OBUtils.applyColourOpacity(stroke.colour,opacity);
             strokePaint.setColor(stroke.colour);
             strokePaint.setStrokeCap(stroke.paintLineCap());
             strokePaint.setStrokeJoin(stroke.paintLineJoin());
@@ -101,7 +101,7 @@ public class OBShapeLayer extends OBLayer
         if (fillColour != 0)
         {
             fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            //int col = OBUtils.getInstance().applyColourOpacity(fillColour,opacity);
+            //int col = OBUtils.applyColourOpacity(fillColour,opacity);
             fillPaint.setColor(fillColour);
             //fillPaint.setMaskFilter(new BlurMaskFilter(7, BlurMaskFilter.Blur.NORMAL));
             fillPaint.setStyle(Paint.Style.FILL);

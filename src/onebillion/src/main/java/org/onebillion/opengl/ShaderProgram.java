@@ -20,6 +20,7 @@ import static android.opengl.GLES20.glUseProgram;
 
 import android.util.Log;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBUtils;
 
 /**
@@ -42,8 +43,8 @@ abstract class ShaderProgram {
     protected ShaderProgram(int vertexShaderResourceId,
                             int fragmentShaderResourceId)
     {
-        program = buildProgram(OBUtils.getInstance().readTextFileFromResource(vertexShaderResourceId),
-                OBUtils.getInstance().readTextFileFromResource(fragmentShaderResourceId));
+        program = buildProgram(AssetUtils.INSTANCE.readTextFileFromResource(vertexShaderResourceId),
+                AssetUtils.INSTANCE.readTextFileFromResource(fragmentShaderResourceId));
     }
 
     public static int compileVertexShader(String shaderCode) {

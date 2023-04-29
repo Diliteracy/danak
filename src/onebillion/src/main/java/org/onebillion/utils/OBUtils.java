@@ -1,8 +1,5 @@
 package org.onebillion.utils;
 
-import android.content.ContentResolver;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -12,12 +9,11 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Environment;
 import android.text.TextPaint;
 
-import org.danakapp.danak.core.download.IAssetManager;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.graphic.UCurve;
 import org.onebillion.graphic.ULine;
@@ -39,13 +35,10 @@ import org.onebillion.word.OBWord;
 import org.onebillion.xml.OBXMLManager;
 import org.onebillion.xml.OBXMLNode;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,45 +53,7 @@ import java.util.logging.Logger;
 
 
 public class OBUtils {
-    private static OBUtils instance;
-    private final IAssetManager assetManager;
-    private final ContentResolver contentResolver;
-    private final Typeface standardTypeFace;
-    private final Resources resources;
-
-    private OBUtils(IAssetManager assetManager,
-                    ContentResolver contentResolver,
-                    Typeface standardTypeFace,
-                    Resources resources) {
-        this.assetManager = assetManager;
-        this.contentResolver = contentResolver;
-        this.standardTypeFace = standardTypeFace;
-        this.resources = resources;
-    }
-
-    public static void createInstance(IAssetManager assetManager,
-                               ContentResolver contentResolver,
-                               Typeface standardTypeFace,
-                               Resources resources) {
-        instance = new OBUtils(assetManager,
-                contentResolver,
-                standardTypeFace,
-                resources);
-    }
-
-    public static OBUtils getInstance() {
-        return instance;
-    }
-
-    public ContentResolver getContentResolver() {
-        return contentResolver;
-    }
-
-    public IAssetManager getAssetManager() {
-        return assetManager;
-    }
-
-    public String lastPathComponent(String path) {
+    public static String lastPathComponent(String path) {
         int idx = path.lastIndexOf("/");
         if (idx == -1)
             return path;
@@ -107,7 +62,7 @@ public class OBUtils {
         return path.substring(idx + 1, path.length());
     }
 
-    public String stringByDeletingLastPathComponent(String path) {
+    public static String stringByDeletingLastPathComponent(String path) {
         int idx = path.lastIndexOf("/");
         if (idx == -1)
             return path;
@@ -116,7 +71,7 @@ public class OBUtils {
         return path.substring(0, idx);
     }
 
-    public String stringByAppendingPathComponent(String path, String component) {
+    public static String stringByAppendingPathComponent(String path, String component) {
         int idx = path.lastIndexOf("/");
         if (idx == path.length() - 1)
             return path + component;
@@ -127,7 +82,7 @@ public class OBUtils {
         return path + component;
     }
 
-    public String pathExtension(String path) {
+    public static String pathExtension(String path) {
         String lastcomp = lastPathComponent(path);
         int idx = lastcomp.lastIndexOf(".");
         if (idx == -1)
@@ -137,78 +92,21 @@ public class OBUtils {
         return lastcomp.substring(idx + 1, lastcomp.length());
     }
 
-    public Boolean fileExistsAtPath(String path) {
-        Boolean result = getInputStreamForPath(path) != null;
-        return result;
-    }
-
-    // joker: ASSET MANAGEMENT ////////////////////////////////////////////////
-
-    public InputStream getInputStreamForPath(String path) {
-        if (path == null) return null;
-
-        try {
-            InputStream res = assetManager.getInputStream(path);
-            if (res != null) {
-                return res;
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        try {
-            File f = new File(path);
-            if (f.exists()) {
-                AssetFileDescriptor fd = contentResolver
-                        .openAssetFileDescriptor(Uri.fromFile(f), "r");
-                return fd.createInputStream();
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-
-        return null;
-    }
-
-
-    public AssetFileDescriptor getAssetFileDescriptorForPath(String path) {
-        AssetFileDescriptor res = null;
-        try {
-            res = assetManager.getAssetFileDescriptor(path);
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
-        if (res == null) {
-            //shaheen bcz of problem with finding files in downloads assets
-            try {
-                return contentResolver
-                        .openAssetFileDescriptor(Uri.fromFile(new
-                                File(path)), "r");
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            //shaheen:end
-        }
-        return res;
-    }
-
-    ////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-    public void getFloatColour(int col, float outcol[]) {
+    public static void getFloatColour(int col, float outcol[]) {
         outcol[0] = Color.red(col) / 255f;
         outcol[1] = Color.green(col) / 255f;
         outcol[2] = Color.blue(col) / 255f;
         outcol[3] = Color.alpha(col) / 255f;
     }
 
-    public void setFloatColour(float r, float g, float b, float a, float outcol[]) {
+    public static void setFloatColour(float r, float g, float b, float a, float outcol[]) {
         outcol[0] = r;
         outcol[1] = g;
         outcol[2] = b;
         outcol[3] = a;
     }
 
-    public int parseColourComponent(String comp) {
+    public static int parseColourComponent(String comp) {
         int i = comp.indexOf("%");
         if (i == 0)
             return 0;
@@ -224,12 +122,12 @@ public class OBUtils {
         return Integer.parseInt(comp);
     }
 
-    public int colorFromRGBString(String colstr) {
+    public static int colorFromRGBString(String colstr) {
         String strings[] = colstr.split(",");
         return Color.argb(255, parseColourComponent(strings[0]), parseColourComponent(strings[1]), parseColourComponent(strings[2]));
     }
 
-    public int svgColorFromRGBString(String str) {
+    public static int svgColorFromRGBString(String str) {
         if (str.equals("none"))
             return 0;
         if (str.length() < 4)
@@ -281,7 +179,7 @@ public class OBUtils {
         return 0;
     }
 
-    public PointF pointFromString(String str) {
+    public static PointF pointFromString(String str) {
         try {
             String strings[] = str.split(",");
             return new PointF(Float.parseFloat(strings[0]), Float.parseFloat(strings[1]));
@@ -292,18 +190,18 @@ public class OBUtils {
 
     }
 
-    public Point roundPoint(PointF ptf) {
+    public static Point roundPoint(PointF ptf) {
         return new Point((int) ptf.x, (int) ptf.y);
     }
 
-    public OBImage buttonFromImageName(String imageName) {
+    public static OBImage buttonFromImageName(String imageName) {
         OBImage im = OBImageManager.sharedImageManager().imageForName(imageName);
         float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
         return im;
     }
 
-    public OBControl buttonFromSVGName(String imageName) {
+    public static OBControl buttonFromSVGName(String imageName) {
         OBGroup im = OBImageManager.sharedImageManager().vectorForName(imageName);
         float imageScale = ConfigManager.getInstance().getInternalGraphicScale();
         im.setScale(imageScale);
@@ -312,7 +210,7 @@ public class OBUtils {
         return im;
     }
 
-    public List<String> stringSplitByCharType(String str) {
+    public static List<String> stringSplitByCharType(String str) {
         List<String> arr = new ArrayList<String>();
         if (str.length() > 0) {
             int idx = 1, startindex = 0;
@@ -330,7 +228,7 @@ public class OBUtils {
         return arr;
     }
 
-    boolean isInteger(String s) {
+    private static boolean isInteger(String s) {
         try {
             int v1 = Integer.parseInt(s);
             return true;
@@ -339,7 +237,7 @@ public class OBUtils {
         }
     }
 
-    public int orderStringArray(List<String> a1, List<String> a2) {
+    public static int orderStringArray(List<String> a1, List<String> a2) {
         for (int idx = 0; true; idx++) {
             if (idx >= a1.size()) {
                 if (idx >= a2.size())
@@ -368,17 +266,17 @@ public class OBUtils {
         }
     }
 
-    public int caseInsensitiveCompareWithNumbers(String s1, String s2) {
+    public static int caseInsensitiveCompareWithNumbers(String s1, String s2) {
         return orderStringArray(stringSplitByCharType(s1), stringSplitByCharType(s2));
     }
 
-    public String StrAndNo(String s, int n) {
+    public static String StrAndNo(String s, int n) {
         if (n == 1)
             return s;
         return s + n;
     }
 
-    public float floatOrPercentage(String str) {
+    public static float floatOrPercentage(String str) {
         str = str.trim();
         if (str.length() == 0)
             return 0;
@@ -393,28 +291,22 @@ public class OBUtils {
         return f;
     }
 
-    public Typeface standardTypeFace() {
-        return standardTypeFace;
-    }
-
-    public OBFont StandardReadingFontOfSize(float size) {
+    public static OBFont StandardReadingFontOfSize(float size) {
         float graphicScale = ConfigManager.getInstance().getInternalGraphicScale();
-        OBFont font = new OBFont(standardTypeFace(), size * graphicScale);
-        return font;
+        return new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(), size * graphicScale);
     }
 
-    public OBFont UnscaledReadingFontOfSize(float size) {
-        OBFont font = new OBFont(standardTypeFace(), size);
-        return font;
+    public static OBFont UnscaledReadingFontOfSize(float size) {
+        return new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(), size);
     }
 
-    public int setColourOpacity(int colour, float opacity) {
+    public static int setColourOpacity(int colour, float opacity) {
         int intop = Math.round(opacity * 255f);
         colour = colour | (intop << 24);
         return colour;
     }
 
-    public int applyColourOpacity(int colour, float opacity) {
+    public static int applyColourOpacity(int colour, float opacity) {
         if (opacity == 1)
             return colour;
         int opac = Color.alpha(colour);
@@ -426,11 +318,11 @@ public class OBUtils {
         return colour;
     }
 
-    public float durationForPointDist(PointF p0, PointF p1, float speed) {
+    public static float durationForPointDist(PointF p0, PointF p1, float speed) {
         return OB_Maths.PointDistance(p0, p1) / speed;
     }
 
-    public <T> List<T> randomlySortedArray(List<T> sofar, List<T> inarray) {
+    public static <T> List<T> randomlySortedArray(List<T> sofar, List<T> inarray) {
         if (inarray.size() == 0)
             return sofar;
         if (inarray.size() == 1) {
@@ -444,11 +336,11 @@ public class OBUtils {
         return randomlySortedArray(sofar, inarray);
     }
 
-    public <T> List<T> randomlySortedArray(List<T> inarray) {
+    public static <T> List<T> randomlySortedArray(List<T> inarray) {
         return randomlySortedArray(new ArrayList<T>(), new ArrayList<T>(inarray));
     }
 
-    <T> boolean VeryRandomlySortedArray(List<T> result, List<T> inArray, int idx, List<T> unused) {
+    private static <T> boolean VeryRandomlySortedArray(List<T> result, List<T> inArray, int idx, List<T> unused) {
         if (unused.size() == 0)
             return true;
         for (int i = 0; i < unused.size(); i++) {
@@ -466,7 +358,7 @@ public class OBUtils {
         return false;
     }
 
-    public <T> List VeryRandomlySortedArray(List<T> inArray) {
+    public static <T> List VeryRandomlySortedArray(List<T> inArray) {
         List<T> result = new ArrayList<>();
         List<T> rarray = randomlySortedArray(inArray);
         if (VeryRandomlySortedArray(result, inArray, 0, rarray))
@@ -474,32 +366,7 @@ public class OBUtils {
         return rarray;
     }
 
-
-    public String readTextFileFromResource(int resourceId) {
-        StringBuilder body = new StringBuilder();
-
-        try {
-            InputStream inputStream = resources.openRawResource(resourceId);
-            InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-            BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-
-            String nextLine;
-
-            while ((nextLine = bufferedReader.readLine()) != null) {
-                body.append(nextLine);
-                body.append('\n');
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(
-                    "Could not open resource: " + resourceId, e);
-        } catch (Resources.NotFoundException nfe) {
-            throw new RuntimeException("Resource not found: " + resourceId, nfe);
-        }
-
-        return body.toString();
-    }
-
-    public float scaleFromTransform(Matrix t) {
+    public static float scaleFromTransform(Matrix t) {
         float values[] = new float[9];
         t.getValues(values);
         float a = values[0];
@@ -511,7 +378,7 @@ public class OBUtils {
         return Math.max(sx, sy);
     }
 
-    public List<Object> insertAudioInterval(Object audios, int interval) {
+    public static List<Object> insertAudioInterval(Object audios, int interval) {
         List<Object> arr = new ArrayList<>();
         //
         if (audios == null)
@@ -581,7 +448,7 @@ public class OBUtils {
         }.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, (Void[]) null);
     }
 
-    public Path SimplePath(PointF from, PointF to, float offset) {
+    public static Path SimplePath(PointF from, PointF to, float offset) {
         Path path = new Path();
         path.moveTo(from.x, from.y);
         PointF c1 = OB_Maths.tPointAlongLine(0.33f, from, to);
@@ -593,7 +460,7 @@ public class OBUtils {
         return path;
     }
 
-    public UCurve SimpleUCurve(PointF from, PointF to, float offset) {
+    public static UCurve SimpleUCurve(PointF from, PointF to, float offset) {
         PointF c1 = OB_Maths.tPointAlongLine(0.33f, from, to);
         PointF c2 = OB_Maths.tPointAlongLine(0.66f, from, to);
         PointF lp = OB_Maths.ScalarTimesPoint(offset, OB_Maths.NormalisedVector(OB_Maths.lperp(OB_Maths.DiffPoints(to, from))));
@@ -602,7 +469,7 @@ public class OBUtils {
         return new UCurve(from.x, from.y, to.x, to.y, cp1.x, cp1.y, cp2.x, cp2.y);
     }
 
-    public int DesaturatedColour(int colour, float sat) {
+    public static int DesaturatedColour(int colour, float sat) {
         float components[] = {0, 0, 0, 1};
         components[0] = Color.red(colour) / 255f;
         components[1] = Color.green(colour) / 255f;
@@ -620,35 +487,35 @@ public class OBUtils {
         return outcol;
     }
 
-    public int highlightedColour(int colour) {
+    public static int highlightedColour(int colour) {
         return Color.argb(255,
                 Math.round(Color.red(colour) * 0.8f),
                 Math.round(Color.green(colour) * 0.8f),
                 Math.round(Color.blue(colour) * 0.8f));
     }
 
-    public String getConfigFile(String fileName) {
+    public static String getConfigFile(String fileName) {
         for (String path : ConfigManager.getInstance().getInternalConfigSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
-            if (fileExistsAtPath(fullPath)) {
+            if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) {
                 return fullPath;
             }
         }
         return null;
     }
 
-    String getLocalFile(String fileName) {
+    private static String getLocalFile(String fileName) {
         for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths()) {
             String fullPath = stringByAppendingPathComponent(path, fileName);
-            if (fileExistsAtPath(fullPath)) {
+            if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) {
                 return fullPath;
             }
         }
         return null;
     }
 
-    String getFilePath(String fileName) {
-        if (fileExistsAtPath(fileName)) {
+    private static String getFilePath(String fileName) {
+        if (AssetUtils.INSTANCE.isFileExistsAtPath(fileName)) {
             return fileName;
         } else {
             String filePath = getConfigFile(fileName);
@@ -664,7 +531,7 @@ public class OBUtils {
         return null;
     }
 
-    public List<List<Double>> ComponentTimingsForWord(String xmlPath) {
+    public static List<List<Double>> ComponentTimingsForWord(String xmlPath) {
         List<List<Double>> timings = new ArrayList<List<Double>>();
         if (xmlPath == null)
             return timings;
@@ -675,7 +542,7 @@ public class OBUtils {
             OBXMLNode xmlNode = null;
             try {
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 OBXMLNode timingsNode = xmlNode.childrenOfType("timings").get(0);
@@ -685,7 +552,7 @@ public class OBUtils {
                     timings.add(Arrays.asList(start, end));
                 }
             } catch (Exception e) {
-                System.out.println("OBUtils.getInstance().ComponentTimingsForWord.exception caught " + e.toString());
+                System.out.println("OBUtils.ComponentTimingsForWord.exception caught " + e.toString());
                 e.printStackTrace();
             }
         }
@@ -693,7 +560,7 @@ public class OBUtils {
         return timings;
     }
 
-    public String stringJoin(String[] aArr, String sSep) {
+    public static String stringJoin(String[] aArr, String sSep) {
         StringBuilder sbStr = new StringBuilder();
         for (int i = 0, il = aArr.length; i < il; i++) {
             if (i > 0) {
@@ -704,14 +571,14 @@ public class OBUtils {
         return sbStr.toString();
     }
 
-    public Map<String, OBPhoneme> LoadWordComponentsXML(Boolean includeWords) {
+    public static Map<String, OBPhoneme> LoadWordComponentsXML(Boolean includeWords) {
         Map<String, Object> dictionary = new HashMap<String, Object>();
         String xmlPath = getLocalFile("wordcomponents.xml");
         if (xmlPath != null) {
             OBXMLNode xmlNode = null;
             try {
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 //
@@ -816,7 +683,7 @@ public class OBUtils {
                 }
 
             } catch (Exception e) {
-                System.out.println("OBUtils.getInstance().LoadWordComponentsXML.exception caught " + e.toString());
+                System.out.println("OBUtils.LoadWordComponentsXML.exception caught " + e.toString());
                 e.printStackTrace();
             }
         }
@@ -824,7 +691,7 @@ public class OBUtils {
         return (Map<String, OBPhoneme>) (Object) dictionary;
     }
 
-    public List<String> getFramesList(String prefix, int from, int to) {
+    public static List<String> getFramesList(String prefix, int from, int to) {
         List<String> list = new ArrayList<>();
         if (from < to) {
             for (int i = from; i <= to; i++)
@@ -838,7 +705,7 @@ public class OBUtils {
 
     }
 
-    public boolean getBooleanValue(String val) {
+    public static boolean getBooleanValue(String val) {
         if (val == null)
             return false;
         if (val.equalsIgnoreCase("true"))
@@ -847,7 +714,7 @@ public class OBUtils {
             return false;
     }
 
-    public int getIntValue(String val) {
+    public static int getIntValue(String val) {
         if (val == null)
             return 0;
 
@@ -859,7 +726,7 @@ public class OBUtils {
 
     }
 
-    public RectF getBoundsForSelectionInLabel(int start, int end, OBLabel label) {
+    public static RectF getBoundsForSelectionInLabel(int start, int end, OBLabel label) {
         OBTextLayer textLayer = (OBTextLayer) label.layer;
         Path path = new Path();
         textLayer.getSelectionPath(start, end, path);
@@ -868,7 +735,7 @@ public class OBUtils {
         return label.convertRectToControl(pathBounds, null);
     }
 
-    public float getFontXHeight(Typeface font, float fontSize) {
+    public static float getFontXHeight(Typeface font, float fontSize) {
         TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTypeface(font);
         textPaint.setTextSize(fontSize);
@@ -877,7 +744,7 @@ public class OBUtils {
         return tempRect.height();
     }
 
-    public float getFontCapHeight(Typeface font, float fontSize) {
+    public static float getFontCapHeight(Typeface font, float fontSize) {
         TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTypeface(font);
         textPaint.setTextSize(fontSize);
@@ -886,7 +753,7 @@ public class OBUtils {
         return tempRect.height();
     }
 
-    public String getExternalFilePathForFolder(String fileName, String folderName, OBSectionController controller) {
+    public static String getExternalFilePathForFolder(String fileName, String folderName, OBSectionController controller) {
         try {
             File outputDir = new File(Environment.getExternalStorageDirectory(), folderName);
             boolean folderCreated = outputDir.mkdir();
@@ -899,7 +766,7 @@ public class OBUtils {
         return null;
     }
 
-    public RectF unionBounds(OBGroup group) {
+    public static RectF unionBounds(OBGroup group) {
         if (group.members.size() == 0)
             return new RectF(group.bounds().left, group.bounds().top, group.bounds().right, group.bounds().bottom);
         else {
@@ -916,7 +783,7 @@ public class OBUtils {
         }
     }
 
-    public RectF unionFrame(OBGroup group) {
+    public static RectF unionFrame(OBGroup group) {
         if (group.members.size() == 0)
             return new RectF(group.frame().left, group.frame().top, group.frame().right, group.frame().bottom);
         else {
@@ -933,19 +800,19 @@ public class OBUtils {
         }
     }
 
-    public boolean AreAntiClockWise(PointF p0, PointF p1, PointF p2) {
+    public static boolean AreAntiClockWise(PointF p0, PointF p1, PointF p2) {
         PointF pts[] = {p0, p1, p2};
         return OB_Maths.PolygonArea(pts, 3) > 0;
     }
 
-    public boolean LastThreeAntiClockWise(List<PointF> arr) {
+    public static boolean LastThreeAntiClockWise(List<PointF> arr) {
         int ct = arr.size();
         if (ct < 3)
             return false;
         return AreAntiClockWise(arr.get(ct - 3), arr.get(ct - 2), arr.get(ct - 1));
     }
 
-    public List<PointF> convexHullFromPoints(List<PointF> pts) {
+    public static List<PointF> convexHullFromPoints(List<PointF> pts) {
         List<PointF> points = new ArrayList<>(pts);
         Collections.sort(points, new Comparator<PointF>() {
             @Override
@@ -990,14 +857,14 @@ public class OBUtils {
         return hull;
     }
 
-    public RectF PathsUnionRect(List<OBPath> paths) {
+    public static RectF PathsUnionRect(List<OBPath> paths) {
         RectF r = new RectF(paths.get(0).frame());
         for (OBPath p : paths)
             r.union(p.frame());
         return r;
     }
 
-    private RectF RectIntersection(RectF r1, RectF r2) {
+    private static RectF RectIntersection(RectF r1, RectF r2) {
         RectF r1copy = new RectF(r1);
         if (r1copy.intersect(r2)) {
             return r1copy;
@@ -1006,7 +873,7 @@ public class OBUtils {
         }
     }
 
-    public float RectOverlapRatio(RectF rect1, RectF rect2) {
+    public static float RectOverlapRatio(RectF rect1, RectF rect2) {
         RectF intersect = RectIntersection(rect1, rect2);
         if (intersect != null) {
             return (intersect.width() * intersect.height()) / (rect1.height() * rect1.width());
@@ -1018,12 +885,11 @@ public class OBUtils {
         public void run(boolean success) throws Exception;
     }
 
-
     public interface RunLambda {
         public void run() throws Exception;
     }
 
-    public List<Integer> RandomIndexesTo(int num) {
+    public static List<Integer> RandomIndexesTo(int num) {
         List<Integer> indexes = new ArrayList<>();
         for (int i = 0; i < num; i++)
             indexes.add(i);
@@ -1031,18 +897,18 @@ public class OBUtils {
         return randomlySortedArray(indexes);
     }
 
-    public <T> T coalesce(T t1, T t2) {
+    public static <T> T coalesce(T t1, T t2) {
         if (t1 == null)
             return t2;
         return t1;
     }
 
-    public <T> T RandomObjectFromArray(List<T> arr) {
+    public static <T> T RandomObjectFromArray(List<T> arr) {
         int i = OB_Maths.randomInt(0, (int) arr.size() - 1);
         return arr.get(i);
     }
 
-    public void copyInputStreamToFile(InputStream in, File file) {
+    public static void copyInputStreamToFile(InputStream in, File file) {
         OutputStream out = null;
         try {
             out = new FileOutputStream(file);
@@ -1065,7 +931,7 @@ public class OBUtils {
         }
     }
 
-    public long timestampForDateOnly(long timestamp) {
+    public static long timestampForDateOnly(long timestamp) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(timestamp);
         calendar.set(Calendar.HOUR_OF_DAY, 0);
@@ -1075,7 +941,7 @@ public class OBUtils {
         return calendar.getTimeInMillis();
     }
 
-    public PointF centroidForPath(String event, String pathName, OBSectionController controller) {
+    public static PointF centroidForPath(String event, String pathName, OBSectionController controller) {
         UPath deconPath = controller.deconstructedPath(event, pathName);
         USubPath subPath = deconPath.subPaths.get(deconPath.subPaths.size() - 1);
         List<ULine> elements = subPath.elements;
@@ -1091,7 +957,7 @@ public class OBUtils {
 
     }
 
-    public RectF corRectUnion(RectF f1, RectF f2) {
+    public static RectF corRectUnion(RectF f1, RectF f2) {
         if (f1 == null) {
             f1 = new RectF(f2);
             return f1;
@@ -1103,5 +969,4 @@ public class OBUtils {
         f1.set(minx, miny, maxx, maxy);
         return f1;
     }
-
 }

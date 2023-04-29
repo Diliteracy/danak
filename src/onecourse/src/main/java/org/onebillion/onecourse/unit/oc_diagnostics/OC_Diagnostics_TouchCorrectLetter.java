@@ -68,7 +68,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             {
                 letterName = letterName.toLowerCase();
             }
-            OBLabel letterLabel = OC_Generic.action_createLabelForControl(labelBox, letterName, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+            OBLabel letterLabel = OC_Generic.action_createLabelForControl(labelBox, letterName, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
             letterLabel.setProperty("letter", letterName);
             //
             touchables.add(letterLabel);
@@ -127,7 +127,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode letterExclusionsXML = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
+        OBXMLNode letterExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
         List<List<String>> letterExclusions = new ArrayList<>();
         for (OBXMLNode node : letterExclusionsXML.children)
         {
@@ -137,7 +137,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
             List selectedParameters = new ArrayList<>();
             for (String letterName : randomParameters)
             {
@@ -180,8 +180,8 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             }
             //
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = (String) OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
-            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
+            String correctAnswer = (String) OBUtils.randomlySortedArray(selectedParameters).get(0);
+            List distractors = OBUtils.randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID,Arrays.asList(correctAnswer), distractors, uniqueUnits);
             result.add(question);

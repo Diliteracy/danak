@@ -62,8 +62,8 @@ public class OC_Morphology_3 extends OC_Morphology
         attachControl(textBox);
         textBox.setZPosition(70);
 
-        annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro"),"false").equals("true");
-        playFirstAudio = OBUtils.getInstance().coalesce(parameters.get("playhint") , "true").equals("true");
+        annaIntro = OBUtils.coalesce(parameters.get("annaintro"),"false").equals("true");
+        playFirstAudio = OBUtils.coalesce(parameters.get("playhint") , "true").equals("true");
         List<String> gps = Arrays.asList(parameters.get("sentencegroups").split(";"));
         instances = new ArrayList<>();
         for(String gp : gps)
@@ -299,7 +299,7 @@ public class OC_Morphology_3 extends OC_Morphology
     public void layOutBottomLabels()
     {
         bottomLabels = bottomLabels();
-        List<OBLabel> blabs = OBUtils.getInstance().randomlySortedArray(bottomLabels);
+        List<OBLabel> blabs = OBUtils.randomlySortedArray(bottomLabels);
         List<Map> comps = new ArrayList<>();
         Map m = new HashMap();
         m.put("fixed",false);

@@ -99,7 +99,7 @@ class ExploreFragment : Fragment() {
                                             viewModel.units.value.indexOfFirst { unit ->
                                                 unit.id == it.unitId
                                             },
-                                            OBUtils.getInstance().colorFromRGBString(
+                                            OBUtils.colorFromRGBString(
                                                 ConfigManager.getInstance().defaultStarColor
                                             )
                                         )

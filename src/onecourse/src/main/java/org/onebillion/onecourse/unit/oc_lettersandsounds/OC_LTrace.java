@@ -142,7 +142,7 @@ public class OC_LTrace extends OC_Wordcontroller
 //                RectF f = xb .frame();
 //                xboxeswidth += f.width();
 //                List<OBPath> arr = letterPaths.get(i);
-//                RectF fp = OBUtils.getInstance().PathsUnionRect(arr);
+//                RectF fp = OBUtils.PathsUnionRect(arr);
 //                fp.offset(0,-f.top);
 //                //fp.top -= f.top;
 //                if(fp.top < miny)

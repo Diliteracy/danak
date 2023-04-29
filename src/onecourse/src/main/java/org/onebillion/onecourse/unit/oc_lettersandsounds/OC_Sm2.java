@@ -25,7 +25,7 @@ public class OC_Sm2 extends OC_Sm1
     public void miscSetUp()
     {
         super.miscSetUp();
-        demoType = OBUtils.getInstance().coalesce(parameters.get("demotype"),"a2");
+        demoType = OBUtils.coalesce(parameters.get("demotype"),"a2");
         String audioMode = parameters.get("audiomode");
         if(audioMode != null)
         {
@@ -82,7 +82,7 @@ public class OC_Sm2 extends OC_Sm1
         if(audio != null)
         {
             waitForSecs(0.2f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio, 300), true);
+            playAudioQueued(OBUtils.insertAudioInterval(audio, 300), true);
             waitForSecs(0.2f);
         }
         waitForSecs(0.3f);

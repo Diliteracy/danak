@@ -64,7 +64,7 @@ public class OC_WordProblems extends OC_SectionController
         audioSceneList = new ArrayList<>();
         questionParams = new ArrayList<>();
         events = new ArrayList<>();
-        numColour = OBUtils.getInstance().colorFromRGBString("85,85,85");
+        numColour = OBUtils.colorFromRGBString("85,85,85");
         List<String> eventList = new ArrayList<>();
         String[] questionGroups = parameters.get("questions").split(";");
         for(int i=0; i<questionGroups.length; i++)
@@ -73,7 +73,7 @@ public class OC_WordProblems extends OC_SectionController
             String[] arr = questionParam.split(",");
             List<Integer> values = new ArrayList<>();
             for(String str : arr)
-                values.add(OBUtils.getInstance().getIntValue(str));
+                values.add(OBUtils.getIntValue(str));
 
             if(values.size() > 1)
             {
@@ -98,7 +98,7 @@ public class OC_WordProblems extends OC_SectionController
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
         {
             public void run() throws Exception {
-                if (OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+                if (OBUtils.getBooleanValue(parameters.get("presenter")))
                 {
                     demoIntro1();
                 }
@@ -121,11 +121,11 @@ public class OC_WordProblems extends OC_SectionController
         currentMode = eventAttributes.get("mode");
         List<String> eq1Arr = Arrays.asList(eventAttributes.get("str").split(","));
         List<String> eq2Arr = Arrays.asList(eventAttributes.get(currentMode).split(","));
-        eq1Arr = OBUtils.getInstance().randomlySortedArray(eq1Arr);
-        eq2Arr = OBUtils.getInstance().randomlySortedArray(eq2Arr);
-        eqPart1 = OBUtils.getInstance().getIntValue(eq1Arr.get(0));
-        eqPart2 = OBUtils.getInstance().getIntValue(eq2Arr.get(0));
-        int type = OBUtils.getInstance().getIntValue(eventAttributes.get("type"));
+        eq1Arr = OBUtils.randomlySortedArray(eq1Arr);
+        eq2Arr = OBUtils.randomlySortedArray(eq2Arr);
+        eqPart1 = OBUtils.getIntValue(eq1Arr.get(0));
+        eqPart2 = OBUtils.getIntValue(eq2Arr.get(0));
+        int type = OBUtils.getIntValue(eventAttributes.get("type"));
         String equationString = "";
         if(currentMode.equals(MODE_ADD))
         {
@@ -189,17 +189,17 @@ public class OC_WordProblems extends OC_SectionController
                 choices.add(i);
         }
         currentButtons = new ArrayList<>();
-        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
+        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
         List<Integer> screenChoices = new ArrayList<>();
         screenChoices.addAll(randChoices.subList(0, answerCount-1));
         screenChoices.add(eqPart3);
-        List<Integer> randAnswers = OBUtils.getInstance().randomlySortedArray(screenChoices);
+        List<Integer> randAnswers = OBUtils.randomlySortedArray(screenChoices);
         OBControl button = objectDict.get("button");
         for(int i=0; i<randAnswers.size(); i++)
         {
             int num = randAnswers.get(i);
             OBControl buttonCopy = button.copy();
-            OBLabel numLabel = new OBLabel(String.format("%s",num), OBUtils.getInstance().StandardReadingFontOfSize(70));
+            OBLabel numLabel = new OBLabel(String.format("%s",num), OBUtils.StandardReadingFontOfSize(70));
             numLabel.setColour(Color.BLACK);
             numLabel.setPosition(buttonCopy.position());
             numLabel.show();
@@ -253,7 +253,7 @@ public class OC_WordProblems extends OC_SectionController
         }
         performSel("demoEvent",String.format("%s",eventIndex+1));
         waitForSecs(0.5f);
-        List<Object> audio = OBUtils.getInstance().insertAudioInterval(questionAudio, 1000);
+        List<Object> audio = OBUtils.insertAudioInterval(questionAudio, 1000);
         setReplayAudio(audio);
         playAudioQueued(audio,true);
         waitForSecs(1f);

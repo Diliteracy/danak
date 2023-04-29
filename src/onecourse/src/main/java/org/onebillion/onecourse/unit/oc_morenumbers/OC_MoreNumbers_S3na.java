@@ -5,6 +5,7 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -35,8 +36,8 @@ public class OC_MoreNumbers_S3na extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master3na");
-        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
         eventTargets = new ArrayList<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         setSceneXX(currentEvent());
@@ -191,9 +192,9 @@ public class OC_MoreNumbers_S3na extends OC_SectionController
         {
 
             float fontSize = 58*control.height()/62.0f;
-            int val = OBUtils.getInstance().getIntValue((String)control.attributes().get("num"));
-            boolean correct = OBUtils.getInstance().getBooleanValue((String)control.attributes().get("correct"));
-            OBLabel numLabel = new OBLabel(String.format("%s",val),OBUtils.getInstance().standardTypeFace(),fontSize);
+            int val = OBUtils.getIntValue((String)control.attributes().get("num"));
+            boolean correct = OBUtils.getBooleanValue((String)control.attributes().get("correct"));
+            OBLabel numLabel = new OBLabel(String.format("%s",val), AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
             control.setZPosition(1);
             numLabel.setZPosition(2);
             numLabel.setColour(textcolour);

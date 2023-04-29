@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -47,11 +48,11 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master6");
-        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        startcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("startcolour"));
-        startcolour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("startcolour2"));
-        wrongcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("wrongcolour"));
+        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        startcolour = OBUtils.colorFromRGBString(eventAttributes.get("startcolour"));
+        startcolour2 = OBUtils.colorFromRGBString(eventAttributes.get("startcolour2"));
+        wrongcolour = OBUtils.colorFromRGBString(eventAttributes.get("wrongcolour"));
         removedObj=null;
         eventTargets = new ArrayList<>();
         dropTargets = new ArrayMap<>();
@@ -80,7 +81,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
         dropLocs.clear();
         currentIndex = 0;
         if(eventAttributes.get("circlecolour") != null)
-            currentcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("circlecolour"));
+            currentcolour = OBUtils.colorFromRGBString(eventAttributes.get("circlecolour"));
         String target = eventAttributes.get("target");
         if(target.equals("row"))
             currentMode = MODE_ROW;
@@ -101,8 +102,8 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
         }
         else
         {
-            int firsttNum = OBUtils.getInstance().getIntValue(eventAttributes.get("firstnum"));
-            int lastNum = OBUtils.getInstance().getIntValue(eventAttributes.get("lastnum"));
+            int firsttNum = OBUtils.getIntValue(eventAttributes.get("firstnum"));
+            int lastNum = OBUtils.getIntValue(eventAttributes.get("lastnum"));
             if(firsttNum < lastNum)
             {
                 for(int i = firsttNum; i <= lastNum; i++)
@@ -122,7 +123,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
         {
             int count = eventTargets.size();
             float xLocStart = count == 5 ? 0.15f : 0.1f;
-            List<Float> yLocs = OBUtils.getInstance().randomlySortedArray(Arrays.asList(0.4f,0.4f,0.5f,0.5f,0.6f,0.6f));
+            List<Float> yLocs = OBUtils.randomlySortedArray(Arrays.asList(0.4f,0.4f,0.5f,0.5f,0.6f,0.6f));
             List<Float> xLocs = new ArrayList<>();
             for(int i=0; i<count; i++)
             {
@@ -130,7 +131,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
 
             }
 
-            xLocs = new ArrayList<>(OBUtils.getInstance().randomlySortedArray(xLocs));
+            xLocs = new ArrayList<>(OBUtils.randomlySortedArray(xLocs));
             for(int i=0; i<count; i++)
             {
                 OBControl circle = eventTargets.get(i);
@@ -424,7 +425,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
             gotItRightBigTick(true);
             OC_MoreNumbers_Additions.buttonSet(2, this);
             playAudioQueuedScene("FINAL",0.3f,true);
-            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
+            if(OBUtils.getBooleanValue(eventAttributes.get("reset")))
             {
                 waitForSecs(0.5f);
                 lockScreen();
@@ -635,7 +636,7 @@ public class OC_MoreNumbers_S6 extends OC_SectionController
                 attachControl(circleCopy);
                 circleCopy.show();
                 circleCopy.setZPosition ( 1);
-                OBLabel label = new OBLabel(String.format("%s",num),OBUtils.getInstance().standardTypeFace(),fontSize);
+                OBLabel label = new OBLabel(String.format("%s",num), AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
                 label.setColour ( textcolour);
                 OBGroup groupNum = new OBGroup(Arrays.asList((OBControl)label));
                 groupNum.sizeToTightBoundingBox();

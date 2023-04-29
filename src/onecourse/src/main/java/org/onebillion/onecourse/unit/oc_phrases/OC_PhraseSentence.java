@@ -7,6 +7,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.SystemClock;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -57,7 +58,7 @@ public class OC_PhraseSentence extends OC_Reading
             if(xmlPath != null)
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 xmlNode = xl.get(0);
                 String str;
                 if(xmlNode.attributeStringValue("fontsize") != null)
@@ -494,11 +495,11 @@ public class OC_PhraseSentence extends OC_Reading
         String localPath = OBAudioManager.audioManager.getAudioPath(String.format("%s_%s",key,rw.paraNo));
         if(localPath != null)
         {
-            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
+            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
             String txt = CrunchedString(rw.text);
             List arr = SplitToPrefixSuffix(key);
-            String syllPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("%ssyl%s_%s.etpa",arr.get(0),arr.get(1),txt));
-            if(syllPath != null && OBUtils.getInstance().fileExistsAtPath(syllPath))
+            String syllPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("%ssyl%s_%s.etpa",arr.get(0),arr.get(1),txt));
+            if(syllPath != null && AssetUtils.INSTANCE.isFileExistsAtPath(syllPath))
                 return true;
         }
         return false;

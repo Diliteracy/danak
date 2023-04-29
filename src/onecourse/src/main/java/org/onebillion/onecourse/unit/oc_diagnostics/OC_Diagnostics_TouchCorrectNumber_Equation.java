@@ -53,7 +53,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
         OBControl equationBox = objectDict.get("equation");
         if (equationBox == null) return;
         //
-        OBLabel equationLabel = OC_Generic.action_createLabelForControl(equationBox, equation, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+        OBLabel equationLabel = OC_Generic.action_createLabelForControl(equationBox, equation, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
         inertObjects.add(equationLabel);
         //
         attachControl(equationLabel);
@@ -145,11 +145,11 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
             List possibleDistractors = new ArrayList();
             possibleDistractors.addAll(allDistractors);
             possibleDistractors.remove(correctAnswer);
-            possibleDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
+            possibleDistractors = OBUtils.randomlySortedArray(possibleDistractors);
             //
             List distractors = possibleDistractors.subList(0, possibleAnswerCount - 1);
             distractors.add(correctAnswer);
-            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
+            distractors = OBUtils.randomlySortedArray(distractors);
             //
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -72,7 +73,7 @@ public class OC_Segblend extends OC_Wordcontroller
     {
         String par = parameters.get("onebutton");
         onebuttonMode = par != null && par.equals("true");
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
@@ -169,11 +170,11 @@ public class OC_Segblend extends OC_Wordcontroller
     {
         if(mainLabel != null)
             detachControl(mainLabel);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         mainLabel = new OBLabel(tx,tf,textSize);
         mainLabel.setColour(Color.BLACK);
 
-        float h = baselineOffsetForText("My",OBUtils.getInstance().standardTypeFace(),textSize);
+        float h = baselineOffsetForText("My",AssetUtils.INSTANCE.getStandardTypeFace(),textSize);
         mainLabel.setAnchorPoint(0.5f, h / mainLabel.bounds().height());
         mainLabel.setPosition(centrePos);
         attachControl(mainLabel);
@@ -367,7 +368,7 @@ public class OC_Segblend extends OC_Wordcontroller
         setReplayAudio((List<Object>)(Object)currentAudio("PROMPT.REPEAT"));
         List audio = currentAudio("PROMPT");
         if(audio != null)
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),false);
+            playAudioQueued(OBUtils.insertAudioInterval(audio,300),false);
     }
 
 

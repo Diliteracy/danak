@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -52,11 +53,11 @@ public class OC_Count100_S6 extends OC_SectionController
         events = Arrays.asList(eva);
 
         robotController = new OC_CountingRobot((OBGroup)objectDict.get("robot"), this);
-        lineColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour"));
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        buttonActive = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("buttonactive"));
-        buttonInactive = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("buttoninactive"));
-        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        lineColour = OBUtils.colorFromRGBString(eventAttributes.get("linecolour"));
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        buttonActive = OBUtils.colorFromRGBString(eventAttributes.get("buttonactive"));
+        buttonInactive = OBUtils.colorFromRGBString(eventAttributes.get("buttoninactive"));
+        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
         numList = new ArrayList<>();
         correctNums = new ArrayList<>();
         setSceneXX(currentEvent());
@@ -72,7 +73,7 @@ public class OC_Count100_S6 extends OC_SectionController
         PointF anchor = OB_Maths.relativePointInRectForLocation(objectDict.get("bagfront").position(),objectDict.get("bagback").frame());
         objectDict.get("bagback").setAnchorPoint(anchor);
         robotController.setButtonColour(buttonActive);
-        counter = new OBLabel("000",OBUtils.getInstance().standardTypeFace(), ConfigManager.getInstance().applyGraphicScale(86));
+        counter = new OBLabel("000", AssetUtils.INSTANCE.getStandardTypeFace(), ConfigManager.getInstance().applyGraphicScale(86));
         counter.setColour(numColour);
         counter.setPosition(objectDict.get("numbox").position());
         counter.setZPosition(1.5f);
@@ -122,7 +123,7 @@ public class OC_Count100_S6 extends OC_SectionController
                 wrongIndex++;
 
             }
-            numList.addAll(OBUtils.getInstance().randomlySortedArray(temp));
+            numList.addAll(OBUtils.randomlySortedArray(temp));
             temp.clear();
         }
         numList.add(correctNums.get(correctNums.size()-1));
@@ -521,9 +522,9 @@ public class OC_Count100_S6 extends OC_SectionController
 
     public void doPhaseAudio(int phase) throws Exception
     {
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),String.format("REPEAT%s",phase)),300));
+        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),String.format("REPEAT%s",phase)),300));
         if(currentNumIndex == 1 || currentNumIndex == 0)
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),String.format("PROMPT%s",phase)),300),false);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),String.format("PROMPT%s",phase)),300),false);
 
     }
 
@@ -555,7 +556,7 @@ public class OC_Count100_S6 extends OC_SectionController
         {
             num.add(String.valueOf(i));
         }
-        return OBUtils.getInstance().randomlySortedArray(num).subList(0,count);
+        return OBUtils.randomlySortedArray(num).subList(0,count);
 
     }
 
@@ -565,7 +566,7 @@ public class OC_Count100_S6 extends OC_SectionController
         for(int i=0;i<description.size();i+=3)
             nums.addAll(getRandomNumsFrom(Integer.valueOf(description.get(i)),Integer.valueOf(description.get(i+1)),Integer.valueOf(description.get(i+2))));
 
-        return OBUtils.getInstance().randomlySortedArray(nums);
+        return OBUtils.randomlySortedArray(nums);
     }
 
     public void showRow(int rowNum)
@@ -595,7 +596,7 @@ public class OC_Count100_S6 extends OC_SectionController
         robotController.setFaceExpression(OC_CountingRobot.ROBOT_SIDE_OPEN);
         PointF originalPosition = objectDict.get("droparea").position();
         float distance = OB_Maths.PointDistance(numControl.position(), originalPosition);
-        Path path = OBUtils.getInstance().SimplePath(numControl.position(), originalPosition, -distance / 5);
+        Path path = OBUtils.SimplePath(numControl.position(), originalPosition, -distance / 5);
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(numControl,path,false,0),
                 OBAnim.rotationAnim((float)Math.toRadians(720),numControl)),
                 0.5,true,OBAnim.ANIM_EASE_IN_EASE_OUT,this);

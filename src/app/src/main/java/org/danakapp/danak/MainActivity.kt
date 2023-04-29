@@ -12,23 +12,20 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import dagger.hilt.android.AndroidEntryPoint
-import org.danakapp.danak.core.FileUtils
+import org.danakapp.danak.core.asset.AssetUtils
+import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import org.danakapp.danak.core.cache.PreferencesManager
-import org.danakapp.danak.core.download.AssetManager
 import org.onebillion.media.OBAudioManager
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBLogger
 import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
+import java.io.File
 import java.util.*
 import java.util.concurrent.ThreadPoolExecutor
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    @Inject
-    lateinit var assetManager: AssetManager
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
@@ -43,13 +40,8 @@ class MainActivity : AppCompatActivity() {
 
         setupWindowVisibilityFlags()
 
-        OBUtils.createInstance(
-            assetManager,
-            contentResolver,
-            Typeface.createFromAsset(assets, "onebillionreader-Regular.otf"),
-            resources
-        )
-        FileUtils.createInstance(this)
+        populateAssetProperties()
+
         PreferencesManager.createInstance(this)
         OBLogger.log("MainActivity.onCreate")
 
@@ -146,5 +138,16 @@ class MainActivity : AppCompatActivity() {
         config.setLocale(locale)
         config.setLayoutDirection(locale)
         baseContext.resources.updateConfiguration(config, baseContext.resources.displayMetrics)
+    }
+
+    private fun populateAssetProperties() {
+        AssetUtils.assetsRoot = File(filesDir, "assets")
+        AssetUtils.cacheDirectory = cacheDir
+        AssetUtils.playZoneVideoDirectory = getDir("pzvideo", MODE_PRIVATE)
+        AssetUtils.playZoneMediaDirectory = getDir(PlayZoneMediaManager.MEDIA_FOLDER, MODE_PRIVATE)
+        AssetUtils.contentResolver = contentResolver
+        AssetUtils.standardTypeFace =
+            Typeface.createFromAsset(assets, "onebillionreader-Regular.otf")
+        AssetUtils.resources = resources
     }
 }
