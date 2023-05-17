@@ -6,10 +6,10 @@ import org.danakapp.danak.core.database.entity.ListEntity
 @Dao
 interface ListDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    fun insert(entity: ListEntity?): Long?
+    suspend fun insert(entity: ListEntity?): Long?
 
     @Update
-    fun update(entity: ListEntity?)
+    suspend fun update(entity: ListEntity?)
 
     @Query("SELECT * FROM ListEntity WHERE type = 'LIBRARY'")
     suspend fun getLibraryUnits(): List<ListEntity?>?
@@ -24,7 +24,7 @@ interface ListDAO {
     suspend fun getListById(id: Long): ListEntity?
 
     @Query("SELECT id FROM ListEntity WHERE name = :name")
-    fun getListIdByName(name: String?): Long
+    suspend fun getListIdByName(name: String?): Long?
 
     @Query("SELECT persianName FROM ListEntity WHERE type='STUDY' and `order` = :order")
     fun getStudyListPersianNameByOrder(order: Int): String?

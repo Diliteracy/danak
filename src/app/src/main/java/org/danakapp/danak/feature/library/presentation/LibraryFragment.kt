@@ -95,6 +95,7 @@ class LibraryFragment : Fragment() {
                                 menu.createBookIcons(it.levelThreeUnitIcons, 3)
                             }
                             is LibraryViewModel.LibraryUiEvents.ReadyForStartUnit -> {
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.UNIT_REQUEST_KEY
                                 ) { _, bundle ->
