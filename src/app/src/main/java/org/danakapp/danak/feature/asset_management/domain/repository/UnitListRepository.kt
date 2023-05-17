@@ -5,7 +5,7 @@ interface UnitListRepository {
      * Updates units and lists in database.
      *
      */
-    fun updateUnitsAndListsInDatabase()
+    suspend fun updateUnitsAndListsInDatabase()
 
     /**
      * Checks if database should be updated for dev variant.
