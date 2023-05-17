@@ -6,10 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.setFragmentResultListener
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -148,8 +145,9 @@ class StudyFragment : Fragment() {
                                 menu.sayTouchTheBigButton()
                             }
                             is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
-                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
-                                    if (bundle.get("unitCompleted") as Boolean) {
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
+                                    if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.submitUserProgress()
                                     }
                                 }
