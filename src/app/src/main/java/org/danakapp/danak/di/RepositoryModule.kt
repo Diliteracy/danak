@@ -6,8 +6,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.danakapp.danak.feature.about_us.data.repository.LocalAboutUsRepository
 import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
-import org.danakapp.danak.feature.asset_management.data.repository.DropboxAssetManagementRepository
+import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDeliveryRepository
+import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
 import org.danakapp.danak.feature.asset_management.data.repository.LocalUnitListRepository
+import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
 import org.danakapp.danak.feature.asset_management.domain.repository.UnitListRepository
 import org.danakapp.danak.feature.battery.data.repository.LocalBatteryRepository
@@ -106,8 +108,14 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAssetManagementRepository(
-        dropboxAssetManagementRepository: DropboxAssetManagementRepository
+        localAssetManagementRepository: LocalAssetManagementRepository
     ): AssetManagementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAssetDeliveryRepository(
+        http2AssetDeliveryRepository: Http2AssetDeliveryRepository
+    ): AssetDeliveryRepository
 
     @Binds
     @Singleton

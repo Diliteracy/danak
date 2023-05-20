@@ -1,42 +1,19 @@
 package org.danakapp.danak.feature.asset_management.domain.repository
 
-import kotlinx.coroutines.flow.Flow
-import org.danakapp.danak.feature.asset_management.data.model.AssetsDownloadStatus
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 
 interface AssetManagementRepository {
-    /**
-     * Returns delivery type of assets.
-     *
-     * @return
-     */
-    fun getAssetsDeliveryType(): AssetsDeliveryType
-
     /**
      * Return true if all assets are available on this device.
      *
      * @return
      */
-    fun isAssetsAvailableOnDevice(): Boolean
+    fun areAssetsReady(): Boolean
 
     /**
-     * Return true if offline installation is available
+     * Returns available asset delivery types.
      *
-     * @return
+     * @return list of asset delivery types
      */
-    fun isOfflineInstallationAvailable(): Boolean
-
-    /**
-     * Starts offline installation of assets.
-     *
-     * @return a flow which emits installation status.
-     */
-    fun startOfflineInstallation(): Flow<AssetsDownloadStatus>
-
-    /**
-     * Starts online installation of assets.
-     *
-     * @return a flow which emits installation status.
-     */
-    fun startOnlineInstallation(): Flow<AssetsDownloadStatus>
+    fun getAvailableAssetsDeliveryTypes(): List<AssetsDeliveryType>
 }

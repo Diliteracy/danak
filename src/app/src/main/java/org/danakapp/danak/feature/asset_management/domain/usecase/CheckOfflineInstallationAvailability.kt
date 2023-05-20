@@ -5,6 +5,7 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
 import javax.inject.Inject
 
@@ -14,7 +15,10 @@ class CheckOfflineInstallationAvailability @Inject constructor(
 ) {
     operator fun invoke(): Resource<Boolean> {
         return try {
-            Resource.Success(assetManagementRepository.isOfflineInstallationAvailable())
+            Resource.Success(
+                assetManagementRepository.getAvailableAssetsDeliveryTypes()
+                    .contains(AssetsDeliveryType.DEVICE_STORAGE)
+            )
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

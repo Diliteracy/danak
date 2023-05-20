@@ -25,14 +25,14 @@ class AssetManagementViewModel @Inject constructor(
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
-    private val _downloadProgress = MutableStateFlow(-1)
-    val downloadProgress = _downloadProgress.asStateFlow()
+    private val _installationProgress = MutableStateFlow(-1f)
+    val installationProgress = _installationProgress.asStateFlow()
 
-    private val _totalFilesCount = MutableStateFlow(0)
-    val totalFilesCount = _totalFilesCount.asStateFlow()
+    private val _totalAssetsSize = MutableStateFlow(0L)
+    val totalAssetsSize = _totalAssetsSize.asStateFlow()
 
-    private val _downloadedFilesCount = MutableStateFlow(0)
-    val downloadedFilesCount = _downloadedFilesCount.asStateFlow()
+    private val _installedAssetsSize = MutableStateFlow(0L)
+    val installedAssetsSize = _installedAssetsSize.asStateFlow()
 
     private val _retryButtonVisibility = MutableStateFlow(false)
     val retryButtonVisibility = _retryButtonVisibility.asStateFlow()
@@ -102,9 +102,9 @@ class AssetManagementViewModel @Inject constructor(
                 is Resource.Loading -> {
                     _error.value = null
                     _retryButtonVisibility.value = false
-                    _downloadProgress.value = it.data!!.progress
-                    _totalFilesCount.value = it.data!!.totalItems
-                    _downloadedFilesCount.value = it.data!!.doneItems
+                    _installationProgress.value = -1f
+                    _totalAssetsSize.value = it.data!!.totalAssetsSize / 1024 / 1024
+                    _installedAssetsSize.value = it.data!!.installedAssetsSize / 1024 / 1024
                 }
                 is Resource.Success -> {
                     _error.value = null
@@ -118,22 +118,34 @@ class AssetManagementViewModel @Inject constructor(
     fun startOnlineInstallation() {
         installAssetsOnline().onEach {
             when (it) {
-                is Resource.Error -> {
-                    _error.value = it.message
-                    _retryButtonVisibility.value = true
-                    stopImageSlider()
-                }
-                is Resource.Loading -> {
+                InstallAssetsOnline.State.Preparing -> {
                     _error.value = null
                     _retryButtonVisibility.value = false
-                    _downloadProgress.value = it.data!!.progress
-                    _totalFilesCount.value = it.data!!.totalItems
-                    _downloadedFilesCount.value = it.data!!.doneItems
+                    _installationProgress.value = -1f
+                    _totalAssetsSize.value = 0
+                    _installedAssetsSize.value = 0
                 }
-                is Resource.Success -> {
+                is InstallAssetsOnline.State.Installing -> {
+                    _error.value = null
+                    _retryButtonVisibility.value = false
+                    _installationProgress.value = it.installedAssetsSize * 100f / it.totalAssetsSize
+                    _totalAssetsSize.value = it.totalAssetsSize / 1024 / 1024
+                    _installedAssetsSize.value = it.installedAssetsSize / 1024 / 1024
+                }
+                InstallAssetsOnline.State.Completed -> {
                     _error.value = null
                     _retryButtonVisibility.value = false
                     _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                }
+                is InstallAssetsOnline.State.Failed -> {
+                    val errorMessage = it.throwable.message
+                    _error.value = if (errorMessage != null) {
+                        StringResource(R.string.custom, errorMessage)
+                    } else {
+                        StringResource(R.string.error_install_assets)
+                    }
+                    _retryButtonVisibility.value = true
+                    stopImageSlider()
                 }
             }
         }.launchIn(viewModelScope)

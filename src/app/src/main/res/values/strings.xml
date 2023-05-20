@@ -88,4 +88,5 @@
     <string name="children_progress_report_sent">گزارش پیشرفت کودکان ارسال شد.</string>
     <string name="error_check_should_update_database_for_dev_flavor">خطا هنگام بررسی آپدیت دیتابیس برای نسخه دولوپر</string>
     <string name="error_check_if_active_list_is_completed">خطا هنگام بررسی اتمام لیست فعال</string>
+    <string name="installation_progress">%1$d مگابایت از %2$d مگابایت</string>
 </resources>

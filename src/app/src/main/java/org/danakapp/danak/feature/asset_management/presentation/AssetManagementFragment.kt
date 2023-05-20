@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
-import android.app.ProgressDialog
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,7 +11,6 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -21,6 +19,9 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.zip
 import kotlinx.coroutines.launch
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.BuildConfig
@@ -94,8 +95,8 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.downloadProgress.collectLatest {
-                        if (it == -1) {
+                    viewModel.installationProgress.collectLatest {
+                        if (it == -1f) {
                             setIndeterminateProgress(true)
                         } else {
                             setProgress(it)
@@ -103,13 +104,23 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.totalFilesCount.collectLatest {
-                        setProgressText(totalItems = it)
-                    }
-                }
-                launch {
-                    viewModel.downloadedFilesCount.collectLatest {
-                        setProgressText(doneItems = it)
+                    viewModel.totalAssetsSize.combine(viewModel.installedAssetsSize) { totalAssetsSize, installedAssetsSize ->
+                        if (totalAssetsSize == 0L) {
+                            null
+                        } else {
+                            getString(
+                                R.string.installation_progress,
+                                installedAssetsSize,
+                                totalAssetsSize
+                            )
+                        }
+                    }.collectLatest {
+                        if (it != null) {
+                            progressView.visibility = View.VISIBLE
+                            progressView.text = it
+                        } else {
+                            progressView.visibility = View.INVISIBLE
+                        }
                     }
                 }
                 launch {
@@ -173,25 +184,15 @@ class AssetManagementFragment : Fragment() {
     private fun setDefaultValues() {
         imageView.visibility = View.INVISIBLE
         setMessage(getString(R.string.checking_necessary_asset_files), Color.BLACK)
-        setProgressText()
     }
 
-    private fun setProgress(progressPercentage: Int) {
+    private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
-        progressBar.progress = progressPercentage
-        percentageView.text = "$progressPercentage%"
-    }
-
-    private fun setProgressText(totalItems: Int? = null, doneItems: Int? = null) {
-        if (totalItems == null && doneItems == null)
-            progressView.text = "-/-"
-        else {
-            var totalItemsString = progressView.text.split("/")[1]
-            var doneItemsString = progressView.text.split("/")[0]
-            totalItemsString = totalItems?.toString() ?: totalItemsString
-            doneItemsString = doneItems?.toString() ?: doneItemsString
-            progressView.text = "$doneItemsString/$totalItemsString"
-        }
+        progressBar.progress = progressPercentage.toInt()
+        percentageView.text = getString(
+            R.string.percentage,
+            progressPercentage
+        )
     }
 
     private fun setIndeterminateProgress(indeterminate: Boolean) {

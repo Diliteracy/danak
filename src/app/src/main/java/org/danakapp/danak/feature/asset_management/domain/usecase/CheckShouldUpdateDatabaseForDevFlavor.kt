@@ -18,8 +18,8 @@ class CheckShouldUpdateDatabaseForDevFlavor @Inject constructor(
     operator fun invoke(): Resource<Boolean> {
         try {
             return Resource.Success(
-                assetManagementRepository.getAssetsDeliveryType() == AssetsDeliveryType.DEV
-                        && unitListRepository.shouldUpdateDatabaseInDevFlavor()
+                assetManagementRepository.getAvailableAssetsDeliveryTypes()
+                    .contains(AssetsDeliveryType.DEV) && unitListRepository.shouldUpdateDatabaseInDevFlavor()
             )
         } catch (e: Exception) {
             if (e is CancellationException) {

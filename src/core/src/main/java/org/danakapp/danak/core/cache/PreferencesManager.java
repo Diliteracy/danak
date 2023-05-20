@@ -6,10 +6,12 @@ public class PreferencesManager {
     private static PreferencesManager instance;
     private final PlayZoneMediaManager playZoneMediaManager;
     private final UnitExtraDataManager unitExtraDataManager;
+    private final AssetsExtraDataManager assetsExtraDataManager;
 
     private PreferencesManager(Context context) {
         playZoneMediaManager = new PlayZoneMediaManager(context);
         unitExtraDataManager = new UnitExtraDataManager(context);
+        assetsExtraDataManager = new AssetsExtraDataManager(context);
     }
 
     public static void createInstance(Context context) {
@@ -26,5 +28,9 @@ public class PreferencesManager {
 
     public UnitExtraDataManager getUnitExtraDataManager() {
         return unitExtraDataManager;
+    }
+
+    public AssetsExtraDataManager getAssetsExtraDataManager() {
+        return assetsExtraDataManager;
     }
 }
