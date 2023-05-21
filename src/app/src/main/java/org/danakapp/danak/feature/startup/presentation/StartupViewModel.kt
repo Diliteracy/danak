@@ -45,20 +45,30 @@ class StartupViewModel @Inject constructor(
         var sessionData = SessionData()
 
         viewModelScope.launch {
-//            when (val shouldUpdateDbForDevResource = checkShouldUpdateDatabaseForDevFlavor()) {
-//                is Resource.Error -> {}
-//                is Resource.Loading -> {}
-//                is Resource.Success -> {
-//                    if (shouldUpdateDbForDevResource.data!!) {
-//                        updateUnitsAndListsInDatabase().collectLatest { }
-//                    }
-//                }
-//            }
-            val isAssetsAvailable = false
-            sessionData = sessionData.copy(isAllAssetsAvailable = isAssetsAvailable)
-            if (!isAssetsAvailable) {
-                _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
-                return@launch
+            when (val shouldUpdateDbForDevResource = checkShouldUpdateDatabaseForDevFlavor()) {
+                is Resource.Error -> {}
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    if (shouldUpdateDbForDevResource.data!!) {
+                        updateUnitsAndListsInDatabase().collectLatest { }
+                    }
+                }
+            }
+            when (val assetsResource = checkAssetsAvailability()) {
+                is Resource.Error -> {
+                    sessionData = sessionData.copy(isAllAssetsAvailable = false)
+                    _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
+                    return@launch
+                }
+                is Resource.Loading -> {}
+                is Resource.Success -> {
+                    val isAssetsAvailable = assetsResource.data!!
+                    sessionData = sessionData.copy(isAllAssetsAvailable = isAssetsAvailable)
+                    if (!isAssetsAvailable) {
+                        _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
+                        return@launch
+                    }
+                }
             }
             when (val userResource = getActiveUser()) {
                 is Resource.Error -> {
