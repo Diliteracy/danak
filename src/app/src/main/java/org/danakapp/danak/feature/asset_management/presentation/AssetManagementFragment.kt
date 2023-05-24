@@ -193,10 +193,12 @@ class AssetManagementFragment : Fragment() {
             R.string.percentage,
             progressPercentage
         )
+        percentageView.visibility = View.VISIBLE
     }
 
     private fun setIndeterminateProgress(indeterminate: Boolean) {
         progressBar.isIndeterminate = indeterminate
+        percentageView.visibility = View.INVISIBLE
     }
 
     private fun setMessage(message: String, color: Int) {

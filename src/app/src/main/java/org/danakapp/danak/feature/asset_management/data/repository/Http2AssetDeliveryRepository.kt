@@ -148,6 +148,8 @@ class Http2AssetDeliveryRepository @Inject constructor(
                             send(assetsInstallationStatus)
                             throw e
                         }
+                    } catch (e: Exception) {
+                        throw e
                     } finally {
                         semaphore.release()
                     }

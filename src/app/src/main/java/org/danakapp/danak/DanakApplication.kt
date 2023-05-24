@@ -21,6 +21,7 @@ class DanakApplication : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         createReportNotificationChannel()
+        createAssetsInstallationNotificationChannel()
         activateAppMetrica()
     }
 
@@ -37,6 +38,21 @@ class DanakApplication : Application(), Configuration.Provider {
                 NotificationManager.IMPORTANCE_HIGH
             )
             channel.description = getString(R.string.report_notification_channel_description)
+
+            val notificationManager =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+
+    private fun createAssetsInstallationNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID,
+                getString(R.string.assets_installation),
+                NotificationManager.IMPORTANCE_LOW
+            )
+            channel.description = getString(R.string.assets_installation_notification_channel_description)
 
             val notificationManager =
                 getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

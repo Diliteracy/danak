@@ -1,12 +1,15 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
+import androidx.work.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import org.danakapp.danak.R
+import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckOfflineInstallationAvailability
@@ -19,8 +22,8 @@ import javax.inject.Inject
 class AssetManagementViewModel @Inject constructor(
     private val checkOfflineInstallationAvailability: CheckOfflineInstallationAvailability,
     private val installAssetsOffline: InstallAssetsOffline,
-    private val installAssetsOnline: InstallAssetsOnline,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase
+    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
+    private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -71,9 +74,6 @@ class AssetManagementViewModel @Inject constructor(
     val isDatabaseBeingUpdated = _isDatabaseBeingUpdated.asStateFlow()
 
     fun startAssetManager() {
-        startImageSlider()
-        _error.value = null
-        _retryButtonVisibility.value = false
         viewModelScope.launch {
             when (val result = checkOfflineInstallationAvailability()) {
                 is Resource.Error -> {
@@ -116,39 +116,57 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     fun startOnlineInstallation() {
-        installAssetsOnline().onEach {
-            when (it) {
-                InstallAssetsOnline.State.Preparing -> {
-                    _error.value = null
-                    _retryButtonVisibility.value = false
-                    _installationProgress.value = -1f
-                    _totalAssetsSize.value = 0
-                    _installedAssetsSize.value = 0
-                }
-                is InstallAssetsOnline.State.Installing -> {
-                    _error.value = null
-                    _retryButtonVisibility.value = false
-                    _installationProgress.value = it.installedAssetsSize * 100f / it.totalAssetsSize
-                    _totalAssetsSize.value = it.totalAssetsSize / 1024 / 1024
-                    _installedAssetsSize.value = it.installedAssetsSize / 1024 / 1024
-                }
-                InstallAssetsOnline.State.Completed -> {
-                    _error.value = null
-                    _retryButtonVisibility.value = false
-                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
-                }
-                is InstallAssetsOnline.State.Failed -> {
-                    val errorMessage = it.throwable.message
-                    _error.value = if (errorMessage != null) {
-                        StringResource(R.string.custom, errorMessage)
-                    } else {
-                        StringResource(R.string.error_install_assets)
+        val onlineAssetsInstallationWorkRequest =
+            OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
+                .addTag(Constants.ASSETS_INSTALLATION_WORKER)
+                .build()
+
+        workManager.enqueueUniqueWork(
+            Constants.ASSETS_INSTALLATION_WORKER,
+            ExistingWorkPolicy.KEEP,
+            onlineAssetsInstallationWorkRequest
+        )
+
+        // there is zero or one worker with this tag at a time
+        workManager.getWorkInfosByTagLiveData(Constants.ASSETS_INSTALLATION_WORKER).asFlow()
+            .map { it.firstOrNull() }
+            .filterNotNull()
+            .onEach {
+                when (it.progress.getString("state")) {
+                    InstallAssetsOnline.State.Preparing::class.simpleName -> {
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _installationProgress.value = -1f
+                        _totalAssetsSize.value = 0
+                        _installedAssetsSize.value = 0
+                        startImageSlider()
                     }
-                    _retryButtonVisibility.value = true
-                    stopImageSlider()
+                    InstallAssetsOnline.State.Installing::class.simpleName -> {
+                        val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
+                        val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
+                        _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
+                        _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
+                    }
+                    InstallAssetsOnline.State.Completed::class.simpleName -> {
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                    }
+                    InstallAssetsOnline.State.Failed::class.simpleName -> {
+                        val errorMessage = it.progress.getString("errorMessage")
+                        _error.value = if (errorMessage != null) {
+                            StringResource(R.string.custom, errorMessage)
+                        } else {
+                            StringResource(R.string.error_install_assets)
+                        }
+                        _retryButtonVisibility.value = true
+                        stopImageSlider()
+                    }
                 }
-            }
-        }.launchIn(viewModelScope)
+            }.launchIn(viewModelScope)
     }
 
     fun updateDatabase() {
@@ -167,6 +185,9 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     private fun startImageSlider() {
+        if (imageJob != null) {
+            return
+        }
         imageJob = viewModelScope.launch {
             while (isActive) {
                 _image.value = images.random()
@@ -177,6 +198,7 @@ class AssetManagementViewModel @Inject constructor(
 
     private suspend fun stopImageSlider() {
         imageJob?.cancelAndJoin()
+        imageJob = null
         _image.value = null
     }
 

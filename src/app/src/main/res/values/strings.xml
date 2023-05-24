@@ -89,4 +89,7 @@
     <string name="error_check_should_update_database_for_dev_flavor">خطا هنگام بررسی آپدیت دیتابیس برای نسخه دولوپر</string>
     <string name="error_check_if_active_list_is_completed">خطا هنگام بررسی اتمام لیست فعال</string>
     <string name="installation_progress">%1$d مگابایت از %2$d مگابایت</string>
+    <string name="assets_installation">نصب فایل های مورد نیاز</string>
+    <string name="assets_installation_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به نصب فایل های مورد نیاز</string>
+    <string name="finish_installation">تکمیل فرآیند نصب</string>
 </resources>
