@@ -9,6 +9,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ForegroundInfo
+import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -21,6 +22,7 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsO
 class OnlineAssetInstallationWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted parameters: WorkerParameters,
+    private val workManager: WorkManager,
     private val installAssetsOnline: InstallAssetsOnline
 ) : CoroutineWorker(context, parameters) {
     private val notificationManager =
@@ -43,6 +45,13 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                     MainActivity::class.java
                 ),
                 PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        )
+        .addAction(
+            NotificationCompat.Action(
+                null,
+                applicationContext.getString(R.string.stop),
+                workManager.createCancelPendingIntent(id)
             )
         )
 
@@ -89,7 +98,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                     is InstallAssetsOnline.State.Failed -> {
                         notifyFailedState(it.throwable)
 
-                        result = Result.failure()
+                        result = Result.retry()
                         return@collect
                     }
                 }
@@ -174,6 +183,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                 progressNotification
                     .setAutoCancel(true)
                     .setOngoing(false)
+                    .setProgress(0, 0, false)
                     .setContentTitle(
                         applicationContext.getString(R.string.finish_installation)
                     )
@@ -206,6 +216,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                 progressNotification
                     .setAutoCancel(true)
                     .setOngoing(false)
+                    .setProgress(0, 0, false)
                     .setContentTitle(
                         applicationContext.getString(R.string.error_install_assets)
                     )

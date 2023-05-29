@@ -16,6 +16,7 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.CheckOfflineIn
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
 import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltViewModel
@@ -39,6 +40,9 @@ class AssetManagementViewModel @Inject constructor(
 
     private val _retryButtonVisibility = MutableStateFlow(false)
     val retryButtonVisibility = _retryButtonVisibility.asStateFlow()
+
+    private val _stopButtonVisibility = MutableStateFlow(false)
+    val stopButtonVisibility = _stopButtonVisibility.asStateFlow()
 
     private val _error = MutableStateFlow<StringResource?>(null)
     val error = _error.asStateFlow()
@@ -73,7 +77,7 @@ class AssetManagementViewModel @Inject constructor(
     private val _isDatabaseBeingUpdated = MutableStateFlow(false)
     val isDatabaseBeingUpdated = _isDatabaseBeingUpdated.asStateFlow()
 
-    fun startAssetManager() {
+    fun startAssetsInstallation() {
         viewModelScope.launch {
             when (val result = checkOfflineInstallationAvailability()) {
                 is Resource.Error -> {
@@ -89,6 +93,10 @@ class AssetManagementViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun stopAssetsInstallation() {
+        workManager.cancelUniqueWork(Constants.ASSETS_INSTALLATION_WORKER)
     }
 
     fun startOfflineInstallation() {
@@ -119,6 +127,7 @@ class AssetManagementViewModel @Inject constructor(
         val onlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
                 .addTag(Constants.ASSETS_INSTALLATION_WORKER)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
                 .build()
 
         workManager.enqueueUniqueWork(
@@ -132,10 +141,18 @@ class AssetManagementViewModel @Inject constructor(
             .map { it.firstOrNull() }
             .filterNotNull()
             .onEach {
+                if (it.state == WorkInfo.State.CANCELLED) {
+                    _error.value = StringResource(R.string.assets_installation_stopped)
+                    _stopButtonVisibility.value = false
+                    _retryButtonVisibility.value = true
+                    stopImageSlider()
+                    return@onEach
+                }
                 when (it.progress.getString("state")) {
                     InstallAssetsOnline.State.Preparing::class.simpleName -> {
                         _error.value = null
                         _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = true
                         _installationProgress.value = -1f
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
@@ -146,6 +163,7 @@ class AssetManagementViewModel @Inject constructor(
                         val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
                         _error.value = null
                         _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = true
                         _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
                         _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
                         _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
@@ -153,6 +171,7 @@ class AssetManagementViewModel @Inject constructor(
                     InstallAssetsOnline.State.Completed::class.simpleName -> {
                         _error.value = null
                         _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = false
                         _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
                     }
                     InstallAssetsOnline.State.Failed::class.simpleName -> {
@@ -163,6 +182,7 @@ class AssetManagementViewModel @Inject constructor(
                             StringResource(R.string.error_install_assets)
                         }
                         _retryButtonVisibility.value = true
+                        _stopButtonVisibility.value = false
                         stopImageSlider()
                     }
                 }

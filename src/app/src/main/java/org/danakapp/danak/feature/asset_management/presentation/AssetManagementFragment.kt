@@ -20,8 +20,6 @@ import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.zip
 import kotlinx.coroutines.launch
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.BuildConfig
@@ -38,6 +36,7 @@ class AssetManagementFragment : Fragment() {
     private lateinit var progressView: MaterialTextView
     private lateinit var progressBar: ProgressBar
     private lateinit var retryView: AppCompatButton
+    private lateinit var stopView: AppCompatButton
     private lateinit var imageView: AppCompatImageView
 
     override fun onCreateView(
@@ -54,6 +53,7 @@ class AssetManagementFragment : Fragment() {
         progressView = view.findViewById(R.id.progress_textview)
         progressBar = view.findViewById(R.id.download_progressbar)
         retryView = view.findViewById(R.id.retry_button)
+        stopView = view.findViewById(R.id.stop_button)
         imageView = view.findViewById(R.id.image_view)
 
         setDefaultValues()
@@ -129,6 +129,11 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
+                    viewModel.stopButtonVisibility.collectLatest {
+                        stopView.visibility = if (it) View.VISIBLE else View.INVISIBLE
+                    }
+                }
+                launch {
                     viewModel.error.collectLatest {
                         if (it == null) {
                             setMessage(
@@ -170,10 +175,14 @@ class AssetManagementFragment : Fragment() {
         }
 
         retryView.setOnClickListener {
-            viewModel.startAssetManager()
+            viewModel.startAssetsInstallation()
         }
 
-        viewModel.startAssetManager()
+        stopView.setOnClickListener {
+            viewModel.stopAssetsInstallation()
+        }
+
+        viewModel.startAssetsInstallation()
     }
 
     override fun onResume() {
