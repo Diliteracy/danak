@@ -16,8 +16,8 @@ class InstallAssetsOnline @Inject constructor(
         try {
             send(State.Preparing)
             val assetsInfo = assetDeliveryRepository.retrieveAssetsInfo()
-            assetDeliveryRepository.deleteUnneededAssets(assetsInfo)
-            assetDeliveryRepository.installNeededAssets(assetsInfo)
+            assetDeliveryRepository.deleteUnneededAssets(assetsInfo.filter { it.shouldDelete })
+            assetDeliveryRepository.installNeededAssets(assetsInfo.filter { !it.shouldDelete })
                 .onCompletion {
                     if (it == null) {
                         send(State.Completed)

@@ -124,18 +124,9 @@ class Http2AssetDeliveryRepository @Inject constructor(
                                 }
                             }
                             assetsExtraDataManager.installedAssetsSize = installedNeededAssetsSize
-                            assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(
-                                Pair(
-                                    assetInfo.checksum,
-                                    assetInfo.path
-                                )
-                            )
-                            assetsExtraDataManager.removeAssetFromNeededAssets(
-                                Pair(
-                                    assetInfo.checksum,
-                                    assetInfo.path
-                                )
-                            )
+                            val assetInfoPair = Pair(assetInfo.checksum, assetInfo.path)
+                            assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(assetInfoPair)
+                            assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
                             assetsInstallationStatus = assetsInstallationStatus.copy(
                                 installedAssetsSize = installedNeededAssetsSize
                             )
