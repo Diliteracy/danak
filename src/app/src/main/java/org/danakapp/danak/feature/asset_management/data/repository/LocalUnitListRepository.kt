@@ -9,7 +9,7 @@ class LocalUnitListRepository @Inject constructor(
     private val unitManager: UnitManager,
     private val unitExtraDataManager: UnitExtraDataManager
 ) : UnitListRepository {
-    override fun updateUnitsAndListsInDatabase() {
+    override suspend fun updateUnitsAndListsInDatabase() {
         unitManager.updateListsAndUnits()
         unitExtraDataManager.setShouldUpdateUnitsInDb(false)
     }

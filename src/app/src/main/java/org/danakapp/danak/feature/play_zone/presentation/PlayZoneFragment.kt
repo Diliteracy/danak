@@ -95,6 +95,7 @@ class PlayZoneFragment : Fragment() {
                                 menu.sayIntroduction()
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
+                                clearFragmentResult(Constants.LIBRARY_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.LIBRARY_REQUEST_KEY
                                 ) { _, bundle ->
@@ -115,6 +116,7 @@ class PlayZoneFragment : Fragment() {
                                 )
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.UNIT_REQUEST_KEY
                                 ) { _, bundle ->

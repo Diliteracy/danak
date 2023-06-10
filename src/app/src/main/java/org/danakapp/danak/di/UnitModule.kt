@@ -18,7 +18,7 @@ object UnitModule {
     @Singleton
     fun provideUnitManager(@ApplicationContext context: Context, database: ApplicationDatabase) =
         UnitManager(
-            database,
-            File(context.filesDir, "assets")
+            database = database,
+            masterlistsDirectory = File(context.filesDir, "assets/masterlists")
         )
 }
