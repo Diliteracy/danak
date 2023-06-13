@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
@@ -21,10 +20,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
@@ -64,9 +62,6 @@ class AssetManagementFragment : Fragment() {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
                             AssetManagementViewModel.UiEvents.AssetsInstallationFinishedSuccessfully -> {
-                                viewModel.updateDatabase()
-                            }
-                            AssetManagementViewModel.UiEvents.UpdatingDatabaseFinishedSuccessfully -> {
                                 findNavController().popBackStack(
                                     R.id.startupFragment, false
                                 )

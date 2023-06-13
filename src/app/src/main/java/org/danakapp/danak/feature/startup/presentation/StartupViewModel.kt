@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.work.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Constants
@@ -13,12 +12,11 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
-import org.danakapp.danak.feature.asset_management.domain.usecase.CheckShouldUpdateDatabaseForDevFlavor
-import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
 import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
+import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
@@ -33,9 +31,8 @@ class StartupViewModel @Inject constructor(
     private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours,
     private val shouldShowAboutUs: ShouldShowAboutUs,
     private val checkAssetsAvailability: CheckAssetsAvailability,
-    private val checkShouldUpdateDatabaseForDevFlavor: CheckShouldUpdateDatabaseForDevFlavor,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
     private val isActiveListCompleted: IsActiveListCompleted,
+    private val shouldUpdateListsAndUnitsInDatabase: ShouldUpdateListsAndUnitsInDatabase,
     private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
@@ -45,15 +42,6 @@ class StartupViewModel @Inject constructor(
         var sessionData = SessionData()
 
         viewModelScope.launch {
-            when (val shouldUpdateDbForDevResource = checkShouldUpdateDatabaseForDevFlavor()) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (shouldUpdateDbForDevResource.data!!) {
-                        updateUnitsAndListsInDatabase().collectLatest { }
-                    }
-                }
-            }
             when (val assetsResource = checkAssetsAvailability()) {
                 is Resource.Error -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
@@ -68,6 +56,15 @@ class StartupViewModel @Inject constructor(
                         _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
                         return@launch
                     }
+                }
+            }
+            when (shouldUpdateListsAndUnitsInDatabase()) {
+                ShouldUpdateListsAndUnitsInDatabase.State.ShouldUpdateDatabase,
+                is ShouldUpdateListsAndUnitsInDatabase.State.CheckingFailed -> {
+                    _uiEvents.send(StartupUiEvents.DatabaseNeedsUpdating(sessionData))
+                    return@launch
+                }
+                ShouldUpdateListsAndUnitsInDatabase.State.ShouldNotUpdateDatabase -> {
                 }
             }
             when (val userResource = getActiveUser()) {
@@ -181,6 +178,8 @@ class StartupViewModel @Inject constructor(
 
     sealed class StartupUiEvents {
         data class AssetsNotComplete(val sessionData: SessionData) : StartupUiEvents()
+
+        data class DatabaseNeedsUpdating(val sessionData: SessionData) : StartupUiEvents()
 
         data class ActiveUserNotFound(val sessionData: SessionData) : StartupUiEvents()
 

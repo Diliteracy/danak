@@ -8,6 +8,7 @@ import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
+import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
@@ -23,7 +24,8 @@ import javax.inject.Inject
 class Http2AssetDeliveryRepository @Inject constructor(
     @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
-    private val assetsExtraDataManager: AssetsExtraDataManager
+    private val assetsExtraDataManager: AssetsExtraDataManager,
+    private val unitExtraDataManager: UnitExtraDataManager
 ) : AssetDeliveryRepository {
     override fun getAssetsDeliveryType() = AssetsDeliveryType.HTTP2
 
@@ -149,6 +151,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             deferredList.awaitAll()
 
             assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
+            unitExtraDataManager.setShouldUpdateUnitsInDb(true)
         }
     }
 

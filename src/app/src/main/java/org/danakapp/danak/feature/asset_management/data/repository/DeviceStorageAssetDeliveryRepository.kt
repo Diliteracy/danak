@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.collectLatest
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
+import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
@@ -17,7 +18,8 @@ import java.io.File
 import javax.inject.Inject
 
 class DeviceStorageAssetDeliveryRepository @Inject constructor(
-    private val assetsExtraDataManager: AssetsExtraDataManager
+    private val assetsExtraDataManager: AssetsExtraDataManager,
+    private val unitExtraDataManager: UnitExtraDataManager
 ) : AssetDeliveryRepository {
     override fun getAssetsDeliveryType() = AssetsDeliveryType.DEVICE_STORAGE
 
@@ -81,6 +83,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
                     assetsExtraDataManager.removeAllAssetsFromNeededAssets()
                     assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
                     zipFile.delete()
+                    unitExtraDataManager.setShouldUpdateUnitsInDb(true)
                     this.close()
                 }
                 is AssetUtils.ExtractProgress.Failed -> {

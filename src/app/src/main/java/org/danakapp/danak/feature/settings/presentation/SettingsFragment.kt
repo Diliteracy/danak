@@ -120,13 +120,11 @@ class SettingsFragment : DialogFragment() {
                                 )
                             )
                         }
-                        SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
-                            findNavController().popBackStack(
-                                R.id.startupFragment, false
+                        SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections
+                                    .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                             )
-                        }
-                        is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
-                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
                         }
                         SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
                             requireContext().startService(

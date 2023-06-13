@@ -10,19 +10,16 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckOfflineInstallationAvailability
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
-import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltViewModel
 class AssetManagementViewModel @Inject constructor(
     private val checkOfflineInstallationAvailability: CheckOfflineInstallationAvailability,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
     private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
@@ -92,21 +89,6 @@ class AssetManagementViewModel @Inject constructor(
 
     fun stopAssetsInstallation() {
         workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
-    }
-
-    fun updateDatabase() {
-        updateUnitsAndListsInDatabase().onEach {
-            when (it) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {
-                    _isDatabaseBeingUpdated.value = true
-                }
-                is Resource.Success -> {
-                    _isDatabaseBeingUpdated.value = false
-                    _uiEvents.send(UiEvents.UpdatingDatabaseFinishedSuccessfully)
-                }
-            }
-        }.launchIn(viewModelScope)
     }
 
     private fun startOfflineInstallation() {
@@ -262,6 +244,5 @@ class AssetManagementViewModel @Inject constructor(
 
     sealed class UiEvents {
         object AssetsInstallationFinishedSuccessfully : UiEvents()
-        object UpdatingDatabaseFinishedSuccessfully : UiEvents()
     }
 }
