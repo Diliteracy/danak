@@ -135,6 +135,7 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = it.progress.getFloat("progressPercentage", 0f)
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
+                        startImageSlider()
                     }
                     InstallAssetsOffline.State.Completed::class.simpleName -> {
                         _error.value = null
@@ -202,6 +203,7 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
                         _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
                         _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
+                        startImageSlider()
                     }
                     InstallAssetsOnline.State.Completed::class.simpleName -> {
                         _error.value = null
