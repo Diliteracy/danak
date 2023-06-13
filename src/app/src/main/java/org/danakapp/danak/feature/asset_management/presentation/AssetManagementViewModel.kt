@@ -22,7 +22,6 @@ import javax.inject.Inject
 @HiltViewModel
 class AssetManagementViewModel @Inject constructor(
     private val checkOfflineInstallationAvailability: CheckOfflineInstallationAvailability,
-    private val installAssetsOffline: InstallAssetsOffline,
     private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
     private val workManager: WorkManager
 ) : ViewModel() {
@@ -79,65 +78,119 @@ class AssetManagementViewModel @Inject constructor(
 
     fun startAssetsInstallation() {
         viewModelScope.launch {
-            when (val result = checkOfflineInstallationAvailability()) {
-                is Resource.Error -> {
-                    _uiEvents.send(UiEvents.OfflineInstallationNotAvailable)
+            when (checkOfflineInstallationAvailability()) {
+                CheckOfflineInstallationAvailability.State.OfflineInstallationAvailable -> {
+                    startOfflineInstallation()
                 }
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (result.data!!) {
-                        _uiEvents.send(UiEvents.OfflineInstallationAvailable)
-                    } else {
-                        _uiEvents.send(UiEvents.OfflineInstallationNotAvailable)
-                    }
+                CheckOfflineInstallationAvailability.State.OfflineInstallationUnAvailable,
+                is CheckOfflineInstallationAvailability.State.CheckingFailed -> {
+                    startOnlineInstallation()
                 }
             }
         }
     }
 
     fun stopAssetsInstallation() {
-        workManager.cancelUniqueWork(Constants.ASSETS_INSTALLATION_WORKER)
+        workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
     }
 
-    fun startOfflineInstallation() {
-        installAssetsOffline().onEach {
+    fun updateDatabase() {
+        updateUnitsAndListsInDatabase().onEach {
             when (it) {
-                is Resource.Error -> {
-                    _error.value = it.message
-                    _retryButtonVisibility.value = true
-                    stopImageSlider()
-                }
+                is Resource.Error -> {}
                 is Resource.Loading -> {
-                    _error.value = null
-                    _retryButtonVisibility.value = false
-                    _installationProgress.value = -1f
-                    _totalAssetsSize.value = it.data!!.totalAssetsSize / 1024 / 1024
-                    _installedAssetsSize.value = it.data!!.installedAssetsSize / 1024 / 1024
+                    _isDatabaseBeingUpdated.value = true
                 }
                 is Resource.Success -> {
-                    _error.value = null
-                    _retryButtonVisibility.value = false
-                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                    _isDatabaseBeingUpdated.value = false
+                    _uiEvents.send(UiEvents.UpdatingDatabaseFinishedSuccessfully)
                 }
             }
         }.launchIn(viewModelScope)
     }
 
-    fun startOnlineInstallation() {
+    private fun startOfflineInstallation() {
+        workManager.cancelUniqueWork(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
+
+        val offlineAssetsInstallationWorkRequest =
+            OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
+                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
+                .build()
+
+        workManager.enqueueUniqueWork(
+            Constants.ASSETS_OFFLINE_INSTALLATION_WORKER,
+            ExistingWorkPolicy.KEEP,
+            offlineAssetsInstallationWorkRequest
+        )
+
+        // there is zero or one worker with this name at a time
+        workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_OFFLINE_INSTALLATION_WORKER)
+            .asFlow()
+            .map { it.firstOrNull() }
+            .filterNotNull()
+            .onEach {
+                if (it.state == WorkInfo.State.CANCELLED) {
+                    _error.value = StringResource(R.string.assets_installation_stopped)
+                    _stopButtonVisibility.value = false
+                    _retryButtonVisibility.value = true
+                    stopImageSlider()
+                    return@onEach
+                }
+                when (it.progress.getString("state")) {
+                    InstallAssetsOffline.State.Preparing::class.simpleName -> {
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = true
+                        _installationProgress.value = -1f
+                        _totalAssetsSize.value = 0
+                        _installedAssetsSize.value = 0
+                        startImageSlider()
+                    }
+                    InstallAssetsOffline.State.Installing::class.simpleName -> {
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = true
+                        _installationProgress.value = it.progress.getFloat("progressPercentage", 0f)
+                        _totalAssetsSize.value = 0
+                        _installedAssetsSize.value = 0
+                    }
+                    InstallAssetsOffline.State.Completed::class.simpleName -> {
+                        _error.value = null
+                        _retryButtonVisibility.value = false
+                        _stopButtonVisibility.value = false
+                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                    }
+                    InstallAssetsOffline.State.Failed::class.simpleName -> {
+                        val errorMessage = it.progress.getString("errorMessage")
+                        _error.value = if (errorMessage != null) {
+                            StringResource(R.string.custom, errorMessage)
+                        } else {
+                            StringResource(R.string.error_install_assets)
+                        }
+                        _retryButtonVisibility.value = true
+                        _stopButtonVisibility.value = false
+                        stopImageSlider()
+                    }
+                }
+            }.launchIn(viewModelScope)
+    }
+
+    private fun startOnlineInstallation() {
         val onlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
-                .addTag(Constants.ASSETS_INSTALLATION_WORKER)
+                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
                 .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
                 .build()
 
         workManager.enqueueUniqueWork(
-            Constants.ASSETS_INSTALLATION_WORKER,
+            Constants.ASSETS_ONLINE_INSTALLATION_WORKER,
             ExistingWorkPolicy.KEEP,
             onlineAssetsInstallationWorkRequest
         )
 
-        // there is zero or one worker with this tag at a time
-        workManager.getWorkInfosByTagLiveData(Constants.ASSETS_INSTALLATION_WORKER).asFlow()
+        // there is zero or one worker with this name at a time
+        workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
+            .asFlow()
             .map { it.firstOrNull() }
             .filterNotNull()
             .onEach {
@@ -189,21 +242,6 @@ class AssetManagementViewModel @Inject constructor(
             }.launchIn(viewModelScope)
     }
 
-    fun updateDatabase() {
-        updateUnitsAndListsInDatabase().onEach {
-            when (it) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {
-                    _isDatabaseBeingUpdated.value = true
-                }
-                is Resource.Success -> {
-                    _isDatabaseBeingUpdated.value = false
-                    _uiEvents.send(UiEvents.InstallationFinished)
-                }
-            }
-        }.launchIn(viewModelScope)
-    }
-
     private fun startImageSlider() {
         if (imageJob != null) {
             return
@@ -223,9 +261,7 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     sealed class UiEvents {
-        object OfflineInstallationAvailable : UiEvents()
-        object OfflineInstallationNotAvailable : UiEvents()
         object AssetsInstallationFinishedSuccessfully : UiEvents()
-        object InstallationFinished : UiEvents()
+        object UpdatingDatabaseFinishedSuccessfully : UiEvents()
     }
 }

@@ -59,6 +59,10 @@ public class AssetsExtraDataManager {
         ).apply();
     }
 
+    public void removeAllAssetsFromAvailableAssetsOnDevice() {
+        availableAssetsOnDevicePrefs.edit().clear().apply();
+    }
+
     public List<Pair<String, String>> getAvailableAssetsOnDevice() {
         Map<String, String> prefsData = (Map<String, String>) availableAssetsOnDevicePrefs.getAll();
         List<Pair<String, String>> result = new ArrayList<>();
@@ -89,6 +93,10 @@ public class AssetsExtraDataManager {
         neededAssetsPrefs.edit().remove(
                 assetToBeRemoved.getFirst()
         ).apply();
+    }
+
+    public void removeAllAssetsFromNeededAssets() {
+        neededAssetsPrefs.edit().clear().apply();
     }
 
     public List<Pair<String, String>> getNeededAssets() {

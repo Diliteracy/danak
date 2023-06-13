@@ -63,30 +63,10 @@ class AssetManagementFragment : Fragment() {
                 launch {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
-                            AssetManagementViewModel.UiEvents.OfflineInstallationAvailable -> {
-                                AlertDialog.Builder(requireContext())
-                                    .setCancelable(false)
-                                    .setMessage(
-                                        getString(
-                                            R.string.batch_folder_found_on_device,
-                                            BuildConfig.VERSION_CODE
-                                        )
-                                    )
-                                    .setNeutralButton(getString(R.string.install_online)) { _, _ ->
-                                        viewModel.startOnlineInstallation()
-                                    }
-                                    .setPositiveButton(getString(R.string.install_offline)) { _, _ ->
-                                        viewModel.startOfflineInstallation()
-                                    }
-                                    .show()
-                            }
-                            AssetManagementViewModel.UiEvents.OfflineInstallationNotAvailable -> {
-                                viewModel.startOnlineInstallation()
-                            }
                             AssetManagementViewModel.UiEvents.AssetsInstallationFinishedSuccessfully -> {
                                 viewModel.updateDatabase()
                             }
-                            AssetManagementViewModel.UiEvents.InstallationFinished -> {
+                            AssetManagementViewModel.UiEvents.UpdatingDatabaseFinishedSuccessfully -> {
                                 findNavController().popBackStack(
                                     R.id.startupFragment, false
                                 )

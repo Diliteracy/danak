@@ -6,6 +6,12 @@ import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import net.lingala.zip4j.ZipFile
+import net.lingala.zip4j.progress.ProgressMonitor
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.*
@@ -20,6 +26,7 @@ object AssetUtils {
     lateinit var contentResolver: ContentResolver
     lateinit var standardTypeFace: Typeface
     lateinit var resources: Resources
+    var externalFilesDirectory: File? = null
 
     fun openAssetFileDescriptor(uri: Uri, mode: String) =
         contentResolver.openAssetFileDescriptor(uri, mode)
@@ -130,4 +137,64 @@ object AssetUtils {
 
     fun getPathToMedia(mediaFileName: String) =
         playZoneMediaDirectory.absolutePath + "/" + mediaFileName
+
+    fun isFileExistsInExternalFilesDirectory(filePath: String) =
+        externalFilesDirectory != null && File(externalFilesDirectory, filePath).exists()
+
+    fun getFileFromExternalFilesDirectory(filePath: String) =
+        File(externalFilesDirectory, filePath)
+
+    fun readTextFileFromZipFile(zipFile: File, zipPassword: String, filePath: String): String {
+        val zip = ZipFile(zipFile, zipPassword.toCharArray())
+        val fileHeader = zip.getFileHeader(filePath)
+        return zip.getInputStream(fileHeader).bufferedReader().use { it.readText() }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun extractDirectoryFromZipFile(
+        zipFile: File,
+        zipPassword: String,
+        directoryPath: String,
+        destinationPath: String,
+        includeDirectory: Boolean = false
+    ): Flow<ExtractProgress> {
+        val zip = ZipFile(zipFile, zipPassword.toCharArray())
+        val progressMonitor = zip.progressMonitor
+
+        zip.isRunInThread = true
+
+        zip.extractFile(
+            directoryPath,
+            destinationPath,
+            if (!includeDirectory) "/" else null
+        )
+
+        return callbackFlow {
+            while (progressMonitor.state != ProgressMonitor.State.READY) {
+                send(ExtractProgress.InProgress(progressMonitor.percentDone))
+            }
+
+            when (progressMonitor.result) {
+                ProgressMonitor.Result.SUCCESS -> {
+                    send(ExtractProgress.Completed)
+                }
+                ProgressMonitor.Result.ERROR -> {
+                    send(ExtractProgress.Failed(progressMonitor.exception))
+                }
+                ProgressMonitor.Result.CANCELLED -> {
+                    send(ExtractProgress.Cancelled)
+                }
+                else -> {}
+            }
+
+            awaitClose()
+        }
+    }
+
+    sealed class ExtractProgress {
+        data class InProgress(val progressPercentage: Int) : ExtractProgress()
+        object Completed : ExtractProgress()
+        data class Failed(val error: Throwable) : ExtractProgress()
+        object Cancelled : ExtractProgress()
+    }
 }

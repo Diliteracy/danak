@@ -5,12 +5,13 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onCompletion
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.di.qualifiers.OnlineInstallation
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import javax.inject.Inject
 
 class InstallAssetsOnline @Inject constructor(
     private val logger: Logger,
-    private val assetDeliveryRepository: AssetDeliveryRepository
+    @OnlineInstallation private val assetDeliveryRepository: AssetDeliveryRepository
 ) {
     operator fun invoke() = channelFlow {
         try {

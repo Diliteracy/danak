@@ -1,6 +1,7 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
 import org.danakapp.danak.BuildConfig
+import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
@@ -19,7 +20,9 @@ class LocalAssetManagementRepository @Inject constructor(
         return buildList {
             add(AssetsDeliveryType.HTTP2)
             if (BuildConfig.FLAVOR.lowercase().contains("dev")) add(AssetsDeliveryType.DEV)
-            // TODO add Device storage for offline installation
+            if (AssetUtils.isFileExistsInExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")) {
+                add(AssetsDeliveryType.DEVICE_STORAGE)
+            }
         }
     }
 }

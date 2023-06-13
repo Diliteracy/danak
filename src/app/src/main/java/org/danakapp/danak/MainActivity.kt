@@ -141,7 +141,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun populateAssetProperties() {
-        AssetUtils.assetsRoot = File(filesDir, "assets")
+        AssetUtils.assetsRoot = File(filesDir, "assets").also { it.mkdirs() }
+        AssetUtils.externalFilesDirectory = getExternalFilesDir(null)
         AssetUtils.cacheDirectory = cacheDir
         AssetUtils.playZoneVideoDirectory = getDir("pzvideo", MODE_PRIVATE)
         AssetUtils.playZoneMediaDirectory = getDir(PlayZoneMediaManager.MEDIA_FOLDER, MODE_PRIVATE)

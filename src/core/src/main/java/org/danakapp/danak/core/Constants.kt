@@ -12,5 +12,7 @@ object Constants {
     const val ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID = "assets_installation_notification_channel_id"
     const val ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID = 2
     const val ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID = 3
-    const val ASSETS_INSTALLATION_WORKER = "assets_installation_worker"
+    const val ASSETS_INSTALLATION_WORKERS = "assets_installation_workers"
+    const val ASSETS_OFFLINE_INSTALLATION_WORKER = "assets_offline_installation_worker"
+    const val ASSETS_ONLINE_INSTALLATION_WORKER = "assets_online_installation_worker"
 }
