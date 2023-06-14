@@ -21,7 +21,6 @@ public class AssetsExtraDataManager {
     private final String NEEDED_ASSETS = "needed_assets";
     private final String UNNEEDED_ASSETS = "unneeded_assets";
     private final String LAST_INSTALLED_VERSION_CODE = "last_installed_version_code";
-    private final String ASSET_DOWNLOADER_TOKEN = "asset_downloader_token";
     private final String TOTAL_ASSETS_SIZE = "total_assets_size";
     private final String INSTALLED_ASSETS_SIZE = "installed_assets_size";
     private final SharedPreferences generalInfoPrefs;
@@ -146,14 +145,6 @@ public class AssetsExtraDataManager {
 
     public int getLastInstalledVersionCode() {
         return generalInfoPrefs.getInt(LAST_INSTALLED_VERSION_CODE, -1);
-    }
-
-    public void setAssetDownloaderToken(String token) {
-        generalInfoPrefs.edit().putString(ASSET_DOWNLOADER_TOKEN, token).apply();
-    }
-
-    public @Nullable String getAssetDownloaderToken() {
-        return generalInfoPrefs.getString(ASSET_DOWNLOADER_TOKEN, null);
     }
 
     public void setTotalAssetsSize(long size) {

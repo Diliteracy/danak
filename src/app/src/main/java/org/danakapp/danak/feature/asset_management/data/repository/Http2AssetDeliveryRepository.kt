@@ -1,7 +1,10 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.sync.Semaphore
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
@@ -9,18 +12,15 @@ import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.di.qualifiers.Api
+import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.UpdateAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
-import retrofit2.HttpException
 import java.io.File
 import javax.inject.Inject
 
@@ -43,40 +43,21 @@ class Http2AssetDeliveryRepository @Inject constructor(
             }
         }
 
-        var assetDownloaderToken = assetsExtraDataManager.assetDownloaderToken
-            ?: assetApiService.authenticateAssetDownloader(
-                AssetDownloaderCredentialDto(
-                    userName = BuildConfig.ASSETS_API_USERNAME,
-                    password = BuildConfig.ASSETS_API_PASSWORD
-                )
-            ).token.also { assetsExtraDataManager.assetDownloaderToken = it }
+        val assetDownloaderToken = assetApiService.authenticateAssetDownloader(
+            AssetDownloaderCredentialDto(
+                userName = BuildConfig.ASSETS_API_USERNAME,
+                password = BuildConfig.ASSETS_API_PASSWORD
+            )
+        ).token
 
         val currentVersionCode = BuildConfig.VERSION_CODE
         val lastInstalledVersionCode = assetsExtraDataManager.lastInstalledVersionCode
 
         return if (lastInstalledVersionCode == -1) {
-            var assetsInfo: FirstInstallationAssetsInfoDto
-            try {
-                assetsInfo = assetApiService.getAssetsInfo(
-                    token = "Bearer $assetDownloaderToken",
-                    versionCode = currentVersionCode
-                )
-            } catch (e: HttpException) {
-                if (e.code() == 403) {
-                    assetDownloaderToken = assetApiService.authenticateAssetDownloader(
-                        AssetDownloaderCredentialDto(
-                            userName = BuildConfig.ASSETS_API_USERNAME,
-                            password = BuildConfig.ASSETS_API_PASSWORD
-                        )
-                    ).token.also { assetsExtraDataManager.assetDownloaderToken = it }
-                    assetsInfo = assetApiService.getAssetsInfo(
-                        token = "Bearer $assetDownloaderToken",
-                        versionCode = currentVersionCode
-                    )
-                } else {
-                    throw e
-                }
-            }
+            val assetsInfo = assetApiService.getAssetsInfo(
+                token = "Bearer $assetDownloaderToken",
+                versionCode = currentVersionCode
+            )
 
             assetsExtraDataManager.totalAssetsSize = assetsInfo.size
             assetsExtraDataManager.addAssetsToNeededAssets(
@@ -87,30 +68,11 @@ class Http2AssetDeliveryRepository @Inject constructor(
 
             assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
         } else {
-            var assetsInfo: UpdateAssetsInfoDto
-            try {
-                assetsInfo = assetApiService.getAssetsInfo(
-                    token = "Bearer $assetDownloaderToken",
-                    fromVersionCode = lastInstalledVersionCode,
-                    toVersionCode = currentVersionCode
-                )
-            } catch (e: HttpException) {
-                if (e.code() == 403) {
-                    assetDownloaderToken = assetApiService.authenticateAssetDownloader(
-                        AssetDownloaderCredentialDto(
-                            userName = BuildConfig.ASSETS_API_USERNAME,
-                            password = BuildConfig.ASSETS_API_PASSWORD
-                        )
-                    ).token.also { assetsExtraDataManager.assetDownloaderToken = it }
-                    assetsInfo = assetApiService.getAssetsInfo(
-                        token = "Bearer $assetDownloaderToken",
-                        fromVersionCode = lastInstalledVersionCode,
-                        toVersionCode = currentVersionCode
-                    )
-                } else {
-                    throw e
-                }
-            }
+            val assetsInfo = assetApiService.getAssetsInfo(
+                token = "Bearer $assetDownloaderToken",
+                fromVersionCode = lastInstalledVersionCode,
+                toVersionCode = currentVersionCode
+            )
 
             assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
             assetsExtraDataManager.addAssetsToNeededAssets(
