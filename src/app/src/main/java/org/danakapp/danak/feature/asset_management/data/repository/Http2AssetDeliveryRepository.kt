@@ -13,11 +13,14 @@ import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.UpdateAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
+import retrofit2.HttpException
 import java.io.File
 import javax.inject.Inject
 
@@ -40,7 +43,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             }
         }
 
-        val assetDownloaderToken = assetsExtraDataManager.assetDownloaderToken
+        var assetDownloaderToken = assetsExtraDataManager.assetDownloaderToken
             ?: assetApiService.authenticateAssetDownloader(
                 AssetDownloaderCredentialDto(
                     userName = BuildConfig.ASSETS_API_USERNAME,
@@ -52,19 +55,63 @@ class Http2AssetDeliveryRepository @Inject constructor(
         val lastInstalledVersionCode = assetsExtraDataManager.lastInstalledVersionCode
 
         return if (lastInstalledVersionCode == -1) {
-            val assetsInfo =
-                assetApiService.getAssetsInfo("Bearer $assetDownloaderToken", currentVersionCode)
+            var assetsInfo: FirstInstallationAssetsInfoDto
+            try {
+                assetsInfo = assetApiService.getAssetsInfo(
+                    token = "Bearer $assetDownloaderToken",
+                    versionCode = currentVersionCode
+                )
+            } catch (e: HttpException) {
+                if (e.code() == 403) {
+                    assetDownloaderToken = assetApiService.authenticateAssetDownloader(
+                        AssetDownloaderCredentialDto(
+                            userName = BuildConfig.ASSETS_API_USERNAME,
+                            password = BuildConfig.ASSETS_API_PASSWORD
+                        )
+                    ).token.also { assetsExtraDataManager.assetDownloaderToken = it }
+                    assetsInfo = assetApiService.getAssetsInfo(
+                        token = "Bearer $assetDownloaderToken",
+                        versionCode = currentVersionCode
+                    )
+                } else {
+                    throw e
+                }
+            }
+
             assetsExtraDataManager.totalAssetsSize = assetsInfo.size
             assetsExtraDataManager.addAssetsToNeededAssets(
                 assetsInfo.files.map {
                     Pair(it.checksum, it.path)
                 }
             )
+
             assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
         } else {
-            val assetsInfo = assetApiService.getAssetsInfo(
-                "Bearer $assetDownloaderToken", lastInstalledVersionCode, currentVersionCode
-            )
+            var assetsInfo: UpdateAssetsInfoDto
+            try {
+                assetsInfo = assetApiService.getAssetsInfo(
+                    token = "Bearer $assetDownloaderToken",
+                    fromVersionCode = lastInstalledVersionCode,
+                    toVersionCode = currentVersionCode
+                )
+            } catch (e: HttpException) {
+                if (e.code() == 403) {
+                    assetDownloaderToken = assetApiService.authenticateAssetDownloader(
+                        AssetDownloaderCredentialDto(
+                            userName = BuildConfig.ASSETS_API_USERNAME,
+                            password = BuildConfig.ASSETS_API_PASSWORD
+                        )
+                    ).token.also { assetsExtraDataManager.assetDownloaderToken = it }
+                    assetsInfo = assetApiService.getAssetsInfo(
+                        token = "Bearer $assetDownloaderToken",
+                        fromVersionCode = lastInstalledVersionCode,
+                        toVersionCode = currentVersionCode
+                    )
+                } else {
+                    throw e
+                }
+            }
+
             assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
             assetsExtraDataManager.addAssetsToNeededAssets(
                 assetsInfo.updates.map {
@@ -76,6 +123,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
                     Pair(it.checksum, it.path)
                 }
             )
+
             assetsInfo.updates.map {
                 it.toAssetInfo(shouldDelete = false)
             } + assetsInfo.deletes.map {
