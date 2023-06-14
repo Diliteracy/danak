@@ -149,14 +149,6 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
     }
 
     private suspend fun notifyCompletedState() {
-        val data = Data.Builder()
-            .putString(
-                "state",
-                InstallAssetsOffline.State.Completed::class.simpleName
-            )
-            .build()
-        setProgress(data)
-
         notificationManager.notify(
             Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
             resultNotification

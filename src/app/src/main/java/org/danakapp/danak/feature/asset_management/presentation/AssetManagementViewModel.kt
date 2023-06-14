@@ -111,7 +111,13 @@ class AssetManagementViewModel @Inject constructor(
             .map { it.firstOrNull() }
             .filterNotNull()
             .onEach {
-                if (it.state == WorkInfo.State.CANCELLED) {
+                if (it.state == WorkInfo.State.SUCCEEDED) {
+                    _error.value = null
+                    _retryButtonVisibility.value = false
+                    _stopButtonVisibility.value = false
+                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                    return@onEach
+                } else if (it.state == WorkInfo.State.CANCELLED) {
                     _error.value = StringResource(R.string.assets_installation_stopped)
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
@@ -136,12 +142,6 @@ class AssetManagementViewModel @Inject constructor(
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
                         startImageSlider()
-                    }
-                    InstallAssetsOffline.State.Completed::class.simpleName -> {
-                        _error.value = null
-                        _retryButtonVisibility.value = false
-                        _stopButtonVisibility.value = false
-                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
                     }
                     InstallAssetsOffline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
@@ -177,7 +177,13 @@ class AssetManagementViewModel @Inject constructor(
             .map { it.firstOrNull() }
             .filterNotNull()
             .onEach {
-                if (it.state == WorkInfo.State.CANCELLED) {
+                if (it.state == WorkInfo.State.SUCCEEDED) {
+                    _error.value = null
+                    _retryButtonVisibility.value = false
+                    _stopButtonVisibility.value = false
+                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                    return@onEach
+                } else if (it.state == WorkInfo.State.CANCELLED) {
                     _error.value = StringResource(R.string.assets_installation_stopped)
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
@@ -204,12 +210,6 @@ class AssetManagementViewModel @Inject constructor(
                         _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
                         _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
                         startImageSlider()
-                    }
-                    InstallAssetsOnline.State.Completed::class.simpleName -> {
-                        _error.value = null
-                        _retryButtonVisibility.value = false
-                        _stopButtonVisibility.value = false
-                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
                     }
                     InstallAssetsOnline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
