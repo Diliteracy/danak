@@ -1,9 +1,6 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.sync.Semaphore
 import org.danakapp.danak.BuildConfig
@@ -103,7 +100,11 @@ class Http2AssetDeliveryRepository @Inject constructor(
             AssetsInstallationStatus(totalNeededAssetsSize, installedNeededAssetsSize)
         send(assetsInstallationStatus)
 
-        val semaphore = Semaphore(100)
+        val concurrentDownloadCount = 100
+        val maxRetryCount = 50
+        val retryDelayMillis = 5000L
+
+        val semaphore = Semaphore(concurrentDownloadCount)
         coroutineScope {
             val deferredList = assets.map { assetInfo ->
                 async(Dispatchers.IO) {
@@ -116,40 +117,56 @@ class Http2AssetDeliveryRepository @Inject constructor(
                         val response = downloadService.downloadFile(
                             url = "${Constants.DOWNLOAD_BASE_URL}${assetInfo.path}"
                         )
-                        var progressBytes = 0L
-                        try {
-                            response.byteStream().use { inputStream ->
-                                destinationFile.outputStream().use { outputStream ->
-                                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                                    var bytes = inputStream.read(buffer)
-                                    while (bytes >= 0) {
-                                        outputStream.write(buffer, 0, bytes)
-                                        progressBytes += bytes
-                                        bytes = inputStream.read(buffer)
-                                        installedNeededAssetsSize += bytes
-                                        assetsInstallationStatus =
-                                            assetsInstallationStatus.copy(
-                                                installedAssetsSize = installedNeededAssetsSize
-                                            )
-                                        send(assetsInstallationStatus)
+
+                        var retryCount = 0
+                        while (true) {
+                            var progressBytes = 0L
+                            try {
+                                response.byteStream().use { inputStream ->
+                                    destinationFile.outputStream().use { outputStream ->
+                                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                                        var bytes = inputStream.read(buffer)
+                                        while (bytes >= 0) {
+                                            outputStream.write(buffer, 0, bytes)
+                                            progressBytes += bytes
+                                            bytes = inputStream.read(buffer)
+                                            installedNeededAssetsSize += bytes
+                                            assetsInstallationStatus =
+                                                assetsInstallationStatus.copy(
+                                                    installedAssetsSize = installedNeededAssetsSize
+                                                )
+                                            send(assetsInstallationStatus)
+                                        }
                                     }
                                 }
+                                assetsExtraDataManager.installedAssetsSize =
+                                    installedNeededAssetsSize
+                                val assetInfoPair = Pair(assetInfo.checksum, assetInfo.path)
+                                assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(
+                                    assetInfoPair
+                                )
+                                assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
+                                assetsInstallationStatus = assetsInstallationStatus.copy(
+                                    installedAssetsSize = installedNeededAssetsSize
+                                )
+                                send(assetsInstallationStatus)
+
+                                break
+                            } catch (e: Exception) {
+                                installedNeededAssetsSize -= progressBytes
+                                assetsInstallationStatus = assetsInstallationStatus.copy(
+                                    installedAssetsSize = installedNeededAssetsSize
+                                )
+                                send(assetsInstallationStatus)
+
+                                // retry this single download for several times
+                                // before throwing the exception
+                                retryCount += 1
+                                if (retryCount >= maxRetryCount) {
+                                    throw e
+                                }
+                                delay(retryDelayMillis)
                             }
-                            assetsExtraDataManager.installedAssetsSize = installedNeededAssetsSize
-                            val assetInfoPair = Pair(assetInfo.checksum, assetInfo.path)
-                            assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(assetInfoPair)
-                            assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
-                            assetsInstallationStatus = assetsInstallationStatus.copy(
-                                installedAssetsSize = installedNeededAssetsSize
-                            )
-                            send(assetsInstallationStatus)
-                        } catch (e: Exception) {
-                            installedNeededAssetsSize -= progressBytes
-                            assetsInstallationStatus = assetsInstallationStatus.copy(
-                                installedAssetsSize = installedNeededAssetsSize
-                            )
-                            send(assetsInstallationStatus)
-                            throw e
                         }
                     } catch (e: Exception) {
                         throw e
