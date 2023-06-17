@@ -1,7 +1,6 @@
 package org.danakapp.danak
 
 import android.content.res.Configuration
-import android.graphics.Typeface
 import android.media.AudioManager
 import android.os.AsyncTask
 import android.os.Bundle
@@ -12,15 +11,12 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import dagger.hilt.android.AndroidEntryPoint
-import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import org.danakapp.danak.core.cache.PreferencesManager
 import org.onebillion.media.OBAudioManager
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBLogger
 import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
-import java.io.File
 import java.util.*
 import java.util.concurrent.ThreadPoolExecutor
 
@@ -39,8 +35,6 @@ class MainActivity : AppCompatActivity() {
         OBSystemsManager.printBuildVersion(BuildConfig.VERSION_NAME)
 
         setupWindowVisibilityFlags()
-
-        populateAssetProperties()
 
         PreferencesManager.createInstance(this)
         OBLogger.log("MainActivity.onCreate")
@@ -138,17 +132,5 @@ class MainActivity : AppCompatActivity() {
         config.setLocale(locale)
         config.setLayoutDirection(locale)
         baseContext.resources.updateConfiguration(config, baseContext.resources.displayMetrics)
-    }
-
-    private fun populateAssetProperties() {
-        AssetUtils.assetsRoot = File(filesDir, "assets").also { it.mkdirs() }
-        AssetUtils.externalFilesDirectory = getExternalFilesDir(null)
-        AssetUtils.cacheDirectory = cacheDir
-        AssetUtils.playZoneVideoDirectory = getDir("pzvideo", MODE_PRIVATE)
-        AssetUtils.playZoneMediaDirectory = getDir(PlayZoneMediaManager.MEDIA_FOLDER, MODE_PRIVATE)
-        AssetUtils.contentResolver = contentResolver
-        AssetUtils.standardTypeFace =
-            Typeface.createFromAsset(assets, "onebillionreader-Regular.otf")
-        AssetUtils.resources = resources
     }
 }
