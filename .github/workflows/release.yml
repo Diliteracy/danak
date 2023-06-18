@@ -8,10 +8,13 @@ on:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  upload-assets:
-    name: Upload Assets
+  version-assets:
+    name: Version Assets
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
+
+    outputs:
+      authentication-token: ${{ steps.put-token-into-outputs.outputs.token }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -23,28 +26,29 @@ jobs:
       - name: Config git
         run: git config core.quotepath off
 
-      - name: Config python
-        uses: actions/setup-python@v2
+      - name: Get authentication token
+        id: authentication
+        uses: fjogeleit/http-request-action@v1
         with:
-          python-version: '3.x'
-      
-      - name: Install dependencies
-        run: |
-            python -m pip install --upgrade pip
-            pip install pyyaml
-            pip install dropbox
-      
-      - name: Create necessary files
-        run: python scripts/asset-management-v2/create-files.py
+          url: 'https://api.danakapp.org/api/authenticate'
+          method: 'POST'
+          customHeaders: '{"Content-Type": "application/json"}'
+          data: '{"username": "${{ secrets.API_USERNAME }}", "password": "${{ secrets.API_PASSWORD }}", "rememberMe": true}'
 
-      - name: Deploy to Dropbox
-        run: python scripts/asset-management-v2/upload-to-dropbox.py ${{ secrets.DROPBOX_API_KEY }}
+      - name: Version assets
+        uses: fjogeleit/http-request-action@v1
+        with:
+          url: 'https://api.danakapp.org/api/version-assets?tag=${{ github.ref_name }}'
+          method: 'GET'
+          bearerToken: ${{ fromJson(steps.authentication.outputs.response).id_token }}
 
-      - name: Remove unnecessary release candidates' files from Dropbox
-        run: python scripts/asset-management-v2/remove-old-rc-files.py ${{ secrets.DROPBOX_API_KEY }}
+      - name: Put token into outputs
+        id: put-token-into-outputs
+        run: echo "token=${{ fromJson(steps.authentication.outputs.response).id_token }}" >> "$GITHUB_OUTPUT"
   
   build-apks:
     name: Build APKs
+    needs: version-assets
 
     runs-on: ubuntu-latest
 
@@ -76,9 +80,15 @@ jobs:
           ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
 
       - name: Rename generated apk file
-        run: | 
-          latest_git_tag=$(git describe --tags --abbrev=0)
-          mv src/app/build/outputs/apk/Child/release/app-Child-release.apk src/app/build/outputs/apk/Child/release/Danak-v$latest_git_tag.apk
+        run: mv src/app/build/outputs/apk/Child/release/app-Child-release.apk src/app/build/outputs/apk/Child/release/Danak-v${{ github.ref_name }}.apk
+
+      - name: Upload apk to server
+        uses: fjogeleit/http-request-action@v1
+        with:
+          url: 'https://api.danakapp.org/api/upload-apk'
+          method: 'POST'
+          bearerToken: ${{ needs.version-assets.outputs.authentication-token }}
+          file: "${{ github.workspace }}/src/app/build/outputs/apk/Child/release/Danak-v${{ github.ref_name }}.apk"
 
       - uses: actions/upload-artifact@v3
         with:
