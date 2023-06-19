@@ -42,8 +42,8 @@ public class OC_Pbn extends OC_SectionController
         loadEvent("master");
         eventData = new ArrayList<>();
         events = new ArrayList<>();
-        feedbackMode= OBUtils.getInstance().getBooleanValue(parameters.get("feedback"));
-        highlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("highlight_colour"));
+        feedbackMode= OBUtils.getBooleanValue(parameters.get("feedback"));
+        highlightColour = OBUtils.colorFromRGBString(eventAttributes.get("highlight_colour"));
         int index = 1;
         if(parameters.containsKey("phase1"))
         {
@@ -186,8 +186,8 @@ public class OC_Pbn extends OC_SectionController
         }
         else
         {
-            setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(), "PROMPT.REPEAT"), 300));
-            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(), "REMIND"), 300),5);
+            setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(), "PROMPT.REPEAT"), 300));
+            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.insertAudioInterval(getAudioForScene(currentEvent(), "REMIND"), 300),5);
         }
 
     }
@@ -222,7 +222,7 @@ public class OC_Pbn extends OC_SectionController
     public void loadNum(int num,String box,boolean feedback,boolean correct)
     {
         OBControl boxControl = objectDict.get(box);
-        OBLabel label = new OBLabel(String.format("%s",num),OBUtils.getInstance().StandardReadingFontOfSize(150));
+        OBLabel label = new OBLabel(String.format("%s",num),OBUtils.StandardReadingFontOfSize(150));
         label.setColour(Color.BLACK);
         label.setProperty("num_val",num);
         label.setProperty("correct",correct);
@@ -355,7 +355,7 @@ public void higlightAndSayLabel(OBLabel label) throws Exception
 
     public void demo() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             OBGroup presenterGroup =(OBGroup ) objectDict.get("presenter");
             PointF startLoc = OBMisc.copyPoint(presenterGroup.position());

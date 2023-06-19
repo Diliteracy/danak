@@ -41,7 +41,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
         additionMode = parameters.get("mode").equals("add");
         if(!additionMode)
             mergeAudioScenesForPrefix("ALT");
-        int level = OBUtils.getInstance().getIntValue(parameters.get("level"));
+        int level = OBUtils.getIntValue(parameters.get("level"));
         loadEquationsList(level,additionMode);
         setSceneXX(currentEvent());
     }
@@ -90,7 +90,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
                     }
                     while(!equationAddTo(eqList,x,y));
                 }
-                eventsData.addAll(OBUtils.getInstance().randomlySortedArray(eqList));
+                eventsData.addAll(OBUtils.randomlySortedArray(eqList));
                 eqList = new ArrayList<>();
                 do
                 {
@@ -129,7 +129,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
                     }
                     while(!equationAddTo(eqList,x,y));
                 }
-                eventsData.addAll(OBUtils.getInstance().randomlySortedArray(eqList));
+                eventsData.addAll(OBUtils.randomlySortedArray(eqList));
             }
             else
             {
@@ -160,7 +160,7 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
                     }
                     while(!equationAddTo(eqList,x,y));
                 }
-                eventsData.addAll(OBUtils.getInstance().randomlySortedArray(eqList));
+                eventsData.addAll(OBUtils.randomlySortedArray(eqList));
             }
         }
         else
@@ -212,8 +212,8 @@ public class OC_EquationAudioRec extends OC_AudioRecSection
         if(level == 0)
         {
             int splitIndex = eventsData.size()/2;
-            List<List<Integer>> subList1 = OBUtils.getInstance().randomlySortedArray(eventsData.subList(0,splitIndex)).subList(0,3);
-            List<List<Integer>> subList2 = OBUtils.getInstance().randomlySortedArray(eventsData.subList(splitIndex,eventsData.size())).subList(0,3);
+            List<List<Integer>> subList1 = OBUtils.randomlySortedArray(eventsData.subList(0,splitIndex)).subList(0,3);
+            List<List<Integer>> subList2 = OBUtils.randomlySortedArray(eventsData.subList(splitIndex,eventsData.size())).subList(0,3);
             eventsData = subList1;
             eventsData.addAll(subList2);
         }

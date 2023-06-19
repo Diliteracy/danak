@@ -62,7 +62,7 @@ public class OC_CapsFirst extends OC_Wordcontroller
             persons = Arrays.asList(s.split(";"));
         if((s = eventAttributes.get("textsize")) != null)
             fontSize = Float.parseFloat(s);
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
 
         (picBox = objectDict.get("picbox")).hide();
         (textBox = objectDict.get("textbox")).hide();
@@ -85,7 +85,7 @@ public class OC_CapsFirst extends OC_Wordcontroller
 
     public void setUpLabel(String tx)
     {
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
         mainLabel = new OBLabel(tx,font);
         mainLabel.setColour(Color.BLACK);
         mainLabel.setPosition(textBox.position());

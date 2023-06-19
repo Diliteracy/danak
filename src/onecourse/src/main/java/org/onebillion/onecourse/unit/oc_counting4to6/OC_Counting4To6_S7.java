@@ -48,9 +48,9 @@ public class OC_Counting4To6_S7 extends OC_Generic_Tracing
         super.action_prepareScene(scene, redraw);
         //
         numberSequence = new ArrayList();
-        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(4, 5, 6)));
-        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(4, 5, 6)));
-        numberSequence.addAll(OBUtils.getInstance().randomlySortedArray(Arrays.asList(4, 5, 6)));
+        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(4, 5, 6)));
+        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(4, 5, 6)));
+        numberSequence.addAll(OBUtils.randomlySortedArray(Arrays.asList(4, 5, 6)));
         sequenceIndex = 0;
         //
         deleteControls("trace");
@@ -88,12 +88,12 @@ public class OC_Counting4To6_S7 extends OC_Generic_Tracing
         lockScreen();
         for (OBControl control : filterControls("dot.*"))
         {
-            OC_Generic.colourObject(control, OBUtils.getInstance().colorFromRGBString(eventAttributes.get("progress_off")));
+            OC_Generic.colourObject(control, OBUtils.colorFromRGBString(eventAttributes.get("progress_off")));
         }
         for (int i = 0; i <= sequenceIndex; i++)
         {
             OBControl control = objectDict.get(String.format("progress_%s", i));
-            OC_Generic.colourObject(control, OBUtils.getInstance().colorFromRGBString(eventAttributes.get("progress_on")));
+            OC_Generic.colourObject(control, OBUtils.colorFromRGBString(eventAttributes.get("progress_on")));
         }
         unlockScreen();
     }
@@ -146,7 +146,7 @@ public class OC_Counting4To6_S7 extends OC_Generic_Tracing
                 //
                 OBGroup currentDot = (OBGroup) c;
                 int number = numberSequence.get(sequenceIndex);
-                pathColour = OBUtils.getInstance().colorFromRGBString((String)currentDot.attributes().get("colour"));
+                pathColour = OBUtils.colorFromRGBString((String)currentDot.attributes().get("colour"));
                 //
                 lockScreen();
                 for (OBControl star : filterControls("star.*"))
@@ -273,7 +273,7 @@ public class OC_Counting4To6_S7 extends OC_Generic_Tracing
         //
         OBGroup dot = (OBGroup) objectDict.get("dot_1");
         lockScreen();
-        pathColour = OBUtils.getInstance().colorFromRGBString((String)dot.attributes().get("colour"));
+        pathColour = OBUtils.colorFromRGBString((String)dot.attributes().get("colour"));
         OC_Generic.colourObject(dot, pathColour);
         tracing_reset(6);
         unlockScreen();

@@ -17,6 +17,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.ModelRenderer;
 import org.onebillion.opengl.OBGLView;
 import org.onebillion.opengl.OBRenderer;
@@ -170,13 +171,13 @@ public class OBMainViewController extends OBViewController {
             return;
 
         Rect bounds = bounds();
-        topLeftButton = OBUtils.getInstance().buttonFromSVGName("back");
+        topLeftButton = OBUtils.buttonFromSVGName("back");
         topLeftButton.setLeft(0);
         topLeftButton.setTop(0);
-        bottomLeftButton = OBUtils.getInstance().buttonFromSVGName("prev");
+        bottomLeftButton = OBUtils.buttonFromSVGName("prev");
         bottomLeftButton.setLeft(0);
         bottomLeftButton.setBottom(bounds.height());
-        topRightButton = OBUtils.getInstance().buttonFromSVGName("repeataudio");
+        topRightButton = OBUtils.buttonFromSVGName("repeataudio");
         topRightButton.setRight(bounds.width());
         topRightButton.setTop(0);
         setBottomRightButton("std");
@@ -186,7 +187,7 @@ public class OBMainViewController extends OBViewController {
             c.setShadow(0, 0.3f, amt, amt, Color.BLACK);
         }
         //
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         topLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(15));
         topLabel.setColour(Color.BLACK);
         topLabel.controller = this;
@@ -196,7 +197,7 @@ public class OBMainViewController extends OBViewController {
         topLabel.setTop(0);
         OBSystemsManager.sharedManager.setStatusLabel(topLabel);
 
-        Typeface tf1 = OBUtils.getInstance().standardTypeFace();
+        Typeface tf1 = AssetUtils.INSTANCE.getStandardTypeFace();
         bottomLeftLabel = new OBLabel("                                                                                                                                                                   ", tf1, applyGraphicScale(30));
         bottomLeftLabel.setColour(Color.BLACK);
         bottomLeftLabel.controller = this;
@@ -207,7 +208,7 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void setBottomLeftLabel(String text) {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         bottomLeftLabel = new OBLabel(text, tf, applyGraphicScale(30));
         bottomLeftLabel.setColour(Color.BLACK);
         bottomLeftLabel.controller = this;
@@ -229,7 +230,7 @@ public class OBMainViewController extends OBViewController {
         String k = (itype.equals("std")) ? "next" : "next_star";
         if (bottomRightButton != null && k.equals(bottomRightButton.textureKey))
             return;
-        bottomRightButton = OBUtils.getInstance().buttonFromSVGName(k);
+        bottomRightButton = OBUtils.buttonFromSVGName(k);
         bottomRightButton.setRight(bounds().width());
         bottomRightButton.setBottom(bounds().height());
         float amt = applyGraphicScale(2f);

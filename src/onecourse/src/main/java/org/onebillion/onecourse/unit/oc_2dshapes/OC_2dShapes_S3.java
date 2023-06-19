@@ -43,7 +43,7 @@ public class OC_2dShapes_S3 extends OC_SectionController
         linesPart = new ArrayList<>();
         hotAreas = new ArrayList<>();
         lastLine = null;
-        highlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_highlight"));
+        highlightColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_highlight"));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         setSceneXX(currentEvent());
     }
@@ -152,8 +152,8 @@ public class OC_2dShapes_S3 extends OC_SectionController
         {
             deleteControls("num_.*");
             List<String> nums = Arrays.asList(eventAttributes.get("nums").split(","));
-            OBMisc.loadNumbersFrom(OBUtils.getInstance().getIntValue(nums.get(0)),OBUtils.getInstance().getIntValue(nums.get(1)), Color.BLACK,"numbox","num_", this);
-            if(OBUtils.getInstance().getIntValue(nums.get(0)) > 1)
+            OBMisc.loadNumbersFrom(OBUtils.getIntValue(nums.get(0)),OBUtils.getIntValue(nums.get(1)), Color.BLACK,"numbox","num_", this);
+            if(OBUtils.getIntValue(nums.get(0)) > 1)
                 showControls("num_.*");
         }
     }
@@ -252,7 +252,7 @@ public class OC_2dShapes_S3 extends OC_SectionController
         playAudio(null);
         targ.setColour(Color.RED);
         if((int)targ.propertyValue("num_value")
-                == OBUtils.getInstance().getIntValue(eventAttributes.get("correct")))
+                == OBUtils.getIntValue(eventAttributes.get("correct")))
         {
             gotItRightBigTick(true);
             waitForSecs(0.3f);

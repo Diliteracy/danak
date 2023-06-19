@@ -80,7 +80,7 @@ public class OBWord extends OBSyllable
             if (fullpath != null)
             {
                 fullpath = String.format("%s%s.%s", fullpath, partSylWordAudio, "etpa");
-                List<List<Double>> sylTiming = OBUtils.getInstance().ComponentTimingsForWord(fullpath);
+                List<List<Double>> sylTiming = OBUtils.ComponentTimingsForWord(fullpath);
                 //
                 if (sylTiming.size() > 0)
                 {
@@ -111,7 +111,7 @@ public class OBWord extends OBSyllable
             if (fullpath != null)
             {
                 fullpath = String.format("%s%s.%s", fullpath, partSylWordAudio, "etpa");
-                List<List<Double>> sylTiming = OBUtils.getInstance().ComponentTimingsForWord(fullpath);
+                List<List<Double>> sylTiming = OBUtils.ComponentTimingsForWord(fullpath);
                 //
                 if (sylTiming.size() > 0)
                 {
@@ -153,7 +153,7 @@ public class OBWord extends OBSyllable
             if (fullpath != null)
             {
                 fullpath = String.format("%s%s.%s", fullpath, partPhoWordAudio, "etpa");
-                List<List<Double>> phoTiming = OBUtils.getInstance().ComponentTimingsForWord(fullpath);
+                List<List<Double>> phoTiming = OBUtils.ComponentTimingsForWord(fullpath);
                 //
                 if (phoTiming.size() > 0 && phoTiming.size() >= phonemes.size())
                 {
@@ -199,7 +199,7 @@ public class OBWord extends OBSyllable
             if (fullpath != null)
             {
                 fullpath = String.format("%s%s.%s", fullpath, partPhoWordAudio, "etpa");
-                List<List<Double>> phoTiming = OBUtils.getInstance().ComponentTimingsForWord(fullpath);
+                List<List<Double>> phoTiming = OBUtils.ComponentTimingsForWord(fullpath);
                 //
                 if (phoTiming.size() > 0 && phoTiming.size() >= phonemes.size())
                 {
@@ -277,7 +277,7 @@ public class OBWord extends OBSyllable
             if (fullpath != null)
             {
                 fullpath = String.format("%s%s.%s", fullpath, partPhoWordAudio, "etpa");
-                List<List<Double>> phoTiming = OBUtils.getInstance().ComponentTimingsForWord(fullpath);
+                List<List<Double>> phoTiming = OBUtils.ComponentTimingsForWord(fullpath);
                 //
                 if (phoTiming.size() > 0 && phoTiming.size() >= phonemes.size())
                 {
@@ -323,9 +323,9 @@ public class OBWord extends OBSyllable
         {
             return null;
         }
-        if(OBUtils.getInstance().stringByDeletingLastPathComponent(p1).equals(OBUtils.getInstance().stringByDeletingLastPathComponent(p2)))
+        if(OBUtils.stringByDeletingLastPathComponent(p1).equals(OBUtils.stringByDeletingLastPathComponent(p2)))
         {
-            return OBUtils.getInstance().stringByDeletingLastPathComponent(p1) + "/";
+            return OBUtils.stringByDeletingLastPathComponent(p1) + "/";
         }
         else
         {

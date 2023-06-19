@@ -7,6 +7,7 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -84,9 +85,9 @@ public class OC_ReadingIRead extends OC_Reading
         String localPath = getLocalPath("book.xml");
         if (localPath != null)
         {
-            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
-            String slowPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("ps%s_%s.etpa",pageNo,1));
-            return OBUtils.getInstance().fileExistsAtPath(slowPath);
+            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
+            String slowPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("ps%s_%s.etpa",pageNo,1));
+            return AssetUtils.INSTANCE.isFileExistsAtPath(slowPath);
 
             // mohammad: above condition is mostly true
 //            List<String> files = OBUtils.filesAtPath(dirPath);
@@ -209,10 +210,10 @@ public class OC_ReadingIRead extends OC_Reading
         String localPath = getLocalPath("book.xml");
         if (localPath != null)
         {
-            String dirPath = OBUtils.getInstance().stringByDeletingLastPathComponent(localPath);
+            String dirPath = OBUtils.stringByDeletingLastPathComponent(localPath);
             String txt = CrunchedString(rw.text);
-            String syllPath = OBUtils.getInstance().stringByAppendingPathComponent(dirPath,String.format("psyl%s_%s.etpa",pageNo,txt));
-            if (syllPath != null && OBUtils.getInstance().fileExistsAtPath(syllPath))
+            String syllPath = OBUtils.stringByAppendingPathComponent(dirPath,String.format("psyl%s_%s.etpa",pageNo,txt));
+            if (syllPath != null && AssetUtils.INSTANCE.isFileExistsAtPath(syllPath))
                 return true;
         }
         return false;

@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.graphic.ULine;
@@ -48,7 +49,7 @@ public class OC_Count100_S1 extends OC_SectionController
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
 
         line = objectDict.get("line");
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         float textSize = ConfigManager.getInstance().applyGraphicScale(80);
         counter = new OBLabel("000",tf,textSize);
         counter.setColour(Color.BLACK);

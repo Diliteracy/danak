@@ -17,6 +17,7 @@ import com.google.android.filament.utils.Float3;
 import com.google.android.filament.utils.ModelViewer;
 import com.google.android.filament.utils.Utils;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBUtils;
 
 import java.io.IOException;
@@ -109,7 +110,7 @@ public class FilamentModelRenderer implements ModelRenderer {
     @Override
     public void renderModel(String modelFilePath, float x, float y, float z) {
         try {
-            InputStream inputStream = OBUtils.getInstance().getInputStreamForPath(modelFilePath);
+            InputStream inputStream = AssetUtils.INSTANCE.getInputStreamForPath(modelFilePath);
             byte[] bytes = new byte[inputStream.available()];
             inputStream.read(bytes);
             ByteBuffer buffer = ByteBuffer.wrap(bytes);
@@ -189,7 +190,7 @@ public class FilamentModelRenderer implements ModelRenderer {
     private ByteBuffer readUncompressedAsset(String assetName) {
         try {
             AssetFileDescriptor fd =
-                    OBUtils.getInstance().getAssetFileDescriptorForPath(assetName);
+                    AssetUtils.INSTANCE.getAssetFileDescriptorForPath(assetName);
             InputStream inputStream = fd.createInputStream();
             ByteBuffer dst = ByteBuffer.allocate((int) fd.getLength());
             ReadableByteChannel src = Channels.newChannel(inputStream);

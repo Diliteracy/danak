@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -35,7 +36,7 @@ public class OC_Numberlines_S1 extends OC_SectionController
         loadEvent("master");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.loadNumbersFrom(1,9, Color.BLACK, "rectnum", "num", this);
-        largeNumColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("largenumcolour"));
+        largeNumColour = OBUtils.colorFromRGBString(eventAttributes.get("largenumcolour"));
         largeNums = new ArrayList<>();
         setSceneXX(currentEvent());
         showControls("obj.*");
@@ -107,7 +108,7 @@ public class OC_Numberlines_S1 extends OC_SectionController
             float fontSize = ((OBLabel)objectDict.get("num1")).fontSize() * 1.7f;
             for(int i = 1; i <= 2; i++)
             {
-                OBLabel numLabel = new OBLabel(String.format("%s",arr.get(i-1)),OBUtils.getInstance().standardTypeFace(),fontSize);
+                OBLabel numLabel = new OBLabel(String.format("%s",arr.get(i-1)), AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
                 numLabel.setPosition(OB_Maths.locationForRect(rloc.x,rloc.y,objectDict.get(String.format("container%s",i)).getWorldFrame()));
                 numLabel.setColour(largeNumColour);
                 numLabel.setZPosition(3);

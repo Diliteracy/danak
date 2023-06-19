@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBUtils;
@@ -37,10 +38,10 @@ public class OC_Count20_S3 extends OC_SectionController
     void createBoxAndNumbers()
     {
         OBControl numberBox = objectDict.get("numberbox");
-        highCol = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("highcol"));
+        highCol = OBUtils.colorFromRGBString(eventAttributes.get("highcol"));
         float textSize = Float.parseFloat(eventAttributes.get("smalltextsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         RectF frame = numberBox.frame();
         float minX = frame.left;
         float minY = frame.top;
@@ -101,7 +102,7 @@ public class OC_Count20_S3 extends OC_SectionController
         createBoxAndNumbers();
         float textSize = Float.parseFloat(eventAttributes.get("largetextsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel txt = new OBLabel("20",tf,textSize);
         txt.setColour(Color.BLACK);
         OBControl textbox = objectDict.get("textbox");
@@ -145,7 +146,7 @@ public class OC_Count20_S3 extends OC_SectionController
         List<OBControl> objs = filterControls("obj.*");
         if (colstr != null)
         {
-            int col = OBUtils.getInstance().colorFromRGBString(colstr);
+            int col = OBUtils.colorFromRGBString(colstr);
             for (OBControl gp : objs)
                 ((OBGroup)gp).substituteFillForAllMembers("col.*",col);
         }

@@ -42,12 +42,12 @@ public class OC_Numberlines_S4 extends OC_SectionController
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.checkAndUpdateFinale(this);
         eventTargets = new ArrayList<>();
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
-        divColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("divcolour"));
-        mainColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maincolour"));
-        eqColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("eqcolour"));
-        OBMisc.loadNumbersFrom(OBUtils.getInstance().getIntValue(eventAttributes.get("num1")), OBUtils.getInstance().getIntValue(eventAttributes.get("num2")), numColour, "numbox", "cnum_", this);
-        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),5,OBUtils.getInstance().getIntValue(eventAttributes.get("startnum")),mainColour,divColour,numColour, this);
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+        divColour = OBUtils.colorFromRGBString(eventAttributes.get("divcolour"));
+        mainColour = OBUtils.colorFromRGBString(eventAttributes.get("maincolour"));
+        eqColour = OBUtils.colorFromRGBString(eventAttributes.get("eqcolour"));
+        OBMisc.loadNumbersFrom(OBUtils.getIntValue(eventAttributes.get("num1")), OBUtils.getIntValue(eventAttributes.get("num2")), numColour, "numbox", "cnum_", this);
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),5,OBUtils.getIntValue(eventAttributes.get("startnum")),mainColour,divColour,numColour, this);
 
         objectDict.get("mainline").hide();
         hideControls("divline_.*");
@@ -88,9 +88,9 @@ public class OC_Numberlines_S4 extends OC_SectionController
             OC_Numberlines_Additions.hideEquation((OBGroup)objectDict.get("equation"),this);
         }
         if(eventAttributes.get("num") != null)
-            targetNum = OBUtils.getInstance().getIntValue(eventAttributes.get("num"));
+            targetNum = OBUtils.getIntValue(eventAttributes.get("num"));
         if(eventAttributes.get("startnum") != null)
-            startNum = currentJump = OBUtils.getInstance().getIntValue(eventAttributes.get("startnum"));
+            startNum = currentJump = OBUtils.getIntValue(eventAttributes.get("startnum"));
         if(eventAttributes.get("target") != null)
         {
             if (eventAttributes.get("target").equals("nest"))
@@ -285,7 +285,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
             {
                 String audioName = String.format("PROMPT%s.REPEAT", Math.abs(currentJump-startNum)+1);
                 if(getAudioForScene(currentEvent(),audioName) != null)
-                    setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),audioName), 300));
+                    setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),audioName), 300));
                 setStatus(STATUS_AWAITING_CLICK);
             }
         }
@@ -366,7 +366,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
             {
                 String audioName = String.format("PROMPT%s.REPEAT", maxNum - (int)eventTargets.size()+1);
                 if(getAudioForScene(currentEvent(),audioName) != null)
-                    setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),audioName), 300));
+                    setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),audioName), 300));
                 setStatus(STATUS_WAITING_FOR_DRAG);
 
             }
@@ -515,7 +515,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
         point.y = equation.bottom() + equation.height()*0.2f;
         movePointerToPoint(point,-20,duration,true);
         OC_Numberlines_Additions.colourEquation(equation,from,to,Color.BLACK,this);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
+        playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
         OC_Numberlines_Additions.colourEquation(equation,from,to,eqColour,this);
     }
 
@@ -644,7 +644,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
         waitForSecs(0.5f);
         thePointer.hide();
         waitForSecs(1f);
-        redrawScreen(OBUtils.getInstance().getIntValue(eventAttributes.get("redraw")),false);
+        redrawScreen(OBUtils.getIntValue(eventAttributes.get("redraw")),false);
         waitForSecs(0.5f);
         nextScene();
     }
@@ -820,7 +820,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
         waitForSecs(0.5f);
         thePointer.hide();
         waitForSecs(1f);
-        redrawScreen(OBUtils.getInstance().getIntValue(eventAttributes.get("redraw")),false);
+        redrawScreen(OBUtils.getIntValue(eventAttributes.get("redraw")),false);
         waitForSecs(0.5f);
         nextScene();
     }
@@ -880,7 +880,7 @@ public class OC_Numberlines_S4 extends OC_SectionController
     public void demoFin5m() throws Exception
     {
         demoEquation(true);
-        redrawScreen(OBUtils.getInstance().getIntValue(eventAttributes.get("redraw")),true);
+        redrawScreen(OBUtils.getIntValue(eventAttributes.get("redraw")),true);
     }
 
     public void demo5n() throws Exception

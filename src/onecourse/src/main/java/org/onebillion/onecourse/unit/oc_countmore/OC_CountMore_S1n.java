@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -45,7 +46,7 @@ public class OC_CountMore_S1n extends OC_SectionController
         OBGroup stop = (OBGroup)objectDict.get("bus_stop");
         bottomLoc = objectDict.get("child_1").bottom();
 
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = 70.0f * stop.height()/338.0f;
         for(int i=0; i<5; i++)
         {
@@ -157,7 +158,7 @@ public class OC_CountMore_S1n extends OC_SectionController
         if(child == objectDict.get(String.format("child_%s",eventAttributes.get("correct"))))
         {
             gotItRight();
-            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("tick")))
+            if(OBUtils.getBooleanValue(eventAttributes.get("tick")))
             {
                 displayTick();
             }
@@ -183,7 +184,7 @@ public class OC_CountMore_S1n extends OC_SectionController
 
             OC_CountMore_S1.hiliteClothes(child,false,this);
             waitForSecs(0.3f);
-            if(!OBUtils.getInstance().getBooleanValue(eventAttributes.get("tick")))
+            if(!OBUtils.getBooleanValue(eventAttributes.get("tick")))
             {
                 displayTick();
                 waitForSecs(0.3f);
@@ -270,7 +271,7 @@ public class OC_CountMore_S1n extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        OBMisc.doSceneAudio(4, setStatus(OBUtils.getInstance().getBooleanValue(eventAttributes.get("drag")) ? STATUS_WAITING_FOR_DRAG : STATUS_AWAITING_CLICK), this);
+        OBMisc.doSceneAudio(4, setStatus(OBUtils.getBooleanValue(eventAttributes.get("drag")) ? STATUS_WAITING_FOR_DRAG : STATUS_AWAITING_CLICK), this);
     }
 
 

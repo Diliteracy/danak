@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -37,7 +38,7 @@ public class OC_AddSubtract_S5k extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master2");
-        Typeface typeface = OBUtils.getInstance().standardTypeFace();
+        Typeface typeface = AssetUtils.INSTANCE.getStandardTypeFace();
         for(OBControl con : filterControls("num_.*"))
         {
             ((OBPath)con).sizeToBoundingBoxIncludingStroke();
@@ -80,7 +81,7 @@ public class OC_AddSubtract_S5k extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        targetNumber = OBUtils.getInstance().getIntValue(eventAttributes.get("target"));
+        targetNumber = OBUtils.getIntValue(eventAttributes.get("target"));
 
     }
 

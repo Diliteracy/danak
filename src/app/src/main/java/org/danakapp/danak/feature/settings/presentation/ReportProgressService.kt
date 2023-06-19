@@ -49,7 +49,7 @@ class ReportProgressService : Service() {
                             it.message?.asString(this) ?: getString(R.string.error)
                         ).setOngoing(false)
 
-                        notificationManager.notify(NOTIFICATION_ID, updatedNotification.build())
+                        notificationManager.notify(Constants.REPORT_NOTIFICATION_ID, updatedNotification.build())
 
                         stopForeground(STOP_FOREGROUND_DETACH)
                         stopSelf()
@@ -60,7 +60,7 @@ class ReportProgressService : Service() {
                             getString(R.string.children_progress_report_sent)
                         ).setOngoing(false)
 
-                        notificationManager.notify(NOTIFICATION_ID, updatedNotification.build())
+                        notificationManager.notify(Constants.REPORT_NOTIFICATION_ID, updatedNotification.build())
 
                         stopForeground(STOP_FOREGROUND_DETACH)
                         stopSelf()
@@ -69,7 +69,7 @@ class ReportProgressService : Service() {
             }
             .launchIn(serviceScope)
 
-        startForeground(NOTIFICATION_ID, notification.build())
+        startForeground(Constants.REPORT_NOTIFICATION_ID, notification.build())
 
         return super.onStartCommand(intent, flags, startId)
     }
@@ -77,9 +77,5 @@ class ReportProgressService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         serviceScope.cancel()
-    }
-
-    companion object {
-        const val NOTIFICATION_ID = 1
     }
 }

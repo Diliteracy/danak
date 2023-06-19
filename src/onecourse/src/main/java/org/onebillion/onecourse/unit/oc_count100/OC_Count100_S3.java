@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -48,8 +49,8 @@ public class OC_Count100_S3 extends OC_SectionController
         largeNums = new ArrayList<>();
 
 
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        OC_Count100_Additions.drawGrid(5,this.objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")), numColour, false, false, this);
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        OC_Count100_Additions.drawGrid(5,this.objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")), numColour, false, false, this);
 
         objectDict.get("grid_box").setOpacity(0);
 
@@ -99,7 +100,7 @@ public class OC_Count100_S3 extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("redraw")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("redraw")))
         {
 
             for(OBControl  con : eventObjects)
@@ -122,7 +123,7 @@ public class OC_Count100_S3 extends OC_SectionController
             correctNum = 0;
         }
 
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("button")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("button")))
         {
             buttonMode = true;
             showControls("button.*");
@@ -350,7 +351,7 @@ public class OC_Count100_S3 extends OC_SectionController
         largeNums.clear();
 
 
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = applyGraphicScale(80);
 
         int index = 1;

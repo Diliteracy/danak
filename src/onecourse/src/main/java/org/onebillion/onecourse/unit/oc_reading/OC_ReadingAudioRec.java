@@ -5,7 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.media.OBAudioRecorder;
@@ -74,7 +74,7 @@ public class OC_ReadingAudioRec extends OC_Reading
         super.prepare();
         objectDict.get("wordback").hide();
         highlightColour = Color.BLUE;
-        audioRecorder = new OBAudioRecorder(FileUtils.getInstance().getFilePathForTempFile(), this);
+        audioRecorder = new OBAudioRecorder(AssetUtils.INSTANCE.getFilePathForTempFile(), this);
         audioRecorder.silenceTimming = 5.0f;
         OBGroup buttonControl = loadVectorWithName("recording_button",new PointF(0.5f,0.93f), this.boundsf());
         buttonControl.setScale(applyGraphicScale(0.632f));
@@ -89,7 +89,7 @@ public class OC_ReadingAudioRec extends OC_Reading
     @Override
     public void cleanUp()
     {
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
         super.cleanUp();
     }
 
@@ -181,7 +181,7 @@ public class OC_ReadingAudioRec extends OC_Reading
     @Override
     public void setUpScene()
     {
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
         super.setUpScene();
         recordDuration = 0;
         for(String audio : currentAudio()) {
@@ -216,9 +216,9 @@ public class OC_ReadingAudioRec extends OC_Reading
         List<String> prompt = getPageAudio("PROMPT");
         List<String> repeat = getPageAudio("PROMPT.REPEAT");
         if(repeat != null)
-            setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeat,300));
+            setReplayAudio(OBUtils.insertAudioInterval(repeat,300));
         if(prompt != null)
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(prompt, 300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(prompt, 300),true);
         waitForSecs(0.3f);
         recordingButtonReady();
         recordingButton.flash(statusSetWaitRecordStart(),8);
@@ -281,13 +281,13 @@ public class OC_ReadingAudioRec extends OC_Reading
         {
             if(currentRecordingAttempt == 1 || getPageAudio("INCORRECT2") == null)
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getPageAudio("INCORRECT") , 300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(getPageAudio("INCORRECT") , 300),true);
             }
             else
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getPageAudio("INCORRECT2") , 300) ,true);
+                playAudioQueued(OBUtils.insertAudioInterval(getPageAudio("INCORRECT2") , 300) ,true);
             }
-            FileUtils.getInstance().cleanUpTempFiles();
+            AssetUtils.INSTANCE.cleanUpTempFiles();
             currentRecordingAttempt++;
             recordingButtonReady();
             statusSetWaitRecordStart();
@@ -295,13 +295,13 @@ public class OC_ReadingAudioRec extends OC_Reading
         else
         {
             animateWordRecordStop();
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getPageAudio("FINAL"), 300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getPageAudio("FINAL"), 300),true);
             waitForSecs(0.5f);
             audioRecorder.playRecording();
             waitForSecs(0.7f);
             readTargetParagraph();
             waitForSecs(1f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getPageAudio("FINAL2"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getPageAudio("FINAL2"),300),true);
             waitForSecs(1.5f);
 
             showNextArrowAndRA(true);
@@ -372,7 +372,7 @@ public class OC_ReadingAudioRec extends OC_Reading
 
     public void demoIntro1() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             lockScreen();
             loadEvent("anna");
@@ -405,7 +405,7 @@ public class OC_ReadingAudioRec extends OC_Reading
 
     public void demoIntro2() throws Exception
     {
-        if(!OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(!OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             OBMisc.standardDemoIntro2(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()),OB_Maths.locationForRect(0.8f,0.9f,this.bounds()),this);
         }
@@ -421,7 +421,7 @@ public class OC_ReadingAudioRec extends OC_Reading
             playSfxAudio("buttonon",true);
             waitForSecs(0.3f);
             demoIntro2();
-            if(OBUtils.getInstance().getBooleanValue(parameters.get("example")))
+            if(OBUtils.getBooleanValue(parameters.get("example")))
             {
                 demoExample();
                 waitForSecs(0.3f);
@@ -454,7 +454,7 @@ public class OC_ReadingAudioRec extends OC_Reading
         recordingButton.setState(OC_AudioRecordingButton.BUTTON_STATE_ACTIVE);
         recordingButton.startRecordingAnimation();
         waitForSecs(0.5f);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudio(), 300), true);
+        playAudioQueued(OBUtils.insertAudioInterval(currentAudio(), 300), true);
         waitForSecs(0.5f);
         playAudio(getAudioForScene("example","DEMO") .get(2));
         waitAudio();
@@ -528,7 +528,7 @@ public class OC_ReadingAudioRec extends OC_Reading
         PointF destPoint = OB_Maths.locationForRect(new PointF(-0.1f, 0.3f) , OBMainViewController.getInstance() .bottomRightButton .frame());
         loadPointer(POINTER_RIGHT);
         movePointerToPoint(destPoint,0.5f,true);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getPageAudio("ARROW"),300),true);
+        playAudioQueued(OBUtils.insertAudioInterval(getPageAudio("ARROW"),300),true);
         waitForSecs(0.5f);
         thePointer.hide();
     }

@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.graphic.UPath;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
@@ -46,7 +47,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void layOutBoxes ()
     {
-        templateBacks = (List<OBGroup>) (Object) OBUtils.getInstance().randomlySortedArray(filterControls("back_.*"));
+        templateBacks = (List<OBGroup>) (Object) OBUtils.randomlySortedArray(filterControls("back_.*"));
         templateColours_fill = new ArrayList<String>(Arrays.asList(eventAttributes.get("fill").split(";")));
         templateColours_stroke = new ArrayList<String>(Arrays.asList(eventAttributes.get("stroke").split(";")));
         int templateIdx = 0;
@@ -100,7 +101,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
             if (++templateIdx == templateBacks.size())
             {
                 templateIdx = 0;
-                templateBacks = OBUtils.getInstance().randomlySortedArray(templateBacks);
+                templateBacks = OBUtils.randomlySortedArray(templateBacks);
             }
             OBGroup back = (OBGroup) backTemplate.copy();
             back.setPosition(box.position());
@@ -109,9 +110,9 @@ public class OC_Alpha extends OC_Generic_WordsEvent
             box.sizeToBoundingBoxIncludingStroke();
             //
             OBPath fill = (OBPath) back.objectDict.get("colour");
-            fill.setFillColor(OBUtils.getInstance().colorFromRGBString(templateColours_fill.get(colourIdx)));
+            fill.setFillColor(OBUtils.colorFromRGBString(templateColours_fill.get(colourIdx)));
             stroke = (OBPath) back.objectDict.get("frame");
-            stroke.setFillColor(OBUtils.getInstance().colorFromRGBString(templateColours_stroke.get(colourIdx)));
+            stroke.setFillColor(OBUtils.colorFromRGBString(templateColours_stroke.get(colourIdx)));
             stroke.setProperty("stroke", stroke.fillColor());
             //
             if (++colourIdx == templateColours_fill.size()) colourIdx = 0;
@@ -228,7 +229,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void layOutLabels ()
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         if (labels != null && labels.size() > 0)
         {
             for (OBLabel label : labels)

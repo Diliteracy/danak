@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -39,7 +40,7 @@ public class ShapesManager
             currentColourIndex = 0;
             shapesDict = new ArrayMap();
             OBXMLManager xmlman = new OBXMLManager();
-            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+            List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
             OBXMLNode rootNode = xl.get(0);
             OBXMLNode shapeNodes = rootNode.childrenOfType("shapes").get(0);
             for (OBXMLNode shapeNode : shapeNodes.childrenOfType("shape")) {
@@ -55,7 +56,7 @@ public class ShapesManager
                 for (OBXMLNode imgNode : shapeNode.childrenOfType("img")) {
                     images.add(imgNode.attributeStringValue("name"));
                 }
-                shapeData.put("images", OBUtils.getInstance().randomlySortedArray(images));
+                shapeData.put("images", OBUtils.randomlySortedArray(images));
                 shapeData.put("image_index", 0);
                 shapesDict.put(shapeId, shapeData);
             }
@@ -63,9 +64,9 @@ public class ShapesManager
             List<Integer> coloursArray = new ArrayList<>();
             for (OBXMLNode colourNode : colourNodes.childrenOfType("colour")) {
                 String rgbValue = colourNode.attributeStringValue("value");
-                coloursArray.add(OBUtils.getInstance().colorFromRGBString(rgbValue));
+                coloursArray.add(OBUtils.colorFromRGBString(rgbValue));
             }
-            colours = OBUtils.getInstance().randomlySortedArray(coloursArray);
+            colours = OBUtils.randomlySortedArray(coloursArray);
             outlineColour = Color.TRANSPARENT;
             fillColour = Color.TRANSPARENT;
             randomFill = true;
@@ -108,7 +109,7 @@ public class ShapesManager
         if(imageIndex >= images.size())
         {
             imageIndex = 0;
-            shapeData.put("images",OBUtils.getInstance().randomlySortedArray(images));
+            shapeData.put("images",OBUtils.randomlySortedArray(images));
 
         }
         shapeData.put("image_index",imageIndex);
@@ -118,7 +119,7 @@ public class ShapesManager
             if(currentColourIndex >= colours.size())
             {
                 currentColourIndex = 0;
-                colours = OBUtils.getInstance().randomlySortedArray(colours);
+                colours = OBUtils.randomlySortedArray(colours);
             }
         }
         return shapeForImageName(imageName,1.0f,OB_Maths.randomInt(0,7)*45.0f,fill,

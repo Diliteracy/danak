@@ -63,7 +63,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         List pickedAnswers = new ArrayList<>();
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             for (String phonemeUUID : randomParameters)
             {
@@ -92,13 +92,13 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             String correctAnswer;
             do
             {
-                correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+                correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
             }
             while (pickedAnswers.contains(correctAnswer));
             //
             pickedAnswers.add(correctAnswer);
             //
-            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
+            List distractors = OBUtils.randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);
@@ -144,7 +144,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
                 OBLogger.log("OC_Diagnostics_TouchCorrectObject --> ERROR: unable to find phoneme with UUID [%s]", phonemeUUID);
                 return;
             }
-            OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, false, OBUtils.getInstance().standardTypeFace(), fontSize, Color.BLACK, this);
+            OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, false, AssetUtils.INSTANCE.getStandardTypeFace(), fontSize, Color.BLACK, this);
             phonemeLabel.setFontSize(fontSize);
             phonemeLabel.sizeToBoundingBox();
             phonemeLabel.setProperty("phoneme", phoneme);
@@ -164,7 +164,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             for (String distractor : question.distractors)
             {
                 OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
-                OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > phonemeLabel.fontSize()) ? phonemeLabel.fontSize() : fontSize;
                 detachControl(phonemeLabel);
             }

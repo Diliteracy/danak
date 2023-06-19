@@ -30,8 +30,8 @@ public class OC_PlayZoneTrace2 extends OC_PlayZoneTrace
     public void miscSetUp()
     {
         groupList = new ArrayList<>();
-        word = OBUtils.getInstance().coalesce(parameters.get("word") , "fc_dog");
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        word = OBUtils.coalesce(parameters.get("word") , "fc_dog");
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         wordText = wordDict.get(word).text;
 
         events = new ArrayList(Arrays.asList("word","b","worddone"));

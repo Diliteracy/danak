@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -45,7 +46,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
     {
         super.prepare();
 
-        Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
 
         objectDict.get("frame").setZPosition(12);
         OBControl shutter = objectDict.get("shutter");
@@ -73,7 +74,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
 
         eventsData = new ArrayList<>();
 
-        wordFeedback = OBUtils.getInstance().getBooleanValue(parameters.get("wordfeedback"));
+        wordFeedback = OBUtils.getBooleanValue(parameters.get("wordfeedback"));
 
         loadAudioXML(getConfigPath(currentMode == MODE_WORD ? "wrec1audio.xml" : "wrec2audio.xml"));
 
@@ -116,7 +117,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         super.setSceneXX(scene);
         Map<String,Object> curWord = eventsData.get(eventIndex);
 
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float textSize = currentMode == MODE_WORD ? applyGraphicScale(120) : applyGraphicScale(140);
         OBFont obFont = new OBFont(font,textSize);
         if(screenImage != null)
@@ -140,7 +141,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
             {
                 int index = feedbackPhoneme.text.indexOf(targetPhoneme.text);
                 int len = targetPhoneme.text.length();
-                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index,index+len,feedbackLabel);
+                RectF bb = OBUtils.getBoundsForSelectionInLabel(index,index+len,feedbackLabel);
                 float left = bb.left;
 
                 feedbackLabel.setHighRange(index,index+len,Color.BLUE);
@@ -189,7 +190,7 @@ public class OC_WordAudioRec extends OC_AudioRecSection
         try
         {
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
 
             OBMainViewController.getInstance().sectionFin(this);
         }
@@ -405,8 +406,8 @@ public class OC_WordAudioRec extends OC_AudioRecSection
 
     public void playStartAudio(String name,boolean wait) throws Exception
     {
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)) , 300));
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio(name) , 300),wait);
+        setReplayAudio(OBUtils.insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)) , 300));
+        playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio(name) , 300),wait);
     }
 
     public String audioNameForCategory(String category)

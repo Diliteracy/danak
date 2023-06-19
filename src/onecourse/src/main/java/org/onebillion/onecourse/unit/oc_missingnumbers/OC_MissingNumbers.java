@@ -1109,7 +1109,7 @@ public class OC_MissingNumbers extends OC_Generic_Event
             OBLabel targetLabel = (OBLabel) target;
             OBControl emptyNumberBox = numberBoxes.get(hiddenNumberIndex);
             OBLabel emptyNumberBoxLabel = (OBLabel) emptyNumberBox.propertyValue("label");
-            float overlap = OBUtils.getInstance().RectOverlapRatio(target.frame, emptyNumberBox.frame);
+            float overlap = OBUtils.RectOverlapRatio(target.frame, emptyNumberBox.frame);
             if (overlap > 0.3)
             {
                 if (targetLabel.text().equals(correctAnswer))

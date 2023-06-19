@@ -57,7 +57,7 @@ public class OC_CountMore_S2l extends OC_SectionController
             {
                 if (key.startsWith("colour_"))
                 {
-                    int col = OBUtils.getInstance().colorFromRGBString(eventAttributes.get(key));
+                    int col = OBUtils.colorFromRGBString(eventAttributes.get(key));
                     String name = key.substring(7);
                     eventColour.put(name, col);
 

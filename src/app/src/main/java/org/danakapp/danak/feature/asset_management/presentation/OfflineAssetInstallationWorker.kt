@@ -1,0 +1,207 @@
+package org.danakapp.danak.feature.asset_management.presentation
+
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import androidx.hilt.work.HiltWorker
+import androidx.work.*
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedInject
+import org.danakapp.danak.MainActivity
+import org.danakapp.danak.R
+import org.danakapp.danak.core.Constants
+import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
+
+@HiltWorker
+class OfflineAssetInstallationWorker @AssistedInject constructor(
+    @Assisted context: Context,
+    @Assisted parameters: WorkerParameters,
+    private val workManager: WorkManager,
+    private val installAssetsOffline: InstallAssetsOffline
+) : CoroutineWorker(context, parameters) {
+    private val notificationManager =
+        applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+    private val progressNotification = NotificationCompat.Builder(
+        applicationContext,
+        Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID
+    )
+        .setContentTitle(applicationContext.getString(R.string.installing_assets))
+        .setSmallIcon(R.drawable.ic_launcher_foreground)
+        .setOnlyAlertOnce(true)
+        .setOngoing(true)
+        .setContentIntent(
+            PendingIntent.getActivity(
+                applicationContext,
+                0,
+                Intent(
+                    applicationContext,
+                    MainActivity::class.java
+                ),
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        )
+        .addAction(
+            NotificationCompat.Action(
+                null,
+                applicationContext.getString(R.string.stop),
+                workManager.createCancelPendingIntent(id)
+            )
+        )
+
+    private val resultNotification = NotificationCompat.Builder(
+        applicationContext,
+        Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID
+    )
+        .setSmallIcon(R.drawable.ic_launcher_foreground)
+        .setOnlyAlertOnce(true)
+        .setOngoing(false)
+        .setAutoCancel(true)
+        .setContentIntent(
+            PendingIntent.getActivity(
+                applicationContext,
+                0,
+                Intent(
+                    applicationContext,
+                    MainActivity::class.java
+                ),
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        )
+
+    override suspend fun doWork(): Result {
+        return try {
+            // cancel result notification from previous attempts
+            notificationManager.cancel(Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID)
+
+            var result: Result? = null
+            installAssetsOffline().collect {
+                when (it) {
+                    InstallAssetsOffline.State.Preparing -> {
+                        notifyPreparingState()
+                    }
+                    is InstallAssetsOffline.State.Installing -> {
+                        notifyInstallingState(it.progressPercentage)
+                    }
+                    InstallAssetsOffline.State.Completed -> {
+                        notifyCompletedState()
+
+                        result = Result.success()
+                        return@collect
+                    }
+                    is InstallAssetsOffline.State.Failed -> {
+                        notifyFailedState(it.throwable)
+
+                        result = Result.failure()
+                        return@collect
+                    }
+                }
+            }
+            result ?: Result.failure()
+        } catch (e: Exception) {
+            Result.failure()
+        }
+    }
+
+    private suspend fun notifyPreparingState() {
+        val data = Data.Builder()
+            .putString(
+                "state",
+                InstallAssetsOffline.State.Preparing::class.simpleName
+            )
+            .build()
+        setProgress(data)
+
+        setForeground(
+            ForegroundInfo(
+                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+                progressNotification
+                    .setProgress(0, 0, true)
+                    .build()
+            )
+        )
+    }
+
+    private suspend fun notifyInstallingState(progressPercentage: Float) {
+        val data = Data.Builder()
+            .putString(
+                "state",
+                InstallAssetsOffline.State.Installing::class.simpleName
+            )
+            .putFloat("progressPercentage", progressPercentage)
+            .build()
+        setProgress(data)
+
+        setForeground(
+            ForegroundInfo(
+                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+                progressNotification
+                    .setProgress(
+                        100,
+                        progressPercentage.toInt(),
+                        false
+                    )
+                    .build()
+            )
+        )
+    }
+
+    private suspend fun notifyCompletedState() {
+        notificationManager.notify(
+            Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
+            resultNotification
+                .setContentTitle(
+                    applicationContext.getString(R.string.finish_installation)
+                )
+                .build()
+        )
+        setForeground(
+            ForegroundInfo(
+                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+                progressNotification
+                    .setAutoCancel(true)
+                    .setOngoing(false)
+                    .setProgress(0, 0, false)
+                    .setContentTitle(
+                        applicationContext.getString(R.string.finish_installation)
+                    )
+                    .build()
+            )
+        )
+    }
+
+    private suspend fun notifyFailedState(throwable: Throwable) {
+        val data = Data.Builder()
+            .putString(
+                "state",
+                InstallAssetsOffline.State.Failed::class.simpleName
+            )
+            .putString("errorMessage", throwable.localizedMessage)
+            .build()
+        setProgress(data)
+
+        notificationManager.notify(
+            Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
+            resultNotification
+                .setContentTitle(
+                    applicationContext.getString(R.string.error_install_assets)
+                )
+                .build()
+        )
+        setForeground(
+            ForegroundInfo(
+                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+                progressNotification
+                    .setAutoCancel(true)
+                    .setOngoing(false)
+                    .setProgress(0, 0, false)
+                    .setContentTitle(
+                        applicationContext.getString(R.string.error_install_assets)
+                    )
+                    .build()
+            )
+        )
+    }
+}

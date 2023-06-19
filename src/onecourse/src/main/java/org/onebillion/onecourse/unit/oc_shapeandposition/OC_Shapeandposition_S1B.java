@@ -118,7 +118,7 @@ public class OC_Shapeandposition_S1B extends OC_SectionController
         waitForSecs(0.2f);
         List<Object> audio = (List<Object>)(Object)currentAudio("PROMPT");
         audio.remove(0);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300));
+        playAudioQueued(OBUtils.insertAudioInterval(audio,300));
     }
 
 

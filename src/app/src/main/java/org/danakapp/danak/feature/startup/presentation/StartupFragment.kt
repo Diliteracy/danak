@@ -63,6 +63,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                        StartupFragmentDirections
+                            .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
                         StartupFragmentDirections
                             .actionGlobalUserManagementFragment(event.sessionData)

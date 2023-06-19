@@ -66,11 +66,11 @@ public class OC_AddTakeAway_S7 extends OC_Generic_Event
         //
         int totalRows = Integer.parseInt(eventAttributes.get("total_rows"));
         int totalColumns = Integer.parseInt(eventAttributes.get("total_columns"));
-        int colour1 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_1"));
-        int colour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_2"));
-        int colour3 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_3"));
+        int colour1 = OBUtils.colorFromRGBString(eventAttributes.get("colour_1"));
+        int colour2 = OBUtils.colorFromRGBString(eventAttributes.get("colour_2"));
+        int colour3 = OBUtils.colorFromRGBString(eventAttributes.get("colour_3"));
         float borderSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("border_size")));
-        int borderColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("border_colour"));
+        int borderColour = OBUtils.colorFromRGBString(eventAttributes.get("border_colour"));
         //
         float width = referenceGrid.width() / (float) totalColumns;
         float height = referenceGrid.height() / (float) totalRows;

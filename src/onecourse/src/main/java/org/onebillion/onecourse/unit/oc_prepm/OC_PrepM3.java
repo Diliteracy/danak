@@ -40,7 +40,7 @@ public class OC_PrepM3 extends OC_PrepMWithVideo
         loadEvent("master");
         eventColours = OBMisc.loadEventColours(this);
         additionMode = parameters.get("mode").equals("add");
-        maxNum = OBUtils.getInstance().getIntValue(parameters.get("max"));
+        maxNum = OBUtils.getIntValue(parameters.get("max"));
         loadEquationList();
         events = new ArrayList<>();
         for(int i=1; i<=equationList.size(); i++)

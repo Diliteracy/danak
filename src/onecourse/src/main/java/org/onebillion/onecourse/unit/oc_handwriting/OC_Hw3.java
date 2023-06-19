@@ -58,7 +58,7 @@ public class OC_Hw3 extends OC_Hw
         events = new ArrayList<>();
         events.add("intro");
 
-        highlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_highlight"));
+        highlightColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_highlight"));
         String[] eventTargets = parameters.get("targets").split(";");
         OBControl lettersArea = objectDict.get("extra_area");
         float minScale = -1;
@@ -201,12 +201,12 @@ public class OC_Hw3 extends OC_Hw
         {
             animateGuideWipe(guideGroup);
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("FINAL"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("FINAL"),300),true);
             waitForSecs(1.5f);
         }
         else
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("FINAL"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("FINAL"),300),true);
             waitForSecs(0.3f);
         }
 
@@ -369,9 +369,9 @@ public class OC_Hw3 extends OC_Hw
         setupPhase();
         performSel("demo",getCurrentPhaseName());
 
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("PROMPT.REPEAT"),300));
+        setReplayAudio(OBUtils.insertAudioInterval(getAudioForPhase("PROMPT.REPEAT"),300));
         long time = setStatus(STATUS_WAITING_FOR_DRAG);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("PROMPT"),300),true);
+        playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("PROMPT"),300),true);
 
         List<String> remindAudio = getAudioForPhase("REMIND");
         if(remindAudio != null)
@@ -539,7 +539,7 @@ public class OC_Hw3 extends OC_Hw
         waitSFX();
         waitForSecs(0.3f);
 
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("demo")))
+        if(OBUtils.getBooleanValue(parameters.get("demo")))
         {
             loadPointer(POINTER_LEFT);
             moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()),-20,0.5f,"DEMO2",0,0.8f);
@@ -635,7 +635,7 @@ public class OC_Hw3 extends OC_Hw
 
     public void demotrace2() throws Exception
     {
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("DEMO"),300),true);
+        playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("DEMO"),300),true);
         waitForSecs(0.3f);
         demoLetterPaths();
         waitForSecs(0.3f);
@@ -678,7 +678,7 @@ public class OC_Hw3 extends OC_Hw
         }
         if(!pointer)
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForPhase("DEMO"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("DEMO"),300),true);
             waitForSecs(0.3f);
         }
     }

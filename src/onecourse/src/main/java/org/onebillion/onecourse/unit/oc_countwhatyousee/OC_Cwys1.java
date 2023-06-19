@@ -48,7 +48,7 @@ public class OC_Cwys1 extends OC_Cwys
         super.prepare();
         events = new ArrayList<>();
         currentMode = parameters.get("mode");
-        boolean demo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        boolean demo = OBUtils.getBooleanValue(parameters.get("demo"));
         eventNumbers = new ArrayList<>();
         loadEvent(String.format("cwys1%s",currentMode));
         eventColours = OBMisc.loadEventColours(this);
@@ -109,10 +109,10 @@ public class OC_Cwys1 extends OC_Cwys
             phase1 = false;
         }
         currentTargets = new ArrayList<>();
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(70);
+        OBFont font = OBUtils.StandardReadingFontOfSize(70);
         correctNum = eventNumbers.get(eventIndex).get(0).intValue();
         List<Integer> targNums = eventNumbers.get(eventIndex);
-        targNums = OBUtils.getInstance().randomlySortedArray(targNums);
+        targNums = OBUtils.randomlySortedArray(targNums);
         for(int i=0; i<targNums.size(); i++)
         {
             int num = targNums.get(i).intValue();

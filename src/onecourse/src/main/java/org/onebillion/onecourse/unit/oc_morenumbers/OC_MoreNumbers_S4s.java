@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
@@ -44,18 +45,18 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
         eventObjs = new ArrayList<>();
         OBControl numbox = objectDict.get("numbox");
         float fontSize = 110*numbox.height()/130.0f;
-        counter = new OBLabel("–––", OBUtils.getInstance().standardTypeFace(),fontSize);
+        counter = new OBLabel("–––", AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         counter.setPosition(numbox.position());
         ((OBTextLayer)counter.layer).justification = OBTextLayer.JUST_LEFT;
         startRect = new RectF(counter.getWorldFrame());
         counter.setColour(Color.BLACK);
         attachControl(counter);
         counter.setString ( "");
-        OBLabel underline = new OBLabel("––",OBUtils.getInstance().standardTypeFace(),fontSize);
+        OBLabel underline = new OBLabel("––",AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         underline.setPosition(OB_Maths.locationForRect(new PointF(0.5f, 0.8f), startRect));
         ((OBTextLayer)underline.layer).justification = OBTextLayer.JUST_LEFT;
-        RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(0,1,underline);
-        underline1 = new OBLabel("–",OBUtils.getInstance().standardTypeFace(),fontSize);
+        RectF bb = OBUtils.getBoundsForSelectionInLabel(0,1,underline);
+        underline1 = new OBLabel("–",AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         underline1.setPosition(underline.position());
         underline1.setLeft(bb.left);
         underline1.hide();
@@ -63,8 +64,8 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
 
         counter.hide();
 
-        bb = OBUtils.getInstance().getBoundsForSelectionInLabel(1,2,underline);
-        underline2 = new OBLabel("–",OBUtils.getInstance().standardTypeFace(),fontSize);
+        bb = OBUtils.getBoundsForSelectionInLabel(1,2,underline);
+        underline2 = new OBLabel("–",AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
         underline2.setPosition(underline.position());
         underline2.setLeft(bb.left);
         underline2.hide();
@@ -81,7 +82,7 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
             ((OBPath) box).sizeToBoundingBoxInset(-lineWidth -box.getShadowOffsetY());
             box.show();
             float fontSize2 = 70.0f*box.height()/78.0f;
-            OBLabel label = new OBLabel(String.format("%s",i),OBUtils.getInstance().standardTypeFace(),fontSize2);
+            OBLabel label = new OBLabel(String.format("%s",i),AssetUtils.INSTANCE.getStandardTypeFace(),fontSize2);
             label.setColour(Color.BLACK);
             box.setZPosition(1);
             OBGroup labelGroup = new OBGroup(Arrays.asList((OBControl)label));
@@ -116,7 +117,7 @@ public class OC_MoreNumbers_S4s extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        targetNum = OBUtils.getInstance().getIntValue(eventAttributes.get("num"));
+        targetNum = OBUtils.getIntValue(eventAttributes.get("num"));
         OBGroup obj = (OBGroup)objectDict.get("obj");
         OBMisc.colourObjectFromAttributes(obj);
         obj.show();

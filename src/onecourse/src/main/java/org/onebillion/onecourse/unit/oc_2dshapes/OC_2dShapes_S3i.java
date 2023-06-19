@@ -55,8 +55,8 @@ public class OC_2dShapes_S3i extends OC_SectionController
         for(String num : nums)
         {
             OBControl drop = objectDict.get(String.format("drop_%s",index));
-            drop.setProperty("num_val",OBUtils.getInstance().getIntValue(num));
-            OBLabel label = new OBLabel(num,OBUtils.getInstance().StandardReadingFontOfSize(70));
+            drop.setProperty("num_val",OBUtils.getIntValue(num));
+            OBLabel label = new OBLabel(num,OBUtils.StandardReadingFontOfSize(70));
             label.setColour(Color.BLACK);
             PointF loc = OBMisc.copyPoint(objectDict.get(String.format("line_%s",index)).position());
             loc.y = OB_Maths.locationForRect(0f,0.5f,objectDict.get("bottombar").frame()).y;
@@ -137,7 +137,7 @@ public class OC_2dShapes_S3i extends OC_SectionController
                 break;
             }
         }
-        if(drop != null && OBUtils.getInstance().getIntValue((String)targ.attributes().get("sides")) == (int)drop.propertyValue("num_val"))
+        if(drop != null && OBUtils.getIntValue((String)targ.attributes().get("sides")) == (int)drop.propertyValue("num_val"))
         {
             targ.disable();
             drop.disable();

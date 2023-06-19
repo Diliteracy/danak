@@ -3,6 +3,7 @@ package org.onebillion.onecourse.unit.oc_morenumbers;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBControl;
@@ -19,7 +20,7 @@ public class OC_MoreNumbers_Additions
 {
     public static void insertIntoGroup(OBGroup group, int num, float size, int colour, PointF position, OC_SectionController sectionController)
     {
-        Typeface typeface = OBUtils.getInstance().standardTypeFace();
+        Typeface typeface = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(String.format("%s",num),typeface,size);
         label.setColour(colour);
         label.setScale(1.0f/group.scale());

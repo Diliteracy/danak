@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -96,10 +97,10 @@ public class OC_Lg extends OC_SectionController
         distractors = new ArrayList<>();
 
         maxTrials = -1;
-        rows = OBUtils.getInstance().getIntValue(eventAttributes.get("rows"));
-        columns = OBUtils.getInstance().getIntValue(eventAttributes.get("columns"));
+        rows = OBUtils.getIntValue(eventAttributes.get("rows"));
+        columns = OBUtils.getIntValue(eventAttributes.get("columns"));
 
-        int bgColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("bg_colour"));
+        int bgColour = OBUtils.colorFromRGBString(eventAttributes.get("bg_colour"));
 
         controlsGrid = new ArrayList<>();
         for(int i=0; i<rows; i++)
@@ -231,11 +232,11 @@ public class OC_Lg extends OC_SectionController
 
                     possibleDistractors.add(pho);
 
-            eventDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
+            eventDistractors = OBUtils.randomlySortedArray(possibleDistractors);
             eventDistractors = eventDistractors.subList(0, size - 1);
 
             eventPhonemes.addAll(eventDistractors);
-            eventPhonemes = OBUtils.getInstance().randomlySortedArray(eventPhonemes);
+            eventPhonemes = OBUtils.randomlySortedArray(eventPhonemes);
         }
 
         int r = OB_Maths.randomInt(0,rows-1), c = OB_Maths.randomInt(0, columns-1);
@@ -391,13 +392,13 @@ public class OC_Lg extends OC_SectionController
 
     public OBControl loadTargetForPhoneme(OBPhoneme phon, OBControl bg, int type, Map<String,Object> data)
     {
-        Typeface font  = OBUtils.getInstance().standardTypeFace();
+        Typeface font  = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = fontSizeForType(type);
         OBLabel letterLabel = new OBLabel(phon.text,font,fontSize);
         letterLabel.setColour(Color.WHITE);
         PointF loc = OBMisc.copyPoint(bg.position());
         if(!phon.text.substring(0,1).toUpperCase().equals(phon.text.substring(0,1)))
-            loc.y -= OBUtils.getInstance().getFontCapHeight(font, fontSize) / 2.0 - OBUtils.getInstance().getFontXHeight(font, fontSize) / 2.0;
+            loc.y -= OBUtils.getFontCapHeight(font, fontSize) / 2.0 - OBUtils.getFontXHeight(font, fontSize) / 2.0;
 
         letterLabel.setPosition(loc);
         return letterLabel;
@@ -469,7 +470,7 @@ public class OC_Lg extends OC_SectionController
             distractors.add(phoneme);
 
 
-        phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
+        phonemeList = OBUtils.randomlySortedArray(phonemeList);
         for(int i=0; i<phonemeList.size(); i++)
         {
             for(int j=2; j<size; j++)
@@ -478,7 +479,7 @@ public class OC_Lg extends OC_SectionController
             for(int j=size-1; j<=size; j++)
                 events2.add(eventDataSize(j,phonemeList.get(i)));
         }
-        events1.addAll(OBUtils.getInstance().randomlySortedArray(events2));
+        events1.addAll(OBUtils.randomlySortedArray(events2));
         addToEventData(events1);
     }
 
@@ -491,13 +492,13 @@ public class OC_Lg extends OC_SectionController
         for(int i=0; i<maxTrials; i++)
         {
             if(i%phonemeList.size() == 0)
-                phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
+                phonemeList = OBUtils.randomlySortedArray(phonemeList);
 
             events1.add(eventDataSize(OB_Maths.randomInt(size-1, size),
                     phonemeList.get(i%phonemeList.size())));
         }
 
-        addToEventData(OBUtils.getInstance().randomlySortedArray(events1));
+        addToEventData(OBUtils.randomlySortedArray(events1));
     }
 
     public void finalisePrepare()
@@ -713,7 +714,7 @@ public class OC_Lg extends OC_SectionController
                     if(shutter.propertyValue("colour") != null)
                     {
                         starPath.setFillColor((int) shutter.propertyValue("colour"));
-                        starPath.setStrokeColor(OBUtils.getInstance().highlightedColour((int) shutter.propertyValue("colour")));
+                        starPath.setStrokeColor(OBUtils.highlightedColour((int) shutter.propertyValue("colour")));
                     }
 
                     attachControl(starCopy);

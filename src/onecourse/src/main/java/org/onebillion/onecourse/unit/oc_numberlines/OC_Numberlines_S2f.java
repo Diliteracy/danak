@@ -48,11 +48,11 @@ public class OC_Numberlines_S2f extends OC_SectionController
         divPositions = new ArrayList<>();
         correctNums = new ArrayList<>();
         singleMode = orderMode = false;
-        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
+        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
         //objectDict.get("workrect").show();
-        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),11,0,OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maincolour")),
-                OBUtils.getInstance().colorFromRGBString(eventAttributes.get("divcolour")),numColour, this);
+        OC_Numberlines_Additions.drawNumberLine(objectDict.get("numberline"),11,0,OBUtils.colorFromRGBString(eventAttributes.get("maincolour")),
+                OBUtils.colorFromRGBString(eventAttributes.get("divcolour")),numColour, this);
         OBPath mainline = (OBPath)objectDict.get("mainline");
         mainline.hide();
         mainline.setStrokeEnd(0);
@@ -122,7 +122,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         }
         else if(eventAttributes.get("target").equals("num"))
         {
-            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("order")))
+            if(OBUtils.getBooleanValue(eventAttributes.get("order")))
                 orderMode = true;
             else
                 orderMode = false;
@@ -135,7 +135,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         {
             eventTargets.addAll(filterControls("num_.*"));
             hiliteNum = objectDict.get(String.format("num_%s",eventAttributes.get("hilitenum")));
-            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("single")))
+            if(OBUtils.getBooleanValue(eventAttributes.get("single")))
                 singleMode = true;
             else
                 singleMode = false;
@@ -147,7 +147,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         else if(eventAttributes.get("target").equals("box"))
         {
             String[] dropLocs = eventAttributes.get("droplocs").split(",");
-            int startnum = OBUtils.getInstance().getIntValue(eventAttributes.get("startnum"));
+            int startnum = OBUtils.getIntValue(eventAttributes.get("startnum"));
             for(int i=0; i<=10; i++)
             {
                 PointF startPoint = OB_Maths.locationForRect(Float.valueOf(dropLocs[i*2]),Float.valueOf(dropLocs[(i*2)+1]), objectDict.get("bottombar").frame());
@@ -339,7 +339,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void checkDot(OBPath cont) throws Exception
     {
         playAudio(null);
-        cont.setFillColor(OBUtils.getInstance().highlightedColour(cont.fillColor()));
+        cont.setFillColor(OBUtils.highlightedColour(cont.fillColor()));
         playSfxAudio("dot_touch", false);
         eventTargets.remove(cont);
         if (eventTargets.size() == 0)
@@ -665,7 +665,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         loadPointer(POINTER_LEFT);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.3f);
-        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",1,true);
         waitForSecs(0.3f);
         pointerPoint(3,hiliteColour);
@@ -686,7 +686,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2p() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -702,7 +702,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2r() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -763,7 +763,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
         loadPointer(POINTER_LEFT);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.3f);
-        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",1,true);
         waitForSecs(0.5f);
         thePointer.hide();
@@ -779,7 +779,7 @@ public class OC_Numberlines_S2f extends OC_SectionController
     public void demo2za() throws Exception
     {
         loadPointer(POINTER_LEFT);
-        pointerPoint(OBUtils.getInstance().getIntValue(eventAttributes.get("hilitenum")),Color.RED);
+        pointerPoint(OBUtils.getIntValue(eventAttributes.get("hilitenum")),Color.RED);
         playAudioScene("DEMO",0,true);
         waitForSecs(0.5f);
         thePointer.hide();

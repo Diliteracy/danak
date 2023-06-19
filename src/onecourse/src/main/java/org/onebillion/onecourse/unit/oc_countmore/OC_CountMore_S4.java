@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimParabola;
 import org.onebillion.animation.OBAnimationGroup;
@@ -39,7 +40,7 @@ public class OC_CountMore_S4 extends OC_SectionController
         loadEvent("master");
         loadNumbers();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_highlight"));
+        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("colour_highlight"));
         setSceneXX(currentEvent());
         currentNum = 9;
         OBPath line = (OBPath)objectDict.get("dot_line");
@@ -172,7 +173,7 @@ public class OC_CountMore_S4 extends OC_SectionController
         numbers = new ArrayList<>();
         boxes = new ArrayList<>();
         OBControl numbox = objectDict.get("numbox");
-        List<String> locs = OBUtils.getInstance().randomlySortedArray(OBMisc.arrayOfStringsWithRoot("", 1, 10));
+        List<String> locs = OBUtils.randomlySortedArray(OBMisc.arrayOfStringsWithRoot("", 1, 10));
         for(int i = 0; i<10; i++)
         {
             OBControl box = new OBControl();
@@ -183,7 +184,7 @@ public class OC_CountMore_S4 extends OC_SectionController
             box.setPosition(OB_Maths.locationForRect(1/10.0f ,0.5f,numbox.frame()));
             box.setLeft(numbox.position().x - (5-i)*(box.width() - box.borderWidth));
 
-            OBLabel label =  new OBLabel(String.format("%s",(i+1)*2),OBUtils.getInstance().standardTypeFace(),65.0f*numbox.height()/85.0f);
+            OBLabel label =  new OBLabel(String.format("%s",(i+1)*2), AssetUtils.INSTANCE.getStandardTypeFace(),65.0f*numbox.height()/85.0f);
             label.setColour(Color.BLACK);
             label.setPosition(OBMisc.copyPoint(box.position()));
             box.setZPosition(1.5f);
@@ -266,7 +267,7 @@ public class OC_CountMore_S4 extends OC_SectionController
     public void demo4d() throws Exception
     {
         float delay = 0.9f;
-        for (OBControl obj : OBUtils.getInstance().randomlySortedArray(numbers))
+        for (OBControl obj : OBUtils.randomlySortedArray(numbers))
         {
             animdrop(obj,1);
             waitForSecs(delay + 0.1f);

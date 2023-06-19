@@ -14,7 +14,7 @@ import android.text.DynamicLayout;
 import android.text.SpannableStringBuilder;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -288,8 +288,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         }
 
         currentTheme = name;
-        String fontPath = String.format("%s", themeData.get("font"));
-        currentTypeface = FileUtils.getInstance().createTypeFaceFromAssets(fontPath);
+        currentTypeface = AssetUtils.INSTANCE.getStandardTypeFace();
         currentTypeSize = applyGraphicScale(50f) * textScale;
 
         textBox.setTypeFace(currentTypeface);
@@ -326,8 +325,8 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         float height = keyNormal.height();
         float minLeft = keyboardRect.left() + buttonDistance;
         float maxRight = minLeft;
-        Typeface typeface = FileUtils.getInstance().createTypeFaceFromAssets("onebillionreader-Regular.otf");
-        Typeface specialtypeface = FileUtils.getInstance().createTypeFaceFromAssets("onebillionreader-Regular.otf");
+        Typeface typeface = AssetUtils.INSTANCE.getStandardTypeFace();
+        Typeface specialtypeface = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = 36f * height / 60f;
         float specialfontSize = 30f * height / 60f;
         for (List<String> lettersRow : letters) {
@@ -728,7 +727,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
 
         List<String> names = mediasNamesForNewFile(MEDIA_TEXT);
         String thumbname = names.get(0);
-        String thumbpath = FileUtils.getInstance().pathToMedia(thumbname);
+        String thumbpath = AssetUtils.INSTANCE.getPathToMedia(thumbname);
         String mediaData = null;
 
         try {
@@ -799,7 +798,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
         OBLabel label = (OBLabel) key.objectDict.get("label");
         String attr = (String) targetButton.attributes().get("font_colour");
         if (label != null && attr != null) {
-            label.setColour(OBUtils.getInstance().colorFromRGBString((String) targetButton.attributes().get("font_colour")));
+            label.setColour(OBUtils.colorFromRGBString((String) targetButton.attributes().get("font_colour")));
         }
 
     }

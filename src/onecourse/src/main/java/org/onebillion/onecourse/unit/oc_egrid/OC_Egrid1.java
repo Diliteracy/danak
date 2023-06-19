@@ -29,11 +29,11 @@ public class OC_Egrid1 extends OC_Egrid
         events = Arrays.asList("1","2");
         loadAudioXML(getConfigPath("egrid1audio.xml"));
         searchMode = false;
-        demo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        demo = OBUtils.getBooleanValue(parameters.get("demo"));
         wordLabels2 = new ArrayList<>();
         wordLabels2.addAll(wordLabels);
         targetPhonemes = new ArrayList<>();
-        for(OBLabel label : OBUtils.getInstance().randomlySortedArray(wordLabels))
+        for(OBLabel label : OBUtils.randomlySortedArray(wordLabels))
         {
             targetPhonemes.add((OBPhoneme)label.propertyValue("phoneme"));
         }

@@ -72,7 +72,7 @@ public class OC_Pws3 extends OC_Pws {
         prepareLabelsForPatternDict(patternDict);
         loadTable();
         wordBag.prepareWithObjects((List<OBControl>) (Object) targetLabels);
-        loadEventList(OBUtils.getInstance().getBooleanValue(parameters.get("pattern")), false);
+        loadEventList(OBUtils.getBooleanValue(parameters.get("pattern")), false);
     }
 
     public void prepareLabelsForPatternDict(Map<String, List<String>> patternDict) {
@@ -82,7 +82,7 @@ public class OC_Pws3 extends OC_Pws {
         patternColumns = new LinkedHashMap<>();
         float minScale = 1;
         OBControl fitBox = objectDict.get("word_size");
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
         for (String key : patternDict.keySet()) {
             patternColumns.put(key, new ArrayList<OBLabel>());
             tempDict.put(key, new ArrayList<OBLabel>());
@@ -122,7 +122,7 @@ public class OC_Pws3 extends OC_Pws {
                 }
             }
             if (arr.size() > 0)
-                targetLabels.addAll(OBUtils.getInstance().randomlySortedArray(arr));
+                targetLabels.addAll(OBUtils.randomlySortedArray(arr));
             if (!dataFound)
                 scan = false;
         }
@@ -181,7 +181,7 @@ public class OC_Pws3 extends OC_Pws {
             attachControl(headerBox);
             screenColumnsHeaders.put(pattern, headerBox);
             columnBox.setOpacity(0.2f);
-            OBLabel label = new OBLabel(String.format(patternAtEnd ? "_%s" : "%s_", pattern), OBUtils.getInstance().StandardReadingFontOfSize(fontSize));
+            OBLabel label = new OBLabel(String.format(patternAtEnd ? "_%s" : "%s_", pattern), OBUtils.StandardReadingFontOfSize(fontSize));
             label.setColour(eventColours.get("normal"));
             label.setPosition(headerBox.position());
 

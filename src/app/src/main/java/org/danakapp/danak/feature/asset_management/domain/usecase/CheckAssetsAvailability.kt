@@ -16,10 +16,12 @@ class CheckAssetsAvailability @Inject constructor(
     operator fun invoke(): Resource<Boolean> {
         try {
             // if dev variant is currently being used then assume all assets are already available.
-            if (assetManagementRepository.getAssetsDeliveryType() == AssetsDeliveryType.DEV)
+            if (assetManagementRepository.getAvailableAssetsDeliveryTypes()
+                    .contains(AssetsDeliveryType.DEV)
+            )
                 return Resource.Success(true)
 
-            return Resource.Success(assetManagementRepository.isAssetsAvailableOnDevice())
+            return Resource.Success(assetManagementRepository.areAssetsReady())
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
