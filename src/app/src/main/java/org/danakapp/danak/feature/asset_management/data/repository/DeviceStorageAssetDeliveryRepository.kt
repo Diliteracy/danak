@@ -47,7 +47,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
         assetsExtraDataManager.addAssetsToNeededAssets(
             assetsInfo.files.map {
-                Pair(it.checksum, it.path)
+                Pair(it.path, it.checksum)
             }
         )
         assetsExtraDataManager.addAssetsToUnneededAssets(

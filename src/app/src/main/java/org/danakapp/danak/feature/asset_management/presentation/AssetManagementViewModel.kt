@@ -167,7 +167,7 @@ class AssetManagementViewModel @Inject constructor(
 
         workManager.enqueueUniqueWork(
             Constants.ASSETS_ONLINE_INSTALLATION_WORKER,
-            ExistingWorkPolicy.KEEP,
+            ExistingWorkPolicy.REPLACE,
             onlineAssetsInstallationWorkRequest
         )
 

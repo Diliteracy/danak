@@ -98,7 +98,6 @@ object NetworkModule {
         }
         httpClient.dispatcher(Dispatcher().apply { maxRequests = 100 })
         httpClient
-            .callTimeout(60, TimeUnit.SECONDS)
             .connectTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)

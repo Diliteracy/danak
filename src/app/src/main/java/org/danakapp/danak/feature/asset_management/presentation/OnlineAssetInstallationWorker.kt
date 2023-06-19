@@ -13,6 +13,9 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.*
 import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
@@ -81,28 +84,34 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             notificationManager.cancel(Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID)
 
             var result: Result? = null
-            installAssetsOnline().collect {
-                when (it) {
-                    InstallAssetsOnline.State.Preparing -> {
-                        notifyPreparingState()
-                    }
-                    is InstallAssetsOnline.State.Installing -> {
-                        notifyInstallingState(it.installedAssetsSize, it.totalAssetsSize)
-                    }
-                    InstallAssetsOnline.State.Completed -> {
-                        notifyCompletedState()
+            val maxRetryCount = 10L
+            val retryDelayMillis = 10000L
+            installAssetsOnline()
+                .mapLatest {
+                    when (it) {
+                        InstallAssetsOnline.State.Preparing -> {
+                            notifyPreparingState()
+                        }
+                        is InstallAssetsOnline.State.Installing -> {
+                            notifyInstallingState(it.installedAssetsSize, it.totalAssetsSize)
+                        }
+                        InstallAssetsOnline.State.Completed -> {
+                            notifyCompletedState()
 
-                        result = Result.success()
-                        return@collect
-                    }
-                    is InstallAssetsOnline.State.Failed -> {
-                        notifyFailedState(it.throwable)
+                            result = Result.success()
+                        }
+                        is InstallAssetsOnline.State.Failed -> {
+                            notifyFailedState(it.throwable)
 
-                        result = Result.retry()
-                        return@collect
+                            result = Result.retry()
+                            delay(retryDelayMillis)
+                            throw it.throwable
+                        }
                     }
                 }
-            }
+                .retry(maxRetryCount)
+                .flowOn(Dispatchers.Main)
+                .collect()
             result ?: Result.failure()
         } catch (e: Exception) {
             Result.failure()

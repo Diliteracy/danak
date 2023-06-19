@@ -19,6 +19,7 @@ import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryTy
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import java.io.File
+import java.io.InputStream
 import javax.inject.Inject
 
 class Http2AssetDeliveryRepository @Inject constructor(
@@ -59,7 +60,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             assetsExtraDataManager.totalAssetsSize = assetsInfo.size
             assetsExtraDataManager.addAssetsToNeededAssets(
                 assetsInfo.files.map {
-                    Pair(it.checksum, it.path)
+                    Pair(it.path, it.checksum)
                 }
             )
 
@@ -74,12 +75,12 @@ class Http2AssetDeliveryRepository @Inject constructor(
             assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
             assetsExtraDataManager.addAssetsToNeededAssets(
                 assetsInfo.updates.map {
-                    Pair(it.checksum, it.path)
+                    Pair(it.path, it.checksum)
                 }
             )
             assetsExtraDataManager.addAssetsToUnneededAssets(
                 assetsInfo.deletes.map {
-                    Pair(it.checksum, it.path)
+                    Pair(it.path, it.checksum)
                 }
             )
 
@@ -100,8 +101,8 @@ class Http2AssetDeliveryRepository @Inject constructor(
             AssetsInstallationStatus(totalNeededAssetsSize, installedNeededAssetsSize)
         send(assetsInstallationStatus)
 
-        val concurrentDownloadCount = 100
-        val maxRetryCount = 50
+        val concurrentDownloadCount = 4
+        val maxRetryCount = 5
         val retryDelayMillis = 5000L
 
         val semaphore = Semaphore(concurrentDownloadCount)
@@ -121,27 +122,28 @@ class Http2AssetDeliveryRepository @Inject constructor(
                         var retryCount = 0
                         while (true) {
                             var progressBytes = 0L
+                            var inputStream: InputStream? = null
                             try {
-                                response.byteStream().use { inputStream ->
-                                    destinationFile.outputStream().use { outputStream ->
-                                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                                        var bytes = inputStream.read(buffer)
-                                        while (bytes >= 0) {
-                                            outputStream.write(buffer, 0, bytes)
-                                            progressBytes += bytes
-                                            bytes = inputStream.read(buffer)
-                                            installedNeededAssetsSize += bytes
-                                            assetsInstallationStatus =
-                                                assetsInstallationStatus.copy(
-                                                    installedAssetsSize = installedNeededAssetsSize
-                                                )
-                                            send(assetsInstallationStatus)
-                                        }
+                                inputStream = response.byteStream()
+                                destinationFile.outputStream().use { outputStream ->
+                                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                                    var bytes = inputStream.read(buffer)
+                                    while (bytes >= 0) {
+                                        outputStream.write(buffer, 0, bytes)
+                                        progressBytes += bytes
+                                        bytes = inputStream.read(buffer)
+                                        installedNeededAssetsSize += bytes
+                                        assetsInstallationStatus =
+                                            assetsInstallationStatus.copy(
+                                                installedAssetsSize = installedNeededAssetsSize
+                                            )
+                                        send(assetsInstallationStatus)
                                     }
+                                    outputStream.flush()
                                 }
                                 assetsExtraDataManager.installedAssetsSize =
                                     installedNeededAssetsSize
-                                val assetInfoPair = Pair(assetInfo.checksum, assetInfo.path)
+                                val assetInfoPair = Pair(assetInfo.path, assetInfo.checksum)
                                 assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(
                                     assetInfoPair
                                 )
@@ -166,6 +168,8 @@ class Http2AssetDeliveryRepository @Inject constructor(
                                     throw e
                                 }
                                 delay(retryDelayMillis)
+                            } finally {
+                                inputStream?.close()
                             }
                         }
                     } catch (e: Exception) {
@@ -189,7 +193,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             if (file.exists()) {
                 file.delete()
             }
-            val asset = Pair(it.checksum, it.path)
+            val asset = Pair(it.path, it.checksum)
             assetsExtraDataManager.removeAssetFromAvailableAssetsOnDevice(asset)
             assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
         }
