@@ -7,6 +7,7 @@ import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
+import org.danakapp.danak.core.asset.legacy.dbstorage.AssetService
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.di.qualifiers.Api
@@ -26,7 +27,8 @@ class Http2AssetDeliveryRepository @Inject constructor(
     @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
     private val assetsExtraDataManager: AssetsExtraDataManager,
-    private val unitExtraDataManager: UnitExtraDataManager
+    private val unitExtraDataManager: UnitExtraDataManager,
+    private val assetService: AssetService
 ) : AssetDeliveryRepository {
     override fun getAssetsDeliveryType() = AssetsDeliveryType.HTTP2
 
@@ -51,46 +53,35 @@ class Http2AssetDeliveryRepository @Inject constructor(
         val currentVersionCode = BuildConfig.VERSION_CODE
         val lastInstalledVersionCode = assetsExtraDataManager.lastInstalledVersionCode
 
-        return if (lastInstalledVersionCode == -1) {
-            val assetsInfo = assetApiService.getAssetsInfo(
-                token = "Bearer $assetDownloaderToken",
-                versionCode = currentVersionCode
-            )
+        if (lastInstalledVersionCode == -1) {
+            getLastInstalledVersionCodeFromLegacyDatabase()?.let {
+                assetsExtraDataManager.lastInstalledVersionCode = it
 
-            assetsExtraDataManager.totalAssetsSize = assetsInfo.size
-            assetsExtraDataManager.addAssetsToNeededAssets(
-                assetsInfo.files.map {
-                    Pair(it.path, it.checksum)
-                }
-            )
+                val assetsInfo = assetApiService.getAssetsInfo(
+                    token = "Bearer $assetDownloaderToken",
+                    versionCode = it
+                )
+                assetsExtraDataManager.totalAssetsSize = assetsInfo.size
+                assetsExtraDataManager.addAssetsToAvailableAssetsOnDevice(
+                    assetsInfo.files.map { assetInfo ->
+                        Pair(assetInfo.path, assetInfo.checksum)
+                    }
+                )
 
-            assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
-        } else {
-            val assetsInfo = assetApiService.getAssetsInfo(
-                token = "Bearer $assetDownloaderToken",
-                fromVersionCode = lastInstalledVersionCode,
-                toVersionCode = currentVersionCode
-            )
-
-            assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
-            assetsExtraDataManager.addAssetsToNeededAssets(
-                assetsInfo.updates.map {
-                    Pair(it.path, it.checksum)
-                }
-            )
-            assetsExtraDataManager.addAssetsToUnneededAssets(
-                assetsInfo.deletes.map {
-                    Pair(it.path, it.checksum)
-                }
-            )
-
-            assetsInfo.updates.map {
-                it.toAssetInfo(shouldDelete = false)
-            } + assetsInfo.deletes.map {
-                it.toAssetInfo(
-                    shouldDelete = true
+                return retrieveUpdateAssetsInfo(
+                    assetDownloaderToken,
+                    lastInstalledVersionCode,
+                    currentVersionCode
                 )
             }
+
+            return retrieveFirstInstallationAssetsInfo(assetDownloaderToken, currentVersionCode)
+        } else {
+            return retrieveUpdateAssetsInfo(
+                assetDownloaderToken,
+                lastInstalledVersionCode,
+                currentVersionCode
+            )
         }
     }
 
@@ -196,6 +187,61 @@ class Http2AssetDeliveryRepository @Inject constructor(
             val asset = Pair(it.path, it.checksum)
             assetsExtraDataManager.removeAssetFromAvailableAssetsOnDevice(asset)
             assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
+        }
+    }
+
+    private fun getLastInstalledVersionCodeFromLegacyDatabase(): Int? {
+        return assetService.lastBundle?.version
+    }
+
+    private suspend fun retrieveFirstInstallationAssetsInfo(
+        assetDownloaderToken: String,
+        currentVersionCode: Int
+    ): List<AssetInfo> {
+        val assetsInfo = assetApiService.getAssetsInfo(
+            token = "Bearer $assetDownloaderToken",
+            versionCode = currentVersionCode
+        )
+
+        assetsExtraDataManager.totalAssetsSize = assetsInfo.size
+        assetsExtraDataManager.addAssetsToNeededAssets(
+            assetsInfo.files.map {
+                Pair(it.path, it.checksum)
+            }
+        )
+
+        return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
+    }
+
+    private suspend fun retrieveUpdateAssetsInfo(
+        assetDownloaderToken: String,
+        lastInstalledVersionCode: Int,
+        currentVersionCode: Int
+    ): List<AssetInfo> {
+        val assetsInfo = assetApiService.getAssetsInfo(
+            token = "Bearer $assetDownloaderToken",
+            fromVersionCode = lastInstalledVersionCode,
+            toVersionCode = currentVersionCode
+        )
+
+        assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
+        assetsExtraDataManager.addAssetsToNeededAssets(
+            assetsInfo.updates.map {
+                Pair(it.path, it.checksum)
+            }
+        )
+        assetsExtraDataManager.addAssetsToUnneededAssets(
+            assetsInfo.deletes.map {
+                Pair(it.path, it.checksum)
+            }
+        )
+
+        return assetsInfo.updates.map {
+            it.toAssetInfo(shouldDelete = false)
+        } + assetsInfo.deletes.map {
+            it.toAssetInfo(
+                shouldDelete = true
+            )
         }
     }
 }
