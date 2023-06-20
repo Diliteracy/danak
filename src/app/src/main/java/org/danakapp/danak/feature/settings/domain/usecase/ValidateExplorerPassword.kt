@@ -28,8 +28,8 @@ class ValidateExplorerPassword @Inject constructor(
                     Resource.Success(1)
                 !StringUtils.isNumeric(pageNumber) ->
                     Resource.Error(StringResource(R.string.error_page_number_must_be_numeric))
-                Integer.parseInt(pageNumber) < 0 ->
-                    Resource.Error(StringResource(R.string.error_page_number_cannot_be_less_than_zero))
+                Integer.parseInt(pageNumber) <= 0 ->
+                    Resource.Error(StringResource(R.string.error_page_number_cannot_be_less_than_or_equal_to_zero))
                 Integer.parseInt(pageNumber) > pagesCount ->
                     Resource.Error(StringResource(R.string.error_page_number_cannot_be_more_than_pages_count))
                 else -> Resource.Success(Integer.parseInt(pageNumber))
