@@ -117,6 +117,7 @@ class PlayZoneFragment : Fragment() {
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.UNIT_REQUEST_KEY
                                 ) { _, bundle ->

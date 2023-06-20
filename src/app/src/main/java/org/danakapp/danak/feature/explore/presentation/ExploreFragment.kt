@@ -91,6 +91,7 @@ class ExploreFragment : Fragment() {
                         when (it) {
                             is ExploreViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         menu.animateStarToSmallIcon(
