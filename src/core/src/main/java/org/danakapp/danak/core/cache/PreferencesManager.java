@@ -7,11 +7,13 @@ public class PreferencesManager {
     private final PlayZoneMediaManager playZoneMediaManager;
     private final UnitExtraDataManager unitExtraDataManager;
     private final AssetsExtraDataManager assetsExtraDataManager;
+    private final AppVersionExtraDataManager appVersionExtraDataManager;
 
     private PreferencesManager(Context context) {
         playZoneMediaManager = new PlayZoneMediaManager(context);
         unitExtraDataManager = new UnitExtraDataManager(context);
         assetsExtraDataManager = new AssetsExtraDataManager(context);
+        appVersionExtraDataManager = new AppVersionExtraDataManager(context);
     }
 
     public static void createInstance(Context context) {
@@ -32,5 +34,9 @@ public class PreferencesManager {
 
     public AssetsExtraDataManager getAssetsExtraDataManager() {
         return assetsExtraDataManager;
+    }
+
+    public AppVersionExtraDataManager getAppVersionExtraDataManager() {
+        return appVersionExtraDataManager;
     }
 }

@@ -29,7 +29,9 @@ import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneReposit
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalSettingsRepository
 import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
+import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
 import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
@@ -145,4 +147,16 @@ abstract class RepositoryModule {
     abstract fun bindProgressMonitoringRepository(
         remoteProgressMonitoringRepository: RemoteProgressMonitoringRepository
     ): ProgressMonitoringRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartUpInAppUpdateRepository(
+        remoteInAppUpdateRepository: RemoteInAppUpdateRepository
+    ): InAppUpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindInAppUpdateRepository(
+        remoteInAppUpdateRepository: org.danakapp.danak.feature.in_app_update.data.repository.RemoteInAppUpdateRepository
+    ): org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
 }
