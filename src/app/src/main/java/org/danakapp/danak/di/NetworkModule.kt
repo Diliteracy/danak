@@ -17,6 +17,7 @@ import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
+import org.danakapp.danak.feature.startup.data.data_source.remote.AppVersionApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
@@ -69,6 +70,13 @@ object NetworkModule {
     @Api
     fun provideAssetApiService(@Api retrofit: Retrofit): AssetApiService {
         return retrofit.create(AssetApiService::class.java)
+    }
+
+    @Singleton
+    @Provides
+    @Api
+    fun provideAppVersionApiService(@Api retrofit: Retrofit): AppVersionApiService {
+        return retrofit.create(AppVersionApiService::class.java)
     }
 
     @Singleton

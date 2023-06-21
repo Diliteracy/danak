@@ -6,6 +6,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import org.danakapp.danak.core.cache.AppVersionExtraDataManager
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import org.danakapp.danak.core.cache.PreferencesManager
@@ -38,5 +39,11 @@ object PreferencesModule {
     @Singleton
     fun provideAssetsExtraDataManager(preferencesManager: PreferencesManager): AssetsExtraDataManager {
         return preferencesManager.assetsExtraDataManager
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppVersionExtraDataManager(preferencesManager: PreferencesManager): AppVersionExtraDataManager {
+        return preferencesManager.appVersionExtraDataManager
     }
 }

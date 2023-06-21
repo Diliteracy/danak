@@ -7,6 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
@@ -16,6 +17,7 @@ import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
 import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
+import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
@@ -33,6 +35,7 @@ class StartupViewModel @Inject constructor(
     private val checkAssetsAvailability: CheckAssetsAvailability,
     private val isActiveListCompleted: IsActiveListCompleted,
     private val shouldUpdateListsAndUnitsInDatabase: ShouldUpdateListsAndUnitsInDatabase,
+    private val shouldAskForNewUpdate: ShouldAskForNewUpdate,
     private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
@@ -42,6 +45,15 @@ class StartupViewModel @Inject constructor(
         var sessionData = SessionData()
 
         viewModelScope.launch {
+            if (
+                shouldAskForNewUpdate(BuildConfig.VERSION_CODE) ==
+                ShouldAskForNewUpdate.State.ShouldAskForNewUpdate
+            ) {
+                // stop assets installation process because a new version is ready to install
+                workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
+                _uiEvents.send(StartupUiEvents.NewUpdateIsAvailable)
+                return@launch
+            }
             when (val assetsResource = checkAssetsAvailability()) {
                 is Resource.Error -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
@@ -176,6 +188,24 @@ class StartupViewModel @Inject constructor(
         )
     }
 
+    fun startInAppUpdateWorker() {
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+
+        val inAppUpdateWorkerRequest = PeriodicWorkRequest.Builder(
+            InAppUpdateWorker::class.java,
+            1,
+            TimeUnit.DAYS
+        ).setConstraints(constraints).build()
+
+        workManager.enqueueUniquePeriodicWork(
+            Constants.IN_APP_UPDATE_WORKER,
+            ExistingPeriodicWorkPolicy.KEEP,
+            inAppUpdateWorkerRequest
+        )
+    }
+
     sealed class StartupUiEvents {
         data class AssetsNotComplete(val sessionData: SessionData) : StartupUiEvents()
 
@@ -194,5 +224,7 @@ class StartupViewModel @Inject constructor(
 
         data class StudyWorkDayIsNotComplete(val sessionData: SessionData) :
             StartupUiEvents()
+
+        object NewUpdateIsAvailable : StartupUiEvents()
     }
 }

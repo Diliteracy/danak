@@ -308,4 +308,15 @@
         app:exitAnim="@anim/nav_default_exit_anim"
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
         app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    <fragment
+        android:id="@+id/inAppUpdateFragment"
+        android:name="org.danakapp.danak.feature.in_app_update.presentation.InAppUpdateFragment"
+        android:label="InAppUpdateFragment" />
+    <action
+        android:id="@+id/action_global_inAppUpdateFragment"
+        app:destination="@id/inAppUpdateFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
 </navigation>
