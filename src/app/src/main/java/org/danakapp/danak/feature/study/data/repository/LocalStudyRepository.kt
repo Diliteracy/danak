@@ -21,7 +21,7 @@ class LocalStudyRepository @Inject constructor(
         unitExtraDataManager.isWorkDayCompleted(userId, listId)
 
     override suspend fun isStudyWorkDayChanged(userId: Long, listId: Long) =
-        DayHelper.getCurrentDay() > unitExtraDataManager.getLastWorkDay(userId, listId)
+        DayHelper.getCurrentDay() != unitExtraDataManager.getLastWorkDay(userId, listId)
 
     override suspend fun resetStudyWorkDay(userId: Long, listId: Long) {
         unitExtraDataManager.resetCompletedGridMenuUnitIndexes(userId, listId)
