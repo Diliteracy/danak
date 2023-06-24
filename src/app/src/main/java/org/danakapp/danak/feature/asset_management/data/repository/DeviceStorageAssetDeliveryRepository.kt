@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.asset.AssetUtils
+import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
@@ -28,9 +29,9 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
         if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
             return storedNeededAssetsInfo.map {
-                AssetInfo(checksum = it.first, path = it.second, shouldDelete = false)
+                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
             } + storedUnneededAssetsInfo.map {
-                AssetInfo(checksum = it.first, path = it.second, shouldDelete = true)
+                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = true)
             }
         }
 
@@ -47,7 +48,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
         assetsExtraDataManager.addAssetsToNeededAssets(
             assetsInfo.files.map {
-                Pair(it.path, it.checksum)
+                AssetFile(path = it.path, checksum = it.checksum)
             }
         )
         assetsExtraDataManager.addAssetsToUnneededAssets(
@@ -98,7 +99,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
 
     override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
         assetsExtraDataManager.unneededAssets.forEach {
-            val filePath = it.second.substringAfter("/")
+            val filePath = it.path.substringAfter("/")
             val file = File(filePath)
             if (file.exists()) {
                 file.delete()

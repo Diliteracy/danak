@@ -35,26 +35,26 @@ public class AssetsExtraDataManager {
         this.unneededAssetsPrefs = context.getSharedPreferences(UNNEEDED_ASSETS, Context.MODE_PRIVATE);
     }
 
-    public void addAssetToAvailableAssetsOnDevice(Pair<String, String> assetToBeAdded) {
+    public void addAssetToAvailableAssetsOnDevice(AssetFile assetToBeAdded) {
         availableAssetsOnDevicePrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
 
-    public void addAssetsToAvailableAssetsOnDevice(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToAvailableAssetsOnDevice(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = availableAssetsOnDevicePrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
     }
 
-    public void removeAssetFromAvailableAssetsOnDevice(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromAvailableAssetsOnDevice(AssetFile assetToBeRemoved) {
         availableAssetsOnDevicePrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
     }
 
@@ -62,35 +62,35 @@ public class AssetsExtraDataManager {
         availableAssetsOnDevicePrefs.edit().clear().apply();
     }
 
-    public List<Pair<String, String>> getAvailableAssetsOnDevice() {
+    public List<AssetFile> getAvailableAssetsOnDevice() {
         Map<String, String> prefsData = (Map<String, String>) availableAssetsOnDevicePrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }
 
-    public void addAssetToNeededAssets(Pair<String, String> assetToBeAdded) {
+    public void addAssetToNeededAssets(AssetFile assetToBeAdded) {
         neededAssetsPrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
 
-    public void addAssetsToNeededAssets(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToNeededAssets(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = neededAssetsPrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
     }
 
-    public void removeAssetFromNeededAssets(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromNeededAssets(AssetFile assetToBeRemoved) {
         neededAssetsPrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
     }
 
@@ -98,43 +98,43 @@ public class AssetsExtraDataManager {
         neededAssetsPrefs.edit().clear().apply();
     }
 
-    public List<Pair<String, String>> getNeededAssets() {
+    public List<AssetFile> getNeededAssets() {
         Map<String, String> prefsData = (Map<String, String>) neededAssetsPrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }
 
-    public void addAssetToUnneededAssets(Pair<String, String> assetToBeAdded) {
+    public void addAssetToUnneededAssets(AssetFile assetToBeAdded) {
         unneededAssetsPrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
 
-    public void addAssetsToUnneededAssets(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToUnneededAssets(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = unneededAssetsPrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
     }
 
-    public void removeAssetFromUnneededAssets(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromUnneededAssets(AssetFile assetToBeRemoved) {
         unneededAssetsPrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
     }
 
-    public List<Pair<String, String>> getUnneededAssets() {
+    public List<AssetFile> getUnneededAssets() {
         Map<String, String> prefsData = (Map<String, String>) unneededAssetsPrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }
