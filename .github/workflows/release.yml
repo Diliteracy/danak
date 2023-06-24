@@ -89,7 +89,7 @@ jobs:
           url: 'https://api.danakapp.org/api/upload-apk'
           method: 'POST'
           bearerToken: ${{ fromJson(steps.authentication.outputs.response).id_token }}
-          file: "${{ github.workspace }}/src/app/build/outputs/apk/Child/release/Danak-v${{ github.ref_name }}.apk"
+          files: '{ "file": "${{ github.workspace }}/src/app/build/outputs/apk/Child/release/Danak-v${{ github.ref_name }}.apk" }'
 
       - uses: actions/upload-artifact@v3
         with:
