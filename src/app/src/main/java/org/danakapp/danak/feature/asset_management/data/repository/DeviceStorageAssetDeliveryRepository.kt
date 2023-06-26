@@ -98,14 +98,12 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
     }
 
     override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
-        assetsExtraDataManager.unneededAssets.forEach {
-            val filePath = it.path.substringAfter("/")
-            val file = File(filePath)
-            if (file.exists()) {
-                file.delete()
-            }
-            assetsExtraDataManager.removeAssetFromAvailableAssetsOnDevice(it)
-            assetsExtraDataManager.removeAssetFromUnneededAssets(it)
-        }
+        // delete all asset files on device
+        AssetUtils.assetsRoot.deleteRecursively()
+        AssetUtils.assetsRoot.mkdirs()
+
+        // remove assets' info from shared preferences
+        assetsExtraDataManager.removeAllAssetsFromAvailableAssetsOnDevice()
+        assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
     }
 }

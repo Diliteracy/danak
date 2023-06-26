@@ -130,6 +130,10 @@ public class AssetsExtraDataManager {
         ).apply();
     }
 
+    public void removeAllAssetsFromUnNeededAssets() {
+        unneededAssetsPrefs.edit().clear().apply();
+    }
+
     public List<AssetFile> getUnneededAssets() {
         Map<String, String> prefsData = (Map<String, String>) unneededAssetsPrefs.getAll();
         List<AssetFile> result = new ArrayList<>();
