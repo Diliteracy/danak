@@ -30,7 +30,7 @@ public class OC_CountMore_S2 extends OC_SectionController
         {
             OBGroup control = (OBGroup) con;
             OBPath path = (OBPath) control.objectDict.get("background");
-            path.setFillColor(OBUtils.getInstance().colorFromRGBString((String) control.attributes().get("colour")));
+            path.setFillColor(OBUtils.colorFromRGBString((String) control.attributes().get("colour")));
             OBMisc.insertLabelIntoGroup(control, Integer.valueOf((String) control.attributes().get("num")), 42.0f * control.height() / 105.0f,
                     Color.BLACK, control.objectDict.get("door").getWorldPosition(), this);
             control.objectDict.get("number").hide();

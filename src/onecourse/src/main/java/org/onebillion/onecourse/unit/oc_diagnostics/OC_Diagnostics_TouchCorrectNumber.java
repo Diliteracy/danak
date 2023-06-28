@@ -48,7 +48,7 @@ public class OC_Diagnostics_TouchCorrectNumber extends OC_Diagnostics_TouchCorre
         {
             OBControl numberBox = objectDict.get(String.format("label%s", i + 1));
             String number = currentQuestion.distractors.get(i);
-            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
             numberLabel.setProperty("number", number);
             touchables.add(numberLabel);
             //
@@ -83,19 +83,19 @@ public class OC_Diagnostics_TouchCorrectNumber extends OC_Diagnostics_TouchCorre
         List pickedAnswers = new ArrayList<>();
         for (int i = 0; i < totalQuestions; i++)
         {
-            List randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List randomParameters = OBUtils.randomlySortedArray(allParameters);
             List selectedParameters = randomParameters.subList(0, Math.min(randomParameters.size(), possibleAnswerCount));
             List unitsUsed = new ArrayList<>();
             //
             String correctAnswer;
             do
             {
-                correctAnswer = (String) OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+                correctAnswer = (String) OBUtils.randomlySortedArray(selectedParameters).get(0);
             }
             while (pickedAnswers.contains(correctAnswer));
             //
             pickedAnswers.add(correctAnswer);
-            List distractors = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List distractors = OBUtils.randomlySortedArray(allParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

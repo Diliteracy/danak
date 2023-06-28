@@ -144,7 +144,7 @@ public class OC_Counting5and10_S5 extends OC_Generic_Event
             RectF rect1 = new RectF(pt.x, pt.y, group.width(), group.height());
             PointF worldPosition = group.getWorldPosition();
             RectF rect2 = new RectF(worldPosition.x, worldPosition.y, group.width(), group.height());
-            if (OBUtils.getInstance().RectOverlapRatio(rect1, rect2) > 0.05) return false;
+            if (OBUtils.RectOverlapRatio(rect1, rect2) > 0.05) return false;
             if (pt.y - 0.5 * group.height() < container.top()) return false;
             if (pt.y + 0.5 * group.height() > container.bottom()) return false;
         }

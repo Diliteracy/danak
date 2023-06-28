@@ -91,7 +91,7 @@ public class OC_DiagnosticsManager {
 
 
     public OC_DiagnosticsManager() {
-        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordComponents = OBUtils.LoadWordComponentsXML(true);
         try {
             populateEvents();
         } catch (Exception e) {
@@ -104,8 +104,8 @@ public class OC_DiagnosticsManager {
     public void populateEvents() throws Exception {
         allEvents = new ArrayMap();
         OBXMLManager xmlManager = new OBXMLManager();
-        String path = OBUtils.getInstance().getConfigFile("exercises.xml");
-        InputStream is = OBUtils.getInstance().getInputStreamForPath(path);
+        String path = OBUtils.getConfigFile("exercises.xml");
+        InputStream is = OBUtils.getInputStreamForPath(path);
         List<OBXMLNode> nodeList = xmlManager.parseFile(is);
         OBXMLNode rootNode = nodeList.get(0);
         for (OBXMLNode exerciseNode : rootNode.children) {
@@ -245,7 +245,7 @@ public class OC_DiagnosticsManager {
             return new ArrayList<>();
         }
         String masterList = String.format("masterlists/%s/units.xml", masterListFolder);
-        InputStream xmlPath = OBUtils.getInstance().getInputStreamForPath(masterList);
+        InputStream xmlPath = OBUtils.getInputStreamForPath(masterList);
         //
         try {
             List<Map> result = new ArrayList<>();
@@ -371,14 +371,14 @@ public class OC_DiagnosticsManager {
 
     public List generateRandomEvents(int totalQuestions) {
       */
-/*  List firstBlock = OBUtils.getInstance().randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
+/*  List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
         List secondBlock = Arrays.asList("f");
-        List thirdBlock = OBUtils.getInstance().randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
+        List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
 
         List mergeBlock = new ArrayList();
         mergeBlock.addAll(secondBlock);
         mergeBlock.addAll(thirdBlock);
-        mergeBlock = OBUtils.getInstance().randomlySortedArray(mergeBlock);
+        mergeBlock = OBUtils.randomlySortedArray(mergeBlock);
         //
         List selectedEvents = new ArrayList();
         selectedEvents.addAll(firstBlock);
@@ -726,9 +726,9 @@ public class OC_DiagnosticsManager {
                 }
             }
             if (relevantUnits.size() == 0) {
-                remedialUnitsCollection.add(OBUtils.getInstance().randomlySortedArray(possibleUnits));
+                remedialUnitsCollection.add(OBUtils.randomlySortedArray(possibleUnits));
             } else {
-                remedialUnitsCollection.add(OBUtils.getInstance().randomlySortedArray(relevantUnits));
+                remedialUnitsCollection.add(OBUtils.randomlySortedArray(relevantUnits));
             }
         }
         //

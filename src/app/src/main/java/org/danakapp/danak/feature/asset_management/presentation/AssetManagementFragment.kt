@@ -1,18 +1,15 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
-import android.app.ProgressDialog
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -21,11 +18,11 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
@@ -37,6 +34,7 @@ class AssetManagementFragment : Fragment() {
     private lateinit var progressView: MaterialTextView
     private lateinit var progressBar: ProgressBar
     private lateinit var retryView: AppCompatButton
+    private lateinit var stopView: AppCompatButton
     private lateinit var imageView: AppCompatImageView
 
     override fun onCreateView(
@@ -53,6 +51,7 @@ class AssetManagementFragment : Fragment() {
         progressView = view.findViewById(R.id.progress_textview)
         progressBar = view.findViewById(R.id.download_progressbar)
         retryView = view.findViewById(R.id.retry_button)
+        stopView = view.findViewById(R.id.stop_button)
         imageView = view.findViewById(R.id.image_view)
 
         setDefaultValues()
@@ -62,30 +61,7 @@ class AssetManagementFragment : Fragment() {
                 launch {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
-                            AssetManagementViewModel.UiEvents.OfflineInstallationAvailable -> {
-                                AlertDialog.Builder(requireContext())
-                                    .setCancelable(false)
-                                    .setMessage(
-                                        getString(
-                                            R.string.batch_folder_found_on_device,
-                                            BuildConfig.VERSION_CODE
-                                        )
-                                    )
-                                    .setNeutralButton(getString(R.string.install_online)) { _, _ ->
-                                        viewModel.startOnlineInstallation()
-                                    }
-                                    .setPositiveButton(getString(R.string.install_offline)) { _, _ ->
-                                        viewModel.startOfflineInstallation()
-                                    }
-                                    .show()
-                            }
-                            AssetManagementViewModel.UiEvents.OfflineInstallationNotAvailable -> {
-                                viewModel.startOnlineInstallation()
-                            }
                             AssetManagementViewModel.UiEvents.AssetsInstallationFinishedSuccessfully -> {
-                                viewModel.updateDatabase()
-                            }
-                            AssetManagementViewModel.UiEvents.InstallationFinished -> {
                                 findNavController().popBackStack(
                                     R.id.startupFragment, false
                                 )
@@ -94,8 +70,8 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.downloadProgress.collectLatest {
-                        if (it == -1) {
+                    viewModel.installationProgress.collectLatest {
+                        if (it == -1f) {
                             setIndeterminateProgress(true)
                         } else {
                             setProgress(it)
@@ -103,18 +79,33 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.totalFilesCount.collectLatest {
-                        setProgressText(totalItems = it)
-                    }
-                }
-                launch {
-                    viewModel.downloadedFilesCount.collectLatest {
-                        setProgressText(doneItems = it)
+                    viewModel.totalAssetsSize.combine(viewModel.installedAssetsSize) { totalAssetsSize, installedAssetsSize ->
+                        if (totalAssetsSize == 0L) {
+                            null
+                        } else {
+                            getString(
+                                R.string.installation_progress,
+                                installedAssetsSize,
+                                totalAssetsSize
+                            )
+                        }
+                    }.collectLatest {
+                        if (it != null) {
+                            progressView.visibility = View.VISIBLE
+                            progressView.text = it
+                        } else {
+                            progressView.visibility = View.INVISIBLE
+                        }
                     }
                 }
                 launch {
                     viewModel.retryButtonVisibility.collectLatest {
                         retryView.visibility = if (it) View.VISIBLE else View.INVISIBLE
+                    }
+                }
+                launch {
+                    viewModel.stopButtonVisibility.collectLatest {
+                        stopView.visibility = if (it) View.VISIBLE else View.INVISIBLE
                     }
                 }
                 launch {
@@ -159,10 +150,14 @@ class AssetManagementFragment : Fragment() {
         }
 
         retryView.setOnClickListener {
-            viewModel.startAssetManager()
+            viewModel.startAssetsInstallation()
         }
 
-        viewModel.startAssetManager()
+        stopView.setOnClickListener {
+            viewModel.stopAssetsInstallation()
+        }
+
+        viewModel.startAssetsInstallation()
     }
 
     override fun onResume() {
@@ -173,29 +168,21 @@ class AssetManagementFragment : Fragment() {
     private fun setDefaultValues() {
         imageView.visibility = View.INVISIBLE
         setMessage(getString(R.string.checking_necessary_asset_files), Color.BLACK)
-        setProgressText()
     }
 
-    private fun setProgress(progressPercentage: Int) {
+    private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
-        progressBar.progress = progressPercentage
-        percentageView.text = "$progressPercentage%"
-    }
-
-    private fun setProgressText(totalItems: Int? = null, doneItems: Int? = null) {
-        if (totalItems == null && doneItems == null)
-            progressView.text = "-/-"
-        else {
-            var totalItemsString = progressView.text.split("/")[1]
-            var doneItemsString = progressView.text.split("/")[0]
-            totalItemsString = totalItems?.toString() ?: totalItemsString
-            doneItemsString = doneItems?.toString() ?: doneItemsString
-            progressView.text = "$doneItemsString/$totalItemsString"
-        }
+        progressBar.progress = progressPercentage.toInt()
+        percentageView.text = getString(
+            R.string.percentage,
+            progressPercentage
+        )
+        percentageView.visibility = View.VISIBLE
     }
 
     private fun setIndeterminateProgress(indeterminate: Boolean) {
         progressBar.isIndeterminate = indeterminate
+        percentageView.visibility = View.INVISIBLE
     }
 
     private fun setMessage(message: String, color: Int) {

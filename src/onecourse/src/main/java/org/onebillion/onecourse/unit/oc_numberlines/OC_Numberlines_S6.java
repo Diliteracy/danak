@@ -6,6 +6,7 @@ import android.os.CountDownTimer;
 import android.util.MutableBoolean;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -80,7 +81,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
         correctAnswersCountTimerMode = new OBLabel(
                 "33",
-                OBUtils.getInstance().standardTypeFace(),
+                AssetUtils.INSTANCE.getStandardTypeFace(),
                 applyGraphicScale(60));
         correctAnswersCountTimerMode.setPosition(objectDict.get("score_circle").position());
         correctAnswersCountTimerMode.setColour(Color.RED);
@@ -657,7 +658,7 @@ public class OC_Numberlines_S6 extends OC_SectionController {
 
             OBLabel label = new OBLabel(
                     String.valueOf(i),
-                    OBUtils.getInstance().standardTypeFace(),
+                    AssetUtils.INSTANCE.getStandardTypeFace(),
                     applyGraphicScale(60));
             label.setPosition(path.position());
             label.setTop(label.top() + path.height() + 2f);

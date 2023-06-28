@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBControl;
@@ -39,7 +40,7 @@ public class OC_Grid33S extends OC_Wordcontroller {
         events.add("b");
         events.add("c");
         events.add("d");
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
@@ -80,7 +81,7 @@ public class OC_Grid33S extends OC_Wordcontroller {
     }
 
     public OBLabel setUpLabel(String tx, int col) {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(tx, tf, textSize);
         label.setColour(col);
         label.setZPosition(12);
@@ -92,7 +93,7 @@ public class OC_Grid33S extends OC_Wordcontroller {
         squares = (List<OBPath>) (Object) grid.filterMembers("squ.*", true);
         List<OBLabel> ls = new ArrayList<>();
         int i = 0;
-        sounds = OBUtils.getInstance().randomlySortedArray(sounds);
+        sounds = OBUtils.randomlySortedArray(sounds);
         if (sounds.size() > squares.size())
             sounds = sounds.subList(0, squares.size());
         for (String sound : sounds) {

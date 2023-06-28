@@ -74,7 +74,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSound extends OC_Diagnostics
                 return;
 
             }
-            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, OBUtils.getInstance().standardTypeFace(), fontSize, Color.BLACK, this);
+            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, AssetUtils.INSTANCE.getStandardTypeFace(), fontSize, Color.BLACK, this);
             wordLabel.setProperty("word", word);
             touchables.add(wordLabel);
             //
@@ -93,7 +93,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSound extends OC_Diagnostics
             for (String distractor : question.distractors)
             {
                 OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
-                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > label.fontSize()) ? label.fontSize() : fontSize;
             }
         }
@@ -120,7 +120,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSound extends OC_Diagnostics
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             for (String wordUUID : randomParameters)
             {
@@ -169,8 +169,8 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSound extends OC_Diagnostics
             {
                 unitsUsed.addAll((List) availableParameters.get(parameter));
             }
-            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
-            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
+            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+            List distractors = OBUtils.randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

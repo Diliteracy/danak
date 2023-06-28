@@ -67,7 +67,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
             String unit = remedialUnits_day1.size() >= i ? (String) remedialUnits_day1.get(i-1) : "";
             if (unit.length() == 0) continue;
             //
-            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
             attachControl(label);
             label.setLeft(labelBox.left());
             labelBox.hide();
@@ -81,7 +81,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
             String unit = remedialUnits_day2.size() >= i ? (String) remedialUnits_day2.get(i-1) : "";
             if (unit.length() == 0) continue;
             //
-            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+            OBLabel label = OC_Generic.action_createLabelForControl(labelBox, unit, 0.7f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
             attachControl(label);
             label.setLeft(labelBox.left());
             labelBox.hide();

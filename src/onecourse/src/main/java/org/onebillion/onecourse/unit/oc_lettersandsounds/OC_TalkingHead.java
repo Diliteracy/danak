@@ -53,7 +53,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
 
     public void miscSetup()
     {
-        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordComponents = OBUtils.LoadWordComponentsXML(true);
         //
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         //

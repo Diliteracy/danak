@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBUtils;
@@ -134,7 +135,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
 
     public void layOutLabels()
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         List<OBLabel> mlabels = new ArrayList<>();
         //
         float fontSize = textSize * 0.85f;

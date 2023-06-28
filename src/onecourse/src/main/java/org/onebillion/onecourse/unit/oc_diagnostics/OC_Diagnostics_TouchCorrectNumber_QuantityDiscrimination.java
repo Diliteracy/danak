@@ -58,7 +58,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         {
             List<String> selectedParameters = generateUniqueSet(allParameters, possibleAnswerCount, usedPairs);
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
             //
             if (comparison.equals(kNumberComparisonLarger))
             {

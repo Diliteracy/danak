@@ -6,9 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -23,6 +21,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.R
+import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 
 @AndroidEntryPoint
@@ -105,6 +104,8 @@ class SettingsFragment : DialogFragment() {
                                 resources.getString(R.string.error_unit_not_found)
                         }
                         is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
+                            clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                            clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                             findNavController().navigate(
                                 SettingsFragmentDirections.actionGlobalUnitFragment(
                                     it.unitId,
@@ -120,13 +121,11 @@ class SettingsFragment : DialogFragment() {
                                 )
                             )
                         }
-                        SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
-                            findNavController().popBackStack(
-                                R.id.startupFragment, false
+                        SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
+                            findNavController().navigate(
+                                SettingsFragmentDirections
+                                    .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                             )
-                        }
-                        is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
-                            passwordInputLayout.error = it.errorMessage.asString(requireContext())
                         }
                         SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
                             requireContext().startService(

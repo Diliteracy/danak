@@ -68,7 +68,7 @@ public class OC_AddTakeAway_S3 extends OC_Generic_SelectCorrectObject
                     {
                         OBLabel label = action_createLabelForControl(control, 1.0f, false);
                         String colour = (String) control.attributes().get("colour");
-                        label.setColour(OBUtils.getInstance().colorFromRGBString(colour));
+                        label.setColour(OBUtils.colorFromRGBString(colour));
                         label.setProperty("colour", colour);
                         equation.add(label);
                         //
@@ -99,7 +99,7 @@ public class OC_AddTakeAway_S3 extends OC_Generic_SelectCorrectObject
         float scale = (float) label.propertyValue("originalScale");
         label.setScale(scale * resizeFactor);
         label.setPosition(position);
-        label.setColour((increase) ? OBUtils.getInstance().colorFromRGBString("225,0,0") : OBUtils.getInstance().colorFromRGBString((String) label.propertyValue("colour")));
+        label.setColour((increase) ? OBUtils.colorFromRGBString("225,0,0") : OBUtils.colorFromRGBString((String) label.propertyValue("colour")));
         unlockScreen();
     }
 
@@ -107,7 +107,7 @@ public class OC_AddTakeAway_S3 extends OC_Generic_SelectCorrectObject
     public void action_highlight (OBControl control) throws Exception
     {
         OBLabel label = (OBLabel) control;
-        label.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
+        label.setColour(OBUtils.colorFromRGBString("225,0,0"));
     }
 
     @Override

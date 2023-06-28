@@ -66,13 +66,13 @@ public class OC_Spell extends OC_Wordcontroller
     //end
     public void miscSetUp()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(";"));
         currNo = 0;
-        needDemo = OBUtils.getInstance().coalesce(parameters.get("demo"),"false").equals("true");
-        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic"),"true").equals("true");
-        RADemo = OBUtils.getInstance().coalesce(parameters.get("rademo"),"false").equals("true");
+        needDemo = OBUtils.coalesce(parameters.get("demo"),"false").equals("true");
+        showPic = OBUtils.coalesce(parameters.get("showpic"),"true").equals("true");
+        RADemo = OBUtils.coalesce(parameters.get("rademo"),"false").equals("true");
 
         letterAudio = OCSP_LETTER_AUDIO_NAME;
         //shaheen: bcz we only want to pronounce alph_* letters
@@ -85,8 +85,8 @@ public class OC_Spell extends OC_Wordcontroller
 //                letterAudio = OCSP_LETTER_AUDIO_SOUND;
 //        }
 //end
-        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"),"112"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"),"112"));
+        font = OBUtils.StandardReadingFontOfSize(textSize);
 
         if(showPic)
         {
@@ -140,7 +140,7 @@ public class OC_Spell extends OC_Wordcontroller
 
     public void determineMixedUpPositionsForLabels(List<OBLabel>labs)
     {
-        labs = OBUtils.getInstance().randomlySortedArray(labs);
+        labs = OBUtils.randomlySortedArray(labs);
         List<Map> comps = new ArrayList<>();
         Map ds = new HashMap();
         ds.put("fixed",false);

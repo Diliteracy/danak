@@ -30,7 +30,7 @@ public class OC_AddSubCounters extends OC_SectionController
 
     public void miscSetUp()
     {
-        equAudio = OBUtils.getInstance().coalesce(parameters.get("equaudio") , "true").equals("true");
+        equAudio = OBUtils.coalesce(parameters.get("equaudio") , "true").equals("true");
     }
     public void prepare()
     {

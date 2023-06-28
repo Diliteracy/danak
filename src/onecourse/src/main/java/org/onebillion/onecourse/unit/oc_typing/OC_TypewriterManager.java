@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.os.Handler;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.OC_SectionController;
@@ -169,7 +170,7 @@ public class OC_TypewriterManager
         float minTop = keyboardRect.top() + buttonDistance;
         float maxBottom = minTop;
 
-        OBFont font = new OBFont(OBUtils.getInstance().standardTypeFace(),60.0f * buttonSize/87.0f);
+        OBFont font = new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(),60.0f * buttonSize/87.0f);
         for(int i=0; i<letters.size(); i++)
         {
             List<String> lettersRow = letters.get(i);
@@ -358,13 +359,13 @@ public class OC_TypewriterManager
         OBLabel label =(OBLabel ) key.objectDict.get("label");
         if(label != null && targetButton.attributes().containsKey("font_colour"))
         {
-            label.setColour(OBUtils.getInstance().colorFromRGBString((String)targetButton.attributes().get("font_colour")));
+            label.setColour(OBUtils.colorFromRGBString((String)targetButton.attributes().get("font_colour")));
 
         }
         OBLabel labelUpper =(OBLabel)key.objectDict.get("label_upper");
         if(labelUpper != null && targetButton.attributes().containsKey("font_colour"))
         {
-            labelUpper.setColour(OBUtils.getInstance().colorFromRGBString((String)targetButton.attributes().get("font_colour")));
+            labelUpper.setColour(OBUtils.colorFromRGBString((String)targetButton.attributes().get("font_colour")));
         }
     }
 

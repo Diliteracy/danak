@@ -1,6 +1,7 @@
 package org.danakapp.danak.feature.startup.data.repository
 
 import org.danakapp.danak.core.database.dao.UserActivityDAO
+import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.ProgressReportDto
@@ -10,7 +11,7 @@ import javax.inject.Inject
 
 class RemoteProgressMonitoringRepository @Inject constructor(
     private val userActivityDAO: UserActivityDAO,
-    private val progressMonitoringApiService: ProgressMonitoringApiService
+    @Api private val progressMonitoringApiService: ProgressMonitoringApiService
 ) : ProgressMonitoringRepository {
     override suspend fun reportUsersProgress(deviceId: String) {
         progressMonitoringApiService.sendProgressReport(

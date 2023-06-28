@@ -27,7 +27,7 @@ public class OC_Counting4To6_S1 extends OC_Generic_SelectCorrectObject
                     if (attribute.contains("colour_"))
                     {
                         String layer = attribute.replace("colour_", "");
-                        control.substituteFillForAllMembers(String.format("%s.*", layer), OBUtils.getInstance().colorFromRGBString((String)control.attributes().get(attribute)));
+                        control.substituteFillForAllMembers(String.format("%s.*", layer), OBUtils.colorFromRGBString((String)control.attributes().get(attribute)));
                     }
                 }
             }

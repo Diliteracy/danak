@@ -133,7 +133,7 @@ public class OC_CountingTo3_S4 extends OC_Generic_DragObjectsToCorrectPlace
         {
             PointF originalPosition = OC_Generic.copyPoint((PointF)number.propertyValue("originalPosition"));
             float distance = OB_Maths.PointDistance(originalPosition, number.position());
-            Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, distance / 5f);
+            Path path = OBUtils.SimplePath(number.position(), originalPosition, distance / 5f);
             OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
             OBAnimationGroup.runAnims(Arrays.asList(anim), 0.3, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         }
@@ -175,7 +175,7 @@ public class OC_CountingTo3_S4 extends OC_Generic_DragObjectsToCorrectPlace
         //
         PointF originalPosition = OC_Generic.copyPoint((PointF)number.propertyValue("originalPosition"));
         float distance = OB_Maths.PointDistance(originalPosition, number.position());
-        Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, distance / 5f);
+        Path path = OBUtils.SimplePath(number.position(), originalPosition, distance / 5f);
         OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
         OBAnimationGroup.runAnims(Arrays.asList(anim), 0.3, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         waitForSecs(0.3f);

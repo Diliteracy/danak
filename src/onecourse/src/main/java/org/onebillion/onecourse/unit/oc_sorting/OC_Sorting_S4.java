@@ -86,7 +86,7 @@ public class OC_Sorting_S4 extends OC_SectionController
         {
             correctPaintPot = objectDict.get(potName);
             Map<String,Object> targetAttrs = correctPaintPot.attributes();
-            correctColour = OBUtils.getInstance().colorFromRGBString((String)targetAttrs.get("fillcolour"));
+            correctColour = OBUtils.colorFromRGBString((String)targetAttrs.get("fillcolour"));
             correctObjArray = filterControls(String.format("%s.*",eventAttributes.get("targetitem")));
         }
         targets = filterControls("objj.*");
@@ -256,7 +256,7 @@ public class OC_Sorting_S4 extends OC_SectionController
                 playSfxAudio("click",false);
                 correctPaintPot = paintPot;
                 Map<String,Object>targetAttrs = correctPaintPot.attributes();
-                correctColour = OBUtils.getInstance().colorFromRGBString((String)targetAttrs.get("fillcolour"));
+                correctColour = OBUtils.colorFromRGBString((String)targetAttrs.get("fillcolour"));
             }
             setStatus(STATUS_AWAITING_CLICK);
         }

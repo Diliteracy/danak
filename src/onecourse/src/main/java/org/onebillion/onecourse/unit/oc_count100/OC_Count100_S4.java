@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBSectionController;
@@ -46,9 +47,9 @@ public class OC_Count100_S4 extends OC_SectionController
         machineChildGroup.objectDict.get("girl").hide();
 
         objectDict.get("bottombar").setTop(machine.bottom());
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = applyGraphicScale(80);
         counter = new OBLabel("000",font,fontSize);
         counter.setColour(numColour);
@@ -158,7 +159,7 @@ public class OC_Count100_S4 extends OC_SectionController
         childGroup.show();
         playAudioQueued((List<Object>)(Object)Arrays.asList(getAudioForScene("sfx","step").get(0),100), false, -1);
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.propertyAnim("right",OB_Maths.worldLocationForControl(1f,0.5f,machineGroup).x,childGroup),
-                OBAnim.sequenceAnim(childGroup,OBUtils.getInstance().getFramesList("walk", 1, 8),0.05f,true))
+                OBAnim.sequenceAnim(childGroup,OBUtils.getFramesList("walk", 1, 8),0.05f,true))
                 ,0.5,true,OBAnim.ANIM_LINEAR,this);
         playAudio(null);
         lockScreen();
@@ -184,7 +185,7 @@ public class OC_Count100_S4 extends OC_SectionController
         unlockScreen();
         playAudioQueued((List<Object>)(Object)Arrays.asList(getAudioForScene("sfx","step").get(0),100), false, -1);
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.propertyAnim("left",bounds().width(),childGroup),
-                OBAnim.sequenceAnim(childGroup,OBUtils.getInstance().getFramesList("walk", 1, 8),0.05f,true))
+                OBAnim.sequenceAnim(childGroup,OBUtils.getFramesList("walk", 1, 8),0.05f,true))
                 ,2.5,true,OBAnim.ANIM_LINEAR,this);
         playAudio(null);
     }
@@ -192,21 +193,21 @@ public class OC_Count100_S4 extends OC_SectionController
     public void childWave() throws Exception
     {
         List<String> arr = new ArrayList<>();
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 0, 4));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 3, 2));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 2, 4));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 3, 2));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 2, 4));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 3, 2));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 2, 4));
-        arr.addAll(OBUtils.getInstance().getFramesList("wave", 3, 0));
+        arr.addAll(OBUtils.getFramesList("wave", 0, 4));
+        arr.addAll(OBUtils.getFramesList("wave", 3, 2));
+        arr.addAll(OBUtils.getFramesList("wave", 2, 4));
+        arr.addAll(OBUtils.getFramesList("wave", 3, 2));
+        arr.addAll(OBUtils.getFramesList("wave", 2, 4));
+        arr.addAll(OBUtils.getFramesList("wave", 3, 2));
+        arr.addAll(OBUtils.getFramesList("wave", 2, 4));
+        arr.addAll(OBUtils.getFramesList("wave", 3, 0));
         animateFrames(arr,0.05f,(OBGroup)objectDict.get("machine"));
     }
 
     public void childPushLever() throws Exception
     {
         OBGroup machine = (OBGroup)objectDict.get("machine");
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("swap")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("swap")))
         {
             childGrabLever();
             waitForSecs(0.1f);
@@ -218,7 +219,7 @@ public class OC_Count100_S4 extends OC_SectionController
         unlockScreen();
 
         playSfxAudio("handle1",false);
-        animateFrames(OBUtils.getInstance().getFramesList("handle", 4, 6),0.1f,machine);
+        animateFrames(OBUtils.getFramesList("handle", 4, 6),0.1f,machine);
 
         lockScreen();
         machine.objectDict.get("handle6").hide();
@@ -233,12 +234,12 @@ public class OC_Count100_S4 extends OC_SectionController
         machine.objectDict.get("smile").show();
         unlockScreen();
 
-        int marbleColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("col"));
+        int marbleColour = OBUtils.colorFromRGBString(eventAttributes.get("col"));
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.colourAnim("fillColor",marbleColour,machine.objectDict.get("wheel")))
                 ,0.2,true,OBAnim.ANIM_LINEAR,this);
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("fold")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("fold")))
         {
-            animateFrames(OBUtils.getInstance().getFramesList("hands", 1, 3),0.05f,machine);
+            animateFrames(OBUtils.getFramesList("hands", 1, 3),0.05f,machine);
             waitForSecs(0.1f);
 
         }
@@ -272,11 +273,11 @@ public class OC_Count100_S4 extends OC_SectionController
             ,0.2,true,OBAnim.ANIM_LINEAR,this);
         waitForSecs(0.2f);
         playSfxAudio("handle2",false);
-        animateFrames(OBUtils.getInstance().getFramesList("handle", 3, 1),0.05f,machine);
+        animateFrames(OBUtils.getFramesList("handle", 3, 1),0.05f,machine);
         waitForSecs(0.2f);
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("fold")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("fold")))
         {
-            animateFrames(OBUtils.getInstance().getFramesList("hands", 3, 1),0.05f,machine);
+            animateFrames(OBUtils.getFramesList("hands", 3, 1),0.05f,machine);
             waitForSecs(0.2f);
 
         }
@@ -298,7 +299,7 @@ public class OC_Count100_S4 extends OC_SectionController
     public void childGrabLever()throws Exception
     {
         OBGroup machine = (OBGroup)objectDict.get("machine");
-        animateFrames(OBUtils.getInstance().getFramesList("wave", 0, 3),0.05f,machine);
+        animateFrames(OBUtils.getFramesList("wave", 0, 3),0.05f,machine);
         lockScreen();
         machine.objectDict.get("wave3").hide();
         machine.objectDict.get("handle1").hide();

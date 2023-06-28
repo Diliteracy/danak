@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -64,11 +65,11 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
             evenLocs.add(OB_Maths.locationForRect(xLoc,yLoc,objectDict.get(String.format("box_%s", 2)).getWorldFrame()));
 
         }
-        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        evencolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("evencolour"));
-        oddcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("oddcolour"));
-        buttonActive = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("buttonactive"));
-        buttonInactive = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("buttoninactive"));
+        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        evencolour = OBUtils.colorFromRGBString(eventAttributes.get("evencolour"));
+        oddcolour = OBUtils.colorFromRGBString(eventAttributes.get("oddcolour"));
+        buttonActive = OBUtils.colorFromRGBString(eventAttributes.get("buttonactive"));
+        buttonInactive = OBUtils.colorFromRGBString(eventAttributes.get("buttoninactive"));
         robotController.showFront();
         robotController.setButtonColour ( buttonInactive);
         OC_MoreNumbers_Additions.buttonSet(2,this);
@@ -199,7 +200,7 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
     public void checkRobotButton() throws Exception
     {
         playSfxAudio("robot_click",false);
-        robotController.setButtonColour(OBUtils.getInstance().highlightedColour(buttonActive));
+        robotController.setButtonColour(OBUtils.highlightedColour(buttonActive));
         throwNumbers();
         currentPhase = 2;
         startScene();
@@ -394,8 +395,8 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
                 oddNums.add(i);
 
         }
-        evenNums = new ArrayList<>(OBUtils.getInstance().randomlySortedArray(evenNums));
-        oddNums = new ArrayList<>(OBUtils.getInstance().randomlySortedArray(oddNums));
+        evenNums = new ArrayList<>(OBUtils.randomlySortedArray(evenNums));
+        oddNums = new ArrayList<>(OBUtils.randomlySortedArray(oddNums));
         for(int i = 0; i < groupSize; i++)
         {
             selectedNums.add(evenNums.get(0));
@@ -418,7 +419,7 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
                 oddNums.remove(0);
             }
         }
-        return OBUtils.getInstance().randomlySortedArray(selectedNums);
+        return OBUtils.randomlySortedArray(selectedNums);
     }
 
 
@@ -428,7 +429,7 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
         for(int i=0; i<num.size(); i++)
         {
             int value = (int)num.get(i) ;
-            OBLabel numLabel = new OBLabel(String.format("%s",value),OBUtils.getInstance().standardTypeFace(),fontSize);
+            OBLabel numLabel = new OBLabel(String.format("%s",value), AssetUtils.INSTANCE.getStandardTypeFace(),fontSize);
             numLabel.setProperty("num_value", value);
             numLabel.setProperty("is_even", value%2 == 0);
             eventTargets.put(value,numLabel);
@@ -453,7 +454,7 @@ public class OC_MoreNumbers_S3o extends OC_SectionController
             numLabel.show();
             PointF originalPosition = OBMisc.copyPoint((PointF)numLabel.propertyValue("startloc"));
             float distance = OB_Maths.PointDistance(numLabel.position(), originalPosition);
-            Path path = OBUtils.getInstance().SimplePath(numLabel.position(), originalPosition, -distance / 5);
+            Path path = OBUtils.SimplePath(numLabel.position(), originalPosition, -distance / 5);
             anims.add(OBAnim.pathMoveAnim(numLabel,path,false,0));
             anims.add(OBAnim.rotationAnim((float)Math.toRadians(360)*OB_Maths.randomInt(1, 4),numLabel));
             anims.add(OBAnim.scaleAnim(1,numLabel));

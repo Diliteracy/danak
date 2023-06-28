@@ -159,7 +159,7 @@ public class OC_2dShapes_S5p extends OC_SectionController
         card.objectDict.get("background_front").show();
         OBControl cardFront = card.copy();
         card.hide();
-        List<OBControl> shapes = OBUtils.getInstance().randomlySortedArray(filterControls("shape_.*"));
+        List<OBControl> shapes = OBUtils.randomlySortedArray(filterControls("shape_.*"));
         OBControl shape1 = objectDict.get("shape_1");
         OBControl shape2 = objectDict.get("shape_7");
         shapes.remove(shape1);
@@ -183,7 +183,7 @@ public class OC_2dShapes_S5p extends OC_SectionController
                 shape.setZPosition(5);
                 OBControl crd = cardFront.copy();
                 crd.setZPosition(1);
-                int tag = OBUtils.getInstance().getIntValue((String)shape.attributes().get("tag"));
+                int tag = OBUtils.getIntValue((String)shape.attributes().get("tag"));
                 crd.setPosition(crd1.position());
                 shape.setPosition(crd1.position());
                 if(shape instanceof OBPath)

@@ -151,7 +151,7 @@ public class OBPresenter extends OBCharacter
         long token = controller.takeSequenceLockInterrupt(true);
         try
         {
-            for (Object af : OBUtils.getInstance().insertAudioInterval(audioFiles, (int)(interval*1000)))
+            for (Object af : OBUtils.insertAudioInterval(audioFiles, (int)(interval*1000)))
             {
                 if (af instanceof String)
                 {
@@ -207,7 +207,7 @@ public class OBPresenter extends OBCharacter
 
         try
         {
-            for (Object af : OBUtils.getInstance().insertAudioInterval(audioFiles, 300))
+            for (Object af : OBUtils.insertAudioInterval(audioFiles, 300))
             {
                 if (af instanceof String)
                 {

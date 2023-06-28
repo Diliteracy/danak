@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -70,8 +70,8 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         List<String> files = PlayZoneMediaUtils.mediasNamesForNewFile(MEDIA_VIDEO);
         thumbnalFileName = files.get(0);
         videoFileName = files.get(1);
-        thumbnailFilePath = FileUtils.getInstance().pathToMedia(thumbnalFileName);
-        videoFilePath = FileUtils.getInstance().pathToMedia(videoFileName);
+        thumbnailFilePath = AssetUtils.INSTANCE.getPathToMedia(thumbnalFileName);
+        videoFilePath = AssetUtils.INSTANCE.getPathToMedia(videoFileName);
 
         videoPlayer = new OBVideoPlayer(screenView.frame(), this, true, false);
         videoRecorder = new OBVideoRecorder(videoFilePath, this);
@@ -101,7 +101,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
             cameraManager.onPause();
             videoRecorder.onPause();
             videoPlayer.cleanUp(OBMainViewController.getInstance().getRenderer());
-            FileUtils.getInstance().deleteEmptyFilesInFolder("pzvideo");
+            AssetUtils.INSTANCE.deleteEmptyFilesInPlayZoneVideoDirectory();
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -25,10 +25,10 @@ public class OC_Lg1 extends OC_Lg
     public void prepare()
     {
         super.prepare();
-        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        componentDict = OBUtils.LoadWordComponentsXML(true);
 
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
 
         String[] wordParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -45,7 +45,7 @@ public class OC_Lg1 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(phonemesForIds(parameters.get("distractors").split(";")));
 
-        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
+        int size = OBUtils.getIntValue(parameters.get("size"));
         if(wordParams1a != null)
         {
             setupEventForLearning(phonemesForIds(wordParams1a),size);
@@ -71,7 +71,7 @@ public class OC_Lg1 extends OC_Lg
         {
             int index = i%phonemeList.size();
             if(index == 0)
-                phonemeList = OBUtils.getInstance().randomlySortedArray(phonemeList);
+                phonemeList = OBUtils.randomlySortedArray(phonemeList);
 
 
             extraDistrators.add(phonemeList.get(index));

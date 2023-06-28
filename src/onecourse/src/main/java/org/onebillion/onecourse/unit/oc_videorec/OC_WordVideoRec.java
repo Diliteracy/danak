@@ -7,7 +7,7 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -60,7 +60,7 @@ public class OC_WordVideoRec extends OC_SectionController
         presenter = OBPresenter.characterWithGroup((OBGroup)objectDict.get("presenter"));
         presenter.faceFront();
 
-        Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
 
         eventsData = new ArrayList<>();
 
@@ -95,7 +95,7 @@ public class OC_WordVideoRec extends OC_SectionController
             presenter.control.setScreenMaskControl(mask);
         }
 
-        videoRecorder = new OBVideoRecorder(FileUtils.getInstance().getFilePathForTempFile(),this);
+        videoRecorder = new OBVideoRecorder(AssetUtils.INSTANCE.getFilePathForTempFile(),this);
         videoPlayer = new OBVideoPlayer(videoBox.frame(),this);
         videoPlayer.setZPosition(videoBox.zPosition());
         videoBox.hide();
@@ -131,7 +131,7 @@ public class OC_WordVideoRec extends OC_SectionController
         {
             e.printStackTrace();
         }
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
 
         super.cleanUp();
     }
@@ -158,7 +158,7 @@ public class OC_WordVideoRec extends OC_SectionController
         Map<String,Object> curEvent = eventsData.get(wordNum-1);
         currentPhoneme =  (OBPhoneme)curEvent.get("word");
         currentMode = (int)curEvent.get("mode") ;
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = applyGraphicScale(currentMode == MODE_WORD ? 120 : 100);
 
         wordLabel = new OBLabel(currentPhoneme.text,font,fontSize);
@@ -260,11 +260,11 @@ public class OC_WordVideoRec extends OC_SectionController
 
             if(count == 0 || getSceneAudio("REMINDER2") == null)
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio("REMINDER"),300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio("REMINDER"),300),true);
             }
             else
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio("REMINDER2"),300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio("REMINDER2"),300),true);
             }
 
             count++;
@@ -276,7 +276,7 @@ public class OC_WordVideoRec extends OC_SectionController
             gotItRight();
             setStatus(STATUS_BUSY);
             wordRecordStop();
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio("FINAL"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio("FINAL"),300),true);
             waitForSecs(0.5f);
             replayRecordedVideo();
             waitForSecs(0.5f);
@@ -459,8 +459,8 @@ public class OC_WordVideoRec extends OC_SectionController
 
     public void playSceneAudio(String name, boolean wait) throws Exception
     {
-       // setReplayAudio(OBUtils.getInstance().insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)),300));
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio(name),300),wait);
+       // setReplayAudio(OBUtils.insertAudioInterval(getSceneAudio(String.format("%s.REPEAT",name)),300));
+        playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio(name),300),wait);
     }
 
     public void nextWord() throws Exception
@@ -536,7 +536,7 @@ public class OC_WordVideoRec extends OC_SectionController
         {
             showVideoPreview();
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio("DEMO2"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio("DEMO2"),300),true);
             waitForSecs(0.3f);
 
         }
@@ -568,7 +568,7 @@ public class OC_WordVideoRec extends OC_SectionController
             waitForSecs(0.5f);
             wordShow();
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getSceneAudio("DEMO4"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getSceneAudio("DEMO4"),300),true);
 
         }
     }

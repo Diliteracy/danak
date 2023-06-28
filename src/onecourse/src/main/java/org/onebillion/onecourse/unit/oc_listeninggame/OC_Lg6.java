@@ -55,7 +55,7 @@ public class OC_Lg6 extends OC_Lg
         maxNumberLength = 0;
         currentMode = MODE_MIXED;
         numColour = objectDict.get("eq_box").fillColor();
-        eqColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("bg_colour"));
+        eqColour = OBUtils.colorFromRGBString(eventAttributes.get("bg_colour"));
         if(parameters.get("mode").equals("add"))
         {
             currentMode = MODE_ADD;
@@ -70,10 +70,10 @@ public class OC_Lg6 extends OC_Lg
             mergeAudioScenesForPrefix("MIX");
         }
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
         String[] arr = parameters.get("range").split(",");
-        int rangeMinVal = minVal = OBUtils.getInstance().getIntValue(arr[0]);
-        int rangeMaxVal = maxVal = OBUtils.getInstance().getIntValue(arr[1]);
+        int rangeMinVal = minVal = OBUtils.getIntValue(arr[0]);
+        int rangeMaxVal = maxVal = OBUtils.getIntValue(arr[1]);
         if(currentMode == MODE_ADD)
             rangeMinVal++;
         if(currentMode == MODE_SUBTRACT)
@@ -82,7 +82,7 @@ public class OC_Lg6 extends OC_Lg
         addToDistrators(numberList);
         OBPath eqBox =(OBPath) objectDict.get("eq_box");
         eqBox.sizeToBoundingBoxIncludingStroke();
-        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
+        int size = OBUtils.getIntValue(parameters.get("size"));
         setupEventForEquations(numberList,size);
         finalisePrepare();
     }
@@ -91,8 +91,8 @@ public class OC_Lg6 extends OC_Lg
     {
         List<String> promptAudio = audioForCategory("PROMPT");
         List<String> repeatAudio = audioForCategory("PROMPT.REPEAT");
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeatAudio, 300));
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(promptAudio, 300));
+        setReplayAudio(OBUtils.insertAudioInterval(repeatAudio, 300));
+        playAudioQueued(OBUtils.insertAudioInterval(promptAudio, 300));
         long time = setStatus(STATUS_AWAITING_CLICK);
         flashEquationTime(time,7);
     }
@@ -151,7 +151,7 @@ public class OC_Lg6 extends OC_Lg
         if(currentEquation != null)
             detachControl(currentEquation);
         super.setEvent(eventNum);
-        int result = OBUtils.getInstance().getIntValue(targetPhoneme.text);
+        int result = OBUtils.getIntValue(targetPhoneme.text);
         boolean addMode = true;
         if(currentMode == MODE_SUBTRACT)
         {
@@ -187,7 +187,7 @@ public class OC_Lg6 extends OC_Lg
     public void setupEventForEquations(List<OBPhoneme> numberList,int size)
     {
         List<Map<String,Object>> eventList = new ArrayList<>();
-        numberList = OBUtils.getInstance().randomlySortedArray(numberList);
+        numberList = OBUtils.randomlySortedArray(numberList);
         for(int i=0; i<numberList.size(); i++)
         {
             eventList.add(eventDataSize(size,numberList.get(i)));
@@ -261,7 +261,7 @@ public class OC_Lg6 extends OC_Lg
 
     public void demoPresenter() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             PointF presenterLoc = (PointF)presenter.control.settings.get("startloc");
             presenter.walk(presenterLoc);

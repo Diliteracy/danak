@@ -63,6 +63,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                        StartupFragmentDirections
+                            .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
                         StartupFragmentDirections
                             .actionGlobalUserManagementFragment(event.sessionData)
@@ -81,6 +84,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
                         StartupFragmentDirections
                             .actionGlobalAboutUsFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
+                        StartupFragmentDirections
+                            .actionGlobalInAppUpdateFragment()
                 }
                 findNavController().navigate(destination)
             }
@@ -92,6 +98,7 @@ class StartupFragment : Fragment() {
             if (permissionRequestsResult.values.all { isGranted -> isGranted == true }) {
                 viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
                 viewModel.startProgressReportWorker()
+                viewModel.startInAppUpdateWorker()
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -111,6 +118,7 @@ class StartupFragment : Fragment() {
         if (isAllPermissionGranted()) {
             viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
             viewModel.startProgressReportWorker()
+            viewModel.startInAppUpdateWorker()
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }

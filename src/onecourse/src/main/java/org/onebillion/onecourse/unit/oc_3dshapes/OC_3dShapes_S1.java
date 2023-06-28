@@ -11,6 +11,7 @@ import android.graphics.PorterDuffXfermode;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -269,7 +270,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         OBControl label2dBox = objectDict.get("rect2d");
         OBLabel label2d = OC_Generic.action_createLabelForControl(label2dBox, "دوبعدی",
-                0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                0.7f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
         attachControl(label2d);
         label2d.setPosition(label2dBox.position());
         label2dBox.hide();
@@ -305,7 +306,7 @@ public class OC_3dShapes_S1 extends OC_SectionController {
 
         OBControl label3dBox = objectDict.get("rect3d");
         OBLabel label3d = OC_Generic.action_createLabelForControl(label3dBox, "سه‌بعدی",
-                0.7f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                0.7f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
         attachControl(label3d);
         label3d.setPosition(label3dBox.position());
         label3dBox.hide();

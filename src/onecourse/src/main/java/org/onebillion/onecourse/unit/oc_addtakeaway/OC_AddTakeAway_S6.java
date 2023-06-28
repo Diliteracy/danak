@@ -111,7 +111,7 @@ public class OC_AddTakeAway_S6 extends OC_Generic_Tracing
                 {
                     OBLabel label = action_createLabelForControl(control);
                     String colour = (String) control.attributes().get("colour");
-                    label.setColour(OBUtils.getInstance().colorFromRGBString(colour));
+                    label.setColour(OBUtils.colorFromRGBString(colour));
                     label.setProperty("colour", colour);
                     equation.add(label);
                     objectDict.put(String.format("%s_label", control.attributes().get("id")), label);

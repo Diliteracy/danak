@@ -77,7 +77,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
                 OBLogger.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> ERROR: unable to find word with UUID [%s]", wordUUID);
                 return;
             }
-            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, OBUtils.getInstance().standardTypeFace(), fontSize, Color.BLACK, this);
+            OBLabel wordLabel = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, false, AssetUtils.INSTANCE.getStandardTypeFace(), fontSize, Color.BLACK, this);
             wordLabel.setProperty("word", word);
             touchables.add(wordLabel);
             attachControl(wordLabel);
@@ -95,7 +95,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             for (String distractor : question.distractors)
             {
                 OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
-                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > label.fontSize()) ? label.fontSize() : fontSize;
                 detachControl(label);
             }
@@ -121,7 +121,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
+        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
         //
         List<List<String>> syllableExclusions = new ArrayList<>();
         for (OBXMLNode node : syllableExclusionsXML.children)
@@ -132,7 +132,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            List<String> randomParameters = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List<String> randomParameters = OBUtils.randomlySortedArray(allParameters);
             List<String> selectedParameters = new ArrayList<>();
             List selectedInitialSyllables = new ArrayList<>();
             //
@@ -206,8 +206,8 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             {
                 unitsUsed.addAll((List) availableParameters.get(parameter));
             }
-            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
-            List distractors = OBUtils.getInstance().randomlySortedArray(selectedParameters);
+            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
+            List distractors = OBUtils.randomlySortedArray(selectedParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             //
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

@@ -21,7 +21,7 @@ class LocalStudyRepository @Inject constructor(
         unitExtraDataManager.isWorkDayCompleted(userId, listId)
 
     override suspend fun isStudyWorkDayChanged(userId: Long, listId: Long) =
-        DayHelper.getCurrentDay() > unitExtraDataManager.getLastWorkDay(userId, listId)
+        DayHelper.getCurrentDay() != unitExtraDataManager.getLastWorkDay(userId, listId)
 
     override suspend fun resetStudyWorkDay(userId: Long, listId: Long) {
         unitExtraDataManager.resetCompletedGridMenuUnitIndexes(userId, listId)
@@ -52,7 +52,7 @@ class LocalStudyRepository @Inject constructor(
         val starColors = arrayListOf<Int>()
         ConfigManager.getInstance().starColors.shuffle()
         for (colorString in ConfigManager.getInstance().starColors.subList(0, starCount)) {
-            starColors.add(OBUtils.getInstance().colorFromRGBString(colorString))
+            starColors.add(OBUtils.colorFromRGBString(colorString))
         }
         return starColors
     }
@@ -74,7 +74,7 @@ class LocalStudyRepository @Inject constructor(
 
     override suspend fun getRandomLevelColors(levelCount: Int): List<Int> {
         return (1..levelCount).map {
-            OBUtils.getInstance()
+            OBUtils
                 .colorFromRGBString(ConfigManager.getInstance().rectColors.random())
         }
     }

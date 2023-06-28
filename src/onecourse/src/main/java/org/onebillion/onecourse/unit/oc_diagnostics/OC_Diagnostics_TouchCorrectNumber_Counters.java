@@ -39,7 +39,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Counters extends OC_Diagnostics_T
         super.buildScene();
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         int correctAnswer = Integer.parseInt((String) currentQuestion.correctAnswers.get(0));
-        List<OBControl> counters = OBUtils.getInstance().randomlySortedArray(filterControls("counter.*"));
+        List<OBControl> counters = OBUtils.randomlySortedArray(filterControls("counter.*"));
         hideControls("counter.*");
         //
         for (int i = 0; i < correctAnswer; i++)
@@ -83,11 +83,11 @@ public class OC_Diagnostics_TouchCorrectNumber_Counters extends OC_Diagnostics_T
             List possibleDistractors = new ArrayList();
             possibleDistractors.addAll(allParameters);
             possibleDistractors.remove(correctAnswer);
-            possibleDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
+            possibleDistractors = OBUtils.randomlySortedArray(possibleDistractors);
             //
             List distractors = possibleDistractors.subList(0, possibleAnswerCount - 1);
             distractors.add(correctAnswer);
-            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
+            distractors = OBUtils.randomlySortedArray(distractors);
             //
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

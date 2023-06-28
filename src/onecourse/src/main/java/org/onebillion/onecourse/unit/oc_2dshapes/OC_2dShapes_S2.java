@@ -49,7 +49,7 @@ public class OC_2dShapes_S2 extends OC_SectionController
     public void setSceneXX(String scene)
     {
         correct.clear();
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("delete")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("delete")))
         {
             deleteControls("line_.*");
 

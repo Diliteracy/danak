@@ -12,6 +12,7 @@ import android.graphics.RectF;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -90,7 +91,7 @@ public class OC_Hw extends OC_SectionController {
         drawOn.setZPosition(10);
         attachControl(drawOn);
 
-        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        componentDict = OBUtils.LoadWordComponentsXML(true);
 
         arrowButton.show();
         arrowButton.highlight();
@@ -345,7 +346,7 @@ public class OC_Hw extends OC_SectionController {
     public void startScene() throws Exception {
         setReplayAudioScene(currentEvent(), "PROMPT.REPEAT");
         playAudioQueuedScene("PROMPT", true);
-        reprompt(setStatus(STATUS_WAITING_FOR_DRAG), OBUtils.getInstance().insertAudioInterval(currentAudio("REMIND"), 300), 4);
+        reprompt(setStatus(STATUS_WAITING_FOR_DRAG), OBUtils.insertAudioInterval(currentAudio("REMIND"), 300), 4);
     }
 
     public void drawPoint(PointF point) {
@@ -476,7 +477,7 @@ public class OC_Hw extends OC_SectionController {
                 xboxeswidth += f.width();
                 List<OBPath> arr = letterPaths.get(i);
                 if (arr.size() > 0) {
-                    RectF fp = OBUtils.getInstance().PathsUnionRect(arr);
+                    RectF fp = OBUtils.PathsUnionRect(arr);
                     fp.bottom -= f.bottom;
                     if (fp.bottom > miny)
                         miny = fp.bottom;
@@ -619,7 +620,7 @@ public class OC_Hw extends OC_SectionController {
 
     // mohammad: use OBLabel for hw2
     protected OBGroup loadPaths_persian(String text, int color, float size) {
-        OBLabel label = new OBLabel(text, OBUtils.getInstance().standardTypeFace(), size);
+        OBLabel label = new OBLabel(text, AssetUtils.INSTANCE.getStandardTypeFace(), size);
         label.setColour(color);
         label.show();
         return new OBGroup(new ArrayList<>(Collections.singletonList(label)));

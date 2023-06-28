@@ -55,10 +55,10 @@ public class OC_SentenceRead extends OC_PhraseSentenceRead
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.getInstance().coalesce(parameters.get("intro"),"false").equals("true");
-        optDemoRequired = OBUtils.getInstance().coalesce(parameters.get("optdemo"),"false").equals("true");
-        lrDemoRequired = OBUtils.getInstance().coalesce(parameters.get("lrdemo"),"false").equals("true");
-        String s = OBUtils.getInstance().coalesce(parameters.get("mode"),"caps");
+        showIntro = OBUtils.coalesce(parameters.get("intro"),"false").equals("true");
+        optDemoRequired = OBUtils.coalesce(parameters.get("optdemo"),"false").equals("true");
+        lrDemoRequired = OBUtils.coalesce(parameters.get("lrdemo"),"false").equals("true");
+        String s = OBUtils.coalesce(parameters.get("mode"),"caps");
         sentenceMode = Arrays.asList("caps","comma","question","exclamation","quote").indexOf(s);
         if(sentenceMode < 0)
             sentenceMode = 0;

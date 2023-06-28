@@ -36,7 +36,7 @@ public class OBStroke {
         if (str != null && str.equals("none"))
             return;
         if (str != null)
-            colour = OBUtils.getInstance().svgColorFromRGBString(str);
+            colour = OBUtils.svgColorFromRGBString(str);
         else
             colour = Color.BLACK;
         float opacity = 1.0f;
@@ -106,7 +106,7 @@ public class OBStroke {
             return;
         String str = (String) attrs.get("stroke");
         if (str != null)
-            colour = OBUtils.getInstance().colorFromRGBString(str);
+            colour = OBUtils.colorFromRGBString(str);
         else
             colour = Color.BLACK;
         float opacity = 1.0f;

@@ -146,6 +146,7 @@ class StudyFragment : Fragment() {
                             }
                             is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.submitUserProgress()

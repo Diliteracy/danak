@@ -32,7 +32,7 @@ public class OC_ReadingReadToMe extends OC_Reading
                     if (pageNo == 0)
                     {
                         setStatus(STATUS_DOING_DEMO);
-                        if (OBUtils.getInstance().coalesce(parameters.get("demo"),"").equals("true"))
+                        if (OBUtils.coalesce(parameters.get("demo"),"").equals("true"))
                             demoa();
                         waitForSecs(0.7);
                         readPage();

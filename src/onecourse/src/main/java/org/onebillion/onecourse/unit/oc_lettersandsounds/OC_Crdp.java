@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -39,9 +40,9 @@ public class OC_Crdp extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         needDemo = false;
         String pd = parameters.get("demo");
@@ -75,7 +76,7 @@ public class OC_Crdp extends OC_Wordcontroller
     public void cardStuff()
     {
         bigTextSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("bigtextsize")));
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
 
         OBGroup bigcard = (OBGroup) objectDict.get("bigcard");
         bigcard.show();
@@ -136,7 +137,7 @@ public class OC_Crdp extends OC_Wordcontroller
             g.setYRotation((float) Math.PI);
         }
         hideControls("front.*");
-        randomCards = OBUtils.getInstance().randomlySortedArray(cards);
+        randomCards = OBUtils.randomlySortedArray(cards);
         int i = 0;
         for(OBControl c : randomCards)
         {
@@ -201,7 +202,7 @@ public class OC_Crdp extends OC_Wordcontroller
 
     public void showStuff() throws Exception
     {
-        for(OBControl c : OBUtils.getInstance().randomlySortedArray(targets))
+        for(OBControl c : OBUtils.randomlySortedArray(targets))
         {
             c.show();
             playSfxAudio("splat",false);

@@ -110,7 +110,7 @@ public class OC_Counting5and10_S1f extends OC_Generic_SelectCorrectObject
 
     public void action_highlightObject (OBControl selectedObject)
     {
-        selectedObject.setFillColor(OBUtils.getInstance().colorFromRGBString("89,245,255"));
+        selectedObject.setFillColor(OBUtils.colorFromRGBString("89,245,255"));
 
     }
 

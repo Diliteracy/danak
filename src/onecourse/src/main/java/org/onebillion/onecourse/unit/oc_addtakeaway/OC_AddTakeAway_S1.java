@@ -60,7 +60,7 @@ public class OC_AddTakeAway_S1 extends OC_Generic_SelectCorrectObject
             OBPath bigNumberBox = (OBPath) objectDict.get("big_number");
             bigNumber = action_createLabelForControl(bigNumberBox, 1.2f);
             bigNumberBox.hide();
-            bigNumber.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
+            bigNumber.setColour(OBUtils.colorFromRGBString("225,0,0"));
             bigNumber.hide();
             objectDict.put("bigNumber_label", bigNumber);
             //
@@ -91,7 +91,7 @@ public class OC_AddTakeAway_S1 extends OC_Generic_SelectCorrectObject
     public void action_highlight (OBControl control) throws Exception
     {
         OBLabel label = (OBLabel) control;
-        label.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
+        label.setColour(OBUtils.colorFromRGBString("225,0,0"));
     }
 
     @Override

@@ -91,13 +91,14 @@ class ExploreFragment : Fragment() {
                         when (it) {
                             is ExploreViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         menu.animateStarToSmallIcon(
                                             viewModel.units.value.indexOfFirst { unit ->
                                                 unit.id == it.unitId
                                             },
-                                            OBUtils.getInstance().colorFromRGBString(
+                                            OBUtils.colorFromRGBString(
                                                 ConfigManager.getInstance().defaultStarColor
                                             )
                                         )

@@ -1,0 +1,38 @@
+package org.danakapp.danak.feature.asset_management.domain.repository
+
+import kotlinx.coroutines.flow.Flow
+import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
+
+interface AssetDeliveryRepository {
+    /**
+     * Returns delivery type of assets.
+     *
+     * @return
+     */
+    fun getAssetsDeliveryType(): AssetsDeliveryType
+
+    /**
+     * Retrieves information about assets needed and already existing assets on device that are not
+     * needed anymore in current installation.
+     *
+     * @return list containing information about all needed or unneeded assets
+     */
+    suspend fun retrieveAssetsInfo(): List<AssetInfo>
+
+    /**
+     * Installs assets to device storage.
+     *
+     * @param assets list containing information about needed assets
+     * @return a flow with assets' installation status
+     */
+    suspend fun installNeededAssets(assets: List<AssetInfo>): Flow<AssetsInstallationStatus>
+
+    /**
+     * Deletes assets from device storage.
+     *
+     * @param assets list containing information about unneeded assets
+     */
+    suspend fun deleteUnneededAssets(assets: List<AssetInfo>)
+}

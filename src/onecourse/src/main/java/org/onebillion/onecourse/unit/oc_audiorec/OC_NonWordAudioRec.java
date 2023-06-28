@@ -37,7 +37,7 @@ public class OC_NonWordAudioRec extends OC_AudioRecSection
         loadFingers();
         loadEvent("master");
         //hideControls("indicator.*");
-        Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
         objectDict.get("frame").setZPosition(12);
         objectDict.get("bg").show();
         targetWords = new ArrayList<>();
@@ -65,7 +65,7 @@ public class OC_NonWordAudioRec extends OC_AudioRecSection
     public void setSceneXX(String scene)
     {
         super.setSceneXX(scene);
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(120);
+        OBFont font = OBUtils.StandardReadingFontOfSize(120);
         targetWord = targetWords.get(eventIndex);
         targetLabel = labelForText(targetWord.text,font);
         OBAudioManager.audioManager.prepareForChannel(targetWord.audio(),"special");

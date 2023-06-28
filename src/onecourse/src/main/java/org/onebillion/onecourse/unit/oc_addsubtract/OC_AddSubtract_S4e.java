@@ -62,7 +62,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
         {
             targets.clear();
             for (int i = 1; i <= 6; i++)
@@ -175,7 +175,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("reload")))
             startAnimation();
 
         long  time = setStatus(STATUS_AWAITING_CLICK);
@@ -186,7 +186,7 @@ public class OC_AddSubtract_S4e extends OC_SectionController
 
     public void startAnimation()
     {
-        List<Integer> angleArray = OBUtils.getInstance().randomlySortedArray(Arrays.asList(0,60,120,180,240,300));
+        List<Integer> angleArray = OBUtils.randomlySortedArray(Arrays.asList(0,60,120,180,240,300));
         final Map<OBGroup,List<PointF>> rotationPoints = new ArrayMap<>();
         final Map<OBGroup,List<Integer>> rotationAngles = new ArrayMap<>();
         final Map<OBGroup,Float> rotationRadius = new ArrayMap<>();

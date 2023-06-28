@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
@@ -125,7 +126,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             presenter.control.setRight(0);
             presenter.control.show();
         }
-        localDictionary = OBUtils.getInstance().LoadWordComponentsXML(true);
+        localDictionary = OBUtils.LoadWordComponentsXML(true);
         words_mode1 = extractWordsFromParameter("mode1");
         words_mode2 = extractWordsFromParameter("mode2");
         groupMode = parameters.get("group");
@@ -401,7 +402,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
         waitForSecs(0.6f);
         //
         lockScreen();
-        labelSingular = OC_Generic.action_createLabelForControl(objectDict.get("singular_label"), singularWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        labelSingular = OC_Generic.action_createLabelForControl(objectDict.get("singular_label"), singularWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         labelSingular.setZPosition(30.0f);
         attachControl(labelSingular);
         unlockScreen();
@@ -435,7 +436,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
         waitForSecs(0.6f);
         //
         lockScreen();
-        labelPlural = OC_Generic.action_createLabelForControl(objectDict.get("plural_label"), pluralWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        labelPlural = OC_Generic.action_createLabelForControl(objectDict.get("plural_label"), pluralWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         labelPlural.setZPosition(30.0f);
         attachControl(labelPlural);
         unlockScreen();
@@ -609,13 +610,13 @@ public class OC_MakingPlurals extends OC_Wordcontroller
                 //
                 lockScreen();
                 RectF labelFrame = (RectF) label.propertyValue("original_frame");
-                if (OBUtils.getInstance().RectOverlapRatio(label.frame, labelFrame) >= 0.9)
+                if (OBUtils.RectOverlapRatio(label.frame, labelFrame) >= 0.9)
                 {
                     label.setColour(colourTextNormal);
                     label.disable();
                 }
                 RectF otherLabelFrame = (RectF) otherLabel.propertyValue("original_frame");
-                if (OBUtils.getInstance().RectOverlapRatio(otherLabel.frame, otherLabelFrame) >= 0.9)
+                if (OBUtils.RectOverlapRatio(otherLabel.frame, otherLabelFrame) >= 0.9)
                 {
                     otherLabel.setColour(colourTextNormal);
                     otherLabel.disable();
@@ -725,7 +726,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             {
                 continue;
             }
-            float overlap = OBUtils.getInstance().RectOverlapRatio(label.frame, possibleMatch.frame);
+            float overlap = OBUtils.RectOverlapRatio(label.frame, possibleMatch.frame);
             if (overlap > bestOverlap)
             {
                 closestMatch = possibleMatch;
@@ -1120,7 +1121,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             List<OBLabel> labels = new ArrayList<>();
             OBWord singularWord = pair.get(0);
             OBWord pluralWord = pair.get(pair.size() - 1);
-            OBLabel singular = OC_Generic.action_createLabelForControl(singularLabelControl, singularWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            OBLabel singular = OC_Generic.action_createLabelForControl(singularLabelControl, singularWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             singular.setZPosition(30.0f);
             singular.setTop(top);
             singular.setProperty("word", singularWord);
@@ -1128,7 +1129,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             attachControl(singular);
             singular.hide();
             labels.add(singular);
-            OBLabel plural = OC_Generic.action_createLabelForControl(pluralLabelControl, pluralWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            OBLabel plural = OC_Generic.action_createLabelForControl(pluralLabelControl, pluralWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             plural.setZPosition(30.0f);
             plural.setTop(top);
             plural.setProperty("word", pluralWord);
@@ -1404,7 +1405,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             List<OBLabel> labels = new ArrayList<>();
             OBWord singularWord = pair.get(0);
             OBWord pluralWord = pair.get(pair.size() - 1);
-            OBLabel singular = OC_Generic.action_createLabelForControl(singularLabelControl, singularWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            OBLabel singular = OC_Generic.action_createLabelForControl(singularLabelControl, singularWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             singular.setZPosition(30.0f);
             singular.setTop(top);
             singular.setProperty("word", singularWord);
@@ -1413,7 +1414,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
             singular.hide();
             labels.add(singular);
             //
-            OBLabel plural = OC_Generic.action_createLabelForControl(pluralLabelControl, pluralWord.text, 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            OBLabel plural = OC_Generic.action_createLabelForControl(pluralLabelControl, pluralWord.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             plural.setZPosition(30.0f);
             plural.setTop(top);
             plural.setProperty("word", pluralWord);
@@ -1446,7 +1447,7 @@ public class OC_MakingPlurals extends OC_Wordcontroller
         //
         while (true)
         {
-            draggableLabels = OBUtils.getInstance().randomlySortedArray(draggableLabels);
+            draggableLabels = OBUtils.randomlySortedArray(draggableLabels);
             boolean needsReshuffle = false;
             for (int i = 0; i < draggableLabels.size(); i++)
             {
@@ -1602,13 +1603,13 @@ public class OC_MakingPlurals extends OC_Wordcontroller
         //
         lockScreen();
         RectF labelFrame = (RectF) label.propertyValue("original_frame");
-        if (OBUtils.getInstance().RectOverlapRatio(label.frame, labelFrame) >= 0.9)
+        if (OBUtils.RectOverlapRatio(label.frame, labelFrame) >= 0.9)
         {
             label.setColour(colourTextNormal);
             label.disable();
         }
         RectF otherLabelFrame = (RectF) otherLabel.propertyValue("original_frame");
-        if (OBUtils.getInstance().RectOverlapRatio(otherLabel.frame, otherLabelFrame) >= 0.9)
+        if (OBUtils.RectOverlapRatio(otherLabel.frame, otherLabelFrame) >= 0.9)
         {
             otherLabel.setColour(colourTextNormal);
             otherLabel.disable();
