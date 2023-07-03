@@ -19,6 +19,16 @@ import org.danakapp.danak.feature.play_zone.domain.usecase.GetUserPlayZoneMedia
 import org.danakapp.danak.feature.play_zone.domain.usecase.SaveUserPlayZoneMedia
 import javax.inject.Inject
 
+/**
+ * This class represents a ViewModel for the play zone screen.
+ *
+ * It is annotated with [@HiltViewModel] for dependency injection.
+ *
+ * The ViewModel is responsible for managing the business logic and state related to the play zone screen.
+ *
+ * @see ViewModel
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class PlayZoneViewModel @Inject constructor(
     private val sessionState: SavedStateHandle,
@@ -36,6 +46,17 @@ class PlayZoneViewModel @Inject constructor(
     private val _uiEvents = Channel<PlayZoneUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * Starts the play zone.
+     *
+     * This method is responsible for initializing and preparing the play zone before starting it.
+     * It retrieves the necessary data and sends UI events to indicate the readiness to start.
+     *
+     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
+     *
+     * @see kotlinx.coroutines.launch
+     * @see viewModelScope
+     */
     fun startPlayZone() {
         viewModelScope.launch {
             if (_playZoneUnits.value == null) {
@@ -62,6 +83,18 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Handles the button click event for a play zone unit.
+     *
+     * This method is called when a play zone unit button is clicked.
+     * It retrieves the selected unit and sends the appropriate UI event based on its type.
+     *
+     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
+     *
+     * @param unitIndex The index of the selected play zone unit.
+     * @see kotlinx.coroutines.launch
+     * @see viewModelScope
+     */
     fun onUnitButtonClick(unitIndex: Int) {
         viewModelScope.launch {
             val unit = _playZoneUnits.value!![unitIndex]
@@ -75,6 +108,18 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Handles the click event for a media thumbnail.
+     *
+     * This method is called when a media thumbnail is clicked in the play zone.
+     * It retrieves the selected media and sends a UI event to indicate readiness to play the media.
+     *
+     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
+     *
+     * @param mediaIndex The index of the selected media thumbnail.
+     * @see kotlinx.coroutines.launch
+     * @see viewModelScope
+     */
     fun onMediaThumbnailClick(mediaIndex: Int) {
         viewModelScope.launch {
             val media = _playZoneMedias.value!![mediaIndex]
@@ -88,6 +133,19 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Saves a new media to the play zone.
+     *
+     * This method is responsible for saving a new media to the play zone.
+     * It retrieves the necessary session data, saves the media, retrieves the updated play zone media,
+     * and sends a UI event to indicate the successful saving of the new media.
+     *
+     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
+     *
+     * @param mediaData The data of the new media to be saved.
+     * @see kotlinx.coroutines.launch
+     * @see viewModelScope
+     */
     fun saveNewMedia(mediaData: String) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -105,6 +163,19 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Deletes a media from the play zone.
+     *
+     * This method is responsible for deleting a media from the play zone.
+     * It retrieves the necessary session data, deletes the media for the user, retrieves the updated play zone media,
+     * and sends a UI event to indicate the successful deletion of the media.
+     *
+     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
+     *
+     * @param mediaIndex The index of the media to be deleted.
+     * @see kotlinx.coroutines.launch
+     * @see viewModelScope
+     */
     fun deleteMedia(mediaIndex: Int) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -119,6 +190,19 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Retrieves the play zone media for the active user.
+     *
+     * This method is responsible for retrieving the play zone media for the active user.
+     * It retrieves the necessary session data, calls the appropriate API or method to retrieve the media,
+     * and updates the [_playZoneMedias] value with the retrieved data.
+     *
+     * The method is marked as private and suspend, indicating that it should only be called within the class
+     * and that it can be suspended during execution.
+     *
+     * @see kotlinx.coroutines.Dispatchers
+     * @see kotlinx.coroutines.withContext
+     */
     private suspend fun retrievePlayZoneMedia() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -131,6 +215,15 @@ class PlayZoneViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Retrieves the path of the play zone unit icon.
+     *
+     * This method returns the path of the play zone unit icon based on the provided icon name.
+     * The path is constructed by appending the icon name to the base path.
+     *
+     * @param iconName The name of the play zone unit icon.
+     * @return The path of the play zone unit icon.
+     */
     private fun getPlayZoneUnitIconPath(iconName: String) =
         "masterlists/playzone_fa/icons/$iconName.png"
 
