@@ -9,10 +9,17 @@ import org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRep
 import java.io.File
 import javax.inject.Inject
 
+/**
+ * A class responsible for preparing the update APK file.
+ */
 class PrepareUpdateApkFile @Inject constructor(
     private val logger: Logger,
     private val inAppUpdateRepository: InAppUpdateRepository
 ) {
+
+    /**
+     * A class representing the invocation of a channel flow for preparing and downloading update APK files.
+     */
     operator fun invoke() = channelFlow {
         try {
             val availableUpdateVersionName = inAppUpdateRepository.getAvailableUpdateVersionName()
