@@ -20,6 +20,11 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.settings.domain.usecase.ReportUsersProgress
 import javax.inject.Inject
 
+/**
+ * This class represents a service for reporting progress.
+ *
+ * It extends the Android [Service] class and is annotated with [@AndroidEntryPoint] for dependency injection.
+ */
 @AndroidEntryPoint
 class ReportProgressService : Service() {
     @Inject
@@ -27,10 +32,29 @@ class ReportProgressService : Service() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /**
+     * This method is called when a client binds to the service.
+     *
+     * It returns an [IBinder] interface that the client can use to interact with the service.
+     *
+     * @param intent The intent used to bind to the service.
+     * @return An [IBinder] interface that the client can use to interact with the service.
+     */
     override fun onBind(p0: Intent?): IBinder? {
         return null
     }
 
+
+    /**
+     * This method is called when the service is started.
+     *
+     * It creates a notification, reports the progress of users, and updates the notification accordingly.
+     *
+     * @param intent The intent used to start the service.
+     * @param flags Additional flags indicating how the service should be started.
+     * @param startId A unique integer representing the start request.
+     * @return The service's start mode, either [Service.START_STICKY], [Service.START_NOT_STICKY], or [Service.START_REDELIVER_INTENT].
+     */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notification =
             NotificationCompat.Builder(this, Constants.REPORT_NOTIFICATION_CHANNEL_ID)

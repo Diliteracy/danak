@@ -24,6 +24,11 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 
+/**
+ * This class represents a settings fragment that extends the Android [DialogFragment] class.
+ *
+ * It is annotated with [@AndroidEntryPoint] to enable dependency injection.
+ */
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
