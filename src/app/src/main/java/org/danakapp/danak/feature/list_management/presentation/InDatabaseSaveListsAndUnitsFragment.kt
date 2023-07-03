@@ -16,6 +16,14 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
+/**
+ * This class represents a Fragment for saving lists and units in a database.
+ *
+ * It extends the [Fragment] class and is annotated with [@AndroidEntryPoint] for dependency injection.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class InDatabaseSaveListsAndUnitsFragment : Fragment() {
     private val viewModel: InDatabaseSaveListsAndUnitsViewModel by viewModels()
