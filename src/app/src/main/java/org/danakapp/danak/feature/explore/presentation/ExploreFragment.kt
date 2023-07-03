@@ -28,6 +28,15 @@ import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * A fragment that displays explore content.
+ *
+ * This fragment is responsible for displaying explore content to the user.
+ * It is part of the Android navigation component and is used in conjunction with a navigation graph.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class ExploreFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()

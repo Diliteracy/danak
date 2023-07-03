@@ -14,6 +14,18 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 
+
+
+/**
+ * This class represents a worker that installs assets offline using Hilt dependency injection.
+ *
+ * @param context The context in which the worker is running.
+ * @param parameters The parameters for the worker.
+ * @param workManager The WorkManager instance to manage the worker.
+ * @param installAssetsOffline The InstallAssetsOffline instance to install assets offline.
+ *
+ * @throws Exception if there is an error during asset installation.
+ */
 @HiltWorker
 class OfflineAssetInstallationWorker @AssistedInject constructor(
     @Assisted context: Context,
@@ -71,6 +83,14 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
             )
         )
 
+
+    /**
+     * This method performs the asset installation work.
+     *
+     * @return The result of the asset installation work.
+     *
+     * @throws Exception if there is an error during asset installation.
+     */
     override suspend fun doWork(): Result {
         return try {
             // cancel result notification from previous attempts
@@ -105,6 +125,14 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
         }
     }
 
+
+    /**
+     * This method is responsible for notifying the user that the asset installation process is in the preparing state.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyPreparingState() {
         val data = Data.Builder()
             .putString(
@@ -124,6 +152,15 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+    /**
+     * This method is responsible for notifying the user that the asset installation process is in the installing state and the progress percentage.
+     *
+     * @param progressPercentage The percentage of the installation progress.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyInstallingState(progressPercentage: Float) {
         val data = Data.Builder()
             .putString(
@@ -148,6 +185,14 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+
+    /**
+     * This method is responsible for notifying the user that the asset installation process has been completed.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyCompletedState() {
         notificationManager.notify(
             Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
@@ -172,6 +217,15 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+    /**
+     * This method is responsible for notifying the user that the asset installation process has failed.
+     *
+     * @param throwable The Throwable object containing the error message.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyFailedState(throwable: Throwable) {
         val data = Data.Builder()
             .putString(

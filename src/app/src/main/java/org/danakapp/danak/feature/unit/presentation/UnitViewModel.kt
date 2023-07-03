@@ -10,7 +10,13 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import org.danakapp.danak.feature.unit.domain.model.Unit
 import javax.inject.Inject
-
+/**
+ * This method prepares the unit for display by fetching its details from the server.
+ *
+ * @param unitId The ID of the unit to prepare.
+ *
+ * @throws Exception If there is an error while fetching the unit details.
+ */
 @HiltViewModel
 class UnitViewModel @Inject constructor(
     private val getUnitDetail: GetUnitDetail

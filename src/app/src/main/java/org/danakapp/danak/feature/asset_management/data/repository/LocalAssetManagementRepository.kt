@@ -7,15 +7,28 @@ import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryTy
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
 import javax.inject.Inject
 
+/**
+ * This class is responsible for managing local assets.
+ * @param assetsExtraDataManager An instance of AssetsExtraDataManager used for storing and managing extra assets data.
+ */
 class LocalAssetManagementRepository @Inject constructor(
     private val assetsExtraDataManager: AssetsExtraDataManager
 ) : AssetManagementRepository {
+
+    /**
+     * Checks if the assets are ready for use.
+     * @return A boolean indicating whether the assets are ready or not.
+     */
     override fun areAssetsReady(): Boolean {
         return assetsExtraDataManager.neededAssets.isEmpty() &&
                 assetsExtraDataManager.unneededAssets.isEmpty() &&
                 assetsExtraDataManager.lastInstalledVersionCode == BuildConfig.VERSION_CODE
     }
 
+    /**
+     * Returns a list of available assets delivery types.
+     * @return A list of AssetsDeliveryType objects representing the available delivery types.
+     */
     override fun getAvailableAssetsDeliveryTypes(): List<AssetsDeliveryType> {
         return buildList {
             add(AssetsDeliveryType.HTTP2)

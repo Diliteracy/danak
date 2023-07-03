@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +30,7 @@ import org.onebillion.utils.OBLogger
 
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
+    val TAG= "QQQ"
     private val nightViewModel: NightViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
@@ -58,7 +60,9 @@ class StartupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
+            Log.e(TAG, "onViewCreated: in scope " )
             viewModel.uiEvents.collectLatest { event ->
+                Log.e(TAG, "onViewCreated:in event $event" )
                 val destination = when (event) {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections

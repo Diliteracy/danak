@@ -29,6 +29,10 @@ import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
 
+/**
+ * The HomeFragment class represents a fragment that displays the home screen of the application.
+ * It extends the Fragment class and is annotated with @AndroidEntryPoint for dependency injection.
+ */
 @AndroidEntryPoint
 class HomeFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()

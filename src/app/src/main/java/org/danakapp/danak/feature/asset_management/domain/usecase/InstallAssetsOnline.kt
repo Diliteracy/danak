@@ -9,10 +9,24 @@ import org.danakapp.danak.di.qualifiers.OnlineInstallation
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import javax.inject.Inject
 
+/**
+ * This class is responsible for installing assets online.
+ * @param logger An instance of Logger used for logging errors.
+ * @param assetDeliveryRepository An instance of AssetDeliveryRepository used for delivering assets.
+ */
 class InstallAssetsOnline @Inject constructor(
     private val logger: Logger,
     @OnlineInstallation private val assetDeliveryRepository: AssetDeliveryRepository
 ) {
+    /**
+     * Invokes the installation of assets online.
+     * @return A ChannelFlow of State objects representing the progress of the installation.
+     * The State object can be of type Preparing, Installing, Completed or Failed.
+     * Preparing indicates that the installation is being prepared.
+     * Installing indicates that the installation is in progress and includes the number of installed assets and total assets to be installed.
+     * Completed indicates that the installation has completed successfully.
+     * Failed indicates that the installation has failed and includes the error.
+     */
     operator fun invoke() = channelFlow {
         try {
             send(State.Preparing)
