@@ -20,6 +20,9 @@ import org.onebillion.utils.OBUtils
 import java.util.*
 import java.util.concurrent.ThreadPoolExecutor
 
+/**
+ * The MainActivity class is the main entry point for the Android application.
+ */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

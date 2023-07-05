@@ -17,6 +17,9 @@ import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import java.io.File
 import javax.inject.Inject
 
+/**
+ * The main application class for the Danak application.
+ */
 @HiltAndroidApp
 class DanakApplication : Application(), Configuration.Provider {
     @Inject
@@ -30,11 +33,25 @@ class DanakApplication : Application(), Configuration.Provider {
         activateAppMetrica()
     }
 
+
+    /**
+     * This function is used to get the configuration for the WorkManager.
+     *
+     * @return The WorkManager configuration.
+     *
+     */
     override fun getWorkManagerConfiguration() =
         Configuration.Builder()
             .setWorkerFactory(workerFactory)
             .build()
 
+
+    /**
+     * This function is used to create the notification channel for the report.
+     *
+     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
+     *
+     */
     private fun createReportNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -49,6 +66,7 @@ class DanakApplication : Application(), Configuration.Provider {
             notificationManager.createNotificationChannel(channel)
         }
     }
+
 
     private fun createAssetsInstallationNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -65,6 +83,9 @@ class DanakApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * This function is used to activate the AppMetrica analytics library.
+     */
     private fun activateAppMetrica() {
         val appMetricaConfig =
             YandexMetricaConfig.newConfigBuilder(BuildConfig.APPMETRICA_API_KEY)
@@ -76,6 +97,9 @@ class DanakApplication : Application(), Configuration.Provider {
         YandexMetrica.activate(applicationContext, appMetricaConfig)
     }
 
+    /**
+     * This function is used to populate asset properties.
+     */
     private fun populateAssetProperties() {
         AssetUtils.assetsRoot = File(filesDir, "assets").also { it.mkdirs() }
         AssetUtils.externalFilesDirectory = getExternalFilesDir(null)
