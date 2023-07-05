@@ -8,10 +8,27 @@ import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
+/**
+ * The  GetLastCompletedStudyUnitStep  class is responsible for retrieving the last completed study unit step for a user in a study list.
+ *
+ * <p>
+ * <b>Dependencies:</b>
+ * This class requires a  Logger  and a  StudyRepository  instance to be injected.
+ * </p>
+ */
 class GetLastCompletedStudyUnitStep @Inject constructor(
     private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
+
+    /**
+     * Retrieves the last completed study unit step for a user in a study list.
+     *
+     * @param userId The ID of the user.
+     * @param listId The ID of the list.
+     * @return A  Resource  object that contains an integer representing the last completed study unit step.
+     *
+     */
     suspend operator fun invoke(userId: Long, listId: Long): Resource<Int> {
         try {
             return Resource.Success(studyRepository.getLastCompletedUnitStep(userId, listId))

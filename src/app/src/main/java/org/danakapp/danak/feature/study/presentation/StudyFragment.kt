@@ -27,6 +27,13 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+
+/**
+ * The StudyFragment class represents a fragment used for studying.
+ *
+ * This class extends the Fragment class and is annotated with @AndroidEntryPoint to enable dependency injection.
+ *
+ */
 @AndroidEntryPoint
 class StudyFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()

@@ -8,10 +8,27 @@ import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
+
+/**
+ * The  GetSessionStarColors  class is responsible for retrieving the colors for session stars.
+ *
+ * <p>
+ * <b>Dependencies:</b>
+ * This class requires a  Logger  and a  StudyRepository  instance to be injected.
+ * </p>
+ *
+ */
 class GetSessionStarColors @Inject constructor(
     private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
+    /**
+     * Retrieves the colors for session stars.
+     *
+     * @param sessionUnitCount The number of session units to retrieve colors for.
+     * @return A  Resource  object that contains a list of integers representing the colors for session stars.
+     *
+     */
     suspend operator fun invoke(sessionUnitCount: Int): Resource<List<Int>> {
         try {
             return Resource.Success(studyRepository.getRandomStarColors(sessionUnitCount))
