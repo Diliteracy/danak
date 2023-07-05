@@ -31,6 +31,9 @@ import org.danakapp.danak.feature.user_management.domain.model.UserWithActivenes
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
 
+/**
+ * The UserManagementFragment class is a Fragment used for managing user-related functionality.
+ */
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
     private val viewModel: UserManagementViewModel by viewModels()

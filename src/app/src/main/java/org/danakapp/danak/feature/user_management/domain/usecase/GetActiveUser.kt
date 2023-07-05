@@ -10,10 +10,23 @@ import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
 
+/**
+ * This class represents an operation to get the active user.
+ *
+ */
 class GetActiveUser @Inject constructor(
     private val logger: Logger,
     private val userRepository: UserRepository
 ) {
+
+    /**
+     * This method is used to get the active user.
+     *
+     * @return A Resource object representing the result of the operation.
+     *
+     * @throws CancellationException if the operation is cancelled.
+     * @throws Exception if an error occurs during the operation.
+     */
     suspend operator fun invoke(): Resource<User> {
         try {
             val userEntity = userRepository.getActiveUser()
