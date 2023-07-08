@@ -9,6 +9,12 @@ import org.danakapp.danak.core.database.entity.*
 import java.io.File
 import java.nio.charset.StandardCharsets
 
+/**
+ * Reports an event.
+ *
+ * @param eventName  The name of the event.
+ * @param attributes The attributes associated with the event.
+*/
 class UnitManager(
     private val database: ApplicationDatabase,
     private val masterlistsDirectory: File
@@ -18,11 +24,18 @@ class UnitManager(
     private val studyPrefix = "community_fa"
     private val unitsPrefix = "units"
 
+    /**
+     * The updateListsAndUnits method is responsible for updating lists and units.
+     * It calls the loadUnits method to load units and the updateLists method to update lists.
+     */
     suspend fun updateListsAndUnits() {
         loadUnits()
         updateLists()
     }
 
+    /**
+     * The loadUnits method loads units from JSON files and inserts them into the database.
+     */
     private suspend fun loadUnits() {
         val unitsDirectory = File(masterlistsDirectory, unitsPrefix)
         val allFiles = FileUtils
@@ -36,12 +49,24 @@ class UnitManager(
         }
     }
 
+    /**
+     * The updateLists method updates lists in the specified directories.
+     *
+     * @param prefix The prefix of the directories.
+     * @param listType The type of the lists to update.
+     */
     private suspend fun updateLists() {
         updateListsInDirectory(studyPrefix, ListTypeEntity.STUDY)
         updateListsInDirectory(libraryPrefix, ListTypeEntity.LIBRARY)
         updateListsInDirectory(playZonePrefix, ListTypeEntity.PLAY_ZONE)
     }
 
+    /**
+     * The updateListsInDirectory method updates lists in the specified directory.
+     *
+     * @param folderPrefix The prefix of the folder.
+     * @param type The type of the list.
+     */
     private suspend fun updateListsInDirectory(folderPrefix: String, type: ListTypeEntity) {
         val listDirectory = File(masterlistsDirectory, "$folderPrefix/lists")
         val allFiles = FileUtils
@@ -83,6 +108,13 @@ class UnitManager(
         }
     }
 
+    /**
+     * This function is responsible for loading a list of units from a JSON file and storing it in the database.
+     *
+     * @param jsonListEntity The JSON list entity containing the list data.
+     * @param type The type of the list.
+     * @param jsonFileName The name of the JSON file.
+     */
     private suspend fun loadList(
         jsonListEntity: JsonListEntity,
         type: ListTypeEntity,
@@ -111,6 +143,15 @@ class UnitManager(
         database.unitListDAO().insertUnitLists(unitListEntities)
     }
 
+
+    /**
+     * This function is responsible for updating a list in the database with new data from a JSON file.
+     *
+     * @param listId The ID of the list to be updated.
+     * @param jsonListEntity The JSON list entity containing the updated list data.
+     * @param type The type of the list.
+     * @param jsonFileName The name of the JSON file.
+     */
     private suspend fun updateList(
         listId: Long,
         jsonListEntity: JsonListEntity,
