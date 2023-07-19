@@ -73,7 +73,10 @@ class ReportProgressService : Service() {
                             it.message?.asString(this) ?: getString(R.string.error)
                         ).setOngoing(false)
 
-                        notificationManager.notify(Constants.REPORT_NOTIFICATION_ID, updatedNotification.build())
+                        notificationManager.notify(
+                            Constants.REPORT_NOTIFICATION_ID,
+                            updatedNotification.build()
+                        )
 
                         stopForeground(STOP_FOREGROUND_DETACH)
                         stopSelf()
@@ -84,7 +87,10 @@ class ReportProgressService : Service() {
                             getString(R.string.children_progress_report_sent)
                         ).setOngoing(false)
 
-                        notificationManager.notify(Constants.REPORT_NOTIFICATION_ID, updatedNotification.build())
+                        notificationManager.notify(
+                            Constants.REPORT_NOTIFICATION_ID,
+                            updatedNotification.build()
+                        )
 
                         stopForeground(STOP_FOREGROUND_DETACH)
                         stopSelf()

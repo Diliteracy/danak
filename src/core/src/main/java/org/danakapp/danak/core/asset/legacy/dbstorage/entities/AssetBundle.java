@@ -7,7 +7,6 @@ package org.danakapp.danak.core.asset.legacy.dbstorage.entities;
  * <p>
  * This class provides methods to get and set the version of the asset bundle.
  * </p>
- *
  */
 public class AssetBundle {
     private int version;

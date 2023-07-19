@@ -9,6 +9,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Query
+
 /**
  * This interface represents the API service for remote asset management data source in the application.
  * It defines the endpoints for authenticating the asset downloader, retrieving asset information for first installation and updating assets.

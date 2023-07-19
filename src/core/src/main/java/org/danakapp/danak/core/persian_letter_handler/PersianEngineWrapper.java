@@ -10,7 +10,6 @@ import java.util.Map;
  * This class is the main class that is responsible for Reshaping Persian Sentences and Text
  * Utilities Class to make it easier to deal with PersianWREngine Class
  * Wrapper for PersianWREngine class
- *
  */
 public class PersianEngineWrapper {
     /**

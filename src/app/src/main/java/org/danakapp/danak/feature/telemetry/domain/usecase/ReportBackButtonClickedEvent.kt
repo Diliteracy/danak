@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.telemetry.domain.usecase
 
 import org.danakapp.danak.core.logger.Logger
 import javax.inject.Inject
+
 /**
  * The ReportBackButtonClickedEvent class is responsible for handling the event when the back button is clicked on a screen.
  *

@@ -15,7 +15,6 @@ import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 
 
-
 /**
  * Represents a worker class responsible for offline asset installation.
  * This class is used to perform the installation of assets in the background.

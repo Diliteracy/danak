@@ -14,7 +14,6 @@ import java.util.List;
 /**
  * The UnitExtraDataManager class is responsible for managing preferences related to study units.
  * It provides methods to set and retrieve active study lists and current study unit indexes.
- *
  */
 public class UnitExtraDataManager {
     private final String SHARED_PREFERENCES_NAME = "unit_extra_data";
@@ -64,7 +63,7 @@ public class UnitExtraDataManager {
      *
      * @param userId The ID of the user.
      * @param listId The ID of the study list.
-     * @param index The index of the current study unit.
+     * @param index  The index of the current study unit.
      */
     public void setCurrentStudyUnitIndex(long userId, long listId, int index) {
         prefs.edit().putInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId,
@@ -105,7 +104,7 @@ public class UnitExtraDataManager {
      *
      * @param userId The ID of the user.
      * @param listId The ID of the study list.
-     * @param day The last work day.
+     * @param day    The last work day.
      */
     public void setLastWorkDay(long userId, long listId, long day) {
         prefs.edit().putLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, day).apply();
@@ -125,8 +124,8 @@ public class UnitExtraDataManager {
     /**
      * Sets whether the work day is completed for the specified user and study list.
      *
-     * @param userId The ID of the user.
-     * @param listId The ID of the study list.
+     * @param userId     The ID of the user.
+     * @param listId     The ID of the study list.
      * @param isComplete True if the work day is completed, false otherwise.
      */
     public void setWorkDayCompleted(long userId, long listId, boolean isComplete) {
@@ -170,7 +169,7 @@ public class UnitExtraDataManager {
      *
      * @param userId The ID of the user.
      * @param listId The ID of the study list.
-     * @param level The last reached level.
+     * @param level  The last reached level.
      */
     public void setLastReachedLevel(long userId, long listId, int level) {
         prefs.edit().putInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, level).apply();
@@ -209,8 +208,8 @@ public class UnitExtraDataManager {
      * Adds a completed grid menu unit index for the specified user and study list.
      *
      * @param unitIndex The unit index to add.
-     * @param userId The ID of the user.
-     * @param listId The ID of the study list.
+     * @param userId    The ID of the user.
+     * @param listId    The ID of the study list.
      */
     public void addCompletedGridMenuUnitIndex(int unitIndex, long userId, long listId) {
         Gson gson = new Gson();

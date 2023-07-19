@@ -12,7 +12,6 @@ import org.danakapp.danak.core.asset.legacy.dbstorage.repositories.AssetItemRepo
 /**
  * The AssetDb class is a final class that extends the SQLiteOpenHelper class.
  * It is responsible for managing the asset database.
- *
  */
 public final class AssetDb extends SQLiteOpenHelper {
     public final static String dbName = "savadd_assets.db";
@@ -43,7 +42,7 @@ public final class AssetDb extends SQLiteOpenHelper {
     /**
      * This method is called when the database needs to be upgraded.
      *
-     * @param db The database instance.
+     * @param db         The database instance.
      * @param oldVersion The old version of the database.
      * @param newVersion The new version of the database.
      */

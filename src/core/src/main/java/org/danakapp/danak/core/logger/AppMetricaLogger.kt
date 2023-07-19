@@ -16,7 +16,10 @@ class AppMetricaLogger @Inject constructor() : Logger {
      * @param throwable The Throwable object representing the error.
      */
     override fun reportError(message: String, throwable: Throwable) {
-        YandexMetrica.reportError(throwable.localizedMessage ?: this.javaClass.simpleName, throwable)
+        YandexMetrica.reportError(
+            throwable.localizedMessage ?: this.javaClass.simpleName,
+            throwable
+        )
     }
 
     /**

@@ -34,7 +34,11 @@ class InDatabaseSaveListsAndUnitsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_in_database_save_lists_and_units, container, false)
+        return inflater.inflate(
+            R.layout.fragment_in_database_save_lists_and_units,
+            container,
+            false
+        )
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

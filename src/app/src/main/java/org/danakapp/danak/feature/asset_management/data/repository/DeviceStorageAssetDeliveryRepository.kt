@@ -16,6 +16,7 @@ import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallati
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import java.io.File
 import javax.inject.Inject
+
 /**
  * A class that represents the device storage asset delivery repository.
  * This class is responsible for managing assets stored on the device, such as retrieving asset information, installing needed assets, and deleting unneeded assets.
@@ -57,7 +58,8 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
             }
         }
 
-        val zipFile = AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
+        val zipFile =
+            AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
         val assetsInfoString = AssetUtils.readTextFileFromZipFile(
             zipFile = zipFile,
             zipPassword = BuildConfig.ASSETS_PASSWORD,
@@ -93,7 +95,8 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
     override suspend fun installNeededAssets(assets: List<AssetInfo>) = channelFlow {
         var assetsInstallationStatus = AssetsInstallationStatus(0, 0)
 
-        val zipFile = AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
+        val zipFile =
+            AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
         AssetUtils.extractDirectoryFromZipFile(
             zipFile = zipFile,
             zipPassword = BuildConfig.ASSETS_PASSWORD,

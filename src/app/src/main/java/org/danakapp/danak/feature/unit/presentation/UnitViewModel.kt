@@ -10,6 +10,7 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import org.danakapp.danak.feature.unit.domain.model.Unit
 import javax.inject.Inject
+
 /**
  * This method prepares the unit for display by fetching its details from the server.
  *

@@ -7,6 +7,7 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
 import javax.inject.Inject
+
 /**
  * This class provides a use case for checking whether the "about us" feature should be shown.
  *

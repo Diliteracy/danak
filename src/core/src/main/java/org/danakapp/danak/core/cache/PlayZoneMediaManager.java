@@ -103,7 +103,8 @@ public class PlayZoneMediaManager {
         }
 
         return new Gson().fromJson(prefs.getString(MEDIAS_OF_USER + userId, "[]"),
-                new TypeToken<List<HashMap<String, String>>>() {}.getType());
+                new TypeToken<List<HashMap<String, String>>>() {
+                }.getType());
     }
 
     /**
@@ -116,7 +117,8 @@ public class PlayZoneMediaManager {
     public void deletePlayZoneMedia(Long userId, HashMap<String, String> data) {
         List<HashMap<String, String>> allMedia =
                 new Gson().fromJson(prefs.getString(MEDIAS_OF_USER + userId, "[]"),
-                        new TypeToken<List<HashMap<String, String>>>() {}.getType());
+                        new TypeToken<List<HashMap<String, String>>>() {
+                        }.getType());
         allMedia.remove(data);
         String json = new Gson().toJson(allMedia);
         prefs.edit().putString(MEDIAS_OF_USER + userId, json).apply();
@@ -131,7 +133,8 @@ public class PlayZoneMediaManager {
     public void savePlayZoneMedia(Long userId, HashMap<String, String> data) {
         List<HashMap<String, String>> allMedia =
                 new Gson().fromJson(prefs.getString(MEDIAS_OF_USER + userId, "[]"),
-                        new TypeToken<List<HashMap<String, String>>>() {}.getType());
+                        new TypeToken<List<HashMap<String, String>>>() {
+                        }.getType());
         allMedia.add(0, data);
 
         String json = new Gson().toJson(allMedia);
@@ -145,7 +148,8 @@ public class PlayZoneMediaManager {
     private void deleteOldMedias() {
         List<HashMap<String, String>> medias = new Gson().fromJson(
                 prefs.getString(MEDIAS, "[]"),
-                new TypeToken<List<HashMap<String, String>>>() {}.getType()
+                new TypeToken<List<HashMap<String, String>>>() {
+                }.getType()
         );
         for (HashMap<String, String> mediaData : medias) {
             String thumbnailFileName = mediaData.get("thumbnail");

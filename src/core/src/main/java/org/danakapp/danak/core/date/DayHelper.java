@@ -47,7 +47,7 @@ public class DayHelper {
      * Checks if the current time is between the disallow hours.
      *
      * @param startDisallowHour The starting hour of the disallow period.
-     * @param endDisallowHour The ending hour of the disallow period.
+     * @param endDisallowHour   The ending hour of the disallow period.
      * @return true if the current time is between the disallow hours, false otherwise.
      */
     public static boolean isCurrentTimeBetweenDisallowHours(int startDisallowHour,

@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.about_us.domain.usecase.DisableAboutUs
 import javax.inject.Inject
+
 /**
  * This class represents the ViewModel for the About Us feature in the application.
  * It extends the ViewModel class provided by the Android Jetpack library.
@@ -29,6 +30,7 @@ class AboutUsViewModel @Inject constructor(
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
+
     /**
      * Starts a timer for 15 seconds and disables the About Us feature upon completion.
      * Sends a TimerFinished event to the UI layer upon successful completion.
@@ -46,6 +48,7 @@ class AboutUsViewModel @Inject constructor(
             }
         }
     }
+
     /**
      * Sealed class representing the possible UI events for the About Us feature.
      *

@@ -62,6 +62,7 @@ class DecomposedWord {
             wordWithErabs[erabPositions[index]] = erabs[index];
         return new String(wordWithErabs);
     }
+
     /**
      * returns true if the target character is a ERAB
      *

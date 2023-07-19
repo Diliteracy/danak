@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets
  *
  * @param eventName  The name of the event.
  * @param attributes The attributes associated with the event.
-*/
+ */
 class UnitManager(
     private val database: ApplicationDatabase,
     private val masterlistsDirectory: File

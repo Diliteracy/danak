@@ -122,7 +122,8 @@ class UserManagementViewModel @Inject constructor(
      */
     fun onSaveButtonClick() {
         viewModelScope.launch {
-            when (val result = saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
+            when (val result =
+                saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
                 is Resource.Error -> {
                     _uiEvents.send(
                         UiEvents.FailedSaveUser(result.message!!)

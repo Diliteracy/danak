@@ -27,7 +27,11 @@ class SaveUser @Inject constructor(
      * @throws CancellationException if the operation is cancelled.
      * @throws Exception if an error occurs during the operation.
      */
-    suspend operator fun invoke(userId: Long?, firstName: String, lastName: String): Resource<StringResource> {
+    suspend operator fun invoke(
+        userId: Long?,
+        firstName: String,
+        lastName: String
+    ): Resource<StringResource> {
         try {
             if (userRepository.isUserExist(firstName, lastName)) {
                 return Resource.Error(StringResource(R.string.error_user_already_exist))
