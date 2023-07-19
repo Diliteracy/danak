@@ -28,8 +28,6 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  * This class represents a fragment for managing assets.
  * It extends the Fragment class and provides methods for managing assets.
  *
- * @author [Your Name]
- * @version 1.0
  */
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {

@@ -14,7 +14,6 @@ import retrofit2.http.Query
  * It defines the endpoints for authenticating the asset downloader, retrieving asset information for first installation and updating assets.
  * It uses Retrofit for HTTP requests and responses.
  *
- * @since 1.0
  */
 interface AssetApiService {
 
@@ -25,7 +24,6 @@ interface AssetApiService {
      *
      * @return The authentication response containing the access token.
      *
-     * @since 1.0
      */
     @POST("/api/authenticate")
     suspend fun authenticateAssetDownloader(
@@ -44,7 +42,6 @@ interface AssetApiService {
      *
      * @throws IllegalArgumentException if the token is null or empty or if the versionCode is not a positive integer.
      *
-     * @since 1.0
      */
     @GET("/api/download-assets")
     suspend fun getAssetsInfo(
@@ -65,7 +62,6 @@ interface AssetApiService {
      *
      * @throws IllegalArgumentException if the token is null or empty or if the fromVersionCode or toVersionCode is not a positive integer.
      *
-     * @since 1.0
      */
     @GET("/api/update-assets")
     suspend fun getAssetsInfo(

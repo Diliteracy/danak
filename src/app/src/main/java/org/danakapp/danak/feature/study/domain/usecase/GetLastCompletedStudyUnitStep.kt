@@ -11,10 +11,8 @@ import javax.inject.Inject
 /**
  * The  GetLastCompletedStudyUnitStep  class is responsible for retrieving the last completed study unit step for a user in a study list.
  *
- * <p>
- * <b>Dependencies:</b>
- * This class requires a  Logger  and a  StudyRepository  instance to be injected.
- * </p>
+ * @param logger The logger instance used for error reporting.
+ * @param studyRepository The repository used to access study data.
  */
 class GetLastCompletedStudyUnitStep @Inject constructor(
     private val logger: Logger,

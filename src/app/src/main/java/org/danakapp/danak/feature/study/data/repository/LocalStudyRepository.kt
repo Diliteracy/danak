@@ -15,8 +15,6 @@ import javax.inject.Inject
  * This class represents a local study repository.
  * It is responsible for handling operations related to study data in a local database.
  *
- * @author [Your Name]
- * @version 1.0
  *
  */
 class LocalStudyRepository @Inject constructor(

@@ -23,7 +23,6 @@ import javax.inject.Inject
  * @property assetsExtraDataManager The manager for handling extra data related to assets.
  * @property unitExtraDataManager The manager for handling extra data related to units.
  *
- * @since 1.0
  */
 class DeviceStorageAssetDeliveryRepository @Inject constructor(
     private val assetsExtraDataManager: AssetsExtraDataManager,

@@ -17,7 +17,9 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsO
 
 
 /**
- * This class represents a worker that installs assets offline using Hilt dependency injection.
+ * Represents a worker class responsible for offline asset installation.
+ * This class is used to perform the installation of assets in the background.
+ * It is constructed using dependency injection with the help of AssistedInject.
  *
  * @param context The context in which the worker is running.
  * @param parameters The parameters for the worker.

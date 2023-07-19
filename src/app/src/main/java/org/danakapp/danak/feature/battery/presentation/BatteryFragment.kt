@@ -29,7 +29,6 @@ import javax.inject.Inject
  * This class represents the Battery Fragment of the application.
  * It is responsible for displaying the battery status of the device.
  *
- * @version 1.0
  */
 @AndroidEntryPoint
 class BatteryFragment : Fragment() {

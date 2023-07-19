@@ -4,7 +4,6 @@ package org.danakapp.danak.core.persian_letter_handler;
 import static org.danakapp.danak.core.persian_letter_handler.PersianWREngine.ERAAB;
 
 /**
- * @author shaheen
  * Decompose the word into two parts:
  * - simple letters with their positions
  * - Join alone with their position

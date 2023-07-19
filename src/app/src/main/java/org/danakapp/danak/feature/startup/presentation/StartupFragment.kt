@@ -37,7 +37,6 @@ import org.onebillion.utils.OBLogger
  */
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
-    val TAG= "QQQ"
     private val nightViewModel: NightViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
@@ -67,9 +66,7 @@ class StartupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
-            Log.e(TAG, "onViewCreated: in scope " )
             viewModel.uiEvents.collectLatest { event ->
-                Log.e(TAG, "onViewCreated:in event $event" )
                 val destination = when (event) {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections

@@ -22,8 +22,6 @@ import javax.inject.Inject
  * This ViewModel is responsible for starting, stopping, and managing the progress of assets installation,
  * both offline and online.
  *
- * @version 1.0
- * @since 1.0
  */
 
 @HiltViewModel

@@ -12,10 +12,8 @@ import kotlin.math.max
 /**
  * The  AdvanceUserProgress  class is responsible for advancing the user's progress in a study unit.
  *
- * <p>
- * <b>Dependencies:</b>
- * This class requires a  Logger  and a  StudyRepository  instance to be injected.
- * </p>
+ * @param logger The logger instance used for error reporting.
+ * @param studyRepository The repository used to access study data.
  *
  */
 class AdvanceUserProgress @Inject constructor(

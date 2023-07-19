@@ -11,7 +11,6 @@ import java.util.Map;
  * Utilities Class to make it easier to deal with PersianWREngine Class
  * Wrapper for PersianWREngine class
  *
- * @author shaheen
  */
 public class PersianEngineWrapper {
     /**

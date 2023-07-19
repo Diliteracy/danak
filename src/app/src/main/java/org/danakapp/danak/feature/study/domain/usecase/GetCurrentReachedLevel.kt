@@ -11,10 +11,8 @@ import javax.inject.Inject
 /**
  * The  GetCurrentReachedLevel  class is responsible for retrieving the current reached level for a user in a study list.
  *
- * <p>
- * <b>Dependencies:</b>
- * This class requires a  Logger  and a  StudyRepository  instance to be injected.
- * </p>
+ * @param logger The logger instance used for error reporting.
+ * @param studyRepository The repository used to access study data.
  *
  */
 class GetCurrentReachedLevel @Inject constructor(

@@ -67,7 +67,19 @@ class DanakApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
 
+     * Creates a notification channel for assets installation.
+     * This method should be called to create the notification channel
+     * if the Android version is Oreo (API level 26) or higher.
+     *
+     * The channel has low importance, meaning that the notifications
+     * will not interrupt the user and will be shown silently.
+     *
+     * @see Build.VERSION_CODES
+     * @see NotificationChannel
+     * @see NotificationManager
+     */
     private fun createAssetsInstallationNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -75,7 +87,8 @@ class DanakApplication : Application(), Configuration.Provider {
                 getString(R.string.assets_installation),
                 NotificationManager.IMPORTANCE_LOW
             )
-            channel.description = getString(R.string.assets_installation_notification_channel_description)
+            channel.description =
+                getString(R.string.assets_installation_notification_channel_description)
 
             val notificationManager =
                 getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

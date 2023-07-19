@@ -22,7 +22,9 @@ import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
 
 /**
- * This class represents a worker for installing online assets using Hilt dependency injection.
+ * Represents a worker class responsible for online asset installation.
+ * This class is used to perform the installation of assets in an online environment.
+ * It is constructed using dependency injection with the help of AssistedInject.
  *
  * @constructor Creates an instance of the OnlineAssetInstallationWorker class.
  *
@@ -31,7 +33,6 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsO
  * @param workManager The WorkManager instance for scheduling the worker.
  * @param installAssetsOnline The InstallAssetsOnline instance for installing online assets.
  *
- * @return Nothing
  *
  * @throws Exception if there is an error during the installation process.
  */
@@ -93,9 +94,10 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
         )
 
     /**
-     * This method is responsible for performing the online asset installation process using WorkManager.
+     * Represents a suspendable function that performs a specific work.
+     * This function is executed when the worker is scheduled to run.
      *
-     * @return Result The result of the installation process.
+     * @return The result of the work execution.
      *
      * @throws Exception if there is an error during the installation process.
      */

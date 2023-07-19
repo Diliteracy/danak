@@ -8,8 +8,6 @@ import javax.inject.Inject
  * This class is responsible for managing the battery level of the device locally.
  * It implements the BatteryRepository interface.
  *
- * @author [Your Name]
- * @version 1.0
  */
 class LocalBatteryRepository @Inject constructor() : BatteryRepository {
 

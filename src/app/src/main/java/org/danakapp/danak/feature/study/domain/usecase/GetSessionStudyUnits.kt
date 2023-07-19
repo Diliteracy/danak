@@ -15,10 +15,8 @@ import kotlin.math.max
 /**
  * The  GetSessionStudyUnits  class is responsible for retrieving study units for a session.
  *
- * <p>
- * <b>Dependencies:</b>
- * This class requires a  Logger  and a  StudyRepository  instance to be injected.
- * </p>
+ * @param logger The logger instance used for error reporting.
+ * @param studyRepository The repository used to access study data.
  *
  */
 class GetSessionStudyUnits @Inject constructor(

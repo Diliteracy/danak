@@ -19,7 +19,6 @@ import javax.inject.Inject
  * This class represents the ViewModel for the Battery Fragment of the application.
  * It is responsible for handling the battery status of the device and sending UI events to the fragment.
  *
- * @version 1.0
  */
 @HiltViewModel
 class BatteryViewModel @Inject constructor(

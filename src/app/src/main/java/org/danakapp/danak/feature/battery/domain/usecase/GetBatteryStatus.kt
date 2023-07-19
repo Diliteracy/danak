@@ -16,7 +16,6 @@ import javax.inject.Inject
  * @param logger the logger used to report errors.
  * @param batteryRepository the repository used to get the battery level of the device.
  *
- * @version 1.0
  */
 class GetBatteryStatus @Inject constructor(
     private val logger: Logger,

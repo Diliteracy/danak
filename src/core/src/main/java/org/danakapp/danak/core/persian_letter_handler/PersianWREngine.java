@@ -1,8 +1,5 @@
 package org.danakapp.danak.core.persian_letter_handler;
 
-/**
- * @author shaheen
- */
 public class PersianWREngine {
     /**
      * The reshaped Word String

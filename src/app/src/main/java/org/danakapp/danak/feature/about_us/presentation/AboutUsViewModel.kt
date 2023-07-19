@@ -22,7 +22,6 @@ import javax.inject.Inject
  * @property _uiEvents The private channel for sending UI events to the UI layer.
  * @property uiEvents The public flow of UI events received from the private channel.
  *
- * @since 1.0
  */
 @HiltViewModel
 class AboutUsViewModel @Inject constructor(
@@ -34,7 +33,6 @@ class AboutUsViewModel @Inject constructor(
      * Starts a timer for 15 seconds and disables the About Us feature upon completion.
      * Sends a TimerFinished event to the UI layer upon successful completion.
      *
-     * @since 1.0
      */
     fun startTimer() {
         viewModelScope.launch {
@@ -51,7 +49,6 @@ class AboutUsViewModel @Inject constructor(
     /**
      * Sealed class representing the possible UI events for the About Us feature.
      *
-     * @since 1.0
      */
     sealed class UiEvents {
         object TimerFinished : UiEvents()
