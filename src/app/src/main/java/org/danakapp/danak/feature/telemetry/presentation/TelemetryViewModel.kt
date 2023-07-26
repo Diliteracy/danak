@@ -11,6 +11,11 @@ import org.danakapp.danak.feature.telemetry.domain.usecase.ReportUnitFinishedEve
 import org.danakapp.danak.feature.telemetry.domain.usecase.SetErrorEnvironmentValues
 import javax.inject.Inject
 
+/**
+ * The TelemetryViewModel class is a Hilt ViewModel used for handling telemetry data.
+ *
+ * @constructor Creates an instance of the TelemetryViewModel class.
+ */
 @HiltViewModel
 class TelemetryViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
@@ -21,19 +26,45 @@ class TelemetryViewModel @Inject constructor(
 ) : ViewModel() {
 
 
+    /**
+     * This function is used to report the resumption of a screen.
+     *
+     * @param screenName The name of the screen.
+     *
+     */
     fun reportScreenResume(screenName: String) {
         setErrorEnvironmentValues(populateEnvironmentValues(screenName))
         reportScreenOpenedEvent(screenName, populateEnvironmentValues(screenName))
     }
 
+
+    /**
+     * This function is used to report the click of the back button on a screen.
+     *
+     * @param screenName The name of the screen.
+     *
+     */
     fun reportBackButtonClick(screenName: String) {
         reportBackButtonClickedEvent(screenName, populateEnvironmentValues(screenName))
     }
 
+    /**
+     * This function is used to report the completion of a unit on a screen.
+     *
+     * @param screenName The name of the screen.
+     *
+     */
     fun reportUnitFinished(screenName: String) {
         reportUnitFinishedEvent(populateEnvironmentValues(screenName))
     }
 
+
+    /**
+     * This function is used to populate the environment values for reporting purposes.
+     *
+     * @param screenName The name of the screen.
+     * @return A HashMap containing the environment values.
+     */
     private fun populateEnvironmentValues(screenName: String): HashMap<String, String> {
         val errorEnvironmentValues = hashMapOf("Screen" to screenName)
 

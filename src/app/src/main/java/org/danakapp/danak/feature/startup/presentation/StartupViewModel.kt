@@ -25,6 +25,15 @@ import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
+/**
+ * This class represents a ViewModel for the startup screen of the application.
+ *
+ * It is annotated with [HiltViewModel] for dependency injection using Hilt.
+ *
+ * The ViewModel is responsible for managing the business logic and state related to the startup screen.
+ *
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class StartupViewModel @Inject constructor(
     private val getActiveStudyList: GetActiveStudyList,
@@ -41,6 +50,21 @@ class StartupViewModel @Inject constructor(
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * This function retrieves session data based on various conditions and sends appropriate events.
+     *
+     * @param isNightModeEnable A boolean parameter which indicates if the night mode is enabled or not.
+     *
+     * The function performs the following operations in order:
+     * - Checks for new update availability. If a new update is available, it cancels all work by tag and sends a `NewUpdateIsAvailable` event.
+     * - Checks assets availability. If all assets are not available, it sends an `AssetsNotComplete` event.
+     * - Checks if the database needs to be updated. If it does, it sends a `DatabaseNeedsUpdating` event.
+     * - Retrieves the active user. If no active user is found, it sends an `ActiveUserNotFound` event.
+     * - Retrieves the active study list. If no active list is found, it sends an `ActiveListNotFound` event.
+     * - If night mode is enabled, checks if the current time is within night hours. If it is, it sends an `ItIsNightTime` event.
+     * - Checks if the about us section should be shown. If it should, it sends an `AboutUsDoesNotAlreadyShown` event.
+     * - Checks if the study work day is complete. If it is, it sends a `StudyWorkDayIsComplete` event. If not, it checks if the active list is completed. If the active list is completed, it sends an `ActiveListNotFound` event. Otherwise, it sends a `StudyWorkDayIsNotComplete` event.
+     */
     fun retrieveSessionData(isNightModeEnable: Boolean) {
         var sessionData = SessionData()
 
@@ -170,6 +194,13 @@ class StartupViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Starts the progress report worker.
+     * This method creates a [Constraints] object that specifies the required network type to be connected.
+     * It then creates a [PeriodicWorkRequest] object for the [ProgressReportWorker] class, with a repeat interval of 30 minutes.
+     * The [Constraints] object is set as the constraints for the work request.
+     * Finally, the work request is enqueued with a unique tag and the existing periodic work policy is set to KEEP.
+     */
     fun startProgressReportWorker() {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
@@ -188,6 +219,13 @@ class StartupViewModel @Inject constructor(
         )
     }
 
+    /**
+     * Starts the in-app update worker.
+     * This method creates a [Constraints] object that specifies the required network type to be connected.
+     * It then creates a [PeriodicWorkRequest] object for the [InAppUpdateWorker] class, with a repeat interval of 1 day.
+     * The [Constraints] object is set as the constraints for the work request.
+     * Finally, the work request is enqueued with a unique tag and the existing periodic work policy is set to KEEP.
+     */
     fun startInAppUpdateWorker() {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)

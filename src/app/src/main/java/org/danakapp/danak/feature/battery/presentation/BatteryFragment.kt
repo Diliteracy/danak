@@ -25,6 +25,11 @@ import org.onebillion.opengl.OBGLView
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * This class represents the Battery Fragment of the application.
+ * It is responsible for displaying the battery status of the device.
+ *
+ */
 @AndroidEntryPoint
 class BatteryFragment : Fragment() {
     private val viewModel: BatteryViewModel by activityViewModels()

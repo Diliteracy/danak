@@ -4,7 +4,7 @@ interface NightRepository {
     /**
      * Returns true if current device time is in night hours.
      *
-     * @return
+     * @return true if current time is in night , false otherwise
      */
     fun isCurrentTimeInNightHours(): Boolean
 }

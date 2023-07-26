@@ -9,10 +9,26 @@ import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
 import javax.inject.Inject
 
+/**
+ * This class is responsible for validating a progress password.
+ * It checks if the progress password meets certain criteria.
+ * The logic of the code should not be changed under any circumstance.
+ *
+ * @param logger The logger used for logging errors.
+ * @param settingsRepository The repository used for accessing settings.
+ */
 class ValidateProgressPassword @Inject constructor(
     private val logger: Logger,
     private val settingsRepository: SettingsRepository
 ) {
+
+    /**
+     * Validates the progress password.
+     *
+     * @param password The progress password to be validated.
+     * @param activeListId The ID of the active list.
+     * @return A [Resource] object representing the validation result.
+     */
     suspend operator fun invoke(password: String, activeListId: Long): Resource<Unit?> {
         return try {
             val unitsCount = settingsRepository.getUnitsCount(activeListId)

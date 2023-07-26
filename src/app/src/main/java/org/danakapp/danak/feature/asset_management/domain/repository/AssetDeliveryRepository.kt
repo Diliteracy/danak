@@ -9,7 +9,7 @@ interface AssetDeliveryRepository {
     /**
      * Returns delivery type of assets.
      *
-     * @return
+     * @return The delivery type for assets.
      */
     fun getAssetsDeliveryType(): AssetsDeliveryType
 

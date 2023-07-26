@@ -24,6 +24,16 @@ import java.io.File
 import java.io.InputStream
 import javax.inject.Inject
 
+/**
+ * Http2AssetDeliveryRepository is an implementation of AssetDeliveryRepository
+ * that retrieves assets from an HTTP2 server.
+ *
+ * @param assetApiService An instance of AssetApiService used to authenticate the asset downloader
+ * @param downloadService An instance of DownloadService used to download the assets
+ * @param assetsExtraDataManager An instance of AssetsExtraDataManager used to manage the extra data related to assets
+ * @param unitExtraDataManager An instance of UnitExtraDataManager used to manage the extra data related to units
+ * @param assetService An instance of AssetService used to manage the assets
+ */
 class Http2AssetDeliveryRepository @Inject constructor(
     @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
@@ -31,8 +41,20 @@ class Http2AssetDeliveryRepository @Inject constructor(
     private val unitExtraDataManager: UnitExtraDataManager,
     private val assetService: AssetService
 ) : AssetDeliveryRepository {
+
+    /**
+     * Returns the delivery type of the assets, which is HTTP2 for this implementation.
+     *
+     * @return The delivery type of the assets
+     */
     override fun getAssetsDeliveryType() = AssetsDeliveryType.HTTP2
 
+
+    /**
+     * Retrieves the information of the assets from the HTTP2 server.
+     *
+     * @return The list of AssetInfo objects containing the information of the assets
+     */
     override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
         val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
         val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
@@ -86,6 +108,14 @@ class Http2AssetDeliveryRepository @Inject constructor(
         }
     }
 
+    /**
+     * This function installs the needed assets by downloading them from the server and saving them to the device.
+     * It takes in a list of [AssetInfo] objects and returns a [Flow] of [AssetsInstallationStatus] objects.
+     * The [AssetsInstallationStatus] object contains information about the total size of needed assets, the size of installed assets and the progress of installation.
+     *
+     * @param assets The list of [AssetInfo] objects to be installed.
+     * @return A [Flow] of [AssetsInstallationStatus] objects.
+     */
     override suspend fun installNeededAssets(assets: List<AssetInfo>) = channelFlow {
         val totalNeededAssetsSize = assetsExtraDataManager.totalAssetsSize
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
@@ -181,6 +211,10 @@ class Http2AssetDeliveryRepository @Inject constructor(
         }
     }
 
+    /**
+     * This function deletes unneeded assets from the device.
+     * @param assets A list of AssetInfo objects representing the assets to be deleted.
+     */
     override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
         assets.forEach {
             val filePath = it.path.substringAfter("/")
@@ -194,10 +228,20 @@ class Http2AssetDeliveryRepository @Inject constructor(
         }
     }
 
+    /**
+     * This function retrieves the last installed version code from the legacy database.
+     * @return An integer representing the last installed version code, or null if no version is found.
+     */
     private fun getLastInstalledVersionCodeFromLegacyDatabase(): Int? {
         return assetService.lastBundle?.version
     }
 
+    /**
+     * This function retrieves information about the assets needed for the first installation.
+     * @param assetDownloaderToken A string representing the token used for asset downloads.
+     * @param currentVersionCode An integer representing the current version code of the application.
+     * @return A list of AssetInfo objects representing the assets needed for the first installation.
+     */
     private suspend fun retrieveFirstInstallationAssetsInfo(
         assetDownloaderToken: String,
         currentVersionCode: Int
@@ -217,6 +261,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
         return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
     }
 
+    /**
+     * This function retrieves information about the assets needed for an update installation.
+     * @param assetDownloaderToken A string representing the token used for asset downloads.
+     * @param lastInstalledVersionCode An integer representing the version code of the last installed version.
+     * @param currentVersionCode An integer representing the current version code of the application.
+     * @return A list of AssetInfo objects representing the assets needed for the update installation.
+     */
     private suspend fun retrieveUpdateAssetsInfo(
         assetDownloaderToken: String,
         lastInstalledVersionCode: Int,

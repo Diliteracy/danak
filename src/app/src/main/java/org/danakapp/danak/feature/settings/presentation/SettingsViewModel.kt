@@ -18,6 +18,13 @@ import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import org.onebillion.utils.ConfigManager
 import javax.inject.Inject
 
+/**
+ * This class represents a settings view model that is annotated with [@HiltViewModel].
+ *
+ * It is used to provide data and handle business logic related to the settings screen.
+ *
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
@@ -29,6 +36,15 @@ class SettingsViewModel @Inject constructor(
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * This function is used to submit a password and handle various events based on the password submitted.
+     * <p>
+     * The function retrieves the available passwords from the stateHandle and checks if the submitted password matches any of the available passwords. Depending on the password, it triggers different UI events.
+     * <p>
+     * <b>Note:</b> The password can be a special keyword that triggers specific functionality. For example, if the password equals "refreshDB", it triggers a database refresh.
+     *
+     * @param password The password that is submitted by the user.
+     */
     fun submitPassword(password: String) {
         val availablePasswords = stateHandle.get<Array<String>>("availablePasswords")!!
         val sessionData = stateHandle.get<SessionData>("sessionData")!!

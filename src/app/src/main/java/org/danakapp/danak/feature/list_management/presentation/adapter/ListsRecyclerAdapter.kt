@@ -14,6 +14,14 @@ import com.google.android.material.textview.MaterialTextView
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.list_management.domain.model.ListWithUserProgress
 
+/**
+ * This class represents a RecyclerView adapter for displaying lists.
+ *
+ * It extends the [ListAdapter] class and uses the [ListWithUserProgress] model class for its items.
+ *
+ * @see ListAdapter
+ * @see ListWithUserProgress
+ */
 class ListsRecyclerAdapter :
     ListAdapter<ListWithUserProgress, ListsRecyclerAdapter.ListViewHolder>(DIFF_CALLBACK) {
     private var onStartListClickListener: ((listId: Long) -> Unit)? = null

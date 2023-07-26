@@ -5,6 +5,9 @@ import retrofit2.http.GET
 import retrofit2.http.Streaming
 import retrofit2.http.Url
 
+/**
+ * The DownloadService interface provides methods for downloading files.
+ */
 interface DownloadService {
     @Streaming
     @GET

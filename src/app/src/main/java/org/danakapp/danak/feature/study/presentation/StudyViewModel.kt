@@ -16,6 +16,11 @@ import org.danakapp.danak.feature.study.domain.usecase.*
 import org.danakapp.danak.feature.study.domain.model.Unit
 import javax.inject.Inject
 
+/**
+ * This class represents a StudyViewModel in an Android application.
+ * It is annotated with the [@HiltViewModel] annotation to enable dependency injection.
+ *
+ */
 @HiltViewModel
 class StudyViewModel @Inject constructor(
     private val sessionState: SavedStateHandle,
@@ -53,6 +58,15 @@ class StudyViewModel @Inject constructor(
     private val _uiEvents = Channel<StudyUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * The startStudy function is used to initiate a study session for the active user and list.
+     *
+     * This function retrieves the session data, user ID, and list ID from the session state. It then launches a coroutine
+     * to fetch the study units and star colors for the session. If any errors occur during these operations, an error message
+     * is sent through the _uiEvents channel. If the operations are successful, the study session is started and the UI is updated
+     * accordingly.
+     *
+     */
     fun startStudy() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -116,6 +130,14 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    /**
+     * The prepareStudyUnit function is used to prepare the next study unit for the active user and list.
+     *
+     * This function retrieves the session data, user ID, and list ID from the session state. It then launches a coroutine
+     * to fetch the last completed study unit step for the user and list. Depending on the result of this operation and the
+     * current study unit index, a different event is sent through the _uiEvents channel to update the UI.
+     *
+     */
     fun prepareStudyUnit() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -172,6 +194,14 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    /**
+     * The onUnitIconClick function is triggered when the user clicks on a study unit icon.
+     *
+     * This function retrieves the selected study unit from the session units list based on the current study unit index.
+     * It then sends a StudyUiEvents.ReadyForStartUnit event through the _uiEvents channel, indicating that the user is ready
+     * to start the selected unit. The event includes the unit ID and the corresponding star color from the session star colors list.
+     *
+     */
     fun onUnitIconClick() {
         viewModelScope.launch {
             val unit = _sessionUnits.value!![_sessionStudyUnitIndex - 1]
@@ -185,6 +215,19 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+
+    /**
+     * The submitUserProgress function is used to submit the user's progress in the current study session.
+     *
+     * This function retrieves the session data from the session state, including the active user and active list.
+     * It then calls the advanceUserProgress function to update the user's progress for the specified user and list.
+     *
+     * If an error occurs during the progress submission, an error event is sent through the _uiEvents channel,
+     * indicating the error message. If the progress submission is in progress (loading state), nothing happens.
+     * If the progress submission is successful, a StudyUiEvents.StudyUnitCompleted event is sent through the _uiEvents channel,
+     * indicating the completion of the current study unit. The event includes the index of the completed study unit and
+     * the corresponding star color from the session star colors list. The function then prepares the next study unit.
+     */
     fun submitUserProgress() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -212,6 +255,15 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+
+    /**
+     * This function is used to prepare the next study unit in the session.
+     * The function retrieves the session data from the session state. It then gets the user ID and list ID from the session data.
+     * The study unit index is increased using the increaseStudyUnitIndex() function.
+     * If the session study unit index is greater than the size of the session units list, the study work day is marked as complete and the StudyCompleted event is sent.
+     * Otherwise, the ReadyForStudyUnit event is sent with the current study unit index and the size of the session units list.
+
+     */
     private suspend fun prepareNextStudyUnit() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
@@ -230,6 +282,12 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    /**
+     * This function is used to retrieve the path of the study unit icon based on the icon name.
+     *
+     * @param iconName The name of the icon.
+     * @return The path of the study unit icon.
+     */
     private fun getStudyUnitIconPath(iconName: String): String {
         return "masterlists/community_fa/icons/$iconName.png"
     }

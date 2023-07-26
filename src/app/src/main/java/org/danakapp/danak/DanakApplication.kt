@@ -17,6 +17,9 @@ import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import java.io.File
 import javax.inject.Inject
 
+/**
+ * The main application class for the Danak application.
+ */
 @HiltAndroidApp
 class DanakApplication : Application(), Configuration.Provider {
     @Inject
@@ -30,11 +33,25 @@ class DanakApplication : Application(), Configuration.Provider {
         activateAppMetrica()
     }
 
+
+    /**
+     * This function is used to get the configuration for the WorkManager.
+     *
+     * @return The WorkManager configuration.
+     *
+     */
     override fun getWorkManagerConfiguration() =
         Configuration.Builder()
             .setWorkerFactory(workerFactory)
             .build()
 
+
+    /**
+     * This function is used to create the notification channel for the report.
+     *
+     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
+     *
+     */
     private fun createReportNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -50,6 +67,19 @@ class DanakApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+
+     * Creates a notification channel for assets installation.
+     * This method should be called to create the notification channel
+     * if the Android version is Oreo (API level 26) or higher.
+     *
+     * The channel has low importance, meaning that the notifications
+     * will not interrupt the user and will be shown silently.
+     *
+     * @see Build.VERSION_CODES
+     * @see NotificationChannel
+     * @see NotificationManager
+     */
     private fun createAssetsInstallationNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -57,7 +87,8 @@ class DanakApplication : Application(), Configuration.Provider {
                 getString(R.string.assets_installation),
                 NotificationManager.IMPORTANCE_LOW
             )
-            channel.description = getString(R.string.assets_installation_notification_channel_description)
+            channel.description =
+                getString(R.string.assets_installation_notification_channel_description)
 
             val notificationManager =
                 getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -65,6 +96,9 @@ class DanakApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * This function is used to activate the AppMetrica analytics library.
+     */
     private fun activateAppMetrica() {
         val appMetricaConfig =
             YandexMetricaConfig.newConfigBuilder(BuildConfig.APPMETRICA_API_KEY)
@@ -76,6 +110,9 @@ class DanakApplication : Application(), Configuration.Provider {
         YandexMetrica.activate(applicationContext, appMetricaConfig)
     }
 
+    /**
+     * This function is used to populate asset properties.
+     */
     private fun populateAssetProperties() {
         AssetUtils.assetsRoot = File(filesDir, "assets").also { it.mkdirs() }
         AssetUtils.externalFilesDirectory = getExternalFilesDir(null)

@@ -7,7 +7,7 @@ interface LibraryRepository {
      * Returns library units of given level.
      *
      * @param level
-     * @return
+     * @return A list of UnitEntity objects representing the library units, or null if no units are found.
      */
     suspend fun getLibraryUnits(level: Int): List<UnitEntity?>?
 }

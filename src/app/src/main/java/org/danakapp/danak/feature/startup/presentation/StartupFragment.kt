@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,7 +27,14 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.onebillion.utils.OBLogger
 
-
+/**
+ * This class represents a startup fragment in an Android application.
+ *
+ * It extends the [Fragment] class and is annotated with @AndroidEntryPoint to enable dependency injection using Hilt.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()

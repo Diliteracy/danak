@@ -16,6 +16,15 @@ import org.danakapp.danak.feature.user_management.domain.usecase.GetUsers
 import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
 import javax.inject.Inject
 
+
+/**
+ * The UserManagementViewModel class is a ViewModel used for managing user-related functionality.
+ *
+ * @param getUsers The GetUsers use case for retrieving user data.
+ * @param changeActiveUser The ChangeActiveUser use case for changing the active user.
+ * @param saveUser The SaveUser use case for saving user data.
+ *
+ */
 @HiltViewModel
 class UserManagementViewModel @Inject constructor(
     private val getUsers: GetUsers,
@@ -51,14 +60,29 @@ class UserManagementViewModel @Inject constructor(
     private val _finishButtonVisible = MutableStateFlow(false)
     val finishButtonVisible = _finishButtonVisible.asStateFlow()
 
+
+    /**
+     * Sets the first name value for the form.
+     *
+     * @param firstName The first name to be set.
+     */
     fun setFirstName(firstName: String) {
         _formFirstName.value = firstName
     }
 
+    /**
+     * Sets the last name value for the form.
+     *
+     * @param lastName The last name to be set.
+     */
     fun setLastName(lastName: String) {
         _formLastName.value = lastName
     }
 
+
+    /**
+     * Retrieves the users data.
+     */
     fun retrieveUsers() {
         getUsers().onEach {
             when (it) {
@@ -76,6 +100,12 @@ class UserManagementViewModel @Inject constructor(
         }.launchIn(viewModelScope)
     }
 
+    /**
+     * Handles the click event when a user item is clicked.
+     *
+     * @param user The user object that was clicked.
+     *
+     */
     fun onUserItemClick(user: User) {
         changeActiveUser(user.id)
         _currentUserId.value = user.id
@@ -87,9 +117,13 @@ class UserManagementViewModel @Inject constructor(
         retrieveUsers()
     }
 
+    /**
+     * Handles the click event when the save button is clicked.
+     */
     fun onSaveButtonClick() {
         viewModelScope.launch {
-            when (val result = saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
+            when (val result =
+                saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
                 is Resource.Error -> {
                     _uiEvents.send(
                         UiEvents.FailedSaveUser(result.message!!)
@@ -111,6 +145,9 @@ class UserManagementViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Handles the click event when the "New User" button is clicked.
+     */
     fun onNewUserButtonClick() {
         _currentUserId.value = null
         _formTitle.value = StringResource(R.string.add_user)

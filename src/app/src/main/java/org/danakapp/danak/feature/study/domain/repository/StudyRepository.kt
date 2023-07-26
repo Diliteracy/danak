@@ -88,7 +88,7 @@ interface StudyRepository {
      *
      * @param listId
      * @param step
-     * @return
+     * @return The ID of the unit at the specified step in the list, or {@code null} if not found.
      */
     suspend fun getUnitListId(listId: Long, step: Int): Long?
 
@@ -112,7 +112,7 @@ interface StudyRepository {
      * Returns total level count of the given list.
      *
      * @param listId
-     * @return
+     * @return The total count of levels in the specified list.
      */
     suspend fun getTotalLevelCount(listId: Long): Int
 
@@ -121,7 +121,7 @@ interface StudyRepository {
      *
      * @param userId
      * @param listId
-     * @return
+     * @return true if the user has reached a new level, false otherwise
      */
     suspend fun isNewLevelReached(userId: Long, listId: Long): Boolean
 
@@ -130,7 +130,7 @@ interface StudyRepository {
      *
      * @param userId
      * @param listId
-     * @return
+     * @return The current reached level of the user in the specified list.
      */
     suspend fun getCurrentReachedLevel(userId: Long, listId: Long): Int
 
@@ -147,7 +147,7 @@ interface StudyRepository {
      *
      * @param userId
      * @param listId
-     * @return
+     * @return A list of integers representing the indexes of the reviewed units in the specified list.
      */
     suspend fun getReviewedUnitIndexes(userId: Long, listId: Long): List<Int>
 

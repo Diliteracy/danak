@@ -27,6 +27,11 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * This class represents a Review Fragment in an Android application.
+ * It is annotated with the [@AndroidEntryPoint] annotation to enable dependency injection.
+ *
+ */
 @AndroidEntryPoint
 class ReviewFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()

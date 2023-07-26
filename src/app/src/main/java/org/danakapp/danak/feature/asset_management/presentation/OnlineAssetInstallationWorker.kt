@@ -22,6 +22,21 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
 
+/**
+ * Represents a worker class responsible for online asset installation.
+ * This class is used to perform the installation of assets in an online environment.
+ * It is constructed using dependency injection with the help of AssistedInject.
+ *
+ * @constructor Creates an instance of the OnlineAssetInstallationWorker class.
+ *
+ * @param context The context of the application.
+ * @param parameters The parameters for the worker.
+ * @param workManager The WorkManager instance for scheduling the worker.
+ * @param installAssetsOnline The InstallAssetsOnline instance for installing online assets.
+ *
+ *
+ * @throws Exception if there is an error during the installation process.
+ */
 @HiltWorker
 class OnlineAssetInstallationWorker @AssistedInject constructor(
     @Assisted context: Context,
@@ -87,6 +102,14 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             )
         )
 
+    /**
+     * Represents a suspendable function that performs a specific work.
+     * This function is executed when the worker is scheduled to run.
+     *
+     * @return The result of the work execution.
+     *
+     * @throws Exception if there is an error during the installation process.
+     */
     override suspend fun doWork(): Result {
         return try {
             // cancel result notification from previous attempts
@@ -127,6 +150,13 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
         }
     }
 
+    /**
+     * Notifies the user that the online asset installation process is in the "Preparing" state.
+     *
+     * This method updates the progress notification to indicate that the installation process is in the "Preparing" state.
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyPreparingState() {
         val data = Data.Builder()
             .putString(
@@ -146,6 +176,15 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+    /**
+     * Notifies the user that the online asset installation process is in the "Installing" state.
+     *
+     * This method updates the progress notification to indicate the installation progress and the size of the assets being installed.
+     *
+     * @param installedAssetsSize The size in bytes of the assets that have already been installed.
+     * @param totalAssetsSize The total size in bytes of all assets being installed.
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyInstallingState(installedAssetsSize: Long, totalAssetsSize: Long) {
         val data = Data.Builder()
             .putString(
@@ -178,6 +217,14 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+
+    /**
+     * Notifies the user that the online asset installation process has been completed.
+     *
+     * This method updates the progress notification to indicate that the installation process has been completed and sets the result notification to notify the user of the completion.
+     *
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyCompletedState() {
         notificationManager.notify(
             Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
@@ -202,6 +249,14 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
         )
     }
 
+    /**
+     * Notifies the user that the online asset installation process has failed.
+     *
+     * This method updates the progress notification to indicate that the installation process has failed and sets the result notification to notify the user of the failure.
+     *
+     * @param throwable the exception that caused the installation process to fail.
+     * @throws Exception if there is an error during the notification process.
+     */
     private suspend fun notifyFailedState(throwable: Throwable) {
         val data = Data.Builder()
             .putString(

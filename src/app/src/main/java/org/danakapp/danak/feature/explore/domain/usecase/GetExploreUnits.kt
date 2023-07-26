@@ -10,10 +10,24 @@ import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import org.danakapp.danak.feature.explore.domain.model.Unit
 import javax.inject.Inject
 
+/**
+ * This class represents a use case for retrieving explore units.
+ * It is responsible for fetching units from the ExploreRepository.
+ *
+ * @see ExploreRepository
+ */
 class GetExploreUnits @Inject constructor(
     private val logger: Logger,
     private val exploreRepository: ExploreRepository
 ) {
+    /**
+     * Retrieves a list of explore units based on the provided parameters.
+     *
+     * @param listId The ID of the list to retrieve units from.
+     * @param pageNumber The page number of the units to retrieve.
+     * @param sessionUnitCount The number of units to retrieve per session.
+     * @return A Resource object containing a list of Unit objects.
+     */
     suspend operator fun invoke(
         listId: Long,
         pageNumber: Int,

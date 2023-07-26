@@ -26,6 +26,10 @@ import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * The  UnitFragment  class is a fragment used to display information about a unit.
+ *
+ */
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()

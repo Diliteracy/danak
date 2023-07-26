@@ -10,6 +10,16 @@ import org.danakapp.danak.feature.in_app_update.domain.usecase.SetReminderForAsk
 import java.io.File
 import javax.inject.Inject
 
+/**
+ * This class represents a ViewModel for handling in-app updates.
+ * It is annotated with [HiltViewModel] for dependency injection.
+ *
+ * The ViewModel is responsible for managing the business logic and state related to in-app updates.
+ * It provides methods to prepare the APK file for update, handle the update process, and set reminders for updates.
+ *
+ * @see ViewModel
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class InAppUpdateViewModel @Inject constructor(
     private val prepareUpdateApkFile: PrepareUpdateApkFile,
@@ -21,6 +31,15 @@ class InAppUpdateViewModel @Inject constructor(
     private val _downloadingApkFileProgress = MutableStateFlow(-1)
     val downloadingApkFileProgress = _downloadingApkFileProgress.asStateFlow()
 
+    /**
+     * Prepares the APK file for update.
+     *
+     * This method prepares the APK file for update by communicating with the [PrepareUpdateApkFile] class.
+     * It updates the progress of the downloading APK file and sends UI events based on the state of the update process.
+     *
+     * @see PrepareUpdateApkFile
+     * @see UiEvents
+     */
     fun prepareApkFile() {
         prepareUpdateApkFile().onEach {
             when (it) {

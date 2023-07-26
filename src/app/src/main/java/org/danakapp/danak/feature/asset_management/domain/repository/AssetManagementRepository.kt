@@ -6,7 +6,7 @@ interface AssetManagementRepository {
     /**
      * Return true if all assets are available on this device.
      *
-     * @return
+     * @return true if asset is ready and return false if asset are nt ready
      */
     fun areAssetsReady(): Boolean
 

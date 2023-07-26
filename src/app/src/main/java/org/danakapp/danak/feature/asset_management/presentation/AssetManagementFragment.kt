@@ -24,6 +24,11 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
+/**
+ * This class represents a fragment for managing assets.
+ * It extends the Fragment class and provides methods for managing assets.
+ *
+ */
 @AndroidEntryPoint
 class AssetManagementFragment : Fragment() {
     private val viewModel: AssetManagementViewModel by viewModels()
@@ -37,6 +42,14 @@ class AssetManagementFragment : Fragment() {
     private lateinit var stopView: AppCompatButton
     private lateinit var imageView: AppCompatImageView
 
+    /**
+     * Inflates the layout for this fragment.
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate any views in the fragment.
+     * @param container If non-null, this is the parent view that the fragment's UI should be attached to.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     * @return The View for the fragment's UI, or null.
+     */
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -45,6 +58,15 @@ class AssetManagementFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_asset_management, container, false)
     }
 
+    /**
+     * This method overrides the [onViewCreated] method of the [Fragment] class and initializes the views
+     * and sets default values. It also listens to various LiveData objects from the ViewModel and updates
+     * the UI accordingly.
+     *
+     * @param view The [View] object returned by the [Fragment.onCreateView] method.
+     * @param savedInstanceState The [Bundle] object containing the saved state of the Fragment.
+     * @return void
+     */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         messageView = view.findViewById(R.id.message_textview)
         percentageView = view.findViewById(R.id.percentage_textview)
@@ -160,16 +182,29 @@ class AssetManagementFragment : Fragment() {
         viewModel.startAssetsInstallation()
     }
 
+    /**
+     * This method is called when the activity is resumed. It reports the screen resume event to the telemetry view model.
+     *
+     * @see android.app.Activity#onResume()
+     */
     override fun onResume() {
         super.onResume()
         telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
+    /**
+     * Sets the default values.
+     */
     private fun setDefaultValues() {
         imageView.visibility = View.INVISIBLE
         setMessage(getString(R.string.checking_necessary_asset_files), Color.BLACK)
     }
 
+    /**
+     * Sets the progress.
+     *
+     * @param progressPercentage The progress percentage to set.
+     */
     private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
         progressBar.progress = progressPercentage.toInt()
@@ -180,11 +215,23 @@ class AssetManagementFragment : Fragment() {
         percentageView.visibility = View.VISIBLE
     }
 
+
+    /**
+     * Sets the indeterminate progress.
+     *
+     * @param indeterminate True if the progress is indeterminate, false otherwise.
+     */
     private fun setIndeterminateProgress(indeterminate: Boolean) {
         progressBar.isIndeterminate = indeterminate
         percentageView.visibility = View.INVISIBLE
     }
 
+    /**
+     * Sets the message and color.
+     *
+     * @param message The message to set.
+     * @param color The color to set.
+     */
     private fun setMessage(message: String, color: Int) {
         messageView.text = message
         messageView.setTextColor(color)
