@@ -28,7 +28,7 @@ class CheckDuplicateUnits(private val unitsDirectory: String) : Executable {
             colorPrint("Units below are duplicates:", ConsoleColors.YELLOW)
             duplicateUnits.forEach {
                 it.value.forEach { unit ->
-                    colorPrint("$unit", ConsoleColors.BLUE_BOLD)
+                    println("# $unit\n")
                 }
                 println("-------------------------------")
             }
