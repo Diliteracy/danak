@@ -90,10 +90,7 @@ object AssetUtils {
         try {
             val f = File(path)
             if (f.exists()) {
-                val fd = contentResolver.openAssetFileDescriptor(Uri.fromFile(f), "r")
-                val inputStream = fd?.createInputStream()
-                fd?.close()
-                return inputStream
+                return contentResolver.openInputStream(Uri.fromFile(f))
             }
         } catch (ex: Exception) {
             ex.printStackTrace()

@@ -124,14 +124,13 @@ class ReviewFragment : Fragment() {
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.completeReviewUnit(it.unitId)
-                                    } else if (bundle.getBoolean("backButtonClicked", false)) {
-                                        ConfigManager.getInstance().updateConfigPaths(
-                                            "menu",
-                                            true,
-                                            "fa"
-                                        )
-                                        menu.makeMenuClickable()
                                     }
+                                    ConfigManager.getInstance().updateConfigPaths(
+                                        "menu",
+                                        true,
+                                        "fa"
+                                    )
+                                    menu.makeMenuClickable()
                                 }
                                 findNavController().navigate(
                                     ReviewFragmentDirections.actionGlobalUnitFragment(

@@ -111,14 +111,13 @@ class ExploreFragment : Fragment() {
                                                 ConfigManager.getInstance().defaultStarColor
                                             )
                                         )
-                                    } else if (bundle.getBoolean("backButtonClicked", false)) {
-                                        ConfigManager.getInstance().updateConfigPaths(
-                                            "menu",
-                                            true,
-                                            "fa"
-                                        )
-                                        menu.makeMenuClickable()
                                     }
+                                    ConfigManager.getInstance().updateConfigPaths(
+                                        "menu",
+                                        true,
+                                        "fa"
+                                    )
+                                    menu.makeMenuClickable()
                                 }
                                 findNavController().navigate(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(

@@ -396,6 +396,7 @@ public class OC_Generic_Tracing extends OC_Tracer
 
 
     /**
+     * @author shaheen
      * @var lengthPerSplit it was 100 which makes the measurement tighter
      * I have changed it to 150 for loose measurement
      */

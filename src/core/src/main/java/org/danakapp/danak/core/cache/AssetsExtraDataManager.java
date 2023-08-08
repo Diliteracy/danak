@@ -3,17 +3,9 @@ package org.danakapp.danak.core.cache;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
-import javax.annotation.Nullable;
-
-import kotlin.Pair;
 
 /**
  * The AssetsExtraDataManager class is responsible for managing extra data related to assets.
@@ -44,36 +36,38 @@ public class AssetsExtraDataManager {
     /**
      * Adds an asset to the available assets on the device.
      *
-     * @param assetToBeAdded The asset to be added, represented as a pair of asset ID and asset name.
+     * @param assetToBeAdded The asset to be added, represented by an AssetFile object.
      */
-    public void addAssetToAvailableAssetsOnDevice(Pair<String, String> assetToBeAdded) {
+    public void addAssetToAvailableAssetsOnDevice(AssetFile assetToBeAdded) {
         availableAssetsOnDevicePrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
 
     /**
      * Adds multiple assets to the available assets on the device.
      *
-     * @param assetsToBeAdded The list of assets to be added, represented as pairs of asset ID and asset name.
+     * @param assetsToBeAdded The list of assets to be added, represented by AssetFile objects.
      */
-    public void addAssetsToAvailableAssetsOnDevice(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToAvailableAssetsOnDevice(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = availableAssetsOnDevicePrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
     }
 
     /**
-     * The AssetsExtraDataManager class is responsible for managing extra data related to assets.
+     * Removes an asset from available assets on device.
+     * 
+     * @param assetToBeRemoved The asset to be removed, represented by an AssetFile object.
      */
-    public void removeAssetFromAvailableAssetsOnDevice(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromAvailableAssetsOnDevice(AssetFile assetToBeRemoved) {
         availableAssetsOnDevicePrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
     }
 
@@ -87,41 +81,39 @@ public class AssetsExtraDataManager {
     /**
      * Retrieves the list of available assets on the device.
      *
-     * @return The list of available assets, represented as pairs of asset ID and asset name.
+     * @return The list of available assets, represented by AssetFile objects.
      */
-    public List<Pair<String, String>> getAvailableAssetsOnDevice() {
+    public List<AssetFile> getAvailableAssetsOnDevice() {
         Map<String, String> prefsData = (Map<String, String>) availableAssetsOnDevicePrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }
 
-
     /**
      * Adds an asset to the needed assets.
      *
-     * @param assetToBeAdded The asset to be added, represented as a pair of asset ID and asset name.
+     * @param assetToBeAdded The asset to be added, represented by an AssetFile object.
      */
-    public void addAssetToNeededAssets(Pair<String, String> assetToBeAdded) {
+    public void addAssetToNeededAssets(AssetFile assetToBeAdded) {
         neededAssetsPrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
-
 
     /**
      * Adds the specified assets to the neededAssetsPrefs.
      *
-     * @param assetsToBeAdded a list of pairs representing the assets to be added
+     * @param assetsToBeAdded a list of AssetFile representing the assets to be added
      */
-    public void addAssetsToNeededAssets(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToNeededAssets(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = neededAssetsPrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
@@ -132,9 +124,9 @@ public class AssetsExtraDataManager {
      *
      * @param assetToBeRemoved the asset to be removed
      */
-    public void removeAssetFromNeededAssets(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromNeededAssets(AssetFile assetToBeRemoved) {
         neededAssetsPrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
     }
 
@@ -145,17 +137,16 @@ public class AssetsExtraDataManager {
         neededAssetsPrefs.edit().clear().apply();
     }
 
-
     /**
      * Retrieves all the assets from the neededAssetsPrefs.
      *
-     * @return a list of pairs representing the retrieved assets
+     * @return a list of AssetFile representing the retrieved assets
      */
-    public List<Pair<String, String>> getNeededAssets() {
+    public List<AssetFile> getNeededAssets() {
         Map<String, String> prefsData = (Map<String, String>) neededAssetsPrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }
@@ -165,23 +156,23 @@ public class AssetsExtraDataManager {
      *
      * @param assetToBeAdded the asset to be added
      */
-    public void addAssetToUnneededAssets(Pair<String, String> assetToBeAdded) {
+    public void addAssetToUnneededAssets(AssetFile assetToBeAdded) {
         unneededAssetsPrefs.edit().putString(
-                assetToBeAdded.getFirst(),
-                assetToBeAdded.getSecond()
+                assetToBeAdded.getPath(),
+                assetToBeAdded.getChecksum()
         ).apply();
     }
 
     /**
      * Adds the specified assets to the unneededAssetsPrefs.
      *
-     * @param assetsToBeAdded a list of pairs representing the assets to be added
+     * @param assetsToBeAdded a list of AssetFile representing the assets to be added
      */
-    public void addAssetsToUnneededAssets(List<Pair<String, String>> assetsToBeAdded) {
+    public void addAssetsToUnneededAssets(List<AssetFile> assetsToBeAdded) {
         SharedPreferences.Editor editor = unneededAssetsPrefs.edit();
 
-        for (Pair<String, String> asset : assetsToBeAdded) {
-            editor.putString(asset.getFirst(), asset.getSecond());
+        for (AssetFile asset : assetsToBeAdded) {
+            editor.putString(asset.getPath(), asset.getChecksum());
         }
 
         editor.apply();
@@ -192,22 +183,29 @@ public class AssetsExtraDataManager {
      *
      * @param assetToBeRemoved the asset to be removed
      */
-    public void removeAssetFromUnneededAssets(Pair<String, String> assetToBeRemoved) {
+    public void removeAssetFromUnneededAssets(AssetFile assetToBeRemoved) {
         unneededAssetsPrefs.edit().remove(
-                assetToBeRemoved.getFirst()
+                assetToBeRemoved.getPath()
         ).apply();
+    }
+
+    /**
+     * Removes all assets from unneeded assets.
+     */
+    public void removeAllAssetsFromUnNeededAssets() {
+        unneededAssetsPrefs.edit().clear().apply();
     }
 
     /**
      * Retrieves the list of unneeded assets from the preferences.
      *
-     * @return a list of pairs representing the unneeded assets
+     * @return a list of AssetFile representing the unneeded assets
      */
-    public List<Pair<String, String>> getUnneededAssets() {
+    public List<AssetFile> getUnneededAssets() {
         Map<String, String> prefsData = (Map<String, String>) unneededAssetsPrefs.getAll();
-        List<Pair<String, String>> result = new ArrayList<>();
+        List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new Pair<>(data.getKey(), data.getValue()));
+            result.add(new AssetFile(data.getKey(), data.getValue()));
         }
         return result;
     }

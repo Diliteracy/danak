@@ -4,6 +4,7 @@ package org.danakapp.danak.core.persian_letter_handler;
 import static org.danakapp.danak.core.persian_letter_handler.PersianWREngine.ERAAB;
 
 /**
+ * @author shaheen
  * Decompose the word into two parts:
  * - simple letters with their positions
  * - Join alone with their position
@@ -62,7 +63,6 @@ class DecomposedWord {
             wordWithErabs[erabPositions[index]] = erabs[index];
         return new String(wordWithErabs);
     }
-
     /**
      * returns true if the target character is a ERAB
      *
