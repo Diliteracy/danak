@@ -94,7 +94,7 @@ object NetworkModule {
     @Download
     fun provideDownloadOkHttpClient(): OkHttpClient {
         val httpClient = OkHttpClient.Builder()
-        if (org.danakapp.danak.core.BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor()
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)
