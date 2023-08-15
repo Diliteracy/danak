@@ -1,0 +1,30 @@
+[
+  {
+    "id": "HdM",
+    "target": "OC_BiggerNumberAudioRec",
+    "config": "oc-audiorec,oc-numeracy-gen",
+    "params": "bnrec/group=1/presenter=true/example=true",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_3535",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "3831"
+  },
+  {
+    "id": "OYX",
+    "target": "OC_BiggerNumberAudioRec",
+    "config": "oc-audiorec,oc-numeracy-gen",
+    "params": "bnrec/group=2/presenter=false/example=false",
+    "targetDuration": "900",
+    "passThreshold": "0.5",
+    "lang": "fa",
+    "icon": "icon_3657",
+    "awardStar": "-1",
+    "showBack": "",
+    "catAudio": "",
+    "ubIndex": "3963"
+  }
+]
