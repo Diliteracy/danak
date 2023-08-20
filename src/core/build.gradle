@@ -9,7 +9,8 @@ plugins {
 
 android {
     compileSdkVersion 34
-    namespace "org.kcis.savadd"
+    buildToolsVersion '30.0.3'
+    namespace "org.danakapp.core"
     defaultConfig {
         minSdkVersion 22
         targetSdkVersion 34
@@ -23,6 +24,9 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
