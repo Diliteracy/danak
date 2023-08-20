@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180504.120807143">
+	<!--    sara (default)    -->
+
 	<event id="intro1">
 		<phrasegroup id="DEMO">
 			<phrase>nrec_nowyoullsaysomenumbersoutloud</phrase>
@@ -114,6 +116,145 @@
 		</phrasegroup>
 	</event>
 	<event id="sfx">
+		<phrasegroup id="numberon">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>cf_beep_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="click">
+			<phrase>cf_fingersnap</phrase>
+		</phrasegroup>
+		<phrasegroup id="arrowon">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonon">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonready">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="cancel">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_nowyoullsaysomenumbersoutloud</phrase>
+			<phrase>sama_nrec_andcheckifyousaidthemright</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_nrec_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_nowyoullsaysomenumbersoutloud</phrase>
+			<phrase>sama_nrec_andcheckifyousaidthemright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_example">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_firstwatchme</phrase>
+			<phrase>sama_nrec_itouchthebutton</phrase>
+			<phrase>sama_nrec_itouchitagain</phrase>
+			<phrase>sama_nrec_nowyourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_touchthebutton</phrase>
+			<phrase>sama_nrec_saythenumberloudly</phrase>
+			<phrase>sama_nrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_nrec_touchthebutton</phrase>
+			<phrase>sama_nrec_saythenumberloudly</phrase>
+			<phrase>sama_nrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_nrec_icanthearyou</phrase>
+			<phrase>sama_nrec_speakloudly</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_nrec_icanthearyou</phrase>
+			<phrase>sama_nrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_nrec_nowlisten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_nrec_didyousayitright</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW">
+			<phrase>sama_nrec_touchthearrowformore</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_nrec_touchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_getreadytosaythisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_nrec_touchthebutton</phrase>
+			<phrase>sama_nrec_saythenumberloudly</phrase>
+			<phrase>sama_nrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_nrec_icanthearyou</phrase>
+			<phrase>sama_nrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_nrec_icanthearyou</phrase>
+			<phrase>sama_nrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_nrec_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_nrec_didyousayitright</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_nrec_touchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_nrec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_nrec_touchthebutton</phrase>
+			<phrase>sama_nrec_saythenumberloudly</phrase>
+			<phrase>sama_nrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_nrec_icanthearyou</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_nrec_touchthearrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_nrec_touchthebutton</phrase>
+			<phrase>sama_nrec_saythenumberloudly</phrase>
+			<phrase>sama_nrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_nrec_icanthearyou</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_nrec_goodyousaidnumbersoutloud</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
 		<phrasegroup id="numberon">
 			<phrase>clunk_1</phrase>
 		</phrasegroup>
