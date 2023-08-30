@@ -7,6 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
@@ -57,22 +58,27 @@ class SettingsViewModel @Inject constructor(
                         && password == ConfigManager.getInstance().reviewPassword -> {
                     _uiEvents.send(SettingsUiEvents.ReviewPasswordEntered)
                 }
+
                 availablePasswords.contains(ConfigManager.getInstance().returnFromReviewPassword)
                         && password == ConfigManager.getInstance().returnFromReviewPassword -> {
                     _uiEvents.send(SettingsUiEvents.ReturnFromReviewPasswordEntered)
                 }
+
                 availablePasswords.contains(ConfigManager.getInstance().listManagementPassword)
                         && password == ConfigManager.getInstance().listManagementPassword -> {
                     _uiEvents.send(SettingsUiEvents.ListManagementPasswordEntered)
                 }
+
                 availablePasswords.contains(ConfigManager.getInstance().userManagementPassword)
                         && password == ConfigManager.getInstance().userManagementPassword -> {
                     _uiEvents.send(SettingsUiEvents.UserManagementPasswordEntered)
                 }
+
                 availablePasswords.contains(ConfigManager.getInstance().exitNightModePassword)
                         && password == ConfigManager.getInstance().exitNightModePassword -> {
                     _uiEvents.send(SettingsUiEvents.ExitNightModePasswordEntered)
                 }
+
                 availablePasswords.contains("startUnit")
                         && password.startsWith("@") -> {
                     val unitId = password.substring(1)
@@ -80,12 +86,14 @@ class SettingsViewModel @Inject constructor(
                         is Resource.Error -> {
                             _uiEvents.send(SettingsUiEvents.StartUnitErrorUnitNotFound)
                         }
+
                         is Resource.Loading -> {}
                         is Resource.Success -> {
                             _uiEvents.send(SettingsUiEvents.StartUnitPasswordEntered(unitId))
                         }
                     }
                 }
+
                 availablePasswords.contains("explorer")
                         && password.startsWith("explorer") -> {
                     when (val validateResult =
@@ -97,6 +105,7 @@ class SettingsViewModel @Inject constructor(
                                 )
                             )
                         }
+
                         is Resource.Loading -> {}
                         is Resource.Success -> {
                             _uiEvents.send(
@@ -105,8 +114,9 @@ class SettingsViewModel @Inject constructor(
                         }
                     }
                 }
+
                 availablePasswords.contains("progress")
-                        && password.startsWith("progress") -> {
+                        && password.startsWith(BuildConfig.PROGRESS_PASSWORD) -> {
                     when (val validateResult = validateProgressPassword(password, activeListId)) {
                         is Resource.Error -> {
                             _uiEvents.send(
@@ -115,10 +125,13 @@ class SettingsViewModel @Inject constructor(
                                 )
                             )
                         }
-                        is Resource.Loading -> {}
+
+                        is Resource.Loading -> {
+                        }
+
                         is Resource.Success -> {
                             when (val updateResult = updateUserProgress(
-                                Integer.parseInt(password.substring(8)),
+                                Integer.parseInt(password.substring(BuildConfig.PROGRESS_PASSWORD.length)),
                                 userId,
                                 activeListId
                             )) {
@@ -129,6 +142,7 @@ class SettingsViewModel @Inject constructor(
                                         )
                                     )
                                 }
+
                                 is Resource.Loading -> {}
                                 is Resource.Success -> {
                                     _uiEvents.send(SettingsUiEvents.ProgressUpdated)
@@ -137,12 +151,15 @@ class SettingsViewModel @Inject constructor(
                         }
                     }
                 }
+
                 availablePasswords.contains("refreshDB") && password == "refreshDB" -> {
                     _uiEvents.send(SettingsUiEvents.RefreshDatabaseEntered)
                 }
+
                 availablePasswords.contains("report") && password == "report" -> {
                     _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
                 }
+
                 else -> {
                     _uiEvents.send(SettingsUiEvents.ErrorWrongPassword)
                 }

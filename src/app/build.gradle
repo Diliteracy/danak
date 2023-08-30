@@ -80,6 +80,7 @@ android {
             buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
             buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -94,6 +95,7 @@ android {
             buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
             buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]

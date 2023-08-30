@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.settings.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.apache.commons.lang3.StringUtils
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
@@ -32,7 +33,7 @@ class ValidateProgressPassword @Inject constructor(
     suspend operator fun invoke(password: String, activeListId: Long): Resource<Unit?> {
         return try {
             val unitsCount = settingsRepository.getUnitsCount(activeListId)
-            val progress = password.substring(8)
+            val progress = password.substring(BuildConfig.PROGRESS_PASSWORD.length)
             when {
                 progress.isEmpty() ->
                     Resource.Error(StringResource(R.string.error_progress_cannot_be_empty))
