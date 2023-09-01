@@ -75,8 +75,11 @@ class HomeFragment : Fragment() {
         val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
         settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
         settingsButton.clipToOutline = true
-        settingsButton.text =
-            "${args.sessionData.activeUser!!.firstName} ${args.sessionData.activeUser!!.lastName}"
+        settingsButton.text = getString(
+            R.string.user_name,
+            args.sessionData.activeUser!!.firstName,
+            args.sessionData.activeUser!!.lastName
+        )
         settingsButton.setOnClickListener {
             findNavController().navigate(
                 HomeFragmentDirections.actionGlobalSettingsFragment(
@@ -108,6 +111,7 @@ class HomeFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -122,6 +126,7 @@ class HomeFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
