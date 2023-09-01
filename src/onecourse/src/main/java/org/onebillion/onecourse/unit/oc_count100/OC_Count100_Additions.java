@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.utils.OBUtils;
@@ -56,7 +57,7 @@ public class OC_Count100_Additions
             fontSize = textSize * rect.height()/360;
         }
 
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         int height = Math.round(rect.height() +lineSize);
         int width = Math.round((float)Math.floor(0.1 * rect.width()) +lineSize);
 
@@ -223,7 +224,7 @@ public class OC_Count100_Additions
     {
         Map<String,Object> colourEventDict =  (Map<String,Object>)controller.eventsDict.get("colours");
         Map<String,Object> eventAttrs =  (Map<String,Object>)colourEventDict.get("attrs");
-        return OBUtils.getInstance().colorFromRGBString((String)eventAttrs.get(String.format("col%s",index)));
+        return OBUtils.colorFromRGBString((String)eventAttrs.get(String.format("col%s",index)));
     }
 
 }

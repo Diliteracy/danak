@@ -8,6 +8,7 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -66,7 +67,7 @@ public class OC_PrepR4Trace extends OC_SectionController
             if(xmlPath != null)
             {
                 OBXMLManager xmlman =  new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode root = xl.get(0);
 
                 for(OBXMLNode pNode : root.childrenOfType("sentence"))
@@ -87,7 +88,7 @@ public class OC_PrepR4Trace extends OC_SectionController
         super.prepare();
         traceLock = new OBConditionLock(0);
         sentenceDict = LoadSentencesXML(getLocalPath("prepr4_sentences.xml"));
-        sentenceid =  OBUtils.getInstance().coalesce(parameters.get("sentenceid") , "1");
+        sentenceid =  OBUtils.coalesce(parameters.get("sentenceid") , "1");
         setext = sentenceDict.get(sentenceid);
         loadFingers();
         loadEvent("mastera");
@@ -364,9 +365,9 @@ public class OC_PrepR4Trace extends OC_SectionController
     {
         try
         {
-            if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath))
+            if(xmlPath != null && AssetUtils.INSTANCE.isFileExistsAtPath(xmlPath))
             {
-                List<OBXMLNode> lx = new OBXMLManager().parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> lx = new OBXMLManager().parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode xmlNode = lx.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
                 if(arr.size() > 0)

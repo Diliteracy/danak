@@ -61,7 +61,7 @@ public class OC_PlayZoneTrace extends OC_SectionController
     public void miscSetUp()
     {
         groupList = new ArrayList<>();
-        letter = OBUtils.getInstance().coalesce(parameters.get("letter") , "c");
+        letter = OBUtils.coalesce(parameters.get("letter") , "c");
         events = new ArrayList<>(Arrays.asList("a","b","remaining"));
         Map ed = loadXML(getConfigPath(String.format("%s.xml",tracingFileName())));
         eventsDict.putAll(ed);
@@ -220,7 +220,7 @@ public class OC_PlayZoneTrace extends OC_SectionController
                 memberlist.add(p);
                 RectF f2 = p.boundingBox();
                 //f.union(f2);
-                f = OBUtils.getInstance().corRectUnion(f,f2);
+                f = OBUtils.corRectUnion(f,f2);
             }
         }
         f.inset(-lineWidth,-lineWidth);

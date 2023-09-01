@@ -185,7 +185,7 @@ public class OC_Generic_ColourObjects extends OC_Generic_Event
         }
         else if (colourName.compareTo("pink") == 0)
         {
-            return OBUtils.getInstance().colorFromRGBString("255,128,255");
+            return OBUtils.colorFromRGBString("255,128,255");
         }
         else
         {

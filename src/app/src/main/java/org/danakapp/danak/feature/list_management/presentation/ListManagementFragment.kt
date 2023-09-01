@@ -25,6 +25,15 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.list_management.presentation.adapter.ListsRecyclerAdapter
 
+/**
+ * This class represents a fragment for managing lists.
+ *
+ * It is annotated with [@AndroidEntryPoint] to enable dependency injection.
+ * It extends the [Fragment] class.
+ *
+ * @see AndroidEntryPoint
+ * @see Fragment
+ */
 @AndroidEntryPoint
 class ListManagementFragment : Fragment() {
     private val viewModel: ListManagementViewModel by viewModels()

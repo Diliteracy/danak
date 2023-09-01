@@ -130,13 +130,11 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
-                            SettingsViewModel.SettingsUiEvents.DatabaseRefreshed -> {
-                                findNavControllerById(R.id.nav_host_fragment).popBackStack(
-                                    R.id.startupFragment, false
+                            SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
+                                findNavController().navigate(
+                                    SettingsFragmentDirections
+                                        .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                                 )
-                            }
-                            is SettingsViewModel.SettingsUiEvents.RefreshDatabaseError -> {
-                                advancedSettingsAnswerInputLayout.error = it.errorMessage.asString(requireContext())
                             }
                             SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
                                 requireContext().startService(

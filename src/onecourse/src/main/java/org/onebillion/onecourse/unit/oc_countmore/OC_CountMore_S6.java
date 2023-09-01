@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -59,7 +60,7 @@ public class OC_CountMore_S6 extends OC_SectionController
     {
         super.setSceneXX(scene);
         if(eventAttributes.get("start") != null )
-            loadNumbers(OBUtils.getInstance().getIntValue(eventAttributes.get("start")));
+            loadNumbers(OBUtils.getIntValue(eventAttributes.get("start")));
 
     }
 
@@ -113,7 +114,7 @@ public class OC_CountMore_S6 extends OC_SectionController
             playAudioScene("FINAL",num%2==0 ? num/2 : (num+1)/2 - 1 ,true);
             waitForSecs(0.3f);
             performSel("finDemo", currentEvent());
-            if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("delete")))
+            if(OBUtils.getBooleanValue(eventAttributes.get("delete")))
             {
                 waitForSecs(0.6f);
                 lockScreen();
@@ -149,7 +150,7 @@ public class OC_CountMore_S6 extends OC_SectionController
             OBPath circle = (OBPath)objectDict.get(String.format("obj_%s", i));
             circle.sizeToBoundingBoxIncludingStroke();
             OBControl copy = circle.copy();
-            OBLabel label = new OBLabel(String.format("%s", start+i-1), OBUtils.getInstance().standardTypeFace(),60.0f* circle.height()/84.0f);
+            OBLabel label = new OBLabel(String.format("%s", start+i-1), AssetUtils.INSTANCE.getStandardTypeFace(),60.0f* circle.height()/84.0f);
             label.setColour(eventColours.get("num"));
             OBGroup numGroup =  new OBGroup(Arrays.asList((OBControl)label));
             numGroup.sizeToTightBoundingBox();

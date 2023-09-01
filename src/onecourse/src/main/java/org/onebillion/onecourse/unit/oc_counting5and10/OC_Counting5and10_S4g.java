@@ -169,7 +169,7 @@ public class OC_Counting5and10_S4g extends OC_Generic_SelectCorrectObject
         if (group != null)
         {
             OBPath frame = (OBPath) group.objectDict.get("frame");
-            frame.setFillColor(OBUtils.getInstance().colorFromRGBString("255,234,121"));
+            frame.setFillColor(OBUtils.colorFromRGBString("255,234,121"));
         }
         unlockScreen();
     }

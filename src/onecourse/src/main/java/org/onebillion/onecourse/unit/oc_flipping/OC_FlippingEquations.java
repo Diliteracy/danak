@@ -9,6 +9,7 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -162,7 +163,7 @@ public class OC_FlippingEquations extends OC_SectionController
             equation.put("part1", part1);
             equation.put("part2", part2);
             equation.put("total", total);
-            equation.put("options", OBUtils.getInstance().randomlySortedArray(Arrays.asList(String.format("%s,%s,%s", distractor2, distractor1, c).split(","))));
+            equation.put("options", OBUtils.randomlySortedArray(Arrays.asList(String.format("%s,%s,%s", distractor2, distractor1, c).split(","))));
             ;
             equations.add(equation);
         }
@@ -367,25 +368,25 @@ public class OC_FlippingEquations extends OC_SectionController
         //
         float resizeFactorForEquation = 1.2f;
         OBControl part1Box = objectDict.get("phase1_equation_part_1");
-        OBLabel part1Label = action_createLabelForControl(part1Box, (String) equation.get("part1"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel part1Label = action_createLabelForControl(part1Box, (String) equation.get("part1"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         part1Label.hide();
         addedLabels.add(part1Label);
         equation1Labels.add(part1Label);
         //
         OBControl signBox = objectDict.get("phase1_equation_sign");
-        OBLabel signLabel = action_createLabelForControl(signBox, "+", resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel signLabel = action_createLabelForControl(signBox, "+", resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         signLabel.hide();
         addedLabels.add(signLabel);
         equation1Labels.add(signLabel);
         //
         OBControl part2Box = objectDict.get("phase1_equation_part_2");
-        OBLabel part2Label = action_createLabelForControl(part2Box, (String) equation.get("part2"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel part2Label = action_createLabelForControl(part2Box, (String) equation.get("part2"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         part2Label.hide();
         addedLabels.add(part2Label);
         equation1Labels.add(part2Label);
         //
         OBControl equalsBox = objectDict.get("phase1_equation_equals");
-        OBLabel equalsLabel = action_createLabelForControl(equalsBox, "=", resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel equalsLabel = action_createLabelForControl(equalsBox, "=", resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         equalsLabel.hide();
         addedLabels.add(equalsLabel);
         equation1Labels.add(equalsLabel);
@@ -393,7 +394,7 @@ public class OC_FlippingEquations extends OC_SectionController
         OBControl totalBox = objectDict.get("phase1_equation_total");
         totalBox.setProperty("correct_number", equation.get("total"));
         totalBox.hide();
-        OBLabel totalLabel = action_createLabelForControl(totalBox, (String) equation.get("total"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel totalLabel = action_createLabelForControl(totalBox, (String) equation.get("total"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         totalLabel.hide();
         totalBox.setProperty("label", totalLabel);
         addedLabels.add(totalLabel);
@@ -416,25 +417,25 @@ public class OC_FlippingEquations extends OC_SectionController
         if (isPhase2 || isPhase3)
         {
             part1Box = objectDict.get("phase2_equation_part_1");
-            part1Label = action_createLabelForControl(part1Box, (String) equation.get("part2"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            part1Label = action_createLabelForControl(part1Box, (String) equation.get("part2"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             part1Label.hide();
             addedLabels.add(part1Label);
             equation2Labels.add(part1Label);
             //
             signBox = objectDict.get("phase2_equation_sign");
-            signLabel = action_createLabelForControl(signBox, "+", resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            signLabel = action_createLabelForControl(signBox, "+", resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             signLabel.hide();
             addedLabels.add(signLabel);
             equation2Labels.add(signLabel);
             //
             part2Box = objectDict.get("phase2_equation_part_2");
-            part2Label = action_createLabelForControl(part2Box, (String) equation.get("part1"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            part2Label = action_createLabelForControl(part2Box, (String) equation.get("part1"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             part2Label.hide();
             addedLabels.add(part2Label);
             equation2Labels.add(part2Label);
             //
             equalsBox = objectDict.get("phase2_equation_equals");
-            equalsLabel = action_createLabelForControl(equalsBox, "=", resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            equalsLabel = action_createLabelForControl(equalsBox, "=", resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             equalsLabel.hide();
             addedLabels.add(equalsLabel);
             equation2Labels.add(equalsLabel);
@@ -442,7 +443,7 @@ public class OC_FlippingEquations extends OC_SectionController
             totalBox = objectDict.get("phase2_equation_total");
             totalBox.setProperty("correct_number", equation.get("total"));
             totalBox.hide();
-            totalLabel = action_createLabelForControl(totalBox, (String) equation.get("total"), resizeFactorForEquation, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+            totalLabel = action_createLabelForControl(totalBox, (String) equation.get("total"), resizeFactorForEquation, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
             totalLabel.hide();
             totalBox.setProperty("label", totalLabel);
             addedLabels.add(totalLabel);
@@ -460,7 +461,7 @@ public class OC_FlippingEquations extends OC_SectionController
             for (OBControl placement : filterControls("background_place_.*"))
             {
                 String number = options.get(optionIndex);
-                OBLabel optionLabel = action_createLabelForControl(placement, number, resizeFactorForOptions, false, OBUtils.getInstance().standardTypeFace(), colourTextMovable, this);
+                OBLabel optionLabel = action_createLabelForControl(placement, number, resizeFactorForOptions, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextMovable, this);
                 PointF newPosition = OC_Generic.copyPoint(optionLabel.position());
                 optionLabel.setProperty("original_position", OC_Generic.copyPoint(newPosition));
                 optionLabel.setProperty("original_colour", colourTextMovable);

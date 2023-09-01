@@ -27,11 +27,11 @@ public class OC_Twrd2 extends OC_Twrd_Text
     public void prepare()
     {
         super.prepare();
-        withDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
-        keyAudio = OBUtils.getInstance().getBooleanValue(parameters.get("keyaudio"));
+        withDemo = OBUtils.getBooleanValue(parameters.get("demo"));
+        keyAudio = OBUtils.getBooleanValue(parameters.get("keyaudio"));
         if(!withDemo)
             mergeAudioScenesForPrefix("ALT");
-        Map<String,OBPhoneme> wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> wordComponents = OBUtils.LoadWordComponentsXML(true);
         eventsData = new ArrayList<>();
         String[] words = parameters.get("words").split(",");
         int index = withDemo ? 1 : 2;

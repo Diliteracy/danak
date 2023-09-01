@@ -404,7 +404,7 @@ public class OC_Diagnostics extends OC_SectionController
         boolean alreadyUsed;
         do
         {
-            randomParameters = OBUtils.getInstance().randomlySortedArray(sourceSet);
+            randomParameters = OBUtils.randomlySortedArray(sourceSet);
             selectedParameters = randomParameters.subList(0, Math.min(randomParameters.size(), setLength));
             alreadyUsed = false;
             for (List<String> usedPair : usedSets)
@@ -439,8 +439,8 @@ public class OC_Diagnostics extends OC_SectionController
         //
         do
         {
-            randomParameters1 = OBUtils.getInstance().randomlySortedArray(sourceSet1);
-            randomParameters2 = OBUtils.getInstance().randomlySortedArray(sourceSet2);
+            randomParameters1 = OBUtils.randomlySortedArray(sourceSet1);
+            randomParameters2 = OBUtils.randomlySortedArray(sourceSet2);
             selectedParameters = Arrays.asList(randomParameters1.get(0), randomParameters2.get(0));
             alreadyUsed = false;
             //

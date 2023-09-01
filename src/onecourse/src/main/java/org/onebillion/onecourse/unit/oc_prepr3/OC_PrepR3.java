@@ -10,6 +10,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
 import org.onebillion.utils.OBUtils;
@@ -77,7 +78,7 @@ public class OC_PrepR3 extends OC_Reading
             if(xmlPath != null)
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                OBXMLNode root = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath)).get(0);
+                OBXMLNode root = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath)).get(0);
 
                 for(OBXMLNode cqNode : root.children)
                 {
@@ -144,7 +145,7 @@ public class OC_PrepR3 extends OC_Reading
         passageDict = LoadPassagesXML(getLocalPath("passages.xml"));
         loadEvent("mastera");
         hiColour = objectDict.get("hiswatch").fillColor();
-        String qcard = OBUtils.getInstance().coalesce(parameters.get("qcard") ,"2,3,4,5");
+        String qcard = OBUtils.coalesce(parameters.get("qcard") ,"2,3,4,5");
         List qcs = new ArrayList<>();
         for(String s : qcard.split(","))
             qcs.add(Integer.parseInt(s));
@@ -159,7 +160,7 @@ public class OC_PrepR3 extends OC_Reading
         String noqs = parameters.get("noqs");
         if(noqs != null)
             questionCount = Integer.parseInt(noqs);
-        passages = OBUtils.getInstance().randomlySortedArray(passingKeys).subList(0,Math.min(questionCount,passingKeys.size()));
+        passages = OBUtils.randomlySortedArray(passingKeys).subList(0,Math.min(questionCount,passingKeys.size()));
         highlightedIdx = -1;
     }
 
@@ -447,8 +448,8 @@ public class OC_PrepR3 extends OC_Reading
         String passageID = passages.get(currNo);
         collectionPassageID = passageID;
         currPassage = passageDict.get(passageID);
-        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"40"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"40"));
+        font = OBUtils.StandardReadingFontOfSize(fontSize);
 
         StringBuilder passageText = new StringBuilder();
         for(String s : currPassage.sentences)
@@ -689,7 +690,7 @@ public class OC_PrepR3 extends OC_Reading
             idx++;
         }
         answerButtons = anss;
-        List<OBGroup> randarray = OBUtils.getInstance().randomlySortedArray(answerButtons);
+        List<OBGroup> randarray = OBUtils.randomlySortedArray(answerButtons);
         for(OBGroup gp : randarray)
         {
             PointF pos = gp.position();

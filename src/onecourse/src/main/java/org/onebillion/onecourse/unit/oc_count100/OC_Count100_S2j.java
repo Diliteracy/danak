@@ -43,10 +43,10 @@ public class OC_Count100_S2j extends OC_SectionController
         loadEvent("master2");
 
         events = Arrays.asList(eventAttributes.get("scenes2").split(","));
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
 
-        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
+        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
 
         OC_Count100_Additions.loadNumbersAudio(this);
 
@@ -245,7 +245,7 @@ public class OC_Count100_S2j extends OC_SectionController
         float posY = objectDict.get("workrect").bottom() + (bounds().height() - objectDict.get("workrect").bottom())/2;
 
         int count = 1;
-        for(String index : OBUtils.getInstance().randomlySortedArray(indexList))
+        for(String index : OBUtils.randomlySortedArray(indexList))
         {
             OBControl control = objectDict.get(String.format("cover%s",index));
             String[] nums = ((String)control.attributes().get("num")).split(",");
@@ -386,7 +386,7 @@ public class OC_Count100_S2j extends OC_SectionController
     private void checkDrop() throws Exception
     {
         OBControl cover = objectDict.get(String.format("cover%s", target.settings.get("targetIndex")));
-        if(OBUtils.getInstance().RectOverlapRatio(target.frame(), cover.frame()) > 0.15 )
+        if(OBUtils.RectOverlapRatio(target.frame(), cover.frame()) > 0.15 )
         {
 
             OBAnimationGroup.runAnims(Collections.singletonList(OBAnim.moveAnim((PointF)target.propertyValue("targetpos"),target)),0.1,true,OBAnim.ANIM_EASE_OUT,this);

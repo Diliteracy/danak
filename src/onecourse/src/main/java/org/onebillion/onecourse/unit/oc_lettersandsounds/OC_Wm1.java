@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.media.OBImageManager;
@@ -48,7 +49,7 @@ public class OC_Wm1 extends OC_Wordcontroller
     public void miscSetUp()
     {
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         String[] wss = ws.split(";");
         wordSets = new ArrayList<>();
@@ -89,7 +90,7 @@ public class OC_Wm1 extends OC_Wordcontroller
 
     public OBLabel setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         return label;
@@ -161,13 +162,13 @@ public class OC_Wm1 extends OC_Wordcontroller
             OBWord rw = (OBWord) wordDict.get(wid);
             labs.add(setUpLabel(rw.text));
         }
-        distributeLabels(OBUtils.getInstance().randomlySortedArray(labs),wordsRect.frame());
+        distributeLabels(OBUtils.randomlySortedArray(labs),wordsRect.frame());
         labels = labs;
         if(dashTargetPosition.equals(new PointF()))
         {
-            float h = baselineOffsetForText("My",OBUtils.getInstance().standardTypeFace(),textSize);
+            float h = baselineOffsetForText("My", AssetUtils.INSTANCE.getStandardTypeFace(),textSize);
             dashTargetPosition = new PointF(wordLine.position().x,wordLine.position().y);
-            RectF b = boundingBoxForText("My",OBUtils.getInstance().standardTypeFace(),textSize);
+            RectF b = boundingBoxForText("My",AssetUtils.INSTANCE.getStandardTypeFace(),textSize);
             dashTargetPosition.y -= (h - b.height() / 2 + applyGraphicScale(12));
         }
         targets = (List<OBControl>)(Object)labels;
@@ -221,7 +222,7 @@ public class OC_Wm1 extends OC_Wordcontroller
         setReplayAudio((List<Object>)(Object)currentAudio("PROMPT.REPEAT"));
         List audio = currentAudio("PROMPT");
         if(audio != null)
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),false);
+            playAudioQueued(OBUtils.insertAudioInterval(audio,300),false);
     }
 
     public void doMainc() throws Exception

@@ -62,7 +62,7 @@ public class OC_Generic_AddRemoveObjects_SelectCorrectNumber extends OC_Generic_
 
     public int getEquationColor_normal ()
     {
-        return OBUtils.getInstance().colorFromRGBString("119,201,33");
+        return OBUtils.colorFromRGBString("119,201,33");
     }
 
     public int getEquationColor_highlight ()
@@ -242,14 +242,14 @@ public class OC_Generic_AddRemoveObjects_SelectCorrectNumber extends OC_Generic_
     public void action_highlightObject (OBControl selectedObject)
     {
         OBLabel label = (OBLabel) selectedObject;
-        label.setColour(OBUtils.getInstance().colorFromRGBString("225,0,0"));
+        label.setColour(OBUtils.colorFromRGBString("225,0,0"));
 
     }
 
     public void action_lowlightObject (OBControl selectedObject)
     {
         OBLabel label = (OBLabel) selectedObject;
-        label.setColour(OBUtils.getInstance().colorFromRGBString("0,0,0"));
+        label.setColour(OBUtils.colorFromRGBString("0,0,0"));
 
     }
 

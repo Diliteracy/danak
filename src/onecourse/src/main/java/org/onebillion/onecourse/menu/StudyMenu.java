@@ -10,6 +10,7 @@ import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.danakapp.danak.core.date.DayHelper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -64,7 +65,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         localisations = loadLocalisations(getLocalPath("_localisations.xml"));
 
         // bottom right label
-        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.getInstance().standardTypeFace(),
+        bottomRightLabel = new OBLabel("88888888888888888888", AssetUtils.INSTANCE.getStandardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
         bottomRightLabel.setString("---");
@@ -170,7 +171,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         OBGroup star = (OBGroup) objectDict.get("top_bar_star_1").copy();
         box.setFrame(box.left(), star.height(), box.right(), box.bottom() + star.height());
         @SuppressLint("DefaultLocale") String dayName = this.localisations.get(String.format("day_%s", dayNum));
-        OBLabel label = new OBLabel(dayName, OBUtils.getInstance().standardTypeFace(), box.height() / 82.0f * 80);
+        OBLabel label = new OBLabel(dayName, AssetUtils.INSTANCE.getStandardTypeFace(), box.height() / 82.0f * 80);
         label.setColour(Color.BLACK);
         label.setPosition(box.position());
         label.hide();
@@ -348,7 +349,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
             path.setStrokeColor(Color.TRANSPARENT);
         } else {
             path.setFillColor(Color.WHITE);
-            path.setStrokeColor(OBUtils.getInstance().colorFromRGBString(
+            path.setStrokeColor(OBUtils.colorFromRGBString(
                     ConfigManager.getInstance().getStarBorderColor()
             ));
         }

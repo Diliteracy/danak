@@ -30,7 +30,7 @@ public class OC_Pws1 extends OC_Pws
     {
         super.prepare();
         String[] words = parameters.get("words").split(",");
-        prepareLabelsForPhonemeIds(OBUtils.getInstance().randomlySortedArray(Arrays.asList(words)),OBUtils.getInstance().getBooleanValue(parameters.get("images")));
+        prepareLabelsForPhonemeIds(OBUtils.randomlySortedArray(Arrays.asList(words)),OBUtils.getBooleanValue(parameters.get("images")));
         if(parameters.get("pattern") != null)
         {
             String[]arr = parameters.get("pattern").split(",");
@@ -39,7 +39,7 @@ public class OC_Pws1 extends OC_Pws
                 playPattern = arr[1].equals("true");
                 OBPhoneme pho= componentDict.get(arr[0]);
                 OBControl imageBox = objectDict.get("image_box");
-                patternLabel = new OBLabel(pho.text,OBUtils.getInstance().StandardReadingFontOfSize(140));
+                patternLabel = new OBLabel(pho.text,OBUtils.StandardReadingFontOfSize(140));
                 if(patternLabel.width() > imageBox.width())                patternLabel.setScale(imageBox.width()/patternLabel.width());
                 patternLabel.setColour(eventColours.get("pattern"));
                 patternLabel.setProperty("audio",pho.audio());
@@ -152,7 +152,7 @@ public class OC_Pws1 extends OC_Pws
     public void demofind_1() throws Exception
     {
         List<OBAnim> anims = new ArrayList<>();
-        List<OBLabel> newOrder = OBUtils.getInstance().VeryRandomlySortedArray(targetLabels);
+        List<OBLabel> newOrder = OBUtils.VeryRandomlySortedArray(targetLabels);
         for(int i=0; i<targetLabels.size(); i++)
         {
             anims.add(OBAnim.moveAnim(newOrder.get(i).position(),targetLabels.get(i)));

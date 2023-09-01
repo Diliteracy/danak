@@ -535,7 +535,7 @@
         "id": "6Ny",
         "target": "OC_VideoPlaybackStudy",
         "config": "oc-video,oc-videos-gen",
-        "params": "vps/(null)/video=halazun",
+        "params": "vps/(null)/video=halazon",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

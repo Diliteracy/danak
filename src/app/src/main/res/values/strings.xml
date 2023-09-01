@@ -46,7 +46,7 @@
     <string name="error_progress_cannot_be_more_than_list_size">مقدار پیشرفت نمی‌تواند بیشتر از تعداد یکانه‌های لیست فعال باشد.</string>
     <string name="error_update_user_progress">خطا هنگام تغییر مقدار پیشرفت کاربر</string>
     <string name="error_page_number_must_be_numeric">شماره‌ی صفحه باید عددی باشد.</string>
-    <string name="error_page_number_cannot_be_less_than_zero">شماره‌ی صفحه نمی‌تواند از صفر کمتر باشد.</string>
+    <string name="error_page_number_cannot_be_less_than_or_equal_to_zero">شماره‌ی صفحه نمی‌تواند صفر یا کمتر از صفر باشد.</string>
     <string name="error_page_number_cannot_be_more_than_pages_count">شماره‌ی صفحه نمی‌تواند بیشتر از تعداد کل صفحه‌ها باشد.</string>
     <string name="error_check_if_explorer_password_is_correct">خطا هنگام بررسی درست بودن پسورد اکسپلورر</string>
     <string name="error_get_pages_count">خطا هنگام دریافت تعداد صفحه‌های اکسپلورر</string>
@@ -98,4 +98,15 @@
         <item>مرکز استان گیلان؟|رشت</item>
         <item>پایتخت آلمان؟|برلین</item>
     </string-array>
+    <string name="installation_progress">%1$d مگابایت از %2$d مگابایت</string>
+    <string name="assets_installation">نصب فایل های مورد نیاز</string>
+    <string name="assets_installation_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به نصب فایل های مورد نیاز</string>
+    <string name="finish_installation">تکمیل فرآیند نصب</string>
+    <string name="stop">توقف</string>
+    <string name="assets_installation_stopped">نصب فایل‌ها متوقف شده است.</string>
+    <string name="new_version_available_do_you_want_to_update">نسخه‌ی جدیدی موجود است. آیا می‌خواهید آن را نصب کنید؟</string>
+    <string name="yes_install_now">بله الان نصب کن</string>
+    <string name="no_remind_tomorrow">نه فردا یادآوری کن</string>
+    <string name="downloading_apk_file">در حال دانلود فایل نصبی</string>
+    <string name="error_updating_app">خطا در نصب نسخه جدید</string>
 </resources>

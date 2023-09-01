@@ -1,7 +1,6 @@
 package org.danakapp.danak
 
 import android.content.res.Configuration
-import android.graphics.Typeface
 import android.media.AudioManager
 import android.os.AsyncTask
 import android.os.Bundle
@@ -12,9 +11,7 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import dagger.hilt.android.AndroidEntryPoint
-import org.danakapp.danak.core.FileUtils
 import org.danakapp.danak.core.cache.PreferencesManager
-import org.danakapp.danak.core.download.AssetManager
 import org.onebillion.media.OBAudioManager
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBLogger
@@ -22,13 +19,12 @@ import org.onebillion.utils.OBSystemsManager
 import org.onebillion.utils.OBUtils
 import java.util.*
 import java.util.concurrent.ThreadPoolExecutor
-import javax.inject.Inject
 
+/**
+ * The MainActivity class is the main entry point for the Android application.
+ */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-    @Inject
-    lateinit var assetManager: AssetManager
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
@@ -43,13 +39,6 @@ class MainActivity : AppCompatActivity() {
 
         setupWindowVisibilityFlags()
 
-        OBUtils.createInstance(
-            assetManager,
-            contentResolver,
-            Typeface.createFromAsset(assets, "onebillionreader-Regular.otf"),
-            resources
-        )
-        FileUtils.createInstance(this)
         PreferencesManager.createInstance(this)
         OBLogger.log("MainActivity.onCreate")
 

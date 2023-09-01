@@ -126,7 +126,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                     waitForSecs(4f);
                 }
                 if (!statusChanged(time)) {
-                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(
+                    playAudioQueued(OBUtils.insertAudioInterval(
                             getAudioForScene("button",
                                     "REMIND"), 300), true);
                 }

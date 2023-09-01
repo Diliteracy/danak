@@ -44,11 +44,11 @@ public class OC_Comprehension extends OC_SectionController
         audioPrefix = "comp";
         storyDict = LoadPassagesXML(getLocalPath("passages.xml"));
         loadEvent("mastera");
-        playQuestionAudio = OBUtils.getInstance().coalesce(parameters.get("quaudio") ,"false").equals("true");
-        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"56"));
-        lineSpacing = applyGraphicScale(Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("linespacing") ,"27")));
-        storyID = OBUtils.getInstance().coalesce(parameters.get("storyid") ,"1");
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        playQuestionAudio = OBUtils.coalesce(parameters.get("quaudio") ,"false").equals("true");
+        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"56"));
+        lineSpacing = applyGraphicScale(Float.parseFloat(OBUtils.coalesce(eventAttributes.get("linespacing") ,"27")));
+        storyID = OBUtils.coalesce(parameters.get("storyid") ,"1");
+        font = OBUtils.StandardReadingFontOfSize(textSize);
     }
     public void prepare()
     {
@@ -165,7 +165,7 @@ public class OC_Comprehension extends OC_SectionController
             questionLabel.setPosition(pos);
         }
         idx = 0;
-        screenOrderedAnswerControls = OBUtils.getInstance().randomlySortedArray(anss);
+        screenOrderedAnswerControls = OBUtils.randomlySortedArray(anss);
         for(OBControl c : screenOrderedAnswerControls)
         {
             PointF pos = c.position();

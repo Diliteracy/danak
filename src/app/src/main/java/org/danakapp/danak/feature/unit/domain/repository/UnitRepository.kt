@@ -7,7 +7,7 @@ interface UnitRepository {
      * Returns details of an unit.
      *
      * @param unitId
-     * @return
+     * @return A UnitEntity object representing the details of the unit, or null if not found.
      */
     suspend fun getUnitDetail(unitId: String): UnitEntity?
 }

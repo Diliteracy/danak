@@ -7,7 +7,7 @@ interface UserListRepository {
      * Returns units count of given list.
      *
      * @param listId
-     * @return
+     * @return The number of units in the specified list.
      */
     suspend fun getUnitsCount(listId: Long): Int
 

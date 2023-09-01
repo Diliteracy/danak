@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -40,9 +41,9 @@ public class OC_Crdw extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         needDemo = false;
         String s = parameters.get("demo");
@@ -82,7 +83,7 @@ public class OC_Crdw extends OC_Wordcontroller
     {
         bigTextSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("bigtextsize")));
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         pos0 = objectDict.get("front1").position();
         pos11 = objectDict.get("front2").position();
         OBControl front = objectDict.get("front1");
@@ -131,7 +132,7 @@ public class OC_Crdw extends OC_Wordcontroller
         }
         cards = crds;
         deleteControls("front.*");
-        randomCards = OBUtils.getInstance().randomlySortedArray(cards);
+        randomCards = OBUtils.randomlySortedArray(cards);
         int i = 0;
         for(OBControl c : randomCards)
         {
@@ -187,7 +188,7 @@ public class OC_Crdw extends OC_Wordcontroller
 
     public void showStuff() throws Exception
     {
-        for(OBControl c : OBUtils.getInstance().randomlySortedArray(targets))
+        for(OBControl c : OBUtils.randomlySortedArray(targets))
         {
             c.show();
             playSfxAudio("splat",false);

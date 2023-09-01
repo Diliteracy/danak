@@ -40,10 +40,10 @@ public class OC_Morphology_A extends OC_Morphology
             scrs.add(scr);
         }
         screens = scrs;
-        mtype = OBUtils.getInstance().coalesce(parameters.get("mtype") ,"");
+        mtype = OBUtils.coalesce(parameters.get("mtype") ,"");
         screenNo = 0;
-        boolean annaIntro = OBUtils.getInstance().coalesce(parameters.get("annaintro") ,"false").equals("true");
-        boolean partTwo = OBUtils.getInstance().coalesce(parameters.get("parttwo") ,"false").equals("true");
+        boolean annaIntro = OBUtils.coalesce(parameters.get("annaintro") ,"false").equals("true");
+        boolean partTwo = OBUtils.coalesce(parameters.get("parttwo") ,"false").equals("true");
         events = new ArrayList<>();
         if(annaIntro)
             events.add("a");

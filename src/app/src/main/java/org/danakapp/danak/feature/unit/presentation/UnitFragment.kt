@@ -26,6 +26,10 @@ import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * The  UnitFragment  class is a fragment used to display information about a unit.
+ *
+ */
 @AndroidEntryPoint
 class UnitFragment : Fragment() {
     private val viewModel: UnitViewModel by viewModels()
@@ -91,7 +95,7 @@ class UnitFragment : Fragment() {
                 try {
                     val starColor =
                         if (args.starColor == -1)
-                            OBUtils.getInstance()
+                            OBUtils
                                 .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
                         else
                             args.starColor
@@ -114,7 +118,7 @@ class UnitFragment : Fragment() {
                 try {
                     val starColor =
                         if (args.starColor == -1)
-                            OBUtils.getInstance()
+                            OBUtils
                                 .colorFromRGBString(ConfigManager.getInstance().defaultStarColor)
                         else
                             args.starColor

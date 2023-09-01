@@ -12,6 +12,13 @@ import org.danakapp.danak.feature.library.domain.usecase.GetSessionLibraryUnits
 import org.danakapp.danak.feature.library.domain.model.Unit
 import javax.inject.Inject
 
+/**
+ * Represents a ViewModel class for the library.
+ * This class is responsible for handling the data and business logic related to the library.
+ * It is constructed using dependency injection with the help of Inject.
+ *
+ * @see Inject
+ */
 @HiltViewModel
 class LibraryViewModel @Inject constructor(
     private val getSessionLibraryUnits: GetSessionLibraryUnits
@@ -21,6 +28,11 @@ class LibraryViewModel @Inject constructor(
     private val _uiEvents = Channel<LibraryUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * Represents a section of code responsible for initializing and preparing the library UI.
+     * This code is executed within a coroutine scope.
+     *
+     */
     fun startLibrary() {
         viewModelScope.launch {
             if (_libraryUnits.value == null) {
@@ -43,6 +55,13 @@ class LibraryViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Represents a function that handles the click event on a library unit.
+     * This function is executed within a coroutine scope.
+     *
+     * @param level The level of the library unit.
+     * @param iconIndex The index of the icon within the library unit.
+     */
     fun onUnitClick(level: Int, iconIndex: Int) {
         viewModelScope.launch {
             _uiEvents.send(
@@ -53,6 +72,12 @@ class LibraryViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Retrieves the path of the library unit icon.
+     *
+     * @param iconName The name of the icon.
+     * @return The path of the library unit icon.
+     */
     private fun getLibraryUnitIconPath(iconName: String) =
         "masterlists/library_fa/icons/${iconName}_small.png"
 

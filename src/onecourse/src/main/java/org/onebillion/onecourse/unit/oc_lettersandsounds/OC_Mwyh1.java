@@ -609,7 +609,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
         //
         int i = 0;
         List sortedTouchables = new ArrayList();
-        for (OBLabel label : (List<OBLabel>) OBUtils.getInstance().randomlySortedArray(labels))
+        for (OBLabel label : (List<OBLabel>) OBUtils.randomlySortedArray(labels))
         {
             label.setPosition(positions.get(i));
             label.setProperty("originalPosition", OC_Generic.copyPoint(label.position()));
@@ -827,7 +827,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
 
             int index = text.indexOf(currentChars, startingIndex);
             int length = currentChars.length();
-            RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index, index + length, mainLabel);
+            RectF bb = OBUtils.getBoundsForSelectionInLabel(index, index + length, mainLabel);
             float left = bb.left;
             //
             OBLabel l = action_setupLabel(currentChars);
@@ -859,7 +859,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
 /*
                 int index = fullWord.text.indexOf(partWordPhoneme.text);
                 int len = partWordPhoneme.text.length();
-                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(index,index+len,fullWordLabel);
+                RectF bb = OBUtils.getBoundsForSelectionInLabel(index,index+len,fullWordLabel);
                 float left = bb.left;
 
 
@@ -1116,7 +1116,7 @@ public class OC_Mwyh1 extends OC_Generic_WordsEvent
             //
             if (correctLabel.text().compareTo(label.text()) == 0)
             {
-                if (OBUtils.getInstance().RectOverlapRatio(correctLabel.frame, label.frame) > 0.2)
+                if (OBUtils.RectOverlapRatio(correctLabel.frame, label.frame) > 0.2)
                 {
                     setStatus(STATUS_CHECKING);
                     //

@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBUtils;
@@ -36,7 +37,7 @@ public class OC_Count20_S1 extends OC_SectionController
         events = Arrays.asList(eva);
         float textSize = Float.parseFloat(eventAttributes.get("textsize"));
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel txt = new OBLabel("20",tf,textSize);
         txt.setColour(Color.BLACK);
         OBControl textbox = objectDict.get("textbox");

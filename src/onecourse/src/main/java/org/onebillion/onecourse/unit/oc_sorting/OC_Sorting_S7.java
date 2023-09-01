@@ -94,7 +94,7 @@ public class OC_Sorting_S7 extends OC_SectionController
         }
         cards = crds;
         //deleteControls("group.*");
-        List<OBControl> rcards = OBUtils.getInstance().randomlySortedArray(cards);
+        List<OBControl> rcards = OBUtils.randomlySortedArray(cards);
         if (adjustTable)
         {
             rcards.remove(cards.get(0));

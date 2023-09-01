@@ -98,7 +98,7 @@ public class OC_PrepM1 extends OC_SectionController
     {
         wrongMode = "u";
         textSize = (Float.parseFloat(eventAttributes.get("textsize")));
-        String tm = OBUtils.getInstance().coalesce(parameters.get("testmode") ,"units");
+        String tm = OBUtils.coalesce(parameters.get("testmode") ,"units");
         if(tm.equals("tens"))
         {
             testMode = EST1_TENS;
@@ -118,7 +118,7 @@ public class OC_PrepM1 extends OC_SectionController
         textPosRight = textboxr.position();
         OBControl smallrect = objectDict.get("rectnuml_0");
         labScale = smallrect.height() / textboxl.height();
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        font = OBUtils.StandardReadingFontOfSize(textSize);
         for(OBControl c : filterControls("count.*"))
             c.setProperty("origpos",new PointF(c.position().x,c.position().y));
         hideControls("(line|count|cont).*");
@@ -396,7 +396,7 @@ public class OC_PrepM1 extends OC_SectionController
         }
         if(combos.size() > 0)
         {
-            List<Integer> idxs = OBUtils.getInstance().RandomObjectFromArray(combos);
+            List<Integer> idxs = OBUtils.RandomObjectFromArray(combos);
             n1 = idxs.get(0);
             n2 = idxs.get(1);
         }
@@ -847,7 +847,7 @@ public class OC_PrepM1 extends OC_SectionController
         deleteControls("(rect|line|count|cont) .*");
         loadEvent("finale");
         float txsize = Float.parseFloat(eventAttributes.get("textsize"));
-        OBFont fnt = OBUtils.getInstance().UnscaledReadingFontOfSize(txsize);
+        OBFont fnt = OBUtils.UnscaledReadingFontOfSize(txsize);
         OBGroup machine =(OBGroup) objectDict.get("machine");
         OBControl swatch = objectDict.get("swatch");
         int greycol = swatch.fillColor();

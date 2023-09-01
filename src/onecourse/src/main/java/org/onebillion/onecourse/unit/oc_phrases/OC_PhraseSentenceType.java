@@ -66,10 +66,10 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         screenLine =(OBPath)objectDict.get("line");
         screenLine.sizeToBoundingBoxIncludingStroke();
         lineColour = screenLine.strokeColor();
-        showExample = OBUtils.getInstance().getBooleanValue(parameters.get("example"));
-        showPresenter = OBUtils.getInstance().getBooleanValue(parameters.get("presenter"));
-        currentMode = OBUtils.getInstance().getIntValue(parameters.get("type"));
-        lowlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_lowlight"));
+        showExample = OBUtils.getBooleanValue(parameters.get("example"));
+        showPresenter = OBUtils.getBooleanValue(parameters.get("presenter"));
+        currentMode = OBUtils.getIntValue(parameters.get("type"));
+        lowlightColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_lowlight"));
         reminderHandler = new Handler();
         screenLine.hide();
         Map<String,Map<String,Object>> components = new ArrayMap<>();
@@ -216,7 +216,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
                 doIntro();
                 List<String> repeat = getAudioForScene(currentEvent(), "PROMPT.REPEAT");
                 if (repeat != null)
-                    setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeat,300));
+                    setReplayAudio(OBUtils.insertAudioInterval(repeat,300));
                 showScreenLine(false);
                 flashLineTime(typewriterManager.unlock(), 5);
             }
@@ -232,7 +232,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             {
                 if (hiddenMode)
                 {
-                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300));
+                    playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300));
                 }
                 else
                 {
@@ -403,7 +403,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
 
         if(hiddenMode)
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300),true);
         }
         else
         {
@@ -577,12 +577,12 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             }
         }
         PointF lineLoc = OBMisc.copyPoint(currentLabel.getWorldPosition());
-        lineLoc.y += OBUtils.getInstance().getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
+        lineLoc.y += OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
         for(Map<String,Object> letterDict : currentWordData)
         {
             String letter = (String)letterDict.get("display");
             int index = (int)letterDict.get("range");
-            RectF selectionRect = OBUtils.getInstance().getBoundsForSelectionInLabel(index, index + letter.length(), readingWord.label);
+            RectF selectionRect = OBUtils.getBoundsForSelectionInLabel(index, index + letter.length(), readingWord.label);
             letterDict.put("line_width", selectionRect.width());
             letterDict.put("line_loc", new PointF(selectionRect.centerX(),lineLoc.y));
         }

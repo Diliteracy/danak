@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
@@ -38,14 +39,15 @@ public class OC_Egrid extends OC_SectionController
         loadEvent("master");
         targetPhoneme = null;
         wrongCount = 0;
-        lowlightColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("lowlight_colour"));
+        lowlightColour = OBUtils.colorFromRGBString(eventAttributes.get("lowlight_colour"));
         wordLabels = new ArrayList<>();
-        Map<String,OBPhoneme> wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        Map<String,OBPhoneme> wordComponents = OBUtils.LoadWordComponentsXML(true);
         String[] phonemeids = parameters.get("targets").split(",");
-        int rowCount = OBUtils.getInstance().getIntValue(parameters.get("row"));
-        int colCount = OBUtils.getInstance().getIntValue(parameters.get("column"));
+        int rowCount = OBUtils.getIntValue(parameters.get("row"));
+        int colCount = OBUtils.getIntValue(parameters.get("column"));
         OBControl workRect = objectDict.get("work_rect");
-        Typeface typeface  = OBUtils.getInstance().standardTypeFace();
+        Typeface typeface;
+        typeface = AssetUtils.INSTANCE.getStandardTypeFace();
         float distCol = 0.19f;
         float startLeft  = 0.5f - colCount*distCol/2.0f + 0.5f * distCol;
         float distRow = 0.09f;
@@ -70,7 +72,7 @@ public class OC_Egrid extends OC_SectionController
         while(count < size)
         {
             if(count%phonemes.size() == 0)
-                phonemes = OBUtils.getInstance().randomlySortedArray(phonemes);
+                phonemes = OBUtils.randomlySortedArray(phonemes);
             OBPhoneme pho = phonemes.get(count%phonemes.size());
             OBLabel label = new OBLabel(pho.text,typeface,applyGraphicScale(23));
             RectF frame = new RectF(label.frame);
@@ -248,7 +250,7 @@ public class OC_Egrid extends OC_SectionController
     {
         List<String> audio = getAudioForScene(currentEvent(),"REMIND");
         if(audio != null)
-            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.getInstance().insertAudioInterval(audio,300),4);
+            reprompt(setStatus(STATUS_AWAITING_CLICK),OBUtils.insertAudioInterval(audio,300),4);
     }
 
     public List<Object> audioWithPhoneme(String scene) throws Exception
@@ -262,7 +264,7 @@ public class OC_Egrid extends OC_SectionController
         if(targetPhoneme != null)
             fullAudio.add(targetPhoneme.audio());
 
-        return OBUtils.getInstance().insertAudioInterval(fullAudio,300);
+        return OBUtils.insertAudioInterval(fullAudio,300);
 
     }
 

@@ -6,10 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.setFragmentResultListener
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -30,6 +27,11 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * This class represents a Review Fragment in an Android application.
+ * It is annotated with the [@AndroidEntryPoint] annotation to enable dependency injection.
+ *
+ */
 @AndroidEntryPoint
 class ReviewFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
@@ -117,17 +119,18 @@ class ReviewFragment : Fragment() {
                                 menu.setIconsStarColor(it.reviewedUnitIndexes, it.starColors)
                             }
                             is ReviewViewModel.ReviewUiEvents.ReadyForStartUnit -> {
-                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
+                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.completeReviewUnit(it.unitId)
-                                    } else if (bundle.getBoolean("backButtonClicked", false)) {
-                                        ConfigManager.getInstance().updateConfigPaths(
-                                            "menu",
-                                            true,
-                                            "fa"
-                                        )
-                                        menu.makeMenuClickable()
                                     }
+                                    ConfigManager.getInstance().updateConfigPaths(
+                                        "menu",
+                                        true,
+                                        "fa"
+                                    )
+                                    menu.makeMenuClickable()
                                 }
                                 findNavController().navigate(
                                     ReviewFragmentDirections.actionGlobalUnitFragment(
@@ -142,6 +145,7 @@ class ReviewFragment : Fragment() {
                                 menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
                             }
                             ReviewViewModel.ReviewUiEvents.ReadyForOpenPlayZone -> {
+                                clearFragmentResult(Constants.PLAYZONE_REQUEST_KEY)
                                 setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("backButtonClicked", false)) {
                                         ConfigManager.getInstance().updateConfigPaths(

@@ -74,7 +74,7 @@ public class UPath
                 }
             }
         }
-        List<PointF> hull = OBUtils.getInstance().convexHullFromPoints(points);
+        List<PointF> hull = OBUtils.convexHullFromPoints(points);
         return USubPath.uSubPathFromPoints(hull);
     }
 

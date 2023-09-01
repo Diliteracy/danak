@@ -38,10 +38,10 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
         loadFingers();
         loadEvent("master2");
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        textcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        textcolour2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour2"));
-        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
+        textcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        textcolour2 = OBUtils.colorFromRGBString(eventAttributes.get("textcolour2"));
+        OC_Count100_Additions.drawGrid(10, objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")), textcolour, false, this);
         hiliteNums = new ArrayList<>();
         targetNums = new ArrayList<>();
         targetMasks = new ArrayList<>();
@@ -74,9 +74,9 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
         targetNums = OBMisc.stringToIntegerList(eventAttributes.get("num"), ",");
         hiliteNums = OBMisc.stringToIntegerList(eventAttributes.get("hilitenum"), ",");
         if(eventAttributes.get("numcolour")  != null)
-            numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
+            numcolour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
         if(eventAttributes.get("maskcolour")  != null)
-            maskcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maskcolour"));
+            maskcolour = OBUtils.colorFromRGBString(eventAttributes.get("maskcolour"));
         if(eventAttributes.get("target").equals("box"))
         {
             currentPhase = 1;
@@ -187,7 +187,7 @@ public class OC_MoreNumbers_S2 extends OC_SectionController
 
     public void checkMask(OBControl mask) throws Exception
     {
-        mask.setBackgroundColor(OBUtils.getInstance().highlightedColour(maskcolour));
+        mask.setBackgroundColor(OBUtils.highlightedColour(maskcolour));
         if((boolean)mask.propertyValue("correct"))
         {
             peelMask(mask,0.4f);

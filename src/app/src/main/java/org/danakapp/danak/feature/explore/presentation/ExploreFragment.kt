@@ -6,10 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.setFragmentResultListener
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -31,6 +28,15 @@ import org.onebillion.utils.OBUtils
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * A fragment that displays explore content.
+ *
+ * This fragment is responsible for displaying explore content to the user.
+ * It is part of the Android navigation component and is used in conjunction with a navigation graph.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class ExploreFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
@@ -93,24 +99,25 @@ class ExploreFragment : Fragment() {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
                             is ExploreViewModel.UiEvents.ReadyForStartUnit -> {
-                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { requestKey, bundle ->
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
+                                setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         menu.animateStarToSmallIcon(
                                             viewModel.units.value.indexOfFirst { unit ->
                                                 unit.id == it.unitId
                                             },
-                                            OBUtils.getInstance().colorFromRGBString(
+                                            OBUtils.colorFromRGBString(
                                                 ConfigManager.getInstance().defaultStarColor
                                             )
                                         )
-                                    } else if (bundle.getBoolean("backButtonClicked", false)) {
-                                        ConfigManager.getInstance().updateConfigPaths(
-                                            "menu",
-                                            true,
-                                            "fa"
-                                        )
-                                        menu.makeMenuClickable()
                                     }
+                                    ConfigManager.getInstance().updateConfigPaths(
+                                        "menu",
+                                        true,
+                                        "fa"
+                                    )
+                                    menu.makeMenuClickable()
                                 }
                                 findNavController().navigate(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(
@@ -121,6 +128,7 @@ class ExploreFragment : Fragment() {
                                 )
                             }
                             ExploreViewModel.UiEvents.ReadyForOpenPlayZone -> {
+                                clearFragmentResult(Constants.PLAYZONE_REQUEST_KEY)
                                 setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("backButtonClicked", false)) {
                                         ConfigManager.getInstance().updateConfigPaths(

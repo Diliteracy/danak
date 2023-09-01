@@ -27,7 +27,7 @@ public class OC_Twrd5 extends OC_Twrd_Text
     public void prepare()
     {
         super.prepare();
-        withDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        withDemo = OBUtils.getBooleanValue(parameters.get("demo"));
         keyAudio = false;
         replayAudioOnCorrect = false;
         eventsData = new ArrayList<>();

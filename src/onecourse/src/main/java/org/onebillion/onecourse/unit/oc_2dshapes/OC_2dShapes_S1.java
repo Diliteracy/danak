@@ -118,7 +118,7 @@ public class OC_2dShapes_S1 extends OC_SectionController
     {
         setStatus(STATUS_BUSY);
         int fill = cont.fillColor();
-        cont.setFillColor(OBUtils.getInstance().highlightedColour(fill));
+        cont.setFillColor(OBUtils.highlightedColour(fill));
         if (targets.contains(cont))
         {
             cont.setProperty("start_colour", fill);
@@ -127,7 +127,7 @@ public class OC_2dShapes_S1 extends OC_SectionController
             cont.disable();
             if (!objMode)
             {
-                int audio = OBUtils.getInstance().getIntValue((String) cont.attributes().get("audio"));
+                int audio = OBUtils.getIntValue((String) cont.attributes().get("audio"));
                 playAudioScene("FINAL", audio, true);
                 lockScreen();
                 cont.setFillColor(fill);

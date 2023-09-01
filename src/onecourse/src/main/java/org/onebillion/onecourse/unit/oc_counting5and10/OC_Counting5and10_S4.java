@@ -268,7 +268,7 @@ public class OC_Counting5and10_S4 extends OC_Generic_SelectCorrectObject
             //
             lockScreen();
             action_showHands(i * 5, false);
-            box.setFillColor(OBUtils.getInstance().colorFromRGBString("255,234,121"));
+            box.setFillColor(OBUtils.colorFromRGBString("255,234,121"));
             unlockScreen();
             //
             playSceneAudioIndex(audioScene, offset + i - 1, true); // FIVE. TEN. FIFTEEN. TWENTY. TWENTY-FIVE. THIRTY. THIRTY-FIVE. FORTY. FORTY-FIVE. FIFTY.

@@ -5,6 +5,7 @@ import android.graphics.PointF;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -250,7 +251,7 @@ public class OC_CountMore_S6k extends OC_SectionController
         int index = 0;
         for(String num : nums)
         {
-            OBLabel label = new OBLabel(num, OBUtils.getInstance().standardTypeFace(), 70.0f * objectDict.get("box_1").height()/250.0f);
+            OBLabel label = new OBLabel(num, AssetUtils.INSTANCE.getStandardTypeFace(), 70.0f * objectDict.get("box_1").height()/250.0f);
             label.setColour(Color.BLACK);
             label.setPosition(OB_Maths.locationForRect(Float.valueOf(locs[index]),Float.valueOf(locs[index+1]), objectDict.get("bottombar").frame()));
             attachControl(label);

@@ -33,7 +33,7 @@ public class OC_Twrd extends OC_SectionController implements OC_TypewriterReceiv
         typewriterManager = new OC_TypewriterManager((String)parameters.get("keyboard"), objectDict.get("keyboard_rect"),
                 (OBPath)objectDict.get("button_normal"), (OBPath)objectDict.get("button_disabled"),
                 sfxList != null ? sfxList.get(0) : null, this);
-        boolean capitalMode = OBUtils.getInstance().getBooleanValue(parameters.get("capitalmode"));
+        boolean capitalMode = OBUtils.getBooleanValue(parameters.get("capitalmode"));
         typewriterManager.setCapitalMode(capitalMode);
         if(parameters.containsKey("locked"))
             typewriterManager.lockKeysForString(parameters.get("locked"));

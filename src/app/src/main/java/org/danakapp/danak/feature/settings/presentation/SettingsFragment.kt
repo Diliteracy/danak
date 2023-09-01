@@ -12,6 +12,11 @@ import dagger.hilt.android.AndroidEntryPoint
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
+/**
+ * This class represents a settings fragment that extends the Android [DialogFragment] class.
+ *
+ * It is annotated with [@AndroidEntryPoint] to enable dependency injection.
+ */
 @AndroidEntryPoint
 class SettingsFragment : DialogFragment() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()

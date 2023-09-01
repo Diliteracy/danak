@@ -86,7 +86,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
             presenter.control.show();
         }
         //
-        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordComponents = OBUtils.LoadWordComponentsXML(true);
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         mode = parameters.get("mode");
         needDemo = parameters.get("demo") != null && parameters.get("demo").equals("true");
@@ -575,7 +575,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
         {
             if (mode.equals("word") && parameters.get("answers") != null)
             {
-                colour = OBUtils.getInstance().colorFromRGBString("124,201,119");
+                colour = OBUtils.colorFromRGBString("124,201,119");
             }
             else
             {

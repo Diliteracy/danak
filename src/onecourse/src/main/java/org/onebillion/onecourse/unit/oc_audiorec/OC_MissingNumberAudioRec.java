@@ -37,8 +37,8 @@ public class OC_MissingNumberAudioRec extends OC_AudioRecSection
         loadEvent("master");
         highlightColour = Color.BLUE;
         loadBoxes();
-        int group = OBUtils.getInstance().getIntValue(parameters.get("group"));
-        playFeedback = OBUtils.getInstance().getBooleanValue(parameters.get("feedback"));
+        int group = OBUtils.getIntValue(parameters.get("group"));
+        playFeedback = OBUtils.getBooleanValue(parameters.get("feedback"));
         loadEventDataForGroup(group);
         setSceneXX(currentEvent());
     }
@@ -49,7 +49,7 @@ public class OC_MissingNumberAudioRec extends OC_AudioRecSection
         Map<String,Object> eventData = eventsData.get(eventIndex);
         List<Integer> nums =(List<Integer>) eventData.get("numbers");
         int targetIndex = (int)eventData.get("index");
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(70);
+        OBFont font = OBUtils.StandardReadingFontOfSize(70);
         List<OBLabel> numLabels = new ArrayList<>();
         for(int i=0; i<nums.size(); i++)
         {
@@ -209,7 +209,7 @@ public class OC_MissingNumberAudioRec extends OC_AudioRecSection
                 groupSets.add(Arrays.asList(OB_Maths.randomInt(1, 4) ,30 ,5));
                 break;
         }
-        List<Integer> indexList = OBUtils.getInstance().RandomIndexesTo(setSize);
+        List<Integer> indexList = OBUtils.RandomIndexesTo(setSize);
         int index = 0;
         eventsData = new ArrayList<>();
         List<String> eventsList = new ArrayList<>();
@@ -219,7 +219,7 @@ public class OC_MissingNumberAudioRec extends OC_AudioRecSection
             if(index >= indexList.size())
             {
                 index = 0;
-                indexList = OBUtils.getInstance().randomlySortedArray(indexList);
+                indexList = OBUtils.randomlySortedArray(indexList);
             }
             Map<String,Object> dict = new ArrayMap();
             List<Integer> arr = numListFrom(nums.get(0),nums.get(1),nums.get(2),setSize);

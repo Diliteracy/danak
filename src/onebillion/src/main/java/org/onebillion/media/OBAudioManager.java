@@ -4,6 +4,7 @@ import android.content.res.AssetFileDescriptor;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
@@ -136,7 +137,7 @@ public class OBAudioManager
             for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths())
             {
                 String fullPath = path + "/" + fileName + "." + suffix;
-                AssetFileDescriptor fd = OBUtils.getInstance().getAssetFileDescriptorForPath(fullPath);
+                AssetFileDescriptor fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(fullPath);
                 if (fd != null)
                 {
                     return fullPath;
@@ -158,7 +159,7 @@ public class OBAudioManager
                 for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths())
                 {
                     String fullPath = path + "/" + fileName + "." + suffix;
-                    fd = OBUtils.getInstance().getAssetFileDescriptorForPath(fullPath);
+                    fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(fullPath);
                     if (fd != null)
                     {
                         break;
@@ -168,7 +169,7 @@ public class OBAudioManager
             if (fd == null)
             {
                 YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
-                fd = OBUtils.getInstance().getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
+                fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
             }
         }
         pathCacheList.remove(fileName);

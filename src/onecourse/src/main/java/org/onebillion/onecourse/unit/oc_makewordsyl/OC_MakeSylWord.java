@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.util.ArrayMap;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -57,9 +58,9 @@ public class OC_MakeSylWord extends OC_SectionController
         presenter.control.setProperty("startloc", OC_Generic.copyPoint(presenter.control.position()));
         presenter.control.setRight(0);
 
-        showDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
-        showPicture = OBUtils.getInstance().getBooleanValue(parameters.get("picture"));
-        useSyllables = OBUtils.getInstance().getBooleanValue(parameters.get("syllables"));
+        showDemo = OBUtils.getBooleanValue(parameters.get("demo"));
+        showPicture = OBUtils.getBooleanValue(parameters.get("picture"));
+        useSyllables = OBUtils.getBooleanValue(parameters.get("syllables"));
         box = new OC_LetterBox((OBGroup)objectDict.get("box"),this);
         if(showDemo)
         {
@@ -69,8 +70,8 @@ public class OC_MakeSylWord extends OC_SectionController
 
         wordEventDicts = new ArrayList<>();
         parts = new ArrayList<>();
-        totalRepeats = OBUtils.getInstance().getIntValue(parameters.get("repeats"));
-        Map<String, OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        totalRepeats = OBUtils.getIntValue(parameters.get("repeats"));
+        Map<String, OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
 
         List<OBPhoneme> phonemes = new ArrayList<>();
         String[] wordList = parameters.get("words").split(",");
@@ -155,7 +156,7 @@ public class OC_MakeSylWord extends OC_SectionController
 
         currentMode = (int)curWord.get("mode");
         List<OBPhoneme> textParts = (List<OBPhoneme>)curWord.get("parts");
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = applyGraphicScale((currentMode == MODE_WORD) ? 120 : 140);
 
         OBControl textBox = objectDict.get("textbox");
@@ -184,8 +185,8 @@ public class OC_MakeSylWord extends OC_SectionController
 //            int rangeStart = segmentedWord.indexOf(textPart.text,searchStart);
             //end
 
-//            RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(rangeStart,rangeStart+textPart.text.length(),fullWordLabel);
-                RectF bb = OBUtils.getInstance().getBoundsForSelectionInLabel(i,i+textPart.text.length(),fullWordLabel);
+//            RectF bb = OBUtils.getBoundsForSelectionInLabel(rangeStart,rangeStart+textPart.text.length(),fullWordLabel);
+                RectF bb = OBUtils.getBoundsForSelectionInLabel(i,i+textPart.text.length(),fullWordLabel);
 
                 float left = bb.left;
 
@@ -281,7 +282,7 @@ public class OC_MakeSylWord extends OC_SectionController
 
             box.closeLid("lid_open");
             waitForSecs(0.3f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
+            playAudioQueued(OBUtils.insertAudioInterval(audioForScene("finale", "DEMO"), 300), true);
 
             OBMainViewController.getInstance().sectionFin(this);
 
@@ -647,7 +648,7 @@ public class OC_MakeSylWord extends OC_SectionController
         if(list == null)
             return null;
 
-        return OBUtils.getInstance().insertAudioInterval(list, 300);
+        return OBUtils.insertAudioInterval(list, 300);
     }
 
     public List<String> audioForScene(String scene, String audio)
@@ -746,7 +747,7 @@ public class OC_MakeSylWord extends OC_SectionController
         }
         else
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audioForScene("introduction", "DEMO"), 300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(audioForScene("introduction", "DEMO"), 300),true);
         }
         if(currentWord < 2)
         {

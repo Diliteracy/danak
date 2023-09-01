@@ -6,12 +6,12 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.asset_management.domain.usecase.UpdateUnitsAndListsInDatabase
 import org.danakapp.danak.feature.settings.domain.model.AdvancedSettingsQuestion
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
 import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
@@ -22,6 +22,13 @@ import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import org.onebillion.utils.ConfigManager
 import javax.inject.Inject
 
+/**
+ * This class represents a settings view model that is annotated with [@HiltViewModel].
+ *
+ * It is used to provide data and handle business logic related to the settings screen.
+ *
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
@@ -29,7 +36,6 @@ class SettingsViewModel @Inject constructor(
     private val validateProgressPassword: ValidateProgressPassword,
     private val updateUserProgress: UpdateUserProgress,
     private val validateExplorerPassword: ValidateExplorerPassword,
-    private val updateUnitsAndListsInDatabase: UpdateUnitsAndListsInDatabase,
     private val getUserProgressInActiveList: GetUserProgressInActiveList
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
@@ -38,6 +44,15 @@ class SettingsViewModel @Inject constructor(
     private val _advancedSettingsQuestion = MutableStateFlow<AdvancedSettingsQuestion?>(null)
     val advancedSettingsQuestion = _advancedSettingsQuestion.asStateFlow()
 
+    /**
+     * This function is used to submit a input and handle various events based on the input submitted.
+     * <p>
+     * The function retrieves the available passwords from the stateHandle and checks if the submitted input matches any of the available passwords. Depending on the password, it triggers different UI events.
+     * <p>
+     * <b>Note:</b> The input can be a special keyword that triggers specific functionality. For example, if the input equals "refreshDB", it triggers a database refresh.
+     *
+     * @param input The input that is submitted by the user.
+     */
     fun submitUserInput(input: String) {
         val availablePasswords = stateHandle.get<Array<String>>("availablePasswords")!!
         val sessionData = stateHandle.get<SessionData>("sessionData")!!
@@ -131,21 +146,7 @@ class SettingsViewModel @Inject constructor(
                     }
                 }
                 availablePasswords.contains("refreshDB") && input == "refreshDB" -> {
-                    updateUnitsAndListsInDatabase().onEach {
-                        when (it) {
-                            is Resource.Error -> {
-                                _uiEvents.send(
-                                    SettingsUiEvents.RefreshDatabaseError(
-                                        it.message ?: StringResource(R.string.error)
-                                    )
-                                )
-                            }
-                            is Resource.Loading -> {}
-                            is Resource.Success -> {
-                                _uiEvents.send(SettingsUiEvents.DatabaseRefreshed)
-                            }
-                        }
-                    }.launchIn(viewModelScope)
+                    _uiEvents.send(SettingsUiEvents.RefreshDatabaseEntered)
                 }
                 availablePasswords.contains("report") && input == "report" -> {
                     _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
@@ -202,8 +203,7 @@ class SettingsViewModel @Inject constructor(
         object ProgressUpdated : SettingsUiEvents()
         data class ProgressError(val errorMessage: StringResource) : SettingsUiEvents()
 
-        object DatabaseRefreshed : SettingsUiEvents()
-        data class RefreshDatabaseError(val errorMessage: StringResource) : SettingsUiEvents()
+        object RefreshDatabaseEntered : SettingsUiEvents()
 
         object ErrorWrongAnswer : SettingsUiEvents()
 

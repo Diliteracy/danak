@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBControl;
 import org.onebillion.widget.OBImage;
@@ -77,7 +78,7 @@ public class OC_Sm3 extends OC_Sm2
     public void miscSetUp()
     {
         textSize = applyGraphicScale(Float.parseFloat(eventAttributes.get("textsize")));
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
         wordSets = wordSets(Arrays.asList(ws.split(";")));
         currNo = 0;
@@ -149,7 +150,7 @@ public class OC_Sm3 extends OC_Sm2
 
     public void setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
@@ -303,7 +304,7 @@ public class OC_Sm3 extends OC_Sm2
         if(audio != null)
         {
             waitForSecs(0.5f);
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
             waitForSecs(0.2f);
         }
         showLabelWithColour(true);
@@ -343,7 +344,7 @@ public class OC_Sm3 extends OC_Sm2
                 if(audio != null)
                 {
                     waitForSecs(0.2f);
-                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
+                    playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
                     waitForSecs(0.2f);
                     checkSequenceToken(token);
                 }

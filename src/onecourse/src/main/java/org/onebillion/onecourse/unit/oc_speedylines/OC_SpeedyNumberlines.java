@@ -64,7 +64,7 @@ public class OC_SpeedyNumberlines extends OC_SectionController
         OBControl box = objectDict.get("line_box");
         PointF startLoc = OB_Maths.locationForRect(0f,0.5f,box.frame());
         PointF endLoc = OB_Maths.locationForRect(1f,0.5f,box.frame());
-        currentMode = OBUtils.getInstance().getIntValue(parameters.get("mode"));
+        currentMode = OBUtils.getIntValue(parameters.get("mode"));
         addMode = currentMode == 1 || currentMode == 3;
         if(addMode)
         {
@@ -91,7 +91,7 @@ public class OC_SpeedyNumberlines extends OC_SectionController
         OBUtils.runOnOtherThread(new OBUtils.RunLambda()
         {
             public void run() throws Exception {
-                if (OBUtils.getInstance().getBooleanValue(parameters.get("presenter"))) {
+                if (OBUtils.getBooleanValue(parameters.get("presenter"))) {
                     demoIntro1();
                 } else {
                     demoIntro2();
@@ -268,12 +268,12 @@ public class OC_SpeedyNumberlines extends OC_SectionController
 
     public void loadEventEquations()
     {
-        int count = OBUtils.getInstance().getIntValue(parameters.get("count"));
+        int count = OBUtils.getIntValue(parameters.get("count"));
         String[] ranges = parameters.get("ranges").split(",");
-        int x1 = OBUtils.getInstance().getIntValue(ranges[0]) , x2 = OBUtils.getInstance().getIntValue(ranges[1]);
-        int y1 = OBUtils.getInstance().getIntValue(ranges[2]) , y2 = OBUtils.getInstance().getIntValue(ranges[3]);
+        int x1 = OBUtils.getIntValue(ranges[0]) , x2 = OBUtils.getIntValue(ranges[1]);
+        int y1 = OBUtils.getIntValue(ranges[2]) , y2 = OBUtils.getIntValue(ranges[3]);
         List<Integer> numList = OBMisc.integerList(x1,x2);
-        numList = OBUtils.getInstance().randomlySortedArray(numList);
+        numList = OBUtils.randomlySortedArray(numList);
         if(count > numList.size())
             count = numList.size();
         List<Integer> selectedNumbers = numList.subList(0, count);
@@ -281,7 +281,7 @@ public class OC_SpeedyNumberlines extends OC_SectionController
 
         eventsData = new ArrayList<>();
         List<String> eventsList = new ArrayList<>();
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("example")))
+        if(OBUtils.getBooleanValue(parameters.get("example")))
         {
             eventsList.add("example");
             Map<String,Object> dict = new ArrayMap<>();
@@ -442,16 +442,16 @@ public class OC_SpeedyNumberlines extends OC_SectionController
             if(i!=eqPart3 && i>0)
                 choices.add(i);
         }
-        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
+        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
         List<Integer> screenChoices = new ArrayList<>();
         screenChoices.addAll(randChoices.subList(0, answerCount-1));
         screenChoices.add(eqPart3);
-        randChoices = OBUtils.getInstance().randomlySortedArray(screenChoices);
+        randChoices = OBUtils.randomlySortedArray(screenChoices);
         targetLabels = new ArrayList<>();
         for(int i=0; i<randChoices.size(); i++)
         {
             int num = randChoices.get(i).intValue();
-            OBLabel label = new OBLabel(String.format("%s",num),OBUtils.getInstance().StandardReadingFontOfSize(70));
+            OBLabel label = new OBLabel(String.format("%s",num),OBUtils.StandardReadingFontOfSize(70));
             label.setPosition (OB_Maths.locationForRect(0.1f + (i+1)*0.8f/(answerCount+1),0.5f,objectDict.get("bottom_bar").frame()));
             label.setColour(eventColours.get("num2"));
             attachControl(label);
@@ -493,7 +493,7 @@ public class OC_SpeedyNumberlines extends OC_SectionController
     public void loadLabelForLine(OBPath line)
     {
         int num = (int)line.propertyValue("num");
-        OBLabel label = new OBLabel(String.format("%s",num) ,OBUtils.getInstance().StandardReadingFontOfSize(60));
+        OBLabel label = new OBLabel(String.format("%s",num) ,OBUtils.StandardReadingFontOfSize(60));
         PointF loc = OBMisc.copyPoint(line.position());
         loc.y = OB_Maths.locationForRect(0f,1.3f,objectDict.get("line_box").frame()).y;
         label.setPosition(loc);

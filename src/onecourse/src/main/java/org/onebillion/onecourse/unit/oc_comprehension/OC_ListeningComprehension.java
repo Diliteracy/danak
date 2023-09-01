@@ -27,8 +27,8 @@ public class OC_ListeningComprehension extends OC_Comprehension {
 
     public void miscSetUp() {
         super.miscSetUp();
-        boolean showAnnaintro = OBUtils.getInstance().coalesce(parameters.get("annaintro"), "false").equals("true");
-        listenTwice = OBUtils.getInstance().coalesce(parameters.get("listentwice"), "false").equals("true");
+        boolean showAnnaintro = OBUtils.coalesce(parameters.get("annaintro"), "false").equals("true");
+        listenTwice = OBUtils.coalesce(parameters.get("listentwice"), "false").equals("true");
         maxStoryPlays = listenTwice ? 2 : 1;
         events = new ArrayList<>();
         events.add(showAnnaintro ? "a" : "b");

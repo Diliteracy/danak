@@ -7,6 +7,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.SystemClock;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.unit.oc_reading.OC_Reading;
 import org.onebillion.utils.OBLogger;
@@ -97,7 +98,7 @@ public class OC_Morphology extends OC_Reading
             try
             {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xml = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xml = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode root = xml.get(0);
 
                 for(OBXMLNode pNode : root.childrenOfType("phrase"))
@@ -185,13 +186,13 @@ public class OC_Morphology extends OC_Reading
 
     void LoadTimingsForWords(List<ocm_word> words,String xmlPath)
     {
-        if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath))
+        if(xmlPath != null && AssetUtils.INSTANCE.isFileExistsAtPath(xmlPath))
         {
             try
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> l = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> l = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 xmlNode = l.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
                 if(arr.size() > 0)
@@ -232,8 +233,8 @@ public class OC_Morphology extends OC_Reading
     {
         sentenceDict = LoadMorphologySentencesXML(getLocalPath("morph_sentences.xml"));
         loadEvent("mastera");
-        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") ,"42"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") ,"42"));
+        font = OBUtils.StandardReadingFontOfSize(textSize);
     }
 
     public void prepare()

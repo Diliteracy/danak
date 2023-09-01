@@ -49,7 +49,7 @@ public class OC_AddSubtract_S1 extends OC_SectionController
         rightControls = new ArrayList<>();
         dropLocs = new ArrayList<>();
         baggedItems = new ArrayList<>();
-        subtractMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("subtract"));
+        subtractMode = OBUtils.getBooleanValue(eventAttributes.get("subtract"));
         if(subtractMode)
         {
             objectDict.get("bag_back").setZPosition(20);
@@ -254,7 +254,7 @@ public class OC_AddSubtract_S1 extends OC_SectionController
 
     public void startPhase() throws Exception
     {
-        correct = OBUtils.getInstance().getIntValue(eqParts.get(currentPhase));
+        correct = OBUtils.getIntValue(eqParts.get(currentPhase));
         int phase = currentPhase;
         if(!subtractMode)
             phase--;
@@ -302,10 +302,10 @@ public class OC_AddSubtract_S1 extends OC_SectionController
         currentIndex++;
         lockScreen();
         control.setZPosition(21 + 0.01f * currentIndex);
-        if(OBUtils.getInstance().getBooleanValue((String)control.attributes().get("top_zpos")))
+        if(OBUtils.getBooleanValue((String)control.attributes().get("top_zpos")))
             control.setZPosition(control.zPosition() + 0.3f);
 
-        if(OBUtils.getInstance().getBooleanValue((String)control.attributes().get("rescale")))
+        if(OBUtils.getBooleanValue((String)control.attributes().get("rescale")))
             control.setScale(objectDict.get("obj_1").scale());
         unlockScreen();
 

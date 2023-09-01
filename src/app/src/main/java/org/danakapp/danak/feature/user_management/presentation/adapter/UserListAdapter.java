@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.danakapp.danak.R;
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness;
 
+/**
+ * The UserListAdapter class is a custom ListAdapter used to display a list of users with their activeness status.
+ */
 public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAdapter.UserListViewHolder> {
     private OnItemClickListener onItemClickListener;
 

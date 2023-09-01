@@ -110,7 +110,7 @@ public class OC_Sorting_S6 extends OC_SectionController
 
             Map<String,Object> target = (Map<String, Object>) objectsdict.get(k);
             Map<String,String> attrs = (Map<String, String>) target.get("attrs");
-            PointF relpt = OBUtils.getInstance().pointFromString(attrs.get("pos"));
+            PointF relpt = OBUtils.pointFromString(attrs.get("pos"));
 
             c.setProperty("destpos",new PointF(relpt.x,relpt.y));
         }
