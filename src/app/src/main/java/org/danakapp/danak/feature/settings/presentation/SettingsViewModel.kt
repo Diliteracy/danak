@@ -151,7 +151,7 @@ class SettingsViewModel @Inject constructor(
                 availablePasswords.contains("report") && input == "report" -> {
                     _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
                 }
-                input == _advancedSettingsQuestion.value?.answer -> {
+                _advancedSettingsQuestion.value!!.answers.contains(input.lowercase()) -> {
                     _uiEvents.send(SettingsUiEvents.RightAdvancedSettingsAnswerEntered)
                 }
                 else -> {
@@ -165,7 +165,7 @@ class SettingsViewModel @Inject constructor(
         val question = questions.random()
         _advancedSettingsQuestion.value = AdvancedSettingsQuestion(
             question = question.substringBefore("|"),
-            answer = question.substringAfter("|")
+            answers = question.substringAfter("|").split(",")
         )
     }
 

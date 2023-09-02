@@ -95,8 +95,17 @@
     <string name="manage_courses">مدیریت دوره‌ها</string>
     <string name="explore_units">کاوش یکانه‌ها</string>
     <string-array name="settings_questions">
-        <item>مرکز استان گیلان؟|رشت</item>
-        <item>پایتخت آلمان؟|برلین</item>
+        <item>شهر معروف که برج ایفل در آن قرار دارد کدام است؟|پاریس</item>
+        <item>نزدیک ترین سیاره به خورشید چیست؟|عطارد,تیر</item>
+        <item>عدد صفر به انگلیسی چیست؟|zero</item>
+        <item>نام عنصر شیمیایی با نماد \'O\' چیست؟|اکسیژن</item>
+        <item>زبان انگليسي چند حرف دارد؟|26,۲۶</item>
+        <item>نام قاره که دارای بیشترین جمعیت جهان است چیست؟|آسیا,اسیا</item>
+        <item>پایتخت کشور ژاپن چیست؟|توکیو</item>
+        <item>چند استان در کشور ایران وجود دارد؟|31,۳۱</item>
+        <item>نام کشوری که پایتخت آن دلهی است چیست؟|هند,هندوستان</item>
+        <item>قبله مسلمانان در کجا قرار دارد؟|مکه</item>
+        <item>نام کتاب مقدس مسلمانان چیست؟|قرآن,قران</item>
     </string-array>
     <string name="installation_progress">%1$d مگابایت از %2$d مگابایت</string>
     <string name="assets_installation">نصب فایل های مورد نیاز</string>
