@@ -1,18 +1,22 @@
 package org.danakapp.danak.feature.user_management.presentation
 
+import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.usecase.ChangeActiveUser
+import org.danakapp.danak.feature.user_management.domain.usecase.CheckDeviceRegistered
 import org.danakapp.danak.feature.user_management.domain.usecase.GetUsers
+import org.danakapp.danak.feature.user_management.domain.usecase.RegisterDevice
 import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
 import javax.inject.Inject
 
@@ -29,7 +33,9 @@ import javax.inject.Inject
 class UserManagementViewModel @Inject constructor(
     private val getUsers: GetUsers,
     private val changeActiveUser: ChangeActiveUser,
-    private val saveUser: SaveUser
+    private val saveUser: SaveUser,
+    private val checkDeviceRegistered: CheckDeviceRegistered,
+    private val registerDevice: RegisterDevice
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -129,6 +135,7 @@ class UserManagementViewModel @Inject constructor(
                         UiEvents.FailedSaveUser(result.message!!)
                     )
                 }
+
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     _uiEvents.send(
@@ -157,8 +164,45 @@ class UserManagementViewModel @Inject constructor(
         _formLastName.value = ""
     }
 
+    fun onHiddenBoxClick() {
+        viewModelScope.launch {
+            when (val result = checkDeviceRegistered()) {
+                CheckDeviceRegistered.State.DeviceNotRegistered -> {
+                    _uiEvents.send(UiEvents.DeviceNotRegistered)
+                }
+
+                CheckDeviceRegistered.State.DeviceRegistered -> {
+                }
+
+                is CheckDeviceRegistered.State.Error -> {
+                    _uiEvents.send(UiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                }
+            }
+        }
+    }
+
+    fun registerDeviceInServer(password: String, androidId: String) {
+        viewModelScope.launch {
+            if (password.startsWith(BuildConfig.REGISTER_PASSWORD)) {
+                val deviceId = password.substringAfter(BuildConfig.REGISTER_PASSWORD)
+                when (val result = registerDevice(deviceId, androidId)) {
+                    RegisterDevice.State.DeviceRegistered -> {
+                        _uiEvents.send(UiEvents.DeviceRegistered)
+                    }
+
+                    is RegisterDevice.State.Error -> {
+                        _uiEvents.send(UiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                    }
+                }
+            }
+        }
+    }
+
     sealed class UiEvents {
         data class SavedUserSuccessfully(val message: StringResource) : UiEvents()
         data class FailedSaveUser(val message: StringResource) : UiEvents()
+        object DeviceNotRegistered : UiEvents()
+        object DeviceRegistered : UiEvents()
+        data class FailedRegisterDevice(val message: String) : UiEvents()
     }
 }

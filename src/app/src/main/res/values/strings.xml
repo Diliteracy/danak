@@ -118,4 +118,6 @@
     <string name="no_remind_tomorrow">نه فردا یادآوری کن</string>
     <string name="downloading_apk_file">در حال دانلود فایل نصبی</string>
     <string name="error_updating_app">خطا در نصب نسخه جدید</string>
+    <string name="device_registered">دستگاه در سرور ثبت شد.</string>
+    <string name="error_registering_device">خطا در هنگام ثبت دستگاه در سرور.</string>
 </resources>

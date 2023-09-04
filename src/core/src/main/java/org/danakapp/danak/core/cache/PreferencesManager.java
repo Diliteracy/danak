@@ -13,6 +13,7 @@ public class PreferencesManager {
     private final UnitExtraDataManager unitExtraDataManager;
     private final AssetsExtraDataManager assetsExtraDataManager;
     private final AppVersionExtraDataManager appVersionExtraDataManager;
+    private final DeviceExtraDataManager deviceExtraDataManager;
 
     /**
      * Private constructor to prevent direct instantiation of the PreferencesManager class.
@@ -25,6 +26,7 @@ public class PreferencesManager {
         unitExtraDataManager = new UnitExtraDataManager(context);
         assetsExtraDataManager = new AssetsExtraDataManager(context);
         appVersionExtraDataManager = new AppVersionExtraDataManager(context);
+        deviceExtraDataManager = new DeviceExtraDataManager(context);
     }
 
     /**
@@ -80,5 +82,14 @@ public class PreferencesManager {
      */
     public AppVersionExtraDataManager getAppVersionExtraDataManager() {
         return appVersionExtraDataManager;
+    }
+
+    /**
+     * Returns the DeviceExtraDataManager instance.
+     *
+     * @return The DeviceExtraDataManager instance.
+     */
+    public DeviceExtraDataManager getDeviceExtraDataManager() {
+        return deviceExtraDataManager;
     }
 }

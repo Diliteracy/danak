@@ -37,7 +37,9 @@ import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.danakapp.danak.feature.unit.data.repository.LocalUnitRepository
 import org.danakapp.danak.feature.unit.domain.repository.UnitRepository
+import org.danakapp.danak.feature.user_management.data.repository.LocalDeviceDataRepository
 import org.danakapp.danak.feature.user_management.data.repository.LocalUserRepository
+import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Singleton
 
@@ -159,4 +161,10 @@ abstract class RepositoryModule {
     abstract fun bindInAppUpdateRepository(
         remoteInAppUpdateRepository: org.danakapp.danak.feature.in_app_update.data.repository.RemoteInAppUpdateRepository
     ): org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDeviceDataRepository(
+        localDeviceDataRepository: LocalDeviceDataRepository
+    ): DeviceDataRepository
 }
