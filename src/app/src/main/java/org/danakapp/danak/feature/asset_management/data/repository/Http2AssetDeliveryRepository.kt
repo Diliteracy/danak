@@ -126,6 +126,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
         val concurrentDownloadCount = 4
         val maxRetryCount = 5
         val retryDelayMillis = 5000L
+        val ftpServers = listOf(Constants.DOWNLOAD_BASE_URL, Constants.DOWNLOAD_ALTERNATE_BASE_URL)
 
         val semaphore = Semaphore(concurrentDownloadCount)
         coroutineScope {
@@ -137,12 +138,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
                         val filePath = assetInfo.path.substringAfter("/")
                         val destinationFile = File(AssetUtils.assetsRoot, filePath)
                         destinationFile.canonicalFile.parentFile?.mkdirs()
-                        val response = downloadService.downloadFile(
-                            url = "${Constants.DOWNLOAD_BASE_URL}${assetInfo.path}"
-                        )
 
                         var retryCount = 0
                         while (true) {
+                            val response = downloadService.downloadFile(
+                                url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
+                            )
+
                             var progressBytes = 0L
                             var inputStream: InputStream? = null
                             try {
