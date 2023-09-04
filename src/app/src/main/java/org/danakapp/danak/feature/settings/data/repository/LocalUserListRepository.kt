@@ -12,25 +12,26 @@ import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgres
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
 /**
- * The LocalSettingsRepository class is responsible for managing local settings data.
+ * The LocalUserListRepository class is responsible for managing local user and list data.
  * It is injected using the @Inject annotation for dependency injection.
  *
- * This class provides methods for accessing and modifying local settings.
+ * This class provides methods for accessing and modifying local user and list.
  *
- * @constructor Injects the dependencies required for the LocalSettingsRepository.
+ * @constructor Injects the dependencies required for the LocalUserListRepository.
  */
-class LocalSettingsRepository @Inject constructor(
+class LocalUserListRepository @Inject constructor(
     private val userDAO: UserDAO,
     private val listDAO: ListDAO,
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     @Api private val reportProgressApiService: ReportProgressApiService,
     private val unitExtraDataManager: UnitExtraDataManager
-) : SettingsRepository {
+) : UserListRepository {
 
     /**
      * Retrieves the count of units for a given list ID.
@@ -66,6 +67,21 @@ class LocalSettingsRepository @Inject constructor(
                 System.currentTimeMillis(),
                 true
             )
+        )
+    }
+
+    /**
+     * Retrieves user progress in a list.
+     *
+     * @param userId   The ID of the user.
+     * @param listId   The ID of the list.
+     * @return The user progress in the list.
+     */
+    override suspend fun getUserProgress(userId: Long, listId: Long): ListProgress {
+        return ListProgress(
+            totalUnitsCount = unitListDAO.getUnitCountByListId(listId).toInt(),
+            completedUnitsCount = userActivityDAO
+                .getLastUserActivityStepInList(userId, listId)?.toInt() ?: 0
         )
     }
 

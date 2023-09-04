@@ -6,7 +6,7 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 import kotlin.math.ceil
 
@@ -23,7 +23,7 @@ import kotlin.math.ceil
  */
 class ValidateExplorerPassword @Inject constructor(
     private val logger: Logger,
-    private val settingsRepository: SettingsRepository
+    private val userListRepository: UserListRepository
 ) {
 
     /**
@@ -54,7 +54,7 @@ class ValidateExplorerPassword @Inject constructor(
         unitCountPerSession: Int
     ): Resource<Int> {
         return try {
-            val unitsCount = settingsRepository.getUnitsCount(activeListId)
+            val unitsCount = userListRepository.getUnitsCount(activeListId)
             val pagesCount = ceil((unitsCount / unitCountPerSession).toDouble()).toInt()
             val pageNumber = password.substring(8)
             when {

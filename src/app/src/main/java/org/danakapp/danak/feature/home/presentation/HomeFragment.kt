@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -14,13 +16,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.BuildConfig
+import org.danakapp.danak.R
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
@@ -57,10 +61,44 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
-        return glSurfaceView
+
+        val view = inflater.inflate(R.layout.fragment_surface, container, false)
+        glSurfaceView.parent?.let {
+            (it as ViewGroup).removeView(glSurfaceView)
+        }
+        view.findViewById<FrameLayout>(R.id.frame_surface_view).addView(glSurfaceView)
+
+        return view
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
+        settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
+        settingsButton.clipToOutline = true
+        settingsButton.text = getString(
+            R.string.user_name,
+            args.sessionData.activeUser!!.firstName,
+            args.sessionData.activeUser!!.lastName
+        )
+        settingsButton.setOnClickListener {
+            findNavController().navigate(
+                HomeFragmentDirections.actionGlobalSettingsFragment(
+                    args.sessionData,
+                    buildList {
+                        add(ConfigManager.getInstance().reviewPassword)
+                        add(ConfigManager.getInstance().exitNightModePassword)
+                        add(ConfigManager.getInstance().listManagementPassword)
+                        add(ConfigManager.getInstance().userManagementPassword)
+                        add("startUnit")
+                        add("explorer")
+                        add("progress")
+                        if (BuildConfig.FLAVOR == "ChildDev") add("refreshDB")
+                        add("report")
+                    }.toTypedArray()
+                )
+            )
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -73,6 +111,7 @@ class HomeFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -87,6 +126,7 @@ class HomeFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -110,32 +150,11 @@ class HomeFragment : Fragment() {
             menu.open(
                 0, "presenterName=${args.sessionData.activeList!!.presenterName}"
             )
-            mainViewController.setBottomLeftLabel(
-                "${args.sessionData.activeUser!!.firstName} ${args.sessionData.activeUser!!.lastName}"
-            )
-            mainViewController.setBottomLeftLabelVisibility(true)
+            mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnSectionStartListener {
             menu.setOnClickListener {
                 viewModel.onBigButtonClick()
-            }
-            menu.secretDialog.setOnSecretAreaClickListener {
-                findNavController().navigate(
-                    HomeFragmentDirections.actionGlobalSettingsFragment(
-                        args.sessionData,
-                        buildList {
-                            add(ConfigManager.getInstance().reviewPassword)
-                            add(ConfigManager.getInstance().exitNightModePassword)
-                            add(ConfigManager.getInstance().listManagementPassword)
-                            add(ConfigManager.getInstance().userManagementPassword)
-                            add("startUnit")
-                            add("explorer")
-                            add("progress")
-                            if (BuildConfig.FLAVOR == "ChildDev") add("refreshDB")
-                            add("report")
-                        }.toTypedArray()
-                    )
-                )
             }
             menu.sayTouchTheBigButton()
         }

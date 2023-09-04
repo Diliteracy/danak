@@ -6,20 +6,29 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.*
+import android.view.ViewOutlineProvider
+import android.widget.FrameLayout
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.clearFragmentResult
+import androidx.fragment.app.clearFragmentResultListener
+import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.core.unit.OpenType
+import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.GridMenu
 import org.onebillion.opengl.OBGLView
@@ -61,10 +70,42 @@ class ExploreFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
-        return glSurfaceView
+
+        val view = inflater.inflate(R.layout.fragment_surface, container, false)
+        glSurfaceView.parent?.let {
+            (it as ViewGroup).removeView(glSurfaceView)
+        }
+        view.findViewById<FrameLayout>(R.id.frame_surface_view).addView(glSurfaceView)
+
+        return view
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
+        settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
+        settingsButton.clipToOutline = true
+        settingsButton.text = getString(
+            R.string.user_name,
+            args.sessionData.activeUser!!.firstName,
+            args.sessionData.activeUser!!.lastName
+        )
+        settingsButton.setOnClickListener {
+            findNavController().navigate(
+                ExploreFragmentDirections.actionGlobalSettingsFragment(
+                    args.sessionData,
+                    arrayOf(
+                        ConfigManager.getInstance().returnFromReviewPassword,
+                        ConfigManager.getInstance().exitNightModePassword,
+                        ConfigManager.getInstance().listManagementPassword,
+                        ConfigManager.getInstance().userManagementPassword,
+                        "startUnit",
+                        "explorer",
+                        "progress"
+                    )
+                )
+            )
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -190,7 +231,7 @@ class ExploreFragment : Fragment() {
             mainViewController.setBottomLeftLabel(
                 "${args.sessionData.activeUser!!.firstName} ${args.sessionData.activeUser!!.lastName}"
             )
-            mainViewController.setBottomLeftLabelVisibility(true)
+            mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnSectionStartListener {
             menu.setOnSmallIconClickListener { unitIndex ->
@@ -208,22 +249,6 @@ class ExploreFragment : Fragment() {
                 menu.hideGrid()
                 viewModel.explorePreviousPage()
                 menu.makeMenuClickable()
-            }
-            menu.secretDialog.setOnSecretAreaClickListener {
-                findNavController().navigate(
-                    ExploreFragmentDirections.actionGlobalSettingsFragment(
-                        args.sessionData,
-                        arrayOf(
-                            ConfigManager.getInstance().returnFromReviewPassword,
-                            ConfigManager.getInstance().exitNightModePassword,
-                            ConfigManager.getInstance().listManagementPassword,
-                            ConfigManager.getInstance().userManagementPassword,
-                            "startUnit",
-                            "explorer",
-                            "progress"
-                        )
-                    )
-                )
             }
             viewModel.explorePage(args.initialPageNumber)
         }
