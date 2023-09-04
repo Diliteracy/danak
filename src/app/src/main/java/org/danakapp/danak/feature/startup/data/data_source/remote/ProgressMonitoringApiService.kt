@@ -9,7 +9,8 @@ interface ProgressMonitoringApiService {
      * This method sends a progress report by making a POST request to the "/api/submit-activity" endpoint.
      *
      * @param progressReportDto The ProgressReportDto object containing the progress report data.
+     * @return The ProgressReportDto object containing the progress data that is saved on server.
      */
     @POST("/api/submit-activity")
-    suspend fun sendProgressReport(@Body progressReportDto: ProgressReportDto)
+    suspend fun sendProgressReport(@Body progressReportDto: ProgressReportDto): ProgressReportDto
 }

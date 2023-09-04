@@ -15,5 +15,5 @@ interface ReportProgressApiService {
      * @throws IOException If an I/O error occurs during the request.
      */
     @POST("/api/submit-activity")
-    suspend fun sendProgressReport(@Body progressReportDto: ProgressReportDto)
+    suspend fun sendProgressReport(@Body progressReportDto: ProgressReportDto): ProgressReportDto
 }

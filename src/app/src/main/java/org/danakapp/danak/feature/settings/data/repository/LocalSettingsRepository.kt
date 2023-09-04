@@ -1,9 +1,12 @@
 package org.danakapp.danak.feature.settings.data.repository
 
 import org.danakapp.danak.core.cache.UnitExtraDataManager
+import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
+import org.danakapp.danak.core.database.dao.UserDAO
 import org.danakapp.danak.core.database.entity.UserActivityEntity
+import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
@@ -21,6 +24,8 @@ import javax.inject.Inject
  * @constructor Injects the dependencies required for the LocalSettingsRepository.
  */
 class LocalSettingsRepository @Inject constructor(
+    private val userDAO: UserDAO,
+    private val listDAO: ListDAO,
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     @Api private val reportProgressApiService: ReportProgressApiService,
@@ -70,18 +75,19 @@ class LocalSettingsRepository @Inject constructor(
      * @param deviceId The ID of the device.
      */
     override suspend fun reportUsersProgress(deviceId: String) {
-        reportProgressApiService.sendProgressReport(
+        val result = reportProgressApiService.sendProgressReport(
             ProgressReportDto(
                 tabletId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
-                        it.userFirstName to it.userLastName
+                        Triple(it.userUniversalId, it.userFirstName, it.userLastName)
                     }
                     .map { entry ->
                         UserDto(
-                            entry.key.first,
-                            entry.key.second,
-                            entry.value.map {
+                            universalId = entry.key.first,
+                            firstName = entry.key.second,
+                            lastName = entry.key.third,
+                            activities = entry.value.map {
                                 ActivityDto(
                                     it.uniqueListName,
                                     it.persianListName,
@@ -92,6 +98,45 @@ class LocalSettingsRepository @Inject constructor(
                     }
             )
         )
+
+        // update local database by values returned from server
+        result.users.forEach { user ->
+            user.activities.forEach { activity ->
+                val userEntity = getUserFromLocalDatabase(
+                    universalId = user.universalId!!,
+                    firstName = user.firstName,
+                    lastName = user.lastName
+                )
+                if (userEntity?.universalId == null) {
+                    // set user's universal id into local database
+                    userEntity?.universalId = user.universalId
+                    userDAO.updateUser(userEntity)
+                }
+
+                val listId = listDAO.getListIdByName(activity.uniqueListName)!!
+                val unitList = unitListDAO.getUnitList(
+                    listId = listId,
+                    step = activity.completedUnitsCount
+                )
+
+                if (unitList != null && userEntity != null) {
+                    val localActivity = userActivityDAO.getLastUserActivityStepInList(
+                        userId = userEntity.id,
+                        listId = listId
+                    ) ?: 0
+                    if (localActivity < activity.completedUnitsCount) {
+                        userActivityDAO.setUserActivity(
+                            UserActivityEntity(
+                                userEntity.id,
+                                unitList.id,
+                                System.currentTimeMillis(),
+                                true
+                            )
+                        )
+                    }
+                }
+            }
+        }
     }
 
     /**
@@ -102,5 +147,25 @@ class LocalSettingsRepository @Inject constructor(
      */
     override suspend fun setActiveStudyList(userId: Long, listId: Long) {
         unitExtraDataManager.setActiveStudyList(userId, listId)
+    }
+
+    /**
+     * Retrieves user entity from local database.
+     *
+     * @param universalId The universal id of the user.
+     * @param firstName The first name of the user.
+     * @param lastName The last name of the user.
+     */
+    private suspend fun getUserFromLocalDatabase(
+        universalId: Long,
+        firstName: String,
+        lastName: String
+    ): UserEntity? {
+        var userEntity = userDAO.getUserByUniversalId(universalId)
+        if (userEntity == null) {
+            userEntity = userDAO.getUserName(firstName, lastName)
+            return userEntity
+        }
+        return userEntity
     }
 }

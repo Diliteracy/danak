@@ -37,7 +37,8 @@ class SaveUser @Inject constructor(
                 return Resource.Error(StringResource(R.string.error_user_already_exist))
             }
             if (userId == null) {
-                userRepository.createUser(firstName, lastName)
+                val createdUserId = userRepository.createUser(firstName, lastName)
+                userRepository.changeActiveUser(createdUserId)
                 return Resource.Success(StringResource(R.string.user_created))
             } else {
                 userRepository.updateUser(userId, firstName, lastName)
