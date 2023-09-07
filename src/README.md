@@ -1,6 +1,6 @@
 # Units Document
 
-## OC_2dShapes_S1.json
+## OC_2dShapes_S1
 
 #### Example
 
@@ -14,7 +14,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S2.json
+## OC_2dShapes_S2
 
 #### Example
 
@@ -28,23 +28,9 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-###  
+###     
 
-## OC_2dShapes_S3.json
-
-#### Example
-
-"event3/presenterName=sam"
-
-#### event3
-
-First parameters define unit xml and audio target.
-
-#### presenterName: String
-
-Define the presenter that will instruct and introduce the Unit.
-
-## OC_2dShapes_S3n.json
+## OC_2dShapes_S3
 
 #### Example
 
@@ -58,7 +44,21 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S4.json
+## OC_2dShapes_S3n
+
+#### Example
+
+"event3/presenterName=sam"
+
+#### event3
+
+First parameters define unit xml and audio target.
+
+#### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
+## OC_2dShapes_S4
 
 #### Example
 
@@ -72,7 +72,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S5.json
+## OC_2dShapes_S5
 
 #### Example
 
@@ -86,7 +86,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S5p.json
+## OC_2dShapes_S5p
 
 #### Example
 
@@ -100,7 +100,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S6.json
+## OC_2dShapes_S6
 
 #### Example
 
@@ -114,7 +114,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_2dShapes_S3.json
+## OC_2dShapes_S3
 
 #### Example
 
@@ -128,7 +128,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_3dShapes_S1.json
+## OC_3dShapes_S1
 
 #### Example
 
@@ -142,7 +142,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_3dShapes_S5.json
+## OC_3dShapes_S5
 
 #### Example
 
@@ -156,7 +156,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddSubtract_S1.json
+## OC_AddSubtract_S1
 
 #### Example
 
@@ -170,7 +170,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddSubtract_S3.json
+## OC_AddSubtract_S3
 
 #### Example
 
@@ -184,7 +184,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddSubtract_S4.json
+## OC_AddSubtract_S4
 
 #### Example
 
@@ -198,7 +198,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddSubtract_S5.json
+## OC_AddSubtract_S5
 
 #### Example
 
@@ -212,7 +212,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddSubtract_S6.json
+## OC_AddSubtract_S6
 
 #### Example
 
@@ -226,7 +226,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S1.json.json
+## OC_AddTakeAway_S1
 
 #### Example
 
@@ -240,7 +240,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S2.json.json
+## OC_AddTakeAway_S2
 
 #### Example
 
@@ -254,7 +254,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S3.json.json
+## OC_AddTakeAway_S3
 
 #### Example
 
@@ -268,7 +268,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S4.json.json
+## OC_AddTakeAway_S4
 
 #### Example
 
@@ -282,7 +282,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S5.json.json
+## OC_AddTakeAway_S5
 
 #### Example
 
@@ -296,7 +296,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S6.json.json
+## OC_AddTakeAway_S6
 
 #### Example
 
@@ -310,7 +310,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_AddTakeAway_S7.json.json
+## OC_AddTakeAway_S7
 
 #### Example
 
@@ -324,7 +324,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Alpha1.json
+## OC_Alpha1
 
 #### Example
 
@@ -353,7 +353,7 @@ List of words that will be shown in the Unit.
 
 List of words that will be read for the user to choose and It's sorted alphabetically.
 
-## OC_Alpha2.json
+## OC_Alpha2
 
 #### Example
 
@@ -382,7 +382,7 @@ List of words that will be shown in the Unit.
 
 List of words that will be read for the user to choose and It's sorted alphabetically.
 
-## OC_Alpha3.json
+## OC_Alpha3
 
 #### Example
 
@@ -409,7 +409,7 @@ Display Uppercase words in this Unit if the value is true.
 
 List of words that will be shown in the Unit.
 
-## OC_Alpha4.json
+## OC_Alpha4
 
 #### Example
 
@@ -436,7 +436,84 @@ Display Uppercase words in this Unit if the value is true.
 
 List of words that will be shown in the Unit.
 
-## OC_ClozePhrase.json
+## OC_BiggerNumberAudioRec
+
+#### Example
+
+"bnrec/group=1/presenter=true/example=true"
+
+#### bnrec
+
+First parameters define unit xml and audio target.
+
+#### group: Int
+
+***
+
+#### presenter: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### Example: boolean
+
+If the value is true the presenter will make an #### Example at the start of Unit.
+
+## OC_CapitalTrace
+
+#### Example
+
+"clt/letteraudio=lettersound/letter=A/notraces=4"
+
+#### clt
+
+First parameters define unit xml and audio target.
+
+#### letteraudio: String
+
+always true in this app
+
+#### letter: String
+
+The word that will be used on this Unit.
+
+#### notraces: Int
+
+The Number of times that word will be traced on this Unit.
+
+## OC_CapsFirst
+
+#### Example
+
+"
+capsfirst/persons=fc_girl_name_1,fc_girl_1;fc_boy_name_1,fc_boy_1;fc_girl_name_2,fc_girl_2;fc_boy_name_2,fc_boy_2;fc_girl_name_3,fc_girl_3/letters=a,b,ch,d,e"
+
+#### capsfirst
+
+First parameters define unit xml and audio target.
+
+#### persons: List
+
+List of persons that will be used in this Unit.
+
+#### letter: List
+
+List of words that will be used on this Unit.
+
+## OC_CapsMore
+
+#### Example
+
+"capsmore/letters=f,g,h,i,j"
+
+#### capsmore
+
+First parameters define unit xml and audio target.
+
+#### letter: List
+
+List of words that will be used on this Unit.
+
+## OC_ClozePhrase
 
 #### Example
 
@@ -461,7 +538,7 @@ If the value is true it will show a picture.
 
 List of phrases that will be used in the unit.
 
-## OC_Compare_S1.json
+## OC_Compare_S1
 
 #### Example
 
@@ -475,7 +552,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S2.json
+## OC_Compare_S2
 
 #### Example
 
@@ -489,7 +566,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S3.json
+## OC_Compare_S3
 
 #### Example
 
@@ -503,7 +580,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S4.json
+## OC_Compare_S4
 
 #### Example
 
@@ -517,7 +594,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S5.json
+## OC_Compare_S5
 
 #### Example
 
@@ -531,7 +608,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S6.json
+## OC_Compare_S6
 
 #### Example
 
@@ -545,7 +622,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Compare_S7.json
+## OC_Compare_S7
 
 #### Example
 
@@ -559,7 +636,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S1.json
+## OC_Count20_S1
 
 #### Example
 
@@ -573,7 +650,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S2.json
+## OC_Count20_S2
 
 #### Example
 
@@ -587,7 +664,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S2.json
+## OC_Count20_S2
 
 #### Example
 
@@ -601,7 +678,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S3.json
+## OC_Count20_S3
 
 #### Example
 
@@ -615,7 +692,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S4.json
+## OC_Count20_S4
 
 #### Example
 
@@ -629,7 +706,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S5.json
+## OC_Count20_S5
 
 #### Example
 
@@ -643,7 +720,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count20_S6.json
+## OC_Count20_S6
 
 #### Example
 
@@ -657,7 +734,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count100_S1.json
+## OC_Count100_S1
 
 #### Example
 
@@ -671,7 +748,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count100_S2.json
+## OC_Count100_S2
 
 #### Example
 
@@ -685,7 +762,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count100_S3.json
+## OC_Count100_S3
 
 #### Example
 
@@ -703,7 +780,7 @@ Define the presenter that will instruct and introduce the Unit.
 
 Define number that Unit starts From.
 
-## OC_Count100_S4.json
+## OC_Count100_S4
 
 #### Example
 
@@ -717,7 +794,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count100_S5.json
+## OC_Count100_S5
 
 #### Example
 
@@ -731,7 +808,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Count100_S6.json
+## OC_Count100_S6
 
 #### Example
 
@@ -745,7 +822,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S1.json
+## OC_Counting4To6_S1
 
 #### Example
 
@@ -759,7 +836,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S2.json
+## OC_Counting4To6_S2
 
 #### Example
 
@@ -773,7 +850,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S3.json
+## OC_Counting4To6_S3
 
 #### Example
 
@@ -787,7 +864,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S4.json
+## OC_Counting4To6_S4
 
 #### Example
 
@@ -801,7 +878,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S5.json
+## OC_Counting4To6_S5
 
 #### Example
 
@@ -815,7 +892,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S6.json
+## OC_Counting4To6_S6
 
 #### Example
 
@@ -829,7 +906,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting4To6_S7.json
+## OC_Counting4To6_S7
 
 #### Example
 
@@ -843,7 +920,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S1.json
+## OC_Counting5and10_S1
 
 #### Example
 
@@ -857,7 +934,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S2.json
+## OC_Counting5and10_S2
 
 #### Example
 
@@ -871,7 +948,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S3.json
+## OC_Counting5and10_S3
 
 #### Example
 
@@ -885,7 +962,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S4.json
+## OC_Counting5and10_S4
 
 #### Example
 
@@ -899,7 +976,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S5.json
+## OC_Counting5and10_S5
 
 #### Example
 
@@ -913,7 +990,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting5and10_S6.json
+## OC_Counting5and10_S6
 
 #### Example
 
@@ -927,7 +1004,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S1.json
+## OC_Counting7To10_S1
 
 #### Example
 
@@ -941,7 +1018,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S2.json
+## OC_Counting7To10_S2
 
 #### Example
 
@@ -955,7 +1032,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S3.json
+## OC_Counting7To10_S3
 
 #### Example
 
@@ -969,7 +1046,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S4.json
+## OC_Counting7To10_S4
 
 #### Example
 
@@ -983,7 +1060,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S5.json
+## OC_Counting7To10_S5
 
 #### Example
 
@@ -997,7 +1074,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S6.json
+## OC_Counting7To10_S6
 
 #### Example
 
@@ -1011,7 +1088,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Counting7To10_S7.json
+## OC_Counting7To10_S7
 
 #### Example
 
@@ -1048,7 +1125,7 @@ Difference between numbers in this Unit.
 
 Define number that Unit starts From.
 
-## OC_CountingTo3_S1.json
+## OC_CountingTo3_S1
 
 #### Example
 
@@ -1062,11 +1139,11 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S2.json
+## OC_CountingTo3_S2
 
-#### Example
+#### Example[README.md](..%2F..%2F..%2F..%2FUsers%2FASUS%2FDesktop%2Fdocuments%2FREADME.md)
 
-event2/presenterName=sam"
+"event2/presenterName=sam"
 
 #### event2
 
@@ -1076,7 +1153,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S3.json
+## OC_CountingTo3_S3
 
 #### Example
 
@@ -1090,7 +1167,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S4.json
+## OC_CountingTo3_S4
 
 #### Example
 
@@ -1104,7 +1181,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S5.json
+## OC_CountingTo3_S5
 
 #### Example
 
@@ -1118,7 +1195,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S6.json
+## OC_CountingTo3_S6
 
 #### Example
 
@@ -1132,7 +1209,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo3_S7.json
+## OC_CountingTo3_S7
 
 #### Example
 
@@ -1146,7 +1223,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountingTo1000_Learn.json
+## OC_CountingTo1000_Learn
 
 #### Example
 
@@ -1190,7 +1267,7 @@ First parameters define unit xml and audio target.
 
 If the value is true the presenter will introduce the Unit.
 
-## OC_CountMore_S1.json
+## OC_CountMore_S1
 
 #### Example
 
@@ -1204,7 +1281,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountMore_S2.json
+## OC_CountMore_S2
 
 #### Example
 
@@ -1218,7 +1295,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountMore_S3.json
+## OC_CountMore_S3
 
 #### Example
 
@@ -1232,7 +1309,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountMore_S4.json
+## OC_CountMore_S4
 
 #### Example
 
@@ -1246,7 +1323,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountMore_S5.json
+## OC_CountMore_S5
 
 #### Example
 
@@ -1260,7 +1337,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_CountMore_S6.json
+## OC_CountMore_S6
 
 #### Example
 
@@ -1274,7 +1351,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Crdp.json
+## OC_Crdp
 
 #### Example
 
@@ -1292,7 +1369,26 @@ If the value is true the presenter will introduce the Unit.
 
 List of words ID that used in this Unit.
 
-## OC_Cwys1.json
+## OC_Fc1
+
+#### Example
+
+"
+fc1/nocards=8/words=fc_flower,fc_bow,fc_vulture,fc_electric_light,fc_dream_v_imp,fc_cry_imp,fc_sit_imp,fc_instrument,fc_put_imp,fc_give_imp,fc_toy,fc_they"
+
+#### fc1
+
+First parameters define unit xml and audio target.
+
+#### nocards: Int
+
+Number of cards that will be used in this Unit.
+
+#### words: List
+
+List of the words that will be used in this Unit.
+
+## OC_Cwys1
 
 #### Example
 
@@ -1314,7 +1410,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of numbers that will be read for the user after answering even if the answer is correct.
 
-## OC_DiagnosticsIntro.json
+## OC_DiagnosticsIntro
 
 #### Example
 
@@ -1351,6 +1447,39 @@ If the value is true the presenter will introduce the Unit.
 
 If the value is true the presenter will make an #### Example at the start of Unit.
 
+## OC_FlippingEquations
+
+#### Example
+
+"flippingequations;flipping/demo=true"
+
+#### flippingequations,flipping
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+## OC_G3x3syl1
+
+#### Example
+
+"
+g3x3syl1/demo=true/words=fc_mum,fc_brother,fc_i,fc_chicken,fc_firewood,fc_ten,fc_monkey,fc_teeth/distractors=bu,se"
+
+#### g3x3syl1
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### words: list
+
+List of words ID that used in this Unit.
+
 ## OC_Grid33S
 
 #### Example
@@ -1375,6 +1504,37 @@ List of words ID that used in this Unit.
 #### sound:list
 
 List of LetterSound that are used in the Unit.
+
+## OC_GridAudioRec
+
+#### Example
+
+"
+grec/mode=word/presenter=true/example=true/size=3,4/targets=fc_mat,fc_dream_n,fc_mountain,fc_safe,fc_morning,fc_footprints,fc_path,fc_village,fc_scorpion,fc_snake,fc_insect,fc_mum"
+
+#### grec
+
+First parameters define unit xml and audio target.
+
+#### mode: string
+
+It can have the value of a number or letter and specify the type of unit equations.
+
+#### presenter: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### Example: boolean
+
+If the value is true the presenter will make an #### Example at the start of Unit.
+
+#### size: List
+
+List of Numbers that defined the size of words in this Unit.
+
+#### targets:list
+
+List of target that are used in the Unit.
 
 ## OC_Hw1
 
@@ -1464,6 +1624,179 @@ The Number of times that word will be traced on this Unit.
 
 The presenter will introduce the Unit if the value is true.
 
+## OC_Lg1
+
+#### Example
+
+"
+lg/type=small/presenter=false/mode1a=isyl_cha;isyl_che;isyl_chi;isyl_cho;isyl_chu/mode1b=isyl_ja;isyl_je;isyl_ji;isyl_jo;isyl_ju;isyl_ka;isyl_ke;isyl_ki;isyl_ko;isyl_ku;isyl_va;isyl_be;isyl_do;isyl_fe;isyl_ga;isyl_he;isyl_ni;isyl_po;isyl_su/size=3/trials=15/distractors=isyl_ne;isyl_pu;isyl_ho"
+"
+lg/type=big/presenter=false/mode2=fc_bottle;fc_college;fc_frog;fc_leopard;fc_hatred;fc_underneath;fc_duiker;fc_underwear;fc_butcher;fc_eye;fc_sofa;fc_eyes;fc_wallet;fc_torch;fc_chalk;fc_chat_imp;fc_cheque/size=3/trials=10/distractors=fc_play_imp;fc_burn_imp"
+
+#### lg
+
+First parameters define unit xml and audio target.
+
+#### type: string
+
+it will define Type of Unit which can be small or big.
+
+#### mode1a: List
+
+***
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### trials: Int
+
+Number of time that User will have trail or exams.
+
+## OC_Lg2
+
+#### Example
+
+"
+lg/type=small/presenter=true/mode1b=A,B,Ch,D,E,F,G,H,I,J,K,L,M,N,O,P,R,S,T,U,V,W,Y,Z/size=5/trials=15"
+"
+lg/type=big/presenter=true/mode1b=A,B,ch,D,E,f,G,H,i,j,k,l,m,n,o,p,R,s,T,u,v,w,y,z/size=4/trials=15"
+
+#### lg
+
+First parameters define unit xml and audio target.
+
+#### type: string
+
+it will define Type of Unit which can be small or big.
+
+#### mode1b: List
+
+***
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### trials: Int
+
+Number of time that User will have trail or exams.
+
+## OC_Lg3
+
+#### Example
+
+"lg/type=small/presenter=false/mode1b=10,11,12,13,14,15,16,17,18,19,20/size=3/trials=20"
+"
+lg/type=big/presenter=false/mode1b=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20/size=4/trials=20"
+
+#### lg
+
+First parameters define unit xml and audio target.
+
+#### type: string
+
+it will define Type of Unit which can be small or big.
+
+#### mode1b: List
+
+***
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### trials: Int
+
+Number of time that User will have trail or exams.
+
+## OC_Lg5
+
+#### Example
+
+"
+lg/type=image/presenter=false/outlines=false/mode1a=pentagon,triangle,hexagon/mode1b=circle,square,rectangle/size=3/trials=10/distractors=half_circle,parallelogram,polygon"
+"
+lg/type=image/presenter=false/outlines=false/mode1b=circle,triangle,square,rectangle,hexagon,pentagon/size=3/trials=12/distractors=parallelogram,polygon,half_circle,oval"
+
+#### lg
+
+First parameters define unit xml and audio target.
+
+#### type: string
+
+it will define Type of Unit which can be image.
+
+#### mode1b: List
+
+***
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### outlines: boolean
+
+***
+
+#### trials: Int
+
+Number of time that User will have trail or exams.
+
+## OC_Lg6
+
+#### Example
+
+"lg/type=equation/mode=add/presenter=true/size=3/trials=10/range=1,10"
+"lg/type=equation/mode=subtract/presenter=true/size=3/trials=10/range=1,10"
+
+#### lg
+
+First parameters define unit xml and audio target.
+
+#### type: string
+
+it will define Type of Unit which will be equation in this Unit.
+
+#### mode: string
+
+it will define mode of Unit which can be add or subtract.
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### range: List
+
+A range number that will be Used in this Unit.
+
+#### trials: Int
+
+Number of time that User will have trail or exams.
+
+## OC_ListeningComprehension
+
+#### Example
+
+"listeningcomprehension/storyid=lc4/annaintro=true/listentwice=true/quaudio=true"
+"listeningcomprehension/storyid=lc2/annaintro=true/listentwice=true/quaudio=true"
+
+#### listeningcomprehension
+
+First parameters define unit xml and audio target.
+
+#### storyid: string
+
+It define the id of the Story in this Unit.
+
+#### listentwice: Boolean
+
+User can listen twice in this Unit.
+
+#### quaudio: boolean
+
+If value true Unit will have the best audio quality in this Unit.
+
 ## OC_MakeSylWord
 
 #### Example
@@ -1497,6 +1830,33 @@ Number of times that Unit will be repeated.
 
 List of words that will be used in this Unit.
 
+## OC_MakingPlurals
+
+#### Example
+
+"
+mp/group=5/demo=true/mode1=fc_chair,fc_chairs;fc_knife,fc_knives;fc_shoe,fc_shoes;fc_potato,fc_potatoes/mode2=fc_shoe,fc_shoes;fc_potato,fc_potatoes;fc_head,fc_heads;fc_village_2,fc_villages_2;fc_book,fc_books"
+
+#### mp
+
+First parameters define unit xml and audio target.
+
+#### group: Int
+
+***
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### mode1: List
+
+List of items that will be used ib this Unit.
+
+#### mode1: List
+
+List of items that will be used ib this Unit.
+
 ## OC_Mgp
 
 #### Example
@@ -1522,7 +1882,7 @@ List of words that will be read in the Unit.
 
 List of words that will be read in the Unit.
 
-## OC_MissingNumbers.json
+## OC_MissingNumbers
 
 #### Example
 
@@ -1567,7 +1927,7 @@ Number of question that will be asked in this Unit.
 
 Difference between numbers in this Unit.
 
-## OC_MoreAddSubtract_S1.json
+## OC_MoreAddSubtract_S1
 
 #### Example
 
@@ -1581,7 +1941,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreAddSubtract_S2.json
+## OC_MoreAddSubtract_S2
 
 #### Example
 
@@ -1595,7 +1955,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreAddSubtract_S4.json
+## OC_MoreAddSubtract_S4
 
 #### Example
 
@@ -1609,7 +1969,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S1.json
+## OC_MoreNumbers_S1
 
 #### Example
 
@@ -1623,7 +1983,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S2.json
+## OC_MoreNumbers_S2
 
 #### Example
 
@@ -1651,7 +2011,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S4.json
+## OC_MoreNumbers_S4
 
 #### Example
 
@@ -1665,7 +2025,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S5.json
+## OC_MoreNumbers_S5
 
 #### Example
 
@@ -1679,7 +2039,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S5e.json
+## OC_MoreNumbers_S5e
 
 #### Example
 
@@ -1693,7 +2053,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S5k.json
+## OC_MoreNumbers_S5k
 
 #### Example
 
@@ -1707,7 +2067,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S6.json
+## OC_MoreNumbers_S6
 
 #### Example
 
@@ -1721,7 +2081,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Mwyh1.json
+## OC_Mwyh1
 
 #### Example
 
@@ -1747,7 +2107,55 @@ If the value is true Unit will use a picture.
 
 List of words that will be used in this Unit.
 
-## OC_Numberlines_S1.json
+## OC_NonWordAudioRec
+
+#### Example
+
+"nwrec/presenter=true/example=true/words=nw_kabe,nw_josa,nw_molu,nw_mbejo,nw_hogani,nw_jongele"
+
+#### nwrec
+
+First parameters define unit xml and audio target.
+
+#### mode: int
+
+It can have the int value and specify the type of unit equations.
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### example: boolean
+
+The presenter will give a example on this Unit if the value is true.
+
+#### words: list
+
+List of words that will be used in this Unit.
+
+## OC_NumberAudioRec
+
+#### Example
+
+"nrec/presenter=false/example=true/targets=15,27,34,44,62,89"
+
+#### nrec
+
+First parameters define unit xml and audio target.
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### example: boolean
+
+The presenter will give a example on this Unit if the value is true.
+
+#### targets: list
+
+List of Numbers that will be used in this Unit.
+
+## OC_Numberlines_S1
 
 #### Example
 
@@ -1761,7 +2169,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numberlines_S2.json
+## OC_Numberlines_S2
 
 #### Example
 
@@ -1775,7 +2183,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numberlines_S3.json
+## OC_Numberlines_S3
 
 #### Example
 
@@ -1789,7 +2197,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numberlines_S4.json
+## OC_Numberlines_S4
 
 #### Example
 
@@ -1803,7 +2211,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numberlines_S4n.json
+## OC_Numberlines_S4n
 
 #### Example
 
@@ -1817,7 +2225,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numberlines_S6.json
+## OC_Numberlines_S6
 
 #### Example
 
@@ -1831,7 +2239,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S1.json
+## OC_Numbers1To10_S1
 
 #### Example
 
@@ -1845,7 +2253,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S2.json
+## OC_Numbers1To10_S2
 
 #### Example
 
@@ -1859,7 +2267,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S3.json
+## OC_Numbers1To10_S3
 
 #### Example
 
@@ -1873,7 +2281,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S4.json
+## OC_Numbers1To10_S4
 
 #### Example
 
@@ -1887,7 +2295,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S5.json
+## OC_Numbers1To10_S5
 
 #### Example
 
@@ -1901,7 +2309,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S6.json
+## OC_Numbers1To10_S6
 
 #### Example
 
@@ -1915,7 +2323,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Numbers1To10_S7.json
+## OC_Numbers1To10_S7
 
 #### Example
 
@@ -1929,7 +2337,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_OnsetAndRime.json
+## OC_OnsetAndRime
 
 #### Example
 
@@ -1979,7 +2387,7 @@ If the value is true the presenter will introduce the Unit.
 
 If the value is true the presenter will make an #### Example at the start of Unit.
 
-## OC_Patterns_S1.json
+## OC_Patterns_S1
 
 #### Example
 
@@ -1993,7 +2401,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Patterns_S2.json
+## OC_Patterns_S2
 
 #### Example
 
@@ -2007,7 +2415,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Patterns_S3.json
+## OC_Patterns_S3
 
 #### Example
 
@@ -2021,7 +2429,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Patterns_S4.json
+## OC_Patterns_S4
 
 #### Example
 
@@ -2035,7 +2443,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Patterns_S5.json
+## OC_Patterns_S5
 
 #### Example
 
@@ -2049,7 +2457,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Patterns_S6.json
+## OC_Patterns_S6
 
 #### Example
 
@@ -2059,7 +2467,7 @@ Define the presenter that will instruct and introduce the Unit.
 
 First parameters define unit xml and audio target.
 
-## OC_Patterns_S7.json
+## OC_Patterns_S7
 
 #### Example
 
@@ -2096,7 +2504,7 @@ If the value is true the unit will provide feedback.
 
 List of numbers that will be used in the Unit.
 
-## OC_PhraseMake.json
+## OC_PhraseMake
 
 #### Example
 
@@ -2119,7 +2527,71 @@ If the value is true the unit will provide feedback.
 
 List of phrases or words that will be used in the Unit.
 
-## OC_PlayZoneTypewrite.json
+## OC_PhraseSentenceAudioRec
+
+#### Example
+
+"psrec/mode=phrase/presenter=true/example=true/targets=ph112,ph111,ph94,ph86"
+"psrec/mode=sentence/presenter=true/example=true/targets=ph113,ph111,ph94,ph86"
+
+#### psrec
+
+First parameters define unit xml and audio target.
+
+#### mode: String
+
+It will define mode of Unit that can be phrase or sentence.
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### example: boolean
+
+The presenter will give a example on this Unit if the value is true.
+
+#### targets: list
+
+List of items that will be used in this Unit.
+
+## OC_PhraseSentenceType
+
+#### Example
+
+"
+tps/type=1/mode=phrase/presenter=true/example=true/targets=ph107,ph123,ph110/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m;s_space/locked=q,x"
+"
+tps/type=3/mode=sentence/presenter=false/example=false/targets=se107,se162,se189/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m;s_space,s_dot/locked=q,x"
+
+#### tps
+
+First parameters define unit xml and audio target.
+
+#### Type: Int
+
+It will define type of Unit.
+
+#### mode: String
+
+It will define mode of Unit that can be phrase or sentence.
+
+#### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+#### example: boolean
+
+The presenter will give a example on this Unit if the value is true.
+
+#### targets: list
+
+List of items that will be used in this Unit.
+
+#### keyboard: list
+
+List of Words that will be used in this Unit.
+
+## OC_PlayZoneTypewrite
 
 #### Example
 
@@ -2134,7 +2606,7 @@ First parameters define unit xml and audio target.
 
 List of words that will be used in the Unit.
 
-## OC_PlayZoneVideo.json
+## OC_PlayZoneVideo
 
 #### Example
 
@@ -2144,7 +2616,7 @@ List of words that will be used in the Unit.
 
 First parameters define unit xml and audio target.
 
-## OC_PrepM1.json
+## OC_PrepM1
 
 #### Example
 
@@ -2158,7 +2630,7 @@ First parameters define unit xml and audio target.
 
 Define the test mode that will be conducted in this Unit.
 
-## OC_Puzzle.json
+## OC_Puzzle
 
 #### Example
 
@@ -2191,7 +2663,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words ID that used in this Unit.
 
-## OC_Pws1.json
+## OC_Pws1
 
 #### Example
 
@@ -2215,7 +2687,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words ID that used in this Unit.
 
-## OC_Pws2.json
+## OC_Pws2
 
 #### Example
 
@@ -2240,7 +2712,7 @@ It's always true on the SW part of the app.
 
 List of the Unit’s syllables.
 
-## OC_Pws3.json
+## OC_Pws3
 
 #### Example
 
@@ -2319,7 +2791,7 @@ If the value is true the user can listen twice if not just once.
 
 If value true Unit will have the best audio quality in this Unit.
 
-## OC_ReadingIRead.json
+## OC_ReadingIRead
 
 #### Example
 
@@ -2333,7 +2805,7 @@ First parameters define unit xml and audio target.
 
 This int value defines the start page on this Unit.
 
-## OC_ReadingReadToMe.json
+## OC_ReadingReadToMe
 
 #### Example
 
@@ -2377,7 +2849,7 @@ If the value is true the presenter will introduce the Unit.
 
 The presenter will introduce the Unit if the value is true.
 
-## OC_ReadingReadToMeNTx.json
+## OC_ReadingReadToMeNTx
 
 #### Example
 
@@ -2399,7 +2871,7 @@ This int value defines the start page on this Unit.
 
 The presenter will introduce the Unit with an arrow if the value is true.
 
-## OC_SectionIT.json
+## OC_SectionIT
 
 #### Example
 
@@ -2413,7 +2885,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Segblend.json
+## OC_Segblend
 
 #### Example
 
@@ -2438,7 +2910,7 @@ Unit will have one Button on screen.
 
 List of words that will be used in this Unit.
 
-## OC_Segblend3.json
+## OC_Segblend3
 
 #### Example
 
@@ -2461,7 +2933,7 @@ Unit will have a picture if the value is true.
 
 List of words that will be used in this Unit.
 
-## OC_SentenceMake.json
+## OC_SentenceMake
 
 #### Example
 
@@ -2488,7 +2960,7 @@ The presenter will introduce the Unit if the value is true.
 
 List of words that will be used in this Unit.
 
-## OC_SentenceRead.json
+## OC_SentenceRead
 
 #### Example
 
@@ -2519,7 +2991,7 @@ The presenter will remind the user to read the sentence in the Unit if the value
 
 List of words that will be used in this Unit.
 
-## OC_Shapes_S1.json
+## OC_Shapes_S1
 
 #### Example
 
@@ -2533,7 +3005,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S2.json
+## OC_Shapes_S2
 
 #### Example
 
@@ -2547,7 +3019,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S3.json
+## OC_Shapes_S3
 
 #### Example
 
@@ -2561,7 +3033,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S4.json
+## OC_Shapes_S4
 
 #### Example
 
@@ -2575,7 +3047,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S5.json
+## OC_Shapes_S5
 
 #### Example
 
@@ -2589,7 +3061,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S6.json
+## OC_Shapes_S6
 
 #### Example
 
@@ -2603,7 +3075,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Shapes_S7.json
+## OC_Shapes_S7
 
 #### Example
 
@@ -2617,7 +3089,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sharing_S1.json
+## OC_Sharing_S1
 
 #### Example
 
@@ -2631,7 +3103,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sharing_S2.json
+## OC_Sharing_S2
 
 #### Example
 
@@ -2645,7 +3117,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sharing_S3.json
+## OC_Sharing_S3
 
 #### Example
 
@@ -2659,7 +3131,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sharing_S4.json
+## OC_Sharing_S4
 
 #### Example
 
@@ -2673,7 +3145,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sharing_S6.json
+## OC_Sharing_S6
 
 #### Example
 
@@ -2687,7 +3159,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sm2.json
+## OC_Sm2
 
 #### Example
 
@@ -2714,7 +3186,7 @@ The number of question taht will be ask from user in this Unit.
 
 List of words that will be used in this Unit.
 
-## OC_Sm3a.json
+## OC_Sm3a
 
 #### Example
 
@@ -2734,7 +3206,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words that will be used in this Unit.
 
-## OC_Sm3b.json
+## OC_Sm3b
 
 #### Example
 
@@ -2753,7 +3225,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words that will be used in this Unit.
 
-## OC_Sm3c.json
+## OC_Sm3c
 
 #### Example
 
@@ -2772,7 +3244,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words that will be used in this Unit.
 
-## OC_Sorting_S1.json
+## OC_Sorting_S1
 
 #### Example
 
@@ -2786,7 +3258,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S2.json
+## OC_Sorting_S2
 
 #### Example
 
@@ -2800,7 +3272,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S3.json
+## OC_Sorting_S3
 
 #### Example
 
@@ -2814,7 +3286,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S4.json
+## OC_Sorting_S4
 
 #### Example
 
@@ -2828,7 +3300,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S5.json
+## OC_Sorting_S5
 
 #### Example
 
@@ -2842,7 +3314,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S6.json
+## OC_Sorting_S6
 
 #### Example
 
@@ -2856,7 +3328,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Sorting_S7.json
+## OC_Sorting_S7
 
 #### Example
 
@@ -2900,7 +3372,7 @@ If the value is true the presenter will make an #### Example at the start of Uni
 
 Define the number of equations that are used in this Unit.
 
-## OC_Spell1.json
+## OC_Spell1
 
 #### Example
 
@@ -2929,7 +3401,7 @@ If the value is true when the Unit will have a picture.
 
 List of words that will be used in this Unit.
 
-## OC_Spell2.json
+## OC_Spell2
 
 #### Example
 
@@ -2958,7 +3430,7 @@ If the value is true when the Unit will have a picture.
 
 List of words that will be used in this Unit.
 
-## OC_Spell3.json
+## OC_Spell3
 
 #### Example
 
@@ -2987,7 +3459,7 @@ If the value is true when the Unit will have a picture.
 
 List of words that will be used in this Unit.
 
-## OC_TalkingHead.json
+## OC_TalkingHead
 
 #### Example
 
@@ -3011,7 +3483,7 @@ List of words that will be used in this Unit.
 
 List of words that will be the answer for this Unit.
 
-## OC_Th2.json
+## OC_Th2
 
 #### Example
 
@@ -3044,7 +3516,134 @@ If the value is true the presenter will introduce the Unit.
 
 List of words that will be used in this Unit.
 
-## OC_VideoPlayback.json
+## OC_Th7
+
+#### Example
+
+"
+th7/demo=true/words=nw_keli,nw_bube,nw_ifa;nw_luto,nw_mapa,nw_sine;nw_vili,nw_ulu,nw_waga;nw_rabe,nw_pitu,nw_oko;nw_kuvi,nw_leku,nw_josa;nw_gazu,nw_fipe,nw_hefa;nw_howe,nw_ario,nw_pitu/answers=nw_bube,nw_sine,nw_vili,nw_oko,nw_leku,nw_gazu,nw_pitu"
+"
+th7/demo=false/words=nw_zolo,nw_zefu,nw_zami;nw_suko,nw_leku,nw_kine;nw_josa,nw_jami,nw_keyo;nw_laye,nw_leku,nw_liho;nw_molu,nw_mapa,nw_liho;nw_yenda,nw_ronza,nw_nziki;nw_ndise,nw_mwate,nw_ndanga/answers=nw_zolo,nw_leku,nw_keyo,nw_leku,nw_molu,nw_nziki,nw_ndise"
+
+#### th7
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### words: list
+
+List of words that will be used in this Unit.
+
+## OC_Twrd1
+
+#### Example
+
+"
+twrd/demo=true/keyaudio=false/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+
+#### twrd
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### keyboard: list
+
+List of words that will be used in this Unit.
+
+## OC_Twrd2
+
+#### Example
+
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_tree,fc_river,fc_person,fc_child/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_mosquito,fc_dog,fc_beak,fc_uncle/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+
+#### twrd
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### image: boolean
+
+If the value is true will use image on the Unit.
+
+#### words: list
+
+List of words that will be used in this Unit.
+
+#### keyboard: list
+
+List of keyboards that will be used in this Unit.
+
+## OC_Twrd3
+
+#### Example
+
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_tree,fc_river,fc_person,fc_child/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_mosquito,fc_dog,fc_beak,fc_uncle/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+
+#### twrd
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### image: boolean
+
+If the value is true will use image on the Unit.
+
+#### words: list
+
+List of words that will be used in this Unit.
+
+#### keyboard: list
+
+List of keyboards that will be used in this Unit.
+
+## OC_Twrd4
+
+#### Example
+
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_tree,fc_river,fc_person,fc_child/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+"
+twrd/demo=false/keyaudio=false/image=true/words=fc_mosquito,fc_dog,fc_beak,fc_uncle/keyboard=q,w,e,r,t,y,u,i,o,p;a,s,d,f,g,h,j,k,l;z,x,c,v,b,n,m/locked=q,x"
+
+#### twrd
+
+First parameters define unit xml and audio target.
+
+#### demo: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+#### image: boolean
+
+If the value is true will use image on the Unit.
+
+#### words: list
+
+List of words that will be used in this Unit.
+
+#### keyboard: list
+
+List of keyboards that will be used in this Unit.
+
+## OC_VideoPlayback
 
 #### Example
 
@@ -3058,7 +3657,7 @@ First parameters define unit xml and audio target.
 
 The playlist to be shown in this Unit.
 
-## OC_VideoPlaybackStudy.json
+## OC_VideoPlaybackStudy
 
 #### Example
 
@@ -3073,7 +3672,7 @@ First parameters define unit xml and audio target.
 
 The target video that will be played in this Unit.
 
-## OC_Where_S1.json
+## OC_Where_S1
 
 #### Example
 
@@ -3087,7 +3686,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S2.json
+## OC_Where_S2
 
 #### Example
 
@@ -3101,7 +3700,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S3.json
+## OC_Where_S3
 
 #### Example
 
@@ -3115,7 +3714,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S4.json
+## OC_Where_S4
 
 #### Example
 
@@ -3129,7 +3728,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S5.json
+## OC_Where_S5
 
 #### Example
 
@@ -3143,7 +3742,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S6.json
+## OC_Where_S6
 
 #### Example
 
@@ -3157,7 +3756,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Where_S7.json
+## OC_Where_S7
 
 #### Example
 
@@ -3171,7 +3770,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_Wm1.json
+## OC_Wm1
 
 #### Example
 
@@ -3192,7 +3791,7 @@ If the value is true the presenter will introduce the Unit.
 
 List of words that will be used in this Unit.
 
-## OC_WordAudioRec.json
+## OC_WordAudioRec
 
 #### Example
 
@@ -3221,7 +3820,26 @@ If the value is true the presenter will make an #### Example at the start of Uni
 
 List of words that will be used in this Unit.
 
-## OC_WordVideoRec.json
+## OC_WordProblems
+
+#### Example
+
+"wp/presenter=true/questions=1,1;1,2;1,3;1,4;1,5"
+"wp/presenter=true/questions=1,2;2,2;1,3;2,3;1,4;2,4"
+
+#### wp
+
+First parameters define unit xml and audio target.
+
+#### presenter: boolean
+
+If the value is true when the presenter will introduce the Unit.
+
+#### questions: list
+
+List of number that will be ask in this Unit.
+
+## OC_WordVideoRec
 
 #### Example
 
