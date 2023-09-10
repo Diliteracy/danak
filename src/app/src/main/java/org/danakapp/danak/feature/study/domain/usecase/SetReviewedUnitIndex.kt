@@ -5,10 +5,26 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
+/**
+ * This class is responsible for setting the reviewed unit index for a given user and list.
+ * It uses the [StudyRepository] to update the reviewed unit index.
+ *
+ * @param logger The logger used for error reporting.
+ * @param studyRepository The repository used to access study data.
+ */
 class SetReviewedUnitIndex @Inject constructor(
     private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
+
+    /**
+     * Sets the reviewed unit index for a given user and list.
+     *
+     * @param userId The ID of the user.
+     * @param listId The ID of the list.
+     * @param unitIndex The index of the unit to set as reviewed.
+     *
+     */
     suspend operator fun invoke(userId: Long, listId: Long, unitIndex: Int) {
         try {
             studyRepository.setReviewedUnitIndex(userId, listId, unitIndex)

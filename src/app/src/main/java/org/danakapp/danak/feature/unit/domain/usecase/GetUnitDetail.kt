@@ -10,10 +10,21 @@ import org.danakapp.danak.feature.unit.domain.repository.UnitRepository
 import org.danakapp.danak.feature.unit.domain.model.Unit
 import javax.inject.Inject
 
+/**
+ * The  GetUnitDetail  class is responsible for retrieving the details of a unit based on the provided unit ID.
+ *
+ */
 class GetUnitDetail @Inject constructor(
     private val logger: Logger,
     private val unitRepository: UnitRepository
 ) {
+    /**
+     * Retrieves the details of a unit based on the provided unit ID.
+     *
+     * @param unitId The ID of the unit.
+     * @return A Resource object containing the unit details if successful, or an error message if unsuccessful.
+     *
+     */
     suspend operator fun invoke(unitId: String): Resource<Unit> {
         try {
             val unitEntity = unitRepository.getUnitDetail(unitId)

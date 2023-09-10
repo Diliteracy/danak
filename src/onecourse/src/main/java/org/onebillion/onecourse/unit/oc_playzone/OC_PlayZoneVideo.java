@@ -29,6 +29,7 @@ import org.onebillion.widget.OBPath;
 import org.onebillion.widget.OBVideoPlayer;
 
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
@@ -79,10 +80,6 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         videoPlayer.setZPosition(screenView.zPosition());
         attachControl(videoPlayer);
         videoOrientationFront = true;
-        // TODO: disabled toggle video orientation temporarily because of a bug which makes it unusable.
-        //  it should be fixed as soon as possible.
-        objectDict.get("camera_icon").hide();
-        detachControl(objectDict.get("camera_icon"));
     }
 
     public int buttonFlags() {
@@ -127,18 +124,13 @@ public class OC_PlayZoneVideo extends OC_SectionController {
 
     public void touchDownAtPoint(PointF pt, View v) {
         if (status() == STATUS_AWAITING_CLICK) {
-            // TODO: disabled toggle video orientation temporarily because of a bug which makes it unusable.
-            //  it should be fixed as soon as possible.
-            /*if (finger(0, 2, Arrays.asList(objectDict.get("camera_icon")), pt) != null) {
+            if (finger(0, 2, Arrays.asList(objectDict.get("camera_icon")), pt) != null) {
                 setStatus(STATUS_BUSY);
                 OBUtils.runOnOtherThread(() -> {
                     toggleVideoOrientation();
                     setStatus(STATUS_AWAITING_CLICK);
                 });
-
-            } else */
-
-            if (finger(0, 2, Arrays.asList(objectDict.get("recording_button")), pt) != null) {
+            } else if (finger(0, 2, Arrays.asList(objectDict.get("recording_button")), pt) != null) {
                 setStatus(STATUS_BUSY);
                 final OBGroup button = (OBGroup) objectDict.get("recording_button");
                 button.objectDict.get("highlight").show();
@@ -261,7 +253,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         });
     }
 
-    public Bitmap getFirstFrameForVideo(String vidPath) {
+    public Bitmap getFirstFrameForVideo(String vidPath) throws IOException {
         MediaMetadataRetriever mmr = new MediaMetadataRetriever();
         mmr.setDataSource(vidPath);
         Bitmap bitmap = mmr.getFrameAtTime(0);

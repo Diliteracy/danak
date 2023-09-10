@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
 import android.opengl.GLES20;
+import android.os.Build;
 import android.util.Log;
 import android.util.Size;
 import android.view.Surface;
@@ -455,13 +456,12 @@ public class OBVideoPlayer extends OBControl
 
     public void setPlayRate(float rate)
     {
-        try
-        {
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(rate));
+        try { // speed rate params introduced in api 23 no way to handle speed rate before sdk 23  https://developer.android.com/reference/android/media/MediaPlayer#setPlaybackParams(android.media.PlaybackParams)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                player.setPlaybackParams(player.getPlaybackParams().setSpeed(rate));
+            }
 
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
 
         }
     }

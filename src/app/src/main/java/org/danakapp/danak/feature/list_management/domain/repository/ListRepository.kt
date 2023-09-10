@@ -24,7 +24,7 @@ interface ListRepository {
      * Returns all study lists with user progress in them.
      *
      * @param userId
-     * @return
+     * @return A list of ListWithProgressEntity objects representing the study lists with progress status.
      */
     suspend fun getStudyListsWithUserProgressStatus(userId: Long): List<ListWithProgressEntity>
 
@@ -39,7 +39,7 @@ interface ListRepository {
     /**
      * Returns true if active list for given user is completed.
      *
-     * @return
+     * @return true if the active study list is completed, false otherwise.
      */
     suspend fun isActiveStudyListCompleted(userId: Long): Boolean
 

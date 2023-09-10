@@ -207,8 +207,6 @@ public interface IGridMenu extends IMenu {
      */
     void setBottomRightLabel(String text);
 
-    SecretDialog getSecretDialog();
-
     interface OnPreviousGridButtonClickEvent {
         void onPreviousGridButtonClick();
     }

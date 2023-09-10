@@ -85,7 +85,6 @@ fun toVideoMedia(hashMap: HashMap<String, String>) = Video(
 
 fun mediaStringToHashMap(mediaString: String): HashMap<String, String> {
     return Gson().fromJson(
-        mediaString,
-        object : TypeToken<HashMap<String, String>>() {}.type
+        mediaString, object : TypeToken<HashMap<String, String>>() {}.type
     )
 }

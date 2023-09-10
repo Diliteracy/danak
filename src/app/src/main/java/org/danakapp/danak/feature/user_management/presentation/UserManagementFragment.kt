@@ -1,15 +1,19 @@
 package org.danakapp.danak.feature.user_management.presentation
 
+import android.content.DialogInterface
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.EditText
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
+import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,14 +27,20 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.qualifiers.ActivityContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
+import org.danakapp.danak.util.setOnLongClickListener
 
+
+/**
+ * The UserManagementFragment class is a Fragment used for managing user-related functionality.
+ */
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
     private val viewModel: UserManagementViewModel by viewModels()
@@ -44,6 +54,7 @@ class UserManagementFragment : Fragment() {
     private lateinit var formSaveButton: MaterialButton
     private lateinit var addNewUserButton: MaterialButton
     private lateinit var usersRecyclerView: RecyclerView
+    private lateinit var hiddenBox: AppCompatImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,6 +77,7 @@ class UserManagementFragment : Fragment() {
         formSaveButton = view.findViewById(R.id.form_save)
         addNewUserButton = view.findViewById(R.id.add_user)
         usersRecyclerView = view.findViewById(R.id.user_list)
+        hiddenBox = view.findViewById(R.id.hidden_box)
 
         formFirstName.addTextChangedListener {
             viewModel.setFirstName(it.toString())
@@ -92,6 +104,10 @@ class UserManagementFragment : Fragment() {
                 DiffCallback()
             )
 
+        hiddenBox.setOnLongClickListener(5000L) {
+            viewModel.onHiddenBoxClick()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -104,10 +120,46 @@ class UserManagementFragment : Fragment() {
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
+
                             is UserManagementViewModel.UiEvents.SavedUserSuccessfully -> {
                                 Toast.makeText(
                                     requireContext(),
                                     it.message.asString(requireContext()),
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+
+                            UserManagementViewModel.UiEvents.DeviceNotRegistered -> {
+                                val alert: AlertDialog.Builder =
+                                    AlertDialog.Builder(requireContext())
+                                val edittext = EditText(requireActivity())
+                                alert.setMessage(getString(R.string.settings_password))
+                                alert.setView(edittext)
+                                alert.setPositiveButton(
+                                    getString(R.string.submit)
+                                ) { _, _ ->
+                                    val password = edittext.text.toString()
+                                    val androidId = Settings.Secure.getString(
+                                        requireContext().contentResolver,
+                                        Settings.Secure.ANDROID_ID
+                                    )
+                                    viewModel.registerDeviceInServer(password, androidId)
+                                }
+                                alert.show()
+                            }
+
+                            UserManagementViewModel.UiEvents.DeviceRegistered -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.device_registered,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+
+                            is UserManagementViewModel.UiEvents.FailedRegisterDevice -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.error_registering_device,
                                     Toast.LENGTH_LONG
                                 ).show()
                             }

@@ -46,7 +46,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private int gridRowCount;
     private int gridColumnCount;
     private OBLabel bottomRightLabel;
-    private SecretDialog secretDialog;
     private OBPresenter presenter;
     private final ReentrantLock presenterLock = new ReentrantLock();
     private OBControl nextGridButton;
@@ -109,9 +108,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         previousGridButton.setRight(
                 OBMainViewController.getInstance().bounds().width() / 2.0f - box.width() / 2);
         hidePreviousGridButton();
-
-        // create a PasswordVerifier
-        secretDialog = new SecretDialog(this);
     }
 
     @Override
@@ -181,12 +177,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 });
             }
         }
-        secretDialog.checkSecretTouchBox(pt);
-    }
-
-    @Override
-    public SecretDialog getSecretDialog() {
-        return secretDialog;
     }
 
     private void checkSmallButton(OBGroup button) {

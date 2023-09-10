@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settings_nav_graph"
+    app:startDestination="@id/simpleSettingsFragment">
+
+    <fragment
+        android:id="@+id/simpleSettingsFragment"
+        android:name="org.danakapp.danak.feature.settings.presentation.SimpleSettingsFragment"
+        android:label="SimpleSettingsFragment" >
+
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+        <argument
+            android:name="availablePasswords"
+            app:argType="string[]" />
+        <argument
+            android:name="restartAfterExitNightMode"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <action
+            android:id="@+id/action_simpleSettingsFragment_to_advancedSettingsFragment"
+            app:destination="@id/advancedSettingsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/advancedSettingsFragment"
+        android:name="org.danakapp.danak.feature.settings.presentation.AdvancedSettingsFragment"
+        android:label="AdvancedSettingsFragment">
+
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+
+    </fragment>
+</navigation>

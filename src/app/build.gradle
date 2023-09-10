@@ -19,15 +19,16 @@ def localProperties = new Properties()
 localProperties.load(new FileInputStream(localPropertiesFile))
 
 android {
-    compileSdkVersion 32
+    namespace "org.danakapp.danak"
+    compileSdkVersion 34
     buildToolsVersion '30.0.3'
     defaultConfig {
         multiDexEnabled true
         applicationId 'org.kcis.savadd'
         minSdkVersion 22
-        targetSdkVersion 32
-        versionCode 76
-        versionName "0.65.1"
+        targetSdkVersion 34
+        versionCode 80
+        versionName "0.66"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
@@ -39,6 +40,9 @@ android {
         javaMaxHeapSize "4096M" //8192M, 512M, 1024M
     }
     flavorDimensions "savadd"
+    buildFeatures {
+        buildConfig = true
+    }
     buildTypes {
         debug {
             debuggable true
@@ -76,6 +80,8 @@ android {
             buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
             buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
+            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + localProperties['REGISTER_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -90,6 +96,8 @@ android {
             buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
             buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
+            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + localProperties['REGISTER_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -97,16 +105,11 @@ android {
     }
 
     packagingOptions {
-        exclude 'META-INF/DEPENDENCIES.txt'
-        exclude 'META-INF/NOTICE'
-        exclude 'META-INF/NOTICE.txt'
-        exclude 'META-INF/LICENSE'
-        exclude 'META-INF/LICENSE.txt'
-        pickFirst 'META-INF/license.txt'
+        resources.excludes.add("META-INF/*")
     }
     compileOptions {
-        sourceCompatibility = 1.8
-        targetCompatibility = 1.8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     appmetrica {
@@ -120,6 +123,13 @@ android {
             enable = { applicationVariant -> true }
             soFiles = { applicationVariant -> listOfSoFiles }             // Optional.
             additionalSoFiles = { applicationVariant -> listOfSoFiles }   // Optional.
+        }
+    }
+
+    testOptions.unitTests.all {
+        useJUnitPlatform()
+        testLogging {
+            events 'passed', 'failed', 'skipped', 'standardOut', 'standardError'
         }
     }
 }
@@ -154,19 +164,19 @@ dependencies {
     implementation 'androidx.work:work-runtime-ktx:2.7.1'
     androidTestImplementation 'androidx.work:work-testing:2.7.1'
 
-    implementation "com.google.dagger:hilt-android:2.38.1"
-    kapt "com.google.dagger:hilt-compiler:2.38.1"
+    implementation "com.google.dagger:hilt-android:2.46"
+    kapt "com.google.dagger:hilt-compiler:2.46"
     kapt "androidx.hilt:hilt-compiler:1.0.0"
     implementation "androidx.hilt:hilt-work:1.0.0"
 
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2'
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.0'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.5.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.1'
     implementation 'androidx.fragment:fragment-ktx:1.4.1'
 
-    implementation "androidx.navigation:navigation-fragment-ktx:2.4.2"
-    implementation "androidx.navigation:navigation-ui-ktx:2.4.2"
+    implementation "androidx.navigation:navigation-fragment-ktx:2.6.0"
+    implementation "androidx.navigation:navigation-ui-ktx:2.6.0"
 
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-moshi:2.9.0'
@@ -175,4 +185,11 @@ dependencies {
 
     implementation "com.squareup.moshi:moshi:1.14.0"
     kapt "com.squareup.moshi:moshi-kotlin-codegen:1.14.0"
+
+    testImplementation 'com.google.dagger:hilt-android-testing:2.46'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+//    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.0'
 }

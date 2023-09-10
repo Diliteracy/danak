@@ -1,6 +1,11 @@
 package org.danakapp.danak.feature.startup.data.repository
 
+import org.danakapp.danak.core.database.dao.ListDAO
+import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
+import org.danakapp.danak.core.database.dao.UserDAO
+import org.danakapp.danak.core.database.entity.UserActivityEntity
+import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.ActivityDto
@@ -9,23 +14,53 @@ import org.danakapp.danak.feature.startup.data.data_source.remote.dto.UserDto
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
 import javax.inject.Inject
 
+/**
+ * This class represents a repository for reporting users' progress in a remote progress monitoring system.
+ *
+ * It implements the [ProgressMonitoringRepository] interface and provides a method for reporting users' progress.
+ *
+ * @param userDAO The DAO for retrieving users' data.
+ * @param listDAO The DAO for retrieving lists' data.
+ * @param unitListDAO The DAO for retrieving unitLists' data.
+ * @param userActivityDAO The DAO for retrieving user activities.
+ * @param progressMonitoringApiService The API service for sending progress reports.
+ * @see ProgressMonitoringRepository
+ */
 class RemoteProgressMonitoringRepository @Inject constructor(
+    private val userDAO: UserDAO,
+    private val listDAO: ListDAO,
+    private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     @Api private val progressMonitoringApiService: ProgressMonitoringApiService
 ) : ProgressMonitoringRepository {
+
+    /**
+     * Reports users' progress to the remote progress monitoring system.
+     *
+     * This method retrieves the users' activity from the [UserActivityDAO] and groups them by user name.
+     * It then maps the grouped activities to [UserDto] objects and sends the progress report to the [ProgressMonitoringApiService].
+     *
+     * @param deviceId The ID of the device reporting the progress.
+     * @throws IOException if there is an error sending the progress report.
+     * @see UserActivityDAO
+     * @see ProgressMonitoringApiService
+     * @see UserDto
+     * @see ActivityDto
+     */
     override suspend fun reportUsersProgress(deviceId: String) {
-        progressMonitoringApiService.sendProgressReport(
+        val result = progressMonitoringApiService.sendProgressReport(
             ProgressReportDto(
                 tabletId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
-                        it.userFirstName to it.userLastName
+                        Triple(it.userUniversalId, it.userFirstName, it.userLastName)
                     }
                     .map { entry ->
                         UserDto(
-                            entry.key.first,
-                            entry.key.second,
-                            entry.value.map {
+                            universalId = entry.key.first,
+                            firstName = entry.key.second,
+                            lastName = entry.key.third,
+                            activities = entry.value.map {
                                 ActivityDto(
                                     it.uniqueListName,
                                     it.persianListName,
@@ -36,5 +71,64 @@ class RemoteProgressMonitoringRepository @Inject constructor(
                     }
             )
         )
+
+        // update local database by values returned from server
+        result.users.forEach { user ->
+            user.activities.forEach { activity ->
+                val userEntity = getUserFromLocalDatabase(
+                    universalId = user.universalId!!,
+                    firstName = user.firstName,
+                    lastName = user.lastName
+                )
+                if (userEntity?.universalId == null) {
+                    // set user's universal id into local database
+                    userEntity?.universalId = user.universalId
+                    userDAO.updateUser(userEntity)
+                }
+
+                val listId = listDAO.getListIdByName(activity.uniqueListName)!!
+                val unitList = unitListDAO.getUnitList(
+                    listId = listId,
+                    step = activity.completedUnitsCount
+                )
+
+                if (unitList != null && userEntity != null) {
+                    val localActivity = userActivityDAO.getLastUserActivityStepInList(
+                        userId = userEntity.id,
+                        listId = listId
+                    ) ?: 0
+                    if (localActivity < activity.completedUnitsCount) {
+                        userActivityDAO.setUserActivity(
+                            UserActivityEntity(
+                                userEntity.id,
+                                unitList.id,
+                                System.currentTimeMillis(),
+                                true
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Retrieves user entity from local database.
+     *
+     * @param universalId The universal id of the user.
+     * @param firstName The first name of the user.
+     * @param lastName The last name of the user.
+     */
+    private suspend fun getUserFromLocalDatabase(
+        universalId: Long,
+        firstName: String,
+        lastName: String
+    ): UserEntity? {
+        var userEntity = userDAO.getUserByUniversalId(universalId)
+        if (userEntity == null) {
+            userEntity = userDAO.getUserName(firstName, lastName)
+            return userEntity
+        }
+        return userEntity
     }
 }

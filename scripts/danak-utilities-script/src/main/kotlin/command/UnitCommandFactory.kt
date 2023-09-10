@@ -15,6 +15,9 @@ class UnitCommandFactory : GenericCommandFactory() {
             addCommand("Update List From CSV") {
                 execute(UpdateListFromCsv(unitsDirectory))
             }
+            addCommand("Check Duplicate Units") {
+                execute(CheckDuplicateUnits(unitsDirectory))
+            }
             addCommand("Convert XML List To JSON") {
                 execute(ConvertXmlListToJsonList())
             }

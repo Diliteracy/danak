@@ -1,11 +1,13 @@
 package org.danakapp.danak.feature.settings.domain.repository
 
-interface SettingsRepository {
+import org.danakapp.danak.feature.settings.domain.model.ListProgress
+
+interface UserListRepository {
     /**
      * Returns units count of given list.
      *
      * @param listId
-     * @return
+     * @return The number of units in the specified list.
      */
     suspend fun getUnitsCount(listId: Long): Int
 
@@ -25,6 +27,15 @@ interface SettingsRepository {
      * @param progress
      */
     suspend fun setUserProgress(userId: Long, listId: Long, progress: Int)
+
+    /**
+     * Retrieves progress of user in a list.
+     *
+     * @param userId The id of user.
+     * @param listId The id of list.
+     * @return An object containing information about user's progress in list.
+     */
+    suspend fun getUserProgress(userId: Long, listId: Long): ListProgress
 
     /**
      * Reports progress of all users on this device in each list.

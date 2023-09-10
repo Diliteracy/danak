@@ -2,6 +2,9 @@ package org.danakapp.danak.core.date;
 
 import java.util.Calendar;
 
+/**
+ * The DayHelper class provides utility methods for working with dates and times.
+ */
 public class DayHelper {
     /**
      * @return int 0-30
@@ -40,12 +43,24 @@ public class DayHelper {
         return day;
     }
 
+    /**
+     * Checks if the current time is between the disallow hours.
+     *
+     * @param startDisallowHour The starting hour of the disallow period.
+     * @param endDisallowHour   The ending hour of the disallow period.
+     * @return true if the current time is between the disallow hours, false otherwise.
+     */
     public static boolean isCurrentTimeBetweenDisallowHours(int startDisallowHour,
                                                             int endDisallowHour) {
         int currentTime = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         return currentTime >= startDisallowHour || currentTime < endDisallowHour;
     }
 
+    /**
+     * Gets the current day.
+     *
+     * @return The current day as a long value representing the number of days since January 1, 1970.
+     */
     public static long getCurrentDay() {
         return (long) System.currentTimeMillis() / (1000 * 60 * 60 * 24);
     }

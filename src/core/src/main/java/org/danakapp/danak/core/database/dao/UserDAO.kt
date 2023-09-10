@@ -17,6 +17,12 @@ interface UserDAO {
     @Query("SELECT * FROM UserEntity WHERE id = :id")
     suspend fun getUser(id: Long): UserEntity?
 
+    @Query("SELECT * FROM UserEntity WHERE firstName = :firstName AND lastName = :lastName")
+    suspend fun getUserName(firstName: String, lastName: String): UserEntity?
+
+    @Query("SELECT * FROM UserEntity WHERE universalId = :universalId")
+    suspend fun getUserByUniversalId(universalId: Long?): UserEntity?
+
     @Query(
         "SELECT EXISTS(SELECT * FROM UserEntity " +
                 "WHERE firstName = :firstName AND lastName = :lastName)"

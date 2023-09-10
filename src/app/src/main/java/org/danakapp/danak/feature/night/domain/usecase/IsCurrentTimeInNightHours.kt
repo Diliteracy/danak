@@ -8,6 +8,14 @@ import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import javax.inject.Inject
 
+/**
+ * Checks if the current time is within the night hours.
+ *
+ * This method retrieves the start and end hours of the night mode from the [ConfigManager] class.
+ * It then calls the [DayHelper.isCurrentTimeBetweenDisallowHours] method to determine if the current time falls within the night hours.
+ *
+ * @return true if the current time is within the night hours, false otherwise.
+ */
 class IsCurrentTimeInNightHours @Inject constructor(
     private val logger: Logger,
     private val nightRepository: NightRepository

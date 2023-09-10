@@ -11,6 +11,14 @@ import kotlinx.coroutines.flow.retry
 import org.danakapp.danak.feature.list_management.domain.usecase.UpdateListsAndUnitsInDatabase
 import javax.inject.Inject
 
+/**
+ * This class represents a ViewModel for saving lists and units in a database.
+ *
+ * It is annotated with [@HiltViewModel] for dependency injection and extends the [ViewModel] class.
+ *
+ * @see HiltViewModel
+ * @see ViewModel
+ */
 @HiltViewModel
 class InDatabaseSaveListsAndUnitsViewModel @Inject constructor(
     private val updateListsAndUnitsInDatabase: UpdateListsAndUnitsInDatabase
@@ -18,6 +26,12 @@ class InDatabaseSaveListsAndUnitsViewModel @Inject constructor(
     private val _uiEvent = Channel<UiEvents>()
     val uiEvents = _uiEvent.receiveAsFlow()
 
+    /**
+     * Updates the database with the latest lists and units.
+     *
+     * This method calls the [updateListsAndUnitsInDatabase] function to update the database with the latest lists and units.
+     * It listens for the update states and sends corresponding UI events through the [uiEvents] flow.
+     */
     fun updateDatabase() {
         updateListsAndUnitsInDatabase().onEach {
             when (it) {

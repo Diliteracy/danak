@@ -30,7 +30,15 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import java.io.File
 
-
+/**
+ * This class represents a fragment for handling in-app updates.
+ *
+ * The fragment is responsible for managing the UI and user interactions related to in-app updates.
+ * It provides methods to check for updates, start the update process, and handle the update flow.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class InAppUpdateFragment : Fragment() {
     private val viewModel: InAppUpdateViewModel by viewModels()

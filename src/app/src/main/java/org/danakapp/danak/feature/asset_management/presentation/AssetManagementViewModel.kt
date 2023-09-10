@@ -17,6 +17,13 @@ import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsO
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
+/**
+ * Represents a ViewModel for managing the assets installation process.
+ * This ViewModel is responsible for starting, stopping, and managing the progress of assets installation,
+ * both offline and online.
+ *
+ */
+
 @HiltViewModel
 class AssetManagementViewModel @Inject constructor(
     private val checkOfflineInstallationAvailability: CheckOfflineInstallationAvailability,
@@ -73,6 +80,14 @@ class AssetManagementViewModel @Inject constructor(
     private val _isDatabaseBeingUpdated = MutableStateFlow(false)
     val isDatabaseBeingUpdated = _isDatabaseBeingUpdated.asStateFlow()
 
+    /**
+     * This method is responsible for starting the assets installation process. It first checks if offline installation is available or not.
+     * If offline installation is available, it starts the installation process offline, otherwise it starts the installation process online.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if offline installation is not available and online installation process fails
+     */
     fun startAssetsInstallation() {
         viewModelScope.launch {
             when (checkOfflineInstallationAvailability()) {
@@ -87,10 +102,28 @@ class AssetManagementViewModel @Inject constructor(
         }
     }
 
+    /**
+     * This method is responsible for stopping the assets installation process by cancelling all work associated with the "Constants.ASSETS_INSTALLATION_WORKERS" tag.
+     *
+     * @return Nothing
+     *
+     * @throws Exception if an error occurred while cancelling the work associated with the "Constants.ASSETS_INSTALLATION_WORKERS" tag.
+     */
     fun stopAssetsInstallation() {
         workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
     }
 
+    /**
+     * This method is responsible for starting the offline assets installation process. It cancels any ongoing online installation work,
+     * enqueues a unique work request for offline installation, and updates the UI based on the work state and progress.
+     * <p>
+     * <b>Note:</b> Only one worker with the name "Constants.ASSETS_OFFLINE_INSTALLATION_WORKER" can exist at a time.
+     * </p>
+     *
+     * @return Nothing
+     *
+     * @throws Exception if an error occurred while starting the offline assets installation process.
+     */
     private fun startOfflineInstallation() {
         workManager.cancelUniqueWork(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
 
@@ -158,6 +191,17 @@ class AssetManagementViewModel @Inject constructor(
             }.launchIn(viewModelScope)
     }
 
+    /**
+     * This method is responsible for starting the offline assets installation process. It cancels any ongoing online installation work,
+     * enqueues a unique work request for offline installation, and updates the UI based on the work state and progress.
+     * <p>
+     * <b>Note:</b> Only one worker with the name "Constants.ASSETS_OFFLINE_INSTALLATION_WORKER" can exist at a time.
+     * </p>
+     *
+     * @return Nothing
+     *
+     * @throws Exception if an error occurred while starting the offline assets installation process.
+     */
     private fun startOnlineInstallation() {
         val onlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
@@ -226,6 +270,10 @@ class AssetManagementViewModel @Inject constructor(
             }.launchIn(viewModelScope)
     }
 
+    /**
+     * This method starts the image slider, which randomly selects and displays images from a list with a delay of 10 seconds between each image.
+     * @return void
+     */
     private fun startImageSlider() {
         if (imageJob != null) {
             return
@@ -238,6 +286,10 @@ class AssetManagementViewModel @Inject constructor(
         }
     }
 
+    /**
+     * This method stops the image slider and cancels any ongoing job. It also sets the image value to null.
+     * @return void
+     */
     private suspend fun stopImageSlider() {
         imageJob?.cancelAndJoin()
         imageJob = null

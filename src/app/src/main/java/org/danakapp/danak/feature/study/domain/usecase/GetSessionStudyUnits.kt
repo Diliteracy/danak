@@ -11,10 +11,27 @@ import org.danakapp.danak.feature.study.domain.model.Unit
 import javax.inject.Inject
 import kotlin.math.max
 
+
+/**
+ * The  GetSessionStudyUnits  class is responsible for retrieving study units for a session.
+ *
+ * @param logger The logger instance used for error reporting.
+ * @param studyRepository The repository used to access study data.
+ *
+ */
 class GetSessionStudyUnits @Inject constructor(
     private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
+
+    /**
+     * Retrieves study units for a session.
+     *
+     * @param userId The ID of the user.
+     * @param listId The ID of the study list.
+     * @param sessionUnitCount The number of study units to retrieve for the session.
+     * @return A  Resource  object that contains a list of  Unit  objects representing the study units for the session.
+     */
     suspend operator fun invoke(
         userId: Long,
         listId: Long,

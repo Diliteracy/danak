@@ -12,8 +12,6 @@ public interface ISplashScreenMenu extends IMenu {
      */
     void setOnClickListener(OnClickEvent action);
 
-    SecretDialog getSecretDialog();
-
     interface OnClickEvent {
         void onClick();
     }
