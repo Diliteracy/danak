@@ -448,7 +448,31 @@ First parameters define unit xml and audio target.
 
 #### group: Int
 
-***
+Can be only 1 or 2. In this unit there are always 10 questions. The value of this parameter determines the range of numbers to be used in these 10 questions.
+
+If it's 1:
+1. 1 ,8
+2. 9 ,15
+3. 16 ,25
+4. 26 ,40
+5. 41 ,55
+6. 56 ,65
+7. 66 ,75
+8. 76 ,85
+9. 86 ,95
+10. 80 ,99
+
+If it's 2:
+1. 1 ,9
+2. 10 ,25
+3. 26 ,45
+4. 46 ,65
+5. 66 ,85
+6. 86 ,99
+7. 100 ,300
+8. 301 ,500
+9. 501 ,750
+10. 751 ,999
 
 #### presenter: boolean
 
@@ -456,7 +480,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 ## OC_CapitalTrace
 
@@ -1141,7 +1165,7 @@ Define the presenter that will instruct and introduce the Unit.
 
 ## OC_CountingTo3_S2
 
-#### Example[README.md](..%2F..%2F..%2F..%2FUsers%2FASUS%2FDesktop%2Fdocuments%2FREADME.md)
+#### Example
 
 "event2/presenterName=sam"
 
@@ -1424,8 +1448,8 @@ First parameters define unit xml and audio target.
 
 #### Example
 
-"eqrec/mode=add/level=0/presenter=true/#### Example=true"
-"eqrec/mode=subtract/level=0/presenter=true/#### Example=true"
+"eqrec/mode=add/level=0/presenter=true/example=true"
+"eqrec/mode=subtract/level=0/presenter=true/example=true"
 
 #### eqrec
 
@@ -1445,7 +1469,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 ## OC_FlippingEquations
 
@@ -1526,7 +1550,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 #### size: List
 
@@ -1639,11 +1663,11 @@ First parameters define unit xml and audio target.
 
 #### type: string
 
-it will define Type of Unit which can be small or big.
+It will define Type of Unit which can be small or big.
 
-#### mode1a: List
+#### mode1a/mode1b/mode2: List
 
-***
+Shows what lexemes will be used in this unit.
 
 #### presenter: boolean
 
@@ -1652,6 +1676,10 @@ The presenter will introduce the Unit if the value is true.
 #### trials: Int
 
 Number of time that User will have trail or exams.
+
+#### distractors: list
+
+These are some lexemes that are not answers but only used to make unit harder.
 
 ## OC_Lg2
 
@@ -1672,7 +1700,7 @@ it will define Type of Unit which can be small or big.
 
 #### mode1b: List
 
-***
+Shows what letters will be used in this unit.
 
 #### presenter: boolean
 
@@ -1700,7 +1728,7 @@ it will define Type of Unit which can be small or big.
 
 #### mode1b: List
 
-***
+Shows what numbers will be used in this unit.
 
 #### presenter: boolean
 
@@ -1729,7 +1757,9 @@ it will define Type of Unit which can be image.
 
 #### mode1b: List
 
-***
+#### mode1a/mode1b: List
+
+Shows what shapes will be used in this unit.
 
 #### presenter: boolean
 
@@ -1737,7 +1767,7 @@ The presenter will introduce the Unit if the value is true.
 
 #### outlines: boolean
 
-***
+If true shapes will only have outlines.
 
 #### trials: Int
 
@@ -1843,7 +1873,7 @@ First parameters define unit xml and audio target.
 
 #### group: Int
 
-***
+Defines what type of plurals are used in this unit.
 
 #### demo: boolean
 
@@ -2364,8 +2394,8 @@ List of words ID that used in this Unit.
 
 #### Example
 
-"prrec/mode=sentence/storyid=rc28/presenter=true/#### Example=true/target=rc28"
-"prrec/mode=sentence/storyid=rc29/presenter=true/#### Example=true/target=rc29"
+"prrec/mode=sentence/storyid=rc28/presenter=true/example=true/target=rc28"
+"prrec/mode=sentence/storyid=rc29/presenter=true/example=true/target=rc29"
 
 #### prrec
 
@@ -2385,7 +2415,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 ## OC_Patterns_S1
 
@@ -2657,7 +2687,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### preassembled: boolean
 
-***
+If true the puzzle will be pre-assembled.
 
 #### words: list
 
@@ -2706,7 +2736,7 @@ If the value is true the presenter will introduce the Unit.
 
 #### pattern: boolean
 
-It's always true on the SW part of the app.
+If 'true' additional event 'pattern' will be in the unit.
 
 #### Syllables: list
 
@@ -2716,22 +2746,23 @@ List of the Unit’s syllables.
 
 #### Example
 
-"pws/lOCation=end/pattern=true/demo=true/words=شه:fc_n_ریشه,fc_n_بیشه,fc_n_تیشه,fc_n_شیشه;از:
+"pws/location=end/pattern=true/demo=true/words=شه:  
+fc_n_ریشه,fc_n_بیشه,fc_n_تیشه,fc_n_شیشه;از:
 fc_n_سَرباز,fc_n_دِراز,fc_n_گُراز,fc_n_گاز"
-"pws/lOCation=end/pattern=true/demo=true/words=ان:
+"pws/location=end/pattern=true/demo=true/words=ان:
 fc_n_مامان,fc_n_چَمِدان,fc_n_نَردِبان,fc_n_آویزان;ال:fc_n_بال,fc_n_حال,fc_n_خیال,fc_n_گودال"
 
 #### pws
 
 First parameters define unit xml and audio target.
 
-#### lOCation: string
+#### location: string
 
-LOCation of item on screen on this Unit.
+Location of item on screen on this Unit.
 
 #### pattern: boolean
 
-It's always true on the SW part of the app.
+If 'true' additional event 'pattern' will be in the unit.
 
 #### demo: boolean
 
@@ -2745,8 +2776,8 @@ List of words that will be used in this Unit.
 
 #### Example
 
-"staud/page=0/presenter=true/#### Example=true"
-"staud/page=0/presenter=true/#### Example=true"
+"staud/page=0/presenter=true/example=true"
+"staud/page=0/presenter=true/example=true"
 
 #### staud
 
@@ -2762,7 +2793,7 @@ If the value is true when the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 ## OC_ReadingComprehension
 
@@ -2865,7 +2896,7 @@ This int value defines the start page on this Unit.
 
 #### cq: boolean
 
-***
+If true unit will be in question mode.
 
 #### arrowdemo: boolean
 
@@ -3346,7 +3377,7 @@ Define the presenter that will instruct and introduce the Unit.
 
 #### Example
 
-"spnl/mode=1/ranges=12,28,6,12/presenter=true/#### Example=true/count=5"
+"spnl/mode=1/ranges=12,28,6,12/presenter=true/example=true/count=5"
 
 #### spnl
 
@@ -3366,7 +3397,7 @@ If the value is true when the presenter will introduce the Unit.
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 #### count: int
 
@@ -3814,7 +3845,7 @@ Depending on the value It defends Unit mode .
 
 #### Example: boolean
 
-If the value is true the presenter will make an #### Example at the start of Unit.
+If the value is true the presenter will make an example at the start of Unit.
 
 #### words: list
 
