@@ -27,7 +27,7 @@ public class OC_ReadingComprehension extends OC_Comprehension
     public void miscSetUp()
     {
         super.miscSetUp();
-        boolean showAnnaintro = OBUtils.getInstance().coalesce(parameters.get("annaintro") ,"false").equals("true");
+        boolean showAnnaintro = OBUtils.coalesce(parameters.get("annaintro") ,"false").equals("true");
         events = new ArrayList<>();
         if(showAnnaintro)
             events.add("a");

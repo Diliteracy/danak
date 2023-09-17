@@ -18,6 +18,15 @@ import org.danakapp.danak.feature.explore.domain.usecase.GetPagesCount
 import org.danakapp.danak.feature.explore.domain.model.Unit
 import javax.inject.Inject
 
+/**
+ * A ViewModel class for the Explore feature.
+ *
+ * This ViewModel is responsible for managing the data and business logic related to the Explore feature.
+ * It is annotated with @HiltViewModel to enable dependency injection using Hilt.
+ *
+ * @see ViewModel
+ * @see HiltViewModel
+ */
 @HiltViewModel
 class ExploreViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
@@ -58,16 +67,36 @@ class ExploreViewModel @Inject constructor(
         }
     private val pageNumber = MutableStateFlow(1)
 
+    /**
+     * Increases the page number and explores the next page for lazy loading.
+     *
+     * This method increments the page number by 1 and then calls the explorePage() method with the updated page number.
+     */
     fun exploreNextPage() {
         pageNumber.value += 1
         explorePage(pageNumber.value)
     }
 
+    /**
+     * Decreases the page number and explores the previous page for lazy loading.
+     *
+     * This method decrements the page number by 1 and then calls the explorePage() method with the updated page number.
+     */
     fun explorePreviousPage() {
         pageNumber.value -= 1
         explorePage(pageNumber.value)
     }
 
+    /**
+     * Explores a specific page of content.
+     *
+     * This method is responsible for exploring the content of a specific page.
+     * It updates the page number, visibility of previous and next page buttons,
+     * and sets the page number label accordingly.
+     * It also retrieves the explore units from the server and updates the units live data.
+     *
+     * @param pageNumber The page number to explore.
+     */
     fun explorePage(pageNumber: Int) {
         this.pageNumber.value = pageNumber
 
@@ -94,6 +123,16 @@ class ExploreViewModel @Inject constructor(
         }
     }
 
+
+    /**
+     * Handles the click event on a unit icon.
+     *
+     * This method is responsible for performing actions when a unit icon is clicked.
+     * It retrieves the unit at the specified index from the units live data,
+     * and sends a UI event to indicate that the application is ready to start the unit.
+     *
+     * @param unitIndex The index of the unit icon that was clicked.
+     */
     fun onUnitIconClick(unitIndex: Int) {
         viewModelScope.launch {
             val unit = _units.value[unitIndex]
@@ -106,12 +145,27 @@ class ExploreViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Handles the click event on the play zone box.
+     *
+     * This method is responsible for performing actions when the play zone box is clicked.
+     * It sends a UI event to indicate that the application is ready to open the play zone.
+     */
     fun onPlayZoneBoxClick() {
         viewModelScope.launch {
             _uiEvents.send(UiEvents.ReadyForOpenPlayZone)
         }
     }
 
+    /**
+     * Retrieves the path for the small study unit icon.
+     *
+     * This method is responsible for constructing the path for the small study unit icon
+     * based on the given icon name.
+     *
+     * @param iconName The name of the icon.
+     * @return The path for the small study unit icon.
+     */
     private fun getStudyUnitSmallIconPath(iconName: String): String {
         return "masterlists/community_fa/icons/${iconName}_small.png"
     }

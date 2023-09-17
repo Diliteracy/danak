@@ -83,7 +83,7 @@ public class OBPatternPath extends OBPath
     }
     public void createCache()
     {
-        float sc = OBUtils.getInstance().scaleFromTransform(objectTransform);
+        float sc = OBUtils.scaleFromTransform(objectTransform);
         if (sc < 1)
             sc = 1;
         RectF b = pattern.patternContents.bounds();

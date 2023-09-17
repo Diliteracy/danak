@@ -25,6 +25,13 @@
         app:layout_constraintLeft_toRightOf="@+id/user_form"
         app:layout_constraintHorizontal_weight="3"/>
 
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/hidden_box"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/user_form"
         android:layout_width="0dp"

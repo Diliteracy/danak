@@ -199,7 +199,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
         presenter.walk((PointF) presenter.control.propertyValue("restpos"));
         presenter.faceFront();
         waitForSecs(0.2f);
-        boolean usecq = OBUtils.getInstance().coalesce(parameters.get("cq"),"false").equals("true");
+        boolean usecq = OBUtils.coalesce(parameters.get("cq"),"false").equals("true");
 
         Map<String,List> eventd = (Map<String, List>) getAudioScene("a");
 
@@ -356,7 +356,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
             if (token == sequenceToken)
             {
                 List<Object>audl = (List<Object>) ((Map<String,Object>)getAudioScene(pageName)).get("PROMPT");
-                //audl = OBUtils.getInstance().insertAudioInterval(audl,300);
+                //audl = OBUtils.insertAudioInterval(audl,300);
                 presenter.speakWithToken(audl,token,this);
                 waitForSecs(0.4f);
                 OBPath answer1 = (OBPath) objectDict.get("answer1");
@@ -504,7 +504,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
     }
     void setAnswerButtonActive(OBPath c)
     {
-        if ("act".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
+        if ("act".equals(OBUtils.coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.setFillColor((Integer)c.propertyValue("fillcolour"));
@@ -516,7 +516,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     void setAnswerButtonInActive(OBPath c)
     {
-        if ("inact".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
+        if ("inact".equals(OBUtils.coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.lowlight();
@@ -528,7 +528,7 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
 
     void setAnswerButtonSelected(OBPath c)
     {
-        if ("sel".equals(OBUtils.getInstance().coalesce(c.propertyValue("st"),"--")))
+        if ("sel".equals(OBUtils.coalesce(c.propertyValue("st"),"--")))
             return;
         lockScreen();
         c.setFillColor((Integer)c.propertyValue("selcolour"));
@@ -571,10 +571,10 @@ public class OC_ReadingReadToMeNTx extends OC_ReadingReadToMe
                 int selcol = Color.argb(255,Color.red(col)/2,Color.green(col)/2,Color.blue(col)/2);
                 c.setProperty("fillcolour", col);
                 c.setProperty("selcolour", selcol);
-                c.setProperty("desatfillcolour", OBUtils.getInstance().DesaturatedColour(col, 0.2f));
+                c.setProperty("desatfillcolour", OBUtils.DesaturatedColour(col, 0.2f));
                 col = c.strokeColor();
                 c.setProperty("strokecolour", col);
-                c.setProperty("desatstrokecolour", OBUtils.getInstance().DesaturatedColour(col, 0.2f));
+                c.setProperty("desatstrokecolour", OBUtils.DesaturatedColour(col, 0.2f));
                 setAnswerButtonInActive(c);
             }
         }

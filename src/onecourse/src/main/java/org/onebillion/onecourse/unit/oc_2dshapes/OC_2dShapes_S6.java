@@ -56,7 +56,7 @@ public class OC_2dShapes_S6 extends OC_SectionController
     public void setSceneXX(String scene)
     {
         boolean realign = false;
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("delete")) || scene == events.get(0))
+        if(OBUtils.getBooleanValue(eventAttributes.get("delete")) || scene == events.get(0))
         {
             realign = true;
             deleteControls("obj_.*");
@@ -151,7 +151,7 @@ public class OC_2dShapes_S6 extends OC_SectionController
 
         if(eventAttributes.get("row") != null)
         {
-            currentRow = OBUtils.getInstance().getIntValue(eventAttributes.get("row"));
+            currentRow = OBUtils.getIntValue(eventAttributes.get("row"));
         }
         else
         {
@@ -258,12 +258,12 @@ public class OC_2dShapes_S6 extends OC_SectionController
     {
         if(eventAttributes.get("mode") != null)
         {
-            int mode = OBUtils.getInstance().getIntValue(eventAttributes.get("mode"));
+            int mode = OBUtils.getIntValue(eventAttributes.get("mode"));
             int row = (int)obj.propertyValue("row");
             int column = (int)obj.propertyValue("column");
             if(mode == 1)
             {
-                if(eventAttributes.get("row") != null && OBUtils.getInstance().getIntValue(eventAttributes.get("row")) != row)
+                if(eventAttributes.get("row") != null && OBUtils.getIntValue(eventAttributes.get("row")) != row)
                     return false;
                 if(controlVisibleRow(row,column-1)
                         ||controlVisibleRow(row-1,column)
@@ -275,8 +275,8 @@ public class OC_2dShapes_S6 extends OC_SectionController
             }
             else if(mode == 2)
             {
-                if(eventAttributes.get("row") != null && OBUtils.getInstance().getIntValue(eventAttributes.get("row")) != row)                    return false;
-                boolean tag1 =(OBUtils.getInstance().getIntValue((String)obj.attributes().get("tag"))  == 1);
+                if(eventAttributes.get("row") != null && OBUtils.getIntValue(eventAttributes.get("row")) != row)                    return false;
+                boolean tag1 =(OBUtils.getIntValue((String)obj.attributes().get("tag"))  == 1);
                 for(int i=-1; i<2; i++)
                 {
                     int start = -2, stop = 2;
@@ -381,7 +381,7 @@ public class OC_2dShapes_S6 extends OC_SectionController
     {
         if(eventAttributes.get("row") != null)
         {
-            int mode = OBUtils.getInstance().getIntValue(eventAttributes.get("row"));
+            int mode = OBUtils.getIntValue(eventAttributes.get("row"));
             for(int i=0; i<gridObjs.get(mode-1).size(); i++)
             {
                 if(gridObjs.get(mode-1).get(i).hidden())

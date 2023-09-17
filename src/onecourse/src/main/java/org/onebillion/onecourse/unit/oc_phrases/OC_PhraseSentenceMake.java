@@ -82,7 +82,7 @@ public class OC_PhraseSentenceMake extends OC_PhraseSentence
     {
         if(words.size()  <= 2)
         {
-            List a = OBUtils.getInstance().randomlySortedArray(words);
+            List a = OBUtils.randomlySortedArray(words);
             return Arrays.asList(a,new ArrayList());
         }
 
@@ -106,7 +106,7 @@ public class OC_PhraseSentenceMake extends OC_PhraseSentence
             sizeWords.remove(0);
         }
 
-        return Arrays.asList(OBUtils.getInstance().randomlySortedArray(arr1),OBUtils.getInstance().randomlySortedArray(arr2));
+        return Arrays.asList(OBUtils.randomlySortedArray(arr1),OBUtils.randomlySortedArray(arr2));
     }
 
     void positionLabels(List<OBReadingWord>wds,RectF f)

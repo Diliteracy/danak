@@ -39,9 +39,9 @@ public class OC_Sm1 extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         highlightswatch = (OBPath)objectDict.get("highlightswatch");
         needDemo = false;
@@ -97,7 +97,7 @@ public class OC_Sm1 extends OC_Wordcontroller
     public List<String> wordsNotStartingWith(int nowords,String sound)
     {
         List<String> result = new ArrayList<>();
-        List<String> wids = OBUtils.getInstance().VeryRandomlySortedArray(words);
+        List<String> wids = OBUtils.VeryRandomlySortedArray(words);
         for(String wid : wids)
         {
             OBWord rw =(OBWord )wordDict.get(wid);
@@ -136,7 +136,7 @@ public class OC_Sm1 extends OC_Wordcontroller
             im.setProperty("word",s);
         }
         int i = 0;
-        screenPics = OBUtils.getInstance().randomlySortedArray(pics);
+        screenPics = OBUtils.randomlySortedArray(pics);
         List screenWords = new ArrayList<>();
         for(OBImage img : screenPics)
         {
@@ -198,7 +198,7 @@ public class OC_Sm1 extends OC_Wordcontroller
         List audio = currentAudio("PROMPT");
         if(audio != null)
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio, 300));
+            playAudioQueued(OBUtils.insertAudioInterval(audio, 300));
             waitForSecs(0.1);
             waitAudio();
         }

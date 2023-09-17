@@ -13,10 +13,10 @@ interface UnitListDAO {
     fun insert(entity: UnitListEntity?): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertUnitLists(entity: List<UnitListEntity?>?): List<Long?>?
+    suspend fun insertUnitLists(entity: List<UnitListEntity?>?): List<Long?>?
 
     @Query("DELETE FROM UnitListEntity WHERE listId = :listId AND step >= :startingStep")
-    fun removeRedundantUnitLists(listId: Long, startingStep: Int)
+    suspend fun removeRedundantUnitLists(listId: Long, startingStep: Int)
 
     @Query(
         "SELECT * FROM UnitListEntity JOIN UnitEntity " +
@@ -44,7 +44,7 @@ interface UnitListDAO {
     suspend fun getUnitList(listId: Long, step: Long): UnitListEntity?
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
-    fun getUnitList(listId: Long, step: Int): UnitListEntity?
+    suspend fun getUnitList(listId: Long, step: Int): UnitListEntity?
 
     @get:Query("SELECT DISTINCT id FROM ListEntity WHERE type = 'STUDY'")
     val studyLists: List<Long?>?

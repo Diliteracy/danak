@@ -50,7 +50,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
         {
             OBControl numberBox = objectDict.get(String.format("label%s", i + 1));
             String number = currentQuestion.distractors.get(i);
-            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+            OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
             numberLabel.setProperty("number", number);
             //
             touchables.add(numberLabel);
@@ -72,7 +72,7 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
             }
             else
             {
-                OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, OBUtils.getInstance().standardTypeFace(), missingBox.strokeColor(), this);
+                OBLabel numberLabel = OC_Generic.action_createLabelForControl(numberBox, number, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), missingBox.strokeColor(), this);
                 numberLabel.setProperty("number", number);
                 //
                 inertObjects.add(numberLabel);
@@ -121,9 +121,9 @@ public class OC_Diagnostics_TouchCorrectNumber_MissingNumber extends OC_Diagnost
             List<String> selectedParameters = allParameters.subList(randomStart, randomStart + sequenceLength);
             //
             List unitsUsed = new ArrayList<>();
-            String correctAnswer = OBUtils.getInstance().randomlySortedArray(selectedParameters).get(0);
+            String correctAnswer = OBUtils.randomlySortedArray(selectedParameters).get(0);
             //
-            List distractors = OBUtils.getInstance().randomlySortedArray(allParameters);
+            List distractors = OBUtils.randomlySortedArray(allParameters);
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);
             question.additionalInformation.put("sequence", selectedParameters);

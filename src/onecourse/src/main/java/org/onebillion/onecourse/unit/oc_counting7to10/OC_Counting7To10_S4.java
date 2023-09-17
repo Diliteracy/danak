@@ -65,7 +65,7 @@ public class OC_Counting7To10_S4 extends OC_Generic_DragNumbersToSlots
             OBControl number = objectDict.get(String.format("number_%s", i));
             PointF originalPosition = (PointF) number.propertyValue("originalPosition");
             float distance = PointDistance(number.position(), originalPosition);
-            Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, -distance / 5);
+            Path path = OBUtils.SimplePath(number.position(), originalPosition, -distance / 5);
             OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
             OBAnimationGroup.runAnims(Collections.singletonList(anim), 0.5, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
             waitForSecs(0.1f);
@@ -96,7 +96,7 @@ public class OC_Counting7To10_S4 extends OC_Generic_DragNumbersToSlots
         thePointer.hide();
         PointF originalPosition = (PointF) number.propertyValue("originalPosition");
         float distance = PointDistance(number.position(), originalPosition);
-        Path path = OBUtils.getInstance().SimplePath(number.position(), originalPosition, -distance / 5);
+        Path path = OBUtils.SimplePath(number.position(), originalPosition, -distance / 5);
         OBAnim anim = OBAnim.pathMoveAnim(number, path, false, 0);
         OBAnimationGroup.runAnims(Collections.singletonList(anim), 0.5, false, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
         waitForSecs(0.7f);

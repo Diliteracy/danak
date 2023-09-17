@@ -29,9 +29,9 @@ public class OC_Egrid2 extends OC_Egrid
         loadAudioXML(getConfigPath("egrid2audio.xml"));
         currentPhonemeIndex = 0;
         targetPhonemes = new ArrayList<>();
-        demo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        demo = OBUtils.getBooleanValue(parameters.get("demo"));
         demoLabel = null;
-        for(OBLabel label : OBUtils.getInstance().randomlySortedArray(wordLabels))
+        for(OBLabel label : OBUtils.randomlySortedArray(wordLabels))
         {
             if(demoLabel == null && demo)
                 demoLabel = label;

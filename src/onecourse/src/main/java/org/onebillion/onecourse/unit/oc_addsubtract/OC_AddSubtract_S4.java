@@ -63,7 +63,7 @@ public class OC_AddSubtract_S4 extends OC_SectionController
     public void setSceneXX(String scene)
     {
         super.setSceneXX(scene);
-        if (OBUtils.getInstance().getBooleanValue(eventAttributes.get("reload")))
+        if (OBUtils.getBooleanValue(eventAttributes.get("reload")))
         {
             int index = 0;
             for (int i = 1; i <= 2; i++)
@@ -92,7 +92,7 @@ public class OC_AddSubtract_S4 extends OC_SectionController
             }
 
         }
-        currentBox = OBUtils.getInstance().getIntValue(eventAttributes.get("start"));
+        currentBox = OBUtils.getIntValue(eventAttributes.get("start"));
     }
 
     public void doMainXX() throws Exception

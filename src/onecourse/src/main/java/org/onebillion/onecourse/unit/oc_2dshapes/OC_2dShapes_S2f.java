@@ -38,7 +38,7 @@ public class OC_2dShapes_S2f extends OC_SectionController
         loadFingers();
         loadEvent("master2");
         this.localisations = loadLocalisations(getLocalPath("_localisations.xml"));
-        textColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_text"));
+        textColour = OBUtils.colorFromRGBString(eventAttributes.get("colour_text"));
         dropObjs = new ArrayMap<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBPath box = (OBPath)objectDict.get("box");
@@ -94,7 +94,7 @@ public class OC_2dShapes_S2f extends OC_SectionController
         if(eventAttributes.get("caption") != null)
         {
             OBControl box2 = objectDict.get("text_box");
-            caption = new OBLabel(this.localisations.get(eventAttributes.get("caption")),OBUtils.getInstance().StandardReadingFontOfSize(90));
+            caption = new OBLabel(this.localisations.get(eventAttributes.get("caption")),OBUtils.StandardReadingFontOfSize(90));
             caption.setColour(textColour);
             attachControl(caption);
             caption.setPosition(box2.position());

@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.asset_management.domain.model
 
 data class AssetsInstallationStatus(
-    val progress: Int = 0,
-    val totalItems: Int = 0,
-    val doneItems: Int = 0
+    val totalAssetsSize: Long = 0,
+    val installedAssetsSize: Long = 0,
+    val percentage: Float = installedAssetsSize * 100f / totalAssetsSize
 )

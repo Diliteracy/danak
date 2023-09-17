@@ -89,7 +89,7 @@ public class OC_Shapes_S5 extends OC_Generic_Event
             List<OBControl> placements = filterControls("place.*");
             for (OBControl place : placements)
             {
-                if (OBUtils.getInstance().RectOverlapRatio(place.frame, targetControl.frame) > 0.3)
+                if (OBUtils.RectOverlapRatio(place.frame, targetControl.frame) > 0.3)
                 {
                     if (place.attributes().get("type").equals(targetControl.attributes().get("type")))
                     {

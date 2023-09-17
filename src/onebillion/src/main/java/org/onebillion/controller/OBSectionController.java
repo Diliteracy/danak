@@ -27,6 +27,7 @@ import android.util.Log;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.graphic.UGradient;
@@ -203,7 +204,7 @@ public class OBSectionController extends OBViewController {
         //
         Map<String, List<String>> sc = (Map<String, List<String>>) getAudioScene(scene);
         if (sc != null) {
-            List<Object> arr = OBUtils.getInstance().insertAudioInterval((List<Object>) (Object) sc.get(event), Math.round(intervalSecs * 1000)); //yuk!
+            List<Object> arr = OBUtils.insertAudioInterval((List<Object>) (Object) sc.get(event), Math.round(intervalSecs * 1000)); //yuk!
             if (arr != null)
                 return playAudioQueued(arr, wait);
         }
@@ -277,11 +278,11 @@ public class OBSectionController extends OBViewController {
             for (Map<String, Object> stopdict : children) {
                 Map<String, String> stopattrs = (Map<String, String>) stopdict.get("attrs");
                 String s = stopattrs.get("offset");
-                float stopf = OBUtils.getInstance().floatOrPercentage(s);
+                float stopf = OBUtils.floatOrPercentage(s);
                 s = stopattrs.get("stop-color");
                 if (s != null) {
-                    col = OBUtils.getInstance().svgColorFromRGBString(s);
-//                    col = OBUtils.getInstance().colorFromRGBString(s);
+                    col = OBUtils.svgColorFromRGBString(s);
+//                    col = OBUtils.colorFromRGBString(s);
                 }
                 float alpha = 1;
                 s = stopattrs.get("stop-opacity");
@@ -302,14 +303,14 @@ public class OBSectionController extends OBViewController {
         UGradient grad = new UGradient();
         String s;
         if ((s = (String) attrs.get("x1")) != null)
-            grad.x1 = OBUtils.getInstance().floatOrPercentage(s);
+            grad.x1 = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("x2")) != null)
-            grad.x2 = OBUtils.getInstance().floatOrPercentage(s);
+            grad.x2 = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("y1")) != null)
-            grad.y1 = OBUtils.getInstance().floatOrPercentage(s);
+            grad.y1 = OBUtils.floatOrPercentage(s);
         if ((s = (String)
                 attrs.get("y2")) != null)
-            grad.y2 = OBUtils.getInstance().floatOrPercentage(s);
+            grad.y2 = OBUtils.floatOrPercentage(s);
         grad.stops = gradientStopsFromArray((List<Map<String, Object>>) (attrs.get("children")));
         return grad;
     }
@@ -318,15 +319,15 @@ public class OBSectionController extends OBViewController {
         URadialGradient grad = new URadialGradient();
         String s;
         if ((s = (String) attrs.get("cx")) != null)
-            grad.cx = OBUtils.getInstance().floatOrPercentage(s);
+            grad.cx = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("fx")) != null)
-            grad.fx = OBUtils.getInstance().floatOrPercentage(s);
+            grad.fx = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("cy")) != null)
-            grad.cy = OBUtils.getInstance().floatOrPercentage(s);
+            grad.cy = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("fy")) != null)
-            grad.fy = OBUtils.getInstance().floatOrPercentage(s);
+            grad.fy = OBUtils.floatOrPercentage(s);
         if ((s = (String) attrs.get("r")) != null)
-            grad.r = OBUtils.getInstance().floatOrPercentage(s);
+            grad.r = OBUtils.floatOrPercentage(s);
         grad.stops = gradientStopsFromArray((List<Map<String, Object>>) (attrs.get("children")));
         return grad;
     }
@@ -344,8 +345,8 @@ public class OBSectionController extends OBViewController {
 
     public static String getLocalPath(String fileName) {
         for (String path : ConfigManager.getInstance().getInternalAudioSearchPaths()) {
-            String fullPath = OBUtils.getInstance().stringByAppendingPathComponent(path, fileName);
-            if (OBUtils.getInstance().fileExistsAtPath(fullPath)) return fullPath;
+            String fullPath = OBUtils.stringByAppendingPathComponent(path, fileName);
+            if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) return fullPath;
         }
         // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
         YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
@@ -381,7 +382,7 @@ public class OBSectionController extends OBViewController {
             if (xmlPath != null) {
                 Map<String, Object> mstr = null;
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 List<OBXMLNode> xmlevents = xmlNode.childrenOfType("event");
@@ -417,7 +418,7 @@ public class OBSectionController extends OBViewController {
 
     public void loadAudioXML(String xmlPath) {
         try {
-            audioScenes = OBAudioManager.loadAudioXML(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+            audioScenes = OBAudioManager.loadAudioXML(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //            audioScenes = OBAudioManager.loadAudioXML(MainActivity.mainActivity.getAssets().open(xmlPath));
         } catch (Exception e) {
             e.printStackTrace();
@@ -434,8 +435,8 @@ public class OBSectionController extends OBViewController {
 
     public String getConfigPath(String cfgName) {
         for (String path : ConfigManager.getInstance().getInternalConfigSearchPaths()) {
-            String fullPath = OBUtils.getInstance().stringByAppendingPathComponent(path, cfgName);
-            Boolean fileExists = OBUtils.getInstance().fileExistsAtPath(fullPath);
+            String fullPath = OBUtils.stringByAppendingPathComponent(path, cfgName);
+            boolean fileExists = AssetUtils.INSTANCE.isFileExistsAtPath(fullPath);
             if (fileExists) {
                 return fullPath;
             }
@@ -483,7 +484,7 @@ public class OBSectionController extends OBViewController {
         im.setBounds(bnds);
         int fill = 0;
         if (fillstr != null) {
-            fill = OBUtils.getInstance().colorFromRGBString(fillstr);
+            fill = OBUtils.colorFromRGBString(fillstr);
             if (attrs.get("fillopacity") != null) {
                 float fo = Float.parseFloat((String) attrs.get("fillopacity"));
                 fill = Color.argb((int) (fo * 255), Color.red(fill), Color.green(fill), Color.blue(fill));
@@ -527,7 +528,7 @@ public class OBSectionController extends OBViewController {
         } else {
             int fill = 0;
             if (fillstr != null) {
-                fill = OBUtils.getInstance().colorFromRGBString(fillstr);
+                fill = OBUtils.colorFromRGBString(fillstr);
                 if (attrs.get("fillopacity") != null) {
                     float fo = Float.parseFloat((String) attrs.get("fillopacity"));
                     fill = Color.argb((int) (fo * 255), Color.red(fill), Color.green(fill), Color.blue(fill));
@@ -657,7 +658,7 @@ public class OBSectionController extends OBViewController {
         String posstr = (String) attrs.get("pos");
         PointF pos = null;
         if (posstr != null) {
-            pos = OBUtils.getInstance().pointFromString(posstr);
+            pos = OBUtils.pointFromString(posstr);
         }
         //
         OBControl im = null;
@@ -682,7 +683,7 @@ public class OBSectionController extends OBViewController {
                 ((OBGroup) im).substituteFillForAllMembers("skin.*", skincol);
             }
             if (attrs.get("fill") != null) {
-                int col = OBUtils.getInstance().colorFromRGBString((String) attrs.get("fill"));
+                int col = OBUtils.colorFromRGBString((String) attrs.get("fill"));
                 ((OBGroup) im).substituteFillForAllMembers("col.*", col);
             }
         } else if (nodeType.equals("path")) {
@@ -745,7 +746,7 @@ public class OBSectionController extends OBViewController {
                 im.setScaleY(gy);
             }
             if (attrs.get("fill") != null) {
-                int col = OBUtils.getInstance().colorFromRGBString((String) attrs.get("fill"));
+                int col = OBUtils.colorFromRGBString((String) attrs.get("fill"));
                 ((OBGroup) im).substituteFillForAllMembers("col.*", col);
             }
         } else if (nodeType.equals("text")) {
@@ -787,7 +788,7 @@ public class OBSectionController extends OBViewController {
                     tf = Typeface.defaultFromStyle(style);
                 OBLabel lab = new OBLabel((String) (d.get("contents")), tf, fontSize);
                 if ((s = objattrs.get("fill")) != null) {
-                    int c = OBUtils.getInstance().svgColorFromRGBString(s);
+                    int c = OBUtils.svgColorFromRGBString(s);
                     lab.setColour(c);
                     //lab.borderColor = UIColor.redColor();
                     //lab.borderWidth = 1;
@@ -854,7 +855,7 @@ public class OBSectionController extends OBViewController {
                 }
             }
             if (attrs.get("anchor") != null && !nodeType.equals("rectangle")) {
-                PointF anc = OBUtils.getInstance().pointFromString((String) attrs.get("anchor"));
+                PointF anc = OBUtils.pointFromString((String) attrs.get("anchor"));
                 PointF destPoint = OB_Maths.locationForRect(anc, im.frame());
                 PointF vec = OB_Maths.DiffPoints(im.position(), destPoint);
                 PointF newPoint = OB_Maths.AddPoints(im.position(), vec);
@@ -871,7 +872,7 @@ public class OBSectionController extends OBViewController {
                 im.setOpacity(floatOrZero(attrs, "opacity"));
             }
             if (attrs.get("shadowcolour") != null) {
-                int col = OBUtils.getInstance().colorFromRGBString((String) attrs.get("shadowcolour"));
+                int col = OBUtils.colorFromRGBString((String) attrs.get("shadowcolour"));
                 float ratio = Math.abs(1 / shadScale);
                 //if (!scalable)
                 ratio = graphicScale;
@@ -912,15 +913,15 @@ public class OBSectionController extends OBViewController {
         if (eventAttributes == null)
             eventAttributes = new HashMap<>();
         if (eventAttributes.get("colour") != null) {
-            int col = (OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour")));
-            OBUtils.getInstance().getFloatColour(col, topColour);
-            OBUtils.getInstance().getFloatColour(col, bottomColour);
+            int col = (OBUtils.colorFromRGBString(eventAttributes.get("colour")));
+            OBUtils.getFloatColour(col, topColour);
+            OBUtils.getFloatColour(col, bottomColour);
         }
         if (eventAttributes.get("gradienttop") != null) {
-            int col1 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("gradienttop"));
-            int col2 = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("gradientbottom"));
-            OBUtils.getInstance().getFloatColour(col1, topColour);
-            OBUtils.getInstance().getFloatColour(col2, bottomColour);
+            int col1 = OBUtils.colorFromRGBString(eventAttributes.get("gradienttop"));
+            int col2 = OBUtils.colorFromRGBString(eventAttributes.get("gradientbottom"));
+            OBUtils.getFloatColour(col1, topColour);
+            OBUtils.getFloatColour(col2, bottomColour);
         }
         Map<String, Object> defs = new HashMap<>();
         List<Map<String, Object>> imageList = (List<Map<String, Object>>) event.get("objects");
@@ -1178,7 +1179,7 @@ public class OBSectionController extends OBViewController {
         Collections.sort(ids, new Comparator<String>() {
             @Override
             public int compare(String lhs, String rhs) {
-                return OBUtils.getInstance().caseInsensitiveCompareWithNumbers(lhs, rhs);
+                return OBUtils.caseInsensitiveCompareWithNumbers(lhs, rhs);
             }
         });
 
@@ -1947,10 +1948,6 @@ public class OBSectionController extends OBViewController {
             return;
 
         if (_replayAudio != null) {
-            // todo-rewrite
-//            MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
-
-            //
             setStatus(status());
             new AsyncTask<Void, Void, Void>() {
                 protected Void doInBackground(Void... params) {
@@ -2161,7 +2158,7 @@ public class OBSectionController extends OBViewController {
     public void moveObjects(List<OBControl> objs, PointF pos, float duration, int timingFunction) {
         if (duration < 0) {
             OBControl c = objs.get(0);
-            duration = OBUtils.getInstance().durationForPointDist(c.position(), pos, theMoveSpeed * -duration);
+            duration = OBUtils.durationForPointDist(c.position(), pos, theMoveSpeed * -duration);
         }
         OBAnimationGroup.runAnims(animsForMoveToPoint(objs, pos), duration, true, timingFunction, this);
     }
@@ -2262,7 +2259,7 @@ public class OBSectionController extends OBViewController {
         if (xmlPath != null) {
             try {
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xml = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xml = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode localisationNode = xml.get(0);
                 for (OBXMLNode phraseNode : localisationNode.childrenOfType("phrase")) {
                     String name = phraseNode.attributeStringValue("id");

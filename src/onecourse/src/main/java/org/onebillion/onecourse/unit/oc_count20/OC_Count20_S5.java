@@ -8,6 +8,7 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.model.OB_MutBoolean;
 import org.onebillion.onecourse.OC_Tracer;
@@ -54,7 +55,7 @@ public class OC_Count20_S5 extends OC_Tracer {
         float graphicScale = graphicScale();
         float textSize = Float.parseFloat(eventAttributes.get("textsize")) / graphicScale;
         textSize = ConfigManager.getInstance().applyGraphicScale(textSize);
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         float x = screenMask.position().x;
         counters = new ArrayList<>();
         numbers = new ArrayList<>();
@@ -66,7 +67,7 @@ public class OC_Count20_S5 extends OC_Tracer {
             Map<String, String> attrs = (Map<String, String>) cou.propertyValue("attrs");
             String colour = attrs.get("col");
             if (colour != null) {
-                int col = OBUtils.getInstance().colorFromRGBString(colour);
+                int col = OBUtils.colorFromRGBString(colour);
                 cou.substituteFillForAllMembers("col.*", col);
             }
             float sc = cou.scale();
@@ -86,7 +87,7 @@ public class OC_Count20_S5 extends OC_Tracer {
         }
         float y = 0;
         targets = new ArrayList<>(counters);
-        randomCounters = OBUtils.getInstance().randomlySortedArray(counters);
+        randomCounters = OBUtils.randomlySortedArray(counters);
         for (OBControl cou : randomCounters) {
             cou.setPosition(x, y);
             cou.setZPosition(5);

@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -88,7 +89,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
     {
         super.setSceneXX(scene);
         currentNum = 0;
-        targetNum = OBUtils.getInstance().getIntValue(eventAttributes.get("num"));
+        targetNum = OBUtils.getIntValue(eventAttributes.get("num"));
         if(buttonMode)
         {
             buttonMode = true;
@@ -365,7 +366,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
         OBMisc.colourObjectFromAttributes(button);
         button.objectDict.get("reflection").hide();
         OC_MoreNumbers_Additions.insertIntoGroup(button,num, applyGraphicScale(70),
-                OBUtils.getInstance().colorFromRGBString((String)button.attributes().get("num_colour")),OB_Maths.locationForRect(0.5f,0.5f,button.frame()), this);
+                OBUtils.colorFromRGBString((String)button.attributes().get("num_colour")),OB_Maths.locationForRect(0.5f,0.5f,button.frame()), this);
         button.objectDict.get("hilight").setZPosition(2);
         button.objectDict.get("number").setZPosition(1.5f);
 
@@ -386,7 +387,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
     {
         OBControl box = objectDict.get("numbox");
         float fontSize = 90 * box.height() / 120.0f;
-        counter = new OBLabel(String.format("%s", 888), OBUtils.getInstance().standardTypeFace(), fontSize);
+        counter = new OBLabel(String.format("%s", 888), AssetUtils.INSTANCE.getStandardTypeFace(), fontSize);
         counter.setPosition(box.position().x, box.position().y + 10);
         counter.setColour(colour);
         attachControl(counter);
@@ -441,7 +442,7 @@ public class OC_MoreNumbers_S4 extends OC_SectionController
 
         if(full)
         {
-            if (OBUtils.getInstance().getBooleanValue(eventAttributes.get("reset")))
+            if (OBUtils.getBooleanValue(eventAttributes.get("reset")))
             {
                 detachControl(objectDict.get("numbox"));
                 detachControl(counter);

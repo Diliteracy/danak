@@ -61,8 +61,8 @@ public class OC_Pws2 extends OC_Pws
             syllablesOrder.add(layout);
 
         }
-        prepareLabelsForPhonemeIds(OBUtils.getInstance().randomlySortedArray(syllables),false);
-        loadEventList(OBUtils.getInstance().getBooleanValue(parameters.get("pattern")),true);
+        prepareLabelsForPhonemeIds(OBUtils.randomlySortedArray(syllables),false);
+        loadEventList(OBUtils.getBooleanValue(parameters.get("pattern")),true);
     }
 
     public void demopattern() throws Exception

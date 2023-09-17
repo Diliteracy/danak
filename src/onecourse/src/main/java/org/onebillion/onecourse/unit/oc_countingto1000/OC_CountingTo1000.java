@@ -6,6 +6,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.thread.OBConditionLock;
@@ -122,7 +123,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         titleBox = (OBPath) objectDict.get("title_box");
         titleBox.sizeToBoundingBoxIncludingStroke();
         //
-        titleBoxLabel = OC_Generic.action_createLabelForControl(titleBox, "0000", 1.0f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        titleBoxLabel = OC_Generic.action_createLabelForControl(titleBox, "0000", 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         titleBoxLabel.setZPosition(titleBox.zPosition() + 0.1f);
         attachControl(titleBoxLabel);
         //
@@ -132,7 +133,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         button1.setProperty("original_fill", button1.fillColor());
         button1.setProperty("original_stroke", button1.strokeColor());
         //
-        button1Label = OC_Generic.action_createLabelForControl(button1, "1", 0.6f, false, OBUtils.getInstance().standardTypeFace(), colourTextButtonNormal, this);
+        button1Label = OC_Generic.action_createLabelForControl(button1, "1", 0.6f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextButtonNormal, this);
         button1Label.setZPosition(button1.zPosition() + 0.1f);
         attachControl(button1Label);
         button1Label.hide();
@@ -145,7 +146,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         button10.setProperty("original_fill", button10.fillColor());
         button10.setProperty("original_stroke", button10.strokeColor());
         //
-        button10Label = OC_Generic.action_createLabelForControl(button10, "10", 0.6f, false, OBUtils.getInstance().standardTypeFace(), colourTextButtonNormal, this);
+        button10Label = OC_Generic.action_createLabelForControl(button10, "10", 0.6f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextButtonNormal, this);
         button10Label.setZPosition(button10.zPosition() + 0.1f);
         attachControl(button10Label);
         button10Label.hide();
@@ -158,7 +159,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         button100.setProperty("original_fill", button100.fillColor());
         button100.setProperty("original_stroke", button100.strokeColor());
         //
-        button100Label = OC_Generic.action_createLabelForControl(button100, "100", 0.6f, false, OBUtils.getInstance().standardTypeFace(), colourTextButtonNormal, this);
+        button100Label = OC_Generic.action_createLabelForControl(button100, "100", 0.6f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextButtonNormal, this);
         button100Label.setZPosition(button100.zPosition() + 0.1f);
         attachControl(button100Label);
         button100Label.hide();
@@ -204,7 +205,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         block100Template.hide();
         //
         numberBox = (OBPath) objectDict.get("number_box");
-        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "0000", 0.9f, false, OBUtils.getInstance().standardTypeFace(), colourTextNormal, this);
+        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "0000", 0.9f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         numberGrid = new ArrayList<>();
         numberGridLabels = new ArrayList<>();
         //
@@ -220,7 +221,7 @@ public class OC_CountingTo1000 extends OC_SectionController
             attachControl(box);
         }
         //
-        questionsForThirdPhase = OBUtils.getInstance().randomlySortedArray(numbers).subList(0, 5);
+        questionsForThirdPhase = OBUtils.randomlySortedArray(numbers).subList(0, 5);
         OBGroup grid = new OBGroup((List<OBControl>) (Object) numberGrid);
         grid.setPosition(new PointF(bounds().width() * 0.5f, bounds().height() * 0.4f));
         attachControl(grid);
@@ -541,7 +542,7 @@ public class OC_CountingTo1000 extends OC_SectionController
         List replayAudio = new ArrayList();
         replayAudio.addAll(((Map<String, List>) getAudioScene(currentEvent())).get("REPEAT"));
         replayAudio.add(number);
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(replayAudio, 300));
+        setReplayAudio(OBUtils.insertAudioInterval(replayAudio, 300));
     }
 
 
@@ -689,7 +690,7 @@ public class OC_CountingTo1000 extends OC_SectionController
                     }
                 }
                 String wrongAudio = getAudioForScene(currentEvent(), "INCORRECT").get(0);
-                List audio = OBUtils.getInstance().insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", questionsForThirdPhase.get(questionIndexForThirdPhase))), 300);
+                List audio = OBUtils.insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", questionsForThirdPhase.get(questionIndexForThirdPhase))), 300);
                 //
                 OBConditionLock audioLock = playAudioQueued(audio, false);
                 while (audioLock.conditionValue() != PROCESS_DONE)
@@ -711,7 +712,7 @@ public class OC_CountingTo1000 extends OC_SectionController
                 }
                 else
                 {
-                    audio = OBUtils.getInstance().insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", questionsForThirdPhase.get(questionIndexForThirdPhase))), 300);
+                    audio = OBUtils.insertAudioInterval(Arrays.asList(wrongAudio, String.format("n_%s", questionsForThirdPhase.get(questionIndexForThirdPhase))), 300);
                     //
                     thirdPhaseWrongAnswerCount = 0;
                     playAudioQueued(audio);

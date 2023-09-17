@@ -98,8 +98,8 @@ public class OC_IdenticalOnset extends OC_Onset
     public void setScenefinale()
     {
         loadEvent("finale");
-        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"),"180"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"),"180"));
+        font = OBUtils.StandardReadingFontOfSize(fontSize);
 
         OBControl r = objectDict.get("rect0");
         rimeLabel = createLabelText(onset,font,Color.BLACK);

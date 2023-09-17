@@ -27,7 +27,7 @@ public class OC_SentenceMake extends OC_PhraseSentenceMake
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.getInstance().coalesce(parameters.get("demo"),"false").equals("true");
+        showIntro = OBUtils.coalesce(parameters.get("demo"),"false").equals("true");
         componentDict = loadComponent("sentence",getLocalPath("sentences.xml"));
         OBControl tb = objectDict.get("textbox");
         textBoxOriginalPos = new PointF();

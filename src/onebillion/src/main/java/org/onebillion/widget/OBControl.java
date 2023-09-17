@@ -1118,7 +1118,7 @@ public class OBControl
         if (backgroundColor != 0)
         {
             Paint fillPaint = new Paint();
-            int col = OBUtils.getInstance().applyColourOpacity(backgroundColor, opacity());
+            int col = OBUtils.applyColourOpacity(backgroundColor, opacity());
             fillPaint.setColor(col);
             fillPaint.setStyle(Paint.Style.FILL);
             if (cornerRadius == 0)
@@ -1130,7 +1130,7 @@ public class OBControl
         {
             Paint strokePaint = new Paint();
             strokePaint.setStrokeWidth(borderWidth);
-            int col = OBUtils.getInstance().applyColourOpacity(borderColour, opacity());
+            int col = OBUtils.applyColourOpacity(borderColour, opacity());
             strokePaint.setColor(col);
             strokePaint.setStyle(Paint.Style.STROKE);
             if (cornerRadius == 0)
@@ -1362,7 +1362,7 @@ public class OBControl
             {
                 ColorShaderProgram colourShader = (ColorShaderProgram) renderer.colourProgram;
                 float col[] = {1, 1, 1, 1};
-                OBUtils.getInstance().getFloatColour(backgroundColor, col);
+                OBUtils.getFloatColour(backgroundColor, col);
                 float op = opacity();
                 for (int i = 0; i < 3; i++)
                     col[i] = col[i] * blendColour[i];
@@ -1887,7 +1887,7 @@ public class OBControl
         shadowOffsetY = soffsety;
         shadowOpacity = sopacity;
         shadowColour = scolour;
-        OBUtils.getInstance().setFloatColour( Color.red(scolour) / 255.0f,
+        OBUtils.setFloatColour( Color.red(scolour) / 255.0f,
                 Color.green(scolour) / 255.0f,
                 Color.blue(scolour) / 255.0f, Color.alpha(scolour)/255.0f, shadowBlendColour);
 
@@ -1968,10 +1968,10 @@ public class OBControl
         highlightColour = colour;
         blendMode = mode;
       /*  float alpha = Color.alpha(colour) / 255.0f;
-        OBUtils.getInstance().setFloatColour(alpha * Color.red(colour) / 255.0f,
+        OBUtils.setFloatColour(alpha * Color.red(colour) / 255.0f,
                 alpha * Color.green(colour) / 255.0f,
                 alpha * Color.blue(colour) / 255.0f, 1, blendColour);*/
-        OBUtils.getInstance().setFloatColour( Color.red(colour) / 255.0f,
+        OBUtils.setFloatColour( Color.red(colour) / 255.0f,
                  Color.green(colour) / 255.0f,
                  Color.blue(colour) / 255.0f, Color.alpha(colour)/255.0f, blendColour);
         if (hasTexturedParent())
@@ -2159,7 +2159,7 @@ public class OBControl
         float op = (Float)attrs.get("shadowOpacity");
         float x = (Float)attrs.get("shadowXOffset");
         float y = (Float)attrs.get("shadowYOffset");
-        int col = OBUtils.getInstance().coalesce((Integer)attrs.get("shadowColor"),0);
+        int col = OBUtils.coalesce((Integer)attrs.get("shadowColor"),0);
         setShadow(rad,op,x,y,col);
     }
 

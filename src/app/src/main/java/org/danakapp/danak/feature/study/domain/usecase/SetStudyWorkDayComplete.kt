@@ -5,10 +5,26 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
+
+/**
+ * This class is responsible for marking a study work day as complete for a given user and list.
+ * It uses the [StudyRepository] to update the study work day status.
+ *
+ * @param logger The logger used for error reporting.
+ * @param studyRepository The repository used to access study data.
+ */
 class SetStudyWorkDayComplete @Inject constructor(
     private val logger: Logger,
     private val studyRepository: StudyRepository
 ) {
+
+    /**
+     * Marks a study work day as complete for a given user and list.
+     *
+     * @param userId The ID of the user.
+     * @param listId The ID of the list.
+     *
+     */
     suspend operator fun invoke(userId: Long, listId: Long) {
         try {
             studyRepository.setStudyWorkDayComplete(userId, listId)

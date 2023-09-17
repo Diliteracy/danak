@@ -104,7 +104,7 @@ public class OC_Shapes_S2 extends OC_Generic_SelectCorrectObject
         {
             OBPath clone = (OBPath) shape.copy();
             clone.setLineWidth(applyGraphicScale(10));
-            clone.setFillColor(OBUtils.getInstance().colorFromRGBString("251,9,250"));
+            clone.setFillColor(OBUtils.colorFromRGBString("251,9,250"));
             shape.setProperty("clone", clone);
             clone.disable();
             clone.sizeToBoundingBoxIncludingStroke();

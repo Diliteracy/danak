@@ -28,7 +28,7 @@ public class OC_Lg2 extends OC_Lg
         super.prepare();
         tempLetterPhonemes = new ArrayMap<>();
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
 
         String[] letterParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -41,7 +41,7 @@ public class OC_Lg2 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(phonemesForLetters(parameters.get("distractors").split(",")));
 
-        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
+        int size = OBUtils.getIntValue(parameters.get("size"));
         if(letterParams1a != null)
         {
             setupEventForLearning(phonemesForLetters(letterParams1a),size);

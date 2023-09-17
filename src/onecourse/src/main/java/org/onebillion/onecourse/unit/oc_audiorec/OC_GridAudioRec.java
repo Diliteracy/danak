@@ -37,8 +37,8 @@ public class OC_GridAudioRec extends OC_AudioRecSection
         setStatus(STATUS_BUSY);
         super.prepare();
         String[] sizes = parameters.get("size").split(",");
-        gridSizeX = OBUtils.getInstance().getIntValue(sizes[0]);
-        gridSizeY = OBUtils.getInstance().getIntValue(sizes[1]);
+        gridSizeX = OBUtils.getIntValue(sizes[0]);
+        gridSizeY = OBUtils.getIntValue(sizes[1]);
         loadEvent("master");
         currentMode = MODE_WORD;
         String mode = parameters.get("mode");
@@ -113,7 +113,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
     {
         if(currentMode == MODE_NUMBER)
         {
-            int num = OBUtils.getInstance().getIntValue(targetPhoneme.text);
+            int num = OBUtils.getIntValue(targetPhoneme.text);
             if(num <= 10)
                 recordDuration = 3;
             else if(num <100)
@@ -171,7 +171,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
         {
             for(int i=0; i<targets.length; i++)
             {
-                int rangeCount = OBUtils.getInstance().getIntValue(targets[i]);
+                int rangeCount = OBUtils.getIntValue(targets[i]);
                 int from = (int)Math.pow(10,i);
                 int to = (int)Math.pow(10,i+1)-1;
                 if(to > 700)
@@ -188,7 +188,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
                 for(int j=0; j<rangeCount; j++)
                 {
                     if(j%numList.size() == 0)
-                        randNumList = OBUtils.getInstance().randomlySortedArray(numList);
+                        randNumList = OBUtils.randomlySortedArray(numList);
                     int number =randNumList.get(j%randNumList.size()).intValue();
                     String audioId = String.format("n_%s",number);
                     OBPhoneme pho = new OBPhoneme(String.format("%s",number),audioId);
@@ -198,8 +198,8 @@ public class OC_GridAudioRec extends OC_AudioRecSection
         }
         else
         {
-            Map<String,OBPhoneme> componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
-            for(String wordId : OBUtils.getInstance().randomlySortedArray(Arrays.asList(targets)))
+            Map<String,OBPhoneme> componentDict = OBUtils.LoadWordComponentsXML(true);
+            for(String wordId : OBUtils.randomlySortedArray(Arrays.asList(targets)))
             {
                 if(componentDict.get(wordId) != null)
                 {
@@ -218,7 +218,7 @@ public class OC_GridAudioRec extends OC_AudioRecSection
             {
                 OBPhoneme phoneme = phonemes.get(index%phonemes.size());
                 index++;
-                OBLabel label = new OBLabel(phoneme.text,OBUtils.getInstance().StandardReadingFontOfSize(currentMode != MODE_NUMBER ? 40 : 60));
+                OBLabel label = new OBLabel(phoneme.text,OBUtils.StandardReadingFontOfSize(currentMode != MODE_NUMBER ? 40 : 60));
                 label.setColour(Color.BLACK);
                 label.setPosition(box.position());
                 attachControl(label);

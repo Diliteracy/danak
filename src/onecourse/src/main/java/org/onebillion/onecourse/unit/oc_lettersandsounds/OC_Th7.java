@@ -29,7 +29,7 @@ public class OC_Th7 extends OC_TalkingHead
 
     public void miscSetUp ()
     {
-        wordComponents = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordComponents = OBUtils.LoadWordComponentsXML(true);
         //
         textSize = Float.parseFloat(eventAttributes.get("textsize"));
         breakdown_syllable = parameters.get("breakdown").equals("syllable");

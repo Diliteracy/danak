@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -327,7 +328,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
 
     public void startScene() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(eventAttributes.get("drag")))
+        if(OBUtils.getBooleanValue(eventAttributes.get("drag")))
         {
             OBMisc.doSceneAudio(4,setStatus(STATUS_WAITING_FOR_DRAG),this);
         }
@@ -426,7 +427,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
     {
         ((OBPath)control).sizeToBoundingBoxIncludingStroke();
         control.setBottom(objectDict.get("bottombar").top());
-        int size = OBUtils.getInstance().getIntValue((String)control.attributes().get("size"));
+        int size = OBUtils.getIntValue((String)control.attributes().get("size"));
         List<OBControl> arr = new ArrayList<>();
         for(int i = 1; i <= size; i++)
         {
@@ -444,7 +445,7 @@ public class OC_Numberlines_S1o extends OC_SectionController
             arr.add(con);
         }
 
-        OBLabel label = new OBLabel(String.format("%s",size), OBUtils.getInstance().standardTypeFace(), 60*arr.get(0).height()/41.5f);
+        OBLabel label = new OBLabel(String.format("%s",size), AssetUtils.INSTANCE.getStandardTypeFace(), 60*arr.get(0).height()/41.5f);
         label.setPosition(OB_Maths.locationForRect(0.5f,2f,arr.get(0).getWorldFrame()));
         label.setZPosition(1.5f);
         label.setColour(Color.BLACK);

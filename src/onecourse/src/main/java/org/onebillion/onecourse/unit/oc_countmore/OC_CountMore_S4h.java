@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -49,7 +50,7 @@ public class OC_CountMore_S4h extends OC_SectionController
             OBGroup control = (OBGroup) objectDict.get(String.format("obj_%s", i));
             //OBControl img = control.renderedImageControl();
             //control.setPosition(OBMisc.copyPoint(control.position()));
-            OBLabel label = new OBLabel((String) control.attributes().get("num"), OBUtils.getInstance().standardTypeFace(), 65.0f * control.height() / 131.0f);
+            OBLabel label = new OBLabel((String) control.attributes().get("num"), AssetUtils.INSTANCE.getStandardTypeFace(), 65.0f * control.height() / 131.0f);
             label.setColour(Color.BLACK);
             control.setZPosition(1);
             label.setZPosition(2);

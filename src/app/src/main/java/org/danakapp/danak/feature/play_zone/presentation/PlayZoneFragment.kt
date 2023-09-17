@@ -28,6 +28,14 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+/**
+ * This class represents a fragment for the play zone screen.
+ *
+ * It extends the [Fragment] class and is annotated with [@AndroidEntryPoint] to enable dependency injection.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class PlayZoneFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
@@ -95,6 +103,7 @@ class PlayZoneFragment : Fragment() {
                                 menu.sayIntroduction()
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
+                                clearFragmentResult(Constants.LIBRARY_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.LIBRARY_REQUEST_KEY
                                 ) { _, bundle ->
@@ -115,6 +124,8 @@ class PlayZoneFragment : Fragment() {
                                 )
                             }
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.UNIT_REQUEST_KEY
                                 ) { _, bundle ->

@@ -129,7 +129,7 @@ public class ConfigManager {
 
     public int getSkinColour(int offset) {
         int index = (localisationSkinColourIndex + offset) % skinColours.size();
-        return OBUtils.getInstance().colorFromRGBString(skinColours.get(index));
+        return OBUtils.colorFromRGBString(skinColours.get(index));
     }
 
     public HashMap<String, Float> getSfxVolumes() {
@@ -191,8 +191,8 @@ public class ConfigManager {
         while (mainFolderTokens.hasMoreTokens()) {
             String token = mainFolderTokens.nextToken();
             //
-            if (OBUtils.getInstance().lastPathComponent(OBUtils.getInstance().stringByDeletingLastPathComponent(token)).equals("books")) {
-                String extraFolder = OBUtils.getInstance().stringByDeletingLastPathComponent(OBUtils.getInstance().stringByDeletingLastPathComponent(token));
+            if (OBUtils.lastPathComponent(OBUtils.stringByDeletingLastPathComponent(token)).equals("books")) {
+                String extraFolder = OBUtils.stringByDeletingLastPathComponent(OBUtils.stringByDeletingLastPathComponent(token));
                 //
                 result.add(extraFolder);
             }
@@ -219,7 +219,7 @@ public class ConfigManager {
             for (String dir : searchPaths) {
                 if (dir == null) continue;
                 //
-                String newPath = OBUtils.getInstance().stringByAppendingPathComponent(OBUtils.getInstance().stringByAppendingPathComponent(dir, "local"), availableLanguage);
+                String newPath = OBUtils.stringByAppendingPathComponent(OBUtils.stringByAppendingPathComponent(dir, "local"), availableLanguage);
                 result.add(newPath);
             }
         }
@@ -227,7 +227,7 @@ public class ConfigManager {
         for (String dir : searchPaths) {
             if (dir == null) continue;
             //
-            String newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, "sfx");
+            String newPath = OBUtils.stringByAppendingPathComponent(dir, "sfx");
             result.add(newPath);
         }
         //
@@ -242,7 +242,7 @@ public class ConfigManager {
             for (String dir : searchPaths) {
                 if (dir == null) continue;
                 //
-                String newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, resolution);
+                String newPath = OBUtils.stringByAppendingPathComponent(dir, resolution);
                 result.add(newPath);
             }
         }
@@ -256,7 +256,7 @@ public class ConfigManager {
         for (String dir : searchPaths) {
             if (dir == null) continue;
             //
-            String newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, "config");
+            String newPath = OBUtils.stringByAppendingPathComponent(dir, "config");
             result.add(newPath);
         }
         //
@@ -270,7 +270,7 @@ public class ConfigManager {
         for (String dir : searchPaths) {
             if (dir == null) continue;
             //
-            String newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, "img/vector");
+            String newPath = OBUtils.stringByAppendingPathComponent(dir, "img/vector");
             result.add(newPath);
         }
         //
@@ -284,10 +284,10 @@ public class ConfigManager {
         for (String dir : searchPaths) {
             if (dir == null) continue;
             //
-            String newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, "/img/movies");
+            String newPath = OBUtils.stringByAppendingPathComponent(dir, "/img/movies");
             result.add(newPath);
             //
-            newPath = OBUtils.getInstance().stringByAppendingPathComponent(dir, String.format("/local/%s", languageCode));
+            newPath = OBUtils.stringByAppendingPathComponent(dir, String.format("/local/%s", languageCode));
             result.add(newPath);
         }
         //

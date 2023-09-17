@@ -62,14 +62,14 @@ public class OC_Onset extends OC_Reading {
 
     public void miscSetUp() {
         loadEvent("mastera");
-        showDemo = OBUtils.getInstance().coalesce(parameters.get("demo"), "false").equals("true");
-        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic"), "true").equals("true");
+        showDemo = OBUtils.coalesce(parameters.get("demo"), "false").equals("true");
+        showPic = OBUtils.coalesce(parameters.get("showpic"), "true").equals("true");
         rime = new PersianEngineWrapper().reshapeRime(parameters.get("rime"),true);
         wordIDs = Arrays.asList(parameters.get("words").split(","));
-        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"), "56"));
+        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "56"));
         letterSpacing = 0;
-        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        font = OBUtils.StandardReadingFontOfSize(fontSize);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
 
         currNo = 0;
         events = new ArrayList<>(Arrays.asList("c2,d,e".split(",")));
@@ -190,7 +190,7 @@ public class OC_Onset extends OC_Reading {
     }
 
     public void positionBottomLabels() {
-        List<OBLabel> labs = OBUtils.getInstance().randomlySortedArray(bottomLabels);
+        List<OBLabel> labs = OBUtils.randomlySortedArray(bottomLabels);
         List<OARSpacer> comps = new ArrayList<>();
         comps.add(new OARSpacer(false, 2f, null));
         OARSpacer spacer = null;
@@ -381,14 +381,14 @@ public class OC_Onset extends OC_Reading {
     }
 
     public void setScenei2() {
-        finalList = OBUtils.getInstance().RandomIndexesTo(labelList.size());
+        finalList = OBUtils.RandomIndexesTo(labelList.size());
         currNo = 0;
     }
 
     public void setScenefinale() {
         loadEvent("finale");
-        fontSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize"), "180"));
-        font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        fontSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize"), "180"));
+        font = OBUtils.StandardReadingFontOfSize(fontSize);
 
         OBControl r = objectDict.get("rect0");
         rimeLabel = createLabelText(rime, font, Color.BLACK);
@@ -617,7 +617,7 @@ public class OC_Onset extends OC_Reading {
 
     public void scatterLabels() throws Exception {
         RectF largerect = objectDict.get("largerect").frame();
-        List<OBControl> rects = OBUtils.getInstance().randomlySortedArray(filterControls("smallrect.*").subList(0, labelList.size()));
+        List<OBControl> rects = OBUtils.randomlySortedArray(filterControls("smallrect.*").subList(0, labelList.size()));
         List anims = new ArrayList<>();
         for (int i = 0; i < labelList.size(); i++) {
             OBLabel lab = labelList.get(i);
@@ -629,7 +629,7 @@ public class OC_Onset extends OC_Reading {
             else if (pos.x + w > (largerect.right))
                 pos.x = ((largerect.right) - w);
             float offset = applyGraphicScale(250);
-            Path bez = OBUtils.getInstance().SimplePath(lab.position(), pos, offset);
+            Path bez = OBUtils.SimplePath(lab.position(), pos, offset);
             OBAnim anim = OBAnim.pathMoveAnim(lab, bez, false, 0);
             anims.add(anim);
         }
@@ -786,7 +786,7 @@ public class OC_Onset extends OC_Reading {
         float offset = applyGraphicScale(140);
         if (startpos.x > bounds().width() / 2)
             offset = -offset;
-        Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
+        Path bez = OBUtils.SimplePath(startpos, endpos, offset);
         OBAnim anim = OBAnim.pathMoveAnim(lab, bez, false, 0);
         OBAnimationGroup.runAnims(Arrays.asList(anim), 0.35, true, OBAnim.ANIM_EASE_IN, null);
     }

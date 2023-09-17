@@ -9,7 +9,7 @@ import org.danakapp.danak.core.database.entity.UnitEntity
 @Dao
 interface UnitDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertUnits(units: List<UnitEntity?>?)
+    suspend fun insertUnits(units: List<UnitEntity?>?)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertUnit(unit: UnitEntity?)

@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,7 +27,14 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.onebillion.utils.OBLogger
 
-
+/**
+ * This class represents a startup fragment in an Android application.
+ *
+ * It extends the [Fragment] class and is annotated with @AndroidEntryPoint to enable dependency injection using Hilt.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
@@ -63,6 +71,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                        StartupFragmentDirections
+                            .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
                         StartupFragmentDirections
                             .actionGlobalUserManagementFragment(event.sessionData)
@@ -81,6 +92,9 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
                         StartupFragmentDirections
                             .actionGlobalAboutUsFragment(event.sessionData)
+                    is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
+                        StartupFragmentDirections
+                            .actionGlobalInAppUpdateFragment()
                 }
                 findNavController().navigate(destination)
             }
@@ -91,6 +105,8 @@ class StartupFragment : Fragment() {
         ) { permissionRequestsResult ->
             if (permissionRequestsResult.values.all { isGranted -> isGranted == true }) {
                 viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+                viewModel.startProgressReportWorker()
+                viewModel.startInAppUpdateWorker()
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -109,6 +125,8 @@ class StartupFragment : Fragment() {
         }
         if (isAllPermissionGranted()) {
             viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+            viewModel.startProgressReportWorker()
+            viewModel.startInAppUpdateWorker()
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }

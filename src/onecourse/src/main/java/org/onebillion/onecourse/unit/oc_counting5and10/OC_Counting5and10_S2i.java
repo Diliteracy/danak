@@ -328,21 +328,21 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
     {
         OBControl button = objectDict.get("button");
         button.disable();
-        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("171,97,99"));
+        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("171,97,99"));
     }
 
     public void action_button_enable()
     {
         OBControl button = objectDict.get("button");
         button.enable();
-        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("192,34,40"));
+        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("192,34,40"));
     }
 
 
     public void action_button_hilite()
     {
         OBControl button = objectDict.get("button");
-        OC_Generic.colourObject(button, OBUtils.getInstance().colorFromRGBString("120,14,20"));
+        OC_Generic.colourObject(button, OBUtils.colorFromRGBString("120,14,20"));
     }
 
 
@@ -354,11 +354,11 @@ public class OC_Counting5and10_S2i extends OC_Generic_Event
         {
             if (number.equals(box))
             {
-                number.setFillColor(OBUtils.getInstance().colorFromRGBString("189,255,124"));
+                number.setFillColor(OBUtils.colorFromRGBString("189,255,124"));
             }
             else
             {
-                number.setFillColor(OBUtils.getInstance().colorFromRGBString("255,255,255"));
+                number.setFillColor(OBUtils.colorFromRGBString("255,255,255"));
             }
         }
         unlockScreen();

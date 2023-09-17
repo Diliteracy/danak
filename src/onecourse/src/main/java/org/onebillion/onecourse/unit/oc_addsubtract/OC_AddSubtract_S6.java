@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -58,13 +59,13 @@ public class OC_AddSubtract_S6 extends OC_SectionController
         alien.setScreenMaskControl(alienMask);
         float fontSize = 60 * objectDict.get("eq_background").height()/79.0f;
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
-        List<OBControl> controls =  OBUtils.getInstance().randomlySortedArray(filterControls("obj_.*"));
+        List<OBControl> controls =  OBUtils.randomlySortedArray(filterControls("obj_.*"));
 
         for(OBControl control : controls)
         {
             ((OBPath)control).sizeToBoundingBoxIncludingStroke();
             String[] eqParts = ((String)control.attributes().get("equation")).split(" ");
-            OBLabel label = new OBLabel(eqParts[eqParts.length-1],OBUtils.getInstance().standardTypeFace(),fontSize); label.setColour(eventColour.get("num"));
+            OBLabel label = new OBLabel(eqParts[eqParts.length-1], AssetUtils.INSTANCE.getStandardTypeFace(),fontSize); label.setColour(eventColour.get("num"));
             String[] loc = ((String)control.attributes().get("num_loc")).split(",");
             label.setPosition(OB_Maths.locationForRect(Float.valueOf(loc[0]),Float.valueOf(loc[1]), control.getWorldFrame()));
             attachControl(label);
@@ -90,7 +91,7 @@ public class OC_AddSubtract_S6 extends OC_SectionController
 
         OBPath path = (OBPath)puzzleTargets.get(0);
         lowlightColour = path.fillColor();
-        highlightColour = OBUtils.getInstance().highlightedColour(path.fillColor());
+        highlightColour = OBUtils.highlightedColour(path.fillColor());
         setSceneXX(currentEvent());
     }
 

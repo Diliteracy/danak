@@ -9,9 +9,23 @@ import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import javax.inject.Inject
 import kotlin.math.ceil
 
+/**
+ * This class represents a use case for retrieving the count of pages.
+ * It is responsible for calculating the number of pages based on the unit count per session.
+ *
+ * @see ExploreRepository
+ */
 class GetPagesCount @Inject constructor(
     private val exploreRepository: ExploreRepository
 ) {
+
+    /**
+     * Retrieves the count of pages based on the provided parameters.
+     *
+     * @param listId The ID of the list to calculate pages count for.
+     * @param unitCountPerSession The number of units per session.
+     * @return A Resource object containing the count of pages as an integer.
+     */
     suspend operator fun invoke(listId: Long, unitCountPerSession: Int): Resource<Int> {
         return try {
             val unitsCount = exploreRepository.getUnitsCount(listId)

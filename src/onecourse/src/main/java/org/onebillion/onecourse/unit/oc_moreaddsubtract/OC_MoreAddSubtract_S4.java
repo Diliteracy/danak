@@ -45,15 +45,15 @@ public class OC_MoreAddSubtract_S4 extends OC_SectionController
         loadEvent(String.format("master%s",startEvent));
         eventColour = new ArrayMap<>();
         eventColour = OBMisc.loadEventColours(this);
-        eventColour.put("hdiv", OBUtils.getInstance().highlightedColour(eventColour.get("div")));
-        eventColour.put("hmain",OBUtils.getInstance().highlightedColour(eventColour.get("main")));
+        eventColour.put("hdiv", OBUtils.highlightedColour(eventColour.get("div")));
+        eventColour.put("hmain",OBUtils.highlightedColour(eventColour.get("main")));
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
         OBMisc.checkAndUpdateFinale(this);
         OBGroup arrow = (OBGroup)objectDict.get("arrowhead");
         arrow.objectDict.get("background").setFillColor(eventColour.get("equation"));
-        freeMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("freemode"));
-        subtractMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("subtractmode"));
-        eventColour.put("equation",OBUtils.getInstance().colorFromRGBString(eventAttributes.get("colour_equation")));
+        freeMode = OBUtils.getBooleanValue(eventAttributes.get("freemode"));
+        subtractMode = OBUtils.getBooleanValue(eventAttributes.get("subtractmode"));
+        eventColour.put("equation",OBUtils.colorFromRGBString(eventAttributes.get("colour_equation")));
         setSceneXX(currentEvent());
 
         if(!freeMode)
@@ -234,7 +234,7 @@ public class OC_MoreAddSubtract_S4 extends OC_SectionController
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if(freeMode && currentIndex == correctNum && getAudioForScene(currentEvent(),"REMINDER") != null)
                 {
-                    reprompt(time, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),"REMINDER"), 300), 4);
+                    reprompt(time, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),"REMINDER"), 300), 4);
                 }
 
             }

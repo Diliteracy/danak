@@ -24,8 +24,8 @@ public class OC_PhraseRead extends OC_PhraseSentenceRead
     public void miscSetUp()
     {
         loadEvent("mastera");
-        showIntro = OBUtils.getInstance().coalesce(parameters.get("intro"),"false").equals("true");
-        lrDemoRequired = OBUtils.getInstance().coalesce(parameters.get("lrdemo"),"false").equals("true");
+        showIntro = OBUtils.coalesce(parameters.get("intro"),"false").equals("true");
+        lrDemoRequired = OBUtils.coalesce(parameters.get("lrdemo"),"false").equals("true");
 
         componentDict = loadComponent("phrase",getLocalPath("phrases.xml"));
         OBControl tb = objectDict.get("textbox");

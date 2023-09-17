@@ -40,9 +40,9 @@ public class OC_Count100_S2 extends OC_SectionController
 
         events = Arrays.asList(eventAttributes.get("scenes1").split(","));
 
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hiliteColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hiliteColour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        OC_Count100_Additions.drawGrid(5,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numColour,false,this);
 
         OC_Count100_Additions.loadNumbersAudio(this);
 
@@ -309,6 +309,6 @@ public class OC_Count100_S2 extends OC_SectionController
         Map<String,Object> map = (Map<String,Object>)(Object)controller.eventsDict.get("colours");
         Map<String,String> attrs = (Map<String,String>)(Object)map.get("attrs");
 
-        return OBUtils.getInstance().colorFromRGBString(attrs.get(String.format("col%s",index)));
+        return OBUtils.colorFromRGBString(attrs.get(String.format("col%s",index)));
     }
 }

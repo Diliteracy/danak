@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -39,7 +40,7 @@ public class OBMisc
         {
             if(key.startsWith("colour_"))
             {
-                map.put(key.substring(7),OBUtils.getInstance().colorFromRGBString(controller.eventAttributes.get(key)));
+                map.put(key.substring(7),OBUtils.colorFromRGBString(controller.eventAttributes.get(key)));
             }
         }
 
@@ -54,15 +55,15 @@ public class OBMisc
 
         List<String> repeatAudio = controller.getAudioForScene(event,repeat);
         if(repeatAudio != null && repeatAudio.size() > 0)
-            controller.setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeatAudio,300));
+            controller.setReplayAudio(OBUtils.insertAudioInterval(repeatAudio,300));
         else
-            controller.setReplayAudio(OBUtils.getInstance().insertAudioInterval(controller.getAudioForScene(event,String.format("REPEAT%s",postfix)),300));
+            controller.setReplayAudio(OBUtils.insertAudioInterval(controller.getAudioForScene(event,String.format("REPEAT%s",postfix)),300));
 
         controller.playAudioQueuedScene(event,prompt,0.3f,true);
 
         List<String> remindAudio = controller.getAudioForScene(event,remind);
         if(remindDelay > 0 && remindAudio != null && remindAudio.size() > 0)
-            controller.reprompt(statusTime,OBUtils.getInstance().insertAudioInterval(remindAudio,300),remindDelay);
+            controller.reprompt(statusTime,OBUtils.insertAudioInterval(remindAudio,300),remindDelay);
 
     }
 
@@ -109,7 +110,7 @@ public class OBMisc
     public static void loadNumbersFrom(int from,int to, int colour, String name, String prefix, OBSectionController controller)
     {
         OBControl box = controller.objectDict.get(name);
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         float fontSize = 60*box.height()/62.0f;
 
         for(int i = from; i <= to; i++)
@@ -152,7 +153,7 @@ public class OBMisc
 
     public static void insertLabelIntoGroup(OBGroup group, int num, float size, int colour, PointF position, OBSectionController controller)
     {
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(String.format("%s",num),font,size);
         label.setColour(colour);
         label.setScale(1.0f/group.scale());
@@ -216,7 +217,7 @@ public class OBMisc
             box.setBorderWidth(controller.applyGraphicScale(2));
             box.setPosition(OB_Maths.locationForRect(1.0f/(to-from+1)*(i-from),0.5f,numbox.frame()));
             box.setLeft(numbox.position().x - ((to-from+1)/2.0f *(box.width() - box.borderWidth)) + (box.width() - box.borderWidth)*(i-from)*1.0f);
-            OBLabel label = new OBLabel(String.format("%s",i),OBUtils.getInstance().standardTypeFace(),65.0f*numbox.height()/85.0f); label.setColour(Color.BLACK);
+            OBLabel label = new OBLabel(String.format("%s",i),AssetUtils.INSTANCE.getStandardTypeFace(),65.0f*numbox.height()/85.0f); label.setColour(Color.BLACK);
             label.setPosition(copyPoint(box.position()));
             label.setColour(labelColour);
             OBGroup group = new OBGroup(Arrays.asList(box,label));
@@ -277,7 +278,7 @@ public class OBMisc
         {
             if(key.startsWith("colour_"))
             {
-                int colour = OBUtils.getInstance().colorFromRGBString((String)obj.attributes().get(key));
+                int colour = OBUtils.colorFromRGBString((String)obj.attributes().get(key));
                 String layer = key.replaceAll("colour_","");
                 for (OBControl con: obj.filterMembers(String.format("%s.*", layer)))
                 {

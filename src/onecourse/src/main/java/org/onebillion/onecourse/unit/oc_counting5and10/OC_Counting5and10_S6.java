@@ -404,7 +404,7 @@ public class OC_Counting5and10_S6 extends OC_Generic_Event
             }
             unlockScreen();
             //
-            selectedColour = OBUtils.getInstance().colorFromRGBString((String) paintpot.attributes().get("fill"));
+            selectedColour = OBUtils.colorFromRGBString((String) paintpot.attributes().get("fill"));
             //
             setStatus(STATUS_AWAITING_CLICK);
         }

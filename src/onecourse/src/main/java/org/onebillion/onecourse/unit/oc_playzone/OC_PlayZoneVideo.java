@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -29,6 +29,7 @@ import org.onebillion.widget.OBPath;
 import org.onebillion.widget.OBVideoPlayer;
 
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
@@ -70,8 +71,8 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         List<String> files = PlayZoneMediaUtils.mediasNamesForNewFile(MEDIA_VIDEO);
         thumbnalFileName = files.get(0);
         videoFileName = files.get(1);
-        thumbnailFilePath = FileUtils.getInstance().pathToMedia(thumbnalFileName);
-        videoFilePath = FileUtils.getInstance().pathToMedia(videoFileName);
+        thumbnailFilePath = AssetUtils.INSTANCE.getPathToMedia(thumbnalFileName);
+        videoFilePath = AssetUtils.INSTANCE.getPathToMedia(videoFileName);
 
         videoPlayer = new OBVideoPlayer(screenView.frame(), this, true, false);
         videoRecorder = new OBVideoRecorder(videoFilePath, this);
@@ -101,7 +102,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
             cameraManager.onPause();
             videoRecorder.onPause();
             videoPlayer.cleanUp(OBMainViewController.getInstance().getRenderer());
-            FileUtils.getInstance().deleteEmptyFilesInFolder("pzvideo");
+            AssetUtils.INSTANCE.deleteEmptyFilesInPlayZoneVideoDirectory();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -129,7 +130,6 @@ public class OC_PlayZoneVideo extends OC_SectionController {
                     toggleVideoOrientation();
                     setStatus(STATUS_AWAITING_CLICK);
                 });
-
             } else if (finger(0, 2, Arrays.asList(objectDict.get("recording_button")), pt) != null) {
                 setStatus(STATUS_BUSY);
                 final OBGroup button = (OBGroup) objectDict.get("recording_button");
@@ -253,7 +253,7 @@ public class OC_PlayZoneVideo extends OC_SectionController {
         });
     }
 
-    public Bitmap getFirstFrameForVideo(String vidPath) {
+    public Bitmap getFirstFrameForVideo(String vidPath) throws IOException {
         MediaMetadataRetriever mmr = new MediaMetadataRetriever();
         mmr.setDataSource(vidPath);
         Bitmap bitmap = mmr.getFrameAtTime(0);

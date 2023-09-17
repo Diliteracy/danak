@@ -4,6 +4,7 @@ import android.content.res.AssetFileDescriptor;
 import android.media.MediaRecorder;
 import android.net.Uri;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.utils.OBUtils;
 
@@ -142,12 +143,12 @@ public class OBAudioRecorder {
             if(audioRecorded())
             {
                 long audioStart = timeFirstSound-timeRecordingStart;
-                player.startPlayingAtTime(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath), audioStart-400>0?audioStart-400:0);
+                player.startPlayingAtTime(OBUtils.getAssetFileDescriptorForPath(recordedPath), audioStart-400>0?audioStart-400:0);
             }
             else
             {
                 long audioStart = 5000 - expectedAudioLength;
-                player.startPlayingAtTime(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath),audioStart>0?audioStart:0);
+                player.startPlayingAtTime(OBUtils.getAssetFileDescriptorForPath(recordedPath),audioStart>0?audioStart:0);
             }
         }
     */
@@ -162,7 +163,7 @@ public class OBAudioRecorder {
             endTime = timeLastSound - timeRecordingStart + 400;
             waitTime = endTime - startTime;
         }
-        player.startPlayingAtTimeVolume(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath), startTime, 1.0f);
+        player.startPlayingAtTimeVolume(AssetUtils.INSTANCE.getAssetFileDescriptorForPath(recordedPath), startTime, 1.0f);
         sectionControllerWeakReference.get().waitForSecs(waitTime / 1000f);
         player.stopPlaying(true);
     }
@@ -183,14 +184,12 @@ public class OBAudioRecorder {
             endTime = timeLastSound - timeRecordingStart + 400;
             waitTime = endTime - startTime;
         }
-        String assetsType = OBUtils.getInstance().getAssetManager().getAssetType();
-        if (assetsType.equals("download") || assetsType.equals("dev")){
-            AssetFileDescriptor fd = OBUtils.getInstance().getContentResolver()
-                    .openAssetFileDescriptor(Uri.fromFile(new
-                            File(recordedPath)), "r");
-            player.startPlayingAtTimeVolume(fd, startTime, 1.0f);
-        }else
-            player.startPlayingAtTimeVolume(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath), startTime, 1.0f);
+
+        AssetFileDescriptor fd = AssetUtils.INSTANCE.openAssetFileDescriptor(
+                Uri.fromFile(new File(recordedPath)), "r"
+        );
+        player.startPlayingAtTimeVolume(fd, startTime, 1.0f);
+
         sectionControllerWeakReference.get().waitForSecs(waitTime / 1000f);
         player.stopPlaying(true);
     }

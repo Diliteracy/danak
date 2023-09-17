@@ -54,10 +54,10 @@ public class OC_Pws extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master");
-        showDemo = OBUtils.getInstance().getBooleanValue(parameters.get("demo"));
+        showDemo = OBUtils.getBooleanValue(parameters.get("demo"));
         eventColours = new ArrayMap<>();
         eventColours = OBMisc.loadEventColours(this);
-        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        componentDict = OBUtils.LoadWordComponentsXML(true);
         loadEvent(eventName());
         eventColours.putAll(OBMisc.loadEventColours(this));
         wordBag = new OC_WordBag((OBGroup)objectDict.get("word_bag"),this);
@@ -95,7 +95,7 @@ public class OC_Pws extends OC_SectionController
     public void setScenefind_1()
     {
         currentMode = MODE_FIND;
-        targetLabels = OBUtils.getInstance().randomlySortedArray(targetLabels);
+        targetLabels = OBUtils.randomlySortedArray(targetLabels);
         for(OBControl con : targetLabels)
             con.enable();
         targetIndex = 0;
@@ -404,7 +404,7 @@ public class OC_Pws extends OC_SectionController
         if(sceneAudio != null)
             audios.addAll(sceneAudio);
         audios.add(wordAudio);
-        return OBUtils.getInstance().insertAudioInterval(audios, 300);
+        return OBUtils.insertAudioInterval(audios, 300);
     }
 
     public void animateTargetWobble() throws Exception
@@ -456,7 +456,7 @@ public class OC_Pws extends OC_SectionController
         screenLabels = new ArrayList<>();
         targetLabels = new ArrayList<>();
         targetLabelsDict = new ArrayMap<>();
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(60);
+        OBFont font = OBUtils.StandardReadingFontOfSize(60);
         int index = 1;
         float minScale = 1;
         for(String phonemeid : phonemes)
@@ -500,7 +500,7 @@ public class OC_Pws extends OC_SectionController
         }
         scaleLabels(targetLabels,minScale);
         scaleLabels(screenLabels,minScale);
-        targetLabels = OBUtils.getInstance().randomlySortedArray(targetLabels);
+        targetLabels = OBUtils.randomlySortedArray(targetLabels);
         wordBag.prepareWithObjects((List<OBControl>)(Object)targetLabels);
     }
 

@@ -7,7 +7,7 @@ interface ExploreRepository {
      * Returns units count of given list.
      *
      * @param listId
-     * @return
+     * @return number of units in specific list
      */
     suspend fun getUnitsCount(listId: Long): Int
 

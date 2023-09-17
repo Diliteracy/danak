@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -46,9 +47,9 @@ public class OC_Fc1 extends OC_Wordcontroller
     public void miscSetUp()
     {
         zDist = applyGraphicScale(Z_DIST);
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        wordDict = OBUtils.LoadWordComponentsXML(true);
         String ws = parameters.get("words");
-        words = OBUtils.getInstance().randomlySortedArray(Arrays.asList(ws.split(",")));
+        words = OBUtils.randomlySortedArray(Arrays.asList(ws.split(",")));
         currNo = 0;
         cardStuff();
     }
@@ -75,7 +76,7 @@ public class OC_Fc1 extends OC_Wordcontroller
 
     public void setUpCard(int wno)
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         cardBack.setYRotation(0);
         cardFront.setYRotation(0);
         cardFront.setPosition(cardPos);

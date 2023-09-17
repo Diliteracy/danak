@@ -42,10 +42,10 @@ public class OC_Numberlines_S4n extends OC_SectionController
 
 
 
-        numColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("numcolour"));
-        divColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("divcolour"));
-        mainColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("maincolour"));
-        eqColour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("eqcolour"));
+        numColour = OBUtils.colorFromRGBString(eventAttributes.get("numcolour"));
+        divColour = OBUtils.colorFromRGBString(eventAttributes.get("divcolour"));
+        mainColour = OBUtils.colorFromRGBString(eventAttributes.get("maincolour"));
+        eqColour = OBUtils.colorFromRGBString(eventAttributes.get("eqcolour"));
         setSceneXX(currentEvent());
 
         if(startEvent.startsWith("a"))
@@ -78,8 +78,8 @@ public class OC_Numberlines_S4n extends OC_SectionController
                 deleteControls("equation");
                 OC_Numberlines_Additions.loadEquation(eventAttributes.get("equation"),"equation",objectDict.get("eqbox"),eqColour,false,this);
                 String[] eqParts = eventAttributes.get("equation").split(" ");
-                currentJump = startNum = OBUtils.getInstance().getIntValue(eqParts[0]);
-                targetNum = OBUtils.getInstance().getIntValue(eqParts[eqParts.length-1]);
+                currentJump = startNum = OBUtils.getIntValue(eqParts[0]);
+                targetNum = OBUtils.getIntValue(eqParts[eqParts.length-1]);
                 redrawScreen(0);
                 OC_Numberlines_Additions.hideEquation((OBGroup)objectDict.get("equation"),this);
             }
@@ -99,11 +99,11 @@ public class OC_Numberlines_S4n extends OC_SectionController
                 boxPath.setLineWidth(boxPath.lineWidth()/2.0f);
                 OC_Numberlines_Additions.loadEquation((String)box.attributes().get("equation"),name,box, Color.BLACK,true,this);
                 objectDict.get(name).setProperty("correct",false);
-                if(OBUtils.getInstance().getBooleanValue((String)box.attributes().get("correct")))
+                if(OBUtils.getBooleanValue((String)box.attributes().get("correct")))
                 {
                     String[] eqParts = ((String)box.attributes().get("equation")).split(" ");
-                    startNum = OBUtils.getInstance().getIntValue(eqParts[0]);
-                    targetNum = OBUtils.getInstance().getIntValue(eqParts[eqParts.length-1]);
+                    startNum = OBUtils.getIntValue(eqParts[0]);
+                    targetNum = OBUtils.getIntValue(eqParts[eqParts.length-1]);
                     objectDict.get(name).setProperty("correct",true);
                     OBControl boxCopy = box.copy();
                     boxCopy.setScale(2);
@@ -325,13 +325,13 @@ public class OC_Numberlines_S4n extends OC_SectionController
             repeat = "PROMPT.REPEAT";
             prompt = "PROMPT";
         }
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),repeat),300));
+        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),repeat),300));
         if(getAudioForScene(currentEvent(),prompt) != null)
         {
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),prompt),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),prompt),300),true);
 
         }
-        reprompt(statusTime, OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent(),repeat),300),5);
+        reprompt(statusTime, OBUtils.insertAudioInterval(getAudioForScene(currentEvent(),repeat),300),5);
     }
 
     public void showNums() throws Exception
@@ -497,7 +497,7 @@ public class OC_Numberlines_S4n extends OC_SectionController
         movePointerToPoint(point,-20,duration,true);
         OC_Numberlines_Additions.colourEquation(equation,from,to,Color.BLACK,this);
         if(audio != null)
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(audio,300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(audio,300),true);
         if(wait>0)
             waitForSecs(wait);
         OC_Numberlines_Additions.colourEquation(equation,from,to,eqColour,this);

@@ -6,6 +6,7 @@ import android.media.MediaRecorder;
 import android.util.Size;
 import android.view.Surface;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBVideoPlayer;
@@ -133,12 +134,12 @@ public class OBVideoRecorder
         if(audioRecorded())
         {
             long audioStart = timeFirstSound-timeRecordingStart;
-            player.startPlayingAtTime(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath), audioStart-400>0?audioStart-400:0);
+            player.startPlayingAtTime(AssetUtils.INSTANCE.getAssetFileDescriptorForPath(recordedPath), audioStart-400>0?audioStart-400:0);
         }
         else
         {
             long audioStart = 5000 - expectedAudioLength;
-            player.startPlayingAtTime(OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath),audioStart>0?audioStart:0);
+            player.startPlayingAtTime(AssetUtils.INSTANCE.getAssetFileDescriptorForPath(recordedPath),audioStart>0?audioStart:0);
         }
     }
 
@@ -286,7 +287,7 @@ public class OBVideoRecorder
             @Override
             public void run() throws Exception
             {
-                AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(recordedPath);
+                AssetFileDescriptor afd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(recordedPath);
                 if(audioRecorded())
                 {
                     long audioStart = timeFirstSound-timeRecordingStart;

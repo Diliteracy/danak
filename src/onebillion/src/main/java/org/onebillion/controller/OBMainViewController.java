@@ -17,6 +17,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.ModelRenderer;
 import org.onebillion.opengl.OBGLView;
 import org.onebillion.opengl.OBRenderer;
@@ -170,13 +171,13 @@ public class OBMainViewController extends OBViewController {
             return;
 
         Rect bounds = bounds();
-        topLeftButton = OBUtils.getInstance().buttonFromSVGName("back");
+        topLeftButton = OBUtils.buttonFromSVGName("back");
         topLeftButton.setLeft(0);
         topLeftButton.setTop(0);
-        bottomLeftButton = OBUtils.getInstance().buttonFromSVGName("prev");
+        bottomLeftButton = OBUtils.buttonFromSVGName("prev");
         bottomLeftButton.setLeft(0);
         bottomLeftButton.setBottom(bounds.height());
-        topRightButton = OBUtils.getInstance().buttonFromSVGName("repeataudio");
+        topRightButton = OBUtils.buttonFromSVGName("repeataudio");
         topRightButton.setRight(bounds.width());
         topRightButton.setTop(0);
         setBottomRightButton("std");
@@ -186,7 +187,7 @@ public class OBMainViewController extends OBViewController {
             c.setShadow(0, 0.3f, amt, amt, Color.BLACK);
         }
         //
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         topLabel = new OBLabel("                                                                                                                                                                   ", tf, applyGraphicScale(15));
         topLabel.setColour(Color.BLACK);
         topLabel.controller = this;
@@ -196,7 +197,7 @@ public class OBMainViewController extends OBViewController {
         topLabel.setTop(0);
         OBSystemsManager.sharedManager.setStatusLabel(topLabel);
 
-        Typeface tf1 = OBUtils.getInstance().standardTypeFace();
+        Typeface tf1 = AssetUtils.INSTANCE.getStandardTypeFace();
         bottomLeftLabel = new OBLabel("                                                                                                                                                                   ", tf1, applyGraphicScale(30));
         bottomLeftLabel.setColour(Color.BLACK);
         bottomLeftLabel.controller = this;
@@ -207,7 +208,7 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void setBottomLeftLabel(String text) {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         bottomLeftLabel = new OBLabel(text, tf, applyGraphicScale(30));
         bottomLeftLabel.setColour(Color.BLACK);
         bottomLeftLabel.controller = this;
@@ -229,7 +230,7 @@ public class OBMainViewController extends OBViewController {
         String k = (itype.equals("std")) ? "next" : "next_star";
         if (bottomRightButton != null && k.equals(bottomRightButton.textureKey))
             return;
-        bottomRightButton = OBUtils.getInstance().buttonFromSVGName(k);
+        bottomRightButton = OBUtils.buttonFromSVGName(k);
         bottomRightButton.setRight(bounds().width());
         bottomRightButton.setBottom(bounds().height());
         float amt = applyGraphicScale(2f);
@@ -312,9 +313,11 @@ public class OBMainViewController extends OBViewController {
     public void touchDownAtPoint(float x, float y, OBGLView v) {
         setTouchTime();
         OBControl but = buttonForPoint(x, y);
-        if (but == null)
-            topController().touchDownAtPoint(new PointF(x, y), v);
-        else {
+        if (but == null) {
+            if (topController() != null) {
+                topController().touchDownAtPoint(new PointF(x, y), v);
+            }
+        } else {
             highlightButton(but);
 
         }
@@ -334,6 +337,10 @@ public class OBMainViewController extends OBViewController {
     }
 
     public void touchUpAtPoint(float x, float y, OBGLView v) {
+        if (topController() == null) {
+            return;
+        }
+
         setTouchTime();
         final OBControl db = downButton;
         if (db != null)
@@ -353,8 +360,6 @@ public class OBMainViewController extends OBViewController {
                 if (onBackButtonClickListener != null)
                     onBackButtonClickListener.onBackButtonClicked(previousSection, topController());
             } else if (but == topRightButton) {
-                // todo-rewrite
-//                MainActivity.mainActivity.fatController.onReplayAudioButtonPressed();
                 topController().replayAudio();
             } else if (but == bottomLeftButton)
                 topController().prevPage();
@@ -684,10 +689,9 @@ public class OBMainViewController extends OBViewController {
             OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
             if (controller != null) {
                 controller.onResume();
-                controller._aborting = false;
             }
         }
-
+        currentTouchID = null;
     }
 
     public void onPause() {
@@ -697,7 +701,6 @@ public class OBMainViewController extends OBViewController {
             if (controller != null) {
                 controller.onPause();
                 controller.playAudio(null);
-                controller._aborting = true;
                 controller.stopAllAudio();
             }
         }
@@ -705,6 +708,15 @@ public class OBMainViewController extends OBViewController {
 
     public void onDestroy() {
         modelRenderer.onDestroy();
+
+        if (viewControllers != null && viewControllers.size() > 0) {
+            OBSectionController controller = viewControllers.get(viewControllers.size() - 1);
+            if (controller != null) {
+                controller._aborting = true;
+                controller.playAudio(null);
+                controller.stopAllAudio();
+            }
+        }
     }
 
     public void onBatteryStatusReceived() {
@@ -722,7 +734,9 @@ public class OBMainViewController extends OBViewController {
             touchDownAtPoint(event.getX(), event.getY(), (OBGLView) v);
         } else if (action == MotionEvent.ACTION_MOVE && currentTouchID != null && currentTouchID == pointerID) {
             OBGLView ov = (OBGLView) v;
-            topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            if (topController() != null) {
+                topController().touchMovedToPoint(new PointF(event.getX(), event.getY()), ov);
+            }
         } else if (currentTouchID != null && currentTouchID == pointerID && (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)) {
             currentTouchID = null;
             touchUpAtPoint(event.getX(), event.getY(), (OBGLView) v);

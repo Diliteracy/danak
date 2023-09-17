@@ -9,16 +9,45 @@ import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils
 import org.onebillion.utils.ConfigManager
 import javax.inject.Inject
 
+/**
+ * This class represents a repository for local play zone data.
+ *
+ * It is used to retrieve play zone information from the local database.
+ *
+ * @see PlayZoneRepository
+ */
 class LocalPlayZoneRepository @Inject constructor(
     private val listDAO: ListDAO,
     private val unitListDAO: UnitListDAO,
     private val playZoneMediaManager: PlayZoneMediaManager
 ) : PlayZoneRepository {
+
+    /**
+     * Retrieves a list of distinct play zone units.
+     *
+     * This method retrieves distinct play zone units from the local database using the [ListDAO] and [UnitListDAO] classes.
+     *
+     * @return A list of [UnitEntity] objects representing the distinct play zone units.
+     *         Returns null if no units are found.
+     * @see ListDAO
+     * @see UnitListDAO
+     * @see UnitEntity
+     */
     override suspend fun getDistinctPlayZoneUnits(): List<UnitEntity?>? {
         val playZoneLists = listDAO.getPlayZoneLists()
         return unitListDAO.getPlayZoneUnits(playZoneLists!![0]!!.id)
     }
 
+    /**
+     * Retrieves the user play zone medias.
+     *
+     * This method retrieves the user play zone medias from the [PlayZoneMediaManager] class.
+     * It randomly assigns a border color to each media using the [ConfigManager] class.
+     *
+     * @param userId The ID of the user.
+     * @return A list of [HashMap] objects representing the user play zone medias.
+     *         Each HashMap contains key-value pairs representing the media properties.
+     */
     override suspend fun getUserPlayZoneMedias(userId: Long): List<HashMap<String, String>> {
         return playZoneMediaManager.getUserPlayZoneMedias(userId).map {
             it["borderColor"] = ConfigManager.getInstance().rectColors.random()
@@ -26,6 +55,19 @@ class LocalPlayZoneRepository @Inject constructor(
         }
     }
 
+    /**
+     * Deletes a user play zone media.
+     *
+     * This method deletes a user play zone media from the [PlayZoneMediaManager] class.
+     * The media to be deleted is specified by the provided user ID and play zone media data.
+     *
+     * @param userId The ID of the user.
+     * @param playZoneMediaData A [HashMap] containing the play zone media data.
+     *                          The keys and values represent the properties of the media.
+     *                          The required keys are "type", "video", "doodle", and "thumbnail".
+     *                          The values are the corresponding paths or URLs of the media files.
+     * @see PlayZoneMediaManager
+     */
     override suspend fun deleteUserPlayZoneMedia(
         userId: Long,
         playZoneMediaData: HashMap<String, String>
@@ -50,6 +92,19 @@ class LocalPlayZoneRepository @Inject constructor(
         }
     }
 
+    /**
+     * Saves a user play zone media.
+     *
+     * This method saves a user play zone media using the [PlayZoneMediaManager] class.
+     * The media to be saved is specified by the provided user ID and play zone media data.
+     *
+     * @param userId The ID of the user.
+     * @param playZoneMediaData A [HashMap] containing the play zone media data.
+     *                          The keys and values represent the properties of the media.
+     *                          The required keys are "type", "video", "doodle", and "thumbnail".
+     *                          The values are the corresponding paths or URLs of the media files.
+     * @see PlayZoneMediaManager
+     */
     override suspend fun saveUserPlayZoneMedia(
         userId: Long,
         playZoneMediaData: HashMap<String, String>
