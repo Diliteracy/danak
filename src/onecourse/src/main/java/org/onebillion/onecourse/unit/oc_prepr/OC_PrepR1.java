@@ -33,9 +33,9 @@ public class OC_PrepR1 extends OC_Egrid
         loadAudioXML(getConfigPath(String.format("prepr1%saudio.xml",mode)));
         currentPhonemeIndex = 0;
         targetPhonemes = new ArrayList<>();
-        int maxAttempts = OBUtils.getInstance().getIntValue(parameters.get("max"));
+        int maxAttempts = OBUtils.getIntValue(parameters.get("max"));
         currentScore = 0;
-        List<OBLabel> randomLabels = OBUtils.getInstance().randomlySortedArray(wordLabels);
+        List<OBLabel> randomLabels = OBUtils.randomlySortedArray(wordLabels);
         for(OBLabel label : randomLabels.subList(0, maxAttempts))
         {
             targetPhonemes.add((OBPhoneme)label.propertyValue("phoneme"));

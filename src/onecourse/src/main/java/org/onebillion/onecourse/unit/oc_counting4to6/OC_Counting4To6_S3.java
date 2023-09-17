@@ -58,7 +58,7 @@ public class OC_Counting4To6_S3 extends OC_Generic_SelectCorrectObject
             String strokeColour = (String) control.attributes().get("colour_stroke");
             if (strokeColour != null)
             {
-                control.substituteStrokeForAllMembers(".*", OBUtils.getInstance().colorFromRGBString(strokeColour));
+                control.substituteStrokeForAllMembers(".*", OBUtils.colorFromRGBString(strokeColour));
             }
         }
     }

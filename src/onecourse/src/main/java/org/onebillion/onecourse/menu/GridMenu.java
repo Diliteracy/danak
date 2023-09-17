@@ -11,6 +11,7 @@ import android.util.ArrayMap;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -45,7 +46,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     private int gridRowCount;
     private int gridColumnCount;
     private OBLabel bottomRightLabel;
-    private SecretDialog secretDialog;
     private OBPresenter presenter;
     private final ReentrantLock presenterLock = new ReentrantLock();
     private OBControl nextGridButton;
@@ -72,7 +72,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         loadFingers();
 
         // bottom right label
-        bottomRightLabel = new OBLabel("88888888888888888888", OBUtils.getInstance().standardTypeFace(),
+        bottomRightLabel = new OBLabel("88888888888888888888", AssetUtils.INSTANCE.getStandardTypeFace(),
                 applyGraphicScale(30));
         bottomRightLabel.show();
         bottomRightLabel.setString("");
@@ -98,19 +98,16 @@ public class GridMenu extends OC_Menu implements IGridMenu {
         stopBoxGlowAnimate();
 
         // grid buttons
-        nextGridButton = OBUtils.getInstance().buttonFromSVGName("next");
+        nextGridButton = OBUtils.buttonFromSVGName("next");
         nextGridButton.setBottom(bounds().bottom);
         nextGridButton.setLeft(
                 OBMainViewController.getInstance().bounds().width() / 2.0f + box.width() / 2);
         hideNextGridButton();
-        previousGridButton = OBUtils.getInstance().buttonFromSVGName("prev");
+        previousGridButton = OBUtils.buttonFromSVGName("prev");
         previousGridButton.setBottom(bounds().bottom);
         previousGridButton.setRight(
                 OBMainViewController.getInstance().bounds().width() / 2.0f - box.width() / 2);
         hidePreviousGridButton();
-
-        // create a PasswordVerifier
-        secretDialog = new SecretDialog(this);
     }
 
     @Override
@@ -180,12 +177,6 @@ public class GridMenu extends OC_Menu implements IGridMenu {
                 });
             }
         }
-        secretDialog.checkSecretTouchBox(pt);
-    }
-
-    @Override
-    public SecretDialog getSecretDialog() {
-        return secretDialog;
     }
 
     private void checkSmallButton(OBGroup button) {
@@ -429,7 +420,7 @@ public class GridMenu extends OC_Menu implements IGridMenu {
             path.setStrokeColor(Color.TRANSPARENT);
         } else {
             path.setFillColor(Color.WHITE);
-            path.setStrokeColor(OBUtils.getInstance().colorFromRGBString(
+            path.setStrokeColor(OBUtils.colorFromRGBString(
                     ConfigManager.getInstance().getStarBorderColor()
             ));
         }

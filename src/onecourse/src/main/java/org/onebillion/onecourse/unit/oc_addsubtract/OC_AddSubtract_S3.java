@@ -65,15 +65,15 @@ public class OC_AddSubtract_S3 extends OC_SectionController
         super.setSceneXX(scene);
         if(eventAttributes.get("reload") != null)
         {
-            correct = OBUtils.getInstance().getIntValue(eventAttributes.get("reload"));
+            correct = OBUtils.getIntValue(eventAttributes.get("reload"));
             OBGroup obj1 = (OBGroup)objectDict.get("obj_1");
             OBGroup obj2 = (OBGroup)objectDict.get("obj_2");
 
             OBGroup leftCont = (OBGroup)obj1.copy();
             OBGroup rightCont = (OBGroup)obj2.copy();
 
-            leftColour = OBUtils.getInstance().colorFromRGBString((String)obj1.attributes().get("fill"));
-            rightColour = OBUtils.getInstance().colorFromRGBString((String)obj2.attributes().get("fill"));
+            leftColour = OBUtils.colorFromRGBString((String)obj1.attributes().get("fill"));
+            rightColour = OBUtils.colorFromRGBString((String)obj2.attributes().get("fill"));
             for(int i=0; i<=correct; i++)
             {
                 OBControl eqBox = objectDict.get(String.format("eq_box_%s",i));
@@ -120,7 +120,7 @@ public class OC_AddSubtract_S3 extends OC_SectionController
         }
         if(eventAttributes.get("current") != null)
         {
-            currentNum = OBUtils.getInstance().getIntValue(eventAttributes.get("current"));
+            currentNum = OBUtils.getIntValue(eventAttributes.get("current"));
             try
             {
                 showRow(currentNum);

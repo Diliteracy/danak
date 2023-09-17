@@ -28,6 +28,17 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+
+/**
+ * This class represents a library fragment in an Android application.
+ *
+ * It extends the [Fragment] class and is annotated with [@AndroidEntryPoint] to enable dependency injection.
+ *
+ * The library fragment is responsible for displaying library data to the user.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class LibraryFragment : Fragment() {
     private val nightViewModel: NightViewModel by activityViewModels()
@@ -95,6 +106,8 @@ class LibraryFragment : Fragment() {
                                 menu.createBookIcons(it.levelThreeUnitIcons, 3)
                             }
                             is LibraryViewModel.LibraryUiEvents.ReadyForStartUnit -> {
+                                clearFragmentResult(Constants.UNIT_REQUEST_KEY)
+                                clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(
                                     Constants.UNIT_REQUEST_KEY
                                 ) { _, bundle ->

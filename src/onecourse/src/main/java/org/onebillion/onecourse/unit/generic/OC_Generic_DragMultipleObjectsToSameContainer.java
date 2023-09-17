@@ -85,7 +85,7 @@ public class OC_Generic_DragMultipleObjectsToSameContainer extends OC_Generic_Dr
                 OBPath frame = (OBPath) ((OBGroup)container).objectDict.get("frame");
                 if (frame != null)
                 {
-                    frame.setStrokeColor(OBUtils.getInstance().colorFromRGBString(colourString));
+                    frame.setStrokeColor(OBUtils.colorFromRGBString(colourString));
                 }
             }
         }

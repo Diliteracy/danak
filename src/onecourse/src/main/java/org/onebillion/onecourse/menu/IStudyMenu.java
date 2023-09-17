@@ -105,8 +105,6 @@ public interface IStudyMenu extends IMenu {
      */
     void setBottomRightLabel(String text);
 
-    SecretDialog getSecretDialog();
-
     interface OnBigIconClickEvent {
         void onBigIconClick();
     }

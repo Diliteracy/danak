@@ -15,7 +15,7 @@ interface UserRepository {
     /**
      * Returns all users.
      *
-     * @return
+     * @return A list of  UserWithActivenessEntity objects representing the users with their activeness status.
      */
     suspend fun getUsers(): List<UserWithActivenessEntity>
 
@@ -31,7 +31,7 @@ interface UserRepository {
      *
      * @param firstName
      * @param lastName
-     * @return
+     * @return  true if a user with the given first name and last name exists, false otherwise.
      */
     suspend fun isUserExist(firstName: String, lastName: String): Boolean
 
@@ -49,6 +49,7 @@ interface UserRepository {
      *
      * @param firstName
      * @param lastName
+     * @return id of created user
      */
-    suspend fun createUser(firstName: String, lastName: String)
+    suspend fun createUser(firstName: String, lastName: String): Long
 }

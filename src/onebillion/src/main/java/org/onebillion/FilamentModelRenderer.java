@@ -17,6 +17,7 @@ import com.google.android.filament.utils.Float3;
 import com.google.android.filament.utils.ModelViewer;
 import com.google.android.filament.utils.Utils;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBUtils;
 
 import java.io.IOException;
@@ -107,24 +108,14 @@ public class FilamentModelRenderer implements ModelRenderer {
     }
 
     @Override
-    public void renderModel(String modelFilePath, float x, float y, float z, float r, float g, float b) {
+    public void renderModel(String modelFilePath, float x, float y, float z) {
         try {
-            InputStream inputStream = OBUtils.getInstance().getInputStreamForPath(modelFilePath);
+            InputStream inputStream = AssetUtils.INSTANCE.getInputStreamForPath(modelFilePath);
             byte[] bytes = new byte[inputStream.available()];
             inputStream.read(bytes);
             ByteBuffer buffer = ByteBuffer.wrap(bytes);
             modelViewer.loadModelGlb(buffer);
             modelViewer.transformToUnitCube(new Float3(x, y, z));
-
-            MaterialInstance materialInstance = material.createInstance();
-            materialInstance.setParameter("baseColor", Colors.RgbType.SRGB, r, g, b);
-            materialInstance.setParameter("metallic", 0.0f);
-            materialInstance.setParameter("roughness", 0.3f);
-
-            int entity = modelViewer.getEngine().getRenderableManager().getInstance(
-                    Objects.requireNonNull(modelViewer.getAsset()).getRenderableEntities()[0]);
-            modelViewer.getEngine().getRenderableManager()
-                    .setMaterialInstanceAt(entity, 0, materialInstance);
 
             choreographer.postFrameCallback(frameCallback);
         } catch (IOException e) {
@@ -142,10 +133,11 @@ public class FilamentModelRenderer implements ModelRenderer {
         if (modelViewer.getAsset() == null) {
             return null;
         }
-        int entity = transformManager.getInstance(
-                modelViewer.getAsset().getRenderableEntities()[0]);
+        int parentEntityInstance = transformManager.getInstance(
+                modelViewer.getAsset().getFirstEntityByName("Parent")
+        );
         float[] transformMatrix = new float[16];
-        transformManager.getTransform(entity, transformMatrix);
+        transformManager.getTransform(parentEntityInstance, transformMatrix);
         return transformMatrix;
     }
 
@@ -154,15 +146,51 @@ public class FilamentModelRenderer implements ModelRenderer {
         if (modelViewer.getAsset() == null) {
             return;
         }
-        int entity = transformManager.getInstance(
-                modelViewer.getAsset().getRenderableEntities()[0]);
-        transformManager.setTransform(entity, transformMatrix);
+        int parentEntityInstance = transformManager.getInstance(
+                modelViewer.getAsset().getFirstEntityByName("Parent")
+        );
+        for (int entity : modelViewer.getAsset().getRenderableEntities()) {
+            int entityInstance = transformManager.getInstance(entity);
+            transformManager.setParent(entityInstance, parentEntityInstance);
+        }
+        transformManager.setTransform(parentEntityInstance, transformMatrix);
+    }
+
+    @Override
+    public void setModelColor(float r, float g, float b) {
+        MaterialInstance materialInstance = material.createInstance();
+        materialInstance.setParameter("baseColor", Colors.RgbType.SRGB, r, g, b);
+        materialInstance.setParameter("metallic", 0.0f);
+        materialInstance.setParameter("roughness", 0.3f);
+
+        for (int entity :
+                Objects.requireNonNull(modelViewer.getAsset()).getRenderableEntities()) {
+            int entityInstance =
+                    modelViewer.getEngine().getRenderableManager().getInstance(entity);
+            modelViewer.getEngine().getRenderableManager()
+                    .setMaterialInstanceAt(entityInstance, 0, materialInstance);
+        }
+    }
+
+    @Override
+    public void setModelColor(String entityName, float r, float g, float b) {
+        MaterialInstance materialInstance = material.createInstance();
+        materialInstance.setParameter("baseColor", Colors.RgbType.SRGB, r, g, b);
+        materialInstance.setParameter("metallic", 0.0f);
+        materialInstance.setParameter("roughness", 0.3f);
+
+        int entity =
+                Objects.requireNonNull(modelViewer.getAsset()).getFirstEntityByName(entityName);
+        int entityInstance =
+                modelViewer.getEngine().getRenderableManager().getInstance(entity);
+        modelViewer.getEngine().getRenderableManager()
+                .setMaterialInstanceAt(entityInstance, 0, materialInstance);
     }
 
     private ByteBuffer readUncompressedAsset(String assetName) {
         try {
             AssetFileDescriptor fd =
-                    OBUtils.getInstance().getAssetFileDescriptorForPath(assetName);
+                    AssetUtils.INSTANCE.getAssetFileDescriptorForPath(assetName);
             InputStream inputStream = fd.createInputStream();
             ByteBuffer dst = ByteBuffer.allocate((int) fd.getLength());
             ReadableByteChannel src = Channels.newChannel(inputStream);

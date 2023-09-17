@@ -27,6 +27,15 @@ import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
 import javax.inject.Inject
 
+
+/**
+ * This class represents a fragment for displaying night-related information.
+ *
+ * It extends the [Fragment] class and is annotated with [@AndroidEntryPoint] for dependency injection.
+ *
+ * @see Fragment
+ * @see AndroidEntryPoint
+ */
 @AndroidEntryPoint
 class NightFragment : Fragment() {
     private val viewModel: NightViewModel by activityViewModels()

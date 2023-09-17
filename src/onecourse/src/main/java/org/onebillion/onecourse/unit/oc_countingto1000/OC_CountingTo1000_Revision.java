@@ -358,7 +358,7 @@ public class OC_CountingTo1000_Revision extends OC_CountingTo1000
     public void demob() throws Exception
     {
         setStatus(STATUS_BUSY);
-        List randomLabels = OBUtils.getInstance().randomlySortedArray(numberGridLabels);
+        List randomLabels = OBUtils.randomlySortedArray(numberGridLabels);
         List animations = new ArrayList<>();
         for (int i = 1; i <= 10; i++)
         {

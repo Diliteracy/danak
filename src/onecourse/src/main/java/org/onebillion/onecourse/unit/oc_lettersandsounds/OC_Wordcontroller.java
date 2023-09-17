@@ -11,6 +11,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.util.Log;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.utils.OBUtils;
@@ -98,13 +99,13 @@ public class OC_Wordcontroller extends OC_SectionController {
         String path1 = getLocalPath(String.format("%s.ogg", item1));
         if (path1 == null)
             return false;
-        String p1 = OBUtils.getInstance().stringByDeletingLastPathComponent(path1);
+        String p1 = OBUtils.stringByDeletingLastPathComponent(path1);
         if (p1 == null)
             return false;
         String path2 = getLocalPath(String.format("%s.ogg", item2));
         if (path2 == null)
             return false;
-        String p2 = OBUtils.getInstance().stringByDeletingLastPathComponent(path2);
+        String p2 = OBUtils.stringByDeletingLastPathComponent(path2);
         if (p2 == null)
             return false;
         return p1.equals(p2);
@@ -114,7 +115,7 @@ public class OC_Wordcontroller extends OC_SectionController {
         try {
             String fileName = wordID.replaceFirst("_", "_let_");
             if (fileName != null && itemsInSameDirectory(fileName, wordID)) {
-                List<List<Double>> timings = OBUtils.getInstance().ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
+                List<List<Double>> timings = OBUtils.ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
                 if (timings.size() > 0) {
                     List<Double> timing = timings.get(0);
                     double timeStart = timing.get(0);
@@ -143,7 +144,7 @@ public class OC_Wordcontroller extends OC_SectionController {
         try {
             String wordID = w.soundid;
             String fileName = wordID.replace("fc_", "fc_syl_");
-            List<List<Double>> timings = OBUtils.getInstance().ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
+            List<List<Double>> timings = OBUtils.ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
             if (timings.size() > 0) {
                 playAudio(fileName);
                 long startTime = SystemClock.uptimeMillis();
@@ -217,7 +218,7 @@ public class OC_Wordcontroller extends OC_SectionController {
         try {
             token = takeSequenceLockInterrupt(true);
             if (token == sequenceToken) {
-                List<List<Double>> timings = OBUtils.getInstance().ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
+                List<List<Double>> timings = OBUtils.ComponentTimingsForWord(getLocalPath(fileName + ".etpa"));
                 playAudio(fileName);
                 long startTime = SystemClock.uptimeMillis();
                 int rangelocation = 0, rangelength = 0;
@@ -269,7 +270,7 @@ public class OC_Wordcontroller extends OC_SectionController {
         if (xmlPath != null) {
             try {
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 OBXMLNode root = xl.get(0);
                 for (OBXMLNode letterNode : root.childrenOfType("letter")) {
                     String name = letterNode.attributeStringValue("id");

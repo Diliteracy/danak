@@ -91,7 +91,7 @@ public class OC_2dShapes_S3n extends OC_SectionController
             OBPath line2 = (OBPath)line.copy();
             line2.setRotation(radians);
             attachControl(line2);
-            int y = OBUtils.getInstance().getIntValue(borders[index]);
+            int y = OBUtils.getIntValue(borders[index]);
             line2.setPosition(OB_Maths.locationForRect(0.5f,y*1.0f/(subpath.elements.size()+1),objectDict.get("bottombar").frame()));
             if(y == 1)
                 align = line2;

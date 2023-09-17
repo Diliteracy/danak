@@ -169,7 +169,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
         //
         for (int i = 0; i < totalQuestions; i++)
         {
-            String randomScenario = (String) OBUtils.getInstance().randomlySortedArray(scenarios).get(0);
+            String randomScenario = (String) OBUtils.randomlySortedArray(scenarios).get(0);
             List correctAnswer = (List) scenarioCorrectAnswer.get(randomScenario);
             List unitsUsed = new ArrayList<>();
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));

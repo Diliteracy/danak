@@ -11,6 +11,7 @@ import android.os.AsyncTask;
 import android.os.SystemClock;
 import android.text.TextUtils;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.model.OBFont;
 import org.onebillion.onecourse.OC_SectionController;
@@ -95,7 +96,7 @@ public class OC_Reading extends OC_SectionController
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 if (isSlow)
                     slowWordsAvailable = true;
                 xmlNode = xl.get(0);
@@ -133,11 +134,11 @@ public class OC_Reading extends OC_SectionController
         List timings = new ArrayList<>();
         try
         {
-            if(xmlPath != null && OBUtils.getInstance().fileExistsAtPath(xmlPath) )
+            if(xmlPath != null && AssetUtils.INSTANCE.isFileExistsAtPath(xmlPath) )
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlman = new OBXMLManager();
-                List<OBXMLNode> nodes = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> nodes = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
                 xmlNode = nodes.get(0);
                 List<OBXMLNode>arr = xmlNode.childrenOfType("timings");
                 if(arr.size()  > 0)
@@ -226,7 +227,7 @@ public class OC_Reading extends OC_SectionController
             {
                 OBXMLNode xmlNode = null;
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 List<OBXMLNode> arr = xmlNode.childrenOfType("timings");
@@ -259,7 +260,7 @@ public class OC_Reading extends OC_SectionController
             try
             {
                 OBXMLManager xmlManager = new OBXMLManager();
-                List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
 //                List<OBXMLNode> xl = xmlManager.parseFile(MainActivity.mainActivity.getAssets().open(xmlPath));
                 xmlNode = xl.get(0);
                 String str;
@@ -465,7 +466,7 @@ public class OC_Reading extends OC_SectionController
         pageNo = 0;
         if (parameters.get("page") != null)
             pageNo = Integer.parseInt(parameters.get("page"));
-        doArrowDemo = !OBUtils.getInstance().coalesce(parameters.get("arrowdemo"),"true").equals("false");
+        doArrowDemo = !OBUtils.coalesce(parameters.get("arrowdemo"),"true").equals("false");
         initialised = true;
         paragraphs = loadPageXML(getLocalPath("book.xml"));
         loadTemplate();
@@ -652,7 +653,7 @@ public class OC_Reading extends OC_SectionController
         Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTextSize(font.size);
         textPaint.setTypeface(font.typeFace);
-        float lspacing = OBUtils.getInstance().coalesce((Float)attrs.get(""),0f);
+        float lspacing = OBUtils.coalesce((Float)attrs.get(""),0f);
         if (lspacing > 0)
             textPaint.setLetterSpacing(lspacing / font.size);
         float textWidth = textPaint.measureText(txt);
@@ -743,7 +744,7 @@ public class OC_Reading extends OC_SectionController
 
     public float layOutText()
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setTextSize(fontSize);
         textPaint.setTypeface(tf);

@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.menu.IMenu;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
@@ -73,7 +74,7 @@ public class OC_Menu extends OC_SectionController implements IMenu {
                 background.disable();
                 attachControl(background);
                 //
-                OBLabel label = OC_Generic.action_createLabelForControl(but, labelValue, 0.9f, false, OBUtils.getInstance().standardTypeFace(), Color.BLACK, this);
+                OBLabel label = OC_Generic.action_createLabelForControl(but, labelValue, 0.9f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 label.setZPosition(6.0f);
                 label.disable();
                 label.sizeToBoundingBox();

@@ -52,7 +52,7 @@ public class OC_Sm3a extends OC_Sm3 {
             im.setProperty("word", s);
         }
         int i = 0;
-        screenPics = OBUtils.getInstance().randomlySortedArray(pics);
+        screenPics = OBUtils.randomlySortedArray(pics);
         List screenWords = new ArrayList<>();
         for (OBImage img : screenPics) {
             img.setPosition(picrects.get(i).position());

@@ -31,10 +31,10 @@ public class OC_Lg4 extends OC_Lg
     public void prepare()
     {
         super.prepare();
-        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        componentDict = OBUtils.LoadWordComponentsXML(true);
 
         if(parameters.containsKey("trials"))
-            setMaxTrials(OBUtils.getInstance().getIntValue(parameters.get("trials")));
+            setMaxTrials(OBUtils.getIntValue(parameters.get("trials")));
 
         String[] wordParams1a = null;
         if(parameters.containsKey("mode1a"))
@@ -47,7 +47,7 @@ public class OC_Lg4 extends OC_Lg
         if(parameters.containsKey("distractors"))
             addToDistrators(wordsWithPicturesForIds(parameters.get("distractors").split(",")));
 
-        int size = OBUtils.getInstance().getIntValue(parameters.get("size"));
+        int size = OBUtils.getIntValue(parameters.get("size"));
         if(wordParams1a != null)
         {
             setupEventForLearning(wordsWithPicturesForIds(wordParams1a),size);

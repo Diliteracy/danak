@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.os.Handler;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OBFont;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBMisc;
@@ -44,7 +45,7 @@ public class OC_Twrd1 extends OC_Twrd
         events = Arrays.asList("1");
         OBControl box = objectDict.get("word_box");
 
-        OBFont font = new OBFont(OBUtils.getInstance().standardTypeFace(), 100.0f * box.height()/350.0f);
+        OBFont font = new OBFont(AssetUtils.INSTANCE.getStandardTypeFace(), 100.0f * box.height()/350.0f);
         reminderHandler = new Handler();
         labels = new ArrayList<>();
         labels.add(setupLabelforLine((OBPath)objectDict.get("line_1"),font));
@@ -76,7 +77,7 @@ public class OC_Twrd1 extends OC_Twrd
         label.setAlignment(OBLabel.OBLABEL_ALIGN_LEFT);
         label.setColour(Color.BLACK);
         PointF loc = OBMisc.copyPoint(line.getWorldPosition());
-        loc.y -= OBUtils.getInstance().getFontCapHeight(font.typeFace, font.size)/2.0f + line.lineWidth();
+        loc.y -= OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + line.lineWidth();
         label.setPosition(loc);
         label.setLeft(line.left());
         label.setString("");
@@ -163,7 +164,7 @@ public class OC_Twrd1 extends OC_Twrd
 
     public void startScene() throws Exception
     {
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene("1","PROMPT.REPEAT") ,300));
+        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene("1","PROMPT.REPEAT") ,300));
         long time =  typewriterManager.unlock();
         playAudioQueuedScene("PROMPT",0.3f,true);
         prepareReminder(time);

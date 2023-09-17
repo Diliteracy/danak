@@ -6,6 +6,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.onecourse.OC_SectionController;
@@ -41,15 +42,15 @@ public class OC_Count100_S1i extends OC_SectionController
         largenums = new ArrayList<>();
         events = Arrays.asList(eventAttributes.get("scenes").split(","));
 
-        numcolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("textcolour"));
-        hilitecolour = OBUtils.getInstance().colorFromRGBString(eventAttributes.get("hilitecolour"));
-        maxrow = OBUtils.getInstance().getIntValue(eventAttributes.get("rowcount"));
+        numcolour = OBUtils.colorFromRGBString(eventAttributes.get("textcolour"));
+        hilitecolour = OBUtils.colorFromRGBString(eventAttributes.get("hilitecolour"));
+        maxrow = OBUtils.getIntValue(eventAttributes.get("rowcount"));
 
-        OC_Count100_Additions.drawGrid(maxrow,objectDict.get("workrect"),OBUtils.getInstance().colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
+        OC_Count100_Additions.drawGrid(maxrow,objectDict.get("workrect"),OBUtils.colorFromRGBString(eventAttributes.get("linecolour")),numcolour,false,this);
 
         OBLabel label = (OBLabel)objectDict.get("num_1");
 
-        Typeface font = OBUtils.getInstance().standardTypeFace();
+        Typeface font = AssetUtils.INSTANCE.getStandardTypeFace();
         for(int i=0; i<maxrow; i++)
         {
             float fontSize =label.fontSize()+applyGraphicScale((i+2)*10);
@@ -191,7 +192,7 @@ public class OC_Count100_S1i extends OC_SectionController
     public void setSceneXX(String  scene)
     {
         super.setSceneXX(scene);
-        currentrow = OBUtils.getInstance().getIntValue(eventAttributes.get("row"));
+        currentrow = OBUtils.getIntValue(eventAttributes.get("row"));
 
     }
 

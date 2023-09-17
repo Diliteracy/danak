@@ -21,7 +21,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
     public static String ClassName = "SplashScreenMenu";
     private OBControl screenOverlay;
     private OnClickEvent action;
-    private SecretDialog secretDialog;
 
     @Override
     public void setOnClickListener(OnClickEvent action) {
@@ -59,8 +58,6 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
             objectDict.get("button_start").setZPosition(60.5f);
         }
         objectDict.get("button_start").setOpacity(0);
-
-        secretDialog = new SecretDialog(this);
     }
 
     @Override
@@ -91,14 +88,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                     this.action.onClick();
                 }
             });
-            return;
         }
-        secretDialog.checkSecretTouchBox(pt);
-    }
-
-    @Override
-    public SecretDialog getSecretDialog() {
-        return secretDialog;
     }
 
     @Override
@@ -136,7 +126,7 @@ public class SplashScreenMenu extends OC_Menu implements ISplashScreenMenu {
                     waitForSecs(4f);
                 }
                 if (!statusChanged(time)) {
-                    playAudioQueued(OBUtils.getInstance().insertAudioInterval(
+                    playAudioQueued(OBUtils.insertAudioInterval(
                             getAudioForScene("button",
                                     "REMIND"), 300), true);
                 }

@@ -7,6 +7,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBSectionController;
@@ -62,7 +63,7 @@ public class OC_Puzzle extends OC_Wordcontroller
     public void miscSetUp()
     {
         firstTimeIn = true;
-        componentDict = OBUtils.getInstance().LoadWordComponentsXML(true);
+        componentDict = OBUtils.LoadWordComponentsXML(true);
 
         String s = eventAttributes.get("textsize");
         if (s != null)
@@ -71,7 +72,7 @@ public class OC_Puzzle extends OC_Wordcontroller
         words = Arrays.asList(ws.split(","));
         currNo = 0;
         finishLock = new OBConditionLock();
-        swatches = (List<OBPath>)(Object)OBUtils.getInstance().randomlySortedArray(filterControls("swatch.*"));
+        swatches = (List<OBPath>)(Object)OBUtils.randomlySortedArray(filterControls("swatch.*"));
         s = parameters.get("showtext");
         if (s != null)
         {
@@ -209,7 +210,7 @@ public class OC_Puzzle extends OC_Wordcontroller
             super.setSceneXX("puzzle9");
         currWord = words.get(currNo) ;
         positions = (List<OBControl>)(Object)sortedFilteredControls("pos_.*");
-        positions = OBUtils.getInstance().randomlySortedArray(positions);
+        positions = OBUtils.randomlySortedArray(positions);
         OBWord rw = (OBWord) componentDict.get(currWord);
         setUpImage(rw.imageName);
         targets = new ArrayList<>();
@@ -273,7 +274,7 @@ public class OC_Puzzle extends OC_Wordcontroller
 
     public void setUpLabel(String tx)
     {
-        Typeface tf = OBUtils.getInstance().standardTypeFace();
+        Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         label = new OBLabel(tx,tf,textSize);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
@@ -302,7 +303,7 @@ public class OC_Puzzle extends OC_Wordcontroller
             float offset = applyGraphicScale(40);
             if(endpos.x > startpos.x)
                 offset = -offset;
-            Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
+            Path bez = OBUtils.SimplePath(startpos, endpos, offset);
             anims.add(OBAnim.pathMoveAnim(p,bez,false,0));
         }
         OBAnimationGroup.runAnims(anims,0.75f,true,OBAnim.ANIM_EASE_IN_EASE_OUT,null);

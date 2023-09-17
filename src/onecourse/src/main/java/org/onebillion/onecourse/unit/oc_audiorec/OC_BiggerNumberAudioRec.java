@@ -39,9 +39,9 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
         screenLine =(OBPath)objectDict.get("line");
         screenLine.sizeToBoundingBoxIncludingStroke();
         highlightColour = Color.BLUE;
-        flashColour = OBUtils.getInstance().colorFromRGBString("0,180,100");
+        flashColour = OBUtils.colorFromRGBString("0,180,100");
         lineColour = screenLine.strokeColor();
-        int group = OBUtils.getInstance().getIntValue(parameters.get("group"));
+        int group = OBUtils.getIntValue(parameters.get("group"));
         loadEventDataForGroup(group);
         //audioRecorder.setSoundTimming(2.5);
         setSceneXX(currentEvent());
@@ -57,7 +57,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
         Map<String,Object> eventData = eventsData.get(eventIndex);
         List<Integer> nums =(List<Integer>) eventData.get("numbers");
         int maxNum = -1;
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(160);
+        OBFont font = OBUtils.StandardReadingFontOfSize(160);
         List<OBLabel> numLabels = new ArrayList<>();
         PointF centerPoint = OB_Maths.locationForRect(0.5f,0.5f,objectDict.get("work_rect") .frame());
         float halfDist =0;
@@ -206,7 +206,7 @@ public class OC_BiggerNumberAudioRec extends OC_AudioRecSection
     public List<Integer> numListFrom(int from,int to,int size)
     {
         List<Integer> numList = OBMisc.integerList(from,to);
-        return OBUtils.getInstance().randomlySortedArray(numList).subList(0,size);
+        return OBUtils.randomlySortedArray(numList).subList(0,size);
     }
 
     @Override

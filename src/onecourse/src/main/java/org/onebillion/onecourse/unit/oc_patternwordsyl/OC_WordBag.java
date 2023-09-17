@@ -159,7 +159,7 @@ public class OC_WordBag
 
     public void prepareWithObjects(List<OBControl> objects)
     {
-        List<Integer> startRotations = OBUtils.getInstance().randomlySortedArray(Arrays.asList(-15,15,10,-10,90));
+        List<Integer> startRotations = OBUtils.randomlySortedArray(Arrays.asList(-15,15,10,-10,90));
         int index = 0;
         List<OBControl> reversedObjects = new ArrayList<>(objects);
         Collections.reverse(reversedObjects);
@@ -316,7 +316,7 @@ public class OC_WordBag
         if(highlighted)
             return;
         OBPath bg =(OBPath)control.objectDict.get("colour_body");
-        bg.setFillColor(OBUtils.getInstance().highlightedColour(bg.fillColor()));
+        bg.setFillColor(OBUtils.highlightedColour(bg.fillColor()));
         highlighted = true;
     }
 

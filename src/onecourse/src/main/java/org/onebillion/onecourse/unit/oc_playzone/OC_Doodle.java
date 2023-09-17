@@ -21,7 +21,7 @@ import android.os.Handler;
 import android.os.SystemClock;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.danakapp.danak.core.cache.PreferencesManager;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -202,10 +202,10 @@ public class OC_Doodle extends OC_SectionController {
         if (readOnly) {
             String dood = parameters.get("doodle");
             if (dood != null) {
-                String filepath = FileUtils.getInstance().pathToMedia(dood);
+                String filepath = AssetUtils.INSTANCE.getPathToMedia(dood);
                 BitmapFactory.Options opt = new BitmapFactory.Options();
                 opt.inScaled = false;
-                drawBitmap = BitmapFactory.decodeStream(OBUtils.getInstance().getInputStreamForPath(filepath), null, opt);
+                drawBitmap = BitmapFactory.decodeStream(AssetUtils.INSTANCE.getInputStreamForPath(filepath), null, opt);
                 drawOn = new OBImage();
                 drawOn.setFrame(blackboard.frame());
                 drawOn.setZPosition(blackboard.zPosition() + 0.1f);
@@ -566,9 +566,9 @@ public class OC_Doodle extends OC_SectionController {
         Bitmap cont = drawOn.layer.getContents();
         List<String> names = mediasNamesForNewFile(MEDIA_DOODLE);
         String name = names.get(1);
-        String path = FileUtils.getInstance().pathToMedia(name);
+        String path = AssetUtils.INSTANCE.getPathToMedia(name);
         String thumbname = names.get(0);
-        String thumbpath = FileUtils.getInstance().pathToMedia(thumbname);
+        String thumbpath = AssetUtils.INSTANCE.getPathToMedia(thumbname);
 
         try {
             FileOutputStream out = new FileOutputStream(path);

@@ -75,7 +75,7 @@ public class OC_2dShapes_S6p extends OC_SectionController
                 ((OBPath)con).sizeToBoundingBoxIncludingStroke();
         currentPot = null;
         currentColour = 0;
-        limitedMode = OBUtils.getInstance().getBooleanValue(eventAttributes.get("limited"));
+        limitedMode = OBUtils.getBooleanValue(eventAttributes.get("limited"));
     }
 
     public void doMainXX() throws Exception
@@ -213,7 +213,7 @@ public class OC_2dShapes_S6p extends OC_SectionController
 
         unlockScreen();
         currentPot = pot;
-        currentColour = OBUtils.getInstance().colorFromRGBString((String)pot.attributes().get("fill"));
+        currentColour = OBUtils.colorFromRGBString((String)pot.attributes().get("fill"));
     }
 
     public void pointerClickOnPot(int potNum) throws Exception

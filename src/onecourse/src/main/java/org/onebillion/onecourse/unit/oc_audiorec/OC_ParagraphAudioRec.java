@@ -39,12 +39,12 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         super.prepare();
         loadEvent("master");
         Map<String,OC_PrepR3.Est3_Passage> storyDict = LoadPassagesXML(getLocalPath("passages.xml"));
-        textBackgroundColour = OBUtils.getInstance().colorFromRGBString("235,235,235");
+        textBackgroundColour = OBUtils.colorFromRGBString("235,235,235");
         textSize = 32;
         lineSpacing = 27;
         String storyId = parameters.get("target");
         currPassage = storyDict.get(storyId);
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        font = OBUtils.StandardReadingFontOfSize(textSize);
         setUpPassage();
         List<String> eventsList = new ArrayList<>();
         for(int i=1; i<=currPassage.sentences.size(); i++)
@@ -247,7 +247,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
     @Override
     public void demoEvent1() throws Exception
     {
-        if(!OBUtils.getInstance().getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
+        if(!OBUtils.getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
         if(thePointer == null || thePointer.hidden)        loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",0,0.3f);
         moveScenePointer(OB_Maths.locationForRect(0.2f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);

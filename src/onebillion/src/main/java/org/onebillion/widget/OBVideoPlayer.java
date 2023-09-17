@@ -6,12 +6,14 @@ import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
 import android.opengl.GLES20;
+import android.os.Build;
 import android.util.Log;
 import android.util.Size;
 import android.view.Surface;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
 import org.onebillion.controller.OBViewController;
@@ -92,14 +94,14 @@ public class OBVideoPlayer extends OBControl
         for (String videoSuffix : ConfigManager.getInstance().getVideoExtensions())
         {
             String fullPath = videoName + "." + videoSuffix;
-            if (OBUtils.getInstance().fileExistsAtPath(fullPath))
+            if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath))
             {
                 return fullPath;
             }
             for (String path : ConfigManager.getInstance().getInternalVideoSearchPaths())
             {
                 fullPath = path + "/" + videoName + "." + videoSuffix;
-                if (OBUtils.getInstance().fileExistsAtPath(fullPath))
+                if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath))
                 {
                     return fullPath;
                 }
@@ -174,7 +176,7 @@ public class OBVideoPlayer extends OBControl
             //draw background
             ColorShaderProgram colourShader = (ColorShaderProgram) renderer.colourProgram;
             float col[] = new float[4];
-            OBUtils.getInstance().setFloatColour( Color.red(backgroundFillColour) / 255.0f, Color.green(backgroundFillColour) / 255.0f, Color.blue(backgroundFillColour) / 255.0f, 1, col);
+            OBUtils.setFloatColour( Color.red(backgroundFillColour) / 255.0f, Color.green(backgroundFillColour) / 255.0f, Color.blue(backgroundFillColour) / 255.0f, 1, col);
             colourShader.useProgram();
             colourShader.setUniforms(tempMatrix);
             GradientRect gr = renderer.gradientRect;
@@ -454,13 +456,12 @@ public class OBVideoPlayer extends OBControl
 
     public void setPlayRate(float rate)
     {
-        try
-        {
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(rate));
+        try { // speed rate params introduced in api 23 no way to handle speed rate before sdk 23  https://developer.android.com/reference/android/media/MediaPlayer#setPlaybackParams(android.media.PlaybackParams)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                player.setPlaybackParams(player.getPlaybackParams().setSpeed(rate));
+            }
 
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
 
         }
     }

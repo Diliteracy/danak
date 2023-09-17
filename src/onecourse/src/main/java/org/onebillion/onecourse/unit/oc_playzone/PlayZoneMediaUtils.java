@@ -6,7 +6,7 @@ import static org.danakapp.danak.core.cache.PlayZoneMediaManager.MEDIA_VIDEO;
 import android.annotation.SuppressLint;
 import android.opengl.GLSurfaceView;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 
 import java.io.File;
@@ -41,12 +41,12 @@ public class PlayZoneMediaUtils {
 
     public static void deleteMediaFile(int typeId, String mediaFileName, String thumbnailFileName) {
         if (thumbnailFileName != null) {
-            File file = new File(FileUtils.getInstance().pathToMedia(thumbnailFileName));
+            File file = new File(AssetUtils.INSTANCE.getPathToMedia(thumbnailFileName));
             file.delete();
         }
 
         if (typeId == MEDIA_VIDEO || typeId == MEDIA_DOODLE) {
-            File file = new File(FileUtils.getInstance().pathToMedia(mediaFileName));
+            File file = new File(AssetUtils.INSTANCE.getPathToMedia(mediaFileName));
             file.delete();
         }
     }

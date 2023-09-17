@@ -13,8 +13,9 @@ config = yaml.safe_load(open("scripts/asset-management-v2/config.yml"))
 
 
 def getTags():
-    process = subprocess.Popen(['git', 'tag'], stdout=PIPE, stderr=PIPE, universal_newlines=True)
+    process = subprocess.Popen(['git', 'tag', '--sort=creatordate'], stdout=PIPE, stderr=PIPE, universal_newlines=True)
     stdoutput, stderroutput = process.communicate()
+    print(stdoutput)
     tags = stdoutput.splitlines()
     return tags
 
@@ -93,6 +94,7 @@ def createListFile(versionCode):
     files = [f.split(contentPath)[1] for f in stdoutput.splitlines()]
     with open(files_folder + "list-{}.json".format(versionCode), "w") as f:
         json.dump({"files": sorted(files, key=lambda s: s.lower())}, f, ensure_ascii=False, indent=2)
+        print("list-{}.json".format(versionCode))
 
 
 def getHashOfFile(file):
@@ -115,6 +117,7 @@ def createHashFile(versionCode):
         hashFiles[file.split(contentPath)[1]] = getHashOfFile(file)
     with open(files_folder + "hash-{}.json".format(versionCode), "w") as f:
         json.dump(hashFiles, f, ensure_ascii=False, indent=2)
+        print("hash-{}.json".format(versionCode))
 
 
 def createBatchFiles(versionCode):
@@ -149,15 +152,18 @@ def createBatchFiles(versionCode):
         
         with open(files_folder + jsonFileName, "w") as f:
             json.dump([b.split(contentPath)[1] for b in batch], f, ensure_ascii=False, indent=2)
+            print(jsonFileName)
 
         with zipfile.ZipFile(files_folder + zipFileName, "w") as f:        
             for file in batch:
                 f.write(file, arcname=file.split(contentPath)[1], compress_type=zipfile.ZIP_DEFLATED)
+            print(zipFileName)
 
         i += 1
 
     with open(files_folder + "batch-{}/manifest.json".format(versionCode), "w") as f:
             json.dump({"version": versionCode, "batches": batches}, f, ensure_ascii=False, indent=2)
+            print("batch-{}/manifest.json".format(versionCode))
 
 
 
@@ -171,11 +177,15 @@ def createDiffFile(firstVersionCode, secondVersionCode, diff):
             "added": diff["added"],
             "updated": diff["updated"]
         }, f, ensure_ascii=False, indent=2)
+        print("{}.json".format(fileName))
 
 
 def createDiffBatchFiles(firstVersionCode, secondVersionCode, diff):
     files = diff["added"]
     files.extend(diff["updated"])
+
+    if not os.path.exists(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode)):
+        os.mkdir(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode))
 
     batches = []
     i = 0
@@ -198,16 +208,15 @@ def createDiffBatchFiles(firstVersionCode, secondVersionCode, diff):
         jsonFileName = "batch-{}-{}/{}.json".format(firstVersionCode, secondVersionCode, i)
         zipFileName = "batch-{}-{}/{}.zip".format(firstVersionCode, secondVersionCode, i)
         batches.append({"json": jsonFileName, "zip": zipFileName})
-
-        if not os.path.exists(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode)):
-            os.mkdir(files_folder + "batch-{}-{}".format(firstVersionCode, secondVersionCode))
         
         with open(files_folder + jsonFileName, "w") as f:
             json.dump(batch, f, ensure_ascii=False, indent=2)
+            print(jsonFileName)
 
         with zipfile.ZipFile(files_folder + zipFileName, "w") as f:        
             for file in batch:
                 f.write(os.path.join(contentPath, file), arcname=file, compress_type=zipfile.ZIP_DEFLATED)
+            print(zipFileName)
 
         i += 1
 
@@ -218,6 +227,7 @@ def createDiffBatchFiles(firstVersionCode, secondVersionCode, diff):
                 "removedFiles": diff["deleted"],
                 "batches": batches
             }, f, ensure_ascii=False, indent=2)
+            print("batch-{}-{}/manifest.json".format(firstVersionCode, secondVersionCode))
 
 
 def main():

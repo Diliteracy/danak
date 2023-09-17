@@ -4,7 +4,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -126,9 +126,9 @@ public class OC_AudioRecSection extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master");
-        showPresenter = OBUtils.getInstance().getBooleanValue(parameters.get("presenter"));
-        showExample = OBUtils.getInstance().getBooleanValue(parameters.get("example"));
-        audioRecorder = new OBAudioRecorder(FileUtils.getInstance().getFilePathForTempFile(),this);
+        showPresenter = OBUtils.getBooleanValue(parameters.get("presenter"));
+        showExample = OBUtils.getBooleanValue(parameters.get("example"));
+        audioRecorder = new OBAudioRecorder(AssetUtils.INSTANCE.getFilePathForTempFile(),this);
         nextButton = loadNextButton(this);
         recordingButton = new OC_AudioRecordingButton((OBGroup) objectDict.get("recording_button"),this);
         recordingButton.control.hide();
@@ -185,7 +185,7 @@ public class OC_AudioRecSection extends OC_SectionController
     public void cleanUp()
     {
         onPause();
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
         super.cleanUp();
     }
 
@@ -251,7 +251,7 @@ public class OC_AudioRecSection extends OC_SectionController
 
     public void cleanUpRecorder()
     {
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
     }
 
     public void nextScene()
@@ -346,13 +346,13 @@ public class OC_AudioRecSection extends OC_SectionController
         {
             if(currentRecordingAttempt == 1 || getAudioForScene(currentEvent() ,"INCORRECT2") == null)
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent() ,"INCORRECT") , 300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene(currentEvent() ,"INCORRECT") , 300),true);
             }
             else
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent() ,"INCORRECT2") , 300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene(currentEvent() ,"INCORRECT2") , 300),true);
             }
-            FileUtils.getInstance().cleanUpTempFiles();
+            AssetUtils.INSTANCE.cleanUpTempFiles();
             currentRecordingAttempt++;
             recordingButtonReady();
             statusSetWaitRecordStart();
@@ -431,7 +431,7 @@ public class OC_AudioRecSection extends OC_SectionController
 
     public void playStartAudio(String name,boolean wait) throws Exception
     {
-        setReplayAudio(OBUtils.getInstance().insertAudioInterval(getAudioForScene(currentEvent() ,String.format("%s.REPEAT",name)) , 300));
+        setReplayAudio(OBUtils.insertAudioInterval(getAudioForScene(currentEvent() ,String.format("%s.REPEAT",name)) , 300));
         playAudioQueuedScene(name,0.3f,true);
     }
 

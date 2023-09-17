@@ -79,7 +79,7 @@ public class OC_Hw1 extends OC_Hw
         {
             waitForSecs(0.3f);
 
-            playAudioQueued(OBUtils.getInstance().insertAudioInterval(getAudioForScene("finale", "DEMO"),300),true);
+            playAudioQueued(OBUtils.insertAudioInterval(getAudioForScene("finale", "DEMO"),300),true);
             for(int i=0; i<3; i++)
             {
                 highlightPathsForGroup(exampleGroup,true);

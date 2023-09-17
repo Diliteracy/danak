@@ -15,6 +15,11 @@ import org.danakapp.danak.feature.battery.domain.model.BatteryStatus
 import org.danakapp.danak.feature.battery.domain.usecase.GetBatteryStatus
 import javax.inject.Inject
 
+/**
+ * This class represents the ViewModel for the Battery Fragment of the application.
+ * It is responsible for handling the battery status of the device and sending UI events to the fragment.
+ *
+ */
 @HiltViewModel
 class BatteryViewModel @Inject constructor(
     private val getBatteryStatus: GetBatteryStatus
@@ -22,6 +27,10 @@ class BatteryViewModel @Inject constructor(
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    /**
+     * This BroadcastReceiver is responsible for receiving battery status updates from the system.
+     * It updates the ViewModel's state and sends UI events to the fragment.
+     */
     val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1

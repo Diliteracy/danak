@@ -4,6 +4,7 @@ import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.model.OBFont;
@@ -74,7 +75,7 @@ public class OC_PrepMWithVideo extends OC_SectionController
         OBControl videoBox = objectDict.get("video_box");
         String videoFilePath = getLocalPath(String.format("%s.mp4",videoName));
         videoPlayer = new OBVideoPlayer(videoBox.frame(), this, false, false);
-        AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
+        AssetFileDescriptor afd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(videoFilePath);
         videoPlayer.prepareForPlaying(afd,0,null);
         videoPlayer.playAfterPrepare = false;
         videoPlayer.stopOnCompletion = false;
@@ -93,12 +94,12 @@ public class OC_PrepMWithVideo extends OC_SectionController
         OBXMLManager xmlman =  new OBXMLManager();
         try
         {
-            List<OBXMLNode> xl = xmlman.parseFile(OBUtils.getInstance().getInputStreamForPath(getLocalPath(String.format("%s.xml", videoName))));
+            List<OBXMLNode> xl = xmlman.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getLocalPath(String.format("%s.xml", videoName))));
 
             OBXMLNode rootNode = xl.get(0);
             for (OBXMLNode partNode : rootNode.childrenOfType("part"))
             {
-                int number = OBUtils.getInstance().getIntValue(partNode.contents);
+                int number = OBUtils.getIntValue(partNode.contents);
                 int startTime = partNode.attributeIntValue("start");
                 int endTime = partNode.attributeIntValue("end");
                 int midTime = partNode.attributeIntValue("mid");
@@ -141,7 +142,7 @@ public class OC_PrepMWithVideo extends OC_SectionController
         {
             final int audioDuration = videoPlayer.mediaPlayer().getDuration();
             String videoFilePath = getLocalPath(String.format("%s-reversed.mp4",videoName));
-            AssetFileDescriptor afd = OBUtils.getInstance().getAssetFileDescriptorForPath(videoFilePath);
+            AssetFileDescriptor afd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(videoFilePath);
 
             videoPlayer.stop();
             videoPlayer.prepareForPlaying(afd,audioDuration-start,new OBUtils.RunLambda()
@@ -229,8 +230,8 @@ public class OC_PrepMWithVideo extends OC_SectionController
             if(i!=result && i>0)
                 choices.add(i);
         }
-        List<Integer> randChoices = OBUtils.getInstance().randomlySortedArray(choices);
-        List<Integer> randAnswers = OBUtils.getInstance().randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,result));
+        List<Integer> randChoices = OBUtils.randomlySortedArray(choices);
+        List<Integer> randAnswers = OBUtils.randomlySortedArray(Arrays.asList(randChoices.get(0) ,randChoices.get(1) ,result));
         OBFont font = OC_Numberlines_Additions.getLabelForEquation(1,currentEquation).font();
         int index = 1;
         for(int answer : randAnswers)

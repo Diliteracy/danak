@@ -109,7 +109,7 @@ List<Integer>indicesFromArray(List<String>arr)
 
     public void createBottomLabels()
     {
-        List<OBLabel>botlabs = new ArrayList<>();OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(fontSize);
+        List<OBLabel>botlabs = new ArrayList<>();OBFont font = OBUtils.StandardReadingFontOfSize(fontSize);
         int labelcol = objectDict.get("bottomlabelswatch").fillColor();
         for(String s : distractors)
         {
@@ -138,7 +138,7 @@ List<Integer>indicesFromArray(List<String>arr)
 
     public void positionBottomLabels()
     {
-        List<OBLabel> labs = OBUtils.getInstance().randomlySortedArray(bottomLabels);
+        List<OBLabel> labs = OBUtils.randomlySortedArray(bottomLabels);
         List<Map> comps = new ArrayList<>();
         Map m = new HashMap();
         m.put("fixed",false);

@@ -56,16 +56,16 @@ public class OC_Segblend3 extends OC_Wordcontroller
 
     public void miscSetUp()
     {
-        wordDict = OBUtils.getInstance().LoadWordComponentsXML(true);
-        showPic = OBUtils.getInstance().coalesce(parameters.get("showpic") , "true").equals("true");
-        textSize = Float.parseFloat(OBUtils.getInstance().coalesce(eventAttributes.get("textsize") , "82"));
+        wordDict = OBUtils.LoadWordComponentsXML(true);
+        showPic = OBUtils.coalesce(parameters.get("showpic") , "true").equals("true");
+        textSize = Float.parseFloat(OBUtils.coalesce(eventAttributes.get("textsize") , "82"));
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
         currNo = 0;
         centrePos = objectDict.get("textrect").position();
-        syllableMode = OBUtils.getInstance().coalesce(parameters.get("mode") , "pho").startsWith("syl");
+        syllableMode = OBUtils.coalesce(parameters.get("mode") , "pho").startsWith("syl");
         button =(OBGroup) objectDict.get("button");
-        font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        font = OBUtils.StandardReadingFontOfSize(textSize);
         controlsToDestroy = new ArrayList<>();
     }
 
@@ -216,7 +216,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
     {
         if(mainLabel != null)
             detachControl(mainLabel);
-        OBFont font = OBUtils.getInstance().StandardReadingFontOfSize(textSize);
+        OBFont font = OBUtils.StandardReadingFontOfSize(textSize);
         mainLabel = new OBLabel(tx,font);
         mainLabel.setColour(Color.BLACK);
         //Shaheen: persian text bounding
@@ -270,7 +270,7 @@ public class OC_Segblend3 extends OC_Wordcontroller
                 image.hide();
         }
         setUpMainLabel(currWord);
-        wordLabels = layOutComponents(components,mainLabel,OBUtils.getInstance().StandardReadingFontOfSize(textSize));
+        wordLabels = layOutComponents(components,mainLabel,OBUtils.StandardReadingFontOfSize(textSize));
         for(OBLabel l : wordLabels)
             l.hide();
     }

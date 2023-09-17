@@ -53,7 +53,7 @@ public class OC_Dragon {
         anims.add(OBAnim.moveAnim(to, walkingDragon));
 
         anims.add(OBAnim.sequenceAnim(walkingDragon,
-                OBUtils.getInstance().getFramesList("frame_", 4, 6),
+                OBUtils.getFramesList("frame_", 4, 6),
                 0f,
                 true));
 
@@ -80,7 +80,7 @@ public class OC_Dragon {
         anims.add(OBAnim.moveAnim(to, walkingDragon));
 
         anims.add(OBAnim.sequenceAnim(walkingDragon,
-                OBUtils.getInstance().getFramesList("frame_", 4, 6),
+                OBUtils.getFramesList("frame_", 4, 6),
                 0f,
                 true));
 

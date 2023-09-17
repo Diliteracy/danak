@@ -143,11 +143,11 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
             List possibleDistractors = new ArrayList();
             possibleDistractors.addAll(allDistractors);
             possibleDistractors.remove(correctAnswer);
-            possibleDistractors = OBUtils.getInstance().randomlySortedArray(possibleDistractors);
+            possibleDistractors = OBUtils.randomlySortedArray(possibleDistractors);
             //
             List distractors = possibleDistractors.subList(0, possibleAnswerCount - 1);
             distractors.add(correctAnswer);
-            distractors = OBUtils.getInstance().randomlySortedArray(distractors);
+            distractors = OBUtils.randomlySortedArray(distractors);
             //
             List uniqueUnits = new ArrayList(new HashSet(unitsUsed));
             OC_DiagnosticsQuestion question = new OC_DiagnosticsQuestion(eventUUID, Arrays.asList(correctAnswer), distractors, uniqueUnits);

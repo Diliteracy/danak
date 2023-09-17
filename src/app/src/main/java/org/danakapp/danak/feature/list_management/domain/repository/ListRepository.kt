@@ -24,7 +24,7 @@ interface ListRepository {
      * Returns all study lists with user progress in them.
      *
      * @param userId
-     * @return
+     * @return A list of ListWithProgressEntity objects representing the study lists with progress status.
      */
     suspend fun getStudyListsWithUserProgressStatus(userId: Long): List<ListWithProgressEntity>
 
@@ -35,4 +35,35 @@ interface ListRepository {
      * @param listId
      */
     suspend fun removeUserProgress(userId: Long, listId: Long)
+
+    /**
+     * Returns true if active list for given user is completed.
+     *
+     * @return true if the active study list is completed, false otherwise.
+     */
+    suspend fun isActiveStudyListCompleted(userId: Long): Boolean
+
+    /**
+     * Resets work day completion status for given user in given list to default value (false).
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetWorkDayCompletionStatus(userId: Long, listId: Long)
+
+    /**
+     * Resets study unit index to default value (1).
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetStudyUnitIndex(userId: Long, listId: Long)
+
+    /**
+     * Resets level of given user in given list.
+     *
+     * @param userId
+     * @param listId
+     */
+    suspend fun resetLevel(userId: Long, listId: Long)
 }

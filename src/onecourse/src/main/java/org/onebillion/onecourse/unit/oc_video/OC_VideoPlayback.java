@@ -13,6 +13,7 @@ import android.view.View;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
@@ -89,7 +90,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface plainFont ()
     {
         if (plain == null)
-            plain = OBUtils.getInstance().standardTypeFace();
+            plain = AssetUtils.INSTANCE.getStandardTypeFace();
         return plain;
     }
 
@@ -97,7 +98,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface boldFont ()
     {
         if (bold == null)
-            bold = OBUtils.getInstance().standardTypeFace();
+            bold = AssetUtils.INSTANCE.getStandardTypeFace();
         return bold;
     }
 
@@ -105,7 +106,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface italicFont ()
     {
         if (italic == null)
-            italic = OBUtils.getInstance().standardTypeFace();
+            italic = AssetUtils.INSTANCE.getStandardTypeFace();
         return italic;
     }
 
@@ -113,7 +114,7 @@ public class OC_VideoPlayback extends OC_SectionController
     private static Typeface boldItalicFont ()
     {
         if (boldItalic == null)
-            boldItalic = OBUtils.getInstance().standardTypeFace();
+            boldItalic = AssetUtils.INSTANCE.getStandardTypeFace();
         return boldItalic;
     }
 
@@ -380,7 +381,7 @@ public class OC_VideoPlayback extends OC_SectionController
         //
         try
         {
-            Scanner scanner = new Scanner(OBUtils.getInstance().getInputStreamForPath(srtPath));
+            Scanner scanner = new Scanner(AssetUtils.INSTANCE.getInputStreamForPath(srtPath));
             String line;
             //
             while (scanner.hasNextLine() && !_aborting)
@@ -506,7 +507,7 @@ public class OC_VideoPlayback extends OC_SectionController
         try
         {
             OBXMLManager xmlManager = new OBXMLManager();
-            List<OBXMLNode> xl = xmlManager.parseFile(OBUtils.getInstance().getInputStreamForPath(xmlPath));
+            List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(xmlPath));
             OBXMLNode xmlNode = xl.get(0);
             List<OBXMLNode> videoXMLs = xmlNode.childrenOfType("video");
             for (OBXMLNode n : videoXMLs)
@@ -552,13 +553,13 @@ public class OC_VideoPlayback extends OC_SectionController
             if (movieFolder == null)
             {
                 String f = OBImageManager.sharedImageManager().getImgPath(frame);
-                f = OBUtils.getInstance().stringByDeletingLastPathComponent(f);
-                f = OBUtils.getInstance().stringByDeletingLastPathComponent(f);
+                f = OBUtils.stringByDeletingLastPathComponent(f);
+                f = OBUtils.stringByDeletingLastPathComponent(f);
                 // mohammad: if thumbnail is a placeholder, search in default video folder for the actual video file
                 if (f.equals("placeholders"))
                     movieFolder = "oc-video/img/movies";
                 else
-                    movieFolder = OBUtils.getInstance().stringByAppendingPathComponent(f, "movies");
+                    movieFolder = OBUtils.stringByAppendingPathComponent(f, "movies");
             }
             videoPreviewImages.add(im);
             im.setPosition(videoPreviewX + idx * videoPreviewXOffset, videoPreviewTopY);
@@ -707,7 +708,7 @@ public class OC_VideoPlayback extends OC_SectionController
 //        if(shouldCollectMiscData())
 //            watchedVideos.put(System.currentTimeMillis()/1000,videoID);
         //
-        String movieName = OBUtils.getInstance().stringByAppendingPathComponent(movieFolder, movie);
+        String movieName = OBUtils.stringByAppendingPathComponent(movieFolder, movie);
         OBControl placeHolder = objectDict.get("video_video");
         //
         loadSubtitles(idx);
@@ -746,10 +747,10 @@ public class OC_VideoPlayback extends OC_SectionController
         //
         videoPlayer.playAfterPrepare = play;
         // mohammad: use placeholder if movie not found.
-        AssetFileDescriptor fd = OBUtils.getInstance().getAssetFileDescriptorForPath(movieName);
+        AssetFileDescriptor fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(movieName);
         if (fd == null) {
             YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, movieName);
-            fd = OBUtils.getInstance().getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
+            fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
         }
         videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()
         {

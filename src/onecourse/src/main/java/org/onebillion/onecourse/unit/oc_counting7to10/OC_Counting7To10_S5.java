@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.onecourse.unit.generic.OC_Generic_Event;
 import org.onebillion.thread.OBRunnableSyncUI;
@@ -55,7 +56,7 @@ public class OC_Counting7To10_S5 extends OC_Generic_Event
         OBControl title = (OBControl) objectDict.get("title");
         if (title != null)
         {
-            Typeface tf = OBUtils.getInstance().standardTypeFace();
+            Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
             label = new OBLabel(String.format("%s", number), tf, applyGraphicScale(150));
             label.setColour(Color.BLACK);
             label.setPosition(title.position());

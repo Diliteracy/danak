@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.util.ArrayMap;
 import android.view.View;
 
-import org.danakapp.danak.core.FileUtils;
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.media.OBAudioManager;
 import org.onebillion.media.OBAudioRecorder;
@@ -80,7 +80,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
     @Override
     public void cleanUp()
     {
-        FileUtils.getInstance().cleanUpTempFiles();
+        AssetUtils.INSTANCE.cleanUpTempFiles();
         super.cleanUp();
     }
 
@@ -90,7 +90,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         setStatus(STATUS_BUSY);
         loadEvent("mastera");
         nextButton = OC_AudioRecSection.loadNextButton(this);
-        audioRecorder = new OBAudioRecorder(FileUtils.getInstance().getFilePathForTempFile(), this);
+        audioRecorder = new OBAudioRecorder(AssetUtils.INSTANCE.getFilePathForTempFile(), this);
         audioRecorder.silenceTimming = 5.0f;
         recordingButton =  new OC_AudioRecordingButton((OBGroup)objectDict.get("recording_button"),this);
         recordingButton.setState(OC_AudioRecordingButton.BUTTON_STATE_INACTIVE);
@@ -273,7 +273,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         if(eventIndex == 0)
         {
             demoIntro2();
-            if(OBUtils.getInstance().getBooleanValue(parameters.get("example")))
+            if(OBUtils.getBooleanValue(parameters.get("example")))
             {
                 demoExample();
                 waitForSecs(0.3f);
@@ -296,7 +296,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         doIntro();
         List<String> repeat = getAudioForScene(currentEvent() ,"PROMPT.REPEAT");
         if(repeat != null)
-            setReplayAudio(OBUtils.getInstance().insertAudioInterval(repeat,300));
+            setReplayAudio(OBUtils.insertAudioInterval(repeat,300));
         playAudioQueuedScene("PROMPT",0.3f,true);
         waitForSecs(0.3f);
         recordingButtonReady();
@@ -403,13 +403,13 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         {
             if(currentRecordingAttempt == 1 || currentAudio("INCORRECT2") == null)
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudio("INCORRECT") , 300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(currentAudio("INCORRECT") , 300),true);
             }
             else
             {
-                playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudio("INCORRECT2") , 300),true);
+                playAudioQueued(OBUtils.insertAudioInterval(currentAudio("INCORRECT2") , 300),true);
             }
-            FileUtils.getInstance().cleanUpTempFiles();
+            AssetUtils.INSTANCE.cleanUpTempFiles();
             currentRecordingAttempt++;
             recordingButtonReady();
             statusSetWaitRecordStart();
@@ -542,7 +542,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
 
     public void demoIntro1() throws Exception
     {
-        if(OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             OBMisc.standardDemoIntro1(this);
         }
@@ -550,7 +550,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
 
     public void demoIntro2() throws Exception
     {
-        if(!OBUtils.getInstance().getBooleanValue(parameters.get("presenter")))
+        if(!OBUtils.getBooleanValue(parameters.get("presenter")))
         {
             OBMisc.standardDemoIntro2(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()),OB_Maths.locationForRect(0.8f,0.9f,this.bounds()),this);
         }
@@ -579,7 +579,7 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
         recordingButton.setState(OC_AudioRecordingButton.BUTTON_STATE_ACTIVE);
         recordingButton.startRecordingAnimation();
         waitForSecs(0.5f);
-        playAudioQueued(OBUtils.getInstance().insertAudioInterval(currentAudios, 300),true);
+        playAudioQueued(OBUtils.insertAudioInterval(currentAudios, 300),true);
         waitAudio();
         waitForSecs(0.5f);
         playAudio(getAudioForScene("example","DEMO") .get(2));

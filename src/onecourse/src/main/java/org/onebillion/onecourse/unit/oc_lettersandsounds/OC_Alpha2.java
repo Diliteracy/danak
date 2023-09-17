@@ -74,7 +74,7 @@ public class OC_Alpha2 extends OC_Alpha1
         float offset = applyGraphicScale(140);
         if(endpos.x > startpos.x)
             offset = -offset;
-        Path bez = OBUtils.getInstance().SimplePath(startpos, endpos, offset);
+        Path bez = OBUtils.SimplePath(startpos, endpos, offset);
         anims.add(OBAnim.pathMoveAnim(lab,bez,false,0));
         float angle = (float)(2.0 * Math.PI);
         if(endpos.x < bounds().width() / 2.0)
@@ -84,7 +84,7 @@ public class OC_Alpha2 extends OC_Alpha1
 
     public void tumbleOut() throws Exception
     {
-        List<String> looseletters = OBUtils.getInstance().randomlySortedArray(targetLetters);
+        List<String> looseletters = OBUtils.randomlySortedArray(targetLetters);
         List<OBLabel> looselabels = new ArrayList<>();
         List<OBAnim> anims = new ArrayList<>();
         int i = 0;

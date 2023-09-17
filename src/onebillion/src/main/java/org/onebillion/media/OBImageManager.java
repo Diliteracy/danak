@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.Constants;
@@ -53,7 +54,7 @@ public class OBImageManager
             for (String path : ConfigManager.getInstance().getInternalImageSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + imageSuffix;
-                if (OBUtils.getInstance().fileExistsAtPath(fullPath))
+                if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath))
                     return fullPath;
             }
         }
@@ -68,7 +69,7 @@ public class OBImageManager
             for (String path : ConfigManager.getInstance().getInternalVectorSearchPaths())
             {
                 String fullPath = path + "/" + imageName + "." + suffix;
-                if (OBUtils.getInstance().fileExistsAtPath(fullPath)) return fullPath;
+                if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) return fullPath;
             }
         }
         //
@@ -77,8 +78,8 @@ public class OBImageManager
 
     static boolean HighResPath(String path)
     {
-        path = OBUtils.getInstance().stringByDeletingLastPathComponent(path);
-        String last = OBUtils.getInstance().lastPathComponent(path);
+        path = OBUtils.stringByDeletingLastPathComponent(path);
+        String last = OBUtils.lastPathComponent(path);
         if(last.equals("shared_4"))
             return true;
         return false;
@@ -93,7 +94,7 @@ public class OBImageManager
         scale.value = 1.0f;
         BitmapFactory.Options opt = new BitmapFactory.Options();
         opt.inScaled = false;
-        b = BitmapFactory.decodeStream(OBUtils.getInstance().getInputStreamForPath(path), null, opt);
+        b = BitmapFactory.decodeStream(AssetUtils.INSTANCE.getInputStreamForPath(path), null, opt);
         if (HighResPath(path))
             scale.value = 2.0f;
 //        try
@@ -115,7 +116,7 @@ public class OBImageManager
         scale.value = 1.0f;
         BitmapFactory.Options opt = new BitmapFactory.Options();
         opt.inScaled = false;
-        b = BitmapFactory.decodeStream(OBUtils.getInstance().getInputStreamForPath(imagePath), null, opt);
+        b = BitmapFactory.decodeStream(AssetUtils.INSTANCE.getInputStreamForPath(imagePath), null, opt);
         if (HighResPath(imagePath))
             scale.value = 2.0f;
         return b;
@@ -162,7 +163,7 @@ public class OBImageManager
             OBXMLManager xmlManager = new OBXMLManager();
             try
             {
-                InputStream is = OBUtils.getInstance().getInputStreamForPath(path);
+                InputStream is = AssetUtils.INSTANCE.getInputStreamForPath(path);
                 svgnode = xmlManager.parseFile(is).get(0);
                 if (svgnode == null)
                     return null;
