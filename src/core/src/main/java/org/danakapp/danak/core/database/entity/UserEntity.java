@@ -9,17 +9,12 @@ import androidx.room.PrimaryKey;
 public class UserEntity {
     @PrimaryKey(autoGenerate = true)
     public long id;
+    public Long universalId;
     public String firstName;
     public String lastName;
 
     public UserEntity(String firstName, String lastName) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-    }
-
-    @Ignore
-    public UserEntity(long id, String firstName, String lastName) {
-        this.id = id;
+        this.universalId = null;
         this.firstName = firstName;
         this.lastName = lastName;
     }
@@ -30,6 +25,14 @@ public class UserEntity {
 
     public void setId(long id) {
         this.id = id;
+    }
+
+    public Long getUniversalId() {
+        return universalId;
+    }
+
+    public void setUniversalId(Long universalId) {
+        this.universalId = universalId;
     }
 
     public String getFirstName() {

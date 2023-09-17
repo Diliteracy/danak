@@ -49,6 +49,7 @@ interface UserRepository {
      *
      * @param firstName
      * @param lastName
+     * @return id of created user
      */
-    suspend fun createUser(firstName: String, lastName: String)
+    suspend fun createUser(firstName: String, lastName: String): Long
 }

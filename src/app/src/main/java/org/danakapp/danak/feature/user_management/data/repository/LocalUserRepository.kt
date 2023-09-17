@@ -76,8 +76,12 @@ class LocalUserRepository @Inject constructor(
      *
      */
     override suspend fun updateUser(userId: Long, firstName: String, lastName: String) {
-        val userEntity = UserEntity(userId, firstName, lastName)
-        userDAO.updateUser(userEntity)
+        val userEntity = userDAO.getUser(userId)
+        userEntity?.let {
+            it.firstName = firstName
+            it.lastName = lastName
+            userDAO.updateUser(it)
+        }
     }
 
     /**
@@ -85,11 +89,10 @@ class LocalUserRepository @Inject constructor(
      *
      * @param firstName The first name of the user.
      * @param lastName The last name of the user.
-     *
+     * @return The id of created user.
      */
-    override suspend fun createUser(firstName: String, lastName: String) {
+    override suspend fun createUser(firstName: String, lastName: String): Long {
         val userEntity = UserEntity(firstName, lastName)
-        val createdUserId = userDAO.createUser(userEntity)
-        changeActiveUser(createdUserId!!)
+        return userDAO.createUser(userEntity)!!
     }
 }

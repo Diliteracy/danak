@@ -25,14 +25,13 @@ import org.danakapp.danak.core.database.entity.UserPenaltyEntity;
 
 @Database(entities = {
         ListEntity.class,
-//        ListTypeEntity.class,
         UnitEntity.class,
         UnitListEntity.class,
         UserActivityEntity.class,
         UserEntity.class,
         UserPenaltyEntity.class},
         exportSchema = false,
-        version = 5)
+        version = 6)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     public static final String DB_NAME = "danak_db";
@@ -53,7 +52,7 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build();
         return instance;
     }
@@ -108,4 +107,11 @@ public abstract class ApplicationDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE UserEntity "
+                    + " ADD COLUMN universalId INTEGER DEFAULT null");
+        }
+    };
 }

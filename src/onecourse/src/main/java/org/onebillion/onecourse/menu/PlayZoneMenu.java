@@ -864,6 +864,8 @@ public class PlayZoneMenu extends OC_Menu implements IPlayZoneMenu {
             videoPlayer = new OBVideoPlayer(this.boundsf(), this, false, false);
             attachControl(videoPlayer);
             videoPlayer.setZPosition(100);
+        } else {
+            videoPlayer.onResume();
         }
         videoPlayer.setDisplayMirrored(Boolean.parseBoolean(parameters.get("mirrored")));
         RectF videoIconFrame = thumbnail.getWorldFrame();

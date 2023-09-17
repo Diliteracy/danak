@@ -244,6 +244,8 @@ class StartupViewModel @Inject constructor(
         )
     }
 
+    fun getTestState() = StartupUiEvents.NewUpdateIsAvailable
+
     sealed class StartupUiEvents {
         data class AssetsNotComplete(val sessionData: SessionData) : StartupUiEvents()
 

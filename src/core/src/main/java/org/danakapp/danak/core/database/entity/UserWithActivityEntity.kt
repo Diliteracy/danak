@@ -1,6 +1,7 @@
 package org.danakapp.danak.core.database.entity
 
 data class UserWithActivityEntity(
+    val userUniversalId: Long?,
     val userFirstName: String,
     val userLastName: String,
     val persianListName: String,

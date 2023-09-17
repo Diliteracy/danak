@@ -27,8 +27,8 @@ import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
-import org.danakapp.danak.feature.settings.data.repository.LocalSettingsRepository
-import org.danakapp.danak.feature.settings.domain.repository.SettingsRepository
+import org.danakapp.danak.feature.settings.data.repository.LocalUserListRepository
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
@@ -37,7 +37,9 @@ import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.danakapp.danak.feature.unit.data.repository.LocalUnitRepository
 import org.danakapp.danak.feature.unit.domain.repository.UnitRepository
+import org.danakapp.danak.feature.user_management.data.repository.LocalDeviceDataRepository
 import org.danakapp.danak.feature.user_management.data.repository.LocalUserRepository
+import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Singleton
 
@@ -94,9 +96,9 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindSettingsRepository(
-        localSettingsRepository: LocalSettingsRepository
-    ): SettingsRepository
+    abstract fun bindUserListRepository(
+        localUserListRepository: LocalUserListRepository
+    ): UserListRepository
 
     @Binds
     @Singleton
@@ -159,4 +161,10 @@ abstract class RepositoryModule {
     abstract fun bindInAppUpdateRepository(
         remoteInAppUpdateRepository: org.danakapp.danak.feature.in_app_update.data.repository.RemoteInAppUpdateRepository
     ): org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDeviceDataRepository(
+        localDeviceDataRepository: LocalDeviceDataRepository
+    ): DeviceDataRepository
 }

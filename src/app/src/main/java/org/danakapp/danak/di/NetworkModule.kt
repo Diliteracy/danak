@@ -19,6 +19,7 @@ import org.danakapp.danak.feature.asset_management.data.data_source.remote.Asset
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.AppVersionApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
+import org.danakapp.danak.feature.user_management.data.data_source.RegisterDeviceService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
@@ -43,7 +44,7 @@ object NetworkModule {
     @Api
     fun provideOkHttpClient(): OkHttpClient {
         val httpClient = OkHttpClient.Builder()
-        if (BuildConfig.DEBUG) {
+        if (org.danakapp.core.BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor()
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)
@@ -81,6 +82,13 @@ object NetworkModule {
 
     @Singleton
     @Provides
+    @Api
+    fun provideRegisterDeviceService(@Api retrofit: Retrofit): RegisterDeviceService {
+        return retrofit.create(RegisterDeviceService::class.java)
+    }
+
+    @Singleton
+    @Provides
     @Download
     fun provideDownloadRetrofit(@Download client: OkHttpClient): Retrofit {
         return Retrofit.Builder()
@@ -94,7 +102,7 @@ object NetworkModule {
     @Download
     fun provideDownloadOkHttpClient(): OkHttpClient {
         val httpClient = OkHttpClient.Builder()
-        if (org.danakapp.danak.core.BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor()
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)

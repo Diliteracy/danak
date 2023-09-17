@@ -1,0 +1,31 @@
+package org.danakapp.danak.feature.user_management.domain.repository
+
+/**
+ * An interface for accessing device data.
+ */
+interface DeviceDataRepository {
+    /**
+     * Returns whether the device is registered.
+     */
+    fun isDeviceRegistered(): Boolean
+
+    /**
+     * Registers the device on the server.
+     *
+     * @param deviceId The device ID.
+     * @param deviceAndroidId The device Android ID.
+     * @param deviceModel The device model.
+     */
+    suspend fun registerDeviceOnServer(
+        deviceId: String,
+        deviceAndroidId: String,
+        deviceModel: String
+    )
+
+    /**
+     * Sets the device as registered.
+     *
+     * @param deviceId The device ID.
+     */
+    fun setDeviceRegistered(deviceId: String)
+}
