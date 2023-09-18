@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180620.120713850">
+	<event id="k">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_nowletslookatapatterninadding</phrase>
+			<phrase>addsub_nowletslookatapatterninsubtracting</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>addsub_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="l">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_nowletslookatthepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO.REPEAT">
+			<phrase>addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="mpref">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_touchtheredbutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="m">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="n">
+		<phrasegroup id="PROMPT">
+			<phrase>addsub_touchthebuttonformore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="o">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="p">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_lookatthepattern</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale1">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_good</phrase>
+			<phrase>addsub_youlookedatapatternforadding</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>addsub_good</phrase>
+			<phrase>addsub_youlookedatapatternforsubtracting</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale2">
+		<phrasegroup id="DEMO">
+			<phrase>addsub_verygood</phrase>
+			<phrase>addsub_youpractisedaddingwithcounters</phrase>
+			<phrase>addsub_andyousawthepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>addsub_verygood</phrase>
+			<phrase>addsub_youpractisedsubtractingwithcounters</phrase>
+			<phrase>addsub_andyousawthepattern</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="eqnon">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_on">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonactive_1">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonactive">
+			<phrase>tone_12</phrase>
+		</phrasegroup>
+		<phrasegroup id="beep_1">
+			<phrase>pop_water_droplet_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="beep_2">
+			<phrase>pop_water_droplet_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="counter_1">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="counter_2">
+			<phrase>click_snap_hard</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>blend</phrase>
+		</phrasegroup>
+		<phrasegroup id="choose">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="final" vol="1.2">
+			<phrase>light_click_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>single_beep_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="counteroff">
+			<phrase>liquid_blip</phrase>
+		</phrasegroup>
+		<phrasegroup id="touch">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>marimba_scale_up</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+	<event id="sama_k">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_nowletslookatapatterninadding</phrase>
+			<phrase>sama_addsub_nowletslookatapatterninsubtracting</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_addsub_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_l">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_nowletslookatthepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO.REPEAT">
+			<phrase>sama_addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_mpref">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_touchtheredbutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_m">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_addsub_touchthebuttonformore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_o">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_addsub_touchthebutton</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_p">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_lookatthepattern</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_good</phrase>
+			<phrase>sama_addsub_youlookedatapatternforadding</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_addsub_good</phrase>
+			<phrase>sama_addsub_youlookedatapatternforsubtracting</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_addsub_verygood</phrase>
+			<phrase>sama_addsub_youpractisedaddingwithcounters</phrase>
+			<phrase>sama_addsub_andyousawthepattern</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_addsub_verygood</phrase>
+			<phrase>sama_addsub_youpractisedsubtractingwithcounters</phrase>
+			<phrase>sama_addsub_andyousawthepattern</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="eqnon">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="button_on">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonactive_1">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonactive">
+			<phrase>tone_12</phrase>
+		</phrasegroup>
+		<phrasegroup id="beep_1">
+			<phrase>pop_water_droplet_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="beep_2">
+			<phrase>pop_water_droplet_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="counter_1">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="counter_2">
+			<phrase>click_snap_hard</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>blend</phrase>
+		</phrasegroup>
+		<phrasegroup id="choose">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="final" vol="1.2">
+			<phrase>light_click_6</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>single_beep_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="counteroff">
+			<phrase>liquid_blip</phrase>
+		</phrasegroup>
+		<phrasegroup id="touch">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>marimba_scale_up</phrase>
+		</phrasegroup>
+	</event>
+</audio>

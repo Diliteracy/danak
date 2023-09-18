@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<events>
+    <event id="mastera" textsize="60">
+        <rectangle fill="0,0,255" fillopacity="0.364137" height="0.0973816" hidden="true"
+            id="boxl1" pos="0.294796,0.16595" src="boxl1" width="0.265053" x="0.16227" y="0.117259"
+            zpos="0" />
+        <rectangle fill="0,0,255" fillopacity="0.364137" height="0.0973816" hidden="true"
+            id="boxl2" pos="0.294796,0.305669" src="boxl2" width="0.265053" x="0.16227"
+            y="0.256978" zpos="0.002" />
+        <rectangle fill="0,0,255" fillopacity="0.364137" height="0.0973816" hidden="true"
+            id="boxr1" pos="0.720097,0.16595" src="boxr1" width="0.265053" x="0.58757"
+            y="0.117259" zpos="0.001" />
+        <circle fill="252,40,27" height="0.0911458" id="button" pos="0.500927,0.891103" shadowcolour="0,0,0"
+            shadowopacity="0.353844" shadowradius="3" shadowxoffset="0" shadowyoffset="2"
+            src="button" stroke="223,37,43" strokewidth="1" width="0.0683594" x="0.466747"
+            y="0.84553" zpos="0.003" />
+        <rectangle fill="255,155,21" height="0.0873108" hidden="true" id="swatch"
+            pos="0.168682,0.898926" shadowcolour="0,0,0" shadowopacity="0.353844" shadowradius="3"
+            shadowxoffset="0" shadowyoffset="2" src="swatch" stroke="223,37,43" strokewidth="1"
+            width="0.0661469" x="0.135609" y="0.85527" zpos="0.004" />
+    </event>
+    <event id="anna">
+        <vector anchor="0.5,1" id="anna" pos="0.484577,1.04167" src="anna" zpos="0" />
+    </event>
+</events>
