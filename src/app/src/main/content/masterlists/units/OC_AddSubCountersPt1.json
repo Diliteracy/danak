@@ -3,7 +3,7 @@
     "id": "gAi",
     "target": "OC_AddSubCountersPt1",
     "config": "oc-addsubcounters",
-    "params": "addsubcounters;addsubcountersadd/standalone=true/annaintro=true/optdemo=true/equaudio=true/equations=6,+,1,1,1,0/presenterName=sam",
+    "params": "addsubcounters;addsubcountersadd/standalone=true/annaintro=true/optdemo=true/equaudio=true/equations=6,+,1,1,1,0/presenterName=sama",
     "targetDuration": "900",
     "passThreshold": "0.5",
     "lang": "fa",
