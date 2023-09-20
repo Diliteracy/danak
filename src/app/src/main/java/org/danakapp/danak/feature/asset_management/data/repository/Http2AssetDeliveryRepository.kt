@@ -141,13 +141,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
 
                         var retryCount = 0
                         while (true) {
-                            val response = downloadService.downloadFile(
-                                url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
-                            )
-
                             var progressBytes = 0L
                             var inputStream: InputStream? = null
                             try {
+                                val response = downloadService.downloadFile(
+                                    url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
+                                )
+
                                 inputStream = response.byteStream()
                                 destinationFile.outputStream().use { outputStream ->
                                     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
