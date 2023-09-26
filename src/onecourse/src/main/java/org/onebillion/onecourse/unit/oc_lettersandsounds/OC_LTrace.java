@@ -14,6 +14,7 @@ import org.onebillion.graphic.UPath;
 import org.onebillion.graphic.USubPath;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.thread.OBConditionLock;
+import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
 import org.onebillion.widget.OBControl;
@@ -51,6 +52,7 @@ public class OC_LTrace extends OC_Wordcontroller
     OBPath hotPath;
     OBPresenter presenter;
     boolean dotFadeBegun;
+    OBPath line;
 
     public void createConvexHull()
     {
@@ -279,6 +281,11 @@ public class OC_LTrace extends OC_Wordcontroller
         events = new ArrayList<>(Arrays.asList(eva));
         frigEvents();
 
+        // mohammad
+        line = (OBPath) objectDict.get("line");
+        line.setZPosition(2);
+        line.sizeToBoundingBoxIncludingStroke();
+
         Map<String, Object> ed = loadXML(getConfigPath(String.format("%s.xml",tracingFileName())));
         eventsDict.putAll(ed);
         letter = parameters.get("letter");
@@ -327,6 +334,19 @@ public class OC_LTrace extends OC_Wordcontroller
         for(OBPath p : greyPaths)
             p.show();
         unlockScreen();
+    }
+
+    // mohammad
+    public void setupLineForPersianWord(OBControl control) {
+        RectF rect = control.getWorldFrame();
+        PointF loc = OBMisc.copyPoint(line.position());
+
+        final float persianBaseLineToTop = 0.6268F;
+        loc.y = rect.bottom - rect.height() * (1 - persianBaseLineToTop);
+        line.setPosition(loc);
+
+        line.setStrokeEnd(0);
+        line.show();
     }
 
     public void endBody()
