@@ -138,8 +138,8 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
 
         OBControl gradientTop = objectDict.get("text_box_gradient_top");
         OBControl gradientBottom = objectDict.get("text_box_gradient_bottom");
-        gradientTop.setWidth(textBox.width() * 1.02f);
-        gradientBottom.setWidth(textBox.width() * 1.02f);
+        gradientTop.setWidth(textBox.width());
+        gradientBottom.setWidth(textBox.width());
         gradientTop.setPosition(textBox.position());
         gradientBottom.setPosition(textBox.position());
         gradientTop.setZPosition(51);
