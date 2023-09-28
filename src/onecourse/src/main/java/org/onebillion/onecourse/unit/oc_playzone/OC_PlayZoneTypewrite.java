@@ -355,7 +355,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
                         case KEY_ENTER: {
                             displayLetter = "#8629";
                             Path p = new Path();
-                            p.addRoundRect(0, 0, key.width() * 1.5f, key.height(), 6.71f, 6.71f, Path.Direction.CCW);
+                            p.addRoundRect(0, 0, key.width() * 2f + buttonDistance * 2, key.height(), 6.71f, 6.71f, Path.Direction.CCW);
                             key.setPath(p);
                             key.sizeToBoundingBox();
                             break;
@@ -367,7 +367,7 @@ public class OC_PlayZoneTypewrite extends OC_SectionController {
                             displayLetter = "";
                             value = " ";
                             Path p = new Path();
-                            p.addRoundRect(0, 0, key.width() * 5f + buttonDistance * 4, key.height(), 6.71f, 6.71f, Path.Direction.CCW);
+                            p.addRoundRect(0, 0, key.width() * 5f + buttonDistance * 8, key.height(), 6.71f, 6.71f, Path.Direction.CCW);
                             key.setPath(p);
                             key.sizeToBoundingBox();
                             break;
