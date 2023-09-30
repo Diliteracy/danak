@@ -1,17 +1,26 @@
 package org.danakapp.danak
 
+import android.Manifest
 import android.content.res.Configuration
 import android.media.AudioManager
 import android.os.AsyncTask
+import android.os.Build
 import android.os.Bundle
 import android.util.DisplayMetrics
 import android.util.LayoutDirection
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import org.danakapp.danak.core.cache.PreferencesManager
+import org.danakapp.danak.util.hasNotificationPermissionGranted
+import org.danakapp.danak.util.showNotification
 import org.onebillion.media.OBAudioManager
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBLogger
@@ -25,6 +34,7 @@ import java.util.concurrent.ThreadPoolExecutor
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private lateinit var requestPermissionLauncher: ActivityResultLauncher<String>
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
@@ -48,6 +58,23 @@ class MainActivity : AppCompatActivity() {
         )
         volumeControlStream = AudioManager.STREAM_MUSIC
 
+
+        requestPermissionLauncher =
+            registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+                if (it)
+                // permission granted
+                else
+                //  permission denied
+
+                    Log.e("TAG", "onCreate: $it")
+            }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+            checkPermissionForNotification(this)
+
+
+
+
         try {
             OBAudioManager()
             setUpConfig()
@@ -57,6 +84,18 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    fun checkPermissionForNotification(activity: MainActivity) {
+        if (activity.hasNotificationPermissionGranted())
+            showNotification(
+                activity = this,
+                title = "test title",
+                content = "test content",
+                description = "notification Description"
+            )
+        else requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     override fun onPause() {
