@@ -5,7 +5,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import okhttp3.Credentials
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -13,8 +12,8 @@ import okhttp3.logging.HttpLoggingInterceptor
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.DownloadService
-import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.di.qualifiers.Api
+import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.AppVersionApiService
@@ -108,10 +107,6 @@ object NetworkModule {
             httpClient.addInterceptor(logging)
         }
         httpClient.protocols(listOf(Protocol.HTTP_1_1, Protocol.HTTP_2))
-        httpClient.authenticator { _, response ->
-            val credential = Credentials.basic(BuildConfig.ASSETS_USERNAME, BuildConfig.ASSETS_PASSWORD)
-            response.request.newBuilder().header("Authorization", credential).build()
-        }
         httpClient.dispatcher(Dispatcher().apply { maxRequests = 100 })
         httpClient
             .connectTimeout(60, TimeUnit.SECONDS)
