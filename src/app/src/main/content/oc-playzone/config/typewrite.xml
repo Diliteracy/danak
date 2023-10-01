@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
 	<event id="master" themes="sea,beach" >
-		<rectangle id="keyboard_rect" pos="0.499533,0.782646" src="keyboard_rect" fill="238,238,238" stroke="215,215,215" strokewidth="2" zpos="0" heighttrackswidth="true" x="0.126572" y="0.595179" width="0.745922" height="0.374934" pxwidth="763.824" pxheight="287.949" />
+		<rectangle id="keyboard_rect" pos="0.499016,0.782646" src="keyboard_rect" fill="238,238,238" stroke="215,215,215" strokewidth="2" zpos="0" heighttrackswidth="true" x="0.114258" y="0.595179" width="0.769516" height="0.374934" pxwidth="763.824" pxheight="287.949" />
 		<vector id="button" pos="0.943848,0.891375" src="doodleredbutton" scalex="0.925351" scaley="0.925351" zpos="0.01" />
 		<rectangle id="button_highlight" pos="0.0962826,0.377576" parent="keyboard_rect" src="button_highlight" fill="255,192,1" stroke="183,183,183" strokewidth="1" zpos="0.001" hidden="true" font_colour="0,0,0" x="0.0570065" y="0.273391" width="0.0785521" height="0.20837" cornerradius="0.111756" />
 		<rectangle id="button_normal" pos="0.0531096,0.138072" parent="keyboard_rect" src="button_normal" fill="255,255,255" stroke="183,183,183" strokewidth="1" zpos="0.003" hidden="true" font_colour="0,0,0" x="0.0138336" y="0.0338873" width="0.0785521" height="0.20837" cornerradius="0.111833" />
 		<vector id="button_save" pos="0.951542,0.0625814" src="button_save" scalex="0.786848" scaley="0.786848" zpos="0.009" />
 		<rectangle id="button_special" pos="0.139962,0.855633" parent="keyboard_rect" src="button_special" fill="204,204,204" stroke="183,183,183" strokewidth="1" zpos="0.002" hidden="true" font_colour="206,206,206" x="0.100686" y="0.751448" width="0.0785521" height="0.20837" cornerradius="0.111756" />
 		<path id="cursor" pos="0.135635,0.0687637" src="cursor" fill="255,255,255" stroke="0,114,193" strokewidth="2" zpos="0.006" d="M0.1356 0.0494L0.1356 0.08813" />
-		<rectangle id="text_box" pos="0.498367,0.294154" src="text_box" fill="255,255,255" zpos="0.005" x="0.130746" y="0.0327708" width="0.735243" height="0.522766" />
+		<rectangle id="text_box" pos="0.499016,0.294154" src="text_box" fill="255,255,255" zpos="0.005" x="0.114258" y="0.0286611" width="0.769516" height="0.522766" />
 		<rectangle id="text_box_bg" pos="0.499016,0.294291" src="text_box_bg" fill="255,255,255" stroke="215,215,215" strokewidth="2" zpos="0.004" x="0.114258" y="0.0286611" width="0.769516" height="0.53126" />
 		<linearGradient id="Gradient36" x1="0.5" y1="1" x2="0.5" y2="0" >
 			<stop offset="0%" stop-color="rgb(100%,100%,100%)" stop-opacity="1"/>
