@@ -558,9 +558,9 @@ public class OC_Hw3 extends OC_Hw
             playSfxAudio("choose",true);
             movePointerToPoint(OB_Maths.locationForRect(0.9f,0.9f,this.bounds()),-20,0.7f,true);
             waitForSecs(0.3f);
-            demoLetterPaths();
-            waitForSecs(0.3f);
             showLinesAndGuide(guideGroup);
+            waitForSecs(0.3f);
+            demoLetterPaths();
             waitForSecs(0.3f);
             moveScenePointer(OB_Maths.locationForRect(0.8f,0.9f,objectDict.get("board") .frame()),-30,0.5f,"DEMO2",2,0.3f);
             demoPointerTracePath();
@@ -585,9 +585,9 @@ public class OC_Hw3 extends OC_Hw
 
     public void demotrace_1_1() throws Exception
     {
-        demoLetterPaths();
-        waitForSecs(0.3f);
         showLinesAndGuide(guideGroup);
+        waitForSecs(0.3f);
+        demoLetterPaths();
         loadPointer(POINTER_LEFT);
         List<String> audio = getAudioForPhase("DEMO");
         movePointerToPoint(OB_Maths.locationForRect(0.75f,0.9f,objectDict.get("board") .frame()),-40,0.5f,true);
@@ -637,9 +637,9 @@ public class OC_Hw3 extends OC_Hw
     {
         playAudioQueued(OBUtils.insertAudioInterval(getAudioForPhase("DEMO"),300),true);
         waitForSecs(0.3f);
-        demoLetterPaths();
-        waitForSecs(0.3f);
         showLinesAndGuide(guideGroup);
+        waitForSecs(0.3f);
+        demoLetterPaths();
     }
 
     public void demowrite_1_1() throws Exception
@@ -655,6 +655,7 @@ public class OC_Hw3 extends OC_Hw
     public void demowrite(boolean pointer) throws Exception
     {
         lockScreen();
+        animateLinesOn();
         List<OBControl> paths = exampleGroup.filterMembers("Path.*",true);
         for(OBControl path : paths)
         {
@@ -664,7 +665,6 @@ public class OC_Hw3 extends OC_Hw
         unlockScreen();
 
         playSfxAudio("guideon",false);
-        animateLinesOn();
         waitSFX();
         if(pointer)
         {
