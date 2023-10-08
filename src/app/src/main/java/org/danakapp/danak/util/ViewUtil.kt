@@ -23,23 +23,3 @@ fun View.setOnLongClickListener(longClickDuration: Long, listener: () -> Unit) {
         }
     })
 }
-
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-fun Activity.hasNotificationPermissionGranted(): Boolean {
-    var allPermissionProvided = true
-
-    val requiredPermissions = listOf(
-        Manifest.permission.POST_NOTIFICATIONS
-    )
-
-    for (perm in requiredPermissions) {
-
-        val checkVal = checkCallingOrSelfPermission(perm)
-
-        if (checkVal != PackageManager.PERMISSION_GRANTED) {
-            allPermissionProvided = false
-            break;
-        }
-    }
-    return allPermissionProvided
-}
