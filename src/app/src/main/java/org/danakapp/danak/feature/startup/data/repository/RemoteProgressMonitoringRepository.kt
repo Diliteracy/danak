@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.startup.data.repository
 
+import org.danakapp.danak.core.cache.DeviceExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
@@ -24,6 +25,7 @@ import javax.inject.Inject
  * @param unitListDAO The DAO for retrieving unitLists' data.
  * @param userActivityDAO The DAO for retrieving user activities.
  * @param progressMonitoringApiService The API service for sending progress reports.
+ * @param deviceExtraDataManager The manager that is responsible for managing preferences related to device.
  * @see ProgressMonitoringRepository
  */
 class RemoteProgressMonitoringRepository @Inject constructor(
@@ -31,7 +33,8 @@ class RemoteProgressMonitoringRepository @Inject constructor(
     private val listDAO: ListDAO,
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
-    @Api private val progressMonitoringApiService: ProgressMonitoringApiService
+    @Api private val progressMonitoringApiService: ProgressMonitoringApiService,
+    private val deviceExtraDataManager: DeviceExtraDataManager
 ) : ProgressMonitoringRepository {
 
     /**
@@ -50,7 +53,8 @@ class RemoteProgressMonitoringRepository @Inject constructor(
     override suspend fun reportUsersProgress(deviceId: String) {
         val result = progressMonitoringApiService.sendProgressReport(
             ProgressReportDto(
-                tabletId = deviceId,
+                deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
+                androidId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
                         Triple(it.userUniversalId, it.userFirstName, it.userLastName)
@@ -73,6 +77,9 @@ class RemoteProgressMonitoringRepository @Inject constructor(
         )
 
         // update local database by values returned from server
+        result.deviceUniversalId?.let {
+            deviceExtraDataManager.deviceUniversalId = it
+        }
         result.users.forEach { user ->
             user.activities.forEach { activity ->
                 val userEntity = getUserFromLocalDatabase(
