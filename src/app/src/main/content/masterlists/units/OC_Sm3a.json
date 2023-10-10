@@ -3,7 +3,7 @@
         "id": "oSt",
         "target": "OC_Sm3a",
         "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_خَرگوش,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر",
+        "params": "sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_تَخته_سیاه,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
