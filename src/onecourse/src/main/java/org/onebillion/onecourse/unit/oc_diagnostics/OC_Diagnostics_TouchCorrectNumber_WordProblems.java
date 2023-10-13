@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kAnswerNumberRange;
@@ -26,7 +25,7 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
 
     public void doAudio(String scene) throws Exception
     {
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         //
         int audioOffsetNumber1 = Integer.parseInt((String) exerciseData.get(kAudioOffsetParameter1));
         int audioOffsetNumber2 = Integer.parseInt((String) exerciseData.get(kAudioOffsetParameter2));
@@ -62,7 +61,7 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         //
         List<String> answerRangeArray = Arrays.asList(((String) exerciseData.get(kAnswerNumberRange)).split("-"));
         int minAnswer = Integer.parseInt(answerRangeArray.get(0));
@@ -159,4 +158,3 @@ public class OC_Diagnostics_TouchCorrectNumber_WordProblems extends OC_Diagnosti
         return result;
     }
 }
-*/

@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
@@ -53,7 +52,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Counters extends OC_Diagnostics_T
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID)
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         List<String> rangeArray = Arrays.asList(((String) exerciseData.get(kOptionsNumberRange)).split("-"));
         String operator = (String) exerciseData.get(kNumberOperator);
         int min = Integer.parseInt(rangeArray.get(0));
@@ -96,4 +95,3 @@ public class OC_Diagnostics_TouchCorrectNumber_Counters extends OC_Diagnostics_T
         return result;
     }
 }
-*/

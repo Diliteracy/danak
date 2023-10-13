@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
@@ -10,6 +9,7 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 
 import android.graphics.Color;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -54,7 +54,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         //
         int totalParameters = filterControls("label.*").size();
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         String letterCase = (String) exerciseData.get(kLetterCase);
         for (int i = 0; i < totalParameters; i++)
         {
@@ -111,8 +111,8 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
-        Map availableParameters = OC_DiagnosticsManager.sharedManager().unitsPerParameterForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
+        Map availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
         //
         List allParameters = new ArrayList();
         allParameters.addAll(availableParameters.keySet());
@@ -127,7 +127,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode letterExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
+        OBXMLNode letterExclusionsXML = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
         List<List<String>> letterExclusions = new ArrayList<>();
         for (OBXMLNode node : letterExclusionsXML.children)
         {
@@ -193,10 +193,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
 
 
 
-*/
-/*
 
 
 
 
- */
