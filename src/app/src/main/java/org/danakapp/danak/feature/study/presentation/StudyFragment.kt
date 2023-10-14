@@ -199,6 +199,10 @@ class StudyFragment : Fragment() {
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.submitUserProgress()
                                     }
+                                    val remedialUnits = bundle.getStringArrayList("remedialUnits")
+                                    if (remedialUnits != null) {
+                                        viewModel.submitRemedialUnits(remedialUnits)
+                                    }
                                 }
                                 findNavController().navigate(
                                     StudyFragmentDirections.actionGlobalUnitFragment(

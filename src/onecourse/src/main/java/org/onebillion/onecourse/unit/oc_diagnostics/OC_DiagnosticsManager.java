@@ -175,6 +175,13 @@ public class OC_DiagnosticsManager {
         }
     }
 
+    public List<String> getRemedialUnits() {
+        List<String> result = new ArrayList<>();
+        result.addAll(remedialUnits_day1);
+        result.addAll(remedialUnits_day2);
+        return result;
+    }
+
     public void resetDiagnostics(int totalQuestions, String parameters, List events, boolean debugValue) {
         remedialUnits_day1 = new ArrayList<>();
         remedialUnits_day2 = new ArrayList<>();
@@ -308,14 +315,6 @@ public class OC_DiagnosticsManager {
                 finalParameters.concat(String.format("/events=%s", TextUtils.join(",", fixedEvents)));
             }
             OBLogger.log("OC_DiagnosticsManager --> loadCurrentQuestion --> Reached the end of the questions");
-            //
-            List<String> unitUUIDs = new ArrayList();
-            unitUUIDs.addAll(remedialUnits_day1);
-            unitUUIDs.addAll(remedialUnits_day2);
-
-            // todo-rewrite
-//            fatController.saveExtraUnitsForCurrentUser(unitUUIDs);
-
             //
             OBUtils.runOnOtherThreadDelayed(0.1f, () -> OBUtils.runOnMainThread(() -> {
                 if (debugEnabled) {

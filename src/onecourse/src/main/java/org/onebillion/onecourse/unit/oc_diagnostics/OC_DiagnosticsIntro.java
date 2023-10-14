@@ -1,7 +1,9 @@
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import android.graphics.PointF;
+import android.os.Bundle;
 
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -78,15 +80,19 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
     public void finishEvent()
     {
-//        if(MainActivity.mainActivity.fatController.getClass() == OCM_FatController.class)
-//        {
-//            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
-//            fatController.completeEventWithStar(this,false);
-//        }
-//        else
-//        {
-            fin();
-//        }
+        try {
+            waitForSecs(0.3);
+            playAudioQueuedScene("finale", "DEMO", true);
+
+            Bundle additionalData = new Bundle();
+            List<String> remedialUnits = OC_DiagnosticsManager.getInstance().getRemedialUnits();
+            if (!remedialUnits.isEmpty()) {
+                additionalData.putStringArrayList("remedialUnits", new ArrayList<>(remedialUnits));
+            }
+            OBMainViewController.getInstance().sectionFin(this, additionalData);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void start()
