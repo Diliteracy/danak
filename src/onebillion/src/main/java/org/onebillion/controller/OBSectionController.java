@@ -2320,5 +2320,9 @@ public class OBSectionController extends OBViewController {
         p.transformByMatrix(t);
         return p;
     }
+
+    public String getPresenterPrefix() {
+        return presenterPrefix;
+    }
 }
 
