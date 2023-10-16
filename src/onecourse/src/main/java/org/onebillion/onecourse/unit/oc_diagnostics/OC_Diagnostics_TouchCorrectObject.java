@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
@@ -9,6 +8,7 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -22,10 +22,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-*/
 /**
  * Created by pedroloureiro on 03/05/2018.
- *//*
+ */
 
 
 public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
@@ -41,8 +40,8 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
-        Map<String, List> availableParameters = OC_DiagnosticsManager.sharedManager().unitsPerParameterForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
+        Map<String, List> availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
         List allParameters = Arrays.asList(availableParameters.keySet().toArray());
         //
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
@@ -67,7 +66,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             List<String> selectedParameters = new ArrayList<>();
             for (String phonemeUUID : randomParameters)
             {
-                OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(phonemeUUID);
+                OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.getInstance().WordComponents().get(phonemeUUID);
                 int length = phoneme.text.length();
                 int occurrences_m = length - phoneme.text.replace("m", "").length();
                 int occurrences_w = length - phoneme.text.replace("w", "").length();
@@ -111,7 +110,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
     public void doAudio(String scene) throws Exception
     {
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
-        OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(currentQuestion.correctAnswers.get(0));
+        OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.getInstance().WordComponents().get(currentQuestion.correctAnswers.get(0));
         //
         List replayAudio = new ArrayList();
         replayAudio.addAll(getAudioForScene(scene, "PROMPT"));
@@ -138,7 +137,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         {
             OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
             String phonemeUUID = currentQuestion.distractors.get(i);
-            OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(phonemeUUID);
+            OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.getInstance().WordComponents().get(phonemeUUID);
             if (phoneme == null)
             {
                 OBLogger.log("OC_Diagnostics_TouchCorrectObject --> ERROR: unable to find phoneme with UUID [%s]", phonemeUUID);
@@ -163,7 +162,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
         {
             for (String distractor : question.distractors)
             {
-                OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
+                OBPhoneme phoneme = (OBPhoneme) OC_DiagnosticsManager.getInstance().WordComponents().get(distractor);
                 OBLabel phonemeLabel = OC_Generic.action_createLabelForControl(labelBox, phoneme.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > phonemeLabel.fontSize()) ? phonemeLabel.fontSize() : fontSize;
                 detachControl(phonemeLabel);
@@ -228,7 +227,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             currNo++;
             if (currNo >= questions.size())
             {
-                OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, true, Arrays.asList());
+                OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, true, Arrays.asList());
                 return;
             }
             else
@@ -248,7 +247,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             //
             toggleTouchedObject(control, false);
             showAnswerFeedback(control);
-            OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
+            OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
             return;
         }
         setStatus(STATUS_AWAITING_CLICK);
@@ -276,7 +275,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             currNo++;
             if (currNo >= questions.size())
             {
-                OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, true, Arrays.asList());
+                OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, true, Arrays.asList());
             }
             else
             {
@@ -296,7 +295,7 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
-            OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
+            OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
         }
         setStatus(STATUS_AWAITING_CLICK);
     }
@@ -342,4 +341,4 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             }
         }
     }
-}*/
+}

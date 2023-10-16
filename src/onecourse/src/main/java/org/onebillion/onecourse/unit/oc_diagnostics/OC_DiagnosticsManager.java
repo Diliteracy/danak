@@ -1,13 +1,12 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
-import org.onebillion.onecourse.mainui.model.Unit;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -22,14 +21,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-*/
 /**
  * Created by pedroloureiro on 03/05/2018.
- *//*
+ */
 
 
 public class OC_DiagnosticsManager {
-    private static OC_DiagnosticsManager sharedDiagnosticsManager;
+    private static OC_DiagnosticsManager instance;
     //
     static String kTarget = "target";                                       // Class that will create the exercise
     static String kAudioEvent = "audio_event";                              // event in the ScriptEase related to the question
@@ -68,29 +66,27 @@ public class OC_DiagnosticsManager {
     List<String> remedialUnits_day1;        // Units that are added to day 1 whenever the user fails to correctly answer a question
     List<String> remedialUnits_day2;        // Units that are added to day 2 whenever the user fails to correctly answer a question
     List<Boolean> progress;         // True / False array that shows the progress of the user throughout the diagnostics
-    List<Map> unitsFromMasterlist;  // Filtered units that go up to the week to extract parameters from
+    List<Map<String, String>> unitsFromMasterlist;  // Filtered units that go up to the week to extract parameters from
     Map wordComponents;             // Word Dabase for all phonemes, syllables and words (NOTE: no alphabet)
     List questionEvents;            // Sequence of events with the questions for the diagnostics
     String startingParameters;      // Parameters that were received from the masterlist that will generated all of the exercises
     List fixedEvents;               // Parameter that indicates the events shown : the exercise have been picked specifically
-    int thresholdWeek;              // current week, dictating to as far as we go to retrieve parameters and remedial units
     int idleTimeout;                // time in seconds for the question to the considered wrong if there is no user interaction
     int currentQuestionIndex;       // current question to keep track of progress
     int maxWrongAnswers;            // maximum number of wrong answers a user can get before getting removed from the unit
     boolean debugEnabled;           // flag to either show the final feedback from Presenter or show the debug menu with the remedial units
-    int lastLoadedWeek;             // last loaded week for performance issues (if loadMasterlist is called with the same lastWeek, it's skipped)
     Map<String, List> unitsByTarget; // units sorted by Target to make it easier to access the units
     Map<String, Map> unitsByUUID;    // units sorted by UUID to make it easier to access directly the unit
 
-    public static OC_DiagnosticsManager sharedManager() {
-        if (sharedDiagnosticsManager == null) {
-            sharedDiagnosticsManager = new OC_DiagnosticsManager();
-        }
-        return sharedDiagnosticsManager;
+    public static OC_DiagnosticsManager getInstance() {
+        return instance;
     }
 
+    public static void setInstance(OC_DiagnosticsManager diagnosticsManager) {
+        instance = diagnosticsManager;
+    }
 
-    public OC_DiagnosticsManager() {
+    public void prepare() {
         wordComponents = OBUtils.LoadWordComponentsXML(true);
         try {
             populateEvents();
@@ -100,12 +96,15 @@ public class OC_DiagnosticsManager {
         }
     }
 
+    public void onDestroy() {
+        instance = null;
+    }
 
     public void populateEvents() throws Exception {
         allEvents = new ArrayMap();
         OBXMLManager xmlManager = new OBXMLManager();
         String path = OBUtils.getConfigFile("exercises.xml");
-        InputStream is = OBUtils.getInputStreamForPath(path);
+        InputStream is = AssetUtils.INSTANCE.getInputStreamForPath(path);
         List<OBXMLNode> nodeList = xmlManager.parseFile(is);
         OBXMLNode rootNode = nodeList.get(0);
         for (OBXMLNode exerciseNode : rootNode.children) {
@@ -159,18 +158,39 @@ public class OC_DiagnosticsManager {
         }
     }
 
+    public void setPassedUnits(List<Map<String, String>> passedUnits) {
+        unitsFromMasterlist = passedUnits;
 
-    public void resetDiagnostics(int totalQuestions, int week, String parameters, List events, boolean debugValue) {
+        unitsByTarget = new HashMap<>();
+        unitsByUUID = new HashMap<>();
+
+        for (Map<String, String> unit : passedUnits) {
+            List unitsList = unitsByTarget.get(unit.get("target"));
+            if (unitsList == null) {
+                unitsList = new ArrayList();
+            }
+            unitsList.add(unit);
+            unitsByTarget.put(unit.get("target"), unitsList);
+            unitsByUUID.put(unit.get("id"), unit);
+        }
+    }
+
+    public List<String> getRemedialUnits() {
+        List<String> result = new ArrayList<>();
+        result.addAll(remedialUnits_day1);
+        result.addAll(remedialUnits_day2);
+        return result;
+    }
+
+    public void resetDiagnostics(int totalQuestions, String parameters, List events, boolean debugValue) {
         remedialUnits_day1 = new ArrayList<>();
         remedialUnits_day2 = new ArrayList<>();
         progress = new ArrayList<>();
-        thresholdWeek = week;
         currentQuestionIndex = 0;
         startingParameters = parameters;
         debugEnabled = debugValue;
         idleTimeout = 18;
         maxWrongAnswers = 3;
-        unitsFromMasterlist = temp();
         fixedEvents = events;
         //
         if (fixedEvents != null) {
@@ -180,198 +200,8 @@ public class OC_DiagnosticsManager {
         }
     }
 
-
-    public List loadMasterlistFromDB(int lastWeek) {
-        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null) {
-            return unitsFromMasterlist;
-        }
-        //
-        lastLoadedWeek = lastWeek;
-        //
-        unitsByTarget = new HashMap<>();
-        unitsByUUID = new HashMap<>();
-        //
-        List<Map> result = new ArrayList<>();
-        // todo-rewrite
-//        List<Unit> units = MainActivity.mainActivity.fatController.controller.getStudyUnits();
-        List<Unit> units = null;
-
-        for (Unit unit : units) {
-            String unitUUID = String.valueOf(unit.getId());
-//            String unitIndex = String.valueOf(unit.unitIndex);
-            //
-            if (unitUUID.contains(".repeat")) {
-                continue; // skip the repeat units to prevent duplication;
-            }
-            //
-            Map<String, Object> unitAttributes = new ArrayMap<>();
-            String target = unit.getTarget();
-            //
-            unitAttributes.put("id", unitUUID);
-//            unitAttributes.put("index", unitIndex);
-            unitAttributes.put("target", target);
-            unitAttributes.put("config", unit.getConfig());
-            unitAttributes.put("params", unit.getParams());
-            //
-            result.add(unitAttributes);
-            //
-            List unitsList = unitsByTarget.get(target);
-            if (unitsList == null) {
-                unitsList = new ArrayList();
-            }
-            unitsList.add(unitAttributes);
-            unitsByTarget.put(target, unitsList);
-            //
-            unitsByUUID.put(unitUUID, unitAttributes);
-        }
-        //
-        return result;
-    }
-
-
-    public List loadMasterlist(int lastWeek) {
-        if (lastLoadedWeek == lastWeek && unitsFromMasterlist != null) {
-            return unitsFromMasterlist;
-        }
-        //
-        lastLoadedWeek = lastWeek;
-        //
-        unitsByTarget = new HashMap<>();
-        unitsByUUID = new HashMap<>();
-        //
-        String masterListFolder = ConfigManager.getInstance().getAppMasterlist();
-        //
-        if (masterListFolder == null || masterListFolder.length() == 0) {
-            return new ArrayList<>();
-        }
-        String masterList = String.format("masterlists/%s/units.xml", masterListFolder);
-        InputStream xmlPath = OBUtils.getInputStreamForPath(masterList);
-        //
-        try {
-            List<Map> result = new ArrayList<>();
-            if (xmlPath != null) {
-                OBXMLManager xmlManager = new OBXMLManager();
-                OBXMLNode rootNode = xmlManager.parseFile(xmlPath).get(0);
-                if (rootNode != null) {
-                    for (OBXMLNode levelNode : rootNode.childrenOfType("level")) {
-                        int level = levelNode.attributeIntValue("id");
-                        //
-                        if (lastWeek > 0 && level >= lastWeek) continue;
-                        //
-                        List<OBXMLNode> nodes = levelNode.childrenOfType("unit");
-                        for (OBXMLNode unitNode : nodes) {
-                            String unitUUID = unitNode.attributeStringValue("id");
-                            //
-                            if (unitUUID.contains(".repeat")) {
-                                continue; // skip the repeat units to prevent duplication;
-                            }
-                            //
-                            Map<String, Object> unitAttributes = new ArrayMap<>();
-                            String target = unitNode.attributeStringValue("target");
-                            //
-                            unitAttributes.put("id", unitUUID);
-                            unitAttributes.put("target", target);
-                            unitAttributes.put("config", unitNode.attributeStringValue("config"));
-                            unitAttributes.put("params", unitNode.attributeStringValue("params"));
-                            //
-                            result.add(unitAttributes);
-                            //
-                            List unitsList = unitsByTarget.get(target);
-                            if (unitsList == null) {
-                                unitsList = new ArrayList();
-                            }
-                            unitsList.add(unitAttributes);
-                            unitsByTarget.put(target, unitsList);
-                            //
-                            unitsByUUID.put(unitUUID, unitAttributes);
-                        }
-                    }
-                } else {
-                    OBLogger.log("OC_Diagnostics: loadMasterlist: [%s]  root node not found", masterListFolder);
-                }
-            } else {
-                OBLogger.log("OC_Diagnostics: loadMasterlist: [%s] file not found", masterListFolder);
-            }
-            return result;
-        } catch (Exception e) {
-            OBLogger.log("OC_DiagnosticsManager. Exception caught " + e.toString());
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    public List temp() {
-        List<Map> result = new ArrayList<>();
-        HashMap<String, String> a = new HashMap();
-        a.put("target", "OC_Lg1");
-        a.put("id", "e62");
-        a.put("config", "oc-listeninggame,oc-literacy-gen");
-        a.put("params", "lg/type=small/presenter=false/mode1b=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود;fc_n_مَرد;fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست;fc_n_میخ/size=3/trials=15/distractors=fc_n_بار;fc_n_بام");
-        result.add(a);
-
-        HashMap<String, String> b = new HashMap();
-        b.put("target", "OC_Lg1");
-        b.put("id", "onO");
-        b.put("config", "oc-listeninggame,oc-literacy-gen");
-        b.put("params", "lg/type=small/presenter=false/mode1b=fc_n_آب;fc_n_باد;fc_n_داد;fc_n_نام;fc_n_دُم;fc_n_نَم;fc_n_دَر;fc_n_مار;fc_n_اَنار;fc_n_بار;fc_n_تاس;fc_n_داس;fc_n_دَست;fc_n_تَخت;fc_n_تَبَر;fc_n_تَمبر;fc_n_سَبَد/size=3/trials=15/distractors=fc_n_اَفزار;fc_n_آرد");
-        result.add(b);
-
-        HashMap<String, String> c = new HashMap();
-        c.put("target", "OC_Alpha1");
-        c.put("id", "2237.OC_Alpha1");
-        c.put("config", "oc-lettersandsounds,oc-literacy-gen");
-        c.put("params", "alpha1/uppercase=false/demo=true/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z/targetletters=ch,f,t,d,n,o,e,y,z,a");
-        result.add(c);
-
-        HashMap<String, String> d = new HashMap();
-        d.put("target", "OC_Alpha3");
-        d.put("id", "1923.OC_Alpha3");
-        d.put("config", "oc-lettersandsounds,oc-literacy-gen");
-        d.put("params", "alpha3/bpm=80/sfx=beat_5/uppercase=false/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z");
-        result.add(d);
-
-        HashMap<String, String> e = new HashMap();
-        e.put("target", "OC_Th7");
-        e.put("id", "2003.OC_Th7");
-        e.put("config", "oc-lettersandsounds,oc-literacy-gen");
-        e.put("params", "th7/demo=true/words=nw_keli,nw_bube,nw_ifa;nw_luto,nw_mapa,nw_sine;nw_vili,nw_ulu,nw_waga;nw_rabe,nw_pitu,nw_oko;nw_kuvi,nw_leku,nw_josa;nw_gazu,nw_fipe,nw_hefa;nw_howe,nw_ario,nw_pitu/answers=nw_bube,nw_sine,nw_vili,nw_oko,nw_leku,nw_gazu,nw_pitu");
-        result.add(e);
-
-        HashMap<String, String> f = new HashMap();
-        f.put("target", "OC_Lg1");
-        f.put("id", "2165.OC_Lg1");
-        f.put("config", "oc-listeninggame,oc-literacy-gen");
-        f.put("params","lg/type=small/presenter=true/mode1a=isyl_dhe;isyl_dhu;isyl_gho;isyl_ghe;isyl_thi;isyl_tho/mode1b=isyl_dha;isyl_dho;isyl_dhi;isyl_gha;isyl_ghi;isyl_ghu;isyl_tha;isyl_the;isyl_thu/size=3/trials=20" );
-        result.add(f);
-
-        HashMap<String, String> g = new HashMap();
-        g.put("target", "OC_Lg1");
-        g.put("id", "174.OC_Lg1");
-        g.put("config", "oc-listeninggame,oc-literacy-gen");
-        g.put("params","lg/type=small/presenter=false/mode1a=fc_n_مورچه;fc_n_آب;fc_n_باد;fc_n_نان;fc_n_دَر;fc_n_رود/mode1b=fc_n_آرد;fc_n_بام;fc_n_نَمَک;fc_n_داد;fc_n_موش;fc_n_آفتاب;fc_n_آتَش;fc_n_میز;fc_n_دَست/size=3/trials=15/distractors=isyl_ni");
-        result.add(g);
-
-        HashMap<String, String> h = new HashMap();
-        h.put("target", "OC_Lg1");
-        h.put("id", "2290.OC_Lg1");
-        h.put("config", "oc-listeninggame,oc-literacy-gen");
-        h.put("params","lg/type=small/presenter=false/mode1a=isyl_mba;isyl_mbe;isyl_mbi;isyl_mbo;isyl_mbu/mode1b=isyl_ma;isyl_me;isyl_mi;isyl_mo;isyl_mu;isyl_ba;isyl_be;isyl_bi;isyl_bo;isyl_bu/size=4/trials=15");
-        result.add(h);
-
-        HashMap<String, String> i = new HashMap();
-        i.put("target", "OC_Th7");
-        i.put("id", "2003.OC_Th7");
-        i.put("config", "oc-lettersandsounds,oc-literacy-gen");
-        i.put("params", "th7/demo=true/words=fc_n_مورچه,fc_n_آب,fc_n_باد;fc_n_نان,fc_n_دَر,fc_n_رود;fc_n_مَرد,fc_n_آرد,fc_n_بام;fc_n_نَمَک,fc_n_داد,fc_n_موش;fc_n_آفتاب,fc_n_آتَش,fc_n_میز;fc_n_دَست,fc_n_میخ,fc_n_تَخت;fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد/answers=fc_n_تاس,fc_n_داس,fc_n_دَست,fc_n_تَخت,fc_n_تَبَر,fc_n_تَمبر,fc_n_سَبَد");
-        result.add(i);
-
-        return result;
-    }
-
-
     public List generateRandomEvents(int totalQuestions) {
-      */
-/*  List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
+        List firstBlock = OBUtils.randomlySortedArray(Arrays.asList("a", "b", "c", "d", "e"));
         List secondBlock = Arrays.asList("f");
         List thirdBlock = OBUtils.randomlySortedArray(Arrays.asList("g", "h", "i", "j", "k", "l", "m", "o", "p")).subList(0, 4);
 
@@ -385,9 +215,7 @@ public class OC_DiagnosticsManager {
         selectedEvents.addAll(mergeBlock);
         //
         OBLogger.log("Selected events for Diagnostics: %s", selectedEvents.toString());
-        return selectedEvents;*//*
-
-        return Arrays.asList("b");
+        return selectedEvents;
     }
 
     public List<String> getParameterPairsFromUnit(Map unit) {
@@ -487,14 +315,6 @@ public class OC_DiagnosticsManager {
                 finalParameters.concat(String.format("/events=%s", TextUtils.join(",", fixedEvents)));
             }
             OBLogger.log("OC_DiagnosticsManager --> loadCurrentQuestion --> Reached the end of the questions");
-            //
-            List<String> unitUUIDs = new ArrayList();
-            unitUUIDs.addAll(remedialUnits_day1);
-            unitUUIDs.addAll(remedialUnits_day2);
-
-            // todo-rewrite
-//            fatController.saveExtraUnitsForCurrentUser(unitUUIDs);
-
             //
             OBUtils.runOnOtherThreadDelayed(0.1f, () -> OBUtils.runOnMainThread(() -> {
                 if (debugEnabled) {
@@ -783,29 +603,5 @@ public class OC_DiagnosticsManager {
 //        }
         return remedialUnits;
     }
-
-    public List retrieveRemedial() {
-        List<String> a = new ArrayList<>();
-        HashMap<String, String> b = new HashMap();
-        b.put("target", "oc_mgp");
-        b.put("filter", "");
-        b.put("prefix", "is_");
-        b.put("parameters", "targetletter");
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-        a.add(String.valueOf(b));
-
-        return a;
-    }
 }
 
-*/

@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
@@ -21,10 +20,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-*/
 /**
  * Created by pedroloureiro on 03/05/2018.
- *//*
+ */
 
 
 public class OC_Diagnostics extends OC_SectionController
@@ -97,7 +95,7 @@ public class OC_Diagnostics extends OC_SectionController
         unitsUsedForParameter = new ArrayMap<>();
         touchables = new ArrayList<>();
         inertObjects = new ArrayList<>();
-        eventUUID = OC_DiagnosticsManager.sharedManager().CurrentEvent();
+        eventUUID = OC_DiagnosticsManager.getInstance().CurrentEvent();
         //
         if (eventUUID != null)
         {
@@ -186,13 +184,13 @@ public class OC_Diagnostics extends OC_SectionController
                             }
                             double currentTimeStamp = OC_Generic.currentTime();
                             double idleTime = currentTimeStamp - lastActionTimestamp;
-                            if (idleTime > OC_DiagnosticsManager.sharedManager().IdleTimeout())
+                            if (idleTime > OC_DiagnosticsManager.getInstance().IdleTimeout())
                             {
                                 if (promptWasRepeated)
                                 {
                                     OBLogger.log("OC_Diagnostics:doMainXX:Timeout occurred, marking as wrong answer");
                                     gotItWrongWithSfx();
-                                    OC_DiagnosticsManager.sharedManager().markQuestion(currentEventUUID, false, Arrays.asList());
+                                    OC_DiagnosticsManager.getInstance().markQuestion(currentEventUUID, false, Arrays.asList());
                                     return;
                                 }
                                 else
@@ -229,14 +227,14 @@ public class OC_Diagnostics extends OC_SectionController
         endScene();
         showQuestionProgress(true);
         //
-        loadEvent(OC_DiagnosticsManager.sharedManager().layoutForEvent(eventUUID));
+        loadEvent(OC_DiagnosticsManager.getInstance().layoutForEvent(eventUUID));
         //
         loadAudioXML(getConfigPath(String.format("event%saudio.xml", eventUUID)));
         //
         hideControls("background.*");
         hideControls("confirm_answer");
         //
-        OBControl background = objectDict.get(String.format("background_%s", OC_DiagnosticsManager.sharedManager().backgroundForEvent(eventUUID)));
+        OBControl background = objectDict.get(String.format("background_%s", OC_DiagnosticsManager.getInstance().backgroundForEvent(eventUUID)));
         ;
         //
         if (background != null)
@@ -284,9 +282,9 @@ public class OC_Diagnostics extends OC_SectionController
     public void showQuestionProgress(boolean showCurrentAnswer)
     {
         float availableHeight = bounds().height() * 0.9f;
-        float slottedHeight = availableHeight / OC_DiagnosticsManager.sharedManager().TotalQuestions();
+        float slottedHeight = availableHeight / OC_DiagnosticsManager.getInstance().TotalQuestions();
         float startingY = (bounds().height() - availableHeight) / 2;
-        int totalQuestions = OC_DiagnosticsManager.sharedManager().TotalQuestions();
+        int totalQuestions = OC_DiagnosticsManager.getInstance().TotalQuestions();
         //
         lockScreen();
         if (questionIcons == null)
@@ -309,7 +307,7 @@ public class OC_Diagnostics extends OC_SectionController
                 attachControl(questionIcon);
             }
         }
-        List progress = OC_DiagnosticsManager.sharedManager().Progress();
+        List progress = OC_DiagnosticsManager.getInstance().Progress();
         for (int i = 0; i < totalQuestions; i++)
         {
             OBGroup icon = (OBGroup) questionIcons.get(i);
@@ -322,9 +320,9 @@ public class OC_Diagnostics extends OC_SectionController
                 setQuestionIconComplete(icon);
             }
         }
-        if (showCurrentAnswer && OC_DiagnosticsManager.sharedManager().CurrentQuestion() < questionIcons.size())
+        if (showCurrentAnswer && OC_DiagnosticsManager.getInstance().CurrentQuestion() < questionIcons.size())
         {
-            setQuestionIconActive((OBGroup) questionIcons.get(OC_DiagnosticsManager.sharedManager().CurrentQuestion()));
+            setQuestionIconActive((OBGroup) questionIcons.get(OC_DiagnosticsManager.getInstance().CurrentQuestion()));
         }
         unlockScreen();
     }
@@ -640,9 +638,6 @@ public class OC_Diagnostics extends OC_SectionController
 
 
 
-*/
-/*
 
 
 
- */

@@ -1,14 +1,12 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-*/
 /**
  * Created by pedroloureiro on 02/05/2018.
- *//*
+ */
 
 
 public class OC_DiagnosticsQuestion
@@ -28,4 +26,3 @@ public class OC_DiagnosticsQuestion
         this.additionalInformation = new HashMap<String, Object>();
     }
 }
-*/

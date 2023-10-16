@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kScenarios;
@@ -160,7 +159,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         Map scenarioCorrectAnswer = (Map) exerciseData.get(kScenarios);
         List scenarios = new ArrayList();
         scenarios.addAll(Arrays.asList(scenarioCorrectAnswer.keySet().toArray()));
@@ -235,7 +234,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
                 currNo++;
                 if (currNo >= questions.size())
                 {
-                    OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, true, Arrays.asList());
+                    OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, true, Arrays.asList());
                 }
                 else
                 {
@@ -256,7 +255,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
-            OC_DiagnosticsManager.sharedManager().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
+            OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
         }
         //
         setStatus(STATUS_AWAITING_CLICK);
@@ -264,4 +263,3 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
 
 
 }
-*/

@@ -1,23 +1,21 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.controller.OBMainViewController.SHOW_TOP_LEFT_BUTTON;
 
 import android.graphics.Color;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
-import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBControl;
 import org.onebillion.widget.OBLabel;
 
 import java.util.ArrayList;
 import java.util.List;
 
-*/
 /**
  * Created by pedroloureiro on 03/05/2018.
- *//*
+ */
 
 
 public class OC_DiagnosticsDebug extends OC_Diagnostics
@@ -53,7 +51,7 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
     public void setSceneXX(String  scene)
     {
         OBLogger.log("Debug Scene %s", scene);
-        List remedialUnits = OC_DiagnosticsManager.sharedManager().RemedialUnits();
+        List remedialUnits = OC_DiagnosticsManager.getInstance().RemedialUnits();
         List remedialUnits_day1 = (List) remedialUnits.get(0);
         List remedialUnits_day2 = (List) remedialUnits.get(remedialUnits.size() - 1);
         //
@@ -87,4 +85,4 @@ public class OC_DiagnosticsDebug extends OC_Diagnostics
             labelBox.hide();
         }
     }
-}*/
+}
