@@ -2234,7 +2234,7 @@ public class OBSectionController extends OBViewController {
             if (ksc.startsWith("_"))
                 continue;
 
-            Map<String, List> scene = (Map<String, List>) getAudioScene(ksc);
+            Map<String, List> scene = (Map<String, List>) audioScenes.get(ksc);
             Set<String> ks = new HashSet<>();
             ks.addAll(scene.keySet());
             //
