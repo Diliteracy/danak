@@ -118,7 +118,7 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
         @Override
         public void migrate(SupportSQLiteDatabase database) {
-            database.execSQL("DROP TABLE UserPenalty");
+            database.execSQL("DROP TABLE IF EXISTS UserPenalty");
             database.execSQL("CREATE TABLE RemedialUnitEntity(" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
                     "userId INTEGER NOT NULL, " +
