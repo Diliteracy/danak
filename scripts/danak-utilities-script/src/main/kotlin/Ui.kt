@@ -1,4 +1,5 @@
 import java.awt.Color
+import java.awt.EventQueue
 import java.io.File
 import java.io.FileNotFoundException
 import javax.swing.*
@@ -57,20 +58,24 @@ object Ui {
         filter: FileNameExtensionFilter?,
         baseDirectory: File = File(".")
     ): String? {
-        with(JFileChooser()) {
-            currentDirectory = baseDirectory
-            dialogTitle = title
-            fileSelectionMode = when (isDir) {
-                true -> JFileChooser.DIRECTORIES_ONLY
-                false -> JFileChooser.FILES_ONLY
-                null -> JFileChooser.FILES_ONLY
-            }
-            fileFilter = filter
-            isAcceptAllFileFilterUsed = false
-            return when (JFileChooser.APPROVE_OPTION) {
-                showOpenDialog(frame) -> selectedFile.toString()
-                else -> null
+        var result: String? = null
+        EventQueue.invokeAndWait {
+            with(JFileChooser()) {
+                currentDirectory = baseDirectory
+                dialogTitle = title
+                fileSelectionMode = when (isDir) {
+                    true -> JFileChooser.DIRECTORIES_ONLY
+                    false -> JFileChooser.FILES_ONLY
+                    null -> JFileChooser.FILES_ONLY
+                }
+                fileFilter = filter
+                isAcceptAllFileFilterUsed = false
+                result = when (JFileChooser.APPROVE_OPTION) {
+                    showOpenDialog(frame) -> selectedFile.toString()
+                    else -> null
+                }
             }
         }
+        return result
     }
 }
