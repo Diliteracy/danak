@@ -1,9 +1,9 @@
 package scripts.asset
 
+import Ui
 import io.OpenFileDialog
 import scripts.Executable
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
 import kotlin.system.exitProcess
 
@@ -15,7 +15,7 @@ class PushDirectory(
         assetCommands.createTempFolder()
         var directory = directoryToBePushed
         if (directory.isNullOrBlank()) {
-            directory = OpenFileDialog().open(
+            directory = Ui.showOpenFileDialog(
                 "Select Directory",
                 true, null, File(assetCommands.contentDirectory)
             )
@@ -31,6 +31,6 @@ class PushDirectory(
         assetCommands.copyAssetsToInternalStorage(directory)
         assetCommands.removeAssetsFromTempDirectory()
 
-        colorPrint("Done!", ConsoleColors.BLUE_BOLD)
+        Ui.println("Done!", Color.BLUE)
     }
 }

@@ -6,8 +6,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import scripts.Executable
 import scripts.unit.model.UnitModel
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
@@ -15,16 +14,16 @@ class AddNewUnits(private val unitsDirectory: String) : Executable {
     private val allUnits = mutableListOf<UnitModel>()
 
     override fun entryPoint() {
-        colorPrint("Loading units from $unitsDirectory", ConsoleColors.BLUE_BOLD)
+        Ui.println("Loading units from $unitsDirectory", Color.BLUE)
         reloadAllUnits()
 
-        val jsonFile = OpenFileDialog().open(
+        val jsonFile = Ui.showOpenFileDialog(
             "Select a json file.",
             false,
             FileNameExtensionFilter("JSON", "json")
         )
         if (jsonFile.isNullOrBlank()) {
-            colorPrint("Please select a Json file.", ConsoleColors.RED)
+            Ui.println("Please select a Json file.", Color.RED)
             return
         }
 
@@ -33,10 +32,10 @@ class AddNewUnits(private val unitsDirectory: String) : Executable {
             if (!isUnitDuplicate(it)) {
                 val newId = generateNewId()
                 addNewUnitToJsonFile(it.copy(id = newId))
-                colorPrint("New unit added to ${it.target}.json with the id $newId", ConsoleColors.GREEN_BOLD)
+                Ui.println("New unit added to ${it.target}.json with the id $newId", Color.GREEN)
                 reloadAllUnits()
             } else {
-                colorPrint("Duplicate unit detected. ${it.id} ignored.", ConsoleColors.RED)
+                Ui.println("Duplicate unit detected. ${it.id} ignored.", Color.RED)
             }
         }
     }

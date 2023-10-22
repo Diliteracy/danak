@@ -2,7 +2,7 @@ package scripts.word
 
 import io.OpenFileDialog
 import scripts.Executable
-import utils.ConsoleColors
+import java.awt.Color
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -11,6 +11,7 @@ import java.nio.file.Paths
 import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.util.*
+import javax.swing.JOptionPane
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class WordCopier : Executable {
@@ -40,9 +41,7 @@ class WordCopier : Executable {
                     //                    copyLetSound(wordId, wordIdSpaceRemoved);
                     //                    copyLetETPA(wordId, wordIdSpaceRemoved);
                     appendToWordComponents(wordIdSpaceRemoved, wordText, unitName)
-                    print(ConsoleColors.GREEN_BOLD)
                     //                    System.out.println("FINISHED");
-                    print(ConsoleColors.RESET)
                 } catch (e: Exception) {
                     handleException(e)
                 }
@@ -74,9 +73,7 @@ class WordCopier : Executable {
 
     private fun printFileNotFound(fileName: String) {
         print("The file '")
-        print(ConsoleColors.MAGENTA_BOLD)
-        print(fileName)
-        print(ConsoleColors.RESET)
+        Ui.println(fileName, Color.MAGENTA)
         print("' not found... skipping...\n")
     }
 
@@ -130,34 +127,23 @@ class WordCopier : Executable {
     @Throws(Exception::class)
     private fun checkAndRetrieveUnitName(): String {
         print("Please enter your unit's name")
-        print(ConsoleColors.YELLOW_UNDERLINED)
-        print("(like makesylword)")
-        print(ConsoleColors.RESET)
+        Ui.println("(like makesylword)", Color.ORANGE)
         println(":\t")
-        val scanner = Scanner(System.`in`)
-        val unitName = scanner.next()
-        print(ConsoleColors.BLUE_BOLD)
-        println("Checking if the input is right...")
-        print(ConsoleColors.RESET)
+        val unitName = Ui.showInputDialog("Word copier", "Unit name") as String
+        Ui.println("Checking if the input is right...", Color.BLUE)
         if (unitName.isEmpty()) throw Exception()
-        print(ConsoleColors.GREEN_BOLD)
-        println("OK")
-        print(ConsoleColors.RESET)
+        Ui.println("OK", Color.GREEN)
         return unitName
     }
 
     @Throws(FileNotFoundException::class)
     private fun checkPathAndRetrieveFiles(pathToMain: String) {
-        print(ConsoleColors.BLUE_BOLD)
-        println("Checking if the path is right...")
-        print(ConsoleColors.RESET)
+        Ui.println("Checking if the path is right...", Color.BLUE)
         imageFolder = makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "img/shared_3", pathToMain))
         literacyGenFolder = makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa", pathToMain))
         wordComponents =
             makeFileIfExists(String.format("%s" + OC_LITERACY_GEN + "local/fa/wordcomponents.xml", pathToMain))
-        print(ConsoleColors.GREEN_BOLD)
-        println("OK")
-        print(ConsoleColors.RESET)
+        Ui.println("OK", Color.GREEN)
     }
 
     @Throws(FileNotFoundException::class)

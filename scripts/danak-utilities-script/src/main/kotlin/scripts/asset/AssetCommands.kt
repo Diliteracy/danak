@@ -1,9 +1,9 @@
 package scripts.asset
 
+import Ui
 import org.w3c.dom.NodeList
-import utils.ConsoleColors
 import utils.SystemUtils
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.Transformer
@@ -18,50 +18,50 @@ class AssetCommands(val contentDirectory: String) {
     private val tempFilePath = "/sdcard/Android/data/$packageName"
 
     fun createTempFolder() {
-        SystemUtils.runAdbCommand("shell mkdir $tempFilePath")
+        SystemUtils.runCommand("adb shell mkdir $tempFilePath")
     }
 
     fun removeAssetsFromTempDirectory() {
-        colorPrint("Removing assets from temp directory...", ConsoleColors.RED)
-        SystemUtils.runAdbCommand( "shell rm -rf $tempFilePath")
+        Ui.println("Removing assets from temp directory...", Color.RED)
+        SystemUtils.runCommand("adb shell rm -rf $tempFilePath")
     }
 
     fun removeAssetsFromInternalStorage(directoryToBeRemoved: String? = null) {
-        colorPrint("Removing assets from internal storage...", ConsoleColors.RED)
+        Ui.println("Removing assets from internal storage...", Color.RED)
         if (directoryToBeRemoved.isNullOrBlank())
-            SystemUtils.runAdbCommand("shell run-as $packageName rm -rf files/assets")
+            SystemUtils.runCommand("adb shell run-as $packageName rm -rf files/assets")
         else
-            SystemUtils.runAdbCommand("shell run-as $packageName rm -rf files/assets/$directoryToBeRemoved")
+            SystemUtils.runCommand("adb shell run-as $packageName rm -rf files/assets/$directoryToBeRemoved")
     }
 
     fun pushAssetsToTempDirectory(directoryToBePushed: String? = null) {
-        colorPrint("Pushing assets to temp directory...", ConsoleColors.GREEN_BOLD)
+        Ui.println("Pushing assets to temp directory...", Color.GREEN)
         if (directoryToBePushed.isNullOrBlank())
-            SystemUtils.runAdbCommand("push -p $contentDirectory $tempFilePath/assets")
+            SystemUtils.runCommand("adb push -p $contentDirectory $tempFilePath/assets")
         else
-            SystemUtils.runAdbCommand(
-                "push -p $contentDirectory$directoryToBePushed $tempFilePath/assets/$directoryToBePushed")
+            SystemUtils.runCommand(
+                "adb push -p $contentDirectory$directoryToBePushed $tempFilePath/assets/$directoryToBePushed")
     }
 
     fun copyAssetsToInternalStorage(directoryToBeCopied: String? = null) {
-        colorPrint("Copying assets from temp directory to internal storage...", ConsoleColors.GREEN_BOLD)
-        SystemUtils.runAdbCommand( "shell run-as $packageName mkdir -p files")
+        Ui.println("Copying assets from temp directory to internal storage...", Color.GREEN)
+        SystemUtils.runCommand("adb shell run-as $packageName mkdir -p files")
         if (directoryToBeCopied.isNullOrBlank())
-            SystemUtils.runAdbCommand("shell run-as $packageName cp -r $tempFilePath/assets files/assets")
+            SystemUtils.runCommand("adb shell run-as $packageName cp -r $tempFilePath/assets files/assets")
         else
-            SystemUtils.runAdbCommand("shell run-as $packageName " +
+            SystemUtils.runCommand("adb shell run-as $packageName " +
                     "cp -r $tempFilePath/assets/$directoryToBeCopied files/assets/$directoryToBeCopied")
     }
 
     fun setShouldSetupDbInSharedPreferences() {
-        colorPrint("Manipulating shared preferences...", ConsoleColors.GREEN_BOLD)
+        Ui.println("Manipulating shared preferences...", Color.GREEN)
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val xformer: Transformer = TransformerFactory.newInstance().newTransformer()
 
-        SystemUtils.runAdbCommand(
-            "shell run-as $packageName cp -r shared_prefs/unit_extra_data.xml $tempFilePath/unit_extra_data.xml")
-        SystemUtils.runAdbCommand("pull $tempFilePath/unit_extra_data.xml unit_extra_data.xml")
-        SystemUtils.runAdbCommand("shell rm $tempFilePath/unit_extra_data.xml")
+        SystemUtils.runCommand(
+            "adb shell run-as $packageName cp -r shared_prefs/unit_extra_data.xml $tempFilePath/unit_extra_data.xml")
+        SystemUtils.runCommand("adb pull $tempFilePath/unit_extra_data.xml unit_extra_data.xml")
+        SystemUtils.runCommand("adb shell rm $tempFilePath/unit_extra_data.xml")
 
         val preferencesFile = File("unit_extra_data.xml")
         var document = documentBuilder.newDocument()
@@ -88,11 +88,11 @@ class AssetCommands(val contentDirectory: String) {
         }
         xformer.transform(DOMSource(document), StreamResult(File("unit_extra_data.xml")))
 
-        SystemUtils.runAdbCommand("push -p unit_extra_data.xml $tempFilePath")
-        SystemUtils.runAdbCommand("shell run-as $packageName mkdir -p shared_prefs")
-        SystemUtils.runAdbCommand(
-            "shell run-as $packageName cp -r $tempFilePath/unit_extra_data.xml shared_prefs/unit_extra_data.xml")
-        SystemUtils.runAdbCommand( "shell rm -rf $tempFilePath")
+        SystemUtils.runCommand("adb push -p unit_extra_data.xml $tempFilePath")
+        SystemUtils.runCommand("adb shell run-as $packageName mkdir -p shared_prefs")
+        SystemUtils.runCommand(
+            "adb shell run-as $packageName cp -r $tempFilePath/unit_extra_data.xml shared_prefs/unit_extra_data.xml")
+        SystemUtils.runCommand("adb shell rm -rf $tempFilePath")
         File("unit_extra_data.xml").delete()
     }
 }
