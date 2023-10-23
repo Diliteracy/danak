@@ -1,11 +1,8 @@
 package io
 
-import utils.ConsoleColors
-import utils.colorPrint
+import Ui
+import java.awt.Color
 import java.io.File
-import java.io.FileNotFoundException
-import java.util.*
-import javax.swing.JFileChooser
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.system.exitProcess
 
@@ -41,42 +38,17 @@ class OpenFileDialog {
             filter: FileNameExtensionFilter?,
             baseDirectory: File = File(".")
     ): String? {
-        colorPrint("access to the $address directory required...", ConsoleColors.RED)
+        Ui.println("access to the $address directory required...", Color.RED)
         val resolvedAddress = defaultAddresses[address]
         if (File(resolvedAddress!!).exists()) {
-            colorPrint("Do you want to continue with default directory?(y/n)", ConsoleColors.GREEN_BOLD)
-            if (Scanner(System.`in`).next() != "n") {
-                colorPrint("Default directory selected...", ConsoleColors.GREEN_BOLD)
+            if (Ui.showInputDialog(title, "Do you want to continue with default directory?(y/n)") as String != "n") {
+                Ui.println("Default directory selected...", Color.GREEN)
                 return resolvedAddress
             }
         }
-        return open(
+        return Ui.showOpenFileDialog(
                 title, isDir, filter, baseDirectory
         )
-    }
-
-    @Throws(FileNotFoundException::class)
-    fun open(
-            title: String,
-            isDir: Boolean?,
-            filter: FileNameExtensionFilter?,
-            baseDirectory: File = File(".")
-    ): String? {
-        with(JFileChooser()) {
-            currentDirectory = baseDirectory
-            dialogTitle = title
-            fileSelectionMode = when (isDir) {
-                true -> JFileChooser.DIRECTORIES_ONLY
-                false -> JFileChooser.FILES_ONLY
-                null -> JFileChooser.FILES_ONLY
-            }
-            fileFilter = filter
-            isAcceptAllFileFilterUsed = false
-            return when (JFileChooser.APPROVE_OPTION) {
-                showOpenDialog(null) -> selectedFile.toString()
-                else -> null
-            }
-        }
     }
 }
 

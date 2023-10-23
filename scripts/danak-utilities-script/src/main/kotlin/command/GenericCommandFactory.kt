@@ -1,22 +1,22 @@
 package command
 
+import Ui
 import scripts.Executable
-import utils.ConsoleColors
-import utils.colorPrint
-import java.util.*
+import java.awt.Color
 
 
 abstract class GenericCommandFactory {
-    val BackCommand = "Back"
+    val backCommand = "Back"
     private val commands = mutableListOf<CommandItem>()
+    private lateinit var title: String
 
     fun showCommandsList(title: String) {
-        colorPrint("\uD83D\uDCDC $title", ConsoleColors.YELLOW)
+        this.title = title
+        Ui.println(title, Color.ORANGE)
         commands.withIndex().forEach { (index, commandItem) ->
-            colorPrint("$index => ${commandItem.name}",
-                ConsoleColors.BLUE_BOLD)
+            Ui.println("$index => ${commandItem.name}",
+                Color.blue)
         }
-        print("Enter number: ")
     }
 
     fun addCommand(name: String, command: Command) {
@@ -30,14 +30,20 @@ abstract class GenericCommandFactory {
     fun setupCommandMenu(menu: () -> Unit) {
         while (true) {
             menu()
-            val commandNumber = Scanner(System.`in`).nextInt()
-            if (commandNumber > commands.size - 1) {
-                colorPrint("Select an available option.", ConsoleColors.RED)
+            try {
+                val input = Ui.showInputDialog(title, "Select an available option.") as String
+                val commandNumber = input.toInt()
+                if (commandNumber > commands.size - 1) {
+                    Ui.println("Select an available option.", Color.RED)
+                    continue
+                }
+                if (commands[commandNumber].name == backCommand)
+                    break
+                executeCommand(commandNumber)
+            } catch (e: NumberFormatException) {
+                Ui.println("You should write the index of an available option.", Color.RED)
                 continue
             }
-            if (commands[commandNumber].name.equals(BackCommand))
-                break
-            executeCommand(commandNumber)
         }
     }
 }

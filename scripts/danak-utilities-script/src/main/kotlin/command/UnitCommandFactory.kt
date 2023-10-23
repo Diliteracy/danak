@@ -8,7 +8,7 @@ class UnitCommandFactory : GenericCommandFactory() {
     fun initialize(): UnitCommandFactory {
         val unitsDirectory = getUnitsDirectory()
         return UnitCommandFactory().apply {
-            addCommand(BackCommand) { }
+            addCommand(backCommand) { }
             addCommand("Add New Units") {
                 execute(AddNewUnits(unitsDirectory))
             }

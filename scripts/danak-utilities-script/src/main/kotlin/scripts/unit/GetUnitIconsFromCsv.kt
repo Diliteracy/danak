@@ -1,13 +1,13 @@
 package scripts.unit
 
+import Ui
 import io.FileRW
 import io.OpenFileDialog
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import scripts.Executable
 import scripts.unit.model.UnitModel
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 
@@ -15,34 +15,34 @@ class GetUnitIconsFromCsv(private val unitsDirectory: String) : Executable {
     private val allUnits = mutableListOf<UnitModel>()
 
     override fun entryPoint() {
-        colorPrint("Loading units from $unitsDirectory", ConsoleColors.BLUE_BOLD)
+        Ui.println("Loading units from $unitsDirectory", Color.BLUE)
         reloadAllUnits()
 
-        val csvFile = OpenFileDialog().open(
+        val csvFile = Ui.showOpenFileDialog(
             "Select a csv file.",
             false,
             FileNameExtensionFilter("CSV", "csv")
         )
         if (csvFile.isNullOrBlank()) {
-            colorPrint("Please select a csv file.", ConsoleColors.RED)
+            Ui.println("Please select a csv file.", Color.RED)
             return
         }
-        val iconsDirectory = OpenFileDialog().open(
+        val iconsDirectory = Ui.showOpenFileDialog(
             "Select a directory for storing icon files.",
             true,
             null
         )
         if (iconsDirectory.isNullOrBlank()) {
-            colorPrint("Please select a directory for storing icon files.", ConsoleColors.RED)
+            Ui.println("Please select a directory for storing icon files.", Color.RED)
             return
         }
-        val masterlistsIconsDirectory = OpenFileDialog().open(
+        val masterlistsIconsDirectory = Ui.showOpenFileDialog(
             "Select masterlists icons directory.",
             true,
             null
         )
         if (masterlistsIconsDirectory.isNullOrBlank()) {
-            colorPrint("Please select masterlists icons directory.", ConsoleColors.RED)
+            Ui.println("Please select masterlists icons directory.", Color.RED)
             return
         }
         FileRW(csvFile).readFileAsLines().forEach { row ->
@@ -55,10 +55,10 @@ class GetUnitIconsFromCsv(private val unitsDirectory: String) : Executable {
                     if (iconFile.exists()) {
                         iconFile.copyTo(File(iconsDirectory, "$iconName.png"), true)
                     } else {
-                        colorPrint("Unit icon not found: $unitId, ", ConsoleColors.YELLOW)
+                        Ui.println("Unit icon not found: $unitId, ", Color.ORANGE)
                     }
                 } else {
-                    colorPrint("Unit not found: $unitId", ConsoleColors.YELLOW)
+                    Ui.println("Unit not found: $unitId", Color.ORANGE)
                 }
             }
         }

@@ -1,7 +1,6 @@
 package command
 
 import io.getContentDirectory
-import scripts.Executable
 import scripts.asset.*
 
 class AssetCommandFactory : GenericCommandFactory() {
@@ -9,7 +8,7 @@ class AssetCommandFactory : GenericCommandFactory() {
     fun initialize(): AssetCommandFactory {
         val assetCommands = AssetCommands(getContentDirectory())
         return AssetCommandFactory().apply {
-            addCommand(BackCommand) {}
+            addCommand(backCommand) {}
             addCommand("Push All Assets") { execute(PushAllAssets(assetCommands)) }
             addCommand("Setup Database") { execute(SetupDatabase(assetCommands)) }
             addCommand("Push All Assets + Setup Database") {

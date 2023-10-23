@@ -1,18 +1,18 @@
 package scripts.unit
 
+import Ui
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import scripts.Executable
 import scripts.unit.model.UnitModel
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
 
 class CheckDuplicateUnits(private val unitsDirectory: String) : Executable {
     private val allUnits = mutableListOf<UnitModel>()
 
     override fun entryPoint() {
-        colorPrint("Loading units from $unitsDirectory", ConsoleColors.BLUE_BOLD)
+        Ui.println("Loading units from $unitsDirectory", Color.BLUE)
         reloadAllUnits()
 
         val groupedUnits = allUnits.groupBy {
@@ -22,10 +22,10 @@ class CheckDuplicateUnits(private val unitsDirectory: String) : Executable {
             it.value.size > 1
         }
         if (duplicateUnits.isEmpty()) {
-            colorPrint("There are not any duplicate units!", ConsoleColors.GREEN_BOLD)
+            Ui.println("There are not any duplicate units!", Color.GREEN)
             return
         } else {
-            colorPrint("Units below are duplicates:", ConsoleColors.YELLOW)
+            Ui.println("Units below are duplicates:", Color.ORANGE)
             duplicateUnits.forEach {
                 it.value.forEach { unit ->
                     println("# $unit\n")

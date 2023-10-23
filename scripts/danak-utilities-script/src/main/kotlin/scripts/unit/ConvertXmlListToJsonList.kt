@@ -1,5 +1,6 @@
 package scripts.unit
 
+import Ui
 import io.OpenFileDialog
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -7,10 +8,8 @@ import org.w3c.dom.Node.ELEMENT_NODE
 import org.w3c.dom.NodeList
 import scripts.Executable
 import scripts.unit.model.ListModel
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import java.io.File
-import java.util.*
 import javax.swing.filechooser.FileNameExtensionFilter
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.xpath.XPathConstants
@@ -18,36 +17,32 @@ import javax.xml.xpath.XPathFactory
 
 class ConvertXmlListToJsonList : Executable {
     override fun entryPoint() {
-        val xmlFile = OpenFileDialog().open(
+        val xmlFile = Ui.showOpenFileDialog(
             "Select an xml file.",
             false,
             FileNameExtensionFilter("XML", "xml")
         )
         if (xmlFile.isNullOrBlank()) {
-            colorPrint("Please select an xml file.", ConsoleColors.RED)
+            Ui.println("Please select an xml file.", Color.RED)
             return
         }
-        val listDirectory = OpenFileDialog().open(
+        val listDirectory = Ui.showOpenFileDialog(
             "Select a directory for storing json file.",
             true,
             null
         )
         if (listDirectory.isNullOrBlank()) {
-            colorPrint("Please select a directory for storing json file.", ConsoleColors.RED)
+            Ui.println("Please select a directory for storing json file.", Color.RED)
             return
         }
-        colorPrint("Enter list file name: ", ConsoleColors.BLUE_BOLD)
-        val listFileName = Scanner(System.`in`).nextLine()
-        colorPrint("Enter list name: ", ConsoleColors.BLUE_BOLD)
-        val listName = Scanner(System.`in`).nextLine()
-        colorPrint("Enter presenter name: (Enter empty for using default presenter)", ConsoleColors.BLUE_BOLD)
-        val presenterName = Scanner(System.`in`).nextLine()
-        colorPrint("Enter list token: ", ConsoleColors.BLUE_BOLD)
-        val token = Scanner(System.`in`).nextInt()
-        colorPrint("Enter list order: ", ConsoleColors.BLUE_BOLD)
-        val order = Scanner(System.`in`).nextInt()
-        colorPrint("Enter list's session unit count: ", ConsoleColors.BLUE_BOLD)
-        val sessionUnitCount = Scanner(System.`in`).nextInt()
+        val dialogTitle = "Convert xml list to json list"
+        val listFileName = Ui.showInputDialog(dialogTitle, "Enter list file name") as String
+        val listName = Ui.showInputDialog(dialogTitle, "Enter list name") as String
+        val presenterName =
+            Ui.showInputDialog(dialogTitle, "Enter presenter name (Enter empty for using default presenter)") as String
+        val token = Ui.showInputDialog(dialogTitle, "Enter list token") as Int
+        val order = Ui.showInputDialog(dialogTitle, "Enter list order") as Int
+        val sessionUnitCount = Ui.showInputDialog(dialogTitle, "Enter list's session unit count") as Int
 
         val documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val document = documentBuilder.parse(File(xmlFile))
@@ -85,6 +80,6 @@ class ConvertXmlListToJsonList : Executable {
             out.write(json)
         }
 
-        colorPrint("Done!", ConsoleColors.GREEN_BOLD)
+        Ui.println("Done!", Color.GREEN)
     }
 }
