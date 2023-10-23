@@ -268,7 +268,7 @@ public class OC_CountingPractice_Grid extends OC_SectionController
     private void buildGrid(int totalCells, int cellsPerRow, int start, int increment)
     {
         numberBox = (OBPath) objectDict.get("number_box");
-        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "0000", 0.9f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
+        OBLabel numberBoxLabelTemplate = OC_Generic.action_createLabelForControl(numberBox, "00000", 0.9f, false, AssetUtils.INSTANCE.getStandardTypeFace(), colourTextNormal, this);
         numberGrid = new ArrayList<>();
         numberGridLabels = new ArrayList<>();
         numbers = new ArrayList<>();
