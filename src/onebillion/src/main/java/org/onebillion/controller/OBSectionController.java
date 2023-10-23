@@ -138,6 +138,7 @@ public class OBSectionController extends OBViewController {
     private String saveLanguage;
 
     String presenterPrefix = "";
+    String numbersPresenterPrefix = null;
 
     public float topColour[] = {1, 1, 1, 1};
     float bottomColour[] = {1, 1, 1, 1};
@@ -457,6 +458,14 @@ public class OBSectionController extends OBViewController {
         String presenterName = parameters.get("presenterName");
         presenterPrefix = presenterName == null
                 || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
+        String numbersPresenterName = parameters.get("numbersPresenterName");
+        if (numbersPresenterName != null) {
+            numbersPresenterPrefix =
+                    numbersPresenterName.isEmpty() ? "" : numbersPresenterName.toLowerCase() + "_";
+        } else {
+            numbersPresenterPrefix = null;
+        }
 
         eventsDict = loadXML(getConfigPath(sectionName() + ".xml"));
         loadAudioXML(getConfigPath(sectionAudioName() + "audio.xml"));
@@ -1514,7 +1523,11 @@ public class OBSectionController extends OBViewController {
     void _playAudio(String fileName) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             if (fileName != null && (fileName.startsWith("n_") || fileName.startsWith("plc")))
-                OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+                if (numbersPresenterPrefix != null) {
+                    OBAudioManager.audioManager.startPlaying(numbersPresenterPrefix + fileName);
+                } else {
+                    OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+                }
             else
                 OBAudioManager.audioManager.startPlaying(fileName);
         } else {
