@@ -41,15 +41,16 @@ class StartupFragment : Fragment() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
 
-    private val allPermissions = arrayOf(
-        Manifest.permission.ACCESS_WIFI_STATE,
-        Manifest.permission.CHANGE_WIFI_STATE,
-        Manifest.permission.RECORD_AUDIO,
-        Manifest.permission.CAMERA,
-        Manifest.permission.INTERNET,
-        Manifest.permission.ACCESS_NETWORK_STATE,
-        Manifest.permission.ACCESS_WIFI_STATE
-    )
+    private val allPermissions = buildList {
+        add(Manifest.permission.ACCESS_WIFI_STATE)
+        add(Manifest.permission.CHANGE_WIFI_STATE)
+        add(Manifest.permission.RECORD_AUDIO)
+        add(Manifest.permission.CAMERA)
+        add(Manifest.permission.INTERNET)
+        add(Manifest.permission.ACCESS_NETWORK_STATE)
+        add(Manifest.permission.ACCESS_WIFI_STATE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
+    }.toTypedArray()
 
     private val isSDKCompatible: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
@@ -71,27 +72,35 @@ class StartupFragment : Fragment() {
                     is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
                         StartupFragmentDirections
                             .actionGlobalAssetManagementFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
                         StartupFragmentDirections
                             .actionGlobalInDatabaseSaveListsAndUnitsFragment()
+
                     is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
                         StartupFragmentDirections
                             .actionGlobalUserManagementFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
                         StartupFragmentDirections
                             .actionGlobalListManagementFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.ItIsNightTime ->
                         StartupFragmentDirections
                             .actionGlobalNightFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
                         StartupFragmentDirections
                             .actionStartupFragmentToReviewFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
                         StartupFragmentDirections
                             .actionStartupFragmentToHomeFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
                         StartupFragmentDirections
                             .actionGlobalAboutUsFragment(event.sessionData)
+
                     is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
                         StartupFragmentDirections
                             .actionGlobalInAppUpdateFragment()

@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kParameterMaxWordLength;
@@ -7,6 +6,7 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 
 import android.graphics.Color;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -31,7 +31,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
     public void doAudio(String scene) throws Exception
     {
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
-        OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(currentQuestion.correctAnswers.get(0));
+        OBWord word = (OBWord) OC_DiagnosticsManager.getInstance().WordComponents().get(currentQuestion.correctAnswers.get(0));
         OBSyllable firstSyllable = word.syllables.get(0);
         //
         List replayAudio = new ArrayList();
@@ -71,7 +71,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         {
             OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
             String wordUUID = currentQuestion.distractors.get(i);
-            OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(wordUUID);
+            OBWord word = (OBWord) OC_DiagnosticsManager.getInstance().WordComponents().get(wordUUID);
             if (word == null)
             {
                 OBLogger.log("OC_Diagnostics_TouchCorrectObject_InitialSyllable --> ERROR: unable to find word with UUID [%s]", wordUUID);
@@ -94,7 +94,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         {
             for (String distractor : question.distractors)
             {
-                OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(distractor);
+                OBWord word = (OBWord) OC_DiagnosticsManager.getInstance().WordComponents().get(distractor);
                 OBLabel label = OC_Generic.action_createLabelForControl(labelBox, word.text, 1.0f, false, AssetUtils.INSTANCE.getStandardTypeFace(), Color.BLACK, this);
                 fontSize = (fontSize == -1 || fontSize > label.fontSize()) ? label.fontSize() : fontSize;
                 detachControl(label);
@@ -107,8 +107,8 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
     public List generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
-        Map availableParameters = OC_DiagnosticsManager.sharedManager().unitsPerParameterForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
+        Map availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
         List allParameters = Arrays.asList(availableParameters.keySet().toArray());
         //
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
@@ -121,7 +121,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
             return null;
         }
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
+        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
         //
         List<List<String>> syllableExclusions = new ArrayList<>();
         for (OBXMLNode node : syllableExclusionsXML.children)
@@ -145,7 +145,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
                 else
                 {
 
-                    OBWord word = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(wordUUID);
+                    OBWord word = (OBWord) OC_DiagnosticsManager.getInstance().WordComponents().get(wordUUID);
                     int length = word.text.length();
                     int occurrences_m = length - word.text.replace("m", "").length();
                     int occurrences_w = length - word.text.replace("w", "").length();
@@ -160,7 +160,7 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
                     boolean initialSyllableMatched = false;
                     for (String selectedWordUUID : selectedParameters)
                     {
-                        OBWord selectedWord = (OBWord) OC_DiagnosticsManager.sharedManager().WordComponents().get(selectedWordUUID);
+                        OBWord selectedWord = (OBWord) OC_DiagnosticsManager.getInstance().WordComponents().get(selectedWordUUID);
                         OBPhoneme selectedWordInitialSyllable = selectedWord.syllables.get(0);
                         //
                         if (initialSyllable.equals(selectedWordInitialSyllable))
@@ -216,4 +216,3 @@ public class OC_Diagnostics_TouchCorrectWord_InitialSyllable extends OC_Diagnost
         return result;
     }
 }
-*/

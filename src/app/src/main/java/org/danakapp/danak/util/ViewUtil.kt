@@ -1,8 +1,13 @@
 package org.danakapp.danak.util
 
+import android.Manifest
+import android.app.Activity
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Handler
 import android.view.MotionEvent
 import android.view.View
+import androidx.annotation.RequiresApi
 
 fun View.setOnLongClickListener(longClickDuration: Long, listener: () -> Unit) {
     setOnTouchListener(object : View.OnTouchListener {

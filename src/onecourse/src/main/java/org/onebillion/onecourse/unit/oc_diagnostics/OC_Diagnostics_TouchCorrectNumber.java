@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kAudioOffset;
@@ -8,6 +7,7 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 
 import android.graphics.Color;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -25,7 +25,7 @@ public class OC_Diagnostics_TouchCorrectNumber extends OC_Diagnostics_TouchCorre
 
     public void doAudio(String scene) throws Exception
     {
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         int audioOffset = Integer.parseInt((String) exerciseData.get(kAudioOffset));
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         int number = Integer.parseInt((String) currentQuestion.correctAnswers.get(0));
@@ -61,7 +61,7 @@ public class OC_Diagnostics_TouchCorrectNumber extends OC_Diagnostics_TouchCorre
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         List rangeArray = Arrays.asList(((String) exerciseData.get(kOptionsNumberRange)).split("-"));
         //
         int min = Integer.parseInt((String) rangeArray.get(0));
@@ -122,7 +122,4 @@ public class OC_Diagnostics_TouchCorrectNumber extends OC_Diagnostics_TouchCorre
 }
 
 
-*/
-/*
 
- */

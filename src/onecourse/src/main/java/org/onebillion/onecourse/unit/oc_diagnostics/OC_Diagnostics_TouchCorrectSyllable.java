@@ -1,10 +1,10 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalAvailableOptions;
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kTotalQuestions;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.xml.OBXMLManager;
@@ -21,8 +21,8 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
-        Map availableParameters = OC_DiagnosticsManager.sharedManager().unitsPerParameterForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
+        Map availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
         //
         List allParameters = new ArrayList();
         allParameters.addAll(availableParameters.keySet());
@@ -37,7 +37,7 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
         }
         List pickedAnswers = new ArrayList<>();
         OBXMLManager xmlManager = new OBXMLManager();
-        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(OBUtils.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
+        OBXMLNode syllableExclusionsXML = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getLocalPath("_syllable_exclusions.xml"))).get(0);
         List<List<String>> syllableExclusions = new ArrayList<>();
         for (OBXMLNode node : syllableExclusionsXML.children)
         {
@@ -101,4 +101,3 @@ public class OC_Diagnostics_TouchCorrectSyllable extends OC_Diagnostics_TouchCor
     }
 
 }
-*/

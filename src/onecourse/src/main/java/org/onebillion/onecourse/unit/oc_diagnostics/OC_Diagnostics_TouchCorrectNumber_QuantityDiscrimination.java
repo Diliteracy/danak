@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kNumberComparison;
@@ -35,7 +34,7 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID)
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         List<String> rangeArray = Arrays.asList(((String) exerciseData.get(kOptionsNumberRange)).split("-"));
         String comparison = (String) exerciseData.get(kNumberComparison);
         int min = Integer.parseInt(rangeArray.get(0));
@@ -87,4 +86,3 @@ public class OC_Diagnostics_TouchCorrectNumber_QuantityDiscrimination extends OC
         return result;
     }
 }
-*/

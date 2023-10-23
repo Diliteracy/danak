@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -16,10 +15,11 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBUtils
@@ -48,6 +48,9 @@ class UnitFragment : Fragment() {
     @Inject
     lateinit var mainViewController: OBMainViewController
 
+    @Inject
+    lateinit var diagnosticsManager: OC_DiagnosticsManager
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -62,9 +65,21 @@ class UnitFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         lifecycleScope.launchWhenStarted {
-            viewModel.unitUiEvents.collectLatest {
+            viewModel.uiEvents.collectLatest {
                 when (it) {
-                    is UnitViewModel.UnitUiEvents.ReadyToStartUnit -> {
+                    is UnitViewModel.UiEvents.ReadyToStartUnit -> {
+                        ConfigManager.getInstance().updateConfigPaths(
+                            it.unit.config, false, "fa"
+                        )
+                        mainViewController.pushViewControllerWithNameConfig(
+                            it.unit.target, it.unit.config,
+                            true, false, it.unit.params
+                        )
+                    }
+
+                    is UnitViewModel.UiEvents.ReadyToStartDiagnosticsUnit -> {
+                        OC_DiagnosticsManager.setInstance(diagnosticsManager)
+                        diagnosticsManager.setPassedUnits(it.passedUnitsData)
                         ConfigManager.getInstance().updateConfigPaths(
                             it.unit.config, false, "fa"
                         )
@@ -172,5 +187,6 @@ class UnitFragment : Fragment() {
         super.onDestroy()
 
         mainViewController.onDestroy()
+        diagnosticsManager.onDestroy()
     }
 }

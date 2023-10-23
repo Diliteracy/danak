@@ -159,4 +159,13 @@ interface StudyRepository {
      * @param unitIndex
      */
     suspend fun setReviewedUnitIndex(userId: Long, listId: Long, unitIndex: Int)
+
+    /**
+     * Saves remedial units that are from given list for given user.
+     *
+     * @param userId The user id of the user that remedial units will be saved for.
+     * @param listId The list id of the list that remedial units are from.
+     * @param unitIds The remedial units' ids.
+     */
+    suspend fun saveRemedialUnits(userId: Long, listId: Long, unitIds: List<String>)
 }

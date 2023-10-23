@@ -5,15 +5,24 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.study.domain.usecase.*
 import org.danakapp.danak.feature.study.domain.model.Unit
+import org.danakapp.danak.feature.study.domain.usecase.AdvanceUserProgress
+import org.danakapp.danak.feature.study.domain.usecase.GetLastCompletedStudyUnitStep
+import org.danakapp.danak.feature.study.domain.usecase.GetSessionStarColors
+import org.danakapp.danak.feature.study.domain.usecase.GetSessionStudyUnits
+import org.danakapp.danak.feature.study.domain.usecase.GetStudyUnitIndex
+import org.danakapp.danak.feature.study.domain.usecase.IncreaseStudyUnitIndex
+import org.danakapp.danak.feature.study.domain.usecase.SaveRemedialUnitsForUser
+import org.danakapp.danak.feature.study.domain.usecase.SetStudyWorkDayComplete
 import javax.inject.Inject
 
 /**
@@ -30,7 +39,8 @@ class StudyViewModel @Inject constructor(
     private val getSessionStarColors: GetSessionStarColors,
     private val setStudyWorkDayComplete: SetStudyWorkDayComplete,
     private val getLastCompletedStudyUnitStep: GetLastCompletedStudyUnitStep,
-    private val advanceUserProgress: AdvanceUserProgress
+    private val advanceUserProgress: AdvanceUserProgress,
+    private val saveRemedialUnitsForUser: SaveRemedialUnitsForUser
 ) : ViewModel() {
     private val _sessionUnits = MutableStateFlow<List<Unit>?>(null)
     val sessionUnits = _sessionUnits.asStateFlow()
@@ -255,6 +265,22 @@ class StudyViewModel @Inject constructor(
         }
     }
 
+    fun submitRemedialUnits(remedialUnits: List<String>) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        val listId = sessionData.activeList!!.id
+        viewModelScope.launch {
+            when (val result = saveRemedialUnitsForUser(userId, listId, remedialUnits)) {
+                is SaveRemedialUnitsForUser.State.Error -> {
+
+                }
+
+                SaveRemedialUnitsForUser.State.RemedialUnitsSaved -> {
+
+                }
+            }
+        }
+    }
 
     /**
      * This function is used to prepare the next study unit in the session.

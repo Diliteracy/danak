@@ -2,8 +2,10 @@ package org.danakapp.danak.feature.study.data.repository
 
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
+import org.danakapp.danak.core.database.dao.RemedialUnitDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
+import org.danakapp.danak.core.database.entity.RemedialUnitEntity
 import org.danakapp.danak.core.database.entity.UserActivityEntity
 import org.danakapp.danak.core.date.DayHelper
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
@@ -14,13 +16,12 @@ import javax.inject.Inject
 /**
  * This class represents a local study repository.
  * It is responsible for handling operations related to study data in a local database.
- *
- *
  */
 class LocalStudyRepository @Inject constructor(
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     private val listDAO: ListDAO,
+    private val remedialUnitDAO: RemedialUnitDAO,
     private val unitExtraDataManager: UnitExtraDataManager
 ) : StudyRepository {
 
@@ -254,4 +255,24 @@ class LocalStudyRepository @Inject constructor(
      */
     override suspend fun setReviewedUnitIndex(userId: Long, listId: Long, unitIndex: Int) =
         unitExtraDataManager.addCompletedGridMenuUnitIndex(unitIndex, userId, listId)
+
+    /**
+     * Saves remedial units that are from given list for given user.
+     *
+     * @param userId The user id of the user that remedial units will be saved for.
+     * @param listId The list id of the list that remedial units are from.
+     * @param unitIds The remedial units' ids.
+     */
+    override suspend fun saveRemedialUnits(userId: Long, listId: Long, unitIds: List<String>) {
+        remedialUnitDAO.insertRemedialUnits(
+            unitIds.map { unitId ->
+                RemedialUnitEntity(
+                    userId,
+                    listId,
+                    unitId,
+                    null
+                )
+            }
+        )
+    }
 }

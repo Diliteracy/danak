@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 public class DeviceExtraDataManager {
     private final String GENERAL_INFO = "device_general_info";
     private final String DEVICE_IDENTIFIER = "device_identifier";
+    private final String DEVICE_UNIVERSAL_ID = "device_universal_id";
     private final SharedPreferences generalInfoPrefs;
 
     /**
@@ -36,5 +37,18 @@ public class DeviceExtraDataManager {
      */
     public void setDeviceIdentifier(String identifier) {
         generalInfoPrefs.edit().putString(DEVICE_IDENTIFIER, identifier).apply();
+    }
+
+    /**
+     * Retrieve device universal id from shared preferences.
+     *
+     * @return The device universal id, -1 if no universal id is set.
+     */
+    public long getDeviceUniversalId() {
+        return generalInfoPrefs.getLong(DEVICE_UNIVERSAL_ID, -1);
+    }
+
+    public void setDeviceUniversalId(long universalId) {
+        generalInfoPrefs.edit().putLong(DEVICE_UNIVERSAL_ID, universalId).apply();
     }
 }
