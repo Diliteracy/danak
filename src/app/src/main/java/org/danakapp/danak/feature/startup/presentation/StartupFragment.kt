@@ -7,7 +7,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,13 +17,16 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.utils.OBLogger
 
 /**
@@ -66,46 +68,48 @@ class StartupFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest { event ->
-                val destination = when (event) {
-                    is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
-                        StartupFragmentDirections
-                            .actionGlobalAssetManagementFragment(event.sessionData)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiEvents.collectLatest { event ->
+                    val destination = when (event) {
+                        is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
+                            StartupFragmentDirections
+                                .actionGlobalAssetManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
-                        StartupFragmentDirections
-                            .actionGlobalInDatabaseSaveListsAndUnitsFragment()
+                        is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                            StartupFragmentDirections
+                                .actionGlobalInDatabaseSaveListsAndUnitsFragment()
 
-                    is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
-                        StartupFragmentDirections
-                            .actionGlobalUserManagementFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
+                            StartupFragmentDirections
+                                .actionGlobalUserManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
-                        StartupFragmentDirections
-                            .actionGlobalListManagementFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
+                            StartupFragmentDirections
+                                .actionGlobalListManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.ItIsNightTime ->
-                        StartupFragmentDirections
-                            .actionGlobalNightFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ItIsNightTime ->
+                            StartupFragmentDirections
+                                .actionGlobalNightFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
-                        StartupFragmentDirections
-                            .actionStartupFragmentToReviewFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
+                            StartupFragmentDirections
+                                .actionStartupFragmentToReviewFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
-                        StartupFragmentDirections
-                            .actionStartupFragmentToHomeFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
+                            StartupFragmentDirections
+                                .actionStartupFragmentToHomeFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
-                        StartupFragmentDirections
-                            .actionGlobalAboutUsFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
+                            StartupFragmentDirections
+                                .actionGlobalAboutUsFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
-                        StartupFragmentDirections
-                            .actionGlobalInAppUpdateFragment()
+                        is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
+                            StartupFragmentDirections
+                                .actionGlobalInAppUpdateFragment()
+                    }
+                    findNavController().navigate(destination)
                 }
-                findNavController().navigate(destination)
             }
         }
 
