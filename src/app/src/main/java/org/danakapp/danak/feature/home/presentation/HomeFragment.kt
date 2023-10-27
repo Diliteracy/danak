@@ -122,7 +122,17 @@ class HomeFragment : Fragment() {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
                                 findNavController().navigate(
                                     HomeFragmentDirections.actionGlobalBatteryFragment(
-                                        args.sessionData
+                                        sessionData = args.sessionData,
+                                        isCharging = it == BatteryViewModel.UiEvents.BatteryCharging
+                                    )
+                                )
+                            }
+
+                            BatteryViewModel.UiEvents.BatteryCharging -> {
+                                findNavController().navigate(
+                                    HomeFragmentDirections.actionGlobalBatteryFragment(
+                                        sessionData = args.sessionData,
+                                        isCharging = it == BatteryViewModel.UiEvents.BatteryCharging
                                     )
                                 )
                             }

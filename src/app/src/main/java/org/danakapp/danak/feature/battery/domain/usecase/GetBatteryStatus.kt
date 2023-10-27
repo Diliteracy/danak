@@ -35,14 +35,19 @@ class GetBatteryStatus @Inject constructor(
      *
      * @throws CancellationException if the coroutine is cancelled.
      */
-    operator fun invoke(batteryLevelPercentage: Int): Resource<BatteryStatus> {
+    operator fun invoke(batteryLevelPercentage: Int, isCharging: Boolean): Resource<BatteryStatus> {
         return try {
             Resource.Success(
                 when {
+                    batteryRepository.isBatteryCharging(batteryLevelPercentage,isCharging) ->
+                        BatteryStatus.CHARGING
+
                     batteryRepository.isBatteryLevelVeryLow(batteryLevelPercentage) ->
                         BatteryStatus.VERY_LOW
+
                     batteryRepository.isBatteryLevelEnough(batteryLevelPercentage) ->
                         BatteryStatus.ENOUGH
+
                     else ->
                         BatteryStatus.LOW
                 }
