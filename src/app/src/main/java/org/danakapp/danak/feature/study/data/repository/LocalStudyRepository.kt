@@ -152,15 +152,16 @@ class LocalStudyRepository @Inject constructor(
      *
      * @param userId The ID of the user.
      * @param unitListId The ID of the unit list.
-     *
+     * @param timeSpent The time that user spent to complete the unit.
      */
-    override suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long) {
+    override suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long, timeSpent: Long) {
         userActivityDAO.setUserActivity(
             UserActivityEntity(
                 userId,
                 unitListId,
                 System.currentTimeMillis(),
-                false
+                false,
+                timeSpent
             )
         )
     }

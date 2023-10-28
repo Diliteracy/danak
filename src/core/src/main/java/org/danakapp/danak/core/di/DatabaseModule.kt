@@ -27,7 +27,8 @@ object DatabaseModule {
                 ApplicationDatabase.MIGRATION_3_4,
                 ApplicationDatabase.MIGRATION_4_5,
                 ApplicationDatabase.MIGRATION_5_6,
-                ApplicationDatabase.MIGRATION_6_7
+                ApplicationDatabase.MIGRATION_6_7,
+                ApplicationDatabase.MIGRATION_7_8
             )
             .build()
     }

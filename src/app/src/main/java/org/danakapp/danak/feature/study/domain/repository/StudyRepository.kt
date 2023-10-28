@@ -95,10 +95,11 @@ interface StudyRepository {
     /**
      * Sets given unitList as completed for given user.
      *
-     * @param userId
-     * @param unitListId
+     * @param userId The ID of the user.
+     * @param unitListId The ID of the unit list.
+     * @param timeSpent The time that user spent to complete the unit.
      */
-    suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long)
+    suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long, timeSpent: Long)
 
     /**
      * Returns specific number of random level colors.

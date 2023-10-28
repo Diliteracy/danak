@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.study.presentation
 
+import android.os.SystemClock
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -67,6 +68,9 @@ class StudyViewModel @Inject constructor(
 
     private val _uiEvents = Channel<StudyUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
+
+    private var _unitStartTime: Long = 0
+    private var _unitEndTime: Long = 0
 
     /**
      * The startStudy function is used to initiate a study session for the active user and list.
@@ -214,8 +218,8 @@ class StudyViewModel @Inject constructor(
      */
     fun onUnitIconClick() {
         viewModelScope.launch {
+            _unitStartTime = SystemClock.elapsedRealtime()
             val unit = _sessionUnits.value!![_sessionStudyUnitIndex - 1]
-
             _uiEvents.send(
                 StudyUiEvents.ReadyForStartUnit(
                     unit.id,
@@ -242,8 +246,9 @@ class StudyViewModel @Inject constructor(
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         val listId = sessionData.activeList!!.id
+        _unitEndTime = SystemClock.elapsedRealtime()
         viewModelScope.launch {
-            when (val resource = advanceUserProgress(userId, listId)) {
+            when (val resource = advanceUserProgress(userId, listId, _unitEndTime - _unitStartTime)) {
                 is Resource.Error -> {
                     _uiEvents.send(
                         StudyUiEvents.ErrorSubmittingUserProgress(
