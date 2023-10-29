@@ -1,10 +1,12 @@
 package org.danakapp.danak.feature.startup.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
@@ -19,11 +21,14 @@ import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCom
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
+import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
+import java.util.Date
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import kotlin.math.abs
 
 /**
  * This class represents a ViewModel for the startup screen of the application.
@@ -45,10 +50,37 @@ class StartupViewModel @Inject constructor(
     private val isActiveListCompleted: IsActiveListCompleted,
     private val shouldUpdateListsAndUnitsInDatabase: ShouldUpdateListsAndUnitsInDatabase,
     private val shouldAskForNewUpdate: ShouldAskForNewUpdate,
+    private val timeCheck: GetCorrectTime,
     private val workManager: WorkManager
 ) : ViewModel() {
     private val _uiEvents = Channel<StartupUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
+
+    private val _shouldDisplayTimeDialog = Channel<Boolean>()
+    val shouldDisplayTimeDialog = _shouldDisplayTimeDialog.receiveAsFlow()
+
+
+    init {
+        viewModelScope.launch {
+
+            when (val correctTime = timeCheck.invoke()) {
+                is Resource.Success -> {
+
+                    val fiveMin = 1000 * 60 * 5
+                    val differ = (Date().time.div(1000) - (correctTime.data?.unixtime ?: 0))
+
+                    if (differ < fiveMin && differ > -fiveMin)  //server timestamp is within 5 minutes of current system time
+                        _shouldDisplayTimeDialog.send(false)
+                    else
+                        _shouldDisplayTimeDialog.send(true)
+
+                }
+
+                else -> {}// TODO: failed to get correct time case
+            }
+        }
+
+    }
 
     /**
      * This function retrieves session data based on various conditions and sends appropriate events.
@@ -84,6 +116,7 @@ class StartupViewModel @Inject constructor(
                     _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
                     return@launch
                 }
+
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     val isAssetsAvailable = assetsResource.data!!
@@ -100,6 +133,7 @@ class StartupViewModel @Inject constructor(
                     _uiEvents.send(StartupUiEvents.DatabaseNeedsUpdating(sessionData))
                     return@launch
                 }
+
                 ShouldUpdateListsAndUnitsInDatabase.State.ShouldNotUpdateDatabase -> {
                 }
             }
@@ -109,6 +143,7 @@ class StartupViewModel @Inject constructor(
                     _uiEvents.send(StartupUiEvents.ActiveUserNotFound(sessionData))
                     return@launch
                 }
+
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     sessionData = sessionData.copy(
@@ -122,6 +157,7 @@ class StartupViewModel @Inject constructor(
                     _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
                     return@launch
                 }
+
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     sessionData = sessionData.copy(
@@ -163,6 +199,7 @@ class StartupViewModel @Inject constructor(
                     )
                     _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
                 }
+
                 is Resource.Loading -> {}
                 is Resource.Success -> {
                     sessionData = sessionData.copy(
@@ -178,6 +215,7 @@ class StartupViewModel @Inject constructor(
                                 _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
                                 return@launch
                             }
+
                             is Resource.Loading -> {}
                             is Resource.Success -> {
                                 if (isActiveListCompletedResource.data!!) {
