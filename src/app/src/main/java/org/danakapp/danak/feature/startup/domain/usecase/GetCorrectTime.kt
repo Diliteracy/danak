@@ -14,9 +14,9 @@ class GetCorrectTime @Inject constructor(
     private val checkTimeRepository: CheckTimeRepository
 ) {
 
-    suspend operator fun invoke() : Resource<CorrectTime?> {
+    suspend operator fun invoke(timeZoneId: String): Resource<CorrectTime?> {
         return try {
-            val response =checkTimeRepository.getCorrectTime()
+            val response =checkTimeRepository.getCorrectTime(timeZoneId)
             Resource.Success(response)
         } catch (e: Exception) {
             if (e is CancellationException) {

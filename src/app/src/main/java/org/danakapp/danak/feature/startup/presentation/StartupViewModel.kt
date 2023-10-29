@@ -1,12 +1,10 @@
 package org.danakapp.danak.feature.startup.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
@@ -26,9 +24,9 @@ import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComp
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
 import java.util.Date
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
-import kotlin.math.abs
 
 /**
  * This class represents a ViewModel for the startup screen of the application.
@@ -63,7 +61,8 @@ class StartupViewModel @Inject constructor(
     init {
         viewModelScope.launch {
 
-            when (val correctTime = timeCheck.invoke()) {
+            when (val correctTime = timeCheck.invoke(TimeZone.getDefault().id)) {
+
                 is Resource.Success -> {
 
                     val fiveMin = 1000 * 60 * 5

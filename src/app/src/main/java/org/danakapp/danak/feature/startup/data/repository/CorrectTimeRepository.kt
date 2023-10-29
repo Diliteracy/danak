@@ -10,9 +10,9 @@ class CorrectTimeRepository @Inject constructor(
     @TimeApi private val checkTimeApiService: CheckTimeApiService
 ) : CheckTimeRepository {
 
-    override suspend fun getCorrectTime(): CorrectTime {
+    override suspend fun getCorrectTime(timeZoneId: String): CorrectTime {
 
-        return checkTimeApiService.getCorrectTime()
+        return checkTimeApiService.getCorrectTime(timeZoneId)
     }
 
 }
