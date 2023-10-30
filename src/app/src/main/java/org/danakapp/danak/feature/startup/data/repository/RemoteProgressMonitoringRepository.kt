@@ -110,7 +110,9 @@ class RemoteProgressMonitoringRepository @Inject constructor(
                                 userEntity.id,
                                 unitList.id,
                                 System.currentTimeMillis(),
-                                true
+                                false,
+                                true,
+                                0
                             )
                         )
                     }
