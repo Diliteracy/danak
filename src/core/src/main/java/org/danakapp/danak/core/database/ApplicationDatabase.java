@@ -150,6 +150,8 @@ public abstract class ApplicationDatabase extends RoomDatabase {
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("ALTER TABLE UserActivityEntity "
                     + " ADD COLUMN timeSpent INTEGER DEFAULT NULL");
+            database.execSQL("ALTER TABLE UserActivityEntity "
+                    + " ADD COLUMN isTimestampReliable INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

@@ -11,6 +11,8 @@ import androidx.work.Configuration
 import com.yandex.metrica.YandexMetrica
 import com.yandex.metrica.YandexMetricaConfig
 import dagger.hilt.android.HiltAndroidApp
+import io.tempo.Tempo
+import io.tempo.timeSources.SlackSntpTimeSource
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.PlayZoneMediaManager
@@ -27,6 +29,7 @@ class DanakApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        activateTempo()
         populateAssetProperties()
         createReportNotificationChannel()
         createAssetsInstallationNotificationChannel()
@@ -123,5 +126,15 @@ class DanakApplication : Application(), Configuration.Provider {
         AssetUtils.standardTypeFace =
             Typeface.createFromAsset(assets, "onebillionreader-Regular.otf")
         AssetUtils.resources = resources
+    }
+
+    /**
+     * This function is used to activate the Tempo time library.
+     */
+    private fun activateTempo() {
+        Tempo.initialize(
+            application = this,
+            timeSources = listOf(SlackSntpTimeSource(ntpPool = "0.asia.pool.ntp.org"))
+        )
     }
 }
