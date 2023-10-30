@@ -1,15 +1,8 @@
 package org.danakapp.danak.util
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
-import org.danakapp.danak.MainActivity
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Constants
+import android.provider.Settings
 import java.util.Locale
 
 
@@ -28,3 +21,7 @@ fun getDeviceName(): String {
         } + " " + model
     }
 }
+
+fun isTimeAutomatic(c: Context)=
+     Settings.Global.getInt(c.contentResolver, Settings.Global.AUTO_TIME, 0) == 1
+
