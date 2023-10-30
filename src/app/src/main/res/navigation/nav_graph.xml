@@ -275,10 +275,6 @@
         <argument
             android:name="sessionData"
             app:argType="org.danakapp.danak.core.SessionData" />
-        <argument
-            android:name="isCharging"
-            app:argType="boolean"
-            android:defaultValue="false" />
     </fragment>
     <action
         android:id="@+id/action_global_batteryFragment"

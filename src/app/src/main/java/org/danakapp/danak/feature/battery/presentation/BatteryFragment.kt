@@ -81,10 +81,15 @@ class BatteryFragment : Fragment() {
             mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnSectionStartListener {
-            if (args.isCharging)
-                menu.showChargingCable()
-            else
-                menu.showChargingCableWithPresenter()
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewModel.isCharging.collectLatest {
+                    if (it)
+                        menu.showChargingCable()
+                    else
+                        menu.showChargingCableWithPresenter()
+                }
+            }
+
         }
     }
 

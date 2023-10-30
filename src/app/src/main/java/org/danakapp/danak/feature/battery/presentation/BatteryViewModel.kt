@@ -28,6 +28,9 @@ class BatteryViewModel @Inject constructor(
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    private val _isCharging = Channel<Boolean>()
+    val isCharging = _isCharging.receiveAsFlow()
+
     /**
      * This BroadcastReceiver is responsible for receiving battery status updates from the system.
      * It updates the ViewModel's state and sends UI events to the fragment.
@@ -49,7 +52,7 @@ class BatteryViewModel @Inject constructor(
                     is Resource.Success -> {
                         when (result.data!!) {
                             BatteryStatus.CHARGING -> {
-                                _uiEvents.send(UiEvents.BatteryCharging)
+                               _isCharging.send(true)
                             }
                             BatteryStatus.VERY_LOW -> {
                                 _uiEvents.send(UiEvents.BatteryLevelIsVeryLow)
