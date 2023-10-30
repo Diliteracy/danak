@@ -16,4 +16,13 @@ interface BatteryRepository {
      * @return true if battery is enough otherwise false
      */
     fun isBatteryLevelEnough(batteryLevel: Int): Boolean
+
+    /**
+     * Returns true if battery is low and charging.
+     *
+     * @param batteryLevel
+     * @param isCharging
+     * @return true if battery is low and charging otherwise false
+     */
+    fun isBatteryCharging(batteryLevel: Int, isCharging: Boolean): Boolean
 }

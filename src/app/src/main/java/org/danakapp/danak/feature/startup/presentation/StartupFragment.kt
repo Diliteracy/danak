@@ -1,6 +1,8 @@
 package org.danakapp.danak.feature.startup.presentation
 
 import android.Manifest
+import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -12,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -113,6 +116,13 @@ class StartupFragment : Fragment() {
             }
         }
 
+        lifecycleScope.launch {
+            viewModel.shouldDisplayTimeDialog.collectLatest {
+                if (it)
+                    displayTimeDialog(requireContext())
+            }
+        }
+
         val requestPermissionLauncher = registerForActivityResult(
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissionRequestsResult ->
@@ -170,5 +180,21 @@ class StartupFragment : Fragment() {
         return if (isSDKCompatible) {
             ContextCompat.checkSelfPermission(requireContext(), permission)
         } else result
+    }
+
+    private fun displayTimeDialog(requireContext: Context) {
+        val alert = AlertDialog.Builder(requireContext)
+        alert.setTitle(R.string.dialog_time_Title)
+        alert.setMessage(R.string.dialog_time_msg)
+
+        alert.setPositiveButton(R.string.dialog_time_positive) { dialog, _ ->
+            requireContext.startActivity(Intent(Settings.ACTION_DATE_SETTINGS))
+            dialog.dismiss()
+        }
+        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        alert.show()
     }
 }

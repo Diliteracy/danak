@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.BatteryManager
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,6 +28,9 @@ class BatteryViewModel @Inject constructor(
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
+    private val _isCharging = Channel<Boolean>()
+    val isCharging = _isCharging.receiveAsFlow()
+
     /**
      * This BroadcastReceiver is responsible for receiving battery status updates from the system.
      * It updates the ViewModel's state and sends UI events to the fragment.
@@ -34,21 +38,30 @@ class BatteryViewModel @Inject constructor(
     val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+
+            val status = intent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
+            val isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING
+
             if (level == -1)
                 return
 
             viewModelScope.launch {
-                when (val result = getBatteryStatus(level)) {
+                when (val result = getBatteryStatus(level,isCharging)) {
                     is Resource.Error -> {}
                     is Resource.Loading -> {}
                     is Resource.Success -> {
                         when (result.data!!) {
+                            BatteryStatus.CHARGING -> {
+                               _isCharging.send(true)
+                            }
                             BatteryStatus.VERY_LOW -> {
                                 _uiEvents.send(UiEvents.BatteryLevelIsVeryLow)
                             }
+
                             BatteryStatus.LOW -> {
 
                             }
+
                             BatteryStatus.ENOUGH -> {
                                 _uiEvents.send(UiEvents.BatteryChargedEnough)
                             }
@@ -62,5 +75,6 @@ class BatteryViewModel @Inject constructor(
     sealed class UiEvents {
         object BatteryLevelIsVeryLow : UiEvents()
         object BatteryChargedEnough : UiEvents()
+        object BatteryCharging : UiEvents()
     }
 }
