@@ -15,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
@@ -65,6 +66,7 @@ class BatteryFragment : Fragment() {
                                 R.id.startupFragment, false
                             )
                         }
+
                         else -> {}
                     }
                 }
@@ -79,7 +81,15 @@ class BatteryFragment : Fragment() {
             mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnSectionStartListener {
-            menu.showChargingCableWithPresenter()
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewModel.isCharging.collectLatest {
+                    if (it)
+                        menu.showChargingCable()
+                    else
+                        menu.showChargingCableWithPresenter()
+                }
+            }
+
         }
     }
 
