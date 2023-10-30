@@ -122,7 +122,7 @@
     <string name="error_registering_device">خطا در هنگام ثبت دستگاه در سرور.</string>
     <string name="error_getting_correct_time">خطا هنگام گرفتن زمان</string>
     <string name="dialog_time_Title">زمان دستگاه درست نیست.</string>
-    <string name="dialog_time_msg">لطفا دکمه باشه رو بزنید و وارد صفحه تنظیمات شده و زمان دستگاه را درست کنید.</string>
+    <string name="dialog_time_msg">لطفا دکمه تغییر رو بزنید و وارد صفحه تنظیمات شده و زمان دستگاه را درست کنید.</string>
     <string name="dialog_time_positive">تغییر</string>
     <string name="dialog_time_negative">خیر</string>
 </resources>

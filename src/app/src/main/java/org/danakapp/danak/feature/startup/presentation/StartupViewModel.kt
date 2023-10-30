@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.startup.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.*
@@ -59,14 +60,29 @@ class StartupViewModel @Inject constructor(
 
 
     init {
+        retrieveCorrectTime()
+    }
+
+
+    /**
+     * This is a private function called "retrieveCorrectTime" that retrieves the correct time for the default time zone and
+     * updates the state of the view model accordingly.
+     * The function uses the "viewModelScope.launch" coroutine builder to launch a new coroutine.
+     * It then calls the "timeCheck" function with the ID of the default time zone and waits for the result.
+    If the result is a "GetCorrectTime.State.Success" object,the function calculates the difference between the current system time and
+    the server timestamp (in seconds) and checks if it is within 5 minutes. If it is,
+    the function sends a message to the view model to display the time. If not,
+    the function sends a message to the view model to display a dialog to set the time.
+    If the result is a "GetCorrectTime.State.Error" object, the function does nothing.
+     */
+    private fun retrieveCorrectTime() {
         viewModelScope.launch {
 
-            when (val correctTime = timeCheck.invoke(TimeZone.getDefault().id)) {
+            when (val timeState = timeCheck.invoke(TimeZone.getDefault().id)) {
 
-                is Resource.Success -> {
-
+                is GetCorrectTime.State.Success -> {
                     val fiveMin = 1000 * 60 * 5
-                    val differ = (Date().time.div(1000) - (correctTime.data?.unixtime ?: 0))
+                    val differ = (Date().time.div(1000) - (timeState.correctTime?.unixtime ?: 0))
 
                     if (differ < fiveMin && differ > -fiveMin)  //server timestamp is within 5 minutes of current system time
                         _shouldDisplayTimeDialog.send(false)
@@ -75,10 +91,9 @@ class StartupViewModel @Inject constructor(
 
                 }
 
-                else -> {}// TODO: failed to get correct time case
+                is GetCorrectTime.State.Error -> {}
             }
         }
-
     }
 
     /**
