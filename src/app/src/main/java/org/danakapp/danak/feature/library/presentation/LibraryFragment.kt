@@ -150,7 +150,9 @@ class LibraryFragment : Fragment() {
                 Constants.LIBRARY_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
             )
-            findNavController().navigateUp()
+            viewLifecycleOwner.lifecycleScope.launch {
+                findNavController().navigateUp()
+            }
         }
 
         mainViewController.setOnPrepareListener {

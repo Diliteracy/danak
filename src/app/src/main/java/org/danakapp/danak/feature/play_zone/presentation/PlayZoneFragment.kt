@@ -192,7 +192,9 @@ class PlayZoneFragment : Fragment() {
             setFragmentResult(
                 Constants.PLAYZONE_REQUEST_KEY, bundleOf("backButtonClicked" to true)
             )
-            findNavController().navigateUp()
+            viewLifecycleOwner.lifecycleScope.launch {
+                findNavController().navigateUp()
+            }
         }
         mainViewController.setOnSectionStartListener {
             if (mainViewController.topController() is PlayZoneMenu) {

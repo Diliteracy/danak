@@ -103,7 +103,9 @@ class UnitFragment : Fragment() {
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
             )
-            findNavController().navigateUp()
+            viewLifecycleOwner.lifecycleScope.launch {
+                findNavController().navigateUp()
+            }
         }
 
         mainViewController.setOnSectionFinListener {
@@ -124,7 +126,9 @@ class UnitFragment : Fragment() {
             }
 
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
-            findNavController().navigateUp()
+            viewLifecycleOwner.lifecycleScope.launch {
+                findNavController().navigateUp()
+            }
         }
 
         mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
@@ -146,7 +150,9 @@ class UnitFragment : Fragment() {
 
             additionalData.putBoolean("unitCompleted", true)
             setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
-            findNavController().navigateUp()
+            viewLifecycleOwner.lifecycleScope.launch {
+                findNavController().navigateUp()
+            }
         }
 
         mainViewController.setOnPrepareListener {
