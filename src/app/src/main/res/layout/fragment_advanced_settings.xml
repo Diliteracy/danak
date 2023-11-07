@@ -64,6 +64,12 @@
                 android:layout_height="wrap_content"
                 android:text="@string/explore_units"/>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_media_manager"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/media_manager"/>
+
         </LinearLayout>
 
     </ScrollView>

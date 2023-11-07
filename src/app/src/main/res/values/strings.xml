@@ -94,6 +94,7 @@
     <string name="manage_users">مدیریت کاربران</string>
     <string name="manage_courses">مدیریت دوره‌ها</string>
     <string name="explore_units">کاوش یکانه‌ها</string>
+    <string name="media_manager">مدیریت رسانه </string>
     <string-array name="settings_questions">
         <item>شهر معروف که برج ایفل در آن قرار دارد کدام است؟|پاریس</item>
         <item>نزدیک ترین سیاره به خورشید چیست؟|عطارد,تیر</item>
