@@ -93,58 +93,58 @@
 
 	<event id="sama_a">
 		<phrasegroup id="DEMO">
-			<phrase>sama_listencomp_nowyoulllistentoastory</phrase>
-			<phrase>sama_listencomp_andanswersomequestions</phrase>
-			<phrase>sama_listencomp_areyouready</phrase>
+			<phrase>sama_comp_nowyoulllistentoastory</phrase>
+			<phrase>sama_comp_andanswersomequestions</phrase>
+			<phrase>sama_comp_areyouready</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_b">
 		<phrasegroup id="DEMO">
-			<phrase>sama_listencomp_nowyoulllistentoastory</phrase>
-			<phrase>sama_listencomp_andanswersomequestions</phrase>
+			<phrase>sama_comp_nowyoulllistentoastory</phrase>
+			<phrase>sama_comp_andanswersomequestions</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_c">
 		<phrasegroup id="DEMO">
-			<phrase>sama_listencomp_touchthestoryboxandlistencarefully</phrase>
+			<phrase>sama_comp_touchthestoryboxandlistencarefully</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_d">
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>sama_listencomp_touchthestoryboxandlistencarefully</phrase>
+			<phrase>sama_comp_touchthestoryboxandlistencarefully</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO">
-			<phrase>sama_listencomp_youcanlistenagainifyoulike</phrase>
-			<phrase>sama_listencomp_ortouchthearrowforthequestions</phrase>
+			<phrase>sama_comp_youcanlistenagainifyoulike</phrase>
+			<phrase>sama_comp_ortouchthearrowforthequestions</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO2">
-			<phrase>sama_listencomp_nowtouchthearrowforthequestions</phrase>
+			<phrase>sama_comp_nowtouchthearrowforthequestions</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT2.REPEAT">
-			<phrase>sama_listencomp_youcanlistenagainifyoulike</phrase>
-			<phrase>sama_listencomp_ortouchthearrowforthequestions</phrase>
+			<phrase>sama_comp_youcanlistenagainifyoulike</phrase>
+			<phrase>sama_comp_ortouchthearrowforthequestions</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT3.REPEAT">
-			<phrase>sama_listencomp_nowtouchthearrowforthequestions</phrase>
+			<phrase>sama_comp_nowtouchthearrowforthequestions</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_e">
 		<phrasegroup id="PROMPT">
-			<phrase>sama_listencomp_chooseyouranswer</phrase>
+			<phrase>sama_comp_chooseyouranswer</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REPEAT">
-			<phrase>sama_listencomp_chooseyouranswer</phrase>
+			<phrase>sama_comp_chooseyouranswer</phrase>
 		</phrasegroup>
 		<phrasegroup id="PROMPT.REMINDER">
-			<phrase>sama_listencomp_chooseyouranswer</phrase>
+			<phrase>sama_comp_chooseyouranswer</phrase>
 		</phrasegroup>
 		<phrasegroup id="INCORRECT">
-			<phrase>sama_listencomp_listen</phrase>
+			<phrase>sama_comp_listen</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_finale">
 		<phrasegroup id="DEMO">
-			<phrase>sama_listencomp_goodyoulistenedandansweredquestions</phrase>
+			<phrase>sama_comp_goodyoulistenedandansweredquestions</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_sfx">

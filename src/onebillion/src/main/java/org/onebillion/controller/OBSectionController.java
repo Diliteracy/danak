@@ -2334,8 +2334,12 @@ public class OBSectionController extends OBViewController {
         return p;
     }
 
-    public String getPresenterPrefix() {
-        return presenterPrefix;
+    public String getPresenterPrefix(Boolean shouldHaveUnderLine) {
+        String value = "";
+        if (shouldHaveUnderLine)
+            value = presenterPrefix;
+        else value = presenterPrefix.replace("_", "");
+        return value;
     }
 }
 

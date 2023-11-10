@@ -326,7 +326,7 @@ public class OC_ListeningComprehension extends OC_Comprehension {
 
     public void playStorySentence(int sno) throws Exception
     {
-        String fn = String.format("%s_%s_p_p_%s",audioPrefix,currPassage.passageID,sno + 1);
+        String fn = String.format("%s_%s_%s_p_p_%s",getPresenterPrefix(false),audioPrefix,currPassage.passageID,sno + 1);
         playAudioQueued(Arrays.asList((Object)fn),true);
     }
 
