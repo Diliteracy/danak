@@ -101,10 +101,10 @@
         <location>طوس</location>
         <description>کتاب او شاهنامه سی سال طول کشید تا نوشته شود.</description>
     </element>
-    <element id="21" image="22_kere_library_gando" map="earthmap_west_asia" pinloc="0.46,0.39">
-        <title>سعیده قدس</title>
-        <location>تهران</location>
-        <description>او یک موسسه برای کمک به کودکان سرطانی ایجاد کرد.</description>
+    <element id="21" image="21_azar_andami" map="earthmap_west_asia" pinloc="0.44,0.37">
+        <title>آذر اندامی</title>
+        <location>رشت</location>
+        <description>او توانست نوعی واکسن برای از بین بردن بیماری وبا بسازد.</description>
     </element>
     <element id="22" image="22_gholamreza_takhti" map="earthmap_west_asia" pinloc="0.46,0.39">
         <title>غلامرضا تختی</title>
@@ -226,10 +226,10 @@
         <location>انزلی، گیلان</location>
         <description>این مکان پر از گل‌های نیلوفر آبی و همچنین انواع مختلفی از پرندگان می‌باشد.</description>
     </element>
-    <element id="46" image="47_vivian_cheruiyot_rio" map="earthmap_west_asia" pinloc="0.46,0.39">
-        <title>هادی ساعی</title>
-        <location>تهران</location>
-        <description>او سه مدال المپیک در تکواندو کسب کرده‌است!</description>
+    <element id="46" image="46_hossein_rezazadeh" map="earthmap_west_asia" pinloc="0.43,0.36">
+        <title>حسین رضازاده</title>
+        <location>اردبیل</location>
+        <description>او دو مدال طلای المپیک در رشته وزنه برداری کسب کرده است!</description>
     </element>
     <element id="47" image="47_torpedo_sinuspersici" map="earthmap_west_asia" pinloc="0.47,0.52">
         <title>سفره ماهی برقدار</title>
