@@ -482,6 +482,26 @@ If the value is true the presenter will introduce the Unit.
 
 If the value is true the presenter will make an example at the start of Unit.
 
+## OC_BubbleWrap
+
+#### Example
+
+"bubblewrap/image=1/presenterName=sama"
+
+#### bubblewrap
+
+First parameters define unit xml and audio target.
+
+#### image: Int
+
+Determines which image is used in this unit along with its other data.
+
+BubbleWrap units' data are in `content/oc-bubblewrap/local/fa/bubblewrapdata.xml`.
+
+#### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
 ## OC_CapitalTrace
 
 #### Example
