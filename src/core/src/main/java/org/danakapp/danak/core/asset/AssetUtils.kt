@@ -274,6 +274,9 @@ object AssetUtils {
         }
     }
 
+    fun getListOfMediaInDirectory(): List<File>? = playZoneMediaDirectory.listFiles()?.asList()
+
+
     sealed class ExtractProgress {
         data class InProgress(val progressPercentage: Int) : ExtractProgress()
         object Completed : ExtractProgress()

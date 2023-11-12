@@ -1,0 +1,8 @@
+package org.danakapp.danak.feature.mediaManager.domin.repository
+
+import java.io.File
+
+interface MediaManagerRepository {
+
+    fun getAllMediaInDirectory():List<File>
+}
