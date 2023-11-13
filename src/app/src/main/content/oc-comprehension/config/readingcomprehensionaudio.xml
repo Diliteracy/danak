@@ -137,7 +137,7 @@
 			<phrase>sama_readcomp_goodyoureadastoryandansweredquestions</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sfx">
+	<event id="sama_sfx">
 		<phrasegroup id="arrowon">
 			<phrase>click_hard_wood</phrase>
 		</phrasegroup>

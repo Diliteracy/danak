@@ -69,9 +69,9 @@ public class OC_AddSubCounters extends OC_SectionController
         {
             List audarray = new ArrayList<>();
             String op = eq.isPlus ? "add" : "sub";
-            audarray.add(String.format(getPresenterPrefix(true) + "addsub_st%s", eq.lh));
-            audarray.add(String.format(getPresenterPrefix(true) + "addsub_%s%s", op, eq.rh));
-            audarray.add(String.format(getPresenterPrefix(true) + "addsub_ans%s", eq.lh + (eq.isPlus ? 1 : -1) * eq.rh));
+            audarray.add(String.format(getPresenterPrefix() + "addsub_st%s", eq.lh));
+            audarray.add(String.format(getPresenterPrefix() + "addsub_%s%s", op, eq.rh));
+            audarray.add(String.format(getPresenterPrefix() + "addsub_ans%s", eq.lh + (eq.isPlus ? 1 : -1) * eq.rh));
             playAudioQueued(audarray, true);
         }
         waitForSecs(0.2f);
