@@ -43,7 +43,9 @@ class MediaManagerFragment : Fragment() {
 
     private fun setUpRecyclerView(list: List<File>, mediaManagerRecyclerView: RecyclerView) {
 
-        val adapter = MediaListAdapter(onDeleteClicked = {}, onMoveClicked = {})
+        val adapter = MediaListAdapter(onDeleteClicked = {
+            viewModel.deleteFile(it)
+        }, onMoveClicked = {})
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
         adapter.submitList(list)

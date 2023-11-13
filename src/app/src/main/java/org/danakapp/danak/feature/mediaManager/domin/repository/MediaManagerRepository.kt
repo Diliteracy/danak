@@ -5,4 +5,6 @@ import java.io.File
 interface MediaManagerRepository {
 
     fun getAllMediaInDirectory():List<File>
+
+    fun deleteFile(file: File):Boolean
 }

@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.mediaManager.data.repository
 
+import android.util.Log
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.unit.UnitManager
@@ -8,12 +9,18 @@ import org.danakapp.danak.feature.mediaManager.domin.repository.MediaManagerRepo
 import java.io.File
 import javax.inject.Inject
 
-class LocalMediaManagerRepository @Inject constructor():MediaManagerRepository {
+class LocalMediaManagerRepository @Inject constructor() : MediaManagerRepository {
 
-    override  fun getAllMediaInDirectory(): List<File> {
+    override fun getAllMediaInDirectory(): List<File> {
 
         return AssetUtils.getListOfMediaInDirectory().orEmpty()
 
+    }
+
+    override fun deleteFile(file: File): Boolean {
+        val a = AssetUtils.deleteFileInDirectory(file)
+        Log.e("TAG", "deleteFile: $a")
+        return a
     }
 
 

@@ -6,6 +6,7 @@ import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
+import android.util.Log
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +18,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
+import kotlin.math.log
 
 object AssetUtils {
     lateinit var assetsRoot: File
@@ -275,6 +277,13 @@ object AssetUtils {
     }
 
     fun getListOfMediaInDirectory(): List<File>? = playZoneMediaDirectory.listFiles()?.asList()
+
+    fun deleteFileInDirectory(file: File):Boolean{
+        playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
+            Log.e("TAG", "deleteFileInDirectory: found te file ${it?.name}" )
+          return  file.delete()
+        }
+    }
 
 
     sealed class ExtractProgress {

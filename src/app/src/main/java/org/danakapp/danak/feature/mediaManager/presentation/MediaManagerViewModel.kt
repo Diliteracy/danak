@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.mediaManager.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -28,13 +29,13 @@ class MediaManagerViewModel @Inject constructor(
     private fun getUserMediaList() {
         viewModelScope.launch {
             getMediaList().collect {
-
+                Log.e("TAG", "getUserMediaList: invole" )
                 when (it) {
                     is GetMediaList.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
                     }
 
-                    GetMediaList.State.EmptyList -> {
+                    else -> {
                         // TODO: do on empty list
                     }
                 }
@@ -44,6 +45,27 @@ class MediaManagerViewModel @Inject constructor(
         }
 
 
+    }
+
+    fun deleteFile(file: File) {
+
+        viewModelScope.launch {
+            getMediaList.deleteFile(file).collect {
+
+                when (it) {
+                    is GetMediaList.State.Success -> {
+                        _mediaList.send(it.files.orEmpty())
+                    }
+
+                    is GetMediaList.State.Error -> {
+                        Log.e("TAG", "deleteFile: Error" )
+                    }
+                    else ->{}
+                }
+
+            }
+
+        }
     }
 
 
