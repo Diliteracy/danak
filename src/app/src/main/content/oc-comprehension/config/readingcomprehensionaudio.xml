@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180505.221803941">
+
+
+	<event id="a">
+		<phrasegroup id="DEMO">
+			<phrase>readcomp_nowyoullreadalittlestory</phrase>
+			<phrase>readcomp_andanswersomequestions</phrase>
+			<phrase>readcomp_ready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="b">
+		<phrasegroup id="DEMO">
+			<phrase>readcomp_seeifyoucanreadthisstoryallbyyourself</phrase>
+			<phrase>readcomp_tryeveryword</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>readcomp_whenyoufinishtouchthetick</phrase>
+		</phrasegroup>
+	</event>
+	<event id="b2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>readcomp_whenyoufinishtouchthetick</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>readcomp_dontforgettotouchthiswhenyoufinishreading</phrase>
+		</phrasegroup>
+	</event>
+	<event id="c">
+		<phrasegroup id="DEMO">
+			<phrase>readcomp_nowtouchthearrowforsomequestions</phrase>
+		</phrasegroup>
+	</event>
+	<event id="c2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>readcomp_touchthearrowforsomequestions</phrase>
+			<phrase>readcomp_seehowmanyyoucangetright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="e">
+		<phrasegroup id="PROMPT">
+			<phrase>readcomp_chooseyouranswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>readcomp_chooseyouranswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>readcomp_letslook</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>readcomp_goodyoureadastoryandansweredquestions</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="arrowon">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="arrowtouch">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="mcbuttonon">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="fullquestion">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="mctouch">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>pop_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>ping_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="newquestion">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="tickoff">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+	</event>
+
+
+
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_readcomp_nowyoullreadalittlestory</phrase>
+			<phrase>sama_readcomp_andanswersomequestions</phrase>
+			<phrase>sama_readcomp_ready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_readcomp_seeifyoucanreadthisstoryallbyyourself</phrase>
+			<phrase>sama_readcomp_tryeveryword</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_readcomp_whenyoufinishtouchthetick</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_readcomp_whenyoufinishtouchthetick</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sama_readcomp_dontforgettotouchthiswhenyoufinishreading</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="DEMO">
+			<phrase>sama_readcomp_nowtouchthearrowforsomequestions</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_readcomp_touchthearrowforsomequestions</phrase>
+			<phrase>sama_readcomp_seehowmanyyoucangetright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_e">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_readcomp_chooseyouranswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sama_readcomp_chooseyouranswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_readcomp_letslook</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_readcomp_goodyoureadastoryandansweredquestions</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="arrowon">
+			<phrase>click_hard_wood</phrase>
+		</phrasegroup>
+		<phrasegroup id="arrowtouch">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="mcbuttonon">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="fullquestion">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="mctouch">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>pop_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>ping_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="newquestion">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="tickoff">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+	</event>
+
+
+</audio>

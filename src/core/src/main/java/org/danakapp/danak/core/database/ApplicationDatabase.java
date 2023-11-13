@@ -31,7 +31,7 @@ import org.danakapp.danak.core.database.entity.UserEntity;
         UserEntity.class,
         RemedialUnitEntity.class},
         exportSchema = false,
-        version = 7)
+        version = 8)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     public static final String DB_NAME = "danak_db";
@@ -52,7 +52,15 @@ public abstract class ApplicationDatabase extends RoomDatabase {
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(
+                            MIGRATION_1_2,
+                            MIGRATION_2_3,
+                            MIGRATION_3_4,
+                            MIGRATION_4_5,
+                            MIGRATION_5_6,
+                            MIGRATION_6_7,
+                            MIGRATION_7_8
+                    )
                     .build();
         return instance;
     }
@@ -134,6 +142,16 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                     "CONSTRAINT fk_UnitEntity_RemedialUnitEntity " +
                     "FOREIGN KEY (unitId) REFERENCES UnitEntity(id) " +
                     "ON DELETE CASCADE)");
+        }
+    };
+
+    public static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE UserActivityEntity "
+                    + " ADD COLUMN timeSpent INTEGER DEFAULT NULL");
+            database.execSQL("ALTER TABLE UserActivityEntity "
+                    + " ADD COLUMN isTimestampReliable INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

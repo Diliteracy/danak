@@ -1,30 +1,35 @@
 package org.danakapp.danak.feature.startup.presentation
 
 import android.Manifest
+import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.utils.OBLogger
 
 /**
@@ -66,46 +71,55 @@ class StartupFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest { event ->
-                val destination = when (event) {
-                    is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
-                        StartupFragmentDirections
-                            .actionGlobalAssetManagementFragment(event.sessionData)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiEvents.collectLatest { event ->
+                    val destination = when (event) {
+                        is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
+                            StartupFragmentDirections
+                                .actionGlobalAssetManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
-                        StartupFragmentDirections
-                            .actionGlobalInDatabaseSaveListsAndUnitsFragment()
+                        is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                            StartupFragmentDirections
+                                .actionGlobalInDatabaseSaveListsAndUnitsFragment()
 
-                    is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
-                        StartupFragmentDirections
-                            .actionGlobalUserManagementFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
+                            StartupFragmentDirections
+                                .actionGlobalUserManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
-                        StartupFragmentDirections
-                            .actionGlobalListManagementFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
+                            StartupFragmentDirections
+                                .actionGlobalListManagementFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.ItIsNightTime ->
-                        StartupFragmentDirections
-                            .actionGlobalNightFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.ItIsNightTime ->
+                            StartupFragmentDirections
+                                .actionGlobalNightFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
-                        StartupFragmentDirections
-                            .actionStartupFragmentToReviewFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
+                            StartupFragmentDirections
+                                .actionStartupFragmentToReviewFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
-                        StartupFragmentDirections
-                            .actionStartupFragmentToHomeFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
+                            StartupFragmentDirections
+                                .actionStartupFragmentToHomeFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
-                        StartupFragmentDirections
-                            .actionGlobalAboutUsFragment(event.sessionData)
+                        is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
+                            StartupFragmentDirections
+                                .actionGlobalAboutUsFragment(event.sessionData)
 
-                    is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
-                        StartupFragmentDirections
-                            .actionGlobalInAppUpdateFragment()
+                        is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
+                            StartupFragmentDirections
+                                .actionGlobalInAppUpdateFragment()
+                    }
+                    findNavController().navigate(destination)
                 }
-                findNavController().navigate(destination)
+            }
+        }
+
+        lifecycleScope.launch {
+            viewModel.shouldDisplayTimeDialog.collectLatest {
+                if (it)
+                    displayTimeDialog(requireContext())
             }
         }
 
@@ -166,5 +180,21 @@ class StartupFragment : Fragment() {
         return if (isSDKCompatible) {
             ContextCompat.checkSelfPermission(requireContext(), permission)
         } else result
+    }
+
+    private fun displayTimeDialog(requireContext: Context) {
+        val alert = AlertDialog.Builder(requireContext)
+        alert.setTitle(R.string.dialog_time_Title)
+        alert.setMessage(R.string.dialog_time_msg)
+
+        alert.setPositiveButton(R.string.dialog_time_positive) { dialog, _ ->
+            requireContext.startActivity(Intent(Settings.ACTION_DATE_SETTINGS))
+            dialog.dismiss()
+        }
+        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        alert.show()
     }
 }

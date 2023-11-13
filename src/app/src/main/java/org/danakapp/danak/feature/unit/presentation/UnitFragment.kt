@@ -10,11 +10,14 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
@@ -64,29 +67,31 @@ class UnitFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiEvents.collectLatest {
-                when (it) {
-                    is UnitViewModel.UiEvents.ReadyToStartUnit -> {
-                        ConfigManager.getInstance().updateConfigPaths(
-                            it.unit.config, false, "fa"
-                        )
-                        mainViewController.pushViewControllerWithNameConfig(
-                            it.unit.target, it.unit.config,
-                            true, false, it.unit.params
-                        )
-                    }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiEvents.collectLatest {
+                    when (it) {
+                        is UnitViewModel.UiEvents.ReadyToStartUnit -> {
+                            ConfigManager.getInstance().updateConfigPaths(
+                                it.unit.config, false, "fa"
+                            )
+                            mainViewController.pushViewControllerWithNameConfig(
+                                it.unit.target, it.unit.config,
+                                true, false, it.unit.params
+                            )
+                        }
 
-                    is UnitViewModel.UiEvents.ReadyToStartDiagnosticsUnit -> {
-                        OC_DiagnosticsManager.setInstance(diagnosticsManager)
-                        diagnosticsManager.setPassedUnits(it.passedUnitsData)
-                        ConfigManager.getInstance().updateConfigPaths(
-                            it.unit.config, false, "fa"
-                        )
-                        mainViewController.pushViewControllerWithNameConfig(
-                            it.unit.target, it.unit.config,
-                            true, false, it.unit.params
-                        )
+                        is UnitViewModel.UiEvents.ReadyToStartDiagnosticsUnit -> {
+                            OC_DiagnosticsManager.setInstance(diagnosticsManager)
+                            diagnosticsManager.setPassedUnits(it.passedUnitsData)
+                            ConfigManager.getInstance().updateConfigPaths(
+                                it.unit.config, false, "fa"
+                            )
+                            mainViewController.pushViewControllerWithNameConfig(
+                                it.unit.target, it.unit.config,
+                                true, false, it.unit.params
+                            )
+                        }
                     }
                 }
             }
@@ -98,7 +103,7 @@ class UnitFragment : Fragment() {
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
             )
-            lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.lifecycleScope.launch {
                 findNavController().navigateUp()
             }
         }
@@ -121,7 +126,7 @@ class UnitFragment : Fragment() {
             }
 
             setFragmentResult(Constants.UNIT_REQUEST_KEY, bundleOf("unitCompleted" to true))
-            lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.lifecycleScope.launch {
                 findNavController().navigateUp()
             }
         }
@@ -145,7 +150,7 @@ class UnitFragment : Fragment() {
 
             additionalData.putBoolean("unitCompleted", true)
             setFragmentResult(Constants.UNIT_REQUEST_KEY, additionalData)
-            lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.lifecycleScope.launch {
                 findNavController().navigateUp()
             }
         }

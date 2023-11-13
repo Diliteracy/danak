@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.study.data.repository
 
+import io.tempo.Tempo
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.RemedialUnitDAO
@@ -152,15 +153,18 @@ class LocalStudyRepository @Inject constructor(
      *
      * @param userId The ID of the user.
      * @param unitListId The ID of the unit list.
-     *
+     * @param timeSpent The time that user spent to complete the unit.
      */
-    override suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long) {
+    override suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long, timeSpent: Long) {
+        val correctTime = Tempo.nowOrNull()
         userActivityDAO.setUserActivity(
             UserActivityEntity(
                 userId,
                 unitListId,
-                System.currentTimeMillis(),
-                false
+                correctTime ?: System.currentTimeMillis(),
+                correctTime != null,
+                false,
+                timeSpent
             )
         )
     }

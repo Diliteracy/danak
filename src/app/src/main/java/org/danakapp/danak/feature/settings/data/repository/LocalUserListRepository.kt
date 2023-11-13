@@ -67,7 +67,9 @@ class LocalUserListRepository @Inject constructor(
                 userId,
                 unitList!!.id,
                 System.currentTimeMillis(),
-                true
+                false,
+                true,
+                0
             )
         )
     }
@@ -152,7 +154,9 @@ class LocalUserListRepository @Inject constructor(
                                 userEntity.id,
                                 unitList.id,
                                 System.currentTimeMillis(),
-                                true
+                                false,
+                                true,
+                                0
                             )
                         )
                     }

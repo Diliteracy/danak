@@ -19,12 +19,21 @@ public class UserActivityEntity {
     public long unitListId;
     public long timeStamp;
     public boolean skipped;
+    public Long timeSpent;
+    public boolean isTimestampReliable;
 
-    public UserActivityEntity(long userId, long unitListId, long timeStamp, boolean skipped) {
+    public UserActivityEntity(long userId,
+                              long unitListId,
+                              long timeStamp,
+                              boolean isTimestampReliable,
+                              boolean skipped,
+                              Long timeSpent) {
         this.userId = userId;
         this.unitListId = unitListId;
         this.timeStamp = timeStamp;
+        this.isTimestampReliable = isTimestampReliable;
         this.skipped = skipped;
+        this.timeSpent = timeSpent;
     }
 
     public long getId() {
@@ -65,5 +74,21 @@ public class UserActivityEntity {
 
     public void setSkipped(boolean skipped) {
         this.skipped = skipped;
+    }
+
+    public Long getTimeSpent() {
+        return timeSpent;
+    }
+
+    public void setTimeSpent(Long timeSpent) {
+        this.timeSpent = timeSpent;
+    }
+
+    public boolean isTimestampReliable() {
+        return isTimestampReliable;
+    }
+
+    public void setTimestampReliable(boolean timestampReliable) {
+        isTimestampReliable = timestampReliable;
     }
 }
