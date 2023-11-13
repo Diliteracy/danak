@@ -5,14 +5,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.study.domain.usecase.*
 import org.danakapp.danak.feature.study.domain.model.Unit
+import org.danakapp.danak.feature.study.domain.usecase.CheckIfNewLevelReached
+import org.danakapp.danak.feature.study.domain.usecase.GetCurrentReachedLevel
+import org.danakapp.danak.feature.study.domain.usecase.GetReviewedUnitIndexes
+import org.danakapp.danak.feature.study.domain.usecase.GetSessionLevelColors
+import org.danakapp.danak.feature.study.domain.usecase.GetSessionStarColors
+import org.danakapp.danak.feature.study.domain.usecase.GetSessionStudyUnits
+import org.danakapp.danak.feature.study.domain.usecase.GetTotalLevelCount
+import org.danakapp.danak.feature.study.domain.usecase.SetReviewedUnitIndex
 import javax.inject.Inject
 
 /**
@@ -189,7 +198,7 @@ class ReviewViewModel @Inject constructor(
      *
      */
     private fun getStudyUnitSmallIconPath(iconName: String): String {
-        return "masterlists/community_fa/icons/${iconName}_small.png"
+        return "masterlists/icons/${iconName}_small.png"
     }
 
     sealed class ReviewUiEvents {

@@ -320,7 +320,7 @@ class StudyViewModel @Inject constructor(
      * @return The path of the study unit icon.
      */
     private fun getStudyUnitIconPath(iconName: String): String {
-        return "masterlists/community_fa/icons/$iconName.png"
+        return "masterlists/icons/$iconName.png"
     }
 
     sealed class StudyUiEvents {
