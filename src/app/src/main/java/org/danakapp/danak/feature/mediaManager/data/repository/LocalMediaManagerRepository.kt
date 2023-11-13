@@ -18,9 +18,13 @@ class LocalMediaManagerRepository @Inject constructor() : MediaManagerRepository
     }
 
     override fun deleteFile(file: File): Boolean {
-        val a = AssetUtils.deleteFileInDirectory(file)
-        Log.e("TAG", "deleteFile: $a")
-        return a
+
+        return AssetUtils.deleteFileInDirectory(file)
+    }
+
+    override fun moveFile(file: File): Int {
+
+        return AssetUtils.moveFileToDownloadDirectory(file)
     }
 
 

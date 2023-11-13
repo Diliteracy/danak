@@ -68,5 +68,10 @@ class MediaManagerViewModel @Inject constructor(
         }
     }
 
+    fun moveFileToDownloadDirectory(file: File) {
+
+        getMediaList.moveFile(file)
+    }
+
 
 }

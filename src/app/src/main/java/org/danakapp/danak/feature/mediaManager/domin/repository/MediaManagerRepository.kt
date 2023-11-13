@@ -7,4 +7,5 @@ interface MediaManagerRepository {
     fun getAllMediaInDirectory():List<File>
 
     fun deleteFile(file: File):Boolean
+    fun moveFile(file: File) :Int
 }

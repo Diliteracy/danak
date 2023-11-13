@@ -1,11 +1,14 @@
 package org.danakapp.danak.core.asset
 
 import android.content.ContentResolver
+import android.content.ContentValues
 import android.content.res.AssetFileDescriptor
 import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
@@ -18,7 +21,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
-import kotlin.math.log
+
 
 object AssetUtils {
     lateinit var assetsRoot: File
@@ -263,12 +266,15 @@ object AssetUtils {
                 ProgressMonitor.Result.SUCCESS -> {
                     send(ExtractProgress.Completed)
                 }
+
                 ProgressMonitor.Result.ERROR -> {
                     send(ExtractProgress.Failed(progressMonitor.exception))
                 }
+
                 ProgressMonitor.Result.CANCELLED -> {
                     send(ExtractProgress.Cancelled)
                 }
+
                 else -> {}
             }
 
@@ -278,10 +284,62 @@ object AssetUtils {
 
     fun getListOfMediaInDirectory(): List<File>? = playZoneMediaDirectory.listFiles()?.asList()
 
-    fun deleteFileInDirectory(file: File):Boolean{
+    fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
-            Log.e("TAG", "deleteFileInDirectory: found te file ${it?.name}" )
-          return  file.delete()
+            return file.delete()
+        }
+    }
+
+    fun moveFileToDownloadDirectory(file: File): Int {
+        val newPath =
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        val values = ContentValues()
+        values.put(MediaStore.MediaColumns.DATA, newPath.path)
+        val rows = contentResolver.update(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values,
+//            file.path.toUri(), values,
+            MediaStore.MediaColumns.DATA + "='" + file.path + "'", null
+        )
+
+        moveFile(playZoneMediaDirectory.path,"/${file.name}",newPath.path)
+
+
+
+
+        return 0
+    }
+
+    private fun moveFile(inputPath: String, inputFile: String, outputPath: String) {
+        var inputStream: InputStream? = null
+        var out: OutputStream? = null
+        try {
+
+            //create output directory if it doesn't exist
+            val dir = File(outputPath)
+            if (!dir.exists()) {
+                dir.mkdirs()
+            }
+            inputStream = FileInputStream(inputPath + inputFile)
+            out = FileOutputStream(outputPath + inputFile)
+            val buffer = ByteArray(1024)
+            var read: Int
+            while (inputStream.read(buffer).also { read = it } != -1) {
+                out.write(buffer, 0, read)
+            }
+            inputStream.close()
+            inputStream = null
+
+            // write the output file
+            out.flush()
+            out.close()
+            out = null
+
+            // delete the original file
+            File(inputPath + inputFile).delete()
+        } catch (e: FileNotFoundException) {
+            Log.e("tag1", e.message!!)
+        } catch (e: java.lang.Exception) {
+            Log.e("tag", e.message!!)
         }
     }
 

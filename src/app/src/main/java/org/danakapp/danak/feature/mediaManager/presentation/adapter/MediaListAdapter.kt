@@ -25,7 +25,7 @@ import java.io.File
 
 
 class MediaListAdapter(
-    private val onMoveClicked: () -> Unit,
+    private val onMoveClicked: (File) -> Unit,
     private val onDeleteClicked: (File) -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -46,7 +46,7 @@ class MediaListAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
 
-        return ProfileShowMoreHolder(
+        return MediaAdapterHolder(
             onMoveClicked,
             onDeleteClicked,
             LayoutInflater.from(parent.context).inflate(
@@ -59,7 +59,7 @@ class MediaListAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (holder) {
-            is ProfileShowMoreHolder -> {
+            is MediaAdapterHolder -> {
                 holder.bind(differ.currentList[position])
             }
         }
@@ -75,8 +75,8 @@ class MediaListAdapter(
     }
 
 
-    class ProfileShowMoreHolder(
-        private val onMoveClicked: () -> Unit,
+    class MediaAdapterHolder(
+        private val onMoveClicked: (File) -> Unit,
         private val onDeleteClicked: (File) -> Unit,
         private val view: View
     ) : RecyclerView.ViewHolder(view) {
@@ -91,7 +91,7 @@ class MediaListAdapter(
             fileImage.setImageBitmap(createVideoThumbNail(item, itemView.context))
 
             moveIcon.setOnClickListener {
-                onMoveClicked.invoke()
+                onMoveClicked.invoke(item)
             }
 
             deleteIcon.setOnClickListener {

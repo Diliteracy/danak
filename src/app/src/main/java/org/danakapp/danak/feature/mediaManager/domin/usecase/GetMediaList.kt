@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.mediaManager.domin.usecase
 
+import android.util.Log
 import kotlinx.coroutines.flow.channelFlow
 import org.danakapp.danak.feature.mediaManager.domin.repository.MediaManagerRepository
 import java.io.File
@@ -18,8 +19,8 @@ class GetMediaList @Inject constructor(
 
     }
 
-    fun deleteFile(file: File)= channelFlow {
-        if (mediaManagerRepository.deleteFile(file)){
+    fun deleteFile(file: File) = channelFlow {
+        if (mediaManagerRepository.deleteFile(file)) {
             val list = mediaManagerRepository.getAllMediaInDirectory()
             send(if (list.isNotEmpty()) State.Success(list) else State.EmptyList)
         } else
@@ -28,10 +29,15 @@ class GetMediaList @Inject constructor(
 
     }
 
+    fun moveFile(file: File) {
+     val a =   mediaManagerRepository.moveFile(file)
+        Log.e("TAG", "moveFile: $a" )
+    }
+
 
     sealed class State {
         data class Success(val files: List<File>?) : State()
-        data class Error(val error:String) : State()
+        data class Error(val error: String) : State()
         object EmptyList : State()
     }
 }
