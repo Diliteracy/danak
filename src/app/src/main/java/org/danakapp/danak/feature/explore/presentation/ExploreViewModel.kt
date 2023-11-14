@@ -13,9 +13,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.feature.explore.domain.model.Unit
 import org.danakapp.danak.feature.explore.domain.usecase.GetExploreUnits
 import org.danakapp.danak.feature.explore.domain.usecase.GetPagesCount
-import org.danakapp.danak.feature.explore.domain.model.Unit
 import javax.inject.Inject
 
 /**
@@ -167,7 +167,7 @@ class ExploreViewModel @Inject constructor(
      * @return The path for the small study unit icon.
      */
     private fun getStudyUnitSmallIconPath(iconName: String): String {
-        return "masterlists/community_fa/icons/${iconName}_small.png"
+        return "masterlists/icons/${iconName}_small.png"
     }
 
     sealed class UiEvents {

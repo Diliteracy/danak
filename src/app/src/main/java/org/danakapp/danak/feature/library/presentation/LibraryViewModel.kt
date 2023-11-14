@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Resource
-import org.danakapp.danak.feature.library.domain.usecase.GetSessionLibraryUnits
 import org.danakapp.danak.feature.library.domain.model.Unit
+import org.danakapp.danak.feature.library.domain.usecase.GetSessionLibraryUnits
 import javax.inject.Inject
 
 /**
@@ -79,7 +79,7 @@ class LibraryViewModel @Inject constructor(
      * @return The path of the library unit icon.
      */
     private fun getLibraryUnitIconPath(iconName: String) =
-        "masterlists/library_fa/icons/${iconName}_small.png"
+        "masterlists/icons/${iconName}_small.png"
 
     sealed class LibraryUiEvents {
         data class LibraryReady(

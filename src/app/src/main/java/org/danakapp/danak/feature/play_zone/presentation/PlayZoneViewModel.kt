@@ -225,7 +225,7 @@ class PlayZoneViewModel @Inject constructor(
      * @return The path of the play zone unit icon.
      */
     private fun getPlayZoneUnitIconPath(iconName: String) =
-        "masterlists/playzone_fa/icons/$iconName.png"
+        "masterlists/icons/$iconName.png"
 
     sealed class PlayZoneUiEvents {
         data class ReadyToStart(
