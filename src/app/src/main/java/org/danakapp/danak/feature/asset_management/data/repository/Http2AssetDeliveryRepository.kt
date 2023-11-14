@@ -20,6 +20,7 @@ import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
+import org.danakapp.danak.util.md5
 import java.io.File
 import java.io.InputStream
 import javax.inject.Inject
@@ -165,6 +166,10 @@ class Http2AssetDeliveryRepository @Inject constructor(
                                     }
                                     outputStream.flush()
                                 }
+                                if (destinationFile.md5() != assetInfo.checksum) {
+                                    throw Exception("Checksum mismatch.")
+                                }
+
                                 assetsExtraDataManager.installedAssetsSize =
                                     installedNeededAssetsSize
                                 val assetInfoPair = AssetFile(
