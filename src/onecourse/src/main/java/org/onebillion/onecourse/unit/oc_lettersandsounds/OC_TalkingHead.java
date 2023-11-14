@@ -24,6 +24,7 @@ import org.onebillion.word.OBWord;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -479,7 +480,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 action_highlightWord(correctAnswer, label, startRange, endRange, true);
                 //
                 avatarShowMouthFrameForText(sound.text, false);
-                waitForSecs(0.15);
+                waitForSecs(0.3);
                 if (_aborting) return;
                 //
                 avatarShowMouthFrameForText(sound.text, true);
@@ -523,7 +524,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 action_highlightWord(correctAnswer, label, startRange, endRange, true);
                 //
                 avatarShowMouthFrameForText(sound.text, false);
-                waitForSecs(0.15);
+                waitForSecs(0.3);
                 if (_aborting) return;
                 //
                 avatarShowMouthFrameForText(sound.text, true);
@@ -584,7 +585,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 action_highlightWord(correctAnswer, label, startRange, endRange, true);
                 //
                 avatarShowMouthFrameForText(syllable.text, false);
-                waitForSecs(0.15);
+                waitForSecs(0.3);
                 //
                 avatarShowMouthFrameForText(syllable.text, true);
                 waitForSecs(0.15);
@@ -683,12 +684,28 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
 
     public void avatarShowMouthFrameForText(String text, Boolean endFrame)
     {
-        List<String> vowels = Arrays.asList("a", "e", "i", "o", "u");
-        for (String vowel : vowels)
+        // TODO: Extract this from code.
+        Map<String, String> vowels = new HashMap<>();
+        vowels.put("\u064e", "a"); // fatha
+        vowels.put("\u0650", "e"); // kasra
+        vowels.put("\u064f", "o"); // dama
+        vowels.put("\uFE77", "a"); // fatha
+        vowels.put("\uFE7B", "e"); // kasra
+        vowels.put("\uFE79", "o"); // dama
+        vowels.put("و", "o");
+        vowels.put("آ", "a");
+        vowels.put("ا", "a");
+        vowels.put("ﺎ", "a");
+        vowels.put("ی", "i");
+        vowels.put("ﻳ", "i");
+        vowels.put("ﯿ", "i");
+        vowels.put("ﯽ", "i");
+
+        for (Map.Entry<String, String> vowel : vowels.entrySet())
         {
-            if (text.contains(vowel))
+            if (text.contains(vowel.getKey()))
             {
-                String frame = String.format("mouth_%s%s", vowel, (endFrame ? "_end" : ""));
+                String frame = String.format("mouth_%s%s", vowel.getValue(), (endFrame ? "_end" : ""));
                 avatarShowMouthFrame(frame);
                 return;
             }
