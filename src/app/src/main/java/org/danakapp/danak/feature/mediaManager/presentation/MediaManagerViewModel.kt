@@ -8,6 +8,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.feature.mediaManager.domin.usecase.GetMediaList
 import java.io.File
 import javax.inject.Inject
@@ -21,6 +22,9 @@ class MediaManagerViewModel @Inject constructor(
     private val _mediaList = Channel<List<File>>()
     val mediaList = _mediaList.receiveAsFlow()
 
+    private val _events = Channel<AssetUtils.CopyFileState>()
+    val events = _events.receiveAsFlow()
+
 
     init {
         getUserMediaList()
@@ -29,7 +33,7 @@ class MediaManagerViewModel @Inject constructor(
     private fun getUserMediaList() {
         viewModelScope.launch {
             getMediaList().collect {
-                Log.e("TAG", "getUserMediaList: invole" )
+                Log.e("TAG", "getUserMediaList: invole")
                 when (it) {
                     is GetMediaList.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
@@ -58,9 +62,10 @@ class MediaManagerViewModel @Inject constructor(
                     }
 
                     is GetMediaList.State.Error -> {
-                        Log.e("TAG", "deleteFile: Error" )
+                        Log.e("TAG", "deleteFile: Error")
                     }
-                    else ->{}
+
+                    else -> {}
                 }
 
             }
@@ -69,8 +74,10 @@ class MediaManagerViewModel @Inject constructor(
     }
 
     fun moveFileToDownloadDirectory(file: File) {
+        viewModelScope.launch {
+            _events.send(getMediaList.moveFile(file))
+        }
 
-        getMediaList.moveFile(file)
     }
 
 

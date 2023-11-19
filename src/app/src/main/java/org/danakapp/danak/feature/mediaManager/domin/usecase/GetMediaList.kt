@@ -29,10 +29,10 @@ class GetMediaList @Inject constructor(
 
     }
 
-    fun moveFile(file: File) {
-     val a =   mediaManagerRepository.moveFile(file)
-        Log.e("TAG", "moveFile: $a" )
-    }
+    fun moveFile(file: File) =
+    mediaManagerRepository.moveFile(file)
+
+
 
 
     sealed class State {
@@ -40,4 +40,5 @@ class GetMediaList @Inject constructor(
         data class Error(val error: String) : State()
         object EmptyList : State()
     }
+
 }

@@ -22,7 +22,7 @@ class LocalMediaManagerRepository @Inject constructor() : MediaManagerRepository
         return AssetUtils.deleteFileInDirectory(file)
     }
 
-    override fun moveFile(file: File): Int {
+    override fun moveFile(file: File): AssetUtils.CopyFileState {
 
         return AssetUtils.moveFileToDownloadDirectory(file)
     }

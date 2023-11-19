@@ -1,15 +1,19 @@
 package org.danakapp.danak.core.asset
 
+import android.annotation.SuppressLint
 import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.res.AssetFileDescriptor
 import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
+import android.database.Cursor
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
+import android.widget.Toast
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -290,7 +294,7 @@ object AssetUtils {
         }
     }
 
-    fun moveFileToDownloadDirectory(file: File): Int {
+    fun moveFileToDownloadDirectory(file: File): CopyFileState {
         val newPath =
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
         val values = ContentValues()
@@ -301,17 +305,14 @@ object AssetUtils {
             MediaStore.MediaColumns.DATA + "='" + file.path + "'", null
         )
 
-        moveFile(playZoneMediaDirectory.path,"/${file.name}",newPath.path)
+        return moveFile(playZoneMediaDirectory.path, "/${file.name}", newPath.path)
 
 
-
-
-        return 0
     }
 
-    private fun moveFile(inputPath: String, inputFile: String, outputPath: String) {
-        var inputStream: InputStream? = null
-        var out: OutputStream? = null
+    private fun moveFile(inputPath: String, inputFile: String, outputPath: String): CopyFileState {
+        var inputStream: InputStream?
+        var out: OutputStream?
         try {
 
             //create output directory if it doesn't exist
@@ -335,14 +336,20 @@ object AssetUtils {
             out = null
 
             // delete the original file
-            File(inputPath + inputFile).delete()
-        } catch (e: FileNotFoundException) {
-            Log.e("tag1", e.message!!)
+            return CopyFileState.Copied
         } catch (e: java.lang.Exception) {
-            Log.e("tag", e.message!!)
+            return if (e.message?.contains("Permission denied") == true)
+                CopyFileState.PermissionDenied
+            else CopyFileState.Error
+
         }
     }
 
+    sealed class CopyFileState {
+        object Copied : CopyFileState()
+        object Error : CopyFileState()
+        object PermissionDenied : CopyFileState()
+    }
 
     sealed class ExtractProgress {
         data class InProgress(val progressPercentage: Int) : ExtractProgress()

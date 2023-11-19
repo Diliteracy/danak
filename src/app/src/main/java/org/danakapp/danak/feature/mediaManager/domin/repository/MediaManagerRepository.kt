@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.mediaManager.domin.repository
 
+import org.danakapp.danak.core.asset.AssetUtils
 import java.io.File
 
 interface MediaManagerRepository {
@@ -7,5 +8,6 @@ interface MediaManagerRepository {
     fun getAllMediaInDirectory():List<File>
 
     fun deleteFile(file: File):Boolean
-    fun moveFile(file: File) :Int
+
+    fun moveFile(file: File) :AssetUtils.CopyFileState
 }
