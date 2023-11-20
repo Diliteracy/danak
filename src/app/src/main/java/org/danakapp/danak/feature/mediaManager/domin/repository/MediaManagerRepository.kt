@@ -9,5 +9,5 @@ interface MediaManagerRepository {
 
     fun deleteFile(file: File):Boolean
 
-    fun moveFile(file: File) :AssetUtils.CopyFileState
+    fun copyFile(file: File) :AssetUtils.CopyFileState
 }

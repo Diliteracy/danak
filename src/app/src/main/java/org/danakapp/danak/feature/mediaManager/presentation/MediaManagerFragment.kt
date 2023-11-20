@@ -4,13 +4,14 @@ import android.Manifest
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.provider.Settings
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -24,6 +25,8 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.feature.mediaManager.presentation.adapter.MediaListAdapter
 import java.io.File
+import java.lang.Exception
+
 
 @AndroidEntryPoint
 class MediaManagerFragment : Fragment() {
@@ -41,9 +44,13 @@ class MediaManagerFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val mediaManagerRecyclerView = view.findViewById<RecyclerView>(R.id.media_manager_rv)
+        val emptyListTxt = view.findViewById<TextView>(R.id.empty_list_txt)
         lifecycleScope.launch {
             viewModel.mediaList.collectLatest { list ->
-                setUpRecyclerView(list, mediaManagerRecyclerView)
+                if (list.isEmpty())
+                    displayEmptyList(emptyListTxt)
+                else
+                    setUpRecyclerView(list, mediaManagerRecyclerView)
             }
         }
         lifecycleScope.launch {
@@ -51,14 +58,15 @@ class MediaManagerFragment : Fragment() {
 
                 when (state) {
                     AssetUtils.CopyFileState.Copied -> {
-                        Log.e("TAG", "onViewCreated: FILE COPIED")
+                        successfulCopyDialog()
                         tempFile = null
                     }
 
-                    AssetUtils.CopyFileState.PermissionDenied -> askUserPermission()
-                    AssetUtils.CopyFileState.Error -> {
-                        Log.e("TAG", "onViewCreated: FILE ERORRRR")
+                    AssetUtils.CopyFileState.PermissionDenied -> {
+                        askUserPermission()
                     }
+
+                    else -> { failureCopyDialog(tempFile)}
                 }
 
             }
@@ -67,12 +75,17 @@ class MediaManagerFragment : Fragment() {
 
     }
 
+    private fun displayEmptyList(emptyListTxt: TextView) {
+        emptyListTxt.visibility = View.VISIBLE
+
+    }
+
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissionRequestsResult ->
         if (permissionRequestsResult.values.all { it }) {
 
-            tempFile?.let { viewModel.moveFileToDownloadDirectory(it) }
+            tempFile?.let { viewModel.copyFileToDownloadDirectory(it) }
         } else Toast.makeText(
             requireContext(),
             getString(R.string.permissions_needed),
@@ -94,12 +107,56 @@ class MediaManagerFragment : Fragment() {
             viewModel.deleteFile(it)
         }, onMoveClicked = {
             tempFile = it
-            viewModel.moveFileToDownloadDirectory(it)
+            viewModel.copyFileToDownloadDirectory(it)
 
         })
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
         adapter.submitList(list)
 
+    }
+
+    private fun successfulCopyDialog() {
+        val alert = AlertDialog.Builder(requireContext())
+        alert.setTitle(R.string.dialog_success_copy_Title)
+        alert.setMessage(R.string.dialog_view_copied_file)
+
+        alert.setPositiveButton(R.string.yes) { dialog, _ ->
+
+            val selectedUri =
+                Uri.parse(AssetUtils.copyPath())
+            val intent = Intent(Intent.ACTION_VIEW)
+            try {
+                intent.setDataAndType(selectedUri, "resource/folder")
+                startActivity(intent)
+            } catch (e: Exception) {
+                intent.setDataAndType(selectedUri, "*/*")
+                startActivity(intent)
+            }
+
+            dialog.dismiss()
+        }
+        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        alert.show()
+    }
+
+    private fun failureCopyDialog(tempFile: File?) {
+        val alert = AlertDialog.Builder(requireContext())
+        alert.setTitle(R.string.dialog_failed_copy_Title)
+        alert.setMessage(R.string.dialog_copy_try_again)
+
+        alert.setPositiveButton(R.string.yes) { dialog, _ ->
+
+            tempFile?.let { viewModel.copyFileToDownloadDirectory(it) }
+            dialog.dismiss()
+        }
+        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        alert.show()
     }
 }

@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.asset.AssetUtils
@@ -33,14 +32,13 @@ class MediaManagerViewModel @Inject constructor(
     private fun getUserMediaList() {
         viewModelScope.launch {
             getMediaList().collect {
-                Log.e("TAG", "getUserMediaList: invole")
                 when (it) {
                     is GetMediaList.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
                     }
 
                     else -> {
-                        // TODO: do on empty list
+                        _mediaList.send(emptyList())
                     }
                 }
 
@@ -60,11 +58,6 @@ class MediaManagerViewModel @Inject constructor(
                     is GetMediaList.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
                     }
-
-                    is GetMediaList.State.Error -> {
-                        Log.e("TAG", "deleteFile: Error")
-                    }
-
                     else -> {}
                 }
 
@@ -73,9 +66,9 @@ class MediaManagerViewModel @Inject constructor(
         }
     }
 
-    fun moveFileToDownloadDirectory(file: File) {
+    fun copyFileToDownloadDirectory(file: File) {
         viewModelScope.launch {
-            _events.send(getMediaList.moveFile(file))
+            _events.send(getMediaList.copyFile(file))
         }
 
     }

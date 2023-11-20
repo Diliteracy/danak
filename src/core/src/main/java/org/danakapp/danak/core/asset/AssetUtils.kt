@@ -1,19 +1,14 @@
 package org.danakapp.danak.core.asset
 
-import android.annotation.SuppressLint
 import android.content.ContentResolver
-import android.content.ContentUris
 import android.content.ContentValues
 import android.content.res.AssetFileDescriptor
 import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
-import android.database.Cursor
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
-import android.util.Log
-import android.widget.Toast
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -286,7 +281,8 @@ object AssetUtils {
         }
     }
 
-    fun getListOfMediaInDirectory(): List<File>? = playZoneMediaDirectory.listFiles()?.asList()
+    fun getListOfMediaInDirectory(): List<File>? =
+        playZoneMediaDirectory.listFiles()?.asList()
 
     fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
@@ -295,27 +291,15 @@ object AssetUtils {
     }
 
     fun moveFileToDownloadDirectory(file: File): CopyFileState {
-        val newPath =
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-        val values = ContentValues()
-        values.put(MediaStore.MediaColumns.DATA, newPath.path)
-        val rows = contentResolver.update(
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values,
-//            file.path.toUri(), values,
-            MediaStore.MediaColumns.DATA + "='" + file.path + "'", null
-        )
-
-        return moveFile(playZoneMediaDirectory.path, "/${file.name}", newPath.path)
-
+        return moveFile(playZoneMediaDirectory.path, "/${file.name}", copyPath())
 
     }
 
     private fun moveFile(inputPath: String, inputFile: String, outputPath: String): CopyFileState {
-        var inputStream: InputStream?
-        var out: OutputStream?
+        val inputStream: InputStream?
+        val out: OutputStream?
         try {
 
-            //create output directory if it doesn't exist
             val dir = File(outputPath)
             if (!dir.exists()) {
                 dir.mkdirs()
@@ -328,14 +312,10 @@ object AssetUtils {
                 out.write(buffer, 0, read)
             }
             inputStream.close()
-            inputStream = null
 
-            // write the output file
             out.flush()
             out.close()
-            out = null
 
-            // delete the original file
             return CopyFileState.Copied
         } catch (e: java.lang.Exception) {
             return if (e.message?.contains("Permission denied") == true)
@@ -343,6 +323,20 @@ object AssetUtils {
             else CopyFileState.Error
 
         }
+    }
+
+    private fun isSdCardAvailable(): Boolean {
+        val isSDPresent = Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED
+        val isSDSupportedDevice = Environment.isExternalStorageRemovable()
+        return isSDPresent && isSDSupportedDevice
+    }
+
+    fun copyPath(): String {
+        val downloadDirectory =
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
+        return if (isSdCardAvailable()) System.getenv("SECONDARY_STORAGE")
+            ?: downloadDirectory // some how secondary was null
+        else downloadDirectory
     }
 
     sealed class CopyFileState {

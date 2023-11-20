@@ -1,10 +1,8 @@
 package org.danakapp.danak.feature.mediaManager.domin.usecase
 
-import android.util.Log
 import kotlinx.coroutines.flow.channelFlow
 import org.danakapp.danak.feature.mediaManager.domin.repository.MediaManagerRepository
 import java.io.File
-import java.util.logging.Logger
 import javax.inject.Inject
 
 
@@ -29,8 +27,8 @@ class GetMediaList @Inject constructor(
 
     }
 
-    fun moveFile(file: File) =
-    mediaManagerRepository.moveFile(file)
+    fun copyFile(file: File) =
+    mediaManagerRepository.copyFile(file)
 
 
 
