@@ -1,14 +1,12 @@
 package org.danakapp.danak.core.asset
 
 import android.content.ContentResolver
-import android.content.ContentValues
 import android.content.res.AssetFileDescriptor
 import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Environment
-import android.provider.MediaStore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -282,7 +280,7 @@ object AssetUtils {
     }
 
     fun getListOfMediaInDirectory(): List<File>? =
-        playZoneMediaDirectory.listFiles()?.asList()?.filterNot {  it.name.startsWith("thumb")}
+        playZoneMediaDirectory.listFiles()?.asList()?.filterNot { it.name.startsWith("thumb") }
 
     fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
@@ -334,9 +332,15 @@ object AssetUtils {
     fun copyPath(): String {
         val downloadDirectory =
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
-        return if (isSdCardAvailable()) System.getenv("SECONDARY_STORAGE")
-            ?: downloadDirectory // some how secondary was null
-        else downloadDirectory
+        val danakDirectory = "/danak/"
+        val destinedDirectory = if (isSdCardAvailable()) (System.getenv("SECONDARY_STORAGE")
+            ?: downloadDirectory) + danakDirectory
+        else downloadDirectory + danakDirectory
+
+        if (!File(destinedDirectory).isDirectory)
+            File(destinedDirectory).mkdir()
+
+        return destinedDirectory
     }
 
     sealed class CopyFileState {
