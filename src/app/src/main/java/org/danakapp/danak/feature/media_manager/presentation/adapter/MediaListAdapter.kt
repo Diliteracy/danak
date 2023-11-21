@@ -91,11 +91,7 @@ class MediaListAdapter(
             val deleteIcon = itemView.findViewById<ImageView>(R.id.mediaManager_delete)
             val filename = itemView.findViewById<TextView>(R.id.filename)
             filename.text = item.name
-            val thumb = AssetUtils.playZoneMediaDirectory.listFiles()?.asList()?.find {
-                it.name.contains(
-                    item.name.split(".").first()
-                ) && it.name.contains(".jpg")
-            }
+            val thumb = AssetUtils.getThumbOfFile(item)
             fileImage.setImageBitmap(BitmapFactory.decodeFile(thumb?.path ?: ""))
 
 

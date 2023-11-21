@@ -279,14 +279,29 @@ object AssetUtils {
         }
     }
 
-    fun getListOfMediaInDirectory(): List<File>? =
-        playZoneMediaDirectory.listFiles()?.asList()?.filterNot { it.name.startsWith("thumb") }
+    fun getListOfMediaInDirectory(): List<File>? {
+        deleteEmptyFilesInPlayZoneVideoDirectory()
+        return playZoneMediaDirectory.listFiles()?.asList()
+            ?.filterNot { it.name.startsWith("thumb") }
+
+    }
 
     fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
-            return file.delete()
+            val isFileDeleted = file.delete()
+            if (isFileDeleted)
+                getThumbOfFile(it)?.delete()
+            return isFileDeleted
         }
     }
+
+    fun getThumbOfFile(file: File?): File? {
+        return playZoneMediaDirectory.listFiles()?.asList()?.find {
+            it.name.contains(file!!.name.split(".").first()) &&
+                    it.name.contains(".jpg")
+        }
+    }
+
 
     fun moveFileToDownloadDirectory(file: File): CopyFileState {
         return moveFile(playZoneMediaDirectory.path, "/${file.name}", copyPath())
@@ -356,3 +371,4 @@ object AssetUtils {
         object Cancelled : ExtractProgress()
     }
 }
+
