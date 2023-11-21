@@ -2,7 +2,7 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/mediaManagerFragment">
+    app:startDestination="@id/startupFragment">
 
     <fragment
         android:id="@+id/startupFragment"
@@ -335,7 +335,7 @@
 
     <fragment
         android:id="@+id/mediaManagerFragment"
-        android:name="org.danakapp.danak.feature.mediaManager.presentation.MediaManagerFragment"
+        android:name="org.danakapp.danak.feature.media_manager.presentation.MediaManagerFragment"
         android:label="MediaManagerFragment" >
         <argument
             android:name="sessionData"

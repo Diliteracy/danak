@@ -1,10 +1,9 @@
-package org.danakapp.danak.feature.mediaManager.presentation
+package org.danakapp.danak.feature.media_manager.presentation
 
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,9 +11,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -23,7 +24,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.feature.mediaManager.presentation.adapter.MediaListAdapter
+import org.danakapp.danak.feature.media_manager.presentation.adapter.MediaListAdapter
 import java.io.File
 import java.lang.Exception
 
@@ -45,6 +46,12 @@ class MediaManagerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val mediaManagerRecyclerView = view.findViewById<RecyclerView>(R.id.media_manager_rv)
         val emptyListTxt = view.findViewById<TextView>(R.id.empty_list_txt)
+        val backButton = view.findViewById<AppCompatImageButton>(R.id.back_button)
+
+        backButton.setOnClickListener {
+            findNavController().popBackStack()
+        }
+
         lifecycleScope.launch {
             viewModel.mediaList.collectLatest { list ->
                 if (list.isEmpty())

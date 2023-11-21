@@ -1,4 +1,4 @@
-package org.danakapp.danak.feature.mediaManager.presentation.adapter
+package org.danakapp.danak.feature.media_manager.presentation.adapter
 
 import android.content.Context
 import android.graphics.Bitmap

@@ -1,6 +1,5 @@
-package org.danakapp.danak.feature.mediaManager.presentation
+package org.danakapp.danak.feature.media_manager.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -8,14 +7,18 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.feature.mediaManager.domin.usecase.GetMediaList
+import org.danakapp.danak.feature.media_manager.domin.usecase.DeleteMediaItem
+import org.danakapp.danak.feature.media_manager.domin.usecase.GetMediaList
+import org.danakapp.danak.feature.media_manager.domin.usecase.MoveMediaItem
 import java.io.File
 import javax.inject.Inject
 
 
 @HiltViewModel
 class MediaManagerViewModel @Inject constructor(
-    private val getMediaList: GetMediaList
+    private val getMediaList: GetMediaList,
+    private val deleteMediaItem: DeleteMediaItem,
+    private val moveMediaItem: MoveMediaItem,
 ) : ViewModel() {
 
     private val _mediaList = Channel<List<File>>()
@@ -52,8 +55,7 @@ class MediaManagerViewModel @Inject constructor(
     fun deleteFile(file: File) {
 
         viewModelScope.launch {
-            getMediaList.deleteFile(file).collect {
-
+            deleteMediaItem(file).collect {
                 when (it) {
                     is GetMediaList.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
@@ -68,7 +70,7 @@ class MediaManagerViewModel @Inject constructor(
 
     fun copyFileToDownloadDirectory(file: File) {
         viewModelScope.launch {
-            _events.send(getMediaList.copyFile(file))
+            _events.send(moveMediaItem(file))
         }
 
     }

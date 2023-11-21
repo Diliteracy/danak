@@ -23,8 +23,8 @@ import org.danakapp.danak.feature.list_management.data.repository.LocalListRepos
 import org.danakapp.danak.feature.list_management.data.repository.LocalUnitListRepository
 import org.danakapp.danak.feature.list_management.domain.repository.ListRepository
 import org.danakapp.danak.feature.list_management.domain.repository.UnitListRepository
-import org.danakapp.danak.feature.mediaManager.data.repository.LocalMediaManagerRepository
-import org.danakapp.danak.feature.mediaManager.domin.repository.MediaManagerRepository
+import org.danakapp.danak.feature.media_manager.data.repository.LocalMediaManagerRepository
+import org.danakapp.danak.feature.media_manager.domin.repository.MediaManagerRepository
 import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
