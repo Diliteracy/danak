@@ -214,6 +214,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             deferredList.awaitAll()
 
             assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
+            assetsExtraDataManager.installedAssetsSize = 0
             unitExtraDataManager.setShouldUpdateUnitsInDb(true)
         }
     }
