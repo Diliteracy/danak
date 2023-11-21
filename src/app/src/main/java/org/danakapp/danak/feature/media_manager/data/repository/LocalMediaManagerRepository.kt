@@ -20,7 +20,7 @@ class LocalMediaManagerRepository @Inject constructor() : MediaManagerRepository
 
     override fun copyFile(file: File): AssetUtils.CopyFileState {
 
-        return AssetUtils.moveFileToDownloadDirectory(file)
+        return AssetUtils.copyFileToDownloadDirectory(file)
     }
 
 

@@ -303,12 +303,12 @@ object AssetUtils {
     }
 
 
-    fun moveFileToDownloadDirectory(file: File): CopyFileState {
-        return moveFile(playZoneMediaDirectory.path, "/${file.name}", copyPath())
+    fun copyFileToDownloadDirectory(file: File): CopyFileState {
+        return copyTheFile(playZoneMediaDirectory.path, "/${file.name}", copyPath())
 
     }
 
-    private fun moveFile(inputPath: String, inputFile: String, outputPath: String): CopyFileState {
+    private fun copyTheFile(inputPath: String, inputFile: String, outputPath: String): CopyFileState {
         val inputStream: InputStream?
         val out: OutputStream?
         try {
