@@ -2,10 +2,12 @@ package org.danakapp.danak.feature.media_manager.presentation.adapter
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.media.ThumbnailUtils
+import android.net.Uri
 import android.os.Build
 import android.os.CancellationSignal
 import android.provider.MediaStore
@@ -21,6 +23,7 @@ import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import org.danakapp.danak.R
+import org.danakapp.danak.core.asset.AssetUtils
 import java.io.File
 
 
@@ -88,7 +91,13 @@ class MediaListAdapter(
             val deleteIcon = itemView.findViewById<ImageView>(R.id.mediaManager_delete)
             val filename = itemView.findViewById<TextView>(R.id.filename)
             filename.text = item.name
-            fileImage.setImageBitmap(createVideoThumbNail(item, itemView.context))
+            val thumb = AssetUtils.playZoneMediaDirectory.listFiles()?.asList()?.find {
+                it.name.contains(
+                    item.name.split(".").first()
+                ) && it.name.contains(".jpg")
+            }
+            fileImage.setImageBitmap(BitmapFactory.decodeFile(thumb?.path ?: ""))
+
 
             moveIcon.setOnClickListener {
                 onMoveClicked.invoke(item)
@@ -102,46 +111,4 @@ class MediaListAdapter(
     }
 
 
-}
-
-fun createVideoThumbNail(file: File, context: Context): Bitmap? {
-    return try {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ThumbnailUtils.createVideoThumbnail(file, Size(100, 100), CancellationSignal())
-        } else {
-            ThumbnailUtils.createVideoThumbnail(file.path, MediaStore.Video.Thumbnails.MICRO_KIND)
-        }
-    } catch (e: Exception) {
-
-        drawableToBitmap(ContextCompat.getDrawable(context, R.drawable.ic_placeholder)!!)
-    }
-
-
-}
-
-fun drawableToBitmap(drawable: Drawable): Bitmap? {
-    var bitmap: Bitmap? = null
-    if (drawable is BitmapDrawable) {
-        val bitmapDrawable = drawable
-        if (bitmapDrawable.bitmap != null) {
-            return bitmapDrawable.bitmap
-        }
-    }
-    bitmap = if (drawable.intrinsicWidth <= 0 || drawable.intrinsicHeight <= 0) {
-        Bitmap.createBitmap(
-            1,
-            1,
-            Bitmap.Config.ARGB_8888
-        ) // Single color bitmap will be created of 1x1 pixel
-    } else {
-        Bitmap.createBitmap(
-            drawable.intrinsicWidth,
-            drawable.intrinsicHeight,
-            Bitmap.Config.ARGB_8888
-        )
-    }
-    val canvas = Canvas(bitmap)
-    drawable.setBounds(0, 0, canvas.width, canvas.height)
-    drawable.draw(canvas)
-    return bitmap
 }

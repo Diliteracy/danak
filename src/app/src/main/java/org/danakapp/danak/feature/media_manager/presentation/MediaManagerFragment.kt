@@ -14,7 +14,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
@@ -52,30 +54,40 @@ class MediaManagerFragment : Fragment() {
             findNavController().popBackStack()
         }
 
-        lifecycleScope.launch {
-            viewModel.mediaList.collectLatest { list ->
-                if (list.isEmpty())
-                    displayEmptyList(emptyListTxt)
-                else
-                    setUpRecyclerView(list, mediaManagerRecyclerView)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.mediaList.collectLatest { list ->
+                        if (list.isEmpty())
+                            displayEmptyList(emptyListTxt)
+                        else
+                            setUpRecyclerView(list, mediaManagerRecyclerView)
+                    }
+                }
             }
         }
-        lifecycleScope.launch {
-            viewModel.events.collectLatest { state ->
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.events.collectLatest { state ->
 
-                when (state) {
-                    AssetUtils.CopyFileState.Copied -> {
-                        successfulCopyDialog()
-                        tempFile = null
+                        when (state) {
+                            AssetUtils.CopyFileState.Copied -> {
+                                successfulCopyDialog()
+                                tempFile = null
+                            }
+
+                            AssetUtils.CopyFileState.PermissionDenied -> {
+                                askUserPermission()
+                            }
+
+                            else -> {
+                                failureCopyDialog(tempFile)
+                            }
+                        }
+
                     }
-
-                    AssetUtils.CopyFileState.PermissionDenied -> {
-                        askUserPermission()
-                    }
-
-                    else -> { failureCopyDialog(tempFile)}
                 }
-
             }
         }
 

@@ -282,7 +282,7 @@ object AssetUtils {
     }
 
     fun getListOfMediaInDirectory(): List<File>? =
-        playZoneMediaDirectory.listFiles()?.asList()
+        playZoneMediaDirectory.listFiles()?.asList()?.filterNot {  it.name.startsWith("thumb")}
 
     fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
