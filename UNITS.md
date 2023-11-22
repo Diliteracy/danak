@@ -2684,12 +2684,10 @@ Define the test mode that will be conducted in this Unit.
 
 #### Example
 
-"
-puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آب,fc_n_آتَش,fc_n_آرد,fc_n_آفتاب"
-"
-puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آجیل,fc_n_آیِنه,fc_n_آفتاب_گَردان,fc_n_آموزِگار"
+1. "puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آب,fc_n_آتَش,fc_n_آرد,fc_n_آفتاب/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ"
+2. "puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آجیل,fc_n_آیِنه,fc_n_آفتاب_گَردان,fc_n_آموزِگار/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ"
 
-#### puzzle,js
+#### puzzle;js
 
 First parameters define unit xml and audio target.
 
@@ -2712,6 +2710,10 @@ If true the puzzle will be pre-assembled.
 #### words: list
 
 List of words ID that used in this Unit.
+
+#### specials: list
+
+When `showtext` is set to `initial`, words starting with elements in the `specials` list will display that respective element.
 
 ## OC_Pws1
 

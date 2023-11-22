@@ -220,17 +220,8 @@ public class OC_Puzzle extends OC_Wordcontroller
             String word;
             if(showText == SHOW_TEXT_INITIAL)
             {
-                //word = rw.firstSound();
-                String properPrefix= startsWithSpecialCharacters(rw.text);
+                String properPrefix = startsWithSpecialCharacters(rw.text);
                 word = properPrefix == null ? rw.phonemesIgnoreWordComponents().get(0).text : properPrefix;
-//                if (rw.syllables() == null || rw.syllables().size() == 0)
-//                {
-//                    word = rw.phonemes().get(0).text;
-//                }
-//                else
-//                {
-//                    word = rw.syllables().get(0).phonemes.get(0).text;
-//                }
             }
             else
                 word = rw.text ;
@@ -251,7 +242,11 @@ public class OC_Puzzle extends OC_Wordcontroller
     }
 
     private String startsWithSpecialCharacters(String text) {
-        String[] specials = new String[]{"عا", "اُ", "اِ", "اَ", "ای", "او", "عَ", "عُ", "عِ"};
+        String sp = parameters.get("specials");
+        if (sp == null) {
+            return null;
+        }
+        String[] specials = sp.split(",");
 
         for (String item : specials){
             if (text.startsWith(item))
