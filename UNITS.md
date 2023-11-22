@@ -3243,11 +3243,9 @@ List of words that will be used in this Unit.
 
 #### Example
 
-"
-sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_
-وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_خَرگوش,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر"
+"sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_خَرگوش,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ"
 
-#### sm3,sm3a
+#### sm3;sm3a
 
 First parameters define unit xml and audio target.
 
@@ -3258,6 +3256,11 @@ If the value is true the presenter will introduce the Unit.
 #### word: list
 
 List of words that will be used in this Unit.
+
+#### specials: list
+
+For words that starts with elements in the `specials` list that respective element will be displayed.
+For other words, their first letter will be displayed.
 
 ## OC_Sm3b
 
