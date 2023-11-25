@@ -1,8 +1,6 @@
-package org.danakapp.danak.feature.media_manager.presentation
+package org.danakapp.danak.feature.media_management.presentation
 
 import android.Manifest
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -26,9 +24,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.feature.media_manager.presentation.adapter.MediaListAdapter
+import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
 import java.io.File
-import java.lang.Exception
 
 
 @AndroidEntryPoint
@@ -64,6 +61,11 @@ class MediaManagerFragment : Fragment() {
                             setUpRecyclerView(list, mediaManagerRecyclerView)
                     }
                 }
+                launch {
+                    viewModel.error.collectLatest { txt ->
+                        Toast.makeText(requireContext(), txt, Toast.LENGTH_SHORT).show()
+                    }
+                }
             }
         }
         viewLifecycleOwner.lifecycleScope.launch {
@@ -73,7 +75,7 @@ class MediaManagerFragment : Fragment() {
 
                         when (state) {
                             AssetUtils.CopyFileState.Copied -> {
-                                successfulCopyDialog()
+                                Toast.makeText(requireContext(), R.string.dialog_success_copy_Title, Toast.LENGTH_SHORT).show()
                                 tempFile = null
                             }
 
@@ -133,33 +135,6 @@ class MediaManagerFragment : Fragment() {
         mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
         adapter.submitList(list)
 
-    }
-
-    private fun successfulCopyDialog() {
-        val alert = AlertDialog.Builder(requireContext())
-        alert.setTitle(R.string.dialog_success_copy_Title)
-        alert.setMessage(R.string.dialog_view_copied_file)
-
-        alert.setPositiveButton(R.string.yes) { dialog, _ ->
-
-            val selectedUri =
-                Uri.parse(AssetUtils.copyPath())
-            val intent = Intent(Intent.ACTION_VIEW)
-            try {
-                intent.setDataAndType(selectedUri, "resource/folder")
-                startActivity(intent)
-            } catch (e: Exception) {
-                intent.setDataAndType(selectedUri, "*/*")
-                startActivity(intent)
-            }
-
-            dialog.dismiss()
-        }
-        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
-            dialog.dismiss()
-        }
-
-        alert.show()
     }
 
     private fun failureCopyDialog(tempFile: File?) {

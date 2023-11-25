@@ -347,7 +347,7 @@ object AssetUtils {
     fun copyPath(): String {
         val downloadDirectory =
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
-        val danakDirectory = "/danak/"
+        val danakDirectory = "/Danak/"
         val destinedDirectory = if (isSdCardAvailable()) (System.getenv("SECONDARY_STORAGE")
             ?: downloadDirectory) + danakDirectory
         else downloadDirectory + danakDirectory

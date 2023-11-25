@@ -335,7 +335,7 @@
 
     <fragment
         android:id="@+id/mediaManagerFragment"
-        android:name="org.danakapp.danak.feature.media_manager.presentation.MediaManagerFragment"
+        android:name="org.danakapp.danak.feature.media_management.presentation.MediaManagerFragment"
         android:label="MediaManagerFragment" >
         <argument
             android:name="sessionData"

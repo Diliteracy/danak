@@ -1,7 +1,7 @@
-package org.danakapp.danak.feature.media_manager.domin.usecase
+package org.danakapp.danak.feature.media_management.domin.usecase
 
 import kotlinx.coroutines.flow.channelFlow
-import org.danakapp.danak.feature.media_manager.domin.repository.MediaManagerRepository
+import org.danakapp.danak.feature.media_management.domin.repository.MediaManagerRepository
 import java.io.File
 import javax.inject.Inject
 

@@ -1,4 +1,4 @@
-package org.danakapp.danak.feature.media_manager.domin.repository
+package org.danakapp.danak.feature.media_management.domin.repository
 
 import org.danakapp.danak.core.asset.AssetUtils
 import java.io.File

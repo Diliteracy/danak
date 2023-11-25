@@ -1,4 +1,4 @@
-package org.danakapp.danak.feature.media_manager.presentation
+package org.danakapp.danak.feature.media_management.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,9 +7,9 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.feature.media_manager.domin.usecase.DeleteMediaItem
-import org.danakapp.danak.feature.media_manager.domin.usecase.GetMediaList
-import org.danakapp.danak.feature.media_manager.domin.usecase.MoveMediaItem
+import org.danakapp.danak.feature.media_management.domin.usecase.DeleteMediaItem
+import org.danakapp.danak.feature.media_management.domin.usecase.GetMediaList
+import org.danakapp.danak.feature.media_management.domin.usecase.MoveMediaItem
 import java.io.File
 import javax.inject.Inject
 
@@ -23,6 +23,9 @@ class MediaManagerViewModel @Inject constructor(
 
     private val _mediaList = Channel<List<File>>()
     val mediaList = _mediaList.receiveAsFlow()
+
+    private val _error = Channel<String>()
+    val error = _error.receiveAsFlow()
 
     private val _events = Channel<AssetUtils.CopyFileState>()
     val events = _events.receiveAsFlow()
@@ -57,10 +60,12 @@ class MediaManagerViewModel @Inject constructor(
         viewModelScope.launch {
             deleteMediaItem(file).collect {
                 when (it) {
-                    is GetMediaList.State.Success -> {
+                    is DeleteMediaItem.State.Success -> {
                         _mediaList.send(it.files.orEmpty())
                     }
-                    else -> {}
+                    else -> {
+                        _error.send("error deleting the media")
+                    }
                 }
 
             }
