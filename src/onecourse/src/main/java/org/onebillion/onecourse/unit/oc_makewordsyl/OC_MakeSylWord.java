@@ -191,22 +191,6 @@ public class OC_MakeSylWord extends OC_SectionController
                 float left = bb.left;
 
                 OBLabel partLabel= new OBLabel(textPart.text,font,fontSize);
-                //shaheen: we dont need this as library added
-                // mohammad: so we can control how vowels show
-//                switch (textPart.text) {
-//                    case "ُ": // zame
-//                        partLabel = new OBLabel("اُ",font,fontSize);
-//                        break;
-//                    case "ِ": // kasre
-//                        partLabel = new OBLabel("اِ",font,fontSize);
-//                        break;
-//                    case "َ": // fathe
-//                        partLabel = new OBLabel("اَ",font,fontSize);
-//                        break;
-//                    default:
-//                        partLabel = new OBLabel(textPart.text,font,fontSize);
-//                }
-                //shaheen: end
                 partLabel.setColour(Color.BLACK);
                 partLabel.setPosition(fullWordLabel.position());
                 partLabel.setScale(fullWordLabel.scale());
