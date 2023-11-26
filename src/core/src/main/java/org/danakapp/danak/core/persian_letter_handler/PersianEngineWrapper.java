@@ -133,6 +133,16 @@ public class PersianEngineWrapper {
         return res.toString();
     }
 
+    public String reshapeErab(String input) {
+        if (input == null || input.isEmpty()) return null;//check if input is empty
+        StringBuilder res = new StringBuilder(input);
+        for (int i = 0; i < res.length(); i++) {//iterate and replace regular erab with underscore version
+            Character equiv = erabEquiv.get(res.charAt(i));
+            if (equiv != null) res.setCharAt(i, equiv);
+        }
+        return res.toString();
+    }
+
     public String reshapeRime(String input, boolean shouldErabBeUnderscore) {
         if (input == null || input.isEmpty()) return null;//check if input is empty
         if (!shouldErabBeUnderscore) return input;//in case you want regular one
