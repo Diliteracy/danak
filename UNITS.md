@@ -3519,9 +3519,8 @@ List of words that will be used in this Unit.
 
 #### Example
 
-"
-th/demo=true/words=is_ش,is_آ,is_خ;is_س,is_ای,is_ب;is_پ,is_اَ,is_ن;is_ی,is_س,is_د;is_ر,is_ای,is_ف/answers=is_آ,is_ب,is_ن,is_د,is_ر"
-"th/demo=true/words=is_م,is_خ,is_ض;is_س,is_ای,is_چ;is_ت,is_اَ,is_ق/answers=is_م,is_س,is_اَ"
+1. "th/demo=true/words=is_ش,is_آ,is_خ;is_س,is_ای,is_ب;is_پ,is_اَ,is_ن;is_ی,is_س,is_د;is_ر,is_ای,is_ف/answers=is_آ,is_ب,is_ن,is_د,is_ر/mouthVowels=a:َ,ﹷ,آ,ا,ﺎ;e:ِ,ﹻ;i:ی,ﻳ,ﯿ,ﯽ;o:ُ,ﹹ,و;u:"
+2. "th/demo=true/words=is_م,is_خ,is_ض;is_س,is_ای,is_چ;is_ت,is_اَ,is_ق/answers=is_م,is_س,is_اَ/mouthVowels=a:َ,ﹷ,آ,ا,ﺎ;e:ِ,ﹻ;i:ی,ﻳ,ﯿ,ﯽ;o:ُ,ﹹ,و;u:"
 
 #### th
 
@@ -3538,6 +3537,11 @@ List of words that will be used in this Unit.
 #### answers: list
 
 List of words that will be the answer for this Unit.
+
+#### mouthVowels: map
+
+The avatars mouth will moved based on `a,e,i,o,u` vowels.  
+The `mouthVowels` maps letters to corresponding vowel sounds. When a `word` element contains one of these letters, the avatar's mouth will adjust accordingly.
 
 ## OC_Th2
 
