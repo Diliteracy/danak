@@ -11,6 +11,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.clearFragmentResult
+import androidx.fragment.app.clearFragmentResultListener
+import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,15 +26,20 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
+import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
+import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
 import java.io.File
 
-
+/**
+MediaManagerFragment is a Fragment that displays a list of media files and allows the user to delete and copy them.
+ **/
 @AndroidEntryPoint
 class MediaManagerFragment : Fragment() {
     private val args: MediaManagerFragmentArgs by navArgs()
     private val viewModel: MediaManagerViewModel by viewModels()
+    private var adapter: MediaListAdapter? = null
     var tempFile: File? = null
 
     override fun onCreateView(
@@ -74,12 +82,16 @@ class MediaManagerFragment : Fragment() {
                     viewModel.events.collectLatest { state ->
 
                         when (state) {
-                            AssetUtils.CopyFileState.Copied -> {
-                                Toast.makeText(requireContext(), R.string.dialog_success_copy_Title, Toast.LENGTH_SHORT).show()
+                            FileState.Copied -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.dialog_success_copy_Title,
+                                    Toast.LENGTH_SHORT
+                                ).show()
                                 tempFile = null
                             }
 
-                            AssetUtils.CopyFileState.PermissionDenied -> {
+                            FileState.PermissionDenied -> {
                                 askUserPermission()
                             }
 
@@ -97,8 +109,8 @@ class MediaManagerFragment : Fragment() {
     }
 
     private fun displayEmptyList(emptyListTxt: TextView) {
+        adapter?.submitList(emptyList())
         emptyListTxt.visibility = View.VISIBLE
-
     }
 
     private val requestPermissionLauncher = registerForActivityResult(
@@ -124,8 +136,8 @@ class MediaManagerFragment : Fragment() {
 
     private fun setUpRecyclerView(list: List<File>, mediaManagerRecyclerView: RecyclerView) {
 
-        val adapter = MediaListAdapter(onDeleteClicked = {
-            viewModel.deleteFile(it)
+        adapter = MediaListAdapter(onDeleteClicked = { file ->
+            viewModel.deleteFile(file)
         }, onMoveClicked = {
             tempFile = it
             viewModel.copyFileToDownloadDirectory(it)
@@ -133,7 +145,7 @@ class MediaManagerFragment : Fragment() {
         })
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
-        adapter.submitList(list)
+        adapter?.submitList(list)
 
     }
 

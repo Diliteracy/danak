@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import net.lingala.zip4j.ZipFile
 import net.lingala.zip4j.progress.ProgressMonitor
+import org.danakapp.danak.core.SessionData
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.*
@@ -282,15 +283,17 @@ object AssetUtils {
     fun getListOfMediaInDirectory(): List<File>? {
         deleteEmptyFilesInPlayZoneVideoDirectory()
         return playZoneMediaDirectory.listFiles()?.asList()
-            ?.filterNot { it.name.startsWith("thumb") }
+            ?.filterNot { it.name.startsWith("thumb") || it.name.startsWith("doodle") }
 
     }
 
     fun deleteFileInDirectory(file: File): Boolean {
         playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
             val isFileDeleted = file.delete()
-            if (isFileDeleted)
+            if (isFileDeleted) {
+
                 getThumbOfFile(it)?.delete()
+            }
             return isFileDeleted
         }
     }
@@ -308,7 +311,11 @@ object AssetUtils {
 
     }
 
-    private fun copyTheFile(inputPath: String, inputFile: String, outputPath: String): CopyFileState {
+    private fun copyTheFile(
+        inputPath: String,
+        inputFile: String,
+        outputPath: String
+    ): CopyFileState {
         val inputStream: InputStream?
         val out: OutputStream?
         try {

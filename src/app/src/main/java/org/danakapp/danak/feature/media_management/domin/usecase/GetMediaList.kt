@@ -5,7 +5,12 @@ import org.danakapp.danak.feature.media_management.domin.repository.MediaManager
 import java.io.File
 import javax.inject.Inject
 
+/**
+GetMediaList is a class that injects a MediaManagerRepository and has an invoke function that takes a MediaListRequest as a parameter.
 
+@param mediaManagerRepository the MediaManagerRepository to use for retrieving the media list
+@constructor creates a new GetMediaList instance with the specified MediaManagerRepository
+ **/
 class GetMediaList @Inject constructor(
     private val mediaManagerRepository: MediaManagerRepository
 ) {
@@ -16,7 +21,6 @@ class GetMediaList @Inject constructor(
         send(if (list.isNotEmpty()) State.Success(list) else State.EmptyList)
 
     }
-
 
 
     sealed class State {

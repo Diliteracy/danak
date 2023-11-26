@@ -14,7 +14,15 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.asset.AssetUtils
 import java.io.File
 
+/**
+MediaListAdapter is a class that displays a list of media files in a RecyclerView.
 
+@param context the context to use for creating the RecyclerView
+@param mediaList the list of media files to display
+@param listener the listener to use for handling item clicks
+@constructor creates a new MediaListAdapter instance with the specified context, media list, and listener
+@throws IllegalArgumentException if the context or mediaList parameter is null
+ **/
 class MediaListAdapter(
     private val onMoveClicked: (File) -> Unit,
     private val onDeleteClicked: (File) -> Unit
@@ -73,7 +81,6 @@ class MediaListAdapter(
     ) : RecyclerView.ViewHolder(view) {
 
         fun bind(item: File) = with(view) {
-            Log.e("TAG", "bind: ${item.name}")
             val fileImage = itemView.findViewById<ImageView>(R.id.mediaManager_image)
             val moveIcon = itemView.findViewById<ImageView>(R.id.mediaManager_move)
             val deleteIcon = itemView.findViewById<ImageView>(R.id.mediaManager_delete)
