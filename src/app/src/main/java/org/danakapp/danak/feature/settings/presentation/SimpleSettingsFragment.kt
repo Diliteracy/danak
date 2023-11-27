@@ -131,7 +131,7 @@ class SimpleSettingsFragment : Fragment() {
                                 )
                             }
                             SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
-                                findNavController().navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections
                                         .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                                 )
