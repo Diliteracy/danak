@@ -323,4 +323,24 @@
         app:popEnterAnim="@anim/nav_default_pop_enter_anim"
         app:popExitAnim="@anim/nav_default_pop_exit_anim" />
     <include app:graph="@navigation/settings_nav_graph" />
+    <action
+        android:id="@+id/action_global_mediaManager"
+        app:destination="@id/mediaManagerFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim"
+        app:popUpTo="@id/startupFragment"
+        app:popUpToInclusive="false" />
+
+    <fragment
+        android:id="@+id/mediaManagerFragment"
+        android:name="org.danakapp.danak.feature.media_management.presentation.MediaManagerFragment"
+        android:label="MediaManagerFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+
+    </fragment>
+
 </navigation>

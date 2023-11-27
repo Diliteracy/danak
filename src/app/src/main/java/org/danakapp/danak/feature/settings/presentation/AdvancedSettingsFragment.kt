@@ -30,6 +30,7 @@ class AdvancedSettingsFragment : Fragment() {
         val manageUserButton = view.findViewById<MaterialButton>(R.id.btn_user_management_settings)
         val manageListButton = view.findViewById<MaterialButton>(R.id.btn_list_management_settings)
         val exploreUnitsButton = view.findViewById<MaterialButton>(R.id.btn_explorer)
+        val mediaManagerButton = view.findViewById<MaterialButton>(R.id.btn_media_manager)
 
         backButton.setOnClickListener {
             findNavController().popBackStack()
@@ -47,6 +48,11 @@ class AdvancedSettingsFragment : Fragment() {
         exploreUnitsButton.setOnClickListener {
             findNavControllerById(R.id.nav_host_fragment).navigate(
                 SettingsFragmentDirections.actionGlobalExploreFragment(args.sessionData)
+            )
+        }
+        mediaManagerButton.setOnClickListener {
+            findNavControllerById(R.id.nav_host_fragment).navigate(
+                SettingsFragmentDirections.actionGlobalMediaManager(args.sessionData)
             )
         }
     }
