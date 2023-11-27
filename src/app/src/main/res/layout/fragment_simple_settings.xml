@@ -3,9 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="400dp"
-    android:layout_height="300dp"
-    android:maxWidth="400dp"
-    android:layout_gravity="bottom">
+    android:layout_height="350dp"
+    android:layout_gravity="bottom"
+    android:maxWidth="400dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_active_user"
@@ -34,7 +34,7 @@
         android:id="@+id/div_user_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/cl_active_list"/>
+        android:layout_above="@id/cl_active_list" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_active_list"
@@ -88,20 +88,29 @@
         android:id="@+id/div_list_password"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/til_advanced_settings_answer"/>
+        android:layout_above="@id/txt_advance_setting_title" />
+
+    <TextView
+        android:id="@+id/txt_advance_setting_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/til_advanced_settings_answer"
+        android:paddingEnd="16dp"
+        android:text="@string/enter_Advanced_settings"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_advanced_settings_answer"
         style="?attr/textInputOutlinedDenseStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_above="@id/bt_settings_submit"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="8dp"
         app:boxBackgroundMode="filled"
         app:errorEnabled="true"
         app:errorIconDrawable="@null"
-        tools:hint="مرکز استان گیلان؟"
-        android:layout_above="@id/bt_settings_submit">
+        tools:hint="مرکز استان گیلان؟">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_advanced_settings_answer"
@@ -116,9 +125,9 @@
         android:id="@+id/bt_settings_submit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:layout_marginHorizontal="16dp"
         android:layout_marginVertical="8dp"
-        android:text="@string/submit"
-        android:layout_alignParentBottom="true" />
+        android:text="@string/submit" />
 
 </RelativeLayout>
