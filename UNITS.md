@@ -112,6 +112,20 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
+## OC_2dShapes_S6p
+
+### Example
+
+event6/presenterName=sam
+
+### event6
+
+First parameters define unit xml and audio target.
+
+### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
 ## OC_3dShapes_S1
 
 ### Example
@@ -139,6 +153,83 @@ First parameters define unit xml and audio target.
 ### presenterName: String
 
 Define the presenter that will instruct and introduce the Unit.
+
+## OC_AddSubCountersPt1
+
+### Example
+
+1. addsubcounters;addsubcountersadd/standalone=true/annaintro=true/optdemo=true/equaudio=true/equations=6,+,1,1,1,0
+2. addsubcounters;addsubcounterssub/standalone=true/annaintro=true/optdemo=false/equaudio=true/random=-,2
+
+### addsubcounters;addsubcountersadd/addsubcounters;addsubcounterssub
+
+First parameters define unit xml and audio target.
+
+### standalone: boolean
+
+If `false` after finishing work of this class, `OC_AddSubCountersPt2` will be started with same parameters. If `true` unit will be finished.
+
+### annaintro: boolean
+
+If `true` the presenter will introduce the Unit.
+
+### optdemo: boolean
+
+If `true` the presenter will teach how to use the unit to the user.
+
+### equaudio: boolean
+
+If `true` the presenter will read the equations.
+
+### equations: list
+
+A list that contains these values:
+1. Number of equations in the unit.
+2. The operation that will used in the unit.
+3. The left number in the first equation.
+4. The right number in the first equation.
+5. The multiple of the index of the current equation, which is added to the first left number. The index starts from zero, so the first equation is displayed with the initial value.
+6. The index multiple of the current equation, which is added to the first right number. The index starts from zero, so the first equation is displayed with the initial value
+
+### random: list
+
+A list that only the first value is actually used which is the operation used in the unit. Using this list all numbers will be random.
+
+## OC_AddSubCountersPt2
+
+### Example
+
+addsubcounterspt2/standalone=true/annaintro=true/optdemo=false/equaudio=true/equations=10,+,3,2,1,0
+
+### addsubcounterspt2
+
+First parameters define unit xml and audio target.
+
+### standalone: boolean
+
+This only changes the presenter's last sentences a little.
+
+### annaintro: boolean
+
+If `true` the presenter will introduce the Unit.
+
+### optdemo: boolean
+
+If `true` the presenter will teach how to use the unit to the user.
+
+### equaudio: boolean
+
+If `true` the presenter will read the equations.
+
+### equations: list
+
+A list that contains these values:
+1. Number of equations in the unit.
+2. The operation that will used in the unit.
+3. The left number in the first equation.
+4. The right number in the first equation.
+5. The multiple of the index of the current equation, which is added to the first left number. The index starts from zero, so the first equation is displayed with the initial value.
+6. The index multiple of the current equation, which is added to the first right number. The index starts from zero, so the first equation is displayed with the initial value
 
 ## OC_AddSubtract_S1
 
@@ -397,7 +488,6 @@ List of words that will be shown in the Unit.
 
 ### Example
 
-
 alpha3;alpha4//bpm=80/sfx=beat_5/uppercase=false/letters=a,b,ch,d,e,f,g,h,i,j,k,l,m,n,o,p,r,s,t,u,v,w,y,z,
 
 ### alpha3,alpha4
@@ -419,6 +509,16 @@ Display Uppercase words in this Unit if the value is true.
 ### letters: list
 
 List of words that will be shown in the Unit.
+
+## OC_BedtimeStory
+
+### Example
+
+bedtimestories
+
+### bedtimestories
+
+First parameters define unit xml and audio target.
 
 ## OC_BiggerNumberAudioRec
 
@@ -665,6 +765,20 @@ First parameters define unit xml and audio target.
 Define the presenter that will instruct and introduce the Unit.
 
 ## OC_Count100_S1
+
+### Example
+
+event1/presenterName=sam
+
+### event1
+
+First parameters define unit xml and audio target.
+
+### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
+## OC_Count100_S1i
 
 ### Example
 
@@ -1214,6 +1328,40 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
+## OC_CountingPractice
+
+### Example
+
+countingpractice/mode=1/clump=1/demo=false/begin=0/total=20/maxclumps=20
+
+### countingpractice
+
+First parameters define unit xml and audio target.
+
+### mode: int
+
+Specifies the mode used in the unit. `1` for `AutomaticCount`, `2` for `CountChooseAnswer` and `3` for `ChildCountReachTarget`.
+
+### clump: int
+
+Specifies in what number of clumps or groups the counting will happen.
+
+### demo: boolean
+
+If the value is true the presenter will introduce the unit.
+
+### begin: int
+
+Specifies from what number will counting starts.
+
+### total: int
+
+Specifies total objects that will be count in the unit.
+
+### maxclumps: int
+
+Specifies the maximum number of clumps that will be in the unit.
+
 ## OC_CountingPractice_Grid
 
 ### Example
@@ -1221,7 +1369,7 @@ Define the presenter that will instruct and introduce the Unit.
 countingpracticegrid/demo=true/start=21/increment=1
 countingpracticegrid;countingpracticegridbackwards/demo=true/start=30/increment=-1
 
-### countingpracticegrid,countingpracticegridbackwards
+### countingpracticegrid;countingpracticegridbackwards
 
 First parameters define unit xml and audio target.
 
@@ -1264,8 +1412,6 @@ First parameters define unit xml and audio target.
 ### demo: boolean
 
 If the value is true the presenter will introduce the Unit.
-
-#
 
 ## OC_CountingTo1000_RevisionBackwards
 
@@ -1397,6 +1543,24 @@ If the value is true the presenter will introduce the Unit.
 
 List of words ID that used in this Unit.
 
+## OC_Crdw
+
+### Example
+
+crdw/demo=false/words=fc_n_باد,fc_n_بام,fc_n_آب,fc_n_بابا,fc_n_مِداد,fc_n_مادَر
+
+### crdw
+
+First parameters define unit xml and audio target.
+
+### demo: boolean
+
+If the value is true the presenter will introduce the unit.
+
+### words: list
+
+List of words ID that used in this unit.
+
 ## OC_Cwys1
 
 ### Example
@@ -1426,6 +1590,16 @@ List of numbers that will be read for the user after answering even if the answe
 diagnostics
 
 ### diagnostics
+
+First parameters define unit xml and audio target.
+
+## OC_Doodle
+
+### Example
+
+doodle
+
+### doodle
 
 First parameters define unit xml and audio target.
 
@@ -1475,13 +1649,31 @@ Number of cards that will be used in this Unit.
 
 List of the words that will be used in this Unit.
 
+## OC_FlappyWord
+
+### Example
+
+event/mode=letter/words=fc_n_آرد,fc_n_باد,fc_n_دِرَخت,fc_n_لیمو,fc_n_باران
+
+### event
+
+First parameters define unit xml and audio target.
+
+### mode: string
+
+If it equals to `letter` then the bird will catch letters of `words`, else bird will catch syllables of the `words`.
+
+### words: list
+
+List of words that will be used in the unit.
+
 ## OC_FlippingEquations
 
 ### Example
 
 flippingequations;flipping/demo=true
 
-### flippingequations,flipping
+### flippingequations;flipping
 
 First parameters define unit xml and audio target.
 
@@ -1808,6 +2000,16 @@ A range number that will be Used in this Unit.
 
 Number of time that User will have trail or exams.
 
+## OC_Library
+
+### Example
+
+library
+
+### library
+
+First parameters define unit xml and audio target.
+
 ## OC_ListeningComprehension
 
 ### Example
@@ -1920,7 +2122,6 @@ List of words that will be read in the Unit.
 
 ### Example
 
-
 missingnumbers/mode=drag/distractors=3/difficulty=easy/random=false/demo=false/min=0/max=10/questions=5/increment=-1
 
 missingnumbers/mode=type/difficulty=easy/random=false/demo=false/min=0/max=10/questions=6/increment=1
@@ -1960,6 +2161,87 @@ Number of question that will be asked in this Unit.
 ### increment: integer
 
 Difference between numbers in this Unit.
+
+## OC_MissingNumberAudioRec
+
+### Example
+
+mnrec/group=1/presenter=true/example=true/feedback=true/presenterName=sama
+
+### mnrec
+
+First parameters define unit xml and audio target.
+
+### group: int
+
+It takes the value of 1, 2, 3 or 4, each of which specifies the group from which the numbers of the questions in the unit are taken.
+The groups are as follows (each line is a question):
+
+group 1:
+1. 1 ,10 ,1
+2. 10 ,20 ,1
+3. 2 ,10 ,2
+4. 10 ,20 ,2
+5. 5 ,20 ,5
+6. 10 ,1 ,1
+7. 20 ,10 ,1
+8. 10 ,2 ,2
+9. 20 ,10 ,2
+10. 20 ,5 ,5
+
+group 2:
+1. 1 ,15 ,1
+2. 16 ,50 ,1
+3. 10 ,50 ,10
+4. 2 ,30 ,2
+5. 5 ,50 ,5
+6. 15 ,1 ,1
+7. 50 ,16 ,1
+8. 50 ,10 ,10
+9. 30 ,2 ,2
+10. 50 ,5 ,5
+
+group 3:
+1. 1 ,30 ,1
+2. 30 ,100 ,1
+3. 10 ,100 ,10
+4. 2 ,30 ,2
+5. 5 ,100 ,5
+6. 100 ,30 ,1
+7. 100 ,10 ,10
+8. 30 ,2 ,2
+9. 100 ,5 ,5
+10. random(1, 4) ,20 ,5
+
+group 4:
+1. 1 ,20 ,1
+2. 20 ,100 ,1
+3. 10 ,100 ,10
+4. 100 ,900 ,100
+5. 2 ,40 ,2
+6. 100 ,999 ,1
+7. 40 ,2 ,2
+8. 5 ,100 ,5
+9. 990 ,100 ,10
+10. random(1, 4) ,30 ,5
+
+In each group, three numbers are written for each question, which indicates the range of numbers used in the question. The first number indicates the beginning of the range, the second number indicates the end of the range, and the third number indicates the increase and decrease between the numbers.
+
+### presenter: boolean
+
+The presenter will introduce the Unit if the value is true.
+
+### example: boolean
+
+The presenter will give a example on this Unit if the value is true.
+
+### feedback: boolean
+
+If the value is true the unit will provide feedback.
+
+### presenterName: string
+
+Define the presenter that will instruct and introduce the Unit.
 
 ## OC_MoreAddSubtract_S1
 
@@ -2031,7 +2313,7 @@ First parameters define unit xml and audio target.
 
 Define the presenter that will instruct and introduce the Unit.
 
-## OC_MoreNumbers_S3json
+## OC_MoreNumbers_S3
 
 ### Example
 
@@ -2054,6 +2336,24 @@ event4/presenterName=sam
 ### event4
 
 First parameters define unit xml and audio target.
+
+### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
+## OC_MoreNumbers_S4s
+
+### Example
+
+event4/start=4s/presenterName=sam
+
+### event4
+
+First parameters define unit xml and audio target.
+
+### start: string
+
+This does nothing in these units!
 
 ### presenterName: String
 
@@ -3173,6 +3473,20 @@ Define the presenter that will instruct and introduce the Unit.
 event4/presenterName=sam
 
 ### event4
+
+First parameters define unit xml and audio target.
+
+### presenterName: String
+
+Define the presenter that will instruct and introduce the Unit.
+
+## OC_Sharing_S5
+
+### Example
+
+event5/presenterName=sam
+
+### event5
 
 First parameters define unit xml and audio target.
 
