@@ -45,6 +45,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
     OBGroup button, avatar, window;
     Boolean isReplayAudioPlaying;
     double lastActionTimestamp;
+    Map<String, String> vowels;
 
     public OC_TalkingHead()
     {
@@ -103,6 +104,19 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         window = (OBGroup) objectDict.get("window");
         //
         isReplayAudioPlaying = false;
+
+        vowels = new HashMap<>();
+        String mv = parameters.get("mouthVowels");
+        if (mv != null) {
+            for(String v : mv.split(";")) {
+                String[] vowelsParts = v.split(":");
+                if (vowelsParts.length > 1) {
+                    for (String vowel : vowelsParts[1].split(",")) {
+                        vowels.put(vowel, vowelsParts[0]);
+                    }
+                }
+            }
+        }
     }
 
 
@@ -684,23 +698,6 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
 
     public void avatarShowMouthFrameForText(String text, Boolean endFrame)
     {
-        // TODO: Extract this from code.
-        Map<String, String> vowels = new HashMap<>();
-        vowels.put("\u064e", "a"); // fatha
-        vowels.put("\u0650", "e"); // kasra
-        vowels.put("\u064f", "o"); // dama
-        vowels.put("\uFE77", "a"); // fatha
-        vowels.put("\uFE7B", "e"); // kasra
-        vowels.put("\uFE79", "o"); // dama
-        vowels.put("و", "o");
-        vowels.put("آ", "a");
-        vowels.put("ا", "a");
-        vowels.put("ﺎ", "a");
-        vowels.put("ی", "i");
-        vowels.put("ﻳ", "i");
-        vowels.put("ﯿ", "i");
-        vowels.put("ﯽ", "i");
-
         for (Map.Entry<String, String> vowel : vowels.entrySet())
         {
             if (text.contains(vowel.getKey()))

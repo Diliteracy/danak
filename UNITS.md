@@ -2968,12 +2968,10 @@ Define the test mode that will be conducted in this Unit.
 
 ### Example
 
+1. puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آب,fc_n_آتَش,fc_n_آرد,fc_n_آفتاب/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
+2. puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آجیل,fc_n_آیِنه,fc_n_آفتاب_گَردان,fc_n_آموزِگار/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
 
-puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آب,fc_n_آتَش,fc_n_آرد,fc_n_آفتاب
-
-puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آجیل,fc_n_آیِنه,fc_n_آفتاب_گَردان,fc_n_آموزِگار
-
-### puzzle,js
+### puzzle;js
 
 First parameters define unit xml and audio target.
 
@@ -2996,6 +2994,10 @@ If true the puzzle will be pre-assembled.
 ### words: list
 
 List of words ID that used in this Unit.
+
+### specials: list
+
+When `showtext` is set to `initial`, words starting with elements in the `specials` list will display that respective element.
 
 ## OC_Pws1
 
@@ -3539,11 +3541,9 @@ List of words that will be used in this Unit.
 
 ### Example
 
+sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_خَرگوش,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
 
-sm3;sm3a/demo=true/words=fc_n_آب,fc_n_بادام_زَمینی,fc_n_پارچ;fc_n_آتَش,fc_n_تَخته_سیاه,fc_n_باران;fc_n_آرد,fc_n_باغِ_
-وَحش,fc_n_بازی;fc_n_آفتاب,fc_n_خَرگوش,fc_n_خَندان;fc_n_آسمان,fc_n_مِداد,fc_n_چادُر
-
-### sm3,sm3a
+### sm3;sm3a
 
 First parameters define unit xml and audio target.
 
@@ -3554,6 +3554,11 @@ If the value is true the presenter will introduce the Unit.
 ### word: list
 
 List of words that will be used in this Unit.
+
+### specials: list
+
+For words that starts with elements in the `specials` list that respective element will be displayed.
+For other words, their first letter will be displayed.
 
 ## OC_Sm3b
 
@@ -3725,7 +3730,6 @@ Define the number of equations that are used in this Unit.
 
 ### Example
 
-
 spelling;spl1/letteraudio=lettersound/demo=true/showpic=true/words=fc_n_آب;fc_n_آتَش;fc_n_آرد;fc_n_آفتاب;fc_n_آسمان
 
 spelling;spl1/letteraudio=lettersound/demo=true/showpic=true/words=fc_n_بابا;fc_n_باد;fc_n_بَرگ;fc_n_باران;fc_n_بَرف;fc_n_بادبادَک;fc_n_بازی
@@ -3753,7 +3757,6 @@ List of words that will be used in this Unit.
 ## OC_Spell2
 
 ### Example
-
 
 spelling;spl2/letteraudio=none/demo=false/showpic=true/rademo=false/words=fc_n_باد;fc_n_بام;fc_n_آب;fc_n_بابا;fc_n_مِداد;fc_n_مامان
 
@@ -3783,7 +3786,6 @@ List of words that will be used in this Unit.
 
 ### Example
 
-
 spelling;spl3/letteraudio=none/demo=false/showpic=true/rademo=false/words=fc_n_آهو;fc_n_آغوش;fc_n_آبگیر;fc_n_آناناس
 
 spelling;spl3/letteraudio=none/demo=false/showpic=true/rademo=false/words=fc_n_آجُر;fc_n_آشپَزی;fc_n_آشیانه;fc_n_آسمان
@@ -3812,9 +3814,8 @@ List of words that will be used in this Unit.
 
 ### Example
 
-
-th/demo=true/words=is_ش,is_آ,is_خ;is_س,is_ای,is_ب;is_پ,is_اَ,is_ن;is_ی,is_س,is_د;is_ر,is_ای,is_ف/answers=is_آ,is_ب,is_ن,is_د,is_ر
-th/demo=true/words=is_م,is_خ,is_ض;is_س,is_ای,is_چ;is_ت,is_اَ,is_ق/answers=is_م,is_س,is_اَ
+1. th/demo=true/words=is_ش,is_آ,is_خ;is_س,is_ای,is_ب;is_پ,is_اَ,is_ن;is_ی,is_س,is_د;is_ر,is_ای,is_ف/answers=is_آ,is_ب,is_ن,is_د,is_ر/mouthVowels=a:َ,ﹷ,آ,ا,ﺎ;e:ِ,ﹻ;i:ی,ﻳ,ﯿ,ﯽ;o:ُ,ﹹ,و;u:
+2. th/demo=true/words=is_م,is_خ,is_ض;is_س,is_ای,is_چ;is_ت,is_اَ,is_ق/answers=is_م,is_س,is_اَ/mouthVowels=a:َ,ﹷ,آ,ا,ﺎ;e:ِ,ﹻ;i:ی,ﻳ,ﯿ,ﯽ;o:ُ,ﹹ,و;u:
 
 ### th
 
@@ -3831,6 +3832,11 @@ List of words that will be used in this Unit.
 ### answers: list
 
 List of words that will be the answer for this Unit.
+
+### mouthVowels: map
+
+The avatars mouth will moved based on `a,e,i,o,u` vowels.  
+The `mouthVowels` maps letters to corresponding vowel sounds. When a `word` element contains one of these letters, the avatar's mouth will adjust accordingly.
 
 ## OC_Th2
 

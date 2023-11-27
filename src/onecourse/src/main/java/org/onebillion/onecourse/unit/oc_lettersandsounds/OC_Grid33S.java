@@ -45,13 +45,6 @@ public class OC_Grid33S extends OC_Wordcontroller {
         String ws = parameters.get("words");
         words = Arrays.asList(ws.split(","));
         sounds = Arrays.asList(parameters.get("sounds").replaceAll("\\s", "").split(","));
-        // mohammad: fix words starts with خوا
-        for (int i = 0; i < words.size(); i++) {
-            String sound = sounds.get(i);
-            sound = sound.equals("خوا") ? "خ" : sound;
-            sounds.set(i, sound);
-        }
-        // end
         setUpLabels(Color.WHITE);
         currNo = 0;
         int noscenes = (int) words.size() + 1;
@@ -101,11 +94,7 @@ public class OC_Grid33S extends OC_Wordcontroller {
             ls.add(l);
             OBControl s = squares.get(i);
             PointF pos = convertPointFromControl(s.position(), s.parent);
-            if (sound.equals("ح") || sound.equals("خ") || sound.equals("چ") || sound.equals("ج") || sound.equals("ع") || sound.equals("غ"))
-                l.setPosition(pos.x, pos.y - 20);
-            else if (sound.equals("اَ") || sound.equals("آ"))
-                l.setPosition(pos.x, pos.y + 20);
-            else l.setPosition(pos);
+            l.setPosition(pos);
             attachControl(l);
             l.hide();
             l.setProperty("sound", sound);
@@ -215,6 +204,7 @@ public class OC_Grid33S extends OC_Wordcontroller {
                 waitForSecs(0.4f);
                 targ.lowlight();
                 playFirstSound();
+                waitAudio();
                 waitForSecs(0.6f);
                 playAudioQueued((List<Object>) (Object) Arrays.asList(words.get(currNo)), true);
                 waitForSecs(1f);
@@ -260,11 +250,6 @@ public class OC_Grid33S extends OC_Wordcontroller {
     }
 
     private void playFirstSound() {
-        String wordId = words.get(currNo);
-        OBWord crw = (OBWord) wordDict.get(wordId);
-        if (crw.text.startsWith("ع"))
-            playAudio("is_ع");
-        else
-            playFirstSoundOfWordId(wordId, crw);
+        playAudio("is_" + firstSound);
     }
 }

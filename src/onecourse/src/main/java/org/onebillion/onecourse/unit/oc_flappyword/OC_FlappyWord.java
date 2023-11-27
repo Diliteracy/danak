@@ -8,6 +8,7 @@ import android.os.SystemClock;
 import android.view.View;
 
 import org.danakapp.danak.core.asset.AssetUtils;
+import org.danakapp.danak.core.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimBlock;
 import org.onebillion.animation.OBAnimationGroup;
@@ -804,14 +805,6 @@ public class OC_FlappyWord extends OC_SectionController
             }
         });
     }
-    //Shaheen
-    List<String> compounds = Arrays.asList("اُ","اَ","اِ");
-    Map<Character, Character> erabEquiv = new HashMap<Character, Character>() {{
-        put('\u064f', '\uFE79');//damma
-        put('\u0650', '\uFE7B');//kasra
-        put('\u064e', '\uFE77');//fatha
-    }};
-    //end shaheen
     public void loadTarget(int targetIndex, boolean letterMode)
     {
         if(targetIndex == 0)
@@ -865,6 +858,12 @@ public class OC_FlappyWord extends OC_SectionController
         bigWordLabel.setZPosition(50);
         bigWordLabel.setPosition(smallTextBox.position());
 
+        String sp = parameters.get("specials");
+        String[] specials = null;
+        if (sp != null) {
+            specials = sp.split(",");
+        }
+
         List<OBPhoneme> parts = null;
         if(!letterMode && target instanceof OBWord)
         {
@@ -878,17 +877,23 @@ public class OC_FlappyWord extends OC_SectionController
             //shaheen: I had to rewrite this for handling the revolution made in words
                 String textPart="";
                 if (i == 0) {
-                    for (String w : compounds) {
-                        if (target.text.startsWith(w)) {
-                            textPart = w;
-                            i++;
+                    if (specials != null) {
+                        for (String w : specials) {
+                            if (target.text.startsWith(w)) {
+                                textPart = w;
+                                i++;
+                            }
                         }
                     }
                     if (textPart.isEmpty()) textPart = target.text.substring(i, i + 1);
                 } else {
                     textPart = target.text.substring(i, i + 1);
-                    Character equiv = erabEquiv.get(target.text.charAt(i));
-                    if (equiv != null) textPart = equiv.toString();
+
+                    String equiv = new PersianEngineWrapper()
+                            .reshapeErab(
+                                    String.valueOf(target.text.charAt(i))
+                            );
+                    if (equiv != null) textPart = equiv;
                 }
              //end shaheen
                 parts.add(new OBPhoneme(textPart,String.format("alph_%s",textPart)));
