@@ -1,9 +1,12 @@
 package org.danakapp.danak.feature.startup.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.work.*
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequest
+import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -18,9 +21,9 @@ import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
 import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
+import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
-import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
@@ -124,21 +127,16 @@ class StartupViewModel @Inject constructor(
                 _uiEvents.send(StartupUiEvents.NewUpdateIsAvailable)
                 return@launch
             }
-            when (val assetsResource = checkAssetsAvailability()) {
-                is Resource.Error -> {
+            when (checkAssetsAvailability()) {
+                is CheckAssetsAvailability.State.Error,
+                is CheckAssetsAvailability.State.AssetsUnavailable -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
                     _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
                     return@launch
                 }
 
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    val isAssetsAvailable = assetsResource.data!!
-                    sessionData = sessionData.copy(isAllAssetsAvailable = isAssetsAvailable)
-                    if (!isAssetsAvailable) {
-                        _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
-                        return@launch
-                    }
+                is CheckAssetsAvailability.State.AssetsAvailable -> {
+                    sessionData = sessionData.copy(isAllAssetsAvailable = true)
                 }
             }
             when (shouldUpdateListsAndUnitsInDatabase()) {
