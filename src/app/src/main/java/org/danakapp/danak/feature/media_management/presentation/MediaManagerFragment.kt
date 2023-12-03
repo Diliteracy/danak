@@ -21,6 +21,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
@@ -144,7 +145,7 @@ class MediaManagerFragment : Fragment() {
 
         })
         mediaManagerRecyclerView.adapter = adapter
-        mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
+        mediaManagerRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter?.submitList(list)
 
     }
