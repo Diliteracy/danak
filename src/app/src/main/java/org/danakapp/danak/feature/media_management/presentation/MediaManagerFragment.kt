@@ -2,33 +2,31 @@ package org.danakapp.danak.feature.media_management.presentation
 
 import android.Manifest
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.clearFragmentResult
-import androidx.fragment.app.clearFragmentResultListener
-import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
 import java.io.File
@@ -55,6 +53,7 @@ class MediaManagerFragment : Fragment() {
         val mediaManagerRecyclerView = view.findViewById<RecyclerView>(R.id.media_manager_rv)
         val emptyListTxt = view.findViewById<TextView>(R.id.empty_list_txt)
         val backButton = view.findViewById<AppCompatImageButton>(R.id.back_button)
+        val progressBar = view.findViewById<ProgressBar>(R.id.media_manager_progressBar)
 
         backButton.setOnClickListener {
             findNavController().popBackStack()
@@ -84,6 +83,7 @@ class MediaManagerFragment : Fragment() {
 
                         when (state) {
                             FileState.Copied -> {
+                                shouldDisplayProgressBar(progressBar, false)
                                 Toast.makeText(
                                     requireContext(),
                                     R.string.dialog_success_copy_Title,
@@ -96,7 +96,12 @@ class MediaManagerFragment : Fragment() {
                                 askUserPermission()
                             }
 
+                            FileState.Loading -> {
+                                shouldDisplayProgressBar(progressBar, true)
+                            }
+
                             else -> {
+                                shouldDisplayProgressBar(progressBar, false)
                                 failureCopyDialog(tempFile)
                             }
                         }
@@ -107,6 +112,10 @@ class MediaManagerFragment : Fragment() {
         }
 
 
+    }
+
+    private fun shouldDisplayProgressBar(progressBar: ProgressBar, shouldDisplay: Boolean) {
+            progressBar.visibility = if (shouldDisplay) View.VISIBLE else View.GONE
     }
 
     private fun displayEmptyList(emptyListTxt: TextView) {
