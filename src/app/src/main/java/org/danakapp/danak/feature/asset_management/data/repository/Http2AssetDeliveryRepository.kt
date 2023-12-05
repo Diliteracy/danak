@@ -12,13 +12,14 @@ import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
-import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
+import org.danakapp.danak.feature.asset_management.data.toAssetFile
+import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
@@ -65,9 +66,9 @@ class Http2AssetDeliveryRepository @Inject constructor(
         // retrieve assets info from cache if correct cache already exists.
         if (lastRetrievedAssetsInfoVersionCode == currentVersionCode) {
             return assetsExtraDataManager.neededAssets.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
+                it.toAssetInfo(shouldDelete = false)
             } + assetsExtraDataManager.unneededAssets.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = true)
+                it.toAssetInfo(shouldDelete = true)
             }
         }
 
@@ -85,7 +86,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
         assetsExtraDataManager.removeAllAssetsFromRequiredAssets()
         assetsExtraDataManager.addAssetsToRequiredAssets(
             requiredAssetsInfo.files.map {
-                AssetFile(path = it.path, checksum = it.checksum)
+                it.toAssetFile()
             }
         )
 
@@ -97,30 +98,32 @@ class Http2AssetDeliveryRepository @Inject constructor(
             if (!requiredAssetsInfo.files.map { it.path.substringAfter("/") }
                     .contains(file.absolutePath.substringAfter(AssetUtils.assetsRoot.absolutePath))) {
                 unneededAssetFiles.add(
-                    AssetInfo(checksum = file.md5(), path = file.absolutePath, shouldDelete = true)
+                    AssetInfo(checksum = file.md5(), path = file.absolutePath, size = file.length(), shouldDelete = true)
                 )
             }
         }
         assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
         assetsExtraDataManager.addAssetsToUnneededAssets(
-            unneededAssetFiles.map { AssetFile(path = it.path, checksum = it.checksum) }
+            unneededAssetFiles.map { it.toAssetFile() }
         )
 
         // determine needed asset files that are not available on device according to
         // required asset files, then cache it.
+        var totalNeededAssetsSize = 0L
         val neededAssetFiles = requiredAssetsInfo.files.filter { assetFile ->
             val filePath = assetFile.path.substringAfter("/")
             val file = File(AssetUtils.assetsRoot, filePath)
             !file.exists() || file.md5() != assetFile.checksum
         }.map {
-            AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
+            totalNeededAssetsSize += it.size
+            it.toAssetInfo(shouldDelete = false)
         }
         assetsExtraDataManager.removeAllAssetsFromNeededAssets()
         assetsExtraDataManager.addAssetsToNeededAssets(
-            neededAssetFiles.map { AssetFile(path = it.path, checksum = it.checksum) }
+            neededAssetFiles.map { it.toAssetFile() }
         )
+        assetsExtraDataManager.totalAssetsSize = totalNeededAssetsSize
 
-        //
         assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = currentVersionCode
 
         return unneededAssetFiles + neededAssetFiles
@@ -189,13 +192,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
 
                                 assetsExtraDataManager.installedAssetsSize =
                                     installedNeededAssetsSize
-                                val assetInfoPair = AssetFile(
-                                    path = assetInfo.path,
-                                    checksum = assetInfo.checksum
-                                )
-                                assetsExtraDataManager.addAssetToAvailableAssetsOnDevice(
-                                    assetInfoPair
-                                )
+                                val assetInfoPair = assetInfo.toAssetFile()
                                 assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
                                 assetsInstallationStatus = assetsInstallationStatus.copy(
                                     installedAssetsSize = installedNeededAssetsSize
@@ -244,8 +241,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
         assets.forEach {
             val file = File(it.path)
             file.delete()
-            val asset = AssetFile(path = it.path, checksum = it.checksum)
-            assetsExtraDataManager.removeAssetFromAvailableAssetsOnDevice(asset)
+            val asset = it.toAssetFile()
             assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
         }
     }

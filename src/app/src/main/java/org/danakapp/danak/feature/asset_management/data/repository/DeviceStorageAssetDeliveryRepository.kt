@@ -6,11 +6,11 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
+import org.danakapp.danak.feature.asset_management.data.toAssetFile
+import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
@@ -48,9 +48,9 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
         if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
             return storedNeededAssetsInfo.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
+                it.toAssetInfo(shouldDelete = false)
             } + storedUnneededAssetsInfo.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = true)
+                it.toAssetInfo(shouldDelete = true)
             }
         }
 
@@ -68,13 +68,9 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
         assetsExtraDataManager.addAssetsToNeededAssets(
             assetsInfo.files.map {
-                AssetFile(path = it.path, checksum = it.checksum)
+                it.toAssetFile()
             }
         )
-        assetsExtraDataManager.addAssetsToUnneededAssets(
-            assetsExtraDataManager.availableAssetsOnDevice
-        )
-        assetsExtraDataManager.removeAllAssetsFromAvailableAssetsOnDevice()
 
         return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
     }
@@ -103,9 +99,6 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
                     send(assetsInstallationStatus)
                 }
                 AssetUtils.ExtractProgress.Completed -> {
-                    assetsExtraDataManager.addAssetsToAvailableAssetsOnDevice(
-                        assetsExtraDataManager.neededAssets
-                    )
                     assetsExtraDataManager.removeAllAssetsFromNeededAssets()
                     assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
                     zipFile.delete()
@@ -132,7 +125,6 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         AssetUtils.assetsRoot.mkdirs()
 
         // remove assets' info from shared preferences
-        assetsExtraDataManager.removeAllAssetsFromAvailableAssetsOnDevice()
         assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
     }
 }

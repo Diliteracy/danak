@@ -12,7 +12,6 @@ import java.util.Map;
  */
 public class AssetsExtraDataManager {
     private final String GENERAL_INFO = "assets_general_info";
-    private final String AVAILABLE_ASSETS_ON_DEVICE = "available_assets_on_device";
     private final String REQUIRED_ASSETS = "required_assets";
     private final String NEEDED_ASSETS = "needed_assets";
     private final String UNNEEDED_ASSETS = "unneeded_assets";
@@ -21,7 +20,6 @@ public class AssetsExtraDataManager {
     private final String TOTAL_ASSETS_SIZE = "total_assets_size";
     private final String INSTALLED_ASSETS_SIZE = "installed_assets_size";
     private final SharedPreferences generalInfoPrefs;
-    private final SharedPreferences availableAssetsOnDevicePrefs;
     private final SharedPreferences requiredAssetsPrefs;
     private final SharedPreferences neededAssetsPrefs;
     private final SharedPreferences unneededAssetsPrefs;
@@ -31,69 +29,9 @@ public class AssetsExtraDataManager {
      */
     protected AssetsExtraDataManager(Context context) {
         this.generalInfoPrefs = context.getSharedPreferences(GENERAL_INFO, Context.MODE_PRIVATE);
-        this.availableAssetsOnDevicePrefs = context.getSharedPreferences(AVAILABLE_ASSETS_ON_DEVICE, Context.MODE_PRIVATE);
         this.requiredAssetsPrefs = context.getSharedPreferences(REQUIRED_ASSETS, Context.MODE_PRIVATE);
         this.neededAssetsPrefs = context.getSharedPreferences(NEEDED_ASSETS, Context.MODE_PRIVATE);
         this.unneededAssetsPrefs = context.getSharedPreferences(UNNEEDED_ASSETS, Context.MODE_PRIVATE);
-    }
-
-    /**
-     * Adds an asset to the available assets on the device.
-     *
-     * @param assetToBeAdded The asset to be added, represented by an AssetFile object.
-     */
-    public void addAssetToAvailableAssetsOnDevice(AssetFile assetToBeAdded) {
-        availableAssetsOnDevicePrefs.edit().putString(
-                assetToBeAdded.getPath(),
-                assetToBeAdded.getChecksum()
-        ).apply();
-    }
-
-    /**
-     * Adds multiple assets to the available assets on the device.
-     *
-     * @param assetsToBeAdded The list of assets to be added, represented by AssetFile objects.
-     */
-    public void addAssetsToAvailableAssetsOnDevice(List<AssetFile> assetsToBeAdded) {
-        SharedPreferences.Editor editor = availableAssetsOnDevicePrefs.edit();
-
-        for (AssetFile asset : assetsToBeAdded) {
-            editor.putString(asset.getPath(), asset.getChecksum());
-        }
-
-        editor.apply();
-    }
-
-    /**
-     * Removes an asset from available assets on device.
-     * 
-     * @param assetToBeRemoved The asset to be removed, represented by an AssetFile object.
-     */
-    public void removeAssetFromAvailableAssetsOnDevice(AssetFile assetToBeRemoved) {
-        availableAssetsOnDevicePrefs.edit().remove(
-                assetToBeRemoved.getPath()
-        ).apply();
-    }
-
-    /**
-     * Removes all assets from the available assets on the device.
-     */
-    public void removeAllAssetsFromAvailableAssetsOnDevice() {
-        availableAssetsOnDevicePrefs.edit().clear().apply();
-    }
-
-    /**
-     * Retrieves the list of available assets on the device.
-     *
-     * @return The list of available assets, represented by AssetFile objects.
-     */
-    public List<AssetFile> getAvailableAssetsOnDevice() {
-        Map<String, String> prefsData = (Map<String, String>) availableAssetsOnDevicePrefs.getAll();
-        List<AssetFile> result = new ArrayList<>();
-        for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new AssetFile(data.getKey(), data.getValue()));
-        }
-        return result;
     }
 
     /**
@@ -104,7 +42,7 @@ public class AssetsExtraDataManager {
     public void addAssetToRequiredAssets(AssetFile assetToBeAdded) {
         requiredAssetsPrefs.edit().putString(
                 assetToBeAdded.getPath(),
-                assetToBeAdded.getChecksum()
+                String.format("%s|%s", assetToBeAdded.getChecksum(), assetToBeAdded.getSize())
         ).apply();
     }
 
@@ -117,7 +55,7 @@ public class AssetsExtraDataManager {
         SharedPreferences.Editor editor = requiredAssetsPrefs.edit();
 
         for (AssetFile asset : assetsToBeAdded) {
-            editor.putString(asset.getPath(), asset.getChecksum());
+            editor.putString(asset.getPath(), String.format("%s|%s", asset.getChecksum(), asset.getSize()));
         }
 
         editor.apply();
@@ -150,7 +88,10 @@ public class AssetsExtraDataManager {
         Map<String, String> prefsData = (Map<String, String>) requiredAssetsPrefs.getAll();
         List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new AssetFile(data.getKey(), data.getValue()));
+            String path = data.getKey();
+            String checksum = data.getValue().split("\\|")[0];
+            long size = Long.parseLong(data.getValue().split("\\|")[1]);
+            result.add(new AssetFile(path, checksum, size));
         }
         return result;
     }
@@ -163,7 +104,7 @@ public class AssetsExtraDataManager {
     public void addAssetToNeededAssets(AssetFile assetToBeAdded) {
         neededAssetsPrefs.edit().putString(
                 assetToBeAdded.getPath(),
-                assetToBeAdded.getChecksum()
+                String.format("%s|%s", assetToBeAdded.getChecksum(), assetToBeAdded.getSize())
         ).apply();
     }
 
@@ -176,7 +117,7 @@ public class AssetsExtraDataManager {
         SharedPreferences.Editor editor = neededAssetsPrefs.edit();
 
         for (AssetFile asset : assetsToBeAdded) {
-            editor.putString(asset.getPath(), asset.getChecksum());
+            editor.putString(asset.getPath(), String.format("%s|%s", asset.getChecksum(), asset.getSize()));
         }
 
         editor.apply();
@@ -209,7 +150,10 @@ public class AssetsExtraDataManager {
         Map<String, String> prefsData = (Map<String, String>) neededAssetsPrefs.getAll();
         List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new AssetFile(data.getKey(), data.getValue()));
+            String path = data.getKey();
+            String checksum = data.getValue().split("\\|")[0];
+            long size = Long.parseLong(data.getValue().split("\\|")[1]);
+            result.add(new AssetFile(path, checksum, size));
         }
         return result;
     }
@@ -222,7 +166,7 @@ public class AssetsExtraDataManager {
     public void addAssetToUnneededAssets(AssetFile assetToBeAdded) {
         unneededAssetsPrefs.edit().putString(
                 assetToBeAdded.getPath(),
-                assetToBeAdded.getChecksum()
+                String.format("%s|%s", assetToBeAdded.getChecksum(), assetToBeAdded.getSize())
         ).apply();
     }
 
@@ -235,7 +179,7 @@ public class AssetsExtraDataManager {
         SharedPreferences.Editor editor = unneededAssetsPrefs.edit();
 
         for (AssetFile asset : assetsToBeAdded) {
-            editor.putString(asset.getPath(), asset.getChecksum());
+            editor.putString(asset.getPath(), String.format("%s|%s", asset.getChecksum(), asset.getSize()));
         }
 
         editor.apply();
@@ -268,7 +212,10 @@ public class AssetsExtraDataManager {
         Map<String, String> prefsData = (Map<String, String>) unneededAssetsPrefs.getAll();
         List<AssetFile> result = new ArrayList<>();
         for (Map.Entry<String, String> data : prefsData.entrySet()) {
-            result.add(new AssetFile(data.getKey(), data.getValue()));
+            String path = data.getKey();
+            String checksum = data.getValue().split("\\|")[0];
+            long size = Long.parseLong(data.getValue().split("\\|")[1]);
+            result.add(new AssetFile(path, checksum, size));
         }
         return result;
     }
