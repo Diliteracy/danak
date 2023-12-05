@@ -24,15 +24,15 @@ interface AssetDeliveryRepository {
     /**
      * Installs assets to device storage.
      *
-     * @param assets list containing information about needed assets
+     * @param assets list containing information about assets to be installed.
      * @return a flow with assets' installation status
      */
-    suspend fun installNeededAssets(assets: List<AssetInfo>): Flow<AssetsInstallationStatus>
+    suspend fun installAssets(assets: List<AssetInfo>): Flow<AssetsInstallationStatus>
 
     /**
      * Deletes assets from device storage.
      *
-     * @param assets list containing information about unneeded assets
+     * @param assets list containing information about assets to be deleted.
      */
-    suspend fun deleteUnneededAssets(assets: List<AssetInfo>)
+    suspend fun deleteAssets(assets: List<AssetInfo>)
 }

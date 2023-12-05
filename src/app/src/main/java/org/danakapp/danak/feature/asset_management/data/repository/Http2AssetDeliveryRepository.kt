@@ -1,13 +1,17 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.sync.Semaphore
+import org.apache.commons.io.FileUtils
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
-import org.danakapp.danak.core.asset.legacy.dbstorage.AssetService
 import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
@@ -15,7 +19,6 @@ import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
@@ -33,14 +36,12 @@ import javax.inject.Inject
  * @param downloadService An instance of DownloadService used to download the assets
  * @param assetsExtraDataManager An instance of AssetsExtraDataManager used to manage the extra data related to assets
  * @param unitExtraDataManager An instance of UnitExtraDataManager used to manage the extra data related to units
- * @param assetService An instance of AssetService used to manage the assets
  */
 class Http2AssetDeliveryRepository @Inject constructor(
     @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
     private val assetsExtraDataManager: AssetsExtraDataManager,
-    private val unitExtraDataManager: UnitExtraDataManager,
-    private val assetService: AssetService
+    private val unitExtraDataManager: UnitExtraDataManager
 ) : AssetDeliveryRepository {
 
     /**
@@ -57,67 +58,83 @@ class Http2AssetDeliveryRepository @Inject constructor(
      * @return The list of AssetInfo objects containing the information of the assets
      */
     override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
-        val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
-        val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
-        if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
-            return storedNeededAssetsInfo.map {
+        val currentVersionCode = BuildConfig.VERSION_CODE
+        val lastRetrievedAssetsInfoVersionCode =
+            assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode
+
+        // retrieve assets info from cache if correct cache already exists.
+        if (lastRetrievedAssetsInfoVersionCode == currentVersionCode) {
+            return assetsExtraDataManager.neededAssets.map {
                 AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
-            } + storedUnneededAssetsInfo.map {
+            } + assetsExtraDataManager.unneededAssets.map {
                 AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = true)
             }
         }
 
+        // retrieve and cache required assets for current version code from server.
         val assetDownloaderToken = assetApiService.authenticateAssetDownloader(
             AssetDownloaderCredentialDto(
                 userName = BuildConfig.ASSETS_API_USERNAME,
                 password = BuildConfig.ASSETS_API_PASSWORD
             )
         ).token
+        val requiredAssetsInfo = assetApiService.getAssetsInfo(
+            token = "Bearer $assetDownloaderToken",
+            versionCode = currentVersionCode
+        )
+        assetsExtraDataManager.removeAllAssetsFromRequiredAssets()
+        assetsExtraDataManager.addAssetsToRequiredAssets(
+            requiredAssetsInfo.files.map {
+                AssetFile(path = it.path, checksum = it.checksum)
+            }
+        )
 
-        val currentVersionCode = BuildConfig.VERSION_CODE
-        val lastInstalledVersionCode = assetsExtraDataManager.lastInstalledVersionCode
-
-        if (lastInstalledVersionCode == -1) {
-            getLastInstalledVersionCodeFromLegacyDatabase()?.let {
-                assetsExtraDataManager.lastInstalledVersionCode = it
-
-                val assetsInfo = assetApiService.getAssetsInfo(
-                    token = "Bearer $assetDownloaderToken",
-                    versionCode = it
-                )
-                assetsExtraDataManager.totalAssetsSize = assetsInfo.size
-                assetsExtraDataManager.addAssetsToAvailableAssetsOnDevice(
-                    assetsInfo.files.map { assetInfo ->
-                        AssetFile(path = assetInfo.path, checksum = assetInfo.checksum)
-                    }
-                )
-
-                return retrieveUpdateAssetsInfo(
-                    assetDownloaderToken,
-                    lastInstalledVersionCode,
-                    currentVersionCode
+        // determine unneeded asset files on device according to required asset files, then cache it.
+        val unneededAssetFiles = mutableListOf<AssetInfo>()
+        val availableFiles = FileUtils
+            .listFiles(AssetUtils.assetsRoot, null, true)
+        for (file in availableFiles) {
+            if (!requiredAssetsInfo.files.map { it.path.substringAfter("/") }
+                    .contains(file.absolutePath.substringAfter(AssetUtils.assetsRoot.absolutePath))) {
+                unneededAssetFiles.add(
+                    AssetInfo(checksum = file.md5(), path = file.absolutePath, shouldDelete = true)
                 )
             }
-
-            return retrieveFirstInstallationAssetsInfo(assetDownloaderToken, currentVersionCode)
-        } else {
-            return retrieveUpdateAssetsInfo(
-                assetDownloaderToken,
-                lastInstalledVersionCode,
-                currentVersionCode
-            )
         }
+        assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
+        assetsExtraDataManager.addAssetsToUnneededAssets(
+            unneededAssetFiles.map { AssetFile(path = it.path, checksum = it.checksum) }
+        )
+
+        // determine needed asset files that are not available on device according to
+        // required asset files, then cache it.
+        val neededAssetFiles = requiredAssetsInfo.files.filter { assetFile ->
+            val filePath = assetFile.path.substringAfter("/")
+            val file = File(AssetUtils.assetsRoot, filePath)
+            !file.exists() || file.md5() != assetFile.checksum
+        }.map {
+            AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
+        }
+        assetsExtraDataManager.removeAllAssetsFromNeededAssets()
+        assetsExtraDataManager.addAssetsToNeededAssets(
+            neededAssetFiles.map { AssetFile(path = it.path, checksum = it.checksum) }
+        )
+
+        //
+        assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = currentVersionCode
+
+        return unneededAssetFiles + neededAssetFiles
     }
 
     /**
      * This function installs the needed assets by downloading them from the server and saving them to the device.
-     * It takes in a list of [AssetInfo] objects and returns a [Flow] of [AssetsInstallationStatus] objects.
+     * It takes in a list of [AssetInfo] objects and returns a Flow of [AssetsInstallationStatus] objects.
      * The [AssetsInstallationStatus] object contains information about the total size of needed assets, the size of installed assets and the progress of installation.
      *
      * @param assets The list of [AssetInfo] objects to be installed.
-     * @return A [Flow] of [AssetsInstallationStatus] objects.
+     * @return A Flow of [AssetsInstallationStatus] objects.
      */
-    override suspend fun installNeededAssets(assets: List<AssetInfo>) = channelFlow {
+    override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         val totalNeededAssetsSize = assetsExtraDataManager.totalAssetsSize
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
         var assetsInstallationStatus =
@@ -223,88 +240,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
      * This function deletes unneeded assets from the device.
      * @param assets A list of AssetInfo objects representing the assets to be deleted.
      */
-    override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
+    override suspend fun deleteAssets(assets: List<AssetInfo>) {
         assets.forEach {
-            val filePath = it.path.substringAfter("/")
-            val file = File(filePath)
-            if (file.exists()) {
-                file.delete()
-            }
+            val file = File(it.path)
+            file.delete()
             val asset = AssetFile(path = it.path, checksum = it.checksum)
             assetsExtraDataManager.removeAssetFromAvailableAssetsOnDevice(asset)
             assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
-        }
-    }
-
-    /**
-     * This function retrieves the last installed version code from the legacy database.
-     * @return An integer representing the last installed version code, or null if no version is found.
-     */
-    private fun getLastInstalledVersionCodeFromLegacyDatabase(): Int? {
-        return assetService.lastBundle?.version
-    }
-
-    /**
-     * This function retrieves information about the assets needed for the first installation.
-     * @param assetDownloaderToken A string representing the token used for asset downloads.
-     * @param currentVersionCode An integer representing the current version code of the application.
-     * @return A list of AssetInfo objects representing the assets needed for the first installation.
-     */
-    private suspend fun retrieveFirstInstallationAssetsInfo(
-        assetDownloaderToken: String,
-        currentVersionCode: Int
-    ): List<AssetInfo> {
-        val assetsInfo = assetApiService.getAssetsInfo(
-            token = "Bearer $assetDownloaderToken",
-            versionCode = currentVersionCode
-        )
-
-        assetsExtraDataManager.totalAssetsSize = assetsInfo.size
-        assetsExtraDataManager.addAssetsToNeededAssets(
-            assetsInfo.files.map {
-                AssetFile(path = it.path, checksum = it.checksum)
-            }
-        )
-
-        return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
-    }
-
-    /**
-     * This function retrieves information about the assets needed for an update installation.
-     * @param assetDownloaderToken A string representing the token used for asset downloads.
-     * @param lastInstalledVersionCode An integer representing the version code of the last installed version.
-     * @param currentVersionCode An integer representing the current version code of the application.
-     * @return A list of AssetInfo objects representing the assets needed for the update installation.
-     */
-    private suspend fun retrieveUpdateAssetsInfo(
-        assetDownloaderToken: String,
-        lastInstalledVersionCode: Int,
-        currentVersionCode: Int
-    ): List<AssetInfo> {
-        val assetsInfo = assetApiService.getAssetsInfo(
-            token = "Bearer $assetDownloaderToken",
-            fromVersionCode = lastInstalledVersionCode,
-            toVersionCode = currentVersionCode
-        )
-
-        assetsExtraDataManager.totalAssetsSize = assetsInfo.updateSize
-        assetsExtraDataManager.addAssetsToNeededAssets(
-            assetsInfo.updates.map {
-                AssetFile(path = it.path, checksum = it.checksum)
-            }
-        )
-        assetsExtraDataManager.addAssetsToUnneededAssets(
-            assetsInfo.deletes.map {
-                AssetFile(path = it.path, checksum = it.checksum)
-            }
-        )
-
-        return assetsInfo.updates.map {
-            it.toAssetInfo(shouldDelete = false)
-        } + assetsInfo.deletes.map {
-            it.toAssetInfo(
-                shouldDelete = true
-            )
         }
     }
 }

@@ -32,8 +32,8 @@ class InstallAssetsOffline @Inject constructor(
         try {
             send(State.Preparing)
             val assetsInfo = assetDeliveryRepository.retrieveAssetsInfo()
-            assetDeliveryRepository.deleteUnneededAssets(assetsInfo.filter { it.shouldDelete })
-            assetDeliveryRepository.installNeededAssets(assetsInfo.filter { !it.shouldDelete })
+            assetDeliveryRepository.deleteAssets(assetsInfo.filter { it.shouldDelete })
+            assetDeliveryRepository.installAssets(assetsInfo.filter { !it.shouldDelete })
                 .onCompletion {
                     if (it == null) {
                         send(State.Completed)

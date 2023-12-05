@@ -9,13 +9,12 @@ import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
-import java.io.File
 import javax.inject.Inject
 
 /**
@@ -24,7 +23,6 @@ import javax.inject.Inject
  *
  * @property assetsExtraDataManager The manager for handling extra data related to assets.
  * @property unitExtraDataManager The manager for handling extra data related to units.
- *
  */
 class DeviceStorageAssetDeliveryRepository @Inject constructor(
     private val assetsExtraDataManager: AssetsExtraDataManager,
@@ -44,9 +42,6 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
      * Retrieves asset information for needed and unneeded assets stored on the device.
      *
      * @return A list of {@link AssetInfo} objects containing information about the assets.
-     *
-     * @throws IOException if an error occurs while reading the zip file containing the assets.
-     * @throws JsonSyntaxException if an error occurs while parsing the JSON asset information.
      */
     override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
         val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
@@ -67,8 +62,8 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
             filePath = "D_${BuildConfig.VERSION_CODE}.json"
         )
         val gson = Gson()
-        val type = object : TypeToken<FirstInstallationAssetsInfoDto>() {}.type
-        val assetsInfo = gson.fromJson<FirstInstallationAssetsInfoDto>(assetsInfoString, type)
+        val type = object : TypeToken<RequiredAssetsInfoDto>() {}.type
+        val assetsInfo = gson.fromJson<RequiredAssetsInfoDto>(assetsInfoString, type)
 
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
         assetsExtraDataManager.addAssetsToNeededAssets(
@@ -87,13 +82,8 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
 
     /**
      * Installs the needed assets on the device.
-     *
-     * @param assets A list of {@link AssetInfo} objects containing information about the assets to be installed.
-     *
-     * @throws IOException if an error occurs while extracting the assets from the zip file.
-     * @throws CancellationException if the installation process is cancelled.
      */
-    override suspend fun installNeededAssets(assets: List<AssetInfo>) = channelFlow {
+    override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         var assetsInstallationStatus = AssetsInstallationStatus(0, 0)
 
         val zipFile =
@@ -135,10 +125,8 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
 
     /**
      * Deletes the unneeded assets from the device.
-     *
-     * @param assets A list of {@link AssetInfo} objects containing information about the assets to be deleted.
      */
-    override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
+    override suspend fun deleteAssets(assets: List<AssetInfo>) {
         // delete all asset files on device
         AssetUtils.assetsRoot.deleteRecursively()
         AssetUtils.assetsRoot.mkdirs()
