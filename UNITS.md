@@ -1630,10 +1630,39 @@ If the value is true the presenter will introduce the Unit.
 
 If the value is true the presenter will make an example at the start of Unit.
 
-## OC_Fc1
+## OC_EquationWithPic
 
 ### Example
 
+eqpic/mode=add/size=6/pic=1,5/presenter=true/range=3,15
+
+### eqpic
+
+First parameters define unit xml and audio target.
+
+### mode: string
+
+It defines type of equations in the unit. It can be `add`, `subtract` or `mix`. By using `mix` half of the equations will be `add` and half of them will be `subtract`.
+
+### size: int
+
+It defines number of equations in the unit.
+
+### pic: list
+
+An image with a number between the values of this list is randomly selected for the unit.
+
+### presenter: boolean
+
+If the value is true the presenter will introduce the Unit.
+
+### range: list
+
+It defines range of numbers that will use in the unit.
+
+## OC_Fc1
+
+### Example
 
 fc1/nocards=8/words=fc_flower,fc_bow,fc_vulture,fc_electric_light,fc_dream_v_imp,fc_cry_imp,fc_sit_imp,fc_instrument,fc_put_imp,fc_give_imp,fc_toy,fc_they
 
