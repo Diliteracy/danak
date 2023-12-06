@@ -946,7 +946,7 @@ public class OC_EchoBox extends OC_SectionController
                 }
                 if(part2)
                 {
-                    toucanSpeak(Arrays.asList(String.format("ebws_%s",currKey)));
+                    toucanSpeak(Arrays.asList(String.format("%sebws_%s", getPresenterPrefix(), currKey)));
                     waitForSecs(1f);
                 }
                 nextScene();
