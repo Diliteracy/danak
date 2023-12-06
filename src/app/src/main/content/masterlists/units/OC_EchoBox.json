@@ -1,0 +1,72 @@
+[
+    {
+        "id": "wi1",
+        "target": "OC_EchoBox",
+        "config": "oc-echobox,oc-literacy-gen,oc-phrases",
+        "params": "echobox/words=a1,b1,c1,d1/sentences=a2,b2,c2,d2",
+        "targetDuration": "600",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_tiger",
+        "awardStar": "",
+        "showBack": "1",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "Ptt",
+        "target": "OC_EchoBox",
+        "config": "oc-echobox,oc-literacy-gen,oc-phrases",
+        "params": "echobox/words=e1,f1,g1,h1/sentences=e2,f2,g2,h2",
+        "targetDuration": "600",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_tiger",
+        "awardStar": "",
+        "showBack": "1",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "frO",
+        "target": "OC_EchoBox",
+        "config": "oc-echobox,oc-literacy-gen,oc-phrases",
+        "params": "echobox/words=i1,j1,k1,l1/sentences=i2,j2,k2,l2",
+        "targetDuration": "600",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_tiger",
+        "awardStar": "",
+        "showBack": "1",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "Is2",
+        "target": "OC_EchoBox",
+        "config": "oc-echobox,oc-literacy-gen,oc-phrases",
+        "params": "echobox/words=m1,n1,o1,p1/sentences=m2,n2,o2,p2",
+        "targetDuration": "600",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_tiger",
+        "awardStar": "",
+        "showBack": "1",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "nm2",
+        "target": "OC_EchoBox",
+        "config": "oc-echobox,oc-literacy-gen,oc-phrases",
+        "params": "echobox/words=q1,r1,s1,t1/sentences=q2,r2,s2,t2",
+        "targetDuration": "600",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_tiger",
+        "awardStar": "",
+        "showBack": "1",
+        "catAudio": "",
+        "ubIndex": ""
+    }
+]
