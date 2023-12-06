@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180516.074735947">
+	<event id="intro1">
+		<phrasegroup id="DEMO">
+			<phrase>revision_letspractisecountingtoonethousandinhundreds</phrase>
+			<phrase>revision_thistimewellcountbackwards</phrase>
+			<phrase>revision_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="intro2">
+		<phrasegroup id="DEMO">
+			<phrase>revision_letspractisecountingtoonethousandinhundreds</phrase>
+			<phrase>revision_thistimewellcountbackwards</phrase>
+		</phrasegroup>
+	</event>
+	<event id="a">
+		<phrasegroup id="DEMO">
+			<phrase>revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>revision_nowfillintherest</phrase>
+			<phrase>revision_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="b">
+		<phrasegroup id="DEMO">
+			<phrase>revision_nowputthenumbersintoplaceagaincountingbackwards</phrase>
+			<phrase>revision_dragtotheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>revision_dragthecorrectnumbertotheyellowbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="c">
+		<phrasegroup id="DEMO">
+			<phrase>revision_good</phrase>
+			<phrase>revision_letshearthenumbersagainbackwards</phrase>
+			<phrase>revision_youcansaythemtoo</phrase>
+			<phrase>revision_excellentwepractisedcountinginhundredsbackwards</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="buttonactive">
+			<phrase>shorter_beep</phrase>
+		</phrasegroup>
+		<phrasegroup id="tensq">
+			<phrase>click_snap_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="hundredsq">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberinbox">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberingrid" vol="1.2">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonon">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonoff">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>cf_scrape</phrase>
+		</phrasegroup>
+		<phrasegroup id="flash">
+			<phrase>bright_bell_chime</phrase>
+		</phrasegroup>
+		<phrasegroup id="gridon">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="fill">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="bounce">
+			<phrase>smack_roll_longer</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>suction_plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="makeblock">
+			<phrase>cf_jawbone</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_revision_letspractisecountingtoonethousandinhundreds</phrase>
+			<phrase>sama_revision_thistimewellcountbackwards</phrase>
+			<phrase>sama_revision_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_revision_letspractisecountingtoonethousandinhundreds</phrase>
+			<phrase>sama_revision_thistimewellcountbackwards</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sama_revision_nowfillintherest</phrase>
+			<phrase>sama_revision_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_revision_touchtheyellowbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_revision_nowputthenumbersintoplaceagaincountingbackwards</phrase>
+			<phrase>sama_revision_dragtotheyellowbox</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_revision_dragthecorrectnumbertotheyellowbox</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="DEMO">
+			<phrase>sama_revision_good</phrase>
+			<phrase>sama_revision_letshearthenumbersagainbackwards</phrase>
+			<phrase>sama_revision_youcansaythemtoo</phrase>
+			<phrase>sama_revision_excellentwepractisedcountinginhundredsbackwards</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="buttonactive">
+			<phrase>shorter_beep</phrase>
+		</phrasegroup>
+		<phrasegroup id="tensq">
+			<phrase>click_snap_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="hundredsq">
+			<phrase>pop_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberinbox">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberingrid" vol="1.2">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonon">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonoff">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>cf_scrape</phrase>
+		</phrasegroup>
+		<phrasegroup id="flash">
+			<phrase>bright_bell_chime</phrase>
+		</phrasegroup>
+		<phrasegroup id="gridon">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="fill">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="bounce">
+			<phrase>smack_roll_longer</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>suction_plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="makeblock">
+			<phrase>cf_jawbone</phrase>
+		</phrasegroup>
+	</event>
+</audio>
