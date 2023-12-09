@@ -25,7 +25,8 @@ MediaListAdapter is a class that displays a list of media files in a RecyclerVie
  **/
 class MediaListAdapter(
     private val onMoveClicked: (File) -> Unit,
-    private val onDeleteClicked: (File) -> Unit
+    private val onDeleteClicked: (File) -> Unit,
+    private val onMediaClicked: (File) -> Unit,
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -46,6 +47,7 @@ class MediaListAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
 
         return MediaAdapterHolder(
+            onMediaClicked,
             onMoveClicked,
             onDeleteClicked,
             LayoutInflater.from(parent.context).inflate(
@@ -75,6 +77,7 @@ class MediaListAdapter(
 
 
     class MediaAdapterHolder(
+        private val onMediaClicked: (File) -> Unit,
         private val onMoveClicked: (File) -> Unit,
         private val onDeleteClicked: (File) -> Unit,
         private val view: View
@@ -88,6 +91,10 @@ class MediaListAdapter(
             filename.text = item.name
             val thumb = AssetUtils.getThumbOfFile(item)
             fileImage.setImageBitmap(BitmapFactory.decodeFile(thumb?.path ?: ""))
+
+            fileImage.setOnClickListener {
+                onMediaClicked.invoke(item)
+            }
 
 
             moveIcon.setOnClickListener {

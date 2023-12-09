@@ -1,19 +1,18 @@
 package org.danakapp.danak.feature.media_management.presentation
 
 import android.Manifest
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.VideoView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.clearFragmentResult
-import androidx.fragment.app.clearFragmentResultListener
-import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -26,10 +25,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
+import org.onebillion.onecourse.menu.PlayZoneMenu
 import java.io.File
 
 /**
@@ -41,6 +39,7 @@ class MediaManagerFragment : Fragment() {
     private val viewModel: MediaManagerViewModel by viewModels()
     private var adapter: MediaListAdapter? = null
     var tempFile: File? = null
+    private val menu = PlayZoneMenu()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -54,9 +53,15 @@ class MediaManagerFragment : Fragment() {
         val mediaManagerRecyclerView = view.findViewById<RecyclerView>(R.id.media_manager_rv)
         val emptyListTxt = view.findViewById<TextView>(R.id.empty_list_txt)
         val backButton = view.findViewById<AppCompatImageButton>(R.id.back_button)
+        val videoView = view.findViewById<VideoView>(R.id.VideoView)
 
         backButton.setOnClickListener {
-            findNavController().popBackStack()
+            if (videoView.visibility == View.VISIBLE) {
+                videoView.stopPlayback()
+                videoView.visibility = View.GONE
+
+            } else
+                findNavController().popBackStack()
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -66,7 +71,7 @@ class MediaManagerFragment : Fragment() {
                         if (list.isEmpty())
                             displayEmptyList(emptyListTxt)
                         else
-                            setUpRecyclerView(list, mediaManagerRecyclerView)
+                            setUpRecyclerView(list, mediaManagerRecyclerView, videoView)
                     }
                 }
                 launch {
@@ -134,19 +139,33 @@ class MediaManagerFragment : Fragment() {
         requestPermissionLauncher.launch(permission)
     }
 
-    private fun setUpRecyclerView(list: List<File>, mediaManagerRecyclerView: RecyclerView) {
+    private fun setUpRecyclerView(
+        list: List<File>,
+        mediaManagerRecyclerView: RecyclerView,
+        videoView: VideoView
+    ) {
 
-        adapter = MediaListAdapter(onDeleteClicked = { file ->
-            viewModel.deleteFile(file)
-        }, onMoveClicked = {
-            tempFile = it
-            viewModel.copyFileToDownloadDirectory(it)
-
-        })
+        adapter = MediaListAdapter(
+            onDeleteClicked = {
+                viewModel.deleteFile(it)
+            },
+            onMoveClicked = {
+                tempFile = it
+                viewModel.copyFileToDownloadDirectory(it)
+            },
+            onMediaClicked = {
+                setupPlayer(it, videoView)
+            })
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
         adapter?.submitList(list)
 
+    }
+
+    private fun setupPlayer(file: File, videoView: VideoView) {
+        videoView.visibility = View.VISIBLE
+        videoView.setVideoURI(Uri.fromFile(file))
+        videoView.start()
     }
 
     private fun failureCopyDialog(tempFile: File?) {
@@ -165,4 +184,6 @@ class MediaManagerFragment : Fragment() {
 
         alert.show()
     }
+
+
 }
