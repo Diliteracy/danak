@@ -3,21 +3,21 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="400dp"
-    android:layout_height="350dp"
-    android:layout_gravity="bottom"
+    android:layout_height="wrap_content"
     android:maxWidth="400dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_active_user"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/div_user_list">
+        android:layout_alignParentTop="true">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tw_active_user_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginVertical="8dp"
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:singleLine="true"
@@ -34,19 +34,20 @@
         android:id="@+id/div_user_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/cl_active_list" />
+        android:layout_below="@id/cl_active_user" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_active_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/div_list_password">
+        android:layout_below="@id/div_user_list">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/tw_active_list_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginVertical="6dp"
             android:ellipsize="marquee"
             android:marqueeRepeatLimit="marquee_forever"
             android:singleLine="true"
@@ -74,7 +75,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="12dp"
             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/lpi_list_progress"
@@ -88,14 +89,15 @@
         android:id="@+id/div_list_password"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/txt_advance_setting_title" />
+        android:layout_below="@id/cl_active_list" />
 
     <TextView
         android:id="@+id/txt_advance_setting_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/til_advanced_settings_answer"
-        android:paddingEnd="16dp"
+        android:layout_below="@+id/div_list_password"
+        android:paddingTop="4dp"
+        android:paddingEnd="12dp"
         android:text="@string/enter_Advanced_settings"
         android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
 
@@ -104,8 +106,8 @@
         style="?attr/textInputOutlinedDenseStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/bt_settings_submit"
-        android:layout_marginHorizontal="16dp"
+        android:layout_below="@id/txt_advance_setting_title"
+        android:layout_marginHorizontal="12dp"
         android:layout_marginTop="8dp"
         app:boxBackgroundMode="filled"
         app:errorEnabled="true"
@@ -125,9 +127,9 @@
         android:id="@+id/bt_settings_submit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginVertical="8dp"
+        android:layout_below="@+id/til_advanced_settings_answer"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="4dp"
         android:text="@string/submit" />
 
 </RelativeLayout>
