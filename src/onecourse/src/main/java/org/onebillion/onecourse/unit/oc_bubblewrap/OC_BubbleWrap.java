@@ -503,10 +503,10 @@ public class OC_BubbleWrap extends OC_SectionController
         earthMap.hide();
         attachControl(earthMap);
         OBControl pin = objectDict.get("earthmap_pin");
+        pin.setScale(0.5f);
         pin.setZPosition(51);
         pin.setAnchorPoint(new PointF(0.5f, 1));
-        pin.setPosition(OB_Maths.locationForRect(pinLoc, earthMap.frame));
-
+        pin.setPosition(OB_Maths.locationForRect(pinLoc, earthMap.frame()));
     }
 
     public void showPhase1() throws Exception
