@@ -1,6 +1,8 @@
 package org.danakapp.danak.feature.media_management.presentation
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -12,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -22,14 +25,15 @@ import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
 import java.io.File
+import java.lang.Exception
+
 
 /**
 MediaManagerFragment is a Fragment that displays a list of media files and allows the user to delete and copy them.
@@ -115,7 +119,7 @@ class MediaManagerFragment : Fragment() {
     }
 
     private fun shouldDisplayProgressBar(progressBar: ProgressBar, shouldDisplay: Boolean) {
-            progressBar.visibility = if (shouldDisplay) View.VISIBLE else View.GONE
+        progressBar.visibility = if (shouldDisplay) View.VISIBLE else View.GONE
     }
 
     private fun displayEmptyList(emptyListTxt: TextView) {
@@ -146,16 +150,36 @@ class MediaManagerFragment : Fragment() {
 
     private fun setUpRecyclerView(list: List<File>, mediaManagerRecyclerView: RecyclerView) {
 
-        adapter = MediaListAdapter(onDeleteClicked = { file ->
-            viewModel.deleteFile(file)
-        }, onMoveClicked = {
-            tempFile = it
-            viewModel.copyFileToDownloadDirectory(it)
+        adapter = MediaListAdapter(
+            onDeleteClicked = { file ->
+                viewModel.deleteFile(file)
+            },
+            onShareClicked = {
+                shareFile(it)
+            },
+            onMoveClicked = {
+                tempFile = it
+                viewModel.copyFileToDownloadDirectory(it)
 
-        })
+            })
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         adapter?.submitList(list)
+
+    }
+
+    private fun shareFile(file: File) {
+        val sharingIntent = Intent(Intent.ACTION_SEND)
+        sharingIntent.type = "video/*"
+        val fileUri = FileProvider.getUriForFile(
+            requireContext(),
+            BuildConfig.APPLICATION_ID + ".provider",
+            file
+        )
+        sharingIntent.putExtra(Intent.EXTRA_STREAM, fileUri)
+
+        startActivity(Intent.createChooser(sharingIntent, "share file with"))
+
 
     }
 

@@ -1,7 +1,6 @@
 package org.danakapp.danak.feature.media_management.presentation.adapter
 
 import android.graphics.BitmapFactory
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +24,8 @@ MediaListAdapter is a class that displays a list of media files in a RecyclerVie
  **/
 class MediaListAdapter(
     private val onMoveClicked: (File) -> Unit,
-    private val onDeleteClicked: (File) -> Unit
+    private val onDeleteClicked: (File) -> Unit,
+    private val onShareClicked: (File) -> Unit,
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -48,6 +48,7 @@ class MediaListAdapter(
         return MediaAdapterHolder(
             onMoveClicked,
             onDeleteClicked,
+            onShareClicked,
             LayoutInflater.from(parent.context).inflate(
                 R.layout.item_media_list,
                 parent,
@@ -77,12 +78,14 @@ class MediaListAdapter(
     class MediaAdapterHolder(
         private val onMoveClicked: (File) -> Unit,
         private val onDeleteClicked: (File) -> Unit,
+        private val onShareClicked: (File) -> Unit,
         private val view: View
     ) : RecyclerView.ViewHolder(view) {
 
         fun bind(item: File) = with(view) {
             val fileImage = itemView.findViewById<ImageView>(R.id.mediaManager_image)
             val moveIcon = itemView.findViewById<ImageView>(R.id.mediaManager_move)
+            val shareIcon = itemView.findViewById<ImageView>(R.id.mediaManager_share)
             val deleteIcon = itemView.findViewById<ImageView>(R.id.mediaManager_delete)
             val filename = itemView.findViewById<TextView>(R.id.filename)
             filename.text = item.name
@@ -96,6 +99,9 @@ class MediaListAdapter(
 
             deleteIcon.setOnClickListener {
                 onDeleteClicked.invoke(item)
+            }
+            shareIcon.setOnClickListener {
+                onShareClicked.invoke(item)
             }
 
         }
