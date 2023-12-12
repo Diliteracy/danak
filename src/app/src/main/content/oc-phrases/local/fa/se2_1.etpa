@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="ریسمانِ بادکنکِ پویان از دست‌اش رها شد و به آسمان رفت.">
+	<timings text="ریسمانِ بادکنکِ پویان از دستش رها شد و به آسمان رفت.">
 		<timing id="0" start="0.493424" end="1.8053514739229024" text="ریسمانِ" />
 		<timing id="1" start="1.944671" end="3.1172789115646258" text="بادکنکِ" />
 		<timing id="2" start="3.186938775510204" end="4.289886621315193" text="پویان" />
 		<timing id="3" start="4.405986" end="4.66140589569161" text="از" />
-		<timing id="4" start="4.690430839002268" end="5.572789115646258" text="دست‌اش" />
+		<timing id="4" start="4.690430839002268" end="5.572789115646258" text="دستش" />
 		<timing id="5" start="5.729523" end="6.292607709750567" text="رها" />
 		<timing id="6" start="6.313721" end="6.813721" text="شد" />
 		<timing id="7" start="7.111111111111111" end="7.320090702947846" text="و" />

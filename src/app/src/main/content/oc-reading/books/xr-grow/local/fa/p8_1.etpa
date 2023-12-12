@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="سپس دانه را داخل آن گودال گذاشت و در اطراف‌اش آب پاشید.">
+	<timings text="سپس دانه را داخل آن گودال گذاشت و در اطرافش آب پاشید.">
 		<timing id="0" start="0" end="0.6610430839002267" text="سپس" />
 		<timing id="1" start="0.901224" end="1.3380498866213153" text="دانه" />
 		<timing id="2" start="1.363446" end="1.496235827664399" text="را" />
@@ -11,7 +11,7 @@
 		<timing id="6" start="2.716009" end="3.234829931972789" text="گذاشت" />
 		<timing id="7" start="3.4996825396825395" end="3.6607709750566895" text="و" />
 		<timing id="8" start="3.683265" end="3.8726530612244896" text="در" />
-		<timing id="9" start="3.905593" end="4.776780045351474" text="اطراف‌اش" />
+		<timing id="9" start="3.905593" end="4.776780045351474" text="اطرافش" />
 		<timing id="10" start="4.802682" end="5.084444444444444" text="آب" />
 		<timing id="11" start="5.13814" end="6.019773242630386" text="پاشید" />
 	</timings>

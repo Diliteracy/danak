@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="من به‌سوی یکی از پسرها رفتم و پای‌اش را گاز گرفتم.">
+	<timings text="من به‌سوی یکی از پسرها رفتم و پایش را گاز گرفتم.">
 		<timing id="0" start="0" end="0.29532879818594104" text="من"/>
 		<timing id="1" start="0.315175" end="0.7502947845804989" text="به‌سوی"/>
 		<timing id="2" start="0.761179" end="1.0536054421768708" text="یکی"/>
@@ -9,7 +9,7 @@
 		<timing id="4" start="1.395374" end="1.9294331065759638" text="پسرها"/>
 		<timing id="5" start="1.9388662131519274" end="2.414875283446712" text="رفتم"/>
 		<timing id="6" start="2.699319" end="2.9082993197278912" text="و"/>
-		<timing id="7" start="2.959818" end="3.4053514739229023" text="پای‌اش"/>
+		<timing id="7" start="2.959818" end="3.4053514739229023" text="پایش"/>
 		<timing id="8" start="3.414058" end="3.610702947845805" text="را"/>
 		<timing id="9" start="3.7239" end="4.0141496598639455" text="گاز"/>
 		<timing id="10" start="4.044625" end="4.889251700680272" text="گرفتم"/>

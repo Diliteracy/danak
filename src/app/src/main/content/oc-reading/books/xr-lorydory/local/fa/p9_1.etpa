@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="او همه چیزهایی را که دوست داشت، روی سرتاپای بدن‌اش نقاشی کرد. ">
+	<timings text="او همه چیزهایی را که دوست داشت، روی سرتاپای بدنش نقاشی کرد. ">
 		<timing id="0" start="0" end="0.36643990929705217" text="او"/>
 		<timing id="1" start="0.412154" end="0.9578231292517007" text="همه‌ی"/>
 		<timing id="2" start="0.968058" end="1.6210430839002268" text="چیزهایی"/>
@@ -11,7 +11,7 @@
 		<timing id="6" start="2.534603" end="3.034603" text="داشت"/>
 		<timing id="7" start="3.197097" end="3.5192743764172336" text="روی"/>
 		<timing id="8" start="3.5664399092970522" end="4.397278911564626" text="سرتاپای"/>
-		<timing id="9" start="4.413242" end="5.0140589569161" text="بدن‌اش"/>
+		<timing id="9" start="4.413242" end="5.0140589569161" text="بدنش"/>
 		<timing id="10" start="5.0692063492063495" end="5.736054421768707" text="نقاشی"/>
 		<timing id="11" start="5.745021" end="6.2940589569161" text="کرد"/>
 	</timings>

@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="دانا می‌گوید: «پس از خشک شدن‌اش، آن را می‌پوشم.»">
+	<timings text="دانا می‌گوید: «پس از خشک شدنش، آن را می‌پوشم.»">
 		<timing id="0" start="0" end="0.36063492063492064" text="دانا" />
 		<timing id="1" start="0.391111" end="1.0006349206349205" text="می‌گوید" />
 		<timing id="2" start="1.551383" end="1.7473015873015874" text="پس" />
 		<timing id="3" start="1.758911" end="1.8917006802721088" text="از" />
 		<timing id="4" start="1.937414" end="2.1775963718820863" text="خشک" />
-		<timing id="5" start="2.185578231292517" end="2.8067120181405896" text="شدن‌اش" />
+		<timing id="5" start="2.185578231292517" end="2.8067120181405896" text="شدنش" />
 		<timing id="6" start="3.054875" end="3.1528344671201816" text="آن" />
 		<timing id="7" start="3.176054" end="3.340045351473923" text="را" />
 		<timing id="8" start="3.368344" end="4.330521541950113" text="می‌پوشم" />

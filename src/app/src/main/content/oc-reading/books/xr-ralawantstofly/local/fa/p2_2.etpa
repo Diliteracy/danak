@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="او در خیال‌اش در بالای ابرها پرواز می‌کند.">
+	<timings text="او در خیالش در بالای ابرها پرواز می‌کند.">
 		<timing id="0" start="0" end="0.11972789115646258" text="او" />
 		<timing id="1" start="0.126258" end="0.29315192743764173" text="در" />
-		<timing id="2" start="0.322176" end="0.8859863945578231" text="خیال‌اش" />
+		<timing id="2" start="0.322176" end="0.8859863945578231" text="خیالش" />
 		<timing id="3" start="1.111655" end="1.3017687074829931" text="در" />
 		<timing id="4" start="1.325714" end="1.9062131519274377" text="بالای" />
 		<timing id="5" start="1.922176" end="2.5592743764172337" text="ابرها" />

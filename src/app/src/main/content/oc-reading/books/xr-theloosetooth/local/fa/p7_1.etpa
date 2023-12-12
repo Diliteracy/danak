@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="پونه یک تکه زغال پیدا می‌کند و دندان‌اش را به آن می‌چسباند.">
+	<timings text="پونه یک تکه زغال پیدا می‌کند و دندانش را به آن می‌چسباند.">
 		<timing id="0" start="0" end="0.4114285714285714" text="پونه" />
 		<timing id="1" start="0.499954" end="0.7793197278911564" text="یک" />
 		<timing id="2" start="0.810106" end="1.2611337868480725" text="تکه" />
@@ -9,7 +9,7 @@
 		<timing id="4" start="1.837278" end="2.118095238095238" text="پیدا" />
 		<timing id="5" start="2.143492" end="2.643492" text="می‌کند" />
 		<timing id="6" start="2.854603" end="3.0214965986394557" text="و" />
-		<timing id="7" start="3.034684" end="3.6317460317460317" text="دندان‌اش" />
+		<timing id="7" start="3.034684" end="3.6317460317460317" text="دندانش" />
 		<timing id="8" start="3.665124716553288" end="3.790657596371882" text="را" />
 		<timing id="9" start="3.79639" end="3.8987755102040818" text="به" />
 		<timing id="10" start="3.914739" end="4.093242630385488" text="آن" />
