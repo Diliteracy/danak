@@ -8,13 +8,12 @@
     <element id="2" image="2_omid" map="earthmap_west_asia" pinloc="0.48,0.39">
         <title>امید</title>
         <location>فریدون کنار</location>
-        <description>امید آخرین بازمانده‌ی جمعیت غربی درناهای سیبری به تنهایی به ایران می‌آید.
-        </description>
+        <description>صدای خاص این درنا شبیه صدای فلوت است.</description>
     </element>
     <element id="3" image="3_hawksbill_turtle" map="earthmap_west_asia" pinloc="0.51,0.52">
         <title>لاک‌پشت پوزه عقابی</title>
         <location>قشم</location>
-        <description>طول عمر این لاک پشت ها به ۳۰ تا ۵۰ سال می رسد و حدود ۱۰۰ میلیون سال قدمت دارند.</description>
+        <description>این لاک‌پشت‌ها ۱۰۰ میلیون سال است که روی زمین هستند.</description>
     </element>
     <element id="4" image="4_giraffe" map="earthmap_africa" pinloc="0.57,0.77">
         <title>زرافه</title>
@@ -31,15 +30,15 @@
         <location>آفریقای جنوبی</location>
         <description>شترمرغ بزرگ‌ترین پرنده جهان است!</description>
     </element>
-    <element id="7" image="7_iranian_mastigure" map="earthmap_west_asia" pinloc="0.55,0.39">
+    <element id="7" image="7_iranian_mastigure" map="earthmap_west_asia" pinloc="0.52,0.45">
         <title>آگامای دم تیغی ایرانی</title>
-        <location>خراسان</location>
+        <location>رشته کوه‌های البرز و زاگرس</location>
         <description>این حیوان لانه‌های خود را روی تپه‌های ماسه‌ای می‌سازد.</description>
     </element>
     <element id="8" image="8_elephants" map="earthmap_africa" pinloc="0.55,0.86">
         <title>فیل</title>
         <location>آفریقای جنوبی</location>
-        <description>فیل‌ها بزرگ‌ترین حیوانات خشکی در جهان هستند!</description>
+        <description>فیل‌ها بزرگ‌ترین حیوانات خشکی در جهان هستند.</description>
     </element>
     <element id="9" image="9_luristan_newt" map="earthmap_west_asia" pinloc="0.42,0.42">
         <title>سمندر لرستانی</title>
@@ -59,7 +58,7 @@
     <element id="12" image="12_mud_volcano" map="earthmap_west_asia" pinloc="0.56,0.46">
         <title>گِل‌فشان</title>
         <location>سیستان و بلوچستان</location>
-        <description>از دهانه این گِل‌فشان مدام گِل سردی بیرون پرتاب می‌شود.</description>
+        <description>از دهانه‌ی این گِل‌فشان مدام گِل سردی بیرون پرتاب می‌شود.</description>
     </element>
     <element id="13" image="13_jangal_abr" map="earthmap_west_asia" pinloc="0.50,0.38">
         <title>جنگل ابر</title>
@@ -76,7 +75,7 @@
         <location>کوه‌های البرز و زاگرس</location>
         <description>این پرنده قدرتمند می‌تواند در حال پرواز قدرت بسیار زیادی بگیرد.</description>
     </element>
-    <element id="16" image="16_maryam_mirzakhani" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="16" image="16_maryam_mirzakhani" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>مریم میرزاخانی</title>
         <location>تهرانی</location>
         <description>او بسیار سخت‌کوش و تلاشگر بود.</description>
@@ -86,32 +85,32 @@
         <location>گرگان</location>
         <description>او اولین بیمارستان برای کودکان در ایران را ساخت.</description>
     </element>
-    <element id="18" image="18_mahmoud_hessabi" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="18" image="18_mahmoud_hessabi" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>دکتر محمود حسابی</title>
         <location>تهران</location>
         <description>او دانشمند بزرگی بود که اولین دانشگاه ایران را در تهران ساخت.</description>
     </element>
-    <element id="19" image="19_jabbar_baghtcheban" map="earthmap_west_asia" pinloc="0.38,0.33">
+    <element id="19" image="19_jabbar_baghtcheban" map="earthmap_west_asia" pinloc="0.39,0.34">
         <title>جبار باغچه‌بان</title>
         <location>ایروان، ارمنستان</location>
         <description>او آموزگاری بود که الفبای ناشنوایان را ابداع کرد و نخستین مدرسه ناشنوایان را در تبریز تاسیس کرد.</description>
     </element>
-    <element id="20" image="20_ferdowsi_statue" map="earthmap_west_asia" pinloc="0.55,0.37">
-        <title>حکیم ابولقاسم فردوسی</title>
+    <element id="20" image="20_ferdowsi_statue" map="earthmap_west_asia" pinloc="0.54,0.39">
+        <title>حکیم ابوالقاسم فردوسی</title>
         <location>طوس</location>
         <description>کتاب او شاهنامه سی سال طول کشید تا نوشته شود.</description>
     </element>
-    <element id="21" image="21_azar_andami" map="earthmap_west_asia" pinloc="0.44,0.37">
+    <element id="21" image="21_azar_andami" map="earthmap_west_asia" pinloc="0.44,0.38">
         <title>آذر اندامی</title>
         <location>رشت</location>
         <description>او توانست نوعی واکسن برای از بین بردن بیماری وبا بسازد.</description>
     </element>
-    <element id="22" image="22_gholamreza_takhti" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="22" image="22_gholamreza_takhti" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>غلامرضا تختی</title>
         <location>تهران</location>
-        <description>او یک ورزشکار با اخلاق بود.</description>
+        <description>او یک ورزشکار بااخلاق بود.</description>
     </element>
-    <element id="23" image="23_victoria_falls" map="earthmap_africa" pinloc="0.59,0.74">
+    <element id="23" image="23_victoria_falls" map="earthmap_africa" pinloc="0.59,0.75">
         <title>آبشار ویکتوریا</title>
         <location>زامبیا و زیمبابوه</location>
         <description>این بزرگترین آبشار در جهان است.</description>
@@ -151,27 +150,27 @@
         <location>تبریز</location>
         <description>این روستا خانه‌هایی در دل کوه‌هایی مخروطی دارد که بیشتر شکل هرم هستند.</description>
     </element>
-    <element id="31" image="31_azadi_stadium" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="31" image="31_azadi_stadium" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>ورزشگاه آزادی</title>
         <location>تهران</location>
         <description>بسیاری از بازیکنان مشهور اینجا فوتبال بازی کرده‌اند.</description>
     </element>
-    <element id="32" image="32_tehran" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="32" image="32_tehran" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>تهران</title>
         <location>ایران</location>
         <description>تهران پایتخت ایران است.</description>
     </element>
     <element id="33" image="33_urumya_lake" map="earthmap_west_asia" pinloc="0.40,0.37">
-        <title>دریاچه نمک</title>
+        <title>دریاچه‌ی نمک</title>
         <location>ارومیه</location>
-        <description>این دریاچه بزرگ‌ترین دریاچه آب شور در خاورمیانه است.</description>
+        <description>این دریاچه بزرگ‌ترین دریاچه‌ی آب شور در خاورمیانه است.</description>
     </element>
-    <element id="34" image="34_saadat_abad_palace" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="34" image="34_saadat_abad_palace" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>کاخ سعدآباد</title>
         <location>تهران</location>
         <description>پادشاهان ایرانی سال‌های بسیاری اینجا زندگی کردند.</description>
     </element>
-    <element id="35" image="35_nur_forest_park" map="earthmap_west_asia" pinloc="0.47,0.38">
+    <element id="35" image="35_nur_forest_park" map="earthmap_west_asia" pinloc="0.47,0.39">
         <title>جنگل نور</title>
         <location>مازندران</location>
         <description>این جنگل بزرگ‌ترین پارک جنگلی طبیعی در خاورمیانه است.</description>
@@ -186,12 +185,12 @@
         <location>لیبی</location>
         <description>این صحرا بزرگ‌ترین بیابان جهان است. از بسیاری از کشورها عبور می‌کند.</description>
     </element>
-    <element id="38" image="38_crocuses" map="earthmap_west_asia" pinloc="0.50,0.39">
+    <element id="38" image="38_crocuses" map="earthmap_west_asia" pinloc="0.54,0.39">
         <title>گل زعفران</title>
         <location>خراسان رضوی</location>
-        <description>ایران بزرگ‌ترین تولید کننده زعفران در جهان است.</description>
+        <description>ایران بزرگ‌ترین تولیدکننده زعفران در جهان است.</description>
     </element>
-    <element id="39" image="39_surena" map="earthmap_west_asia" pinloc="0.46,0.39">
+    <element id="39" image="39_surena" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>سورنا</title>
         <location>تهران</location>
         <description>این ربات ایرانی می‌تواند بخندد، حرف بزند و به خوبی راه برود.</description>
@@ -221,7 +220,7 @@
         <location>شیراز</location>
         <description>شیشه‌های رنگی پنجره‌های این مسجد و پاشیدن نورهای رنگی روی فرش‌ها در صبح، به شدت دیدنی است.</description>
     </element>
-    <element id="45" image="45_anzali_lagoon" map="earthmap_west_asia" pinloc="0.44,0.37">
+    <element id="45" image="45_anzali_lagoon" map="earthmap_west_asia" pinloc="0.44,0.38">
         <title>تالاب انزلی</title>
         <location>انزلی، گیلان</location>
         <description>این مکان پر از گل‌های نیلوفر آبی و همچنین انواع مختلفی از پرندگان می‌باشد.</description>
@@ -229,12 +228,12 @@
     <element id="46" image="46_hossein_rezazadeh" map="earthmap_west_asia" pinloc="0.43,0.36">
         <title>حسین رضازاده</title>
         <location>اردبیل</location>
-        <description>او دو مدال طلای المپیک در رشته وزنه برداری کسب کرده است!</description>
+        <description>او دو مدال طلای المپیک در رشته وزنه‌برداری کسب کرده است!</description>
     </element>
     <element id="47" image="47_torpedo_sinuspersici" map="earthmap_west_asia" pinloc="0.47,0.52">
-        <title>سفره ماهی برقدار</title>
+        <title>سفره‌ماهی برقدار</title>
         <location>خلیج فارس</location>
-        <description>این سفره ماهی وقتی احساس خطر کند مقدار زیادی برق تولید می‌کند.</description>
+        <description>این سفره‌ماهی وقتی احساس خطر کند مقدار زیادی برق تولید می‌کند.</description>
     </element>
     <element id="48" image="48_flying_fish" map="earthmap_west_asia" pinloc="0.47,0.52">
         <title>پرنده ماهی</title>
@@ -242,7 +241,7 @@
         <description>این ماهی می‌تواند با باله‌های بزرگ خود، از آب بیرون آمده و مدتی را در هوا بپرد.</description>
     </element>
     <element id="49" image="49_caracal" map="earthmap_west_asia" pinloc="0.40,0.36">
-        <title>سیاه گوش ایرانی</title>
+        <title>سیاه‌گوش ایرانی</title>
         <location>آذربایجان شرقی و غربی</location>
         <description>این حیوان به دلیل داشتن موهای سیاه در انتهای گوش‌هایش به این نام شهرت یافته است.</description>
     </element>
