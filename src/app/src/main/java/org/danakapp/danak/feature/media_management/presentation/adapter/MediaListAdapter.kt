@@ -26,6 +26,7 @@ class MediaListAdapter(
     private val onMoveClicked: (File) -> Unit,
     private val onDeleteClicked: (File) -> Unit,
     private val onShareClicked: (File) -> Unit,
+    private val onMediaClicked: (File) -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -46,6 +47,7 @@ class MediaListAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
 
         return MediaAdapterHolder(
+            onMediaClicked,
             onMoveClicked,
             onDeleteClicked,
             onShareClicked,
@@ -76,6 +78,7 @@ class MediaListAdapter(
 
 
     class MediaAdapterHolder(
+        private val onMediaClicked: (File) -> Unit,
         private val onMoveClicked: (File) -> Unit,
         private val onDeleteClicked: (File) -> Unit,
         private val onShareClicked: (File) -> Unit,
@@ -91,6 +94,10 @@ class MediaListAdapter(
             filename.text = item.name
             val thumb = AssetUtils.getThumbOfFile(item)
             fileImage.setImageBitmap(BitmapFactory.decodeFile(thumb?.path ?: ""))
+
+            fileImage.setOnClickListener {
+                onMediaClicked.invoke(item)
+            }
 
 
             moveIcon.setOnClickListener {

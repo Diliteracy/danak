@@ -4,13 +4,13 @@ import android.Manifest
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.VideoView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
@@ -32,7 +32,6 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.presentation.adapter.MediaListAdapter
 import java.io.File
-import java.lang.Exception
 
 
 /**
@@ -58,9 +57,15 @@ class MediaManagerFragment : Fragment() {
         val emptyListTxt = view.findViewById<TextView>(R.id.empty_list_txt)
         val backButton = view.findViewById<AppCompatImageButton>(R.id.back_button)
         val progressBar = view.findViewById<ProgressBar>(R.id.media_manager_progressBar)
+        val videoView = view.findViewById<VideoView>(R.id.VideoView)
 
         backButton.setOnClickListener {
-            findNavController().popBackStack()
+            if (videoView.visibility == View.VISIBLE) {
+                videoView.stopPlayback()
+                videoView.visibility = View.GONE
+
+            } else
+                findNavController().popBackStack()
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -70,7 +75,7 @@ class MediaManagerFragment : Fragment() {
                         if (list.isEmpty())
                             displayEmptyList(emptyListTxt)
                         else
-                            setUpRecyclerView(list, mediaManagerRecyclerView)
+                            setUpRecyclerView(list, mediaManagerRecyclerView, videoView)
                     }
                 }
                 launch {
@@ -148,7 +153,11 @@ class MediaManagerFragment : Fragment() {
         requestPermissionLauncher.launch(permission)
     }
 
-    private fun setUpRecyclerView(list: List<File>, mediaManagerRecyclerView: RecyclerView) {
+    private fun setUpRecyclerView(
+        list: List<File>,
+        mediaManagerRecyclerView: RecyclerView,
+        videoView: VideoView
+    ) {
 
         adapter = MediaListAdapter(
             onDeleteClicked = { file ->
@@ -160,7 +169,9 @@ class MediaManagerFragment : Fragment() {
             onMoveClicked = {
                 tempFile = it
                 viewModel.copyFileToDownloadDirectory(it)
-
+            },
+            onMediaClicked = {
+                setupPlayer(it, videoView)
             })
         mediaManagerRecyclerView.adapter = adapter
         mediaManagerRecyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -179,8 +190,12 @@ class MediaManagerFragment : Fragment() {
         sharingIntent.putExtra(Intent.EXTRA_STREAM, fileUri)
 
         startActivity(Intent.createChooser(sharingIntent, "share file with"))
+    }
 
-
+    private fun setupPlayer(file: File, videoView: VideoView) {
+        videoView.visibility = View.VISIBLE
+        videoView.setVideoURI(Uri.fromFile(file))
+        videoView.start()
     }
 
     private fun failureCopyDialog(tempFile: File?) {
