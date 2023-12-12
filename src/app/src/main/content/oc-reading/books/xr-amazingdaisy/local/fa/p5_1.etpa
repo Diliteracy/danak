@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="شیلا بال‌های‌اش را پشت سر هم تکان می‌داد. اما نمی‌توانست پرواز کند">
+	<timings text="شیلا بال‌هایش را پشت سر هم تکان می‌داد. اما نمی‌توانست پرواز کند">
 		<timing id="0" start="0" end="0.6211337868480725" text="New"/>
 		<timing id="1" start="0.635776" end="1.677641723356009" text="New"/>
 		<timing id="2" start="1.686346" end="2.0027210884353743" text="New"/>

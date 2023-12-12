@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="هومان بلوز قرمز و شلوارک‌ آبی‌اش را از توی کمد درآورد">
+	<timings text="هومان بلوز قرمز و شلوارک‌ آبیش را از توی کمد درآورد">
 		<timing id="0" start="0.162539" end="1.2654875283446712" text="هومان" />
 		<timing id="1" start="1.278833" end="2.211700680272109" text="بلوز" />
 		<timing id="2" start="2.21681" end="3.3436734693877552" text="قرمز" />
 		<timing id="3" start="3.359947" end="3.6629478458049887" text="و" />
 		<timing id="4" start="3.673112" end="4.899410430839002" text="شلوارک‌" />
-		<timing id="5" start="4.920604" end="5.7411337868480725" text="آبی‌اش" />
+		<timing id="5" start="4.920604" end="5.7411337868480725" text="آبیش" />
 		<timing id="6" start="5.755689" end="6.255689" text="را" />
 		<timing id="7" start="6.495782" end="6.8789115646258505" text="از" />
 		<timing id="8" start="6.884189" end="7.575510204081633" text="توی" />

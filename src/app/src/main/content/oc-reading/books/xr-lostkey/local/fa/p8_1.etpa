@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="پدر دوباره به جیب‌های‌اش نگاه می‌کند. بله، کلید آن‌جاست!">
+	<timings text="پدر دوباره به جیب‌هایش نگاه می‌کند. بله، کلید آن‌جاست!">
 		<timing id="0" start="0.04498866213151927" end="0.5413151927437642" text="پدر"/>
 		<timing id="1" start="0.677006" end="1.177006" text="دوباره"/>
 		<timing id="2" start="1.191534" end="1.2930612244897959" text="به"/>
-		<timing id="3" start="1.315622" end="2.0360997732426305" text="جیب‌های‌اش"/>
+		<timing id="3" start="1.315622" end="2.0360997732426305" text="جیب‌هایش"/>
 		<timing id="4" start="2.062235" end="2.36843537414966" text="نگاه"/>
 		<timing id="5" start="2.393814" end="3.0737414965986396" text="می‌کند"/>
 		<timing id="6" start="3.535238" end="4.285532879818594" text="بله"/>

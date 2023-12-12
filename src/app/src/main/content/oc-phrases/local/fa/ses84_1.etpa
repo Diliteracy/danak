@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="اردک جوجه‌های‌اش را گم کرده است.">
+	<timings text="اردک جوجه‌هایش را گم کرده است.">
 		<timing id="0" start="0.534058" end="1.857608834624337" text="اردک" />
-		<timing id="1" start="3.680362" end="5.6250558672872755" text="جوجه‌های‌اش" />
+		<timing id="1" start="3.680362" end="5.6250558672872755" text="جوجه‌هایش" />
 		<timing id="2" start="7.325895" end="8.632018140589569" text="را" />
 		<timing id="3" start="9.572426" end="10.919183673469387" text="گم" />
 		<timing id="4" start="11.691247" end="13.090263036804103" text="کرده" />

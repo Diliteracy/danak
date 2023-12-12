@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="اردک دنبال جوجه‌های‌اش می‌گردد که روباه آنها را گرفته است.">
+	<timings text="اردک دنبال جوجه‌هایش می‌گردد که روباه آنها را گرفته است.">
 		<timing id="0" start="0.510839" end="1.7356916099773243" text="اردک" />
 		<timing id="1" start="3.065034" end="4.77750566893424" text="دنبال" />
-		<timing id="2" start="7.65678" end="9.740794935117496" text="جوجه‌های‌اش" />
+		<timing id="2" start="7.65678" end="9.740794935117496" text="جوجه‌هایش" />
 		<timing id="3" start="12.39365" end="14.187411862020713" text="می‌گردد" />
 		<timing id="4" start="16.909931" end="17.827120181405895" text="که" />
 		<timing id="5" start="19.226122" end="20.69479923738588" text="روباه" />

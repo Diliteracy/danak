@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="مرغ دارد به لانه‌اش می‌رود. او می‌خواهد روی تخم‌های‌اش بخوابد.">
+	<timings text="مرغ دارد به لانه‌اش می‌رود. او می‌خواهد روی تخم‌هایش بخوابد.">
 		<timing id="0" start="0" end="0.3657142857142857" text="مرغ"/>
 		<timing id="1" start="0.381678" end="0.881678" text="دارد"/>
 		<timing id="2" start="0.999909" end="1.1268934240362811" text="به"/>

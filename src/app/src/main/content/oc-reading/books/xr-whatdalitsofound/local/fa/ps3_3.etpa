@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="او پول را در جیب‌اش گذاشت.">
+	<timings text="او پول را در جیبش گذاشت.">
 		<timing id="0" start="0.905578" end="2.008535204739718" text="او" />
 		<timing id="1" start="2.832834" end="3.976417233560091" text="پول" />
 		<timing id="2" start="4.92263" end="6.112653061224489" text="را" />
 		<timing id="3" start="7.987664" end="9.026756140893445" text="در" />
-		<timing id="4" start="10.594104" end="12.144052166787217" text="جیب‌اش" />
+		<timing id="4" start="10.594104" end="12.144052166787217" text="جیبش" />
 		<timing id="5" start="13.606893" end="14.94204081632653" text="گذاشت." />
 	</timings>
 </xml>
