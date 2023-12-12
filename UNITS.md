@@ -1603,6 +1603,24 @@ doodle
 
 First parameters define unit xml and audio target.
 
+## OC_EchoBox
+
+### Example
+
+echobox/words=a1,b1,c1,d1/sentences=a2,b2,c2,d2
+
+### echobox
+
+First parameters define unit xml and audio target.
+
+### words: list
+
+Defines id of words that will be used in the unit. These words are defined in `content/oc-echobox/local/fa/words.xml`.
+
+### sentences: list
+
+Defines id of sentences that will be used in the unit. These sentences are defined in `content/oc-echobox/local/fa/words.xml`.
+
 ## OC_EquationAudioRec
 
 ### Example
