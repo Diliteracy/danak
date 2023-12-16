@@ -95,7 +95,7 @@
         <location>ایروان، ارمنستان</location>
         <description>او آموزگاری بود که الفبای ناشنوایان را ابداع کرد و نخستین مدرسه ناشنوایان را در تبریز تاسیس کرد.</description>
     </element>
-    <element id="20" image="20_ferdowsi_statue" map="earthmap_west_asia" pinloc="0.54,0.39">
+    <element id="20" image="20_ferdowsi_statue" map="earthmap_west_asia" pinloc="0.54,0.40">
         <title>حکیم ابوالقاسم فردوسی</title>
         <location>طوس</location>
         <description>کتاب او شاهنامه سی سال طول کشید تا نوشته شود.</description>
@@ -117,18 +117,18 @@
     </element>
     <element id="24" image="24_lut_desert" map="earthmap_west_asia" pinloc="0.54,0.47">
         <title>کویر لوت</title>
-        <location>سیستان و بلوچستان، کرمان و خراسان جنوبی</location>
+        <location>کرمان، سیستان و بلوچستان، خراسان جنوبی</location>
         <description>این کویر گرم‌ترین نقطه‌ی جهان شناخته شده‌است.</description>
     </element>
     <element id="25" image="25_manjil_wind_farm" map="earthmap_west_asia" pinloc="0.44,0.38">
         <title>نیروگاه بادی منجیل</title>
         <location>منجیل، گیلان</location>
-        <description>این توربین‌های بادی برای تولید برق استفاده می‌شوند.</description>
+        <description>این توربین بادی برای تولید برق استفاده می‌شوند.</description>
     </element>
     <element id="26" image="26_nile_river" map="earthmap_africa" pinloc="0.64,0.20">
         <title>رود نیل</title>
         <location>مصر</location>
-        <description>رود نیل طولانی‌ترین رودخانه‌ی جهان است.</description>
+        <description>رود نیل طولانی‌ترین رود در جهان است.</description>
     </element>
     <element id="27" image="27_ali_sadr_cave" map="earthmap_west_asia" pinloc="0.43,0.41">
         <title>غار علیصدر</title>
@@ -148,12 +148,12 @@
     <element id="30" image="30_kandovan_troglodyte_village" map="earthmap_west_asia" pinloc="0.41,0.36">
         <title>روستای کندوان</title>
         <location>تبریز</location>
-        <description>این روستا خانه‌هایی در دل کوه‌هایی مخروطی دارد که بیشتر شکل هرم هستند.</description>
+        <description>این روستا خانه‌هایی در دل کوه‌هایی مخروطی دارد.</description>
     </element>
     <element id="31" image="31_azadi_stadium" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>ورزشگاه آزادی</title>
         <location>تهران</location>
-        <description>بسیاری از بازیکنان مشهور اینجا فوتبال بازی کرده‌اند.</description>
+        <description>بسیاری از بازیکنان مشهور در اینجا فوتبال بازی کرده‌اند.</description>
     </element>
     <element id="32" image="32_tehran" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>تهران</title>
@@ -185,10 +185,10 @@
         <location>لیبی</location>
         <description>این صحرا بزرگ‌ترین بیابان جهان است. از بسیاری از کشورها عبور می‌کند.</description>
     </element>
-    <element id="38" image="38_crocuses" map="earthmap_west_asia" pinloc="0.54,0.39">
+    <element id="38" image="38_crocuses" map="earthmap_west_asia" pinloc="0.54,0.40">
         <title>گل زعفران</title>
         <location>خراسان رضوی</location>
-        <description>ایران بزرگ‌ترین تولیدکننده زعفران در جهان است.</description>
+        <description>ایران بزرگ‌ترین تولیدکننده‌ی زعفران در جهان است.</description>
     </element>
     <element id="39" image="39_surena" map="earthmap_west_asia" pinloc="0.46,0.41">
         <title>سورنا</title>
@@ -238,7 +238,7 @@
     <element id="48" image="48_flying_fish" map="earthmap_west_asia" pinloc="0.47,0.52">
         <title>پرنده ماهی</title>
         <location>خلیج فارس</location>
-        <description>این ماهی می‌تواند با باله‌های بزرگ خود، از آب بیرون آمده و مدتی را در هوا بپرد.</description>
+        <description>این ماهی می‌تواند با باله‌های بزرگ خود، از آب بیرون آمده و مدتی در هوا بپرد.</description>
     </element>
     <element id="49" image="49_caracal" map="earthmap_west_asia" pinloc="0.40,0.36">
         <title>سیاه‌گوش ایرانی</title>
