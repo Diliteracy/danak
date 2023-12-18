@@ -107,7 +107,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
 
     public String audioForSentence(int sno)
     {
-        return String.format("comp_%s_p_p_%s",currPassage.passageID,sno + 1);
+        return String.format("%scomp_%s_p_p_%s", getPresenterPrefix(), currPassage.passageID, sno + 1);
     }
 
     public void setUpPassage()
