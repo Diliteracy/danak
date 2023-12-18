@@ -1188,21 +1188,21 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc28">
         <passages id="p.passages">
-            <passage id="p.passage_1">یاسمن از مدرسه به خانه برمی گشت.</passage>
-            <passage id="p.passage_2">در راه کرکسی را دید که پرنده ای را روی زمین می کشید</passage>
-            <passage id="p.passage_3">پرنده جیک جیک کنان از دهان کرکس پرواز کرد.</passage>
+            <passage id="p.passage_1">یاسمن از مدرسه به خانه برمی‌گشت.</passage>
+            <passage id="p.passage_2">در راه کرکسی را دید که پرنده‌ای را روی زمین می‌کشید.</passage>
+            <passage id="p.passage_3">پرنده جیک‌جیک‌کنان از دهان کرکس پرواز کرد.</passage>
             <passage id="p.passage_4">یاسمن به دنبال او دوید.</passage>
-            <passage id="p.passage_5">او را تا لانه اش تعقیب کرد.</passage>
-            <passage id="p.passage_6">آن پرنده چهار جوجه بسیار گرسنه در لانه داشت!</passage>
+            <passage id="p.passage_5">او را تا لانه‌اش تعقیب کرد.</passage>
+            <passage id="p.passage_6">آن پرنده چهار جوجه بسیار گرسنه در لانه داشت.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">یاسمن از کجا می آمد؟</question>
+            <question id="q1.question">یاسمن از کجا می‌آمد؟</question>
             <answer id="q1.answer_1">مدرسه</answer>
             <answer id="q1.answer_2">خانه</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">کرکس چه چیزی را روی زمین می کشید؟</question>
+            <question id="q2.question">کرکس چه چیزی را روی زمین می‌کشید؟</question>
             <answer id="q2.answer_1">پرنده</answer>
             <answer id="q2.answer_2">مارمولک</answer>
             <correct id="q2.correct">2</correct>
