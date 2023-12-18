@@ -4,14 +4,14 @@
         <passages id="p.passages">
             <passage id="p.passage_1">روزی روزگاری روباه طلایی بزرگی بود.</passage>
             <passage id="p.passage_2">او در یک غار زندگی می‌کرد.</passage>
-            <passage id="p.passage_3">یک روز، او به پیاده روی رفت و میوه های زیادی را روی درخت انجیر دید.</passage>
-            <passage id="p.passage_4">او یکی یکی همه میوه ها را خورد.</passage>
+            <passage id="p.passage_3">یک روز، او به پیاده‌روی رفت و میوه‌های زیادی را روی درخت انجیر دید.</passage>
+            <passage id="p.passage_4">او یکی‌یکی همه‌ی میوه‌ها را خورد.</passage>
             <passage id="p.passage_5">بعدا، در غار خود، شکم روباه شروع به غاروغور کرد.</passage>
             <passage id="p.passage_6">غار لرزید.</passage>
-            <passage id="p.passage_7">سنگ ریزه ها روی روباه ریختند!</passage>
+            <passage id="p.passage_7">سنگ‌ریزه‌ها روی روباه ریختند!</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">روباه کجا زندگی می کرد؟</question>
+            <question id="q1.question">روباه کجا زندگی می‌کرد؟</question>
             <answer id="q1.answer_1">در غار</answer>
             <answer id="q1.answer_2">روی درخت</answer>
             <correct id="q1.correct">2</correct>
@@ -24,7 +24,7 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">چرا شکم روباه غاروغور کرد؟</question>
-            <answer id="q3.answer_1">چون او همه میوه ها را خورده است</answer>
+            <answer id="q3.answer_1">چون او همه‌ی میوه‌ها را خورده است</answer>
             <answer id="q3.answer_2">چون گرسنه بود</answer>
             <correct id="q3.correct">4</correct>
         </qu>
@@ -36,7 +36,7 @@
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چه چیزی روی روباه ریخت؟</question>
-            <answer id="q5.answer_1">سنگ ریزه غار</answer>
+            <answer id="q5.answer_1">سنگ‌ریزه غار</answer>
             <answer id="q5.answer_2">آب</answer>
             <correct id="q5.correct">7</correct>
         </qu>
@@ -127,8 +127,8 @@
     <cq changetoken="20180717.141517140" id="rc4">
         <passages id="p.passages">
             <passage id="p.passage_1">روزی روزگاری، غول بسیار گرسنه ای بود.</passage>
-            <passage id="p.passage_2">او هر روز سه مزرعه کلم می خورد.</passage>
-            <passage id="p.passage_3">و هر روز بزرگتر می شد.</passage>
+            <passage id="p.passage_2">او هر روز سه مزرعه کلم می‌خورد.</passage>
+            <passage id="p.passage_3">و هر روز بزرگتر می‌شد.</passage>
             <passage id="p.passage_4">در روز اول، قد او به اندازه درختان جنگل بود.</passage>
             <passage id="p.passage_5">روز دوم، او به قد کوه بود.</passage>
             <passage id="p.passage_6">بالاخره پس از خوردن سی مزرعه کلم، در آخر هفته به ماه رسید!
@@ -141,7 +141,7 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">غول هر روز چند مزرعه کلم می خورد؟</question>
+            <question id="q2.question">غول هر روز چند مزرعه کلم می‌خورد؟</question>
             <answer id="q2.answer_1">سه</answer>
             <answer id="q2.answer_2">پنج</answer>
             <correct id="q2.correct">2</correct>
@@ -153,9 +153,7 @@
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">قد
-                غول در روز دوم چقدر بود؟
-            </question>
+            <question id="q4.question">قد غول در روز دوم چقدر بود؟</question>
             <answer id="q4.answer_1">ارتفاع مانند کوه</answer>
             <answer id="q4.answer_2">بلند به عنوان یک خانه</answer>
             <correct id="q4.correct">5</correct>
@@ -170,7 +168,7 @@
     <cq changetoken="20180717.141517140" id="rc5">
         <passages id="p.passages">
             <passage id="p.passage_1">روزی روزگاری مگس قدرتمندی به نام مو وجود داشت.</passage>
-            <passage id="p.passage_2">او توسط یک پرنده ترسناک بزرگ تعقیب می شد.</passage>
+            <passage id="p.passage_2">او توسط یک پرنده ترسناک بزرگ تعقیب می‌شد.</passage>
             <passage id="p.passage_3">مو تار عنکبوت دید.</passage>
             <passage id="p.passage_4">عنکبوت مودار بزرگی آنجا نشسته بود.</passage>
             <passage id="p.passage_5">مو به سرعت از سوراخی در تار عبور کرد.</passage>
@@ -214,22 +212,19 @@
             <passage id="p.passage_1">یک فیل کوچک برای قدم زدن بیرون رفت.</passage>
             <passage id="p.passage_2">او به سمت دریاچه رفت.</passage>
             <passage id="p.passage_3">در راه، او با دو فیل کوچک روبرو شد.</passage>
-            <passage id="p.passage_4">آنها با او به دریاچه رفتند.</passage>
-            <passage id="p.passage_5">در دریاچه، سه فیل با دو فیل کوچک دیگر برخورد کردند که در حال
-                پاشیدن آب
-                و بازی بودند.
-            </passage>
+            <passage id="p.passage_4">آن‌ها با او به دریاچه رفتند.</passage>
+            <passage id="p.passage_5">در دریاچه، سه فیل با دو فیل کوچک دیگر برخورد کردند که در حال پاشیدن آب و بازی بودند.</passage>
             <passage id="p.passage_6">پنج فیل کوچک یک توپ دیدند.</passage>
-            <passage id="p.passage_7">آنها در ساحل فوتبال بازی کردند.</passage>
+            <passage id="p.passage_7">آن‌ها در ساحل فوتبال بازی کردند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی برای پیاده روی رفت؟</question>
+            <question id="q1.question">چه کسی برای پیاده‌روی رفت؟</question>
             <answer id="q1.answer_1">فیل کوچولو</answer>
             <answer id="q1.answer_2">حلزون</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">او به کجا می رفت؟</question>
+            <question id="q2.question">او به کجا می‌رفت؟</question>
             <answer id="q2.answer_1">به دریاچه</answer>
             <answer id="q2.answer_2">پیش مادرش</answer>
             <correct id="q2.correct">2</correct>
@@ -248,7 +243,7 @@
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">پنج فیل کوچک در ساحل چه کردند؟</question>
-            <answer id="q5.answer_1">آنها فوتبال بازی کردند.</answer>
+            <answer id="q5.answer_1">آن‌ها فوتبال بازی کردند.</answer>
             <answer id="q5.answer_2">قایق‌ها را تراشیدند.</answer>
             <correct id="q5.correct">7</correct>
         </qu>
@@ -256,22 +251,17 @@
     <cq changetoken="20180717.141517140" id="rc7">
         <passages id="p.passages">
             <passage id="p.passage_1">پدر در تلاش بود خانه را تمیز کند.</passage>
-            <passage id="p.passage_2">آریا پر سرصدا بود و شلوغ میکرد و اجازه تمیزکاری به پدرش
-                نمیداد.
-            </passage>
+            <passage id="p.passage_2">آریا پر سرصدا بود و شلوغ میکرد و اجازه تمیزکاری به پدرش نمی‌داد.</passage>
             <passage id="p.passage_3">پدر ایده ای داشت.</passage>
-            <passage id="p.passage_4">او گفت: "بیا یک بازی کنیم ، ببینیم چه کسی بهتر میتواند دستمال
-                بکشد."
-            </passage>
-            <passage id="p.passage_5">بنابراین، آریا دوید و دستمالی آورد و سعی کرد مثل پدر تمیز کند.
-            </passage>
+            <passage id="p.passage_4">او گفت: "بیا یک بازی کنیم، ببینیم چه کسی بهتر میتواند دستمال بکشد."</passage>
+            <passage id="p.passage_5">بنابراین، آریا دوید و دستمالی آورد و سعی کرد مثل پدر تمیز کند.</passage>
             <passage id="p.passage_6">ناگهان دستمال را به تابلوی نقاشی خواهرش کشید !</passage>
             <passage id="p.passage_7">تابلو سیاه شد. او دلشکسته به پدر نگاه کرد.</passage>
-            <passage id="p.passage_8">پدر در حالی که لبخند می زد گفت: "اشکالی ندارد".</passage>
-            <passage id="p.passage_9">"فردا دوباره امتحان می کنیم."</passage>
+            <passage id="p.passage_8">پدر در حالی که لبخند می‌زد گفت: "اشکالی ندارد".</passage>
+            <passage id="p.passage_9">"فردا دوباره امتحان می‌کنیم."</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی خانه را تمیز می کرد؟</question>
+            <question id="q1.question">چه کسی خانه را تمیز می‌کرد؟</question>
             <answer id="q1.answer_1">پدر</answer>
             <answer id="q1.answer_2">آریا</answer>
             <correct id="q1.correct">1</correct>
@@ -284,20 +274,18 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">پدر از آریا خواست با هم چه بازی کنند؟</question>
-            <answer id="q3.answer_1">باهم فرش هارا بشویند</answer>
+            <answer id="q3.answer_1">باهم فرش‌هارا بشویند</answer>
             <answer id="q3.answer_2">باهم دستمال بکشند</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">وقتی آریا تابلوی نقاشی را سیاه کثیف کرد چه احساسی داشت؟
-            </question>
+            <question id="q4.question">وقتی آریا تابلوی نقاشی را سیاه کثیف کرد چه احساسی داشت؟</question>
             <answer id="q4.answer_1">دلسرد</answer>
             <answer id="q4.answer_2">خوشحال</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">پدر تصمیم گرفت که با آریا روز بعد چه کاری انجام دهد؟
-            </question>
+            <question id="q5.question">پدر تصمیم گرفت که با آریا روز بعد چه کاری انجام دهد؟</question>
             <answer id="q5.answer_1">دوباره باهم تمیزکاری کنند</answer>
             <answer id="q5.answer_2">تابلوی نقاشی خواهرش را پنهان کنند</answer>
             <correct id="q5.correct">9</correct>
@@ -305,9 +293,9 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc8">
         <passages id="p.passages">
-            <passage id="p.passage_1">مادر بیسکویت ها را روی میز گذاشت.</passage>
+            <passage id="p.passage_1">مادر بیسکویت‌ها را روی میز گذاشت.</passage>
             <passage id="p.passage_2">بوی خوبی داشتند!</passage>
-            <passage id="p.passage_3">احسان برای دسترسی به آنها دست دراز کرد .</passage>
+            <passage id="p.passage_3">احسان برای دسترسی به آن‌ها دست دراز کرد .</passage>
             <passage id="p.passage_4">میز از قد احسان خیلی بلند تر بود!</passage>
             <passage id="p.passage_5">احسان آرزو داشت که بازوانش درازتر باشد.</passage>
             <passage id="p.passage_6">ناگهان لرزشی در انگشتانش احساس کرد.</passage>
@@ -323,7 +311,7 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا احسان به بیسکویت ها نرسید؟</question>
+            <question id="q2.question">چرا احسان به بیسکویت‌ها نرسید؟</question>
             <answer id="q2.answer_1">میز بلند تر از قد احسان بود.</answer>
             <answer id="q2.answer_2">میز شکست.</answer>
             <correct id="q2.correct">4</correct>
@@ -337,7 +325,6 @@
         <qu id="q4.qu">
             <question id="q4.question">دستهای احسان چه شکلی شدند؟</question>
             <answer id="q4.answer_1">دستها بلند شدند.</answer>
-
             <answer id="q4.answer_2">دست‌ها با لکه‌هایی پوشانده شده بود.</answer>
             <correct id="q4.correct">8</correct>
         </qu>
@@ -351,18 +338,17 @@
     <cq changetoken="20180717.141517140" id="rc9">
         <passages id="p.passages">
             <passage id="p.passage_1">نوشین خوشحال بود.</passage>
-            <passage id="p.passage_2">عمویش بابک به دیدن آنها می آمد.</passage>
+            <passage id="p.passage_2">عمویش بابک به دیدن آن‌ها می‌آمد.</passage>
             <passage id="p.passage_3">بویی خاص از بیرون آمد.</passage>
             <passage id="p.passage_4">نوشین به بیرون دوید تا عمو بابک را ملاقات کند.</passage>
-            <passage id="p.passage_5">عمو بابک جعبه بزرگی از پرتقال حمل می کرد.</passage>
-            <passage id="p.passage_6">او جعبه پرتقال را پایین گذاشت و نوشین را در آغوش گرفت.
-            </passage>
+            <passage id="p.passage_5">عمو بابک جعبه بزرگی از پرتقال حمل می‌کرد.</passage>
+            <passage id="p.passage_6">او جعبه پرتقال را پایین گذاشت و نوشین را در آغوش گرفت.</passage>
             <passage id="p.passage_7">او شش پرتقال به نوشین داد.</passage>
             <passage id="p.passage_8">نوشین با برادرش پرتقال به اشتراک گذاشت.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا نوشین خوشحال بود؟</question>
-            <answer id="q1.answer_1">عمو بابک به ملاقات آنها می آمد.</answer>
+            <answer id="q1.answer_1">عمو بابک به ملاقات آن‌ها می‌آمد.</answer>
             <answer id="q1.answer_2">روز جهانی کودک بود.</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
@@ -373,7 +359,7 @@
             <correct id="q2.correct">3,4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">عمو بابک چه چیزی را حمل می کرد؟</question>
+            <question id="q3.question">عمو بابک چه چیزی را حمل می‌کرد؟</question>
             <answer id="q3.answer_1">جعبه پرتقال</answer>
             <answer id="q3.answer_2">جعبه سیب</answer>
             <correct id="q3.correct">5</correct>
@@ -385,7 +371,7 @@
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">نوشین پرتقال ها را با چه کسانی تقسیم کرد؟</question>
+            <question id="q5.question">نوشین پرتقال‌ها را با چه کسانی تقسیم کرد؟</question>
             <answer id="q5.answer_1">برادرش</answer>
             <answer id="q5.answer_2">مادرش</answer>
             <correct id="q5.correct">8</correct>
@@ -440,15 +426,11 @@
             <passage id="p.passage_1">مینا به همراه مبینا قرار بود به دکتر مراجعه کنند.</passage>
             <passage id="p.passage_2">مینا بسیار ترسیده بود.</passage>
             <passage id="p.passage_3">او دکتر را نمی‌شناخت.</passage>
-            <passage id="p.passage_4">مبینا در راه دستش را گرفته بود و همراهی اش می کرد.</passage>
+            <passage id="p.passage_4">مبینا در راه دستش را گرفته بود و همراهی اش می‌کرد.</passage>
             <passage id="p.passage_5">دکتر فرد بسیار خوبی بود.</passage>
-            <passage id="p.passage_6">او به مینا لبخند زد و از او خواست به گوش های او نگاه کند.
-            </passage>
-            <passage id="p.passage_7">سپس چراغ معاینه را روشن کرد و به ترتیب گوش چپ و راست او را
-                معاینه
-                کرد
-            </passage>
-            <passage id="p.passage_8">دکتر گفت: تو باید بیشتر مراقب گوش هایت باشی .</passage>
+            <passage id="p.passage_6">او به مینا لبخند زد و از او خواست به گوش‌های او نگاه کند.</passage>
+            <passage id="p.passage_7">سپس چراغ معاینه را روشن کرد و به ترتیب گوش چپ و راست او را معاینه کرد</passage>
+            <passage id="p.passage_8">دکتر گفت: تو باید بیشتر مراقب گوش‌هایت باشی .</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی با مینا به ملاقات دکتر رفت؟</question>
@@ -486,10 +468,10 @@
             <passage id="p.passage_1">آسیه در ایستگاه اتوبوس منتظر مادرش بود.</passage>
             <passage id="p.passage_2">یک خانم مسن در کنار او ایستاده بود.</passage>
             <passage id="p.passage_3">لباس زرد روشن پوشیده بود.</passage>
-            <passage id="p.passage_4">او گوشواره های زرد رنگ بزرگی داشت.</passage>
+            <passage id="p.passage_4">او گوشواره‌های زرد رنگ بزرگی داشت.</passage>
             <passage id="p.passage_5">او به آسیه گفت که یک هنرمند است.</passage>
             <passage id="p.passage_6">وقتی دختر بود، به سراسر کشور سفر می‌کرد.</passage>
-            <passage id="p.passage_7">او هر چیزی را که می دید می کشید.</passage>
+            <passage id="p.passage_7">او هر چیزی را که می‌دید می‌کشید.</passage>
             <passage id="p.passage_8">آسیه دوست داشت به ماجراهایش گوش دهد اما مادرش رسید.</passage>
         </passages>
         <qu id="q1.qu">
@@ -505,7 +487,7 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">گوشواره های پیرزن چه رنگی بود؟</question>
+            <question id="q3.question">گوشواره‌های پیرزن چه رنگی بود؟</question>
             <answer id="q3.answer_1">رنگ صورتی</answer>
             <answer id="q3.answer_2">رنگ زرد</answer>
             <correct id="q3.correct">4</correct>
@@ -517,7 +499,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آسیه دوست داشت به داستان های بانوی پیر گوش دهد؟</question>
+            <question id="q5.question">آسیه دوست داشت به داستان‌های بانوی پیر گوش دهد؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">8</correct>
@@ -526,11 +508,11 @@
     <cq changetoken="20180717.141517140" id="rc13">
         <passages id="p.passages">
             <passage id="p.passage_1">بهناز در بازار بود.</passage>
-            <passage id="p.passage_2">او برای سالاد سبزیجاتش سس می خرید.</passage>
+            <passage id="p.passage_2">او برای سالاد سبزیجاتش سس می‌خرید.</passage>
             <passage id="p.passage_3">بلافاصله صدای بلند و گوش خراشی شنید .</passage>
-            <passage id="p.passage_4">گاو در بازار می دوید!</passage>
+            <passage id="p.passage_4">گاو در بازار می‌دوید!</passage>
             <passage id="p.passage_5">او همه جا دوید.</passage>
-            <passage id="p.passage_6">او در حال شکستن کلبه ها بود.</passage>
+            <passage id="p.passage_6">او در حال شکستن کلبه‌ها بود.</passage>
             <passage id="p.passage_7">سیب، پرتقال و لوبیا روی زمین پخش شده بود.</passage>
             <passage id="p.passage_8">در نهایت، کشاورز موفق شد او را بگیرد!</passage>
         </passages>
@@ -549,7 +531,7 @@
         <qu id="q3.qu">
             <question id="q3.question">چرا بهناز صدای بلند شنید؟</question>
             <answer id="q3.answer_1">زیرا گاو در حال دویدن بود.</answer>
-            <answer id="q3.answer_2">زیرا او داشت خواب می دید.</answer>
+            <answer id="q3.answer_2">زیرا او داشت خواب می‌دید.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
@@ -570,7 +552,7 @@
             <passage id="p.passage_1">اکرم در حال بازگشت به خانه بود.</passage>
             <passage id="p.passage_2">هوا کم کم تاریک میشد. چیزی به پای او برخورد کرد .</passage>
             <passage id="p.passage_3">او به پایین نگاه کرد . یک اسباب بازی کامیون بود.</passage>
-            <passage id="p.passage_4">از سیم های قدیمی و درب بطری های قرمز ساخته شده بود.</passage>
+            <passage id="p.passage_4">از سیم‌های قدیمی و درب بطری‌های قرمز ساخته شده بود.</passage>
             <passage id="p.passage_5">او آن را برداشت.</passage>
             <passage id="p.passage_6">وقتی به روستا رسید، دخترک گریه می‌کرد.</passage>
             <passage id="p.passage_7">او کامیون خود را گم کرده بود.</passage>
@@ -590,7 +572,7 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">درب بطری ها چه رنگی بودند؟</question>
+            <question id="q3.question">درب بطری‌ها چه رنگی بودند؟</question>
             <answer id="q3.answer_1">قرمز</answer>
             <answer id="q3.answer_2">رنگ زرد</answer>
             <correct id="q3.correct">4</correct>
@@ -610,15 +592,14 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc15">
         <passages id="p.passages">
-            <passage id="p.passage_1">مامان داشت بالای مغازه اش پوستری می کشید.</passage>
+            <passage id="p.passage_1">مامان داشت بالای مغازه اش پوستری می‌کشید.</passage>
             <passage id="p.passage_2">نورا برای کمک رفت.</passage>
             <passage id="p.passage_3">اول، مادر قوطی رنگ سبز را باز کرد.</passage>
             <passage id="p.passage_4">مامان و نورا کل پوستر را سبز کردند.</passage>
-            <passage id="p.passage_5">سپس، در حالی که منتظر خشک شدن رنگ بودند، یک بازی انجام دادند.
-            </passage>
+            <passage id="p.passage_5">سپس، در حالی که منتظر خشک شدن رنگ بودند، یک بازی انجام دادند.</passage>
             <passage id="p.passage_6">سپس مادر قوطی رنگ بنفش را باز کرد.</passage>
             <passage id="p.passage_7">او نام مغازه را با رنگ بنفش نوشت.</passage>
-            <passage id="p.passage_8">خیلی خوب به نظر می رسید!</passage>
+            <passage id="p.passage_8">خیلی خوب به نظر می‌رسید!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">کار مادر چه بود؟</question>
@@ -633,9 +614,9 @@
             <correct id="q2.correct">3,4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چرا آنها بازی کردند؟</question>
-            <answer id="q3.answer_1">آنها منتظر بودند تا رنگ خشک شود.</answer>
-            <answer id="q3.answer_2">آنها نقاشی پوستر را به پایان رساندند.</answer>
+            <question id="q3.question">چرا آن‌ها بازی کردند؟</question>
+            <answer id="q3.answer_1">آن‌ها منتظر بودند تا رنگ خشک شود.</answer>
+            <answer id="q3.answer_2">آن‌ها نقاشی پوستر را به پایان رساندند.</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
@@ -654,12 +635,12 @@
     <cq changetoken="20180717.141517140" id="rc16">
         <passages id="p.passages">
             <passage id="p.passage_1">آمنه کفش خود را گم کرده است.</passage>
-            <passage id="p.passage_2">او شروع به جستجوی آن زیر میز می کند.</passage>
-            <passage id="p.passage_3">او کفشش را زیر میز نمی بیند، اما گربه را می بیند!</passage>
-            <passage id="p.passage_4">سپس، به کاسه میوه نگاه می کند.</passage>
-            <passage id="p.passage_5">او کفشش را آنجا نمی بیند، اما پوست موز را می بیند!</passage>
+            <passage id="p.passage_2">او شروع به جستجوی آن زیر میز می‌کند.</passage>
+            <passage id="p.passage_3">او کفشش را زیر میز نمی‌بیند، اما گربه را می‌بیند!</passage>
+            <passage id="p.passage_4">سپس، به کاسه میوه نگاه می‌کند.</passage>
+            <passage id="p.passage_5">او کفشش را آنجا نمی‌بیند، اما پوست موز را می‌بیند!</passage>
             <passage id="p.passage_6">در نهایت به پای برادرش نگاه می‌کند.</passage>
-            <passage id="p.passage_7">او کفش خود را می بیند!</passage>
+            <passage id="p.passage_7">او کفش خود را می‌بیند!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">آمنه چه چیزی را از دست داده است؟</question>
@@ -668,19 +649,19 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آمنه ابتدا به کجا نگاه می کند؟</question>
+            <question id="q2.question">آمنه ابتدا به کجا نگاه می‌کند؟</question>
             <answer id="q2.answer_1">زیر جدول</answer>
             <answer id="q2.answer_2">روی میز</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">او در زیر میز چه چیزی کشف می کند؟</question>
+            <question id="q3.question">او در زیر میز چه چیزی کشف می‌کند؟</question>
             <answer id="q3.answer_1">گربه</answer>
             <answer id="q3.answer_2">کفشش</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">پوست موز را کجا می بیند؟</question>
+            <question id="q4.question">پوست موز را کجا می‌بیند؟</question>
             <answer id="q4.answer_1">کنار ظرف میوه</answer>
             <answer id="q4.answer_2">زیر جدول</answer>
             <correct id="q4.correct">4,5</correct>
@@ -695,19 +676,17 @@
     <cq changetoken="20180717.141517140" id="rc17">
         <passages id="p.passages">
             <passage id="p.passage_1">در پشت بام خانه آقای عابدی سوراخی وجود دارد.</passage>
-            <passage id="p.passage_2">باران از داخل سوراخ وارد اتاق میشود</passage>
+            <passage id="p.passage_2">باران از داخل سوراخ وارد اتاق می‌شود</passage>
             <passage id="p.passage_3">اوه!</passage>
-            <passage id="p.passage_4">باران روی کتاب او “شاهنامه “می بارد.</passage>
+            <passage id="p.passage_4">باران روی کتاب او “شاهنامه“ می‌بارد.</passage>
             <passage id="p.passage_5">اکنون تمام صفحات آن از بین رفته است.</passage>
-            <passage id="p.passage_6">وقتی خورشید طلوع می کند، عابدی کتاب خود را آویزان می کند تا
-                خشک شود.
-            </passage>
+            <passage id="p.passage_6">وقتی خورشید طلوع می‌کند، عابدی کتاب خود را آویزان می‌کند تا خشک شود.</passage>
             <passage id="p.passage_7">وقتی از سر کار به خانه می‌آید، کتابش خشک است.</passage>
             <passage id="p.passage_8">آقای عابدی خوشحال است.</passage>
-            <passage id="p.passage_9">اکنون او می تواند از خواندن شاهنامه لذت ببرد.</passage>
+            <passage id="p.passage_9">اکنون او می‌تواند از خواندن شاهنامه لذت ببرد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چرا در خانه آقای عابدی باران می بارد؟</question>
+            <question id="q1.question">چرا در خانه آقای عابدی باران می‌بارد؟</question>
             <answer id="q1.answer_1">یک سوراخ در سقف آن وجود دارد.</answer>
             <answer id="q1.answer_2">باد شدیدی می‌وزد.</answer>
             <correct id="q1.correct">1,2</correct>
@@ -719,39 +698,33 @@
             <correct id="q2.correct">4,5</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه زمانی آقای عابدی کتاب خود را بیرون آویزان می کند؟
-            </question>
-            <answer id="q3.answer_1">هنگامی که خورشید طلوع می کند</answer>
-            <answer id="q3.answer_2">هنگامی که باران شروع می شود</answer>
+            <question id="q3.question">چه زمانی آقای عابدی کتاب خود را بیرون آویزان می‌کند؟</question>
+            <answer id="q3.answer_1">هنگامی که خورشید طلوع می‌کند</answer>
+            <answer id="q3.answer_2">هنگامی که باران شروع می‌شود</answer>
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">در زمانی که آقای عابدی سر کار است کتاب چگونه می شود؟
-            </question>
-            <answer id="q4.answer_1">خشک می شود.</answer>
-            <answer id="q4.answer_2">خیس می شود.</answer>
+            <question id="q4.question">در زمانی که آقای عابدی سر کار است کتاب چگونه می‌شود؟</question>
+            <answer id="q4.answer_1">خشک می‌شود.</answer>
+            <answer id="q4.answer_2">می‌شکند.</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چرا آقای عابدی خوشحال است؟</question>
-            <answer id="q5.answer_1">او می تواند داستان خود را بخواند.</answer>
-            <answer id="q5.answer_2">دوباره باران می بارد.</answer>
+            <answer id="q5.answer_1">او می‌تواند داستان خود را بخواند.</answer>
+            <answer id="q5.answer_2">دوباره باران می‌بارد.</answer>
             <correct id="q5.correct">8,9</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="rc18">
         <passages id="p.passages">
             <passage id="p.passage_1">در روستای شادی پیرمردی است.</passage>
-            <passage id="p.passage_2">او تنها زندگی می کند و همه در روستا او را دوست دارند.
-            </passage>
-            <passage id="p.passage_3">او به مینو کمک کرد تا وقتی دستش شکسته است، وسایلش را حمل کند.
-            </passage>
-            <passage id="p.passage_4">او به سارا کمک کرد دوچرخه‌اش را که خراب شده بود تعمیر کند.
-            </passage>
+            <passage id="p.passage_2">او تنها زندگی می‌کند و همه در روستا او را دوست دارند.</passage>
+            <passage id="p.passage_3">او به مینو کمک کرد تا وقتی دستش شکسته است، وسایلش را حمل کند.</passage>
+            <passage id="p.passage_4">او به سارا کمک کرد دوچرخه‌اش را که خراب شده بود تعمیر کند.</passage>
             <passage id="p.passage_5">او به آریا خواندن را آموخت.</passage>
-            <passage id="p.passage_6">او همیشه هنگام مهمانی شعر می خواند .</passage>
-            <passage id="p.passage_7">شادی پیرمرد را دوست دارد زیرا برای او داستان می‌گوید.
-            </passage>
+            <passage id="p.passage_6">او همیشه هنگام مهمانی شعر می‌خواند.</passage>
+            <passage id="p.passage_7">شادی پیرمرد را دوست دارد زیرا برای او داستان می‌گوید.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">آیا مردم روستا پیرمرد را دوست دارند؟</question>
@@ -772,61 +745,55 @@
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">پیرمرد در مراسم چه می کند؟</question>
-            <answer id="q4.answer_1">او بازی می کند.</answer>
-            <answer id="q4.answer_2">او می خوابد.</answer>
+            <question id="q4.question">پیرمرد در مراسم چه می‌کند؟</question>
+            <answer id="q4.answer_1">او بازی می‌کند.</answer>
+            <answer id="q4.answer_2">او می‌خوابد.</answer>
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چرا شادی پیرمرد را دوست دارد؟</question>
-            <answer id="q5.answer_1">زیرا او داستانی را برای شادی تعریف می کند</answer>
+            <answer id="q5.answer_1">زیرا او داستانی را برای شادی تعریف می‌کند</answer>
             <answer id="q5.answer_2">زیرا او دوچرخه خود را ساخته است</answer>
             <correct id="q5.correct">7</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="rc19">
         <passages id="p.passages">
-            <passage id="p.passage_1">روزی روزگاری سوسن و علی به مادرش در فروش گوجه فرنگی کمک
-                میکردند.
-            </passage>
-            <passage id="p.passage_2">علی مادرش را هنگامی که گوجه‌ها را در بسته‌ها مرتب می‌کرد تماشا
-                کرد .
-            </passage>
+            <passage id="p.passage_1">روزی روزگاری سوسن و علی به مادرش در فروش گوجه‌فرنگی کمک می‌کردند.</passage>
+            <passage id="p.passage_2">علی مادرش را هنگامی که گوجه‌ها را در بسته‌ها مرتب می‌کرد تماشا کرد.</passage>
             <passage id="p.passage_3">سپس از او تقلید کرد.</passage>
-            <passage id="p.passage_4">اول، گوجه هایش روی زمین افتاد!</passage>
-            <passage id="p.passage_5">مادر به او خندید و به او کمک کرد تا آنها را به خوبی بچیند.
-            </passage>
-            <passage id="p.passage_6">چیزی نگذشت که اولین مشتری آنها وارد شد.</passage>
-            <passage id="p.passage_7">مامان پول را گرفت و سوسن گوجه فرنگی ها را شمرد.</passage>
-            <passage id="p.passage_8">مشتری از آنها بسیار راضی بود!</passage>
+            <passage id="p.passage_4">اول، گوجه‌هایش روی زمین افتاد!</passage>
+            <passage id="p.passage_5">مادر به او خندید و به او کمک کرد تا آن‌ها را به خوبی بچیند.</passage>
+            <passage id="p.passage_6">چیزی نگذشت که اولین مشتری آن‌ها وارد شد.</passage>
+            <passage id="p.passage_7">مامان پول را گرفت و سوسن گوجه‌فرنگی‌ها را شمرد.</passage>
+            <passage id="p.passage_8">مشتری از آن‌ها بسیار راضی بود!</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">سوسن و مادرش چه می فروختند؟</question>
-            <answer id="q1.answer_1">گوجه فرنگی</answer>
+            <question id="q1.question">سوسن و مادرش چه می‌فروختند؟</question>
+            <answer id="q1.answer_1">گوجه‌فرنگی</answer>
             <answer id="q1.answer_2">آناناس</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">علی اولین بار گوجه ها را چه کرد؟</question>
+            <question id="q2.question">علی اولین بار گوجه‌ها را چه کرد؟</question>
             <answer id="q2.answer_1">روی زمین ریخت.</answer>
             <answer id="q2.answer_2">در چاهی ریخت.</answer>
             <correct id="q2.correct">4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آیا مادر به علی کمک کرد تا گوجه فرنگی ها را خوب بچینند؟
-            </question>
+            <question id="q3.question">آیا مادر به علی کمک کرد تا گوجه‌فرنگی‌ها را خوب بچینند؟</question>
             <answer id="q3.answer_1">بله</answer>
             <answer id="q3.answer_2">خیر</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">هنگام ورود اولین مشتری، سوسن چه کرد؟</question>
-            <answer id="q4.answer_1">او گوجه فرنگی ها را شمرد.</answer>
+            <answer id="q4.answer_1">او گوجه‌فرنگی‌ها را شمرد.</answer>
             <answer id="q4.answer_2">او پول را شمرد.</answer>
             <correct id="q4.correct">6,7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا مشتری گوجه فرنگی دوست داشت؟</question>
+            <question id="q5.question">آیا مشتری گوجه‌فرنگی دوست داشت؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">8</correct>
@@ -835,20 +802,12 @@
     <cq changetoken="20180717.141517140" id="rc20">
         <passages id="p.passages">
             <passage id="p.passage_1">مانی سعی داشت دوچرخه سواری کند.</passage>
-            <passage id="p.passage_2">اومرتب زمین میخورد و می افتاد او همچنان ادامه داد تا اینکه
-                عصبانی
-                شد.
-            </passage>
-            <passage id="p.passage_3">خواهرش تینا قبلاً می توانست دوچرخه سواری کند.</passage>
-            <passage id="p.passage_4">هنگامی که تینا در حال رانندگی در جاده بود، صدای فریاد مانی را
-                شنید.
-            </passage>
+            <passage id="p.passage_2">اومرتب زمین می‌خورد و می‌افتاد او همچنان ادامه داد تا اینکه عصبانی شد.</passage>
+            <passage id="p.passage_3">خواهرش تینا قبلاً می‌توانست دوچرخه سواری کند.</passage>
+            <passage id="p.passage_4">هنگامی که تینا در حال رانندگی در جاده بود، صدای فریاد مانی را شنید.</passage>
             <passage id="p.passage_5">او به جایی که مانی است رانندگی کرد.</passage>
             <passage id="p.passage_6">او دوچرخه مانی را در حالی که سوار آن بود ، نگه داشت.</passage>
-            <passage id="p.passage_7">تینا با حوصله دوچرخه سواری را به برادرش یاد داد، مانی با
-                خوشحالی
-                دوچرخه سواری کرد اما اینبار دیگر زمین نخورد .
-            </passage>
+            <passage id="p.passage_7">تینا با حوصله دوچرخه سواری را به برادرش یاد داد، مانی با خوشحالی دوچرخه سواری کرد اما اینبار دیگر زمین نخورد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی سعی داشت دوچرخه سواری کند؟</question>
@@ -858,14 +817,13 @@
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">چرا مانی عصبانی شد؟</question>
-            <answer id="q2.answer_1">او مرتباً زمین می خورد.</answer>
+            <answer id="q2.answer_1">او مرتباً زمین می‌خورد.</answer>
             <answer id="q2.answer_2">دوچرخه او بسیار کوچک بود.</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه کسی قبلاً می توانست دوچرخه سواری کند؟</question>
+            <question id="q3.question">چه کسی قبلاً می‌توانست دوچرخه سواری کند؟</question>
             <answer id="q3.answer_1">تینا</answer>
-            داریم
             <answer id="q3.answer_2">علی</answer>
             <correct id="q3.correct">3</correct>
         </qu>
@@ -886,22 +844,21 @@
         <passages id="p.passages">
             <passage id="p.passage_1">برادر عاطفه در حال خوردن سیب بود.</passage>
             <passage id="p.passage_2">شیرین و آبدار بود.</passage>
-            <passage id="p.passage_3">عاطفه قبلاً سیب خود را خورده بود اما بیشتر می خواست.</passage>
-            <passage id="p.passage_4">وقتی خاله نگاه نمی‌کرد، عاطفه سیب برادرش را از دستانش ربود.
-            </passage>
+            <passage id="p.passage_3">عاطفه قبلاً سیب خود را خورده بود اما بیشتر می‌خواست.</passage>
+            <passage id="p.passage_4">وقتی خاله نگاه نمی‌کرد، عاطفه سیب برادرش را از دستانش ربود.</passage>
             <passage id="p.passage_5">برادرش شروع به گریه کرد.</passage>
             <passage id="p.passage_6">وقتی خاله برگشت، خیلی عصبانی شد.</passage>
             <passage id="p.passage_7">عاطفه به سرعت سیب را پس داد و عذرخواهی کرد.</passage>
             <passage id="p.passage_8">احساس بدی داشت.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی سیب می خورد؟</question>
+            <question id="q1.question">چه کسی سیب می‌خورد؟</question>
             <answer id="q1.answer_1">برادر عاطفه</answer>
             <answer id="q1.answer_2">خاله</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">عاطفه چه می خواست؟</question>
+            <question id="q2.question">عاطفه چه می‌خواست؟</question>
             <answer id="q2.answer_1">سیب برادرش</answer>
             <answer id="q2.answer_2">موز</answer>
             <correct id="q2.correct">3</correct>
@@ -910,7 +867,7 @@
             <question id="q3.question">چرا برادر عاطفه شروع به گریه کرد؟</question>
             <answer id="q3.answer_1">زیرا عاطفه سیبش را گرفت</answer>
 
-            <answer id="q3.answer_2">چون عمه او نگاه نمی کرد</answer>
+            <answer id="q3.answer_2">چون عمه او نگاه نمی‌کرد</answer>
             <correct id="q3.correct">4,5</correct>
         </qu>
         <qu id="q4.qu">
@@ -939,7 +896,7 @@
         <qu id="q1.qu">
             <question id="q1.question">چرا سیما نگران بود؟</question>
             <answer id="q1.answer_1">او شنا بلد نبود.</answer>
-            <answer id="q1.answer_2">او از دوستانش می ترسید.</answer>
+            <answer id="q1.answer_2">او از دوستانش می‌ترسید.</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
@@ -955,7 +912,7 @@
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آیا سیما از شنا کردن لذت می برد؟</question>
+            <question id="q4.question">آیا سیما از شنا کردن لذت می‌برد؟</question>
             <answer id="q4.answer_1">بله</answer>
             <answer id="q4.answer_2">خیر</answer>
             <correct id="q4.correct">6</correct>
@@ -973,7 +930,7 @@
             <passage id="p.passage_2">تارا هیچ دوستی در آنجا نداشت.</passage>
             <passage id="p.passage_3">او بچه‌ها را در حال بازی فوتبال تماشا می‌کرد.</passage>
             <passage id="p.passage_4">پیش از این او دوستان بسیاری داشت.</passage>
-            <passage id="p.passage_5">اما یکی از دخترانی که توپ بازی می کرد او را صدا زد.</passage>
+            <passage id="p.passage_5">اما یکی از دخترانی که توپ بازی می‌کرد او را صدا زد.</passage>
             <passage id="p.passage_6">"بیا با ما بازی کن!" او گفت.</passage>
             <passage id="p.passage_7">تارا دوید و به تیم پیوست.</passage>
             <passage id="p.passage_8">او دوستان جدید زیادی پیدا کرد!</passage>
@@ -993,13 +950,13 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">چه کسی او را صدا کرد که برود فوتبال بازی کند؟</question>
-            <answer id="q3.answer_1">بچه ها</answer>
+            <answer id="q3.answer_1">بچه‌ها</answer>
             <answer id="q3.answer_2">مادر</answer>
             <correct id="q3.correct">5,6</correct>
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">تارا چگونه دوستان جدیدی پیدا کرد؟</question>
-            <answer id="q4.answer_1">او با آنها فوتبال بازی کرد.</answer>
+            <answer id="q4.answer_1">او با آن‌ها فوتبال بازی کرد.</answer>
             <answer id="q4.answer_2">او توپ را دزدید.</answer>
             <correct id="q4.correct">7,8</correct>
         </qu>
@@ -1013,24 +970,23 @@
     <cq changetoken="20180717.141517140" id="rc24">
         <passages id="p.passages">
             <passage id="p.passage_1">نادیا و سامان بیرون مشغول بازی بودند.</passage>
-            <passage id="p.passage_2">آنها در حال ساختن خانه کوچکی از چوب بودند.</passage>
+            <passage id="p.passage_2">آن‌ها در حال ساختن خانه کوچکی از چوب بودند.</passage>
             <passage id="p.passage_3">سامان چوبی را در نزدیکی گلها دید.</passage>
             <passage id="p.passage_4">او رفت که چوب را بردارد.</passage>
             <passage id="p.passage_5">"اوه!" سامان گفت.</passage>
             <passage id="p.passage_6">زنبور دست او را گاز گرفت</passage>
             <passage id="p.passage_7">نادیا سامان را به خانه برد.</passage>
             <passage id="p.passage_8">در خانه، پدر یک سیب به سامان داد.</passage>
-            <passage id="p.passage_9">خیلی شیرین بود و سامان فراموش کرد که زنبور او را نیش زده است!
-            </passage>
+            <passage id="p.passage_9">خیلی شیرین بود و سامان فراموش کرد که زنبور او را نیش زده است!</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی بیرون با سامان بازی می کرد؟</question>
+            <question id="q1.question">چه کسی بیرون با سامان بازی می‌کرد؟</question>
             <answer id="q1.answer_1">نادیا</answer>
             <answer id="q1.answer_2">ندا</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آنها چه چیزی می ساختند؟</question>
+            <question id="q2.question">آن‌ها چه چیزی می‌ساختند؟</question>
             <answer id="q2.answer_1">خانه کوچک</answer>
             <answer id="q2.answer_2">صندلی</answer>
             <correct id="q2.correct">2</correct>
@@ -1060,7 +1016,7 @@
             <passage id="p.passage_2">زمین را به لرزه درآورد.</passage>
             <passage id="p.passage_3">مریم فکر کرد که یک کامیون است.</passage>
             <passage id="p.passage_4">نرگس فکر می‌کرد هواپیما است.</passage>
-            <passage id="p.passage_5">جمیله فکر کردبشقاب پرنده است.</passage>
+            <passage id="p.passage_5">جمیله فکر کرد که بشقاب پرنده است.</passage>
             <passage id="p.passage_6">ناگهان چیزی در آسمان پیدا شد.</passage>
             <passage id="p.passage_7">باران از آسمان بارید.</passage>
             <passage id="p.passage_8">صدای بلند دیگری شنیده شد.</passage>
@@ -1073,7 +1029,7 @@
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">مریم فکر کرد چه چیزی صدا را تولید می کند؟</question>
+            <question id="q2.question">مریم فکر کرد چه چیزی صدا را تولید می‌کند؟</question>
             <answer id="q2.answer_1">کامیون</answer>
             <answer id="q2.answer_2">موشک</answer>
             <correct id="q2.correct">3</correct>
@@ -1100,23 +1056,23 @@
     <cq changetoken="20180717.141517140" id="rc26">
         <passages id="p.passages">
             <passage id="p.passage_1">سمیرا و کامران در مزرعه بازی می‌کردند.</passage>
-            <passage id="p.passage_2">مادر به آنها دستور داد که آب بیاورند.</passage>
+            <passage id="p.passage_2">مادر به آن‌ها دستور داد که آب بیاورند.</passage>
             <passage id="p.passage_3">سمیرا و کامران می‌خواستند به بازی ادامه دهند.</passage>
             <passage id="p.passage_4">مادر گفت: " بیایید به سمت چاه برویم ."</passage>
             <passage id="p.passage_5">و او دوید.</passage>
             <passage id="p.passage_6">سمیرا و کامران خندان به دنبال او دویدند.</passage>
             <passage id="p.passage_7">کامران ابتدا وارد شد.</passage>
             <passage id="p.passage_8">مادر گفت: "ابتدا باید چاه را تمیز کنیم".</passage>
-            <passage id="p.passage_9">"اکنون می توانید آب را با خود به خانه ببرید."</passage>
+            <passage id="p.passage_9">"اکنون می‌توانید آب را با خود به خانه ببرید."</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">سمیرا و کامران کجا بازی می کردند؟</question>
+            <question id="q1.question">سمیرا و کامران کجا بازی می‌کردند؟</question>
             <answer id="q1.answer_1">مزرعه</answer>
             <answer id="q1.answer_2">در ساحل</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">مادر از آنها خواست چه کار کنند؟</question>
+            <question id="q2.question">مادر از آن‌ها خواست چه کار کنند؟</question>
             <answer id="q2.answer_1">آب بیاورند</answer>
             <answer id="q2.answer_2">چاه را تمیز کنند</answer>
             <correct id="q2.correct">2</correct>
@@ -1128,10 +1084,9 @@
             <correct id="q3.correct">4,5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">وقتی مادر شروع به دویدن کرد، سمیرا و کامران چه کردند؟
-            </question>
+            <question id="q4.question">وقتی مادر شروع به دویدن کرد، سمیرا و کامران چه کردند؟</question>
             <answer id="q4.answer_1">او را تعقیب کردند.</answer>
-            <answer id="q4.answer_2">آنها به خانه بازگشتند.</answer>
+            <answer id="q4.answer_2">آن‌ها به خانه بازگشتند.</answer>
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
@@ -1145,14 +1100,10 @@
         <passages id="p.passages">
             <passage id="p.passage_1">یک نفر جدید در روستای موسی وجود دارد.</passage>
             <passage id="p.passage_2">او زنی پیر و ساکت است.</passage>
-            <passage id="p.passage_3">هر روز غروب، موسی او را می دید که بیرون از خانه نشسته و مشغول
-                مطالعه
-                است.
-            </passage>
+            <passage id="p.passage_3">هر روز غروب، موسی او را می‌دید که بیرون از خانه نشسته و مشغول مطالعه است.</passage>
             <passage id="p.passage_4">یکشنبه، موسی از او می‌پرسد که چه می‌خواند؟.</passage>
-            <passage id="p.passage_5">زن به او می گوید که در حال خواندن داستانی درباره یک شیر است.
-            </passage>
-            <passage id="p.passage_6">او شروع به خواندن کتاب برای موسی می کند.</passage>
+            <passage id="p.passage_5">زن به او می‌گوید که در حال خواندن داستانی درباره یک شیر است.</passage>
+            <passage id="p.passage_6">او شروع به خواندن کتاب برای موسی می‌کند.</passage>
             <passage id="p.passage_7">اکنون موسی هر هفته به آنجا می‌رود.</passage>
         </passages>
         <qu id="q1.qu">
@@ -1162,13 +1113,13 @@
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">زن هر روز عصر چه می کند؟</question>
-            <answer id="q2.answer_1">مطالعه میکند.</answer>
-            <answer id="q2.answer_2">او بازی می کند.</answer>
+            <question id="q2.question">زن هر روز عصر چه می‌کند؟</question>
+            <answer id="q2.answer_1">مطالعه می‌کند.</answer>
+            <answer id="q2.answer_2">او بازی می‌کند.</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه موقع موسی از زن می پرسد که چه چیزی می خواند؟</question>
+            <question id="q3.question">چه موقع موسی از زن می‌پرسد که چه چیزی می‌خواند؟</question>
             <answer id="q3.answer_1">یکشنبه</answer>
             <answer id="q3.answer_2">سه شنبه</answer>
             <correct id="q3.correct">4</correct>
@@ -1180,7 +1131,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چرا موسی هر هفته زن را ملاقات می کند؟</question>
+            <question id="q5.question">چرا موسی هر هفته زن را ملاقات می‌کند؟</question>
             <answer id="q5.answer_1">گوش دادن به داستان</answer>
             <answer id="q5.answer_2">جستجوی میدان</answer>
             <correct id="q5.correct">6,7</correct>
@@ -1208,8 +1159,8 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">یاسمن هنگام پرواز پرنده چه کرد؟</question>
-            <answer id="q3.answer_1">او به دنبال آن دوید.</answer>
+            <question id="q3.question">هنگام پرواز پرنده، یاسمن چه کرد؟</question>
+            <answer id="q3.answer_1">او به دنبال پرنده دوید.</answer>
             <answer id="q3.answer_2">او به خانه دوید.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
@@ -1229,12 +1180,10 @@
     <cq changetoken="20180717.141517140" id="rc29">
         <passages id="p.passages">
             <passage id="p.passage_1">دارا و سارا در دریاچه در خطر بودند.</passage>
-            <passage id="p.passage_2">آنها سعی می کردند برای شام ماهی بگیرند.</passage>
+            <passage id="p.passage_2">آن‌ها سعی می‌کردند برای شام ماهی بگیرند.</passage>
             <passage id="p.passage_3">دریاچه بسیار خلوت بود.</passage>
-            <passage id="p.passage_4">دارا و سارا ساعت‌ها روی چوب ماندند، اما حتی یک ماهی هم
-                نگرفتند.
-            </passage>
-            <passage id="p.passage_5">در نهایت آنها به خانه بازگشتند.</passage>
+            <passage id="p.passage_4">دارا و سارا ساعت‌ها روی چوب ماندند. اما حتی یک ماهی هم نگرفتند.</passage>
+            <passage id="p.passage_5">در نهایت آن‌ها به خانه بازگشتند.</passage>
             <passage id="p.passage_6">فردا دوباره تلاش خواهند کرد.</passage>
         </passages>
         <qu id="q1.qu">
@@ -1244,7 +1193,7 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آنها چه کار می کردند؟</question>
+            <question id="q2.question">آن‌ها چه کار می‌کردند؟</question>
             <answer id="q2.answer_1">ماهیگیری</answer>
             <answer id="q2.answer_2">خواندن</answer>
             <correct id="q2.correct">2</correct>
@@ -1265,16 +1214,14 @@
     <cq changetoken="20180717.141517140" id="rc30">
         <passages id="p.passages">
             <passage id="p.passage_1">برادر داود و کیانا در حال ازدواج بود.</passage>
-            <passage id="p.passage_2">داود و کیانا می‌خواستند چیز مهم برای جشن گرفتن او آماده کنند.
-            </passage>
-            <passage id="p.passage_3">آنها تصمیم گرفتند برای برادرشان و همسر جدیدش آهنگی بخوانند.
-            </passage>
-            <passage id="p.passage_4">کیانا در حالی که داود می خواند، گیتار می نواخت.</passage>
+            <passage id="p.passage_2">داود و کیانا می‌خواستند چیز مهم برای جشن گرفتن او آماده کنند.</passage>
+            <passage id="p.passage_3">آن‌ها تصمیم گرفتند برای برادرشان و همسر جدیدش آهنگی بخوانند.</passage>
+            <passage id="p.passage_4">کیانا در حالی که داود می‌خواند، گیتار می‌نواخت.</passage>
             <passage id="p.passage_5">آهنگ زیبایی بود و همه در عروسی رقصیدند.</passage>
             <passage id="p.passage_6">برادر داود و کیانا بسیار خوشحال بود.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی ازدواج می کرد؟</question>
+            <question id="q1.question">چه کسی ازدواج می‌کرد؟</question>
             <answer id="q1.answer_1">برادر داود و کیانا</answer>
             <answer id="q1.answer_2">خواهر داود و کیانا</answer>
             <correct id="q1.correct">1</correct>
@@ -1286,7 +1233,7 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه کسی گیتار می نواخت؟</question>
+            <question id="q3.question">چه کسی گیتار می‌نواخت؟</question>
             <answer id="q3.answer_1">کیانا</answer>
             <answer id="q3.answer_2">داود</answer>
             <correct id="q3.correct">4</correct>
@@ -1298,7 +1245,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا برادرشان آن ها را دوست داشت؟</question>
+            <question id="q5.question">آیا برادرشان آن‌ها را دوست داشت؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">6</correct>
@@ -1307,11 +1254,10 @@
     <cq changetoken="20180717.141517140" id="rc31">
         <passages id="p.passages">
             <passage id="p.passage_1">نوشین دوست داشت چیزهایی بسازد.</passage>
-            <passage id="p.passage_2">در یک زمان او خانه های کوچکی با ماسه ساخت.</passage>
-            <passage id="p.passage_3">اما آنها توسط باران شسته شدند.</passage>
-            <passage id="p.passage_4">یک بار با چوب هایی که از زمین بلند کرده بود پرنده ای ساخت.
-            </passage>
-            <passage id="p.passage_5">آنها زیر باران شسته نشدند، اما پرواز نکردند!</passage>
+            <passage id="p.passage_2">در یک زمان او خانه‌های کوچکی با ماسه ساخت.</passage>
+            <passage id="p.passage_3">اما آن‌ها توسط باران شسته شدند.</passage>
+            <passage id="p.passage_4">یک بار با چوب‌هایی که از زمین بلند کرده بود پرنده ای ساخت.</passage>
+            <passage id="p.passage_5">آن‌ها زیر باران شسته نشدند، اما پرواز نکردند!</passage>
             <passage id="p.passage_6">یک روز، نوشین یک ماشین برای خواهرش ساخت.</passage>
             <passage id="p.passage_7">خواهرش آن را دوست داشت!</passage>
         </passages>
@@ -1322,7 +1268,7 @@
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آیا خانه ها از بین رفتند؟</question>
+            <question id="q2.question">آیا خانه‌ها از بین رفتند؟</question>
             <answer id="q2.answer_1">بله</answer>
             <answer id="q2.answer_2">خیر</answer>
             <correct id="q2.correct">3</correct>
@@ -1348,23 +1294,23 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc32">
         <passages id="p.passages">
-            <passage id="p.passage_1">هامون داشت به سمت خانه دوستش می رفت.</passage>
+            <passage id="p.passage_1">هامون داشت به سمت خانه دوستش می‌رفت.</passage>
             <passage id="p.passage_2">یک پروانه نزدیک بینی او پرواز کرد.</passage>
             <passage id="p.passage_3">او در حیاط فرود آمد.</passage>
             <passage id="p.passage_4">هامون ایستاد تا به او نگاه کند.</passage>
-            <passage id="p.passage_5">او بالهای درخشانی داشت.</passage>
+            <passage id="p.passage_5">او بال‌های درخشانی داشت.</passage>
             <passage id="p.passage_6">سیاه و آبی بودند.</passage>
             <passage id="p.passage_7">هامون خم شد و به او نگاه کرد.</passage>
             <passage id="p.passage_8">ناگهان، پروانه دوباره در اوج آسمان پرواز کرد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">هامون به کجا می‌رفت؟</question>
-            <answer id="q1.answer_1">خانه دوستش</answer>
-            <answer id="q1.answer_2">خانه خودش</answer>
+            <answer id="q1.answer_1">خانه‌ی دوستش</answer>
+            <answer id="q1.answer_2">خانه‌ی خودش</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چه چیزی نزدیک بینی هامون پرواز کرد؟</question>
+            <question id="q2.question">چه چیزی نزدیک بینی‌هامون پرواز کرد؟</question>
             <answer id="q2.answer_1">پروانه</answer>
             <answer id="q2.answer_2">مگس</answer>
             <correct id="q2.correct">2</correct>
@@ -1376,13 +1322,13 @@
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">بال های پروانه چه رنگی بود؟</question>
+            <question id="q4.question">بال‌های پروانه چه رنگی بود؟</question>
             <answer id="q4.answer_1">سیاه و آبی</answer>
-            <answer id="q4.answer_2">آبی و قهوه ای</answer>
+            <answer id="q4.answer_2">آبی و قهوه‌ای</answer>
             <correct id="q4.correct">5,6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">وقتی هامون خم شد تا نگاه کند چه اتفاقی افتاد؟</question>
+            <question id="q5.question">وقتی‌هامون خم شد تا نگاه کند چه اتفاقی افتاد؟</question>
             <answer id="q5.answer_1">پروانه پرواز کرد و رفت.</answer>
             <answer id="q5.answer_2">پروانه تغییر رنگ داد.</answer>
             <correct id="q5.correct">7,8</correct>
@@ -1390,8 +1336,7 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc33">
         <passages id="p.passages">
-            <passage id="p.passage_1">سیمین و ثمین وقتی به خانه می رفتند با هم صحبت می کردند.
-            </passage>
+            <passage id="p.passage_1">سیمین و ثمین وقتی به خانه می‌رفتند با هم صحبت می‌کردند.</passage>
             <passage id="p.passage_2">سیمین گفت: "من از تو قوی ترم."</passage>
             <passage id="p.passage_3">ثمین نپذیرفت.</passage>
             <passage id="p.passage_4">او فکر می‌کرد قوی‌تر است.</passage>
@@ -1399,7 +1344,6 @@
             <passage id="p.passage_6">او یک مار بزرگ را نشان داد که در راه بود.</passage>
             <passage id="p.passage_7">او خوش خط و خال و زیبا بود!</passage>
             <passage id="p.passage_8">سیمین و ثمین برگشتند و دویدند.</passage>
-            میا خندید
             <passage id="p.passage_9">"شاید ما هر دو به یک اندازه قوی باشیم."</passage>
         </passages>
         <qu id="q1.qu">
@@ -1409,7 +1353,7 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">ثمین فکر می کرد قوی ترین کیست؟</question>
+            <question id="q2.question">ثمین فکر می‌کرد قوی ترین کیست؟</question>
             <answer id="q2.answer_1">خود</answer>
             <answer id="q2.answer_2">سیمین</answer>
             <correct id="q2.correct">3,4</correct>
@@ -1428,31 +1372,27 @@
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">سیمین و ثمین با دیدن مار چه کردند؟</question>
-            <answer id="q5.answer_1">آنها فرار کردند.</answer>
+            <answer id="q5.answer_1">آن‌ها فرار کردند.</answer>
             <answer id="q5.answer_2">از او عکس گرفتند.</answer>
             <correct id="q5.correct">8</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="rc34">
         <passages id="p.passages">
-            <passage id="p.passage_1">آغاز سال جدید بود و همه در حال آماده کردن خود برای جشن نوروز
-                بودند.
-            </passage>
-            <passage id="p.passage_2">والدین میثاق در حال تهیه یک وعده غذایی برای همه همسایگان خود
-                بودند.
-            </passage>
+            <passage id="p.passage_1">آغاز سال جدید بود و همه در حال آماده کردن خود برای جشن نوروز بودند.</passage>
+            <passage id="p.passage_2">والدین میثاق در حال تهیه یک وعده‌ی غذایی برای همه‌ی همسایگان خود بودند.</passage>
             <passage id="p.passage_3">برادر میثاق و گروهش برای پخش موسیقی خواهند آمد.</passage>
-            <passage id="p.passage_4">میثاق مشتاقانه منتظربرادرش بود.</passage>
+            <passage id="p.passage_4">میثاق مشتاقانه منتظر برادرش بود.</passage>
             <passage id="p.passage_5">او جشن نوروز را دوست دارد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چرا جشنی برگزار می شود؟</question>
+            <question id="q1.question">چرا جشنی برگزار می‌شود؟</question>
             <answer id="q1.answer_1">آغاز سال جدید بود.</answer>
             <answer id="q1.answer_2">برادر میثاق در حال ازدواج بود.</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چه کسی غذا را آماده می کرد؟</question>
+            <question id="q2.question">چه کسی غذا را آماده می‌کرد؟</question>
             <answer id="q2.answer_1">والدین میثاق</answer>
             <answer id="q2.answer_2">همسایگان میثاق</answer>
             <correct id="q2.correct">2</correct>
@@ -1478,43 +1418,40 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc35">
         <passages id="p.passages">
-            <passage id="p.passage_1">یک روز، ترنم یک دانه گوجه فرنگی کشف کرد.</passage>
+            <passage id="p.passage_1">یک روز، ترنم یک دانه گوجه‌فرنگی کشف کرد.</passage>
             <passage id="p.passage_2">خیلی کوچک بود.</passage>
             <passage id="p.passage_3">آن را بیرون از خانه کاشت و آبیاری کرد.</passage>
             <passage id="p.passage_4">یک هفته بعد، در خواب دید!</passage>
-            <passage id="p.passage_5">که هر روز بوته گوجه بزرگ و سبز می شد.</passage>
+            <passage id="p.passage_5">که هر روز بوته گوجه بزرگ و سبز می‌شد.</passage>
             <passage id="p.passage_6">در نهایت، ترنم شاهد تولد گوجه سبز بود.</passage>
-            <passage id="p.passage_7">گوجه‌های سبز رشد کردند و بزرگ شدند تا زمانی که رسیده و قرمز
-                شدند!
-            </passage>
+            <passage id="p.passage_7">گوجه‌های سبز رشد کردند و بزرگ شدند تا زمانی که رسیده و قرمز شدند!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">ترنم چه چیزی کشف کرد؟</question>
-            <answer id="q1.answer_1">بذر گوجه فرنگی</answer>
-            <answer id="q1.answer_2">برگ گیاه گوجه فرنگی</answer>
+            <answer id="q1.answer_1">بذر گوجه‌فرنگی</answer>
+            <answer id="q1.answer_2">برگ گیاه گوجه‌فرنگی</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">عیسی با دانه گوجه فرنگی چه کرد؟</question>
+            <question id="q2.question">عیسی با دانه گوجه‌فرنگی چه کرد؟</question>
             <answer id="q2.answer_1">او آن را کاشت.</answer>
             <answer id="q2.answer_2">او آن را خورد.</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">پس از یک هفته از زمانی که ترنم بذر را کاشت چه اتفاقی افتاد؟
-            </question>
+            <question id="q3.question">پس از یک هفته از زمانی که ترنم بذر را کاشت چه اتفاقی افتاد؟</question>
             <answer id="q3.answer_1">خواب دید.</answer>
             <answer id="q3.answer_2">او دیگر آن را ندید.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">گوجه فرنگی های کوچک چه رنگی بودند؟</question>
+            <question id="q4.question">گوجه‌فرنگی‌های کوچک چه رنگی بودند؟</question>
             <answer id="q4.answer_1">رنگ سبز</answer>
             <answer id="q4.answer_2">قرمز</answer>
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">گوجه فرنگی های رسیده بزرگ چه رنگی بودند؟</question>
+            <question id="q5.question">گوجه‌فرنگی‌های رسیده بزرگ چه رنگی بودند؟</question>
             <answer id="q5.answer_1">قرمز</answer>
             <answer id="q5.answer_2">رنگ سبز</answer>
             <correct id="q5.correct">7</correct>
@@ -1525,10 +1462,8 @@
             <passage id="p.passage_1">مریم یک پسر کوچکتر دارد.</passage>
             <passage id="p.passage_2">اسم او سام است.</passage>
             <passage id="p.passage_3">یک روز، سام حال خوبی نداشت.</passage>
-            <passage id="p.passage_4">صورتش خیلی داغ بود، بنابراین مجبور شد در رختخواب بماند.
-            </passage>
-            <passage id="p.passage_5">او احساس غمگینی می کرد زیرا می خواست برای بازی بیرون برود.
-            </passage>
+            <passage id="p.passage_4">صورتش خیلی داغ بود، بنابراین مجبور شد در رختخواب بماند.</passage>
+            <passage id="p.passage_5">او احساس غمگینی می‌کرد زیرا می‌خواست برای بازی بیرون برود.</passage>
             <passage id="p.passage_6">مریم داستان مورد علاقه خود را انتخاب کرد.</passage>
             <passage id="p.passage_7">او برای سام خواند تا زمانی که بهتر شد.</passage>
         </passages>
@@ -1552,13 +1487,13 @@
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">چرا سام غمگین شد؟</question>
-            <answer id="q4.answer_1">او نمی خواست خانه بماند.</answer>
+            <answer id="q4.answer_1">او نمی‌خواست خانه بماند.</answer>
             <answer id="q4.answer_2">او داستان را دوست نداشت.</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">مریم چه کرد تا سام احساس بهتری کند؟</question>
-            <answer id="q5.answer_1">او داستانی برای او خواند.</answer>
+            <answer id="q5.answer_1">او داستانی برای سام خواند.</answer>
             <answer id="q5.answer_2">او را بیرون آورد.</answer>
             <correct id="q5.correct">6,7</correct>
         </qu>
@@ -1592,7 +1527,7 @@
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">گلی چه می خواست؟</question>
+            <question id="q4.question">گلی چه می‌خواست؟</question>
             <answer id="q4.answer_1">کلاه خودش</answer>
             <answer id="q4.answer_2">یک لباس جدید</answer>
             <correct id="q4.correct">6</correct>
@@ -1606,19 +1541,17 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc38">
         <passages id="p.passages">
-
-            <passage id="p.passage_1">فرزانه و نازگل به دنبال یکدیگر می دویدند.</passage>
-            <passage id="p.passage_2">آنها می دویدند تا به خانه برگردند.</passage>
+            <passage id="p.passage_1">فرزانه و نازگل به دنبال یکدیگر می‌دویدند.</passage>
+            <passage id="p.passage_2">آن‌ها می‌دویدند تا به خانه برگردند.</passage>
             <passage id="p.passage_3">فرزانه جلو بود، اما تلو تلو خورد و افتاد.</passage>
             <passage id="p.passage_4">نازگل خندید و فرار کرد.</passage>
-            <passage id="p.passage_5">فرزانه پس از آمدن به خانه، نمی‌خواست با نازگل صحبت کند.
-            </passage>
+            <passage id="p.passage_5">فرزانه پس از آمدن به خانه، نمی‌خواست با نازگل صحبت کند.</passage>
             <passage id="p.passage_6">از اینکه نازگل به او خندید عصبانی شد.</passage>
             <passage id="p.passage_7">در نهایت نازگل از فرزانه عذرخواهی کرد.</passage>
             <passage id="p.passage_8">فرزانه لبخند زد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">فرزانه و نازگل به کجا می دویدند؟</question>
+            <question id="q1.question">فرزانه و نازگل به کجا می‌دویدند؟</question>
             <answer id="q1.answer_1">در راه خانه</answer>
             <answer id="q1.answer_2">در خانه عمه</answer>
             <correct id="q1.correct">2</correct>
@@ -1632,7 +1565,7 @@
         <qu id="q3.qu">
             <question id="q3.question">چرا فرزانه نخواست با نازگل صحبت کند؟</question>
             <answer id="q3.answer_1">زیرا نازگل به او خندید</answer>
-            <answer id="q3.answer_2">چون گلویش درد می کرد</answer>
+            <answer id="q3.answer_2">چون گلویش درد می‌کرد</answer>
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
@@ -1651,33 +1584,29 @@
     <cq changetoken="20180717.141517140" id="rc39">
         <passages id="p.passages">
             <passage id="p.passage_1">مادر یک پزشک در یک کلینیک است.</passage>
-            <passage id="p.passage_2">او هر روزافراد را معاینه کرده و از سلامت افراد مطمئن می‌شود.
-            </passage>
-            <passage id="p.passage_3">گاهی اوقات، افراد آنقدر مریض هستند که نمی توانند به کلینیک
-                بیایند.
-            </passage>
-            <passage id="p.passage_4">مادر آنها را در خانه‌هایشان ملاقات می‌کند.</passage>
-            <passage id="p.passage_5">به آنها دارو می دهد تا احساس بهتری داشته باشند.</passage>
+            <passage id="p.passage_2">او هر روزافراد را معاینه کرده و از سلامت افراد مطمئن می‌شود.</passage>
+            <passage id="p.passage_3">گاهی اوقات، افراد آنقدر مریض هستند که نمی‌توانند به کلینیک بیایند.</passage>
+            <passage id="p.passage_4">مادر آن‌ها را در خانه‌هایشان ملاقات می‌کند.</passage>
+            <passage id="p.passage_5">به آن‌ها دارو می‌دهد تا احساس بهتری داشته باشند.</passage>
             <passage id="p.passage_6">او پزشک مهربانی است و بیمارانش او را دوست دارند.</passage>
             <passage id="p.passage_7">وقتی علی بزرگ شد، می‌خواهد به مردم نیز کمک کند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">مادر کجا کار می کند؟</question>
+            <question id="q1.question">مادر کجا کار می‌کند؟</question>
             <answer id="q1.answer_1">درمانگاه</answer>
             <answer id="q1.answer_2">بانک</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا مادر با افراد در خانه خود ملاقات می کنند؟</question>
-            <answer id="q2.answer_1">آنها بسیار بیمار هستند، نمی توانند به کلینیک بروند.</answer>
+            <question id="q2.question">چرا مادر با افراد در خانه خود ملاقات می‌کنند؟</question>
+            <answer id="q2.answer_1">آن‌ها بسیار بیمار هستند، نمی‌توانند به کلینیک بروند.</answer>
             <answer id="q2.answer_2">کلینیک بسیار کوچک است.</answer>
             <correct id="q2.correct">3,4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">مادر چه کاری انجام می دهد تا مردم احساس خوبی داشته باشند؟
-            </question>
-            <answer id="q3.answer_1">دارو می دهند.</answer>
-            <answer id="q3.answer_2">او برای آنها کتاب می خواند.</answer>
+            <question id="q3.question">مادر چه کاری انجام می‌دهد تا مردم احساس خوبی داشته باشند؟</question>
+            <answer id="q3.answer_1">دارو می‌دهند.</answer>
+            <answer id="q3.answer_2">او برای آن‌ها کتاب می‌خواند.</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
@@ -1696,13 +1625,12 @@
     <cq changetoken="20180717.141517140" id="rc40">
         <passages id="p.passages">
             <passage id="p.passage_1">مامان و سارا در اتوبوس هستند.</passage>
-            <passage id="p.passage_2">آنها برای دیدن مادر دوستش به شهر می روند.</passage>
-            <passage id="p.passage_3">در ابتدا آنها از بزرگراه عبور می کنند .</passage>
-            <passage id="p.passage_4">سپس ساختمان های بلند زیادی را می بینند.</passage>
-            <passage id="p.passage_5">سارا قبلاً چنین ساختمان های بلندی را ندیده بود.</passage>
-            <passage id="p.passage_6">مادر دوستش به آنها در ایستگاه اتوبوس خوش آمد می گوید.
-            </passage>
-            <passage id="p.passage_7">او محل زندگی خود را به مادر و سارا نشان می دهد.</passage>
+            <passage id="p.passage_2">آن‌ها برای دیدن مادر دوستش به شهر می‌روند.</passage>
+            <passage id="p.passage_3">در ابتدا آن‌ها از بزرگراه عبور می‌کنند .</passage>
+            <passage id="p.passage_4">سپس ساختمان‌های بلند زیادی را می‌بینند.</passage>
+            <passage id="p.passage_5">سارا قبلاً چنین ساختمان‌های بلندی را ندیده بود.</passage>
+            <passage id="p.passage_6">مادر دوستش به آن‌ها در ایستگاه اتوبوس خوش آمد می‌گوید.</passage>
+            <passage id="p.passage_7">او محل زندگی خود را به مادر و سارا نشان می‌دهد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی در اتوبوس است؟</question>
@@ -1711,25 +1639,25 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آنها به کجا می روند؟</question>
+            <question id="q2.question">آن‌ها به کجا می‌روند؟</question>
             <answer id="q2.answer_1">شهر</answer>
             <answer id="q2.answer_2">در خانه</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">اولین بار از کجا عبور می کنند؟</question>
+            <question id="q3.question">اولین بار از کجا عبور می‌کنند؟</question>
             <answer id="q3.answer_1">بزرگراه</answer>
             <answer id="q3.answer_2">ساختمان‌ها</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">پس آنها چه می بینند؟</question>
-            <answer id="q4.answer_1">ساختمان های بلند</answer>
-            <answer id="q4.answer_2">ساختمان های کوتاه</answer>
+            <question id="q4.question">پس آن‌ها چه می‌بینند؟</question>
+            <answer id="q4.answer_1">ساختمان‌های بلند</answer>
+            <answer id="q4.answer_2">ساختمان‌های کوتاه</answer>
             <correct id="q4.correct">4</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چه کسی از آنها را در ایستگاه اتوبوس خوش آمد می گوید؟
+            <question id="q5.question">چه کسی از آن‌ها را در ایستگاه اتوبوس خوش آمد می‌گوید؟
             </question>
             <answer id="q5.answer_1">دوست مادرش</answer>
             <answer id="q5.answer_2">برادر سارا</answer>
@@ -1738,41 +1666,41 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc41">
         <passages id="p.passages">
-            <passage id="p.passage_1">رامین بیرون از خانه اش بازی می کند.</passage>
-            <passage id="p.passage_2">او ردپایی را در مزرعه می بیند.</passage>
-            <passage id="p.passage_3">آنها به چه کسی تعلق دارند؟</passage>
+            <passage id="p.passage_1">رامین بیرون از خانه اش بازی می‌کند.</passage>
+            <passage id="p.passage_2">او ردپایی را در مزرعه می‌بیند.</passage>
+            <passage id="p.passage_3">آن‌ها به چه کسی تعلق دارند؟</passage>
             <passage id="p.passage_4">ردپاها برای خواهرش خیلی بزرگ است.</passage>
             <passage id="p.passage_5">مال مادرش هم نیست، چون مادرش همیشه کفش می‌پوشد.</passage>
             <passage id="p.passage_6">رامین قدم‌ها را تا خانه دنبال می‌کند.</passage>
-            <passage id="p.passage_7">او پدرش را در داخل مزرعه می بیند.</passage>
-            <passage id="p.passage_8">آنها باید ردپای پدر باشند!</passage>
+            <passage id="p.passage_7">او پدرش را در داخل مزرعه می‌بیند.</passage>
+            <passage id="p.passage_8">آن‌ها باید ردپای پدر باشند!</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">رامین کجا بازی می کند؟</question>
+            <question id="q1.question">رامین کجا بازی می‌کند؟</question>
             <answer id="q1.answer_1">بیرون از خانه</answer>
             <answer id="q1.answer_2">درخانه</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">او چه چیزی در میدان می بیند؟</question>
+            <question id="q2.question">او چه چیزی در میدان می‌بیند؟</question>
             <answer id="q2.answer_1">رد پا</answer>
             <answer id="q2.answer_2">پوست موز</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">او از کجا می داند که این رد پای خواهرش نیست؟</question>
+            <question id="q3.question">او از کجا می‌داند که این رد پای خواهرش نیست؟</question>
             <answer id="q3.answer_1">بسیار بزرگ است.</answer>
             <answer id="q3.answer_2">خیلی کوچک است.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">از کجا می داند که این رد پای مادرش نیست؟</question>
+            <question id="q4.question">از کجا می‌داند که این رد پای مادرش نیست؟</question>
             <answer id="q4.answer_1">مادر همیشه کفش می‌پوشد.</answer>
-            <answer id="q4.answer_2">مادر همیشه تنها راه می رود.</answer>
+            <answer id="q4.answer_2">مادر همیشه تنها راه می‌رود.</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آنها ردپای چه کسانی هستند؟</question>
+            <question id="q5.question">آن‌ها ردپای چه کسانی هستند؟</question>
             <answer id="q5.answer_1">پدر</answer>
             <answer id="q5.answer_2">رامین</answer>
             <correct id="q5.correct">8</correct>
@@ -1781,16 +1709,16 @@
     <cq changetoken="20180717.141517140" id="rc42">
         <passages id="p.passages">
             <passage id="p.passage_1">جمال با مادربزرگش زندگی می‌کرد.</passage>
-            <passage id="p.passage_2">آنها از زندگی مشترک لذت می بردند.</passage>
+            <passage id="p.passage_2">آن‌ها از زندگی مشترک لذت می‌بردند.</passage>
             <passage id="p.passage_3">مادربزرگ به جمال یاد داد که غذاهای خوشمزه بپزد.</passage>
-            <passage id="p.passage_4">آنها هنگام تماشای غروب خورشید غذا خوردند.</passage>
-            <passage id="p.passage_5">جمال هر شب برای مادربزرگ داستان می خواند.</passage>
+            <passage id="p.passage_4">آن‌ها هنگام تماشای غروب خورشید غذا خوردند.</passage>
+            <passage id="p.passage_5">جمال هر شب برای مادربزرگ داستان می‌خواند.</passage>
             <passage id="p.passage_6">مادربزرگ دوست داشت به داستان گوش کند.</passage>
             <passage id="p.passage_7">یک بار، جمال و مادربزرگ داستان جدیدی اختراع کردند.</passage>
             <passage id="p.passage_8">جمال داستانی درباره زندگی با یک مادربزرگ نوشت.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">جمال با چه کسی زندگی می کرد؟</question>
+            <question id="q1.question">جمال با چه کسی زندگی می‌کرد؟</question>
             <answer id="q1.answer_1">مادربزرگش</answer>
             <answer id="q1.answer_2">پدرش</answer>
             <correct id="q1.correct">1</correct>
@@ -1809,8 +1737,8 @@
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">جمال هر روز عصر چه می‌کرد؟</question>
-            <answer id="q4.answer_1">او برای مادربزرگ داستان می خواند.</answer>
-            <answer id="q4.answer_2">او شنا میکند.</answer>
+            <answer id="q4.answer_1">او برای مادربزرگ داستان می‌خواند.</answer>
+            <answer id="q4.answer_2">او شنا می‌کند.</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
@@ -1867,14 +1795,9 @@
         <passages id="p.passages">
             <passage id="p.passage_1">ساره در حال آماده شدن برای مدرسه جدید بود.</passage>
             <passage id="p.passage_2">معلمش از او سوالی پرسید.</passage>
-            <passage id="p.passage_3">از ترس اینکه اشتباهی مرتکب شود خیلی می ترسید و نمی‌توانست پاسخ
-                دهد.
-            </passage>
+            <passage id="p.passage_3">از ترس اینکه اشتباهی مرتکب شود خیلی می‌ترسید و نمی‌توانست پاسخ دهد.</passage>
             <passage id="p.passage_4">معلم از کودک دیگری پرسید.</passage>
-            <passage id="p.passage_5">و او پاسخ را اشتباه گرفت، اما معلم بسیار خوب بود و به او کمک
-                کرد تا
-                پاسخ درست را پیدا کند.
-            </passage>
+            <passage id="p.passage_5">و او پاسخ را اشتباه گرفت، اما معلم بسیار خوب بود و به او کمک کرد تا پاسخ درست را پیدا کند.</passage>
             <passage id="p.passage_6">دراین زمان ساره از پاسخ دادن به یک سوال ترسی نداشت.</passage>
         </passages>
         <qu id="q1.qu">
@@ -1890,9 +1813,9 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چرا ساره از پاسخ دادن به سوال می ترسید؟</question>
-            <answer id="q3.answer_1">او می ترسید اشتباه کند.</answer>
-            <answer id="q3.answer_2">او می ترسید با صدای بلند صحبت کند.</answer>
+            <question id="q3.question">چرا ساره از پاسخ دادن به سوال می‌ترسید؟</question>
+            <answer id="q3.answer_1">او می‌ترسید اشتباه کند.</answer>
+            <answer id="q3.answer_2">او می‌ترسید با صدای بلند صحبت کند.</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
@@ -1936,7 +1859,7 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">فاطمه از طاهرچه پرسید؟</question>
-            <answer id="q3.answer_1">او می خواست فوتبال بازی کند</answer>
+            <answer id="q3.answer_1">او می‌خواست فوتبال بازی کند</answer>
             <answer id="q3.answer_2">سن او</answer>
             <correct id="q3.correct">5</correct>
         </qu>
@@ -1956,19 +1879,12 @@
     <cq changetoken="20180717.141517140" id="rc46">
         <passages id="p.passages">
             <passage id="p.passage_1">غفار شاد بود.</passage>
-            <passage id="p.passage_2">برادر کوچکترش کسرا اکنون آنقدر بزرگ بود که از درختان بالا
-                برود.
-            </passage>
+            <passage id="p.passage_2">برادر کوچکترش کسرا اکنون آنقدر بزرگ بود که از درختان بالا برود.</passage>
             <passage id="p.passage_3">غفار به او یاد داد که چگونه یک درخت بکارد.</passage>
-            <passage id="p.passage_4">آنها شروع به کاشتن یک درخت کوچک کردند.</passage>
-            <passage id="p.passage_5">درخت دیگر شاخه های بزرگی داشت که به راحتی می توانستند از
-                آن
-                بالا
-                بروند.
-            </passage>
+            <passage id="p.passage_4">آن‌ها شروع به کاشتن یک درخت کوچک کردند.</passage>
+            <passage id="p.passage_5">درخت دیگر شاخه‌های بزرگی داشت که به راحتی می‌توانستند از آن بالا بروند.</passage>
             <passage id="p.passage_6">سپس درخت بزرگتری کاشتند.</passage>
-            <passage id="p.passage_7">آنها بالای شاخه ها نشستند و به صدای پرندگان گوش دادند.
-            </passage>
+            <passage id="p.passage_7">آن‌ها بالای شاخه‌ها نشستند و به صدای پرندگان گوش دادند.</passage>
             <passage id="p.passage_8">کسرا عاشق کاشتن درخت بود.</passage>
         </passages>
         <qu id="q1.qu">
@@ -1985,12 +1901,12 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">چرا بالا رفتن از درخت آسان بود؟</question>
-            <answer id="q3.answer_1">زیرا شاخه های بزرگی داشت .</answer>
+            <answer id="q3.answer_1">زیرا شاخه‌های بزرگی داشت .</answer>
             <answer id="q3.answer_2">زیرا پسران قد بلند بودند.</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آنها روی درخت بلند به چه چیزی گوش دادند؟</question>
+            <question id="q4.question">آن‌ها روی درخت بلند به چه چیزی گوش دادند؟</question>
             <answer id="q4.answer_1">صدای پرندگان</answer>
             <answer id="q4.answer_2">غرش شیر</answer>
             <correct id="q4.correct">7</correct>
@@ -2005,32 +1921,30 @@
     <cq changetoken="20180717.141517140" id="rc47">
         <passages id="p.passages">
             <passage id="p.passage_1">مریم غمگین بود.</passage>
-            <passage id="p.passage_2">او می خواست برای بازی به بیرون برود، اما باران شدیدی می
-                بارد.
-            </passage>
+            <passage id="p.passage_2">او می‌خواست برای بازی به بیرون برود، اما باران شدیدی می‌بارد.</passage>
             <passage id="p.passage_3">پدر می‌خواست او را خوشحال کند.</passage>
             <passage id="p.passage_4">او شروع به نواختن دف کرد.</passage>
             <passage id="p.passage_5">موسیقی بسیار زیبا بود.</passage>
-            <passage id="p.passage_6">برادر او زیر باران شعر می خواند</passage>
-            <passage id="p.passage_7">حالا مریم با برادرش همخوانی می کرد.</passage>
+            <passage id="p.passage_6">برادر او زیر باران شعر می‌خواند</passage>
+            <passage id="p.passage_7">حالا مریم با برادرش همخوانی می‌کرد.</passage>
             <passage id="p.passage_8">برادر او شروع به تکان دادن دستانش کرد.</passage>
-            <passage id="p.passage_9">پدر نیز با آنها همخوانی کرد .</passage>
-            <passage id="p.passage_10">مریم بالاخره داشت لبخند می زد</passage>
+            <passage id="p.passage_9">پدر نیز با آن‌ها همخوانی کرد .</passage>
+            <passage id="p.passage_10">مریم بالاخره داشت لبخند می‌زد</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا مریم غمگین بود؟</question>
-            <answer id="q1.answer_1">او نمی توانست بیرون بازی کند.</answer>
+            <answer id="q1.answer_1">او نمی‌توانست بیرون بازی کند.</answer>
             <answer id="q1.answer_2">او نور خورشید را دوست نداشت.</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چه کسی دف می نواخت؟</question>
+            <question id="q2.question">چه کسی دف می‌نواخت؟</question>
             <answer id="q2.answer_1">پدر</answer>
             <answer id="q2.answer_2">مریم</answer>
             <correct id="q2.correct">3,4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آیا پدر موسیقی را به خوبی می نواخت؟</question>
+            <question id="q3.question">آیا پدر موسیقی را به خوبی می‌نواخت؟</question>
             <answer id="q3.answer_1">بله</answer>
             <answer id="q3.answer_2">خیر</answer>
             <correct id="q3.correct">5</correct>
@@ -2052,20 +1966,16 @@
         <passages id="p.passages">
             <passage id="p.passage_1">آمنه خوشحال شد.</passage>
             <passage id="p.passage_2">اولین روز او در مدرسه بود.</passage>
-            <passage id="p.passage_3">خواهر او، به نام شهرزاد، یک سال در مدرسه درس خوانده بود.
-            </passage>
-            <passage id="p.passage_4">شهرزاد چیزهایی را که در مدرسه یاد گرفته بود به آمنه گفت.
-            </passage>
+            <passage id="p.passage_3">خواهر او، به نام شهرزاد، یک سال در مدرسه درس خوانده بود.</passage>
+            <passage id="p.passage_4">شهرزاد چیزهایی را که در مدرسه یاد گرفته بود به آمنه گفت.</passage>
             <passage id="p.passage_5">شهرزاد خیلی دوست داشت ریاضیات بخواند.</passage>
             <passage id="p.passage_6">او دوست داشت بشمارد.</passage>
-            <passage id="p.passage_7">آمنه خیلی دوست داشت به داستان هایی که شهرزاد می خواند گوش
-                کند.
-            </passage>
+            <passage id="p.passage_7">آمنه خیلی دوست داشت به داستان‌هایی که شهرزاد می‌خواند گوش کند.</passage>
             <passage id="p.passage_8">آمنه می‌خواست خواندن را یاد بگیرد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا آمنه خوشحال بود؟</question>
-            <answer id="q1.answer_1">او به مدرسه می رفت.</answer>
+            <answer id="q1.answer_1">او به مدرسه می‌رفت.</answer>
             <answer id="q1.answer_2">او در حال شنا بود.</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
@@ -2082,13 +1992,13 @@
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">چه کسی داستان برای آمنه می خواند؟</question>
+            <question id="q4.question">چه کسی داستان برای آمنه می‌خواند؟</question>
             <answer id="q4.answer_1">شهرزاد</answer>
             <answer id="q4.answer_2">مادر</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آمنه می خواست چه چیزی یاد بگیرد؟</question>
+            <question id="q5.question">آمنه می‌خواست چه چیزی یاد بگیرد؟</question>
             <answer id="q5.answer_1">خواندن</answer>
             <answer id="q5.answer_2">محاسبه</answer>
             <correct id="q5.correct">8</correct>
@@ -2096,36 +2006,34 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc49">
         <passages id="p.passages">
-            <passage id="p.passage_1">پارسا در جاده راه می رفت.</passage>
-            <passage id="p.passage_2">در دو طرف مسیر بوته هایی وجود داشت.</passage>
-            <passage id="p.passage_3">ناگهان پارسا دو چشم دید که از میان بوته ها به او نگاه می
-                کنند.
-            </passage>
+            <passage id="p.passage_1">پارسا در جاده راه می‌رفت.</passage>
+            <passage id="p.passage_2">در دو طرف مسیر بوته‌هایی وجود داشت.</passage>
+            <passage id="p.passage_3">ناگهان پارسا دو چشم دید که از میان بوته‌ها به او نگاه می‌کنند.</passage>
             <passage id="p.passage_4">او ایستاد و دوباره نگاه کرد.</passage>
-            <passage id="p.passage_5">سپس چشم ها از بوته بیرون آمدند.</passage>
+            <passage id="p.passage_5">سپس چشم‌ها از بوته بیرون آمدند.</passage>
             <passage id="p.passage_6">اما سگ دانیال بود!</passage>
             <passage id="p.passage_7">پارسا خندید.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه چیزی در دو طرف جاده بود؟</question>
-            <answer id="q1.answer_1">بوته ها</answer>
-            <answer id="q1.answer_2">رودخانه ها</answer>
+            <answer id="q1.answer_1">بوته‌ها</answer>
+            <answer id="q1.answer_2">رودخانه‌ها</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">پارسا در بوته ها چه دید؟</question>
+            <question id="q2.question">پارسا در بوته‌ها چه دید؟</question>
             <answer id="q2.answer_1">دو چشم</answer>
             <answer id="q2.answer_2">دو پرنده</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">پارسا با دیدن چشم ها چه کرد؟</question>
+            <question id="q3.question">پارسا با دیدن چشم‌ها چه کرد؟</question>
             <answer id="q3.answer_1">او دوباره بررسی کرد.</answer>
             <answer id="q3.answer_2">او دوید.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آنها چشمان چه کسی بودند؟</question>
+            <question id="q4.question">آن‌ها چشمان چه کسی بودند؟</question>
             <answer id="q4.answer_1">سگ دانیال</answer>
             <answer id="q4.answer_2">پرهام</answer>
             <correct id="q4.correct">6</correct>
@@ -2143,10 +2051,9 @@
             <passage id="p.passage_2">گندم از دیگ به عنوان طبل استفاده کرد.</passage>
             <passage id="p.passage_3">او با دو چوب به آن ضربه زد تا ریتم ایجاد کند.</passage>
             <passage id="p.passage_4">علی ریسمان را دور جعبه پیچید.</passage>
-            <passage id="p.passage_5">او مانند گیتار می نواخت.</passage>
+            <passage id="p.passage_5">او مانند گیتار می‌نواخت.</passage>
             <passage id="p.passage_6">سپهر کاغذ را گرد کرد و شکل شیپور درست کرد.</passage>
-            <passage id="p.passage_7">او برای بلند کردن صدایش با استفاده از شیپور آواز خواند.
-            </passage>
+            <passage id="p.passage_7">او برای بلند کردن صدایش با استفاده از شیپور آواز خواند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">گندم با چه کسی گروه را راه اندازی کرد؟</question>
@@ -2161,7 +2068,7 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">علی از چه چیزی به عنوان گیتار استفاده می کرد؟</question>
+            <question id="q3.question">علی از چه چیزی به عنوان گیتار استفاده می‌کرد؟</question>
             <answer id="q3.answer_1">ریسمان و جعبه</answer>
             <answer id="q3.answer_2">گلدان و چوب</answer>
             <correct id="q3.correct">4,5</correct>
@@ -2181,20 +2088,20 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc51">
         <passages id="p.passages">
-            <passage id="p.passage_1">نسرین روی پله های بیرون خانه اش نشسته بود.</passage>
-            <passage id="p.passage_2">او داشت تصویری از غروب خورشید در آسمان می کشید.</passage>
+            <passage id="p.passage_1">نسرین روی پله‌های بیرون خانه اش نشسته بود.</passage>
+            <passage id="p.passage_2">او داشت تصویری از غروب خورشید در آسمان می‌کشید.</passage>
             <passage id="p.passage_3">آسمان زرد، صورتی و نارنجی بود.</passage>
             <passage id="p.passage_4">ابرهای سفیدی در آسمان وجود داشت.</passage>
             <passage id="p.passage_5">او آواز پرندگان را شنید</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">نسرین کجا نشسته بود؟</question>
-            <answer id="q1.answer_1">روی پله ها</answer>
+            <answer id="q1.answer_1">روی پله‌ها</answer>
             <answer id="q1.answer_2">در حیاط</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">نسرین چه چیزی می کشید؟</question>
+            <question id="q2.question">نسرین چه چیزی می‌کشید؟</question>
             <answer id="q2.answer_1">خورشید هنگام غروب</answer>
             <answer id="q2.answer_2">خانه اش</answer>
             <correct id="q2.correct">2</correct>
@@ -2213,31 +2120,31 @@
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">پرندگان روی درختان چه می‌کردند؟</question>
-            <answer id="q5.answer_1">آنها آواز می خواندند.</answer>
-            <answer id="q5.answer_2">آنها خواب بودند.</answer>
+            <answer id="q5.answer_1">آن‌ها آواز می‌خواندند.</answer>
+            <answer id="q5.answer_2">آن‌ها خواب بودند.</answer>
             <correct id="q5.correct">5</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="rc52">
         <passages id="p.passages">
-            <passage id="p.passage_1">یک روز باد زیادی می وزید.</passage>
-            <passage id="p.passage_2">برگ‌های درختان تکان می خوردند.</passage>
-            <passage id="p.passage_3">باد مثل انسانی در حال سوت زدن زوزه می کشید.</passage>
+            <passage id="p.passage_1">یک روز باد زیادی می‌وزید.</passage>
+            <passage id="p.passage_2">برگ‌های درختان تکان می‌خوردند.</passage>
+            <passage id="p.passage_3">باد مثل انسانی در حال سوت زدن زوزه می‌کشید.</passage>
             <passage id="p.passage_4">ناگهان باد محمد را به زمین انداخت .</passage>
             <passage id="p.passage_5">موهای محمد را در صورتش ریخت.</passage>
-            <passage id="p.passage_6">او نمی توانست ببیند کجا می رود!</passage>
+            <passage id="p.passage_6">او نمی‌توانست ببیند کجا می‌رود!</passage>
             <passage id="p.passage_7">کلاه پدربزرگ را از سرش برد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه چیزی در باد تکان می خورد؟</question>
+            <question id="q1.question">چه چیزی در باد تکان می‌خورد؟</question>
             <answer id="q1.answer_1">برگ</answer>
             <answer id="q1.answer_2">تاب</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">باد چگونه زوزه کشید؟</question>
-            <answer id="q2.answer_1">مانند انسانی که سوت میزند</answer>
-            <answer id="q2.answer_2">مانند انسانی که ضربه میزند</answer>
+            <answer id="q2.answer_1">مانند انسانی که سوت می‌زند</answer>
+            <answer id="q2.answer_2">مانند انسانی که ضربه می‌زند</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
@@ -2247,9 +2154,9 @@
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">چرا محمد نمی توانست ببیند کجا می رود؟</question>
+            <question id="q4.question">چرا محمد نمی‌توانست ببیند کجا می‌رود؟</question>
             <answer id="q4.answer_1">موهایش جلوی چشمانش بود.</answer>
-            <answer id="q4.answer_2">او به سمت عقب راه می رفت.</answer>
+            <answer id="q4.answer_2">او به سمت عقب راه می‌رفت.</answer>
             <correct id="q4.correct">5,6</correct>
         </qu>
         <qu id="q5.qu">
@@ -2266,10 +2173,9 @@
             <passage id="p.passage_3">نیما عنکبوت را دوست نداشت.</passage>
             <passage id="p.passage_4">آن پاهای زیادی داشت.</passage>
             <passage id="p.passage_5">به عنکبوت نگاه کرد.</passage>
-            <passage id="p.passage_6">ناگهان مگسی به داخل تار عنکبوت پرواز کرد و چسبید .
-            </passage>
+            <passage id="p.passage_6">ناگهان مگسی به داخل تار عنکبوت پرواز کرد و چسبید .</passage>
             <passage id="p.passage_7">نیما بیشتر از عنکبوت از مگس متنفر بود.</passage>
-            <passage id="p.passage_8">بعد از آن متوجه فایده عنکبوت ها شد.</passage>
+            <passage id="p.passage_8">بعد از آن متوجه فایده عنکبوت‌ها شد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">عنکبوت کجا نشسته بود؟</question>
@@ -2296,50 +2202,47 @@
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا نیما از دیدن اینکه عنکبوت مگس را گرفت خوشحال شد؟
-            </question>
+            <question id="q5.question">آیا نیما از دیدن اینکه عنکبوت مگس را گرفت خوشحال شد؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">8</correct>
-
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="rc54">
         <passages id="p.passages">
             <passage id="p.passage_1">سیروس و مینا در حال رفتن به سفر هستند.</passage>
-            <passage id="p.passage_2">آنها با قایق به جزیره ای در دریاچه می روند.</passage>
-            <passage id="p.passage_3">آنها ماهی های رنگارنگ زیادی را در آب می بینند.</passage>
-            <passage id="p.passage_4">آنها به جزیره می روند و قدم می زنند.</passage>
-            <passage id="p.passage_5">آنها پرندگان زیادی را روی درختان می بینند.</passage>
-            <passage id="p.passage_6">آن شب در جزیره اردو می زنند و صبح به خانه برمی گردند.
-            </passage>
+            <passage id="p.passage_2">آن‌ها با قایق به جزیره ای در دریاچه می‌روند.</passage>
+            <passage id="p.passage_3">آن‌ها ماهی‌های رنگارنگ زیادی را در آب می‌بینند.</passage>
+            <passage id="p.passage_4">آن‌ها به جزیره می‌روند و قدم می‌زنند.</passage>
+            <passage id="p.passage_5">آن‌ها پرندگان زیادی را روی درختان می‌بینند.</passage>
+            <passage id="p.passage_6">آن شب در جزیره اردو می‌زنند و صبح به خانه برمی گردند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی به سفر می رود؟</question>
+            <question id="q1.question">چه کسی به سفر می‌رود؟</question>
             <answer id="q1.answer_1">سیروس و مینا</answer>
             <answer id="q1.answer_2">مینا و خواهرش</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چگونه به جزیره می روند؟</question>
-            <answer id="q2.answer_1">آنها در قایق پارو می زنند.</answer>
-            <answer id="q2.answer_2">آنها شنا می کنند.</answer>
+            <question id="q2.question">چگونه به جزیره می‌روند؟</question>
+            <answer id="q2.answer_1">آن‌ها در قایق پارو می‌زنند.</answer>
+            <answer id="q2.answer_2">آن‌ها شنا می‌کنند.</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آنها در آب چه می بینند؟</question>
+            <question id="q3.question">آن‌ها در آب چه می‌بینند؟</question>
             <answer id="q3.answer_1">ماهی</answer>
             <answer id="q3.answer_2">تمساح</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آنها در جزیره چه می بینند؟</question>
+            <question id="q4.question">آن‌ها در جزیره چه می‌بینند؟</question>
             <answer id="q4.answer_1">پرندگان</answer>
             <answer id="q4.answer_2">ماهی</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چه موقع جزیره را ترک می کنند؟</question>
+            <question id="q5.question">چه موقع جزیره را ترک می‌کنند؟</question>
             <answer id="q5.answer_1">روز بعد</answer>
             <answer id="q5.answer_2">همان شب</answer>
             <correct id="q5.correct">6</correct>
@@ -2348,16 +2251,12 @@
     <cq changetoken="20180717.141517140" id="rc55">
         <passages id="p.passages">
             <passage id="p.passage_1">پدربزرگ نازی باغ بزرگی داشت.</passage>
-            <passage id="p.passage_2">او سبزیجات زیادی می کارد.</passage>
-            <passage id="p.passage_3">یک قطعه کوچک در باغ پدربزرگ من وجود دارد که فقط برای نازی
-                است.
-            </passage>
-            <passage id="p.passage_4">پدربزرگ به نازی اجازه می‌دهد هر چه دوست دارد بکارد .
-            </passage>
+            <passage id="p.passage_2">او سبزیجات زیادی می‌کارد.</passage>
+            <passage id="p.passage_3">یک قطعه کوچک در باغ پدربزرگ من وجود دارد که فقط برای نازی است.</passage>
+            <passage id="p.passage_4">پدربزرگ به نازی اجازه می‌دهد هر چه دوست دارد بکارد .</passage>
             <passage id="p.passage_5">نازی سیب زمینی شیرین و لوبیا می‌کارد.</passage>
-            <passage id="p.passage_6">در گوشه ای از باغ گل می کارد.</passage>
-            <passage id="p.passage_7">وقتی رشد کردند، آنها را درو می کند و به پدربزرگش می دهد.
-            </passage>
+            <passage id="p.passage_6">در گوشه ای از باغ گل می‌کارد.</passage>
+            <passage id="p.passage_7">وقتی رشد کردند، آن‌ها را درو می‌کند و به پدربزرگش می‌دهد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی باغ بزرگ دارد؟</question>
@@ -2372,21 +2271,21 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">نازی در قطعه خود چه سبزیجاتی می کارد؟</question>
+            <question id="q3.question">نازی در قطعه خود چه سبزیجاتی می‌کارد؟</question>
             <answer id="q3.answer_1">سیب زمینی و لوبیا</answer>
             <answer id="q3.answer_2">سیب زمینی و پیاز</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">نازی در گوشه باغ چه می کارد؟</question>
+            <question id="q4.question">نازی در گوشه باغ چه می‌کارد؟</question>
             <answer id="q4.answer_1">گل</answer>
             <answer id="q4.answer_2">موز</answer>
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">نازی با گل ها چه می کند؟</question>
-            <answer id="q5.answer_1">او آن ها را به پدربزرگ می دهد.</answer>
-            <answer id="q5.answer_2">او آن ها را به مادرش می دهد.</answer>
+            <question id="q5.question">نازی با گل‌ها چه می‌کند؟</question>
+            <answer id="q5.answer_1">او آن‌ها را به پدربزرگ می‌دهد.</answer>
+            <answer id="q5.answer_2">او آن‌ها را به مادرش می‌دهد.</answer>
             <correct id="q5.correct">7</correct>
         </qu>
     </cq>
@@ -2437,21 +2336,18 @@
     <cq changetoken="20180717.141517140" id="rc57">
         <passages id="p.passages">
             <passage id="p.passage_1">خانواده جدیدی به روستا آمدند.</passage>
-            <passage id="p.passage_2">پدر به استقبال آنها رفت.</passage>
-            <passage id="p.passage_3">او به ساینا گفت که به بچه ها سلام کند.</passage>
+            <passage id="p.passage_2">پدر به استقبال آن‌ها رفت.</passage>
+            <passage id="p.passage_3">او به ساینا گفت که به بچه‌ها سلام کند.</passage>
             <passage id="p.passage_4">ساینا دوست نداشت با افراد جدید صحبت کند.</passage>
             <passage id="p.passage_5">او سعی کرد پشت پدرش پنهان شود.</passage>
-            <passage id="p.passage_6">یکی از بچه های جدید به ساینا لبخند زد و پرسید که آیا او می
-                خواهد بازی
-                کند.
-            </passage>
-            <passage id="p.passage_7">ساینا لبخندی زد و به آنها در بازی پیوست.</passage>
-            <passage id="p.passage_8">او دیگر احساس خجالتی نمی کرد.</passage>
+            <passage id="p.passage_6">یکی از بچه‌های جدید به ساینا لبخند زد و پرسید که آیا او می‌خواهد بازی کند.</passage>
+            <passage id="p.passage_7">ساینا لبخندی زد و به آن‌ها در بازی پیوست.</passage>
+            <passage id="p.passage_8">او دیگر احساس خجالتی نمی‌کرد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">پدر به استقبال چه کسانی رفت؟</question>
             <answer id="q1.answer_1">خانواده جدید</answer>
-            <answer id="q1.answer_2">همسایه ها</answer>
+            <answer id="q1.answer_2">همسایه‌ها</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
@@ -2462,18 +2358,18 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">چه کسی به ساینا لبخند زد؟</question>
-            <answer id="q3.answer_1">یکی از بچه های جدید</answer>
+            <answer id="q3.answer_1">یکی از بچه‌های جدید</answer>
             <answer id="q3.answer_2">پدر</answer>
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">ساینا با بچه های جدید چه کرد؟</question>
-            <answer id="q4.answer_1">او در بازی به آنها پیوست.</answer>
-            <answer id="q4.answer_2">او با آنها به مدرسه رفت.</answer>
+            <question id="q4.question">ساینا با بچه‌های جدید چه کرد؟</question>
+            <answer id="q4.answer_1">او در بازی به آن‌ها پیوست.</answer>
+            <answer id="q4.answer_2">او با آن‌ها به مدرسه رفت.</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا ساینا هنوز در پایان احساس خجالت می کرد؟</question>
+            <question id="q5.question">آیا ساینا هنوز در پایان احساس خجالت می‌کرد؟</question>
             <answer id="q5.answer_1">خیر</answer>
             <answer id="q5.answer_2">بله</answer>
             <correct id="q5.correct">8</correct>
@@ -2484,13 +2380,11 @@
             <passage id="p.passage_1">خاله ریما به دیدن ما آمد.</passage>
             <passage id="p.passage_2">او کتاب را نزد شهین و شهرزاد آورد.</passage>
             <passage id="p.passage_3">کتاب خوبی در مورد یک خلبان هواپیما بود.</passage>
-            <passage id="p.passage_4">شهین و شهرزاد نمی‌خواستند باهم از کتاب استفاده کنند.
-            </passage>
+            <passage id="p.passage_4">شهین و شهرزاد نمی‌خواستند باهم از کتاب استفاده کنند.</passage>
             <passage id="p.passage_5">"این مال من است!" شهین گفت.</passage>
             <passage id="p.passage_6">شهرزاد سعی کرد از او بدزدد.</passage>
-            <passage id="p.passage_7">در نهایت، آنها موافقت کردند که از کتاب با هم استفاده کنند.
-            </passage>
-            <passage id="p.passage_8">آنها به نوبت با صدای بلند می خواندند.</passage>
+            <passage id="p.passage_7">در نهایت، آن‌ها موافقت کردند که از کتاب با هم استفاده کنند.</passage>
+            <passage id="p.passage_8">آن‌ها به نوبت با صدای بلند می‌خواندند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">خاله ریما برای شهین و شهرزاد چه آورد؟</question>
@@ -2511,14 +2405,14 @@
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آیا آنها در پایان از کتاب با هم استفاده کردند؟</question>
+            <question id="q4.question">آیا آن‌ها در پایان از کتاب با هم استفاده کردند؟</question>
             <answer id="q4.answer_1">بله</answer>
             <answer id="q4.answer_2">خیر</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چگونه از کتاب با هم استفاده کردند؟</question>
-            <answer id="q5.answer_1">آنها به نوبت با صدای بلند می خواندند.</answer>
+            <answer id="q5.answer_1">آن‌ها به نوبت با صدای بلند می‌خواندند.</answer>
             <answer id="q5.answer_2">آن را به دو نیم کردند.</answer>
             <correct id="q5.correct">8</correct>
         </qu>
@@ -2527,10 +2421,8 @@
         <passages id="p.passages">
             <passage id="p.passage_1">حیوانات مختلفی در جهان وجود دارد.</passage>
             <passage id="p.passage_2">مو و پوست متفاوتی دارند.</passage>
-            <passage id="p.passage_3">پرندگان پر های نرمی دارند.</passage>
-            <passage id="p.passage_4">پر آنها می تواند سبز، قرمز، سیاه و بسیاری رنگ های دیگر
-                باشد.
-            </passage>
+            <passage id="p.passage_3">پرندگان پرهای نرمی دارند.</passage>
+            <passage id="p.passage_4">پر آن‌ها می‌تواند سبز، قرمز، سیاه و بسیاری رنگ‌های دیگر باشد.</passage>
             <passage id="p.passage_5">زرافه‌ها روی پوست خود نقش‌هایی دارند.</passage>
             <passage id="p.passage_6">سمور خز نرمی دارد.</passage>
             <passage id="p.passage_7">مارها پر ندارند.</passage>
@@ -2543,15 +2435,15 @@
             <correct id="q1.correct">3</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آیا همه پرندگان پر های سیاه دارند؟</question>
+            <question id="q2.question">آیا همه پرندگان پرهای سیاه دارند؟</question>
             <answer id="q2.answer_1">خیر</answer>
             <answer id="q2.answer_2">بله</answer>
             <correct id="q2.correct">4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">زرافه ها روی پوست خود چه دارند؟</question>
+            <question id="q3.question">زرافه‌ها روی پوست خود چه دارند؟</question>
             <answer id="q3.answer_1">نقش</answer>
-            <answer id="q3.answer_2">پوسته ها</answer>
+            <answer id="q3.answer_2">پوسته‌ها</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
@@ -2569,15 +2461,11 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc60">
         <passages id="p.passages">
-            <passage id="p.passage_1">سعید احساس خوشحالی می کرد.</passage>
+            <passage id="p.passage_1">سعید احساس خوشحالی می‌کرد.</passage>
             <passage id="p.passage_2">او به برادر کوچکترش کریم لبخند زد.</passage>
-            <passage id="p.passage_3">سعید یک آدم بداخلاق بود، اما بعد شروع به لبخند زدن کرد.
-            </passage>
-            <passage id="p.passage_4">وقتی سعید بیرون رفت، حلیمه خانم را دید که از کمردرد شاکی
-                بود.
-            </passage>
-            <passage id="p.passage_5">سعید لبخندی زد و به او کمک کرد تا کیفش را حمل کند.
-            </passage>
+            <passage id="p.passage_3">سعید یک آدم بداخلاق بود، اما بعد شروع به لبخند زدن کرد.</passage>
+            <passage id="p.passage_4">وقتی سعید بیرون رفت، حلیمه خانم را دید که از کمردرد شاکی بود.</passage>
+            <passage id="p.passage_5">سعید لبخندی زد و به او کمک کرد تا کیفش را حمل کند.</passage>
             <passage id="p.passage_6">بی بی حلیمه از آن به بعد شروع به لبخند زدن کرد.</passage>
             <passage id="p.passage_7">این باعث شد سعید احساس خوشبختی بیشتری کند.</passage>
         </passages>
@@ -2606,8 +2494,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چه چیزی باعث شد سعیده احساس خوشبختی بیشتری کند؟
-            </question>
+            <question id="q5.question">چه چیزی باعث شد سعیده احساس خوشبختی بیشتری کند؟</question>
             <answer id="q5.answer_1">حلیمه خانم شروع به لبخند زدن کرد.</answer>
             <answer id="q5.answer_2">حلیمه خانم به او هدیه داد.</answer>
             <correct id="q5.correct">6,7</correct>
@@ -2619,13 +2506,11 @@
             <passage id="p.passage_2">نان را با دندان برید.</passage>
             <passage id="p.passage_3">یکی از دندان‌هایش لق شد.</passage>
             <passage id="p.passage_4">او به آیدا لبخند زد.</passage>
-            <passage id="p.passage_5">او با زبانش دندان لق خود را فشار داد و آن تکان خورد.
-            </passage>
+            <passage id="p.passage_5">او با زبانش دندان لق خود را فشار داد و آن تکان خورد.</passage>
             <passage id="p.passage_6">آیدا خندید.</passage>
             <passage id="p.passage_7">ناگهان دندانی در آمد!</passage>
-            <passage id="p.passage_8">حالا او در دندان هایش شکاف داشت.</passage>
-            <passage id="p.passage_9">یک هفته بعد، یک دندان جدید شروع به بیرون آمدن کرد.
-            </passage>
+            <passage id="p.passage_8">حالا او در دندان‌هایش شکاف داشت.</passage>
+            <passage id="p.passage_9">یک هفته بعد، یک دندان جدید شروع به بیرون آمدن کرد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی در حال خوردن شام بود؟</question>
@@ -2634,7 +2519,7 @@
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">وحید چه می خورد؟</question>
+            <question id="q2.question">وحید چه می‌خورد؟</question>
             <answer id="q2.answer_1">نان</answer>
             <answer id="q2.answer_2">برنج</answer>
             <correct id="q2.correct">2</correct>
@@ -2646,14 +2531,13 @@
             <correct id="q3.correct">5,6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">چرا بین دندان های وحید شکاف داشت؟</question>
-            <answer id="q4.answer_1">زیرا یکی از دندان ها کنده شده بود</answer>
+            <question id="q4.question">چرا بین دندان‌های وحید شکاف داشت؟</question>
+            <answer id="q4.answer_1">زیرا یکی از دندان‌ها کنده شده بود</answer>
             <answer id="q4.answer_2">زیرا او فقط یک دندان داشت</answer>
             <correct id="q4.correct">7,8</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">یک هفته بعد از شکستن دندان وحید چه اتفاقی افتاد؟
-            </question>
+            <question id="q5.question">یک هفته بعد از شکستن دندان وحید چه اتفاقی افتاد؟</question>
             <answer id="q5.answer_1">یک دندان جدید شروع به رویش کرد.</answer>
             <answer id="q5.answer_2">یک دندان دیگر افتاد.</answer>
             <correct id="q5.correct">9</correct>
@@ -2661,18 +2545,11 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc62">
         <passages id="p.passages">
-            <passage id="p.passage_1">معمولاً لیلا بسیار پرحرف و خنده دار بود اما امروز به نظر
-                می
-                رسد بسیار
-                ساکت است.
-            </passage>
+            <passage id="p.passage_1">معمولاً لیلا بسیار پرحرف و خنده دار بود اما امروز به نظر می‌رسد بسیار ساکت است.</passage>
             <passage id="p.passage_2">"آیا می‌خواهی بازی کنیم؟" جاوید پرسید.</passage>
             <passage id="p.passage_3">لیلا سرش را تکان داد و سپس به پایین نگاه کرد.</passage>
             <passage id="p.passage_4">جاوید می‌خواست بازی کند، اما کنار لیلا نشست.</passage>
-            <passage id="p.passage_5">لیلا هنوز ساکت بود، اما خوشحال بود که جاوید می‌خواست پیش
-                او
-                بماند.
-            </passage>
+            <passage id="p.passage_5">لیلا هنوز ساکت بود، اما خوشحال بود که جاوید می‌خواست پیش او بماند.</passage>
             <passage id="p.passage_6">جاوید گفت: "یک روز دیگر بازی خواهیم کرد".</passage>
         </passages>
         <qu id="q1.qu">
@@ -2683,8 +2560,8 @@
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">جاوید از لیلا چه پرسید؟</question>
-            <answer id="q2.answer_1">که آیا می خواست بازی کند؟</answer>
-            <answer id="q2.answer_2">که آیا می خواست باهم درس بخوانند؟</answer>
+            <answer id="q2.answer_1">که آیا می‌خواست بازی کند؟</answer>
+            <answer id="q2.answer_2">که آیا می‌خواست باهم درس بخوانند؟</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
@@ -2709,39 +2586,37 @@
     <cq changetoken="20180717.141517140" id="rc63">
         <passages id="p.passages">
             <passage id="p.passage_1">بنفشه و دوستانش به سمت رودخانه رفتند.</passage>
-            <passage id="p.passage_2">آنها سنگ های بزرگ کنار رودخانه را دیدند.</passage>
-            <passage id="p.passage_3">بنفشه از آب می ترسید، اما احساس خوبی نداشت که به دوستانش
-                بگوید.
-            </passage>
-            <passage id="p.passage_4">دارا متوجه شد که می ترسد.</passage>
+            <passage id="p.passage_2">آن‌ها سنگ‌های بزرگ کنار رودخانه را دیدند.</passage>
+            <passage id="p.passage_3">بنفشه از آب می‌ترسید، اما احساس خوبی نداشت که به دوستانش بگوید.</passage>
+            <passage id="p.passage_4">دارا متوجه شد که می‌ترسد.</passage>
             <passage id="p.passage_5">او گفت: "اشکالی ندارد."</passage>
-            <passage id="p.passage_6">"من از تاریکی می ترسم.</passage>
-            <passage id="p.passage_7">و شیرین از پرندگان می ترسد.</passage>
-            <passage id="p.passage_8">ما به تو کمک می کنیم از رودخانه عبور کنید."</passage>
+            <passage id="p.passage_6">"من از تاریکی می‌ترسم.</passage>
+            <passage id="p.passage_7">و شیرین از پرندگان می‌ترسد.</passage>
+            <passage id="p.passage_8">ما به تو کمک می‌کنیم از رودخانه عبور کنید."</passage>
             <passage id="p.passage_9">بنفشه پس از عبور از رودخانه بسیار قوی بود.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">بنفشه و دوستانش در رودخانه چه می بینند؟</question>
-            <answer id="q1.answer_1">سنگ های بزرگ</answer>
+            <question id="q1.question">بنفشه و دوستانش در رودخانه چه می‌بینند؟</question>
+            <answer id="q1.answer_1">سنگ‌های بزرگ</answer>
             <answer id="q1.answer_2">تمساح</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا بنفشه به دوستانش نگفت که از آب می ترسد؟</question>
+            <question id="q2.question">چرا بنفشه به دوستانش نگفت که از آب می‌ترسد؟</question>
             <answer id="q2.answer_1">احساس بدی داشت.</answer>
             <answer id="q2.answer_2">فراموش کرد.</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">دارا از چه می ترسید؟</question>
+            <question id="q3.question">دارا از چه می‌ترسید؟</question>
             <answer id="q3.answer_1">تاریکی</answer>
             <answer id="q3.answer_2">پرندگان</answer>
             <correct id="q3.correct">6</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">شیرین از چه می ترسید؟</question>
+            <question id="q4.question">شیرین از چه می‌ترسید؟</question>
             <answer id="q4.answer_1">پرندگان</answer>
-            <answer id="q4.answer_2">قورباغه ها</answer>
+            <answer id="q4.answer_2">قورباغه‌ها</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
@@ -2753,21 +2628,17 @@
     </cq>
     <cq changetoken="20180717.141517140" id="rc64">
         <passages id="p.passages">
-            <passage id="p.passage_1">هاله وسایلش را جمع می کند و آنها را در یک کیف می گذارد تا
-                به
-                سفر
-                برود.
-            </passage>
-            <passage id="p.passage_2">او و پدرش می خواستند نزدیک دریاچه اردو بزنند .</passage>
+            <passage id="p.passage_1">هاله وسایلش را جمع می‌کند و آن‌ها را در یک کیف می‌گذارد تا به سفر برود.</passage>
+            <passage id="p.passage_2">او و پدرش می‌خواستند نزدیک دریاچه اردو بزنند .</passage>
             <passage id="p.passage_3">ابتدا آب و غذا برمی دارد.</passage>
-            <passage id="p.passage_4">پدر چادر را در کیفش می گذارد.</passage>
-            <passage id="p.passage_5">سپس، هاله پتویش را برمی‌دارد.</passage>
+            <passage id="p.passage_4">پدر چادر را در کیفش می‌گذارد.</passage>
+            <passage id="p.passage_5">سپس،‌هاله پتویش را برمی‌دارد.</passage>
             <passage id="p.passage_6">در پایان، کتابی را می‌برد تا قبل از خواب بخواند.</passage>
             <passage id="p.passage_7">او برای رفتن به اولین سفر اردویی خود هیجان زده است!
             </passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">هاله و پدر به کجا برای اردو زدن می روند؟</question>
+            <question id="q1.question">هاله و پدر به کجا برای اردو زدن می‌روند؟</question>
             <answer id="q1.answer_1">دریاچه</answer>
             <answer id="q1.answer_2">در کوهستان</answer>
             <correct id="q1.correct">2</correct>
@@ -2779,7 +2650,7 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آیا هاله چادر را داخل کیف می گذارد؟</question>
+            <question id="q3.question">آیا هاله چادر را داخل کیف می‌گذارد؟</question>
             <answer id="q3.answer_1">خیر</answer>
             <answer id="q3.answer_2">بله</answer>
             <correct id="q3.correct">4</correct>
@@ -2800,20 +2671,11 @@
     <cq changetoken="20180717.141517140" id="rc65">
         <passages id="p.passages">
             <passage id="p.passage_1">سعید از دوستانش بلندتر است.</passage>
-            <passage id="p.passage_2">به نظر سعید قد بلند بودن، دسترسی به میوه های رسیده درختان
-                را
-                آسان تر
-                می کند .
-            </passage>
-            <passage id="p.passage_3">اما همه می توانند به آسانی او را در گروه ببینند.</passage>
-            <passage id="p.passage_4">گاهی سعید با خود فکر می کند که ای کاش آنقدر قد بلند نبود.
-            </passage>
+            <passage id="p.passage_2">به نظر سعید قد بلند بودن، دسترسی به میوه‌های رسیده درختان را آسان تر می‌کند .</passage>
+            <passage id="p.passage_3">اما همه می‌توانند به آسانی او را در گروه ببینند.</passage>
+            <passage id="p.passage_4">گاهی سعید با خود فکر می‌کند که ای کاش آنقدر قد بلند نبود.</passage>
             <passage id="p.passage_5">دوست سعید به نام جمال کوتاه قد است.</passage>
-            <passage id="p.passage_6">او گاهی اوقات می گوید ای کاش او قد بلندی داشت، اما خوب است
-                که
-                میان قد
-                باشیم !
-            </passage>
+            <passage id="p.passage_6">او گاهی اوقات می‌گوید ای کاش او قد بلندی داشت، اما خوب است که میان قد باشیم!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">آیا سعید دوستی دارد که از او بلندتر باشد؟</question>
@@ -2824,13 +2686,13 @@
         <qu id="q2.qu">
             <question id="q2.question">به نظر سعید چرا قد بلند بودن مفید است؟</question>
             <answer id="q2.answer_1">چیدن میوه از درختان</answer>
-            <answer id="q2.answer_2">به آسانی پنهان می شوند</answer>
+            <answer id="q2.answer_2">به آسانی پنهان می‌شوند</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">سعید از چه ویژگی قد بلند بودن خوشش نمی آید؟</question>
-            <answer id="q3.answer_1">که همه می توانند ببینند</answer>
-            <answer id="q3.answer_2">که می تواند به راحتی پنهان شود</answer>
+            <question id="q3.question">سعید از چه ویژگی قد بلند بودن خوشش نمی‌آید؟</question>
+            <answer id="q3.answer_1">که همه می‌توانند ببینند</answer>
+            <answer id="q3.answer_2">که می‌تواند به راحتی پنهان شود</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
@@ -2852,11 +2714,9 @@
             <passage id="p.passage_2">او صبح خسته بود.</passage>
             <passage id="p.passage_3">او نمی‌خواست به مدرسه برود.</passage>
             <passage id="p.passage_4">اما در مدرسه، او یک داستان هیجان انگیز خواند.</passage>
-            <passage id="p.passage_5">داستان درباره دختری بود که سفینه فضایی را تعمیر می‌کرد.
-            </passage>
+            <passage id="p.passage_5">داستان درباره دختری بود که سفینه فضایی را تعمیر می‌کرد.</passage>
             <passage id="p.passage_6">وقتی ثمین به خانه بازگشت، یک سفینه فضایی کشید.</passage>
-            <passage id="p.passage_7">شب موقع خواب، تا دیروقت بیدارماند تا به ستاره‌ها نگاه کند.
-            </passage>
+            <passage id="p.passage_7">شب موقع خواب، تا دیروقت بیدارماند تا به ستاره‌ها نگاه کند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">ثمین صبح چه احساسی داشت؟</question>
@@ -2871,9 +2731,9 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">ثمین در مدرسه چه می خواند؟</question>
-            <answer id="q3.answer_1">درباره دختری که سفینه های فضایی را تعمیر می کرد</answer>
-            <answer id="q3.answer_2">درباره دختری که قایق می ساخت</answer>
+            <question id="q3.question">ثمین در مدرسه چه می‌خواند؟</question>
+            <answer id="q3.answer_1">درباره دختری که سفینه‌های فضایی را تعمیر می‌کرد</answer>
+            <answer id="q3.answer_2">درباره دختری که قایق می‌ساخت</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
@@ -2883,8 +2743,8 @@
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">ثمین هنگام خواب چه می کرد؟</question>
-            <answer id="q5.answer_1">او به ستاره ها نگاه کرد.</answer>
+            <question id="q5.question">ثمین هنگام خواب چه می‌کرد؟</question>
+            <answer id="q5.answer_1">او به ستاره‌ها نگاه کرد.</answer>
             <answer id="q5.answer_2">او یک سفینه فضایی کشید.</answer>
             <correct id="q5.correct">7</correct>
         </qu>
@@ -2892,20 +2752,17 @@
     <cq changetoken="20180717.141517140" id="rc67">
         <passages id="p.passages">
             <passage id="p.passage_1">ریحانه و مرضیه کلافه بودند.</passage>
-            <passage id="p.passage_2">بیرون باران می بارید و آنها در داخل خانه کاری نداشتند
-            </passage>
+            <passage id="p.passage_2">بیرون باران می‌بارید و آن‌ها در داخل خانه کاری نداشتند</passage>
             <passage id="p.passage_3">سپس مرضیه ایده‌ای پیدا کرد.</passage>
             <passage id="p.passage_4">او گفت: "بیا داستانی بسازیم."</passage>
-            <passage id="p.passage_5">ابتدا، آنها تصمیم گرفتند که داستان در جنگل اتفاق بیفتد.
-            </passage>
+            <passage id="p.passage_5">ابتدا، آن‌ها تصمیم گرفتند که داستان در جنگل اتفاق بیفتد.</passage>
             <passage id="p.passage_6">سپس تصمیم گرفتند که داستان درباره کیمیا باشد.</passage>
-            <passage id="p.passage_7">وقتی داستان خود را تمام کردند، آن را به مادرشان گفتند.
-            </passage>
+            <passage id="p.passage_7">وقتی داستان خود را تمام کردند، آن را به مادرشان گفتند.</passage>
             <passage id="p.passage_8">مادر خندید.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا ریحانه و مرضیه کلافه بودند؟</question>
-            <answer id="q1.answer_1">بیرون باران می بارید.</answer>
+            <answer id="q1.answer_1">بیرون باران می‌بارید.</answer>
             <answer id="q1.answer_2">بیرون بسیار گرم بود.</answer>
             <correct id="q1.correct">2</correct>
         </qu>
@@ -2916,14 +2773,13 @@
             <correct id="q2.correct">3,4</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آنها تصمیم گرفتند که داستان کجا اتفاق بیفتد؟</question>
+            <question id="q3.question">آن‌ها تصمیم گرفتند که داستان کجا اتفاق بیفتد؟</question>
             <answer id="q3.answer_1">در جنگل</answer>
             <answer id="q3.answer_2">شهر</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آنها تصمیم گرفتند که داستان درباره چه چیزی باشد؟
-            </question>
+            <question id="q4.question">آن‌ها تصمیم گرفتند که داستان درباره چه چیزی باشد؟</question>
             <answer id="q4.answer_1">کیمیا</answer>
             <answer id="q4.answer_2">سگ</answer>
             <correct id="q4.correct">6</correct>
@@ -2941,10 +2797,9 @@
             <passage id="p.passage_2">مینا بسیار خوشحال بود، اما مریم نگران بود.</passage>
             <passage id="p.passage_3">مریم اجتماعات را دوست ندارد.</passage>
             <passage id="p.passage_4">مینا قول داد از او مراقبت کند.</passage>
-            <passage id="p.passage_5">وقتی به مهمانی رسیدند، دوست مریم، لادن به استقبال او آمد.
-            </passage>
+            <passage id="p.passage_5">وقتی به مهمانی رسیدند، دوست مریم، لادن به استقبال او آمد.</passage>
             <passage id="p.passage_6">مینا به مریم لبخند زد و به دنبال دوستانش رفت.</passage>
-            <passage id="p.passage_7">او می دانست که مریم اکنون خوشحال است.</passage>
+            <passage id="p.passage_7">او می‌دانست که مریم اکنون خوشحال است.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">نام خواهر مینا چیست؟</question>
@@ -2980,18 +2835,11 @@
     <cq changetoken="20180717.141517140" id="rc69">
         <passages id="p.passages">
             <passage id="p.passage_1">اسم من حسنا است.</passage>
-            <passage id="p.passage_2">من یک خواهر بزرگتر به نام تینا و یک خواهر کوچکتر به نام
-                ترلان
-                دارم.
-            </passage>
-            <passage id="p.passage_3">وقتی کوچک بودم، تینا به من یاد داد که دکمه‌هایم را ببندم.
-            </passage>
+            <passage id="p.passage_2">من یک خواهر بزرگتر به نام تینا و یک خواهر کوچکتر به نام ترلان دارم.</passage>
+            <passage id="p.passage_3">وقتی کوچک بودم، تینا به من یاد داد که دکمه‌هایم را ببندم.</passage>
             <passage id="p.passage_4">سپس به من یاد داد که بند کفشم را ببندم.</passage>
-            <passage id="p.passage_5">این کار با یک دست سخت است، اما اکنون می توانم این کار را
-                انجام
-                دهم.
-            </passage>
-            <passage id="p.passage_6">اکنون بستن بند کفش را به ترلان آموزش می دهم.</passage>
+            <passage id="p.passage_5">این کار با یک دست سخت است، اما اکنون می‌توانم این کار را انجام دهم.</passage>
+            <passage id="p.passage_6">اکنون بستن بند کفش را به ترلان آموزش می‌دهم.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">حسنا چند خواهر دارد؟</question>
@@ -3001,14 +2849,14 @@
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">تینا ابتدا به حسنا چه چیزی یاد داد؟</question>
-            <answer id="q2.answer_1">نحوه بستن دکمه ها</answer>
+            <answer id="q2.answer_1">نحوه بستن دکمه‌ها</answer>
             <answer id="q2.answer_2">نحوه بستن بند کفش</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">تینا بعداً به حسنا چه آموخت؟</question>
-            <answer id="q3.answer_1">بند کفش هایش را ببندد</answer>
-            <answer id="q3.answer_2">دکمه هایش را ببندد</answer>
+            <answer id="q3.answer_1">بند کفش‌هایش را ببندد</answer>
+            <answer id="q3.answer_2">دکمه‌هایش را ببندد</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
@@ -3018,7 +2866,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چه کسی بستن بند کفش را به ترلان آموزش می دهد؟</question>
+            <question id="q5.question">چه کسی بستن بند کفش را به ترلان آموزش می‌دهد؟</question>
             <answer id="q5.answer_1">حسنا</answer>
             <answer id="q5.answer_2">تینا</answer>
             <correct id="q5.correct">6</correct>
@@ -3027,19 +2875,18 @@
     <cq changetoken="20180717.141517140" id="rc70">
         <passages id="p.passages">
             <passage id="p.passage_1">آبتین در حال بازی با چوب است.</passage>
-            <passage id="p.passage_2">ابتدا، آن را به هوا پرتاب می کند.</passage>
-            <passage id="p.passage_3">او مانند یک سفینه فضایی عمل می کند.</passage>
-            <passage id="p.passage_4">سپس آن را به رودخانه می برد و به زیر آب می برد.</passage>
-            <passage id="p.passage_5">او این کار را مانند یک زیردریایی انجام می دهد.</passage>
-            <passage id="p.passage_6">در نهایت، آن را روی زمین می گذارد.</passage>
-            <passage id="p.passage_7">او مانند یک شیر خفته عمل می کند.</passage>
-            <passage id="p.passage_8">بعداً، پرنده چوب را می گیرد تا لانه بسازد.</passage>
+            <passage id="p.passage_2">ابتدا، آن را به هوا پرتاب می‌کند.</passage>
+            <passage id="p.passage_3">او مانند یک سفینه فضایی عمل می‌کند.</passage>
+            <passage id="p.passage_4">سپس آن را به رودخانه می‌برد و به زیر آب می‌برد.</passage>
+            <passage id="p.passage_5">او این کار را مانند یک زیردریایی انجام می‌دهد.</passage>
+            <passage id="p.passage_6">در نهایت، آن را روی زمین می‌گذارد.</passage>
+            <passage id="p.passage_7">او مانند یک شیر خفته عمل می‌کند.</passage>
+            <passage id="p.passage_8">بعداً، پرنده چوب را می‌گیرد تا لانه بسازد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">ابتدا آبتین با چوب چه می کند؟</question>
-            11
-            <answer id="q1.answer_1">او آن را به هوا پرتاب می کند.</answer>
-            <answer id="q1.answer_2">او آن را داخل رودخانه می اندازد.</answer>
+            <question id="q1.question">ابتدا آبتین با چوب چه می‌کند؟</question>
+            <answer id="q1.answer_1">او آن را به هوا پرتاب می‌کند.</answer>
+            <answer id="q1.answer_2">او آن را داخل رودخانه می‌اندازد.</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
@@ -3049,20 +2896,19 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آبتین چوب را بعدا کجا می برد؟</question>
+            <question id="q3.question">آبتین چوب را بعدا کجا می‌برد؟</question>
             <answer id="q3.answer_1">در رودخانه</answer>
             <answer id="q3.answer_2">در مزرعه</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آبتین وقتی چوب در رودخانه استچوب چگونه عمل می کند؟
-            </question>
+            <question id="q4.question">آبتین وقتی چوب در رودخانه استچوب چگونه عمل می‌کند؟</question>
             <answer id="q4.answer_1">زیردریایی</answer>
             <answer id="q4.answer_2">قایق</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چرا پرنده چوب را می گیرد؟</question>
+            <question id="q5.question">چرا پرنده چوب را می‌گیرد؟</question>
             <answer id="q5.answer_1">لانه بسازد</answer>
             <answer id="q5.answer_2">برای خوردن</answer>
             <correct id="q5.correct">8</correct>
@@ -3070,16 +2916,16 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc1">
         <passages id="p.passages">
-            <passage id="p.passage_1">زهرا بر پشت دوچرخه پدر سوار می شود.</passage>
-            <passage id="p.passage_2">آنها به شهر می روند.</passage>
-            <passage id="p.passage_3">پدر به آرامی از تپه رکاب می زند.</passage>
+            <passage id="p.passage_1">زهرا بر پشت دوچرخه پدر سوار می‌شود.</passage>
+            <passage id="p.passage_2">آن‌ها به شهر می‌روند.</passage>
+            <passage id="p.passage_3">پدر به آرامی از تپه رکاب می‌زند.</passage>
             <passage id="p.passage_4">کار سختی است.</passage>
-            <passage id="p.passage_5">در نهایت به اوج می رسند و کمی نفس می کشند.</passage>
-            <passage id="p.passage_6">آنها از طرف دیگر تپه پایین می روند.</passage>
+            <passage id="p.passage_5">در نهایت به اوج می‌رسند و کمی نفس می‌کشند.</passage>
+            <passage id="p.passage_6">آن‌ها از طرف دیگر تپه پایین می‌روند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">زهرا چه می کند؟</question>
-            <answer id="q1.answer_1">او بر پشت دوچرخه پدرش سوار می شود.</answer>
+            <question id="q1.question">زهرا چه می‌کند؟</question>
+            <answer id="q1.answer_1">او بر پشت دوچرخه پدرش سوار می‌شود.</answer>
             <answer id="q1.answer_2">او در حال رفتن به مدرسه است.</answer>
             <correct id="q1.correct">1</correct>
         </qu>
@@ -3091,30 +2937,29 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">وقتی به بالای تپه برسند چه اتفاقی خواهد افتاد؟</question>
-            <answer id="q3.answer_1">آنها از تپهپایین و به شهر می روند.</answer>
-            <answer id="q3.answer_2">آنها متوقف می شوند.</answer>
+            <answer id="q3.answer_1">آن‌ها از تپهپایین و به شهر می‌روند.</answer>
+            <answer id="q3.answer_2">آن‌ها متوقف می‌شوند.</answer>
             <correct id="q3.correct">5,6</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc2">
         <passages id="p.passages">
             <passage id="p.passage_1">پدر و علی در حال رانندگی به سمت شهر هستند.</passage>
-            <passage id="p.passage_2">جاده بسیار شلوغ بود و مردم دوچرخه سواری می کردند.
-            </passage>
-            <passage id="p.passage_3">بز در جاده می دود.</passage>
+            <passage id="p.passage_2">جاده بسیار شلوغ بود و مردم دوچرخه سواری می‌کردند.</passage>
+            <passage id="p.passage_3">بز در جاده می‌دود.</passage>
             <passage id="p.passage_4">"مراقب بز باش!"</passage>
             <passage id="p.passage_5">خدایا!</passage>
             <passage id="p.passage_6">بز به موقع از جاده عبور کرد.</passage>
-            <passage id="p.passage_7">بعد از آن پدر به آرامی رانندگی می کند.</passage>
+            <passage id="p.passage_7">بعد از آن پدر به آرامی رانندگی می‌کند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا جاده شلوغ است؟</question>
-            <answer id="q1.answer_1">مردم دوچرخه سواری می کنند.</answer>
-            <answer id="q1.answer_2">مردم اسب سواری می کنند.</answer>
+            <answer id="q1.answer_1">مردم دوچرخه سواری می‌کنند.</answer>
+            <answer id="q1.answer_2">مردم اسب سواری می‌کنند.</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چه چیزی جلوی ماشین می دود؟</question>
+            <question id="q2.question">چه چیزی جلوی ماشین می‌دود؟</question>
             <answer id="q2.answer_1">بز</answer>
             <answer id="q2.answer_2">گاو</answer>
             <correct id="q2.correct">3</correct>
@@ -3128,20 +2973,13 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc3">
         <passages id="p.passages">
-            <passage id="p.passage_1">تارا و دوستانش در مورد اینکه می خواهند وقتی بزرگ شوند چه
-                کسی
-                باشند
-                صحبت می کنند.
-            </passage>
-
-            <passage id="p.passage_2">مینا می خواهد معلم شود.</passage>
-            <passage id="p.passage_3">او دوست دارد بخواند و می خواهد با کودکان کار کند.
-            </passage>
+            <passage id="p.passage_1">تارا و دوستانش در مورد اینکه می‌خواهند وقتی بزرگ شوند چه کسی باشند صحبت می‌کنند.</passage>
+            <passage id="p.passage_2">مینا می‌خواهد معلم شود.</passage>
+            <passage id="p.passage_3">او دوست دارد بخواند و می‌خواهد با کودکان کار کند.</passage>
             <passage id="p.passage_4">تینا می‌خواهد هنرمند شود.</passage>
-            <passage id="p.passage_5">او رنگ ها را دوست دارد و در طراحی بسیار خوب است.</passage>
+            <passage id="p.passage_5">او رنگ‌ها را دوست دارد و در طراحی بسیار خوب است.</passage>
             <passage id="p.passage_6">تارا می‌خواهد فیلم بسازد.</passage>
-            <passage id="p.passage_7">او می‌خواهد داستان افرادی را که ملاقات می‌کند تعریف کند.
-            </passage>
+            <passage id="p.passage_7">او می‌خواهد داستان افرادی را که ملاقات می‌کند تعریف کند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">مینا می‌خواهد چه کسی باشد؟</question>
@@ -3150,9 +2988,9 @@
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا تارا می خواهد معلم شود؟</question>
-            <answer id="q2.answer_1">او می خواهد با کودکان کار کند.</answer>
-            <answer id="q2.answer_2">او می خواهد به فضا برود.</answer>
+            <question id="q2.question">چرا تارا می‌خواهد معلم شود؟</question>
+            <answer id="q2.answer_1">او می‌خواهد با کودکان کار کند.</answer>
+            <answer id="q2.answer_2">او می‌خواهد به فضا برود.</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
@@ -3168,7 +3006,7 @@
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">چرا تارا می خواهد فیلم بسازد؟</question>
+            <question id="q5.question">چرا تارا می‌خواهد فیلم بسازد؟</question>
             <answer id="q5.answer_1">گفتن داستان افراد مختلف</answer>
             <answer id="q5.answer_2">مشهور شود</answer>
             <correct id="q5.correct">7</correct>
@@ -3178,10 +3016,9 @@
         <passages id="p.passages">
             <passage id="p.passage_1">دارا داشت بیرون بازی می‌کرد.</passage>
             <passage id="p.passage_2">او گلی را دید.</passage>
-            <passage id="p.passage_3">گلبرگ های زرد داشت.</passage>
+            <passage id="p.passage_3">گلبرگ‌های زرد داشت.</passage>
             <passage id="p.passage_4">او آن را برداشت و به خانه آورد.</passage>
-            <passage id="p.passage_5">بعد از آن شب، مادر دارا از سر کار به خانه بازگشت.
-            </passage>
+            <passage id="p.passage_5">بعد از آن شب، مادر دارا از سر کار به خانه بازگشت.</passage>
             <passage id="p.passage_6">دارا گلی را که چیده بود به او داد.</passage>
             <passage id="p.passage_7">مادرش خیلی خوشحال شد.</passage>
         </passages>
@@ -3192,7 +3029,7 @@
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">گلبرگ ها چه رنگی بودند؟</question>
+            <question id="q2.question">گلبرگ‌ها چه رنگی بودند؟</question>
             <answer id="q2.answer_1">رنگ زرد</answer>
             <answer id="q2.answer_2">رنگ صورتی</answer>
             <correct id="q2.correct">3</correct>
@@ -3212,51 +3049,40 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc5">
         <passages id="p.passages">
-            <passage id="p.passage_1">مانی مشغول بازی کردن در بیرون از خانه بود که مادرش به او
-                گفت
-                وقت خواب
-                است.
-            </passage>
+            <passage id="p.passage_1">مانی مشغول بازی کردن در بیرون از خانه بود که مادرش به او گفت وقت خواب است.</passage>
             <passage id="p.passage_2">مانی شب را دوست نداشت.</passage>
             <passage id="p.passage_3">به نظر او همه صداها ترسناک بودند.</passage>
             <passage id="p.passage_4">مادر گفت: "گوش کن."</passage>
-            <passage id="p.passage_5">"این صدایی که می شنوی صدای روستاییان است که موقع خوابیدن
-                برای
-                تو آواز
-                می خوانند.
-            </passage>
-            <passage id="p.passage_6">و آن صدای بادی است که به درختان شب بخیر می گوید."
-            </passage>
-            <passage id="p.passage_7">پس از آن، مانی معتقد بود که شب آنقدرها هم ترسناک نیست.
-            </passage>
+            <passage id="p.passage_5">"این صدایی که می‌شنوی صدای روستاییان است که موقع خوابیدن برای تو آواز می‌خوانند.</passage>
+            <passage id="p.passage_6">و آن صدای بادی است که به درختان شب بخیر می‌گوید."</passage>
+            <passage id="p.passage_7">پس از آن، مانی معتقد بود که شب آنقدرها هم ترسناک نیست.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">وقتی مادر به مانی گفت وقت خواب است او مشغول چه کاری بود ؟
-            </question>
+            <question id="q1.question">وقتی مادر به مانی گفت وقت خواب است او مشغول چه کاری بود؟</question>
             <answer id="q1.answer_1">بازی</answer>
             <answer id="q1.answer_2">کتاب خواندن</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">مانی چه چیزی را در شب دوست نداشت؟</question>
-            <answer id="q2.answer_1">صدا های ترسناک</answer>
+            <answer id="q2.answer_1">صداهای ترسناک</answer>
             <answer id="q2.answer_2">تاریکی</answer>
             <correct id="q2.correct">2,3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">مادردرمورد روستاییان چه گفت؟</question>
-            <answer id="q3.answer_1">آنها برای خواب مانی آواز می خواندند.</answer>
-            <answer id="q3.answer_2">آنها در حال انجام یک بازی بودند.</answer>
+            <question id="q3.question">مادر درمورد روستاییان چه گفت؟</question>
+            <answer id="q3.answer_1">آن‌ها برای خواب مانی آواز می‌خواندند.</answer>
+            <answer id="q3.answer_2">آن‌ها در حال انجام یک بازی بودند.</answer>
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">چه کسی به درختان شب بخیرمی گوید؟</question>
+            <question id="q4.question">چه کسی به درختان شب بخیر می‌گوید؟</question>
             <answer id="q4.answer_1">باد</answer>
-            <answer id="q4.answer_2">ّبارن</answer>
+            <answer id="q4.answer_2">بارن</answer>
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا مانی هنوز از شب می ترسد؟</question>
+            <question id="q5.question">آیا مانی هنوز از شب می‌ترسد؟</question>
             <answer id="q5.answer_1">خیر</answer>
             <answer id="q5.answer_2">بله</answer>
             <correct id="q5.correct">7</correct>
@@ -3266,22 +3092,14 @@
         <passages id="p.passages">
             <passage id="p.passage_1">رامین در حال خوردن انبه بود.</passage>
             <passage id="p.passage_2">شیرین و آبدار بود.</passage>
-            <passage id="p.passage_3">در حالی که مشغول میوه خوردن بود، برادرش از اتاق بیرون آمد
-                و یک
-                تکه
-                انبه خواست.
-            </passage>
+            <passage id="p.passage_3">در حالی که مشغول میوه خوردن بود، برادرش از اتاق بیرون آمد و یک تکه انبه خواست.</passage>
             <passage id="p.passage_4">مادر گفت: "رامین لطفا آن را به برادرت هم بده."</passage>
-            <passage id="p.passage_5">رامین نمی خواست به برادرش بدهد، اما همانطور که مادرش می
-                خواست
-                انجام
-                داد.
-            </passage>
+            <passage id="p.passage_5">رامین نمی‌خواست به برادرش بدهد، اما همانطور که مادرش می‌خواست انجام داد.</passage>
             <passage id="p.passage_6">برادر رامین انبه را روی بینی او مالید و خندید.</passage>
             <passage id="p.passage_7">رامین هم خندید.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">رامین چه می خورد؟</question>
+            <question id="q1.question">رامین چه می‌خورد؟</question>
             <answer id="q1.answer_1">انبه</answer>
             <answer id="q1.answer_2">نارگیل</answer>
             <correct id="q1.correct">1</correct>
@@ -3293,13 +3111,13 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه کسی یک تکه انبه رامین می خواست؟</question>
+            <question id="q3.question">چه کسی یک تکه انبه رامین می‌خواست؟</question>
             <answer id="q3.answer_1">برادرش</answer>
             <answer id="q3.answer_2">مادرش</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آیا رامین می خواست انبه را با او به بدهد ؟</question>
+            <question id="q4.question">آیا رامین می‌خواست انبه را با او به بدهد ؟</question>
             <answer id="q4.answer_1">خیر</answer>
             <answer id="q4.answer_2">بله</answer>
             <correct id="q4.correct">5</correct>
@@ -3313,12 +3131,11 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc7">
         <passages id="p.passages">
-            <passage id="p.passage_1">یک روز، جاسم از برگ ها پروانه ای ساخت.</passage>
+            <passage id="p.passage_1">یک روز، جاسم از برگ‌ها پروانه ای ساخت.</passage>
             <passage id="p.passage_2">آن شب، او در خواب دید که پروانه زنده است.</passage>
             <passage id="p.passage_3">در رویای او، پروانه ای در جنگل پرواز کرد.</passage>
             <passage id="p.passage_4">نور ماه بر بال‌های پروانه می‌درخشید.</passage>
-            <passage id="p.passage_5">جاسم دوست داشت او را در هوا بگیرد، اما از خواب بیدار شد.
-            </passage>
+            <passage id="p.passage_5">جاسم دوست داشت او را در هوا بگیرد، اما از خواب بیدار شد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">پروانه جاسم از چه چیزی ساخته شده است؟</question>
@@ -3329,7 +3146,7 @@
         <qu id="q2.qu">
             <question id="q2.question">جاسم چه خوابی دید؟</question>
             <answer id="q2.answer_1">او خواب دید که پروانه اش زنده است.</answer>
-            <answer id="q2.answer_2">او خواب دید که زنبورها او را تعقیب می کنند.</answer>
+            <answer id="q2.answer_2">او خواب دید که زنبورها او را تعقیب می‌کنند.</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
@@ -3347,26 +3164,21 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc8">
         <passages id="p.passages">
-            <passage id="p.passage_1">مادر آنا برای مادربزرگش نامه می نوشت.</passage>
-            <passage id="p.passage_2">مادربزرگ آنا دورتر زندگی می کرد.</passage>
-            <passage id="p.passage_3">مادر از آنا پرسید که آیا می‌خواهد چیزی برای مادربزرگش
-                بنویسد.
-            </passage>
-            <passage id="p.passage_4">او نامه ای نوشت تا درباره دوست جدیدش به نام سیمین به او
-                بگوید.
-            </passage>
-            <passage id="p.passage_5">چند هفته بعد، مادربزرگ نامه ای برای آنا و مادر فرستاد.
-            </passage>
+            <passage id="p.passage_1">مادر آنا برای مادربزرگش نامه می‌نوشت.</passage>
+            <passage id="p.passage_2">مادربزرگ آنا دورتر زندگی می‌کرد.</passage>
+            <passage id="p.passage_3">مادر از آنا پرسید که آیا می‌خواهد چیزی برای مادربزرگش بنویسد.</passage>
+            <passage id="p.passage_4">او نامه ای نوشت تا درباره دوست جدیدش به نام سیمین به او بگوید.</passage>
+            <passage id="p.passage_5">چند هفته بعد، مادربزرگ نامه ای برای آنا و مادر فرستاد.</passage>
             <passage id="p.passage_6">او در نامه نوشته بود که به کلاس گلدوزی رفته است.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">مادر برای چه کسی نامه می نوشت؟</question>
+            <question id="q1.question">مادر برای چه کسی نامه می‌نوشت؟</question>
             <answer id="q1.answer_1">مادربزرگ</answer>
             <answer id="q1.answer_2">عمه</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آیا مادربزرگ با مادر و آنا زندگی می کرد؟</question>
+            <question id="q2.question">آیا مادربزرگ با مادر و آنا زندگی می‌کرد؟</question>
             <answer id="q2.answer_1">خیر</answer>
             <answer id="q2.answer_2">بله</answer>
             <correct id="q2.correct">2</correct>
@@ -3384,9 +3196,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.
-question">مادربزرگ به چه کلاسی می رفت؟
-            </question>
+            <question id="q5.question">مادربزرگ به چه کلاسی می‌رفت؟</question>
             <answer id="q5.answer_1">گلدوزی</answer>
             <answer id="q5.answer_2">نویسندگی</answer>
             <correct id="q5.correct">6</correct>
@@ -3394,17 +3204,15 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc9">
         <passages id="p.passages">
-            <passage id="p.passage_1">مریم سعی می کرد نام خود را بنویسد.</passage>
+            <passage id="p.passage_1">مریم سعی می‌کرد نام خود را بنویسد.</passage>
             <passage id="p.passage_2">او یادش نبود که چگونه حرف اول را بنویسد.</passage>
             <passage id="p.passage_3">او با سردرگمی گریه کرد.</passage>
             <passage id="p.passage_4">"از خواهرش پرسید : چگونه حرف اول را بنویسم؟</passage>
             <passage id="p.passage_5">و چوب را به خواهرش داد</passage>
-            خواهرش گفت:
             <passage id="p.passage_6">من به تو کمک خواهم کرد.</passage>
             <passage id="p.passage_7">"به حرکات دست من نگاه کن"</passage>
             <passage id="p.passage_8">و با چوب حرف "م" را در گل و لای نوشت.</passage>
             <passage id="p.passage_9">مریم مثل آن نوشت .</passage>
-            خواهرش نادیا گفت
             <passage id="p.passage_10">"تو تونستی".</passage>
             <passage id="p.passage_11">مریم لبخند زد.</passage>
         </passages>
@@ -3443,9 +3251,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
         <passages id="p.passages">
             <passage id="p.passage_1">مادر آرین قرار بود زایمان کند.</passage>
             <passage id="p.passage_2">آرین کمی ترسیده بود.</passage>
-            <passage id="p.passage_3">"اگر کودک همه غذای من را بخورد چه اتفاقی خواهد افتاد؟" فکر
-                کرد.
-            </passage>
+            <passage id="p.passage_3">"اگر کودک همه غذای من را بخورد چه اتفاقی خواهد افتاد؟" فکر کرد.</passage>
             <passage id="p.passage_4">اما بعد دید که خیلی خوب خواهد بود.</passage>
             <passage id="p.passage_5">او فکر کرد: "شاید کودک با من توپ بازی کند."</passage>
             <passage id="p.passage_6">"من به او خواندن یاد خواهم داد."</passage>
@@ -3458,14 +3264,13 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا آرین می ترسید؟</question>
+            <question id="q2.question">چرا آرین می‌ترسید؟</question>
             <answer id="q2.answer_1">او فکر می‌کرد که کودک غذایش را می‌خورد.</answer>
-            <answer id="q2.answer_2">او فکر می کرد که کودک همیشه گریه می کند.</answer>
+            <answer id="q2.answer_2">او فکر می‌کرد که کودک همیشه گریه می‌کند.</answer>
             <correct id="q2.correct">2,3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آرین فکر می کرد چه کسی می تواند با او توپ بازی کند؟
-            </question>
+            <question id="q3.question">آرین فکر می‌کرد چه کسی می‌تواند با او توپ بازی کند؟</question>
             <answer id="q3.answer_1">کودک</answer>
             <answer id="q3.answer_2">دوستش</answer>
             <correct id="q3.correct">5</correct>
@@ -3477,11 +3282,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q4.correct">6</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا آرین در نهایت از اینکه فرزند جدید به دنیا می آید
-                خوشحال
-                خواهد
-                شد؟
-            </question>
+            <question id="q5.question">آیا آرین در نهایت از اینکه فرزند جدید به دنیا می‌آید خوشحال خواهد شد؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">7</correct>
@@ -3490,26 +3291,17 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc11">
         <passages id="p.passages">
             <passage id="p.passage_1">خواهر سارا شغل جدیدی در شهر پیدا کرد.</passage>
-            <passage id="p.passage_2">او می خواهد به خانه جدید نقل مکان کند.</passage>
-            <passage id="p.passage_3">اما سارا عادت داشت خواهرش برای او قبل از خواب داستان تعریف
-                کندتعریف
-                کند.
-            </passage>
-            <passage id="p.passage_4">او از خواهرش پرسید که چه کسی برای او داستان های قبل از
-                خواب
-                تعریف می
-                کند.
-            </passage>
-            <passage id="p.passage_5">خواهرش گفت: "اکنون می‌توانی داستان‌های خود را بنویسی."
-            </passage>
-            <passage id="p.passage_6">بنابراین سارا داستان های خود را نوشت.</passage>
+            <passage id="p.passage_2">او می‌خواهد به خانه جدید نقل مکان کند.</passage>
+            <passage id="p.passage_3">اما سارا عادت داشت خواهرش برای او قبل از خواب داستان تعریف کند.</passage>
+            <passage id="p.passage_4">او از خواهرش پرسید که چه کسی برای او داستان‌های قبل از خواب تعریف می‌کند.</passage>
+            <passage id="p.passage_5">خواهرش گفت: "اکنون می‌توانی داستان‌های خود را بنویسی."</passage>
+            <passage id="p.passage_6">بنابراین سارا داستان‌های خود را نوشت.</passage>
             <passage id="p.passage_7">هنگامی که به دیدار خواهرش رفت به او نشان داد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا خواهر سارا به خانه جدید نقل مکان کرد؟</question>
             <answer id="q1.answer_1">او شغل جدیدی در شهر پیدا کرد.</answer>
-            <answer id="q1.answer_2">او در شهر به مدرسه می رفت.</answer>
-
+            <answer id="q1.answer_2">او در شهر به مدرسه می‌رفت.</answer>
             <correct id="q1.correct">1,2</correct>
         </qu>
         <qu id="q2.qu">
@@ -3519,19 +3311,19 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">سارا از چه می ترسید؟</question>
+            <question id="q3.question">سارا از چه می‌ترسید؟</question>
             <answer id="q3.answer_1">از اینکه چه کسی داستان برای او خواهد خواند</answer>
-            <answer id="q3.answer_2">از اینکه چه کسی او را به مدرسه می برد</answer>
+            <answer id="q3.answer_2">از اینکه چه کسی او را به مدرسه می‌برد</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">خواهر سارا چه پیشنهادی داد؟</question>
-            <answer id="q4.answer_1">که سارا داستان های خود را بسازد</answer>
+            <answer id="q4.answer_1">که سارا داستان‌های خود را بسازد</answer>
             <answer id="q4.answer_2">که برادر سارا برای او داستان خواند</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا سارا در نهایت داستان های خود را می نویسد؟</question>
+            <question id="q5.question">آیا سارا در نهایت داستان‌های خود را می‌نویسد؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
             <correct id="q5.correct">6</correct>
@@ -3540,18 +3332,17 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc12">
         <passages id="p.passages">
             <passage id="p.passage_1">آنا و علی با هم مسابقه دو دادند.</passage>
-            <passage id="p.passage_2">علی در حال پیروزی بود اما ناگهان از شدت درد فریاد زد.
-            </passage>
+            <passage id="p.passage_2">علی در حال پیروزی بود اما ناگهان از شدت درد فریاد زد.</passage>
             <passage id="p.passage_3">او روی میخ پا گذاشته بود.</passage>
             <passage id="p.passage_4">آنا می‌خواست به او کمک کند.</passage>
             <passage id="p.passage_5">اما علی گفت: "به کمک شما نیازی ندارم."</passage>
             <passage id="p.passage_6">بنابراین آنا به دویدن ادامه داد.</passage>
             <passage id="p.passage_7">او منتظر پایان مسابقه بود اما علی نیامد.</passage>
             <passage id="p.passage_8">آنا به دنبال او برگشت.</passage>
-            <passage id="p.passage_9">در این زمان علی می خواست به او کمک شود.</passage>
+            <passage id="p.passage_9">در این زمان علی می‌خواست به او کمک شود.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">آنا و علی چه کار می کنند؟</question>
+            <question id="q1.question">آنا و علی چه کار می‌کنند؟</question>
             <answer id="q1.answer_1">مسابقه</answer>
             <answer id="q1.answer_2">بالا رفتن از درخت</answer>
             <correct id="q1.correct">1</correct>
@@ -3589,15 +3380,14 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <passage id="p.passage_4">توپ در آسمان پرواز کرد و از بالای سر آرمان گذشت.</passage>
             <passage id="p.passage_5">وقتی برگشت پایین، پرید داخل دیگ بزرگ مادر.</passage>
             <passage id="p.passage_6">وای!</passage>
-            <passage id="p.passage_7">بعد توپ به گلدان برخورد کرد و آن را به دو نیم کرد.
-            </passage>
+            <passage id="p.passage_7">بعد توپ به گلدان برخورد کرد و آن را به دو نیم کرد.</passage>
             <passage id="p.passage_8">مادر بسیار عصبانی بود.</passage>
             <passage id="p.passage_9">آرمان و بابک بسیار غمگین بودند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">آرمان و بابک چه می‌کردند؟</question>
-            <answer id="q1.answer_1">آنها فوتبال بازی می کردند.</answer>
-            <answer id="q1.answer_2">آنها وسایلی می خریدند.</answer>
+            <answer id="q1.answer_1">آن‌ها فوتبال بازی می‌کردند.</answer>
+            <answer id="q1.answer_2">آن‌ها وسایلی می‌خریدند.</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
@@ -3607,8 +3397,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه اتفاقی برای گلدانی که با توپ برخورد کرد افتاد؟
-            </question>
+            <question id="q3.question">چه اتفاقی برای گلدانی که با توپ برخورد کرد افتاد؟</question>
             <answer id="q3.answer_1">شکسته شد.</answer>
             <answer id="q3.answer_2">کثیف شد.</answer>
             <correct id="q3.correct">7</correct>
@@ -3620,16 +3409,15 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q4.correct">8</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آرمان و بابک وقتی مادرشان عصبانی شد چه احساسی داشتند؟
-            </question>
-            <answer id="q5.answer_1">آنها بسیار پشیمان و غمگین شدند.</answer>
-            <answer id="q5.answer_2">آنها احساس گرسنگی کردند.</answer>
+            <question id="q5.question">آرمان و بابک وقتی مادرشان عصبانی شد چه احساسی داشتند؟</question>
+            <answer id="q5.answer_1">آن‌ها بسیار پشیمان و غمگین شدند.</answer>
+            <answer id="q5.answer_2">آن‌ها احساس گرسنگی کردند.</answer>
             <correct id="q5.correct">9</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc14">
         <passages id="p.passages">
-            <passage id="p.passage_1">آمنه با چوب در گل و لای نقاشی می کشید.</passage>
+            <passage id="p.passage_1">آمنه با چوب در گل و لای نقاشی می‌کشید.</passage>
             <passage id="p.passage_2">او یک فیل کشید.</passage>
             <passage id="p.passage_3">او گوش‌های بزرگ و تنه‌ای بلند داشت.</passage>
             <passage id="p.passage_4">ناگهان صدای خنده ای را شنید.</passage>
@@ -3671,26 +3459,24 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc15">
         <passages id="p.passages">
-            <passage id="p.passage_1">برزو و بردیا در حال بازگشت به خانه با دوچرخه بودند.
-            </passage>
+            <passage id="p.passage_1">برزو و بردیا در حال بازگشت به خانه با دوچرخه بودند.</passage>
             <passage id="p.passage_2">برزو ناگهان متوقف شد.</passage>
-            <passage id="p.passage_3">یک پرنده در راه جلوی آنها بود.</passage>
+            <passage id="p.passage_3">یک پرنده در راه جلوی آن‌ها بود.</passage>
             <passage id="p.passage_4">او از درخت افتاده بود.</passage>
-            <passage id="p.passage_5">بردیا از درخت بالا رفت تا لانه پرنده را پیدا کند.
-            </passage>
+            <passage id="p.passage_5">بردیا از درخت بالا رفت تا لانه پرنده را پیدا کند.</passage>
             <passage id="p.passage_6">برزو با احتیاط پرنده را برداشت و به بردیا داد.</passage>
-            <passage id="p.passage_7">آنها پرنده را به مادرش برگرداندند.</passage>
+            <passage id="p.passage_7">آن‌ها پرنده را به مادرش برگرداندند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">برزو و بردیا چه کار می کردند؟</question>
-            <answer id="q1.answer_1">با دوچرخه به خانه بازمی گشتند</answer>
-            <answer id="q1.answer_2">پیاده به خانه می رفتند</answer>
+            <question id="q1.question">برزو و بردیا چه کار می‌کردند؟</question>
+            <answer id="q1.answer_1">با دوچرخه به خانه بازمی‌گشتند</answer>
+            <answer id="q1.answer_2">پیاده به خانه می‌رفتند</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">چرا برزو متوقف شد؟</question>
             <answer id="q2.answer_1">یک پرنده افتاده بود.</answer>
-            <answer id="q2.answer_2">یک گربه جلوی آنها آمد.</answer>
+            <answer id="q2.answer_2">یک گربه جلوی آن‌ها آمد.</answer>
             <correct id="q2.correct">2,3</correct>
         </qu>
         <qu id="q3.qu">
@@ -3714,7 +3500,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc16">
         <passages id="p.passages">
-            <passage id="p.passage_1">بهرام پیاده به سمت شهر می رفت.</passage>
+            <passage id="p.passage_1">بهرام پیاده به سمت شهر می‌رفت.</passage>
             <passage id="p.passage_2">او نیاز داشت برای مغازه پدرش پارچه بخرد.</passage>
             <passage id="p.passage_3">در راه، پیرمردی را دید.</passage>
             <passage id="p.passage_4">پیرمرد تلاش کرد تا کیفش را حمل کند.</passage>
@@ -3723,13 +3509,13 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <passage id="p.passage_7">بهرام از همراهی پیرمرد خوشحال شد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">بهرام به کجا می رفت؟</question>
+            <question id="q1.question">بهرام به کجا می‌رفت؟</question>
             <answer id="q1.answer_1">شهر</answer>
             <answer id="q1.answer_2">خانه</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا بهرام به شهر می رفت؟</question>
+            <question id="q2.question">چرا بهرام به شهر می‌رفت؟</question>
             <answer id="q2.answer_1">خرید پارچه</answer>
             <answer id="q2.answer_2">فروش لباس</answer>
             <correct id="q2.correct">2</correct>
@@ -3756,18 +3542,15 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc17">
         <passages id="p.passages">
             <passage id="p.passage_1">لاله برای دیدن دوستانش عجله داشت.</passage>
-            <passage id="p.passage_2">او مشتاق بازی با آنها بود.</passage>
+            <passage id="p.passage_2">او مشتاق بازی با آن‌ها بود.</passage>
             <passage id="p.passage_3">ناگهان لیز خورد و داخل گودال آب افتاد.</passage>
             <passage id="p.passage_4">باد سردی وزید</passage>
             <passage id="p.passage_5">پیراهن لاله پر از گل بود.</passage>
             <passage id="p.passage_6">لاله بسیار عصبانی بود.</passage>
-            سارا گفت:
             <passage id="p.passage_7">نگران نباش.</passage>
             <passage id="p.passage_8">"به زودی خشک خواهد شد."</passage>
             <passage id="p.passage_9">سارا با لاله راه افتاد تا دوستانشان را ببیند.</passage>
-            <passage id="p.passage_10">لاله بسیار خوشحال بود، تا اینکه فراموش کرد که زمین خورده
-                است!
-            </passage>
+            <passage id="p.passage_10">لاله بسیار خوشحال بود، تا اینکه فراموش کرد که زمین خورده است!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">لاله قرار بود کی را ببیند؟</question>
@@ -3803,15 +3586,14 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc18">
         <passages id="p.passages">
             <passage id="p.passage_1">رعنا با دوستانش بود.</passage>
-            <passage id="p.passage_2">داشتند سنگ جمع می کردند.</passage>
-            <passage id="p.passage_3">سپس آنها را شمردند.</passage>
+            <passage id="p.passage_2">داشتند سنگ جمع می‌کردند.</passage>
+            <passage id="p.passage_3">سپس آن‌ها را شمردند.</passage>
             <passage id="p.passage_4">رعنا احساس ناامیدی کرد.</passage>
-            <passage id="p.passage_5">او نمی دانست چگونه شمارش کند.</passage>
-            ایدا گفت:
+            <passage id="p.passage_5">او نمی‌دانست چگونه شمارش کند.</passage>
             <passage id="p.passage_6">نگران نباش.</passage>
             <passage id="p.passage_7">"من به شما کمک خواهم کرد."</passage>
             <passage id="p.passage_8">آیدا به رعنا یاد داد که تا ده بشمرد.</passage>
-            <passage id="p.passage_9">یک بار دیگر، رعنا خودش سنگ ها را شمرد.</passage>
+            <passage id="p.passage_9">یک بار دیگر، رعنا خودش سنگ‌ها را شمرد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">رعنا و دوستانش چه می‌کردند؟</question>
@@ -3821,7 +3603,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">چرا رعنا احساس نا امیدی کرد؟</question>
-            <answer id="q2.answer_1">او نمی دانست چگونه شمارش کند.</answer>
+            <answer id="q2.answer_1">او نمی‌دانست چگونه شمارش کند.</answer>
             <answer id="q2.answer_2">او فقط یک سنگ جمع کرد.</answer>
             <correct id="q2.correct">4,5</correct>
         </qu>
@@ -3841,27 +3623,22 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc19">
         <passages id="p.passages">
             <passage id="p.passage_1">ژاله و دوستانش در حال نقاشی بودند.</passage>
-            <passage id="p.passage_2">آنها در حال کشیدن حیوانات بودند.</passage>
-            <passage id="p.passage_3">وقتی نقاشی آنها تمام شد، نقاشی های خود را به یکدیگر نشان
-                دادند.
-            </passage>
+            <passage id="p.passage_2">آن‌ها در حال کشیدن حیوانات بودند.</passage>
+            <passage id="p.passage_3">وقتی نقاشی آن‌ها تمام شد، نقاشی‌های خود را به یکدیگر نشان دادند.</passage>
             <passage id="p.passage_4">ژاله یک کبوتر بزرگ کشید، که در حال پرواز بود .</passage>
             <passage id="p.passage_5">هر کدام به جز او، یک خرگوش کشیدند!</passage>
-            <passage id="p.passage_6">ژاله وقتی عکسش را نشان می‌داد ، دست هایش را در هوا حرکت
-                میداد .
-            </passage>
+            <passage id="p.passage_6">ژاله وقتی عکسش را نشان می‌داد ، دست‌هایش را در هوا حرکت می‌داد .</passage>
             <passage id="p.passage_7">همه خندیدند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">ژاله و دوستانش چه می‌کردند؟</question>
             <answer id="q1.answer_1">طراحی</answer>
             <answer id="q1.answer_2">نجاری</answer>
-
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آنها چه چیزی نقاشی میکردند؟</question>
-            <answer id="q2.answer_1">گل های زیبا</answer>
+            <question id="q2.question">آن‌ها چه چیزی نقاشی می‌کردند؟</question>
+            <answer id="q2.answer_1">گل‌های زیبا</answer>
             <answer id="q2.answer_2">حیوانات</answer>
             <correct id="q2.correct">2</correct>
         </qu>
@@ -3879,30 +3656,29 @@ question">مادربزرگ به چه کلاسی می رفت؟
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چرا همه خندیدند؟</question>
-            <answer id="q5.answer_1">چون ژاله دست هایش را در هوا تکان میداد</answer>
-            <answer id="q5.answer_2">چون ژاله مثل خرگوش می پرید</answer>
+            <answer id="q5.answer_1">چون ژاله دست‌هایش را در هوا تکان می‌داد</answer>
+            <answer id="q5.answer_2">چون ژاله مثل خرگوش می‌پرید</answer>
             <correct id="q5.correct">6,7</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc20">
         <passages id="p.passages">
-            <passage id="p.passage_1">خواهر رها می خواست بچه به دنیا بیاورد.</passage>
+            <passage id="p.passage_1">خواهر رها می‌خواست بچه به دنیا بیاورد.</passage>
             <passage id="p.passage_2">رها بسیار خوشحال بود.</passage>
-            <passage id="p.passage_3">او خاله می شود!</passage>
-            <passage id="p.passage_4">او می خواست به کودک هدیه ای بدهد.</passage>
+            <passage id="p.passage_3">او خاله می‌شود!</passage>
+            <passage id="p.passage_4">او می‌خواست به کودک هدیه ای بدهد.</passage>
             <passage id="p.passage_5">او یک جعبه کاغذ قدیمی و مداد رنگی دید.</passage>
             <passage id="p.passage_6">او تصویری از خواهرش و نوزاد جدیدش کشید.</passage>
-            <passage id="p.passage_7">او صبر کرد تا کودک به دنیا بیاید و سپس هدیه را به خواهرش داد.
-            </passage>
+            <passage id="p.passage_7">او صبر کرد تا کودک به دنیا بیاید و سپس هدیه را به خواهرش داد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چه کسی برای بچه دار شدن آماده می شد؟</question>
+            <question id="q1.question">چه کسی برای بچه دار شدن آماده می‌شد؟</question>
             <answer id="q1.answer_1">خواهررها</answer>
             <answer id="q1.answer_2">رها</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">آیا رها می خواست خاله شود؟</question>
+            <question id="q2.question">آیا رها می‌خواست خاله شود؟</question>
             <answer id="q2.answer_1">بله</answer>
             <answer id="q2.answer_2">خیر</answer>
             <correct id="q2.correct">2,3</correct>
@@ -3928,13 +3704,12 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc21">
         <passages id="p.passages">
-            <passage id="p.passage_1">اکبر در جنگل قدم می زد.</passage>
+            <passage id="p.passage_1">اکبر در جنگل قدم می‌زد.</passage>
             <passage id="p.passage_2">او چیزی را روی زمین، روبروی خود دید.</passage>
             <passage id="p.passage_3">پر بود.</passage>
             <passage id="p.passage_4">پر بلند، سیاه و براق بود.</passage>
             <passage id="p.passage_5">اکبر آن را برداشت و به خانه برد.</passage>
-            <passage id="p.passage_6">وقتی به خانه رسید، قایقی را که با چوب ساخته بود بیرون آورد.
-            </passage>
+            <passage id="p.passage_6">وقتی به خانه رسید، قایقی را که با چوب ساخته بود بیرون آورد.</passage>
             <passage id="p.passage_7">او پر را در قایق فرو کرد.</passage>
         </passages>
         <qu id="q1.qu">
@@ -3975,11 +3750,8 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <passage id="p.passage_3">هر کدام علایقی دارند .</passage>
             <passage id="p.passage_4">سارا دوست دارد نمایش اجرا کند.</passage>
             <passage id="p.passage_5">لیلا در نقاشی خوب است.</passage>
-
-            <passage id="p.passage_6">آرزو، او تصویر ی که لیلا می کشد را دوست دارد.</passage>
-            <passage id="p.passage_7">راحیل عاشق شاهنامه خوانی است و سارا برای آن ها نمایش اجرا
-                میکند.
-            </passage>
+            <passage id="p.passage_6">آرزو، او تصویر ی که لیلا می‌کشد را دوست دارد.</passage>
+            <passage id="p.passage_7">راحیل عاشق شاهنامه خوانی است و سارا برای آن‌ها نمایش اجرا می‌کند.</passage>
             <passage id="p.passage_8">نیلوفر رقصیدن را دوست دارد.</passage>
             <passage id="p.passage_9">همه دوستانش دوست دارند با او بازی کنند.</passage>
         </passages>
@@ -4002,10 +3774,9 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q3.correct">5</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">راحیل و سارا چه کار مشترکی انجام می دهد؟</question>
-            <answer id="q4.answer_1">راحیل شاهنامه می خواند و سارا نمایش اجرا می کند.</answer>
-            <answer id="q4.answer_2">سارا دستان خود را بالا می برد و با راحیل شعر می خوانند.
-            </answer>
+            <question id="q4.question">راحیل و سارا چه کار مشترکی انجام می‌دهد؟</question>
+            <answer id="q4.answer_1">راحیل شاهنامه می‌خواند و سارا نمایش اجرا می‌کند.</answer>
+            <answer id="q4.answer_2">سارا دستان خود را بالا می‌برد و با راحیل شعر می‌خوانند.</answer>
             <correct id="q4.correct">7</correct>
         </qu>
         <qu id="q5.qu">
@@ -4025,8 +3796,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <passage id="p.passage_6">آب همه جا ریخت</passage>
             <passage id="p.passage_7">اما بالاخره چای را آماده کرد.</passage>
             <passage id="p.passage_8">وقتی شیوا چای آورد، مادر لبخند زد.</passage>
-            <passage id="p.passage_9">شیوا از مادرش پرسید که آیا دوست دارد برای او آواز بخواند؟
-            </passage>
+            <passage id="p.passage_9">شیوا از مادرش پرسید که آیا دوست دارد برای او آواز بخواند؟</passage>
             <passage id="p.passage_10">مادر گفت: "نه، متشکرم".</passage>
         </passages>
 
@@ -4064,41 +3834,36 @@ question">مادربزرگ به چه کلاسی می رفت؟
     <cq changetoken="20180717.141517140" id="lc24">
         <passages id="p.passages">
             <passage id="p.passage_1">کاوه در حال ورزش است.</passage>
-            <passage id="p.passage_2">ابتدا، پاهای او شروع به درجا زدن می کنند.</passage>
-            <passage id="p.passage_3">سپس شروع به حرکت دست هایش به عقب و جلومیکند.</passage>
-            <passage id="p.passage_4">حالا او کمرش راخم کرده و دست هایش را به انگشتان پاهایش میرساند
-                .
-            </passage>
-            <passage id="p.passage_5">سپس سرش را از این طرف به طرف دیگر تکان می دهد .</passage>
-            <passage id="p.passage_6">هنگام ورزش کاوه به نفس نفس می افتد.</passage>
-            <passage id="p.passage_7">او نفس عمیق میکشد و آرام دست و پایش را بازو بست میکند!
-            </passage>
-            <passage id="p.passage_8">کاوه دهانش را باز کرده و شروع به شعرخواندن می کند.</passage>
+            <passage id="p.passage_2">ابتدا، پاهای او شروع به درجا زدن می‌کنند.</passage>
+            <passage id="p.passage_3">سپس شروع به حرکت دست‌هایش به عقب و جلومی‌کند.</passage>
+            <passage id="p.passage_4">حالا او کمرش راخم کرده و دست‌هایش را به انگشتان پاهایش میرساند .</passage>
+            <passage id="p.passage_5">سپس سرش را از این طرف به طرف دیگر تکان می‌دهد .</passage>
+            <passage id="p.passage_6">هنگام ورزش کاوه به نفس نفس می‌افتد.</passage>
+            <passage id="p.passage_7">او نفس عمیق میکشد و آرام دست و پایش را بازو بست می‌کند!</passage>
+            <passage id="p.passage_8">کاوه دهانش را باز کرده و شروع به شعر خواندن می‌کند.</passage>
             <passage id="p.passage_9">کاوه شعر خواندن و ورزش کردن را دوست دارد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">پاهای کاوه چه کار می کنند؟</question>
+            <question id="q1.question">پاهای کاوه چه کار می‌کنند؟</question>
             <answer id="q1.answer_1">درجا زدن.</answer>
             <answer id="q1.answer_2">خم شدن.</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">او با دستانش چه حرکتی میزند؟</question>
-            <answer id="q2.answer_1">آنهارا عقب و جلو میبرد</answer>
-            <answer id="q2.answer_2">دست هایش را در هم گره میزند</answer>
+            <question id="q2.question">او با دستانش چه حرکتی می‌زند؟</question>
+            <answer id="q2.answer_1">آن‌ها را عقب و جلو می‌برد</answer>
+            <answer id="q2.answer_2">دست‌هایش را در هم گره می‌زند</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">ایا او میتواند دست هایش را به انگشتان پاهایش برساند؟
-            </question>
+            <question id="q3.question">ایا او میتواند دست‌هایش را به انگشتان پاهایش برساند؟</question>
             <answer id="q3.answer_1">بله.</answer>
             <answer id="q3.answer_2">خیر.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">وقتی کاوه چند دقیقه ورزش میکند چه اتفاقی برایش می افتد؟
-            </question>
-            <answer id="q4.answer_1">نفس نفس می زند.</answer>
+            <question id="q4.question">وقتی کاوه چند دقیقه ورزش می‌کند چه اتفاقی برایش می‌افتد؟</question>
+            <answer id="q4.answer_1">نفس نفس می‌زند.</answer>
             <answer id="q4.answer_2">گوش‌هایش می‌لرزد.</answer>
             <correct id="q4.correct">5,6</correct>
         </qu>
@@ -4113,18 +3878,13 @@ question">مادربزرگ به چه کلاسی می رفت؟
         <passages id="p.passages">
             <passage id="p.passage_1">امروز صبح، فرید در حال یادگیری خواندن است.</passage>
             <passage id="p.passage_2">امروز بعدازظهر، او داستانی را خواهد خواند.</passage>
-            <passage id="p.passage_3">او امیدوار است که داستانی درباره حیوانات باشد – آنها داستان
-                های مورد
-                علاقه او هستند.
-            </passage>
+            <passage id="p.passage_3">او امیدوار است که داستانی درباره حیوانات باشد – آن‌ها داستان‌های مورد علاقه او هستند.</passage>
             <passage id="p.passage_4">دیروز، فرید شمارش را یاد گرفت.</passage>
             <passage id="p.passage_5">فردا یاد می‌گیرد که اعداد را با هم جمع کند.</passage>
-            <passage id="p.passage_6">هفته آینده، فرید به برادر کوچکتر خود نیز خواندن را آموزش خواهد
-                داد.
-            </passage>
+            <passage id="p.passage_6">هفته آینده، فرید به برادر کوچکتر خود نیز خواندن را آموزش خواهد داد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">فرید امروز صبح چه چیزی یاد می گیرد؟</question>
+            <question id="q1.question">فرید امروز صبح چه چیزی یاد می‌گیرد؟</question>
             <answer id="q1.answer_1">خواندن</answer>
             <answer id="q1.answer_2">شمارش</answer>
             <correct id="q1.correct">1</correct>
@@ -4158,7 +3918,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
         <passages id="p.passages">
             <passage id="p.passage_1">سروش یک سگ کوچک به نام میشا دارد.</passage>
             <passage id="p.passage_2">میشا سگ خوبی است اما بسیار بی ادب و پر سر و صدا است.</passage>
-            <passage id="p.passage_3">یک بار، سروش داشت برادر کوچکترش را می خواباند.</passage>
+            <passage id="p.passage_3">یک بار، سروش داشت برادر کوچکترش را می‌خواباند.</passage>
             <passage id="p.passage_4">میشا پتویش را از روی تخت دزدید!</passage>
             <passage id="p.passage_5">یک بار، سروش شام را پخت و روی میز گذاشت.</passage>
             <passage id="p.passage_6">میشا همه چیز را خورد!</passage>
@@ -4191,25 +3951,20 @@ question">مادربزرگ به چه کلاسی می رفت؟
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">سروش برای جلوگیری از مشکل میشا چه خواهد کرد؟</question>
-            <answer id="q5.answer_1">او میشا را بیرون نگه می دارد.</answer>
-            <answer id="q5.answer_2">او میشا را به شخص دیگری می دهد.</answer>
+            <answer id="q5.answer_1">او میشا را بیرون نگه می‌دارد.</answer>
+            <answer id="q5.answer_2">او میشا را به شخص دیگری می‌دهد.</answer>
             <correct id="q5.correct">7</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc27">
         <passages id="p.passages">
-            <passage id="p.passage_1">لیلا باید بخوابد، اما خوابش نمی برد.</passage>
-            <passage id="p.passage_2">او به ستاره ها نگاه می کند.</passage>
-            <passage id="p.passage_3">آنها در آسمان شب به شدت می درخشند.</passage>
-            <passage id="p.passage_4">لیلا در شگفت است که چه چیز دیگری در آسمان به غیر از ستاره ها
-                خواهد
-                بود.
-            </passage>
+            <passage id="p.passage_1">لیلا باید بخوابد، اما خوابش نمی‌برد.</passage>
+            <passage id="p.passage_2">او به ستاره‌ها نگاه می‌کند.</passage>
+            <passage id="p.passage_3">آن‌ها در آسمان شب به شدت می‌درخشند.</passage>
+            <passage id="p.passage_4">لیلا در شگفت است که چه چیز دیگری در آسمان به غیر از ستاره‌ها خواهد بود.</passage>
             <passage id="p.passage_5">او فکر می‌کند باید یک ماهواره وجود داشته باشد.</passage>
             <passage id="p.passage_6">شاید موشک هم وجود داشته باشد.</passage>
-            <passage id="p.passage_7">
-                لیلا وقتی بزرگ شد می خواهد فضانورد شود
-            </passage>
+            <passage id="p.passage_7">لیلا وقتی بزرگ شد می‌خواهد فضانورد شود</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">لیلا میخواست چه کند؟</question>
@@ -4218,20 +3973,20 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">لیلا در عوض چه کاری انجام می دهد؟</question>
-            <answer id="q2.answer_1">او به ستاره ها نگاه می کند.</answer>
+            <question id="q2.question">لیلا در عوض چه کاری انجام می‌دهد؟</question>
+            <answer id="q2.answer_1">او به ستاره‌ها نگاه می‌کند.</answer>
             <answer id="q2.answer_2">او در حال مطالعه است.</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">ستاره ها چگونه اند؟</question>
+            <question id="q3.question">ستاره‌ها چگونه‌اند؟</question>
             <answer id="q3.answer_1">درخشش دارند.</answer>
-            <answer id="q3.answer_2">دود تولید می کنند.</answer>
+            <answer id="q3.answer_2">دود تولید می‌کنند.</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
             <question id="q4.question">لیلا فکر می‌کند چه چیز دیگری در آسمان است؟</question>
-            <answer id="q4.answer_1">ماهواره ها و موشک ها</answer>
+            <answer id="q4.answer_1">ماهواره‌ها و موشک‌ها</answer>
             <answer id="q4.answer_2">هواپیما و موشک</answer>
             <correct id="q4.correct">5,6</correct>
         </qu>
@@ -4244,60 +3999,52 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc28">
         <passages id="p.passages">
-            <passage id="p.passage_1">گاهی اوقات فریده چیزهایی را فراموش می کند.</passage>
-            <passage id="p.passage_2">پدر او را برای خرید موز به بازار فرستاد، اما فریده فراموش کرد.
-            </passage>
+            <passage id="p.passage_1">گاهی اوقات فریده چیزهایی را فراموش می‌کند.</passage>
+            <passage id="p.passage_2">پدر او را برای خرید موز به بازار فرستاد، اما فریده فراموش کرد.</passage>
             <passage id="p.passage_3">پروانه ای که در بازار دیده بود حواسش را پرت کرد .</passage>
-            <passage id="p.passage_4">عمو به فریده می‌گوید وقتی به خانه برمی‌گردد به دیدن مادربزرگش
-                برود،
-                اما فریده فراموش می‌کند.
-            </passage>
-            <passage id="p.passage_5">او پرنده ای دنبال می کند و فراموش می کند به خانه مادربزرگ برود
-                .
-            </passage>
-            <passage id="p.passage_6">او سعی می کند فردا به دیدن مادربزرگ و خرید موز برود.</passage>
+            <passage id="p.passage_4">عمو به فریده می‌گوید وقتی به خانه برمی‌گردد به دیدن مادربزرگش برود، اما فریده فراموش می‌کند.</passage>
+            <passage id="p.passage_5">او پرنده ای دنبال می‌کند و فراموش می‌کند به خانه مادربزرگ برود .</passage>
+            <passage id="p.passage_6">او سعی می‌کند فردا به دیدن مادربزرگ و خرید موز برود.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">پدر فریده را برای خرید چه چیزی به بازار می فرستد؟</question>
+            <question id="q1.question">پدر فریده را برای خرید چه چیزی به بازار می‌فرستد؟</question>
             <answer id="q1.answer_1">موز</answer>
             <answer id="q1.answer_2">هندوانه</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چه چیزی حواس فریده را در بازار پرت می کند؟</question>
+            <question id="q2.question">چه چیزی حواس فریده را در بازار پرت می‌کند؟</question>
             <answer id="q2.answer_1">پروانه</answer>
             <answer id="q2.answer_2">گاو</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">عمو به فریده می گوید چه کار کند؟</question>
+            <question id="q3.question">عمو به فریده می‌گوید چه کار کند؟</question>
             <answer id="q3.answer_1">به خانه مادربزرگ برود</answer>
             <answer id="q3.answer_2">از پدربزرگ دیدن کند</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">چرا فریده فراموش می کند به دیدن مادربزرگ برود؟</question>
-            <answer id="q4.answer_1">او در عوض پرنده را دنبال می کند.</answer>
-            <answer id="q4.answer_2">او در عوض سگ را دنبال می کند.</answer>
+            <question id="q4.question">چرا فریده فراموش می‌کند به دیدن مادربزرگ برود؟</question>
+            <answer id="q4.answer_1">او در عوض پرنده را دنبال می‌کند.</answer>
+            <answer id="q4.answer_2">او در عوض سگ را دنبال می‌کند.</answer>
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">فریده فردا چه خواهد کرد؟</question>
             <answer id="q5.answer_1">او موز می‌خرد و به دیدن مادربزرگش می‌رود.</answer>
-            <answer id="q5.answer_2">او یک موز به خانم می دهد.</answer>
+            <answer id="q5.answer_2">او یک موز به خانم می‌دهد.</answer>
             <correct id="q5.correct">6</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc29">
         <passages id="p.passages">
-            <passage id="p.passage_1">ندا با خوشحالی سوت می زند و به خانه می‌رود.</passage>
-            <passage id="p.passage_2">او نمی دانست که راه را اشتباه گذرانده است.</passage>
-            <passage id="p.passage_3">ناگهان متوجه می شود که درختان اطراف خود را به خاطر نمی آورد.
-            </passage>
-            <passage id="p.passage_4">می‌چرخد و از راهی که آمده است، قدم‌هایش را دنبال می‌کند.
-            </passage>
-            <passage id="p.passage_5">سرانجام به خانه دوستش میرسد.</passage>
-            <passage id="p.passage_6">او می داند که اکنون به خانه نزدیک است.</passage>
+            <passage id="p.passage_1">ندا با خوشحالی سوت می‌زند و به خانه می‌رود.</passage>
+            <passage id="p.passage_2">او نمی‌دانست که راه را اشتباه گذرانده است.</passage>
+            <passage id="p.passage_3">ناگهان متوجه می‌شود که درختان اطراف خود را به خاطر نمی‌آورد.</passage>
+            <passage id="p.passage_4">می‌چرخد و از راهی که آمده است، قدم‌هایش را دنبال می‌کند.</passage>
+            <passage id="p.passage_5">سرانجام به خانه دوستش می‌رسد.</passage>
+            <passage id="p.passage_6">او می‌داند که اکنون به خانه نزدیک است.</passage>
             <passage id="p.passage_7">اما برای رفتن به خانه خیلی دیر است.</passage>
             <passage id="p.passage_8">مادرش نگران بود.</passage>
         </passages>
@@ -4308,26 +4055,25 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">ندا چگونه متوجه می شود که گم شده است؟</question>
-            <answer id="q2.answer_1">او درختان اطراف خود را به خاطر نمی آورد.</answer>
-            <answer id="q2.answer_2">او افرادی را می بیند که نمی شناسد.</answer>
+            <question id="q2.question">ندا چگونه متوجه می‌شود که گم شده است؟</question>
+            <answer id="q2.answer_1">او درختان اطراف خود را به خاطر نمی‌آورد.</answer>
+            <answer id="q2.answer_2">او افرادی را می‌بیند که نمی‌شناسد.</answer>
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">ندا چگونه به خانه می رسد؟</question>
-            <answer id="q3.answer_1">او راه خود را از راهی که آمد دنبال می کند.</answer>
-            <answer id="q3.answer_2">او از کسی می خواهد که به او کمک کند.</answer>
+            <question id="q3.question">ندا چگونه به خانه می‌رسد؟</question>
+            <answer id="q3.answer_1">او راه خود را از راهی که آمد دنبال می‌کند.</answer>
+            <answer id="q3.answer_2">او از کسی می‌خواهد که به او کمک کند.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">ندا از کجا می دانست که نزدیک رسیدن به خانه است؟</question>
-            <answer id="q4.answer_1">او خانه دوستش را می بیند.</answer>
-            <answer id="q4.answer_2">او سگ دوستش را می بیند.</answer>
+            <question id="q4.question">ندا از کجا می‌دانست که نزدیک رسیدن به خانه است؟</question>
+            <answer id="q4.answer_1">او خانه دوستش را می‌بیند.</answer>
+            <answer id="q4.answer_2">او سگ دوستش را می‌بیند.</answer>
             <correct id="q4.correct">5,6</correct>
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">چرا مادر ندا نگران بود؟</question>
-
             <answer id="q5.answer_1">زیرا ندا دیر به خانه آمد</answer>
             <answer id="q5.answer_2">زیرا ندا چیزهایی را که برای مادر خریده بود نیاورده بود</answer>
             <correct id="q5.correct">7,8</correct>
@@ -4335,21 +4081,18 @@ question">مادربزرگ به چه کلاسی می رفت؟
     </cq>
     <cq changetoken="20180717.141517140" id="lc30">
         <passages id="p.passages">
-            <passage id="p.passage_1">سعید و کیارش روی زمین دراز کشیده بودند و به ابرها نگاه می
-                کردند.
-            </passage>
-            <passage id="p.passage_2">آنها در حال مشاهده اشکال مختلف ابرها بودند.</passage>
-            <passage id="p.passage_3">سعید ابری را دید که مانند پرنده ای با بال های بسیار بزرگ بود.
-            </passage>
-            <passage id="p.passage_4">کیارش ابری شبیه فیل با عاج های بزرگ دید.</passage>
+            <passage id="p.passage_1">سعید و کیارش روی زمین دراز کشیده بودند و به ابرها نگاه می‌کردند.</passage>
+            <passage id="p.passage_2">آن‌ها در حال مشاهده اشکال مختلف ابرها بودند.</passage>
+            <passage id="p.passage_3">سعید ابری را دید که مانند پرنده ای با بال‌های بسیار بزرگ بود.</passage>
+            <passage id="p.passage_4">کیارش ابری شبیه فیل با عاج‌های بزرگ دید.</passage>
             <passage id="p.passage_5">شکل ابرها تغییر کرد.</passage>
             <passage id="p.passage_6">پرنده سعید به شکل مثلثی در آمد.</passage>
             <passage id="p.passage_7">فیل کیارش به یک دایره بزرگ تبدیل شد.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چرا سعید و کیارش روی زمین دراز کشیده بودند؟</question>
-            <answer id="q1.answer_1">آنها به ابرها نگاه می کردند.</answer>
-            <answer id="q1.answer_2">آنها خواب بودند.</answer>
+            <answer id="q1.answer_1">آن‌ها به ابرها نگاه می‌کردند.</answer>
+            <answer id="q1.answer_2">آن‌ها خواب بودند.</answer>
             <correct id="q1.correct">1</correct>
         </qu>
         <qu id="q2.qu">
@@ -4383,7 +4126,7 @@ question">مادربزرگ به چه کلاسی می رفت؟
             <passage id="p.passage_2">گلی از یک قابلمه به عنوان طبل استفاده کرد.</passage>
             <passage id="p.passage_3">او با دو چوب به آن ضربه زد تا ریتم ایجاد کند.</passage>
             <passage id="p.passage_4">مریم مقداری کش را دور یک جعبه بست.</passage>
-            <passage id="p.passage_5">او آن را مانند گیتار می نواخت.</passage>
+            <passage id="p.passage_5">او آن را مانند گیتار می‌نواخت.</passage>
             <passage id="p.passage_6">دارا مقداری مقوا را به شکل مخروطی پیچید.</passage>
             <passage id="p.passage_7">او با آن آواز خواند تا صدایش را بلندتر کند.</passage>
         </passages>
