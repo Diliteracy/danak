@@ -12,6 +12,7 @@ import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
 import org.onebillion.widget.OBControl;
 import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBTextLayer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -128,6 +129,15 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         passageLabel.sizeToBoundingBoxMaxWidth(textBox.width());
         passageLabel.setLeft(textBox.left());
         passageLabel.setTop(textBox.top());
+        OBTextLayer textLayer = (OBTextLayer)passageLabel.layer;
+        textLayer.justification = OBTextLayer.JUST_RIGHT;
+
+        passageLabel.setBounds(
+                passageLabel.bounds.left,
+                passageLabel.bounds.top,
+                textLayer.stLayout.getLineRight(0),
+                passageLabel.bounds.bottom
+        );
         RectF f = new RectF(passageLabel.frame());
         //f.bottom += textSize / 2; //Hack due to last line being lost
         passageLabel.setFrame(f);
