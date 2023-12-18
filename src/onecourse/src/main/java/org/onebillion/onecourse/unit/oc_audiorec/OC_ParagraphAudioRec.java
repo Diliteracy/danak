@@ -260,7 +260,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         if(!OBUtils.getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
         if(thePointer == null || thePointer.hidden)        loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",0,0.3f);
-        moveScenePointer(OB_Maths.locationForRect(0.2f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);
+        moveScenePointer(OB_Maths.locationForRect(0.8f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",2,0.5f);
         thePointer.hide();
     }
