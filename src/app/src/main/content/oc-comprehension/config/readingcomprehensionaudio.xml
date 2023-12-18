@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180505.221803941">
-
-
 	<event id="a">
 		<phrasegroup id="DEMO">
 			<phrase>readcomp_nowyoullreadalittlestory</phrase>
@@ -83,8 +81,7 @@
 		</phrasegroup>
 	</event>
 
-
-
+	<!--    sama    -->
 
 	<event id="sama_a">
 		<phrasegroup id="DEMO">
@@ -166,6 +163,4 @@
 			<phrase>light_click_4</phrase>
 		</phrasegroup>
 	</event>
-
-
 </audio>
