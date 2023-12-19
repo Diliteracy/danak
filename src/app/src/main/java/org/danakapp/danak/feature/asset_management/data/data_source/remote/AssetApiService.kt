@@ -40,6 +40,7 @@ interface AssetApiService {
     @GET("/api/download-assets")
     suspend fun getAssetsInfo(
         @Header("Authorization") token: String,
-        @Query("version") versionCode: Int
+        @Query("version") versionCode: Int,
+        @Query("shouldIncludeSize") shouldIncludeSize: Boolean = true
     ): RequiredAssetsInfoDto
 }
