@@ -123,6 +123,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
             neededAssetFiles.map { it.toAssetFile() }
         )
         assetsExtraDataManager.totalAssetsSize = totalNeededAssetsSize
+        assetsExtraDataManager.installedAssetsSize = 0
 
         assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = currentVersionCode
 
