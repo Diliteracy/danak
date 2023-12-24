@@ -418,19 +418,5 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "4299"
-    },
-    {
-        "id": "osz",
-        "target": "OC_ListeningComprehension",
-        "config": "oc-comprehension,oc-literacy-gen",
-        "params": "listeningcomprehension/storyid=lc3/annaintro=false/listentwice=true/quaudio=false",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_4026",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "",
-        "ubIndex": "4364"
     }
 ]
