@@ -1,0 +1,16 @@
+[
+    {
+        "id": "3WY",
+        "target": "OC_MoreAddSubtract_S6i",
+        "config": "oc-moreaddsubtract",
+        "params": "event6/presenterName=sam",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1047",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1141"
+    }
+]
