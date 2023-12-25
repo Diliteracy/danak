@@ -1,12 +1,17 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.apache.commons.io.FileUtils
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
@@ -18,6 +23,7 @@ import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
@@ -90,18 +96,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
             }
         )
 
+        val assetsRootPath = AssetUtils.assetsRoot.absolutePath
+        val assetsRootPathLength =
+            if (assetsRootPath.endsWith("/")) assetsRootPath.length else assetsRootPath.length + 1
+
         // determine unneeded asset files on device according to required asset files, then cache it.
-        val unneededAssetFiles = mutableListOf<AssetInfo>()
-        val availableFiles = FileUtils
-            .listFiles(AssetUtils.assetsRoot, null, true)
-        for (file in availableFiles) {
-            if (!requiredAssetsInfo.files.map { it.path.substringAfter("/") }
-                    .contains(file.absolutePath.substringAfter(AssetUtils.assetsRoot.absolutePath))) {
-                unneededAssetFiles.add(
-                    AssetInfo(checksum = file.md5(), path = file.absolutePath, size = file.length(), shouldDelete = true)
-                )
-            }
-        }
+        val unneededAssetFiles = determineUnneededAssets(requiredAssetsInfo, assetsRootPathLength)
+
         assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
         assetsExtraDataManager.addAssetsToUnneededAssets(
             unneededAssetFiles.map { it.toAssetFile() }
@@ -109,15 +110,11 @@ class Http2AssetDeliveryRepository @Inject constructor(
 
         // determine needed asset files that are not available on device according to
         // required asset files, then cache it.
-        var totalNeededAssetsSize = 0L
-        val neededAssetFiles = requiredAssetsInfo.files.filter { assetFile ->
-            val filePath = assetFile.path.substringAfter("/")
-            val file = File(AssetUtils.assetsRoot, filePath)
-            !file.exists() || file.md5() != assetFile.checksum
-        }.map {
-            totalNeededAssetsSize += it.size
-            it.toAssetInfo(shouldDelete = false)
-        }
+        val (totalNeededAssetsSize, neededAssetFiles) = determineNeededAssets(
+            requiredAssetsInfo,
+            assetsRootPath
+        )
+
         assetsExtraDataManager.removeAllAssetsFromNeededAssets()
         assetsExtraDataManager.addAssetsToNeededAssets(
             neededAssetFiles.map { it.toAssetFile() }
@@ -245,5 +242,80 @@ class Http2AssetDeliveryRepository @Inject constructor(
             val asset = it.toAssetFile()
             assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
         }
+    }
+
+    /**
+     * Determines unneeded asset files on device according to required asset files.
+     *
+     * @param requiredAssetsInfo The required assets info retrieved from server.
+     * @param assetsRootPathLength The length of assets root path on device.
+     *
+     * @return List of asset info that are unneeded.
+     */
+    private suspend fun determineUnneededAssets(
+        requiredAssetsInfo: RequiredAssetsInfoDto,
+        assetsRootPathLength: Int
+    ): List<AssetInfo> {
+        val unneededAssetFiles = mutableListOf<AssetInfo>()
+        withContext(Dispatchers.IO) {
+            val availableFiles = FileUtils
+                .listFiles(AssetUtils.assetsRoot, null, true)
+            val requiredFilesPaths =
+                requiredAssetsInfo.files.map { it.path.substringAfter("/") }.toSet()
+
+            availableFiles.asSequence()
+                .map { it.absolutePath }
+                .filter { it.substring(assetsRootPathLength) !in requiredFilesPaths }
+                .mapTo(unneededAssetFiles) { filePath ->
+                    AssetInfo(
+                        checksum = "",
+                        path = filePath,
+                        size = 0,
+                        shouldDelete = true
+                    )
+                }
+        }
+        return unneededAssetFiles
+    }
+
+    /**
+     * Determines needed asset files on device according to required asset files.
+     *
+     * @param requiredAssetsInfo The required assets info retrieved from server.
+     * @param assetsRootPath The assets root path on device.
+     *
+     * @return A Pair consisting a Long that is totalNeededAssetsSize and a list of AssetInfo that is needed assets.
+     */
+    private suspend fun determineNeededAssets(
+        requiredAssetsInfo: RequiredAssetsInfoDto,
+        assetsRootPath: String
+    ): Pair<Long, List<AssetInfo>> {
+        val mutex = Mutex() // For thread-safe operations on shared variables
+        val fileChecker = CoroutineScope(Dispatchers.IO)
+
+        var totalNeededAssetsSize = 0L
+        val neededAssetFiles = mutableListOf<AssetInfo>()
+
+        requiredAssetsInfo.files.asSequence()
+            .map { assetFile ->
+                assetFile to File(assetsRootPath, assetFile.path.substringAfter("/"))
+            }
+            .toList() // To fix the size of the sequence for concurrent processing
+            .map { (assetFile, file) ->
+                fileChecker.async {
+                    val fileNeedsUpdate = withContext(Dispatchers.IO) {
+                        !file.exists() || file.md5() != assetFile.checksum
+                    }
+                    if (fileNeedsUpdate) {
+                        mutex.withLock {
+                            totalNeededAssetsSize += assetFile.size
+                            neededAssetFiles.add(assetFile.toAssetInfo(shouldDelete = false))
+                        }
+                    }
+                }
+            }.forEach { it.await() } // Wait for all coroutines to complete
+        fileChecker.coroutineContext.cancelChildren()
+
+        return Pair(totalNeededAssetsSize, neededAssetFiles)
     }
 }
