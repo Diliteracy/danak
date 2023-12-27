@@ -2,8 +2,7 @@ package org.danakapp.danak.feature.asset_management.data.data_source.remote
 
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderAuthenticationResponse
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.UpdateAssetsInfoDto
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
@@ -12,9 +11,7 @@ import retrofit2.http.Query
 
 /**
  * This interface represents the API service for remote asset management data source in the application.
- * It defines the endpoints for authenticating the asset downloader, retrieving asset information for first installation and updating assets.
- * It uses Retrofit for HTTP requests and responses.
- *
+ * It defines the endpoints for authenticating the asset downloader and retrieving assets information.
  */
 interface AssetApiService {
 
@@ -24,7 +21,6 @@ interface AssetApiService {
      * @param assetDownloaderCredentialDto The DTO containing the credentials for the asset downloader.
      *
      * @return The authentication response containing the access token.
-     *
      */
     @POST("/api/authenticate")
     suspend fun authenticateAssetDownloader(
@@ -33,41 +29,18 @@ interface AssetApiService {
 
 
     /**
-     * Retrieves asset information from the remote data source for first installation.
+     * Retrieves required asset information from the remote data source.
      * Uses Retrofit for HTTP requests and responses.
      *
      * @param token The access token for authentication. Must not be null or empty.
-     * @param versionCode The version code for the assets to be retrieved for first installation. Must be a positive integer.
+     * @param versionCode The version code for the assets to be retrieved. Must be a positive integer.
      *
-     * @return The DTO containing the asset information for first installation.
-     *
-     * @throws IllegalArgumentException if the token is null or empty or if the versionCode is not a positive integer.
-     *
+     * @return The DTO containing the assets information.
      */
     @GET("/api/download-assets")
     suspend fun getAssetsInfo(
         @Header("Authorization") token: String,
-        @Query("version") versionCode: Int
-    ): FirstInstallationAssetsInfoDto
-
-
-    /**
-     * Retrieves asset information from the remote data source for updating assets.
-     * Uses Retrofit for HTTP requests and responses.
-     *
-     * @param token The access token for authentication. Must not be null or empty.
-     * @param fromVersionCode The version code for the assets to be updated from. Must be a positive integer.
-     * @param toVersionCode The version code for the assets to be updated to. Must be a positive integer.
-     *
-     * @return The DTO containing the asset information for updating assets.
-     *
-     * @throws IllegalArgumentException if the token is null or empty or if the fromVersionCode or toVersionCode is not a positive integer.
-     *
-     */
-    @GET("/api/update-assets")
-    suspend fun getAssetsInfo(
-        @Header("Authorization") token: String,
-        @Query("fromVersion") fromVersionCode: Int,
-        @Query("toVersion") toVersionCode: Int,
-    ): UpdateAssetsInfoDto
+        @Query("version") versionCode: Int,
+        @Query("shouldIncludeSize") shouldIncludeSize: Boolean = true
+    ): RequiredAssetsInfoDto
 }

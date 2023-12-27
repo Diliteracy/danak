@@ -20,7 +20,8 @@ class LocalAssetManagementRepository @Inject constructor(
      * @return A boolean indicating whether the assets are ready or not.
      */
     override fun areAssetsReady(): Boolean {
-        return assetsExtraDataManager.neededAssets.isEmpty() &&
+        return assetsExtraDataManager.requiredAssets.isNotEmpty() &&
+                assetsExtraDataManager.neededAssets.isEmpty() &&
                 assetsExtraDataManager.unneededAssets.isEmpty() &&
                 assetsExtraDataManager.lastInstalledVersionCode == BuildConfig.VERSION_CODE
     }

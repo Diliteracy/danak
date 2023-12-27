@@ -4,7 +4,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)
-data class FirstInstallationAssetsInfoDto(
+data class RequiredAssetsInfoDto(
     @Json(name = "size") val size: Long,
     @Json(name = "files") val files: List<AssetInfoDto>
 )
