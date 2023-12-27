@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -16,7 +15,10 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.retry
 import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
@@ -44,14 +46,10 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
     private val workManager: WorkManager,
     private val installAssetsOnline: InstallAssetsOnline
 ) : CoroutineWorker(context, parameters) {
-    private val notificationManager =
-        applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
     private val progressNotification = NotificationCompat.Builder(
         applicationContext,
         Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID
     )
-        .setContentTitle(applicationContext.getString(R.string.installing_assets))
         .setSmallIcon(R.drawable.ic_launcher_foreground)
         .setOnlyAlertOnce(true)
         .setOngoing(true)
@@ -78,30 +76,6 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             )
         )
 
-    private val resultNotification = NotificationCompat.Builder(
-        applicationContext,
-        Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID
-    )
-        .setSmallIcon(R.drawable.ic_launcher_foreground)
-        .setOnlyAlertOnce(true)
-        .setOngoing(false)
-        .setAutoCancel(true)
-        .setContentIntent(
-            PendingIntent.getActivity(
-                applicationContext,
-                0,
-                Intent(
-                    applicationContext,
-                    MainActivity::class.java
-                ),
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-                } else {
-                    PendingIntent.FLAG_UPDATE_CURRENT
-                }
-            )
-        )
-
     /**
      * Represents a suspendable function that performs a specific work.
      * This function is executed when the worker is scheduled to run.
@@ -112,9 +86,6 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
      */
     override suspend fun doWork(): Result {
         return try {
-            // cancel result notification from previous attempts
-            notificationManager.cancel(Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID)
-
             var result: Result? = null
             val maxRetryCount = 10L
             val retryDelayMillis = 10000L
@@ -170,6 +141,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             ForegroundInfo(
                 Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
                 progressNotification
+                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
                     .setProgress(0, 0, true)
                     .build()
             )
@@ -205,6 +177,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                         (installedAssetsSize * 100 / totalAssetsSize).toInt(),
                         false
                     )
+                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
                     .setContentText(
                         applicationContext.getString(
                             R.string.installation_progress,
@@ -226,14 +199,6 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
      * @throws Exception if there is an error during the notification process.
      */
     private suspend fun notifyCompletedState() {
-        notificationManager.notify(
-            Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
-            resultNotification
-                .setContentTitle(
-                    applicationContext.getString(R.string.finish_installation)
-                )
-                .build()
-        )
         setForeground(
             ForegroundInfo(
                 Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
@@ -244,6 +209,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                     .setContentTitle(
                         applicationContext.getString(R.string.finish_installation)
                     )
+                    .setContentText(null)
                     .build()
             )
         )
@@ -267,14 +233,6 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        notificationManager.notify(
-            Constants.ASSETS_INSTALLATION_RESULT_NOTIFICATION_ID,
-            resultNotification
-                .setContentTitle(
-                    applicationContext.getString(R.string.error_install_assets)
-                )
-                .build()
-        )
         setForeground(
             ForegroundInfo(
                 Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
@@ -285,6 +243,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                     .setContentTitle(
                         applicationContext.getString(R.string.error_install_assets)
                     )
+                    .setContentText(null)
                     .build()
             )
         )
