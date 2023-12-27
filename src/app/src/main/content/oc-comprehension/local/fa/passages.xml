@@ -45,7 +45,7 @@
         <passages id="p.passages">
             <passage id="p.passage_1">یک لوبیای کوچک در یک گلدان بزرگ انداخته شد.</passage>
             <passage id="p.passage_2">خیلی تاریک بود.</passage>
-            <passage id="p.passage_3">دیگ خیلی داغ شد.</passage>
+            <passage id="p.passage_3">گلدان خیلی داغ شد.</passage>
             <passage id="p.passage_4">لوبیای کوچک شروع به غلتیدن روی لوبیاهای دیگر کرد.</passage>
             <passage id="p.passage_5">یک لوبیای کوچک جوانه زد و پرید و خودش را از گلدان بیرون آورد.</passage>
             <passage id="p.passage_6">در نهایت در زمینی سرد و خشک فرود آمد.</passage>
@@ -686,7 +686,7 @@
             <passage id="p.passage_9">اکنون او می‌تواند از خواندن شاهنامه لذت ببرد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">چرا در خانه آقای عابدی باران می‌بارد؟</question>
+            <question id="q1.question">چرا در خانه‌ی آقای عابدی باران می‌بارد؟</question>
             <answer id="q1.answer_1">یک سوراخ در سقف آن وجود دارد.</answer>
             <answer id="q1.answer_2">باد شدیدی می‌وزد.</answer>
             <correct id="q1.correct">1,2</correct>
@@ -866,7 +866,7 @@
         <qu id="q3.qu">
             <question id="q3.question">چرا برادر عاطفه شروع به گریه کرد؟</question>
             <answer id="q3.answer_1">زیرا عاطفه سیبش را گرفت</answer>
-            <answer id="q3.answer_2">چون عمه به او نگاه نمی‌کرد</answer>
+            <answer id="q3.answer_2">چون خاله به او نگاه نمی‌کرد</answer>
             <correct id="q3.correct">4,5</correct>
         </qu>
         <qu id="q4.qu">
@@ -1426,7 +1426,7 @@
             <passage id="p.passage_7">گوجه‌های سبز رشد کردند و بزرگ شدند تا زمانی که رسیده و قرمز شدند!</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">ترنم چه چیزی کشف کرد؟</question>
+            <question id="q1.question">ترنم چه چیزی پیدا کرد؟</question>
             <answer id="q1.answer_1">دانه‌ی گوجه‌فرنگی</answer>
             <answer id="q1.answer_2">برگ گیاه گوجه‌فرنگی</answer>
             <correct id="q1.correct">1</correct>
@@ -2792,7 +2792,7 @@
     <cq changetoken="20180717.141517140" id="rc68">
         <passages id="p.passages">
             <passage id="p.passage_1">مینا و خواهرش مریم به مهمانی رفتند.</passage>
-            <passage id="p.passage_2">مینا بسیار خوشحال بود، اما مریم عصبی بود.</passage>
+            <passage id="p.passage_2">مینا بسیار خوشحال بود، اما مریم نگران بود.</passage>
             <passage id="p.passage_3">مریم جمع‌های شلوغ را دوست ندارد.</passage>
             <passage id="p.passage_4">مینا قول داد به او خوش بگذرد.</passage>
             <passage id="p.passage_5">وقتی به مهمانی رسیدند، دوست مریم، لادن به استقبال او آمد.</passage>
@@ -3165,7 +3165,7 @@
             <passage id="p.passage_1">مادر آنا برای مادربزرگش نامه می‌نوشت.</passage>
             <passage id="p.passage_2">مادربزرگ آنا دورتر زندگی می‌کرد.</passage>
             <passage id="p.passage_3">مادر از آنا پرسید که آیا می‌خواهد چیزی برای مادربزرگش بنویسد.</passage>
-            <passage id="p.passage_4">آنا نامه‌ای نوشت تا درباره دوست جدیدش به نام سیمین به او بگوید.</passage>
+            <passage id="p.passage_4">آنا نامه‌ای نوشت تا درباره‌ی دوست جدیدش به نام سیمین به مادربزرگ بگوید.</passage>
             <passage id="p.passage_5">چند هفته بعد، مادربزرگ نامه‌ای برای آنا و مادر فرستاد.</passage>
             <passage id="p.passage_6">او در نامه نوشته بود که به کلاس گلدوزی رفته است.</passage>
         </passages>
