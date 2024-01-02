@@ -148,4 +148,155 @@
 			<phrase>rhythm_3</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_alpha3_youhaveanameandlettershavenames</phrase>
+			<phrase>sama_alpha3_letslistentothem</phrase>
+			<phrase>sama_alpha3_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alpha3_whenarowflashestouchit</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sama_alpha3_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_alpha3_seeifyoucanjoinin</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMINDER">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_alpha3_onemoretime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alpha3_letsdothesecondrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_alpha3_andagain</phrase>
+			<phrase>sama_alpha3_joinin</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_alpha3_onemoretime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_d">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alpha3_nowforthethirdrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_alpha3_joinin</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_alpha3_onemoretime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_e">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alpha3_andthelastrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_alpha3_joinin</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_alpha3_onemoretime</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT3">
+			<phrase>sama_alpha3_touchtheflashingrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_alpha3_good</phrase>
+			<phrase>sama_alpha3_wecallthissetoflettersthealphabet</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_f">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alpha3_getreadytosaythealphabet</phrase>
+			<phrase>sama_alpha3_touchthegrid</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_alpha3_touchthegrid</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_alpha3_welldoneyoumetthealphabet</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="letterson">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="reveal">
+			<phrase>sandpaper_scrape</phrase>
+		</phrasegroup>
+		<phrasegroup id="touch">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_1">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_2">
+			<phrase>thud_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_3">
+			<phrase>bleep_short_medium</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_4">
+			<phrase>single_beep_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_5">
+			<phrase>snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="beat_6">
+			<phrase>drum</phrase>
+		</phrasegroup>
+		<phrasegroup id="rhythm_1" vol="0.4">
+			<phrase>rhythm_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="rhythm_2" vol="0.6">
+			<phrase>rhythm_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="rhythm_3" vol="0.6">
+			<phrase>rhythm_3</phrase>
+		</phrasegroup>
+	</event>
 </audio>
