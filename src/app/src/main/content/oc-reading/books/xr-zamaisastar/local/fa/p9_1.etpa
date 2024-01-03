@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="من می‌توانم دکمه‌های لباس و بند کفش‌های‌ام را ببندم.">
+	<timings text="من می‌توانم دکمه‌های لباس و بند کفش‌هایم را ببندم.">
 		<timing id="0" start="0" end="0.247437641723356" text="من" />
 		<timing id="1" start="0.286621" end="1.1080272108843536" text="می‌توانم" />
 		<timing id="2" start="1.138503" end="1.979501133786848" text="دکمه‌های" />
 		<timing id="3" start="2.0078" end="2.5179138321995467" text="لباس" />
 		<timing id="4" start="2.750839" end="3.0077097505668933" text="و" />
 		<timing id="5" start="3.040362" end="3.480090702947846" text="بند" />
-		<timing id="6" start="3.502047" end="4.446621315192743" text="کفش‌های‌ام" />
+		<timing id="6" start="3.502047" end="4.446621315192743" text="کفش‌هایم" />
 		<timing id="7" start="4.462717" end="4.691156462585034" text="را" />
 		<timing id="8" start="4.714376" end="5.8920634920634924" text="ببندم" />
 	</timings>

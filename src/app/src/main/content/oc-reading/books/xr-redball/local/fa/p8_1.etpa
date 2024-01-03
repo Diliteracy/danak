@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="توپ‌ام کجاست؟">
-		<timing id="0" start="0.031201" end="0.4527891156462585" text="توپ‌ام"/>
+	<timings text="توپم کجاست؟">
+		<timing id="0" start="0.031201" end="0.4527891156462585" text="توپم"/>
 		<timing id="1" start="0.4774603174603175" end="1.3003174603174603" text="کجاست"/>
 	</timings>
 </xml>

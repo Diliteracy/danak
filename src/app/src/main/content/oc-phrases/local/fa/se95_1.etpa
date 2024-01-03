@@ -3,7 +3,7 @@
 	<creator program="KCIS-SavadD" />
 	<timings text="کفش‌های ورزشی‌ من اندازه‌ام نبود. آن‌ها را به برادرم دادم.">
 		<timing id="0" start="0.423764" end="1.5383219954648526" text="کفش‌های" />
-		<timing id="1" start="1.578956" end="2.48453514739229" text="ورزشی‌" />
+		<timing id="1" start="1.578956" end="2.48453514739229" text="ورزشی" />
 		<timing id="2" start="2.496145" end="3.274013605442177" text="من" />
 		<timing id="3" start="3.494603" end="4.7194557823129255" text="اندازه‌ام" />
 		<timing id="4" start="4.79492" end="5.787573696145125" text="نبود." />

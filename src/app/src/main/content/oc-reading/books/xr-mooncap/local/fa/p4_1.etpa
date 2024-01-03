@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="باد کلاه‌ام را به بالای یک درخت بلند برد. کلاه من به یک شاخه گیر کرد.">
+	<timings text="باد کلاهم را به بالای یک درخت بلند برد. کلاه من به یک شاخه گیر کرد.">
 		<timing id="0" start="0" end="0.33886621315192744" text="باد"/>
 		<timing id="1" start="0.566712" end="1.0601360544217686" text="کلاهم"/>
 		<timing id="2" start="1.073197" end="1.3859410430839003" text="را"/>

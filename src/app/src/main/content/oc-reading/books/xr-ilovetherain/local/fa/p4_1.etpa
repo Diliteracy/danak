@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="آب خوب است. من با آب، بدن‌ام را می‌شویم.">
+	<timings text="آب خوب است. من با آب، بدنم را می‌شویم.">
 		<timing id="0" start="0" end="0.2764625850340136" text="آب"/>
 		<timing id="1" start="0.449886" end="0.8359183673469388" text="خوب"/>
 		<timing id="2" start="0.8838095238095238" end="1.348979" text="است"/>
 		<timing id="3" start="2.488888" end="2.7631746031746034" text="من"/>
 		<timing id="4" start="2.776683" end="2.984489795918367" text="با"/>
 		<timing id="5" start="3.006984" end="3.307392290249433" text="آب"/>
-		<timing id="6" start="3.358028" end="3.8900680272108845" text="بدن‌ام"/>
+		<timing id="6" start="3.358028" end="3.8900680272108845" text="بدنم"/>
 		<timing id="7" start="3.930495" end="4.1570975056689345" text="را"/>
 		<timing id="8" start="4.170884" end="5.088072562358277" text="می‌شویم"/>
 	</timings>

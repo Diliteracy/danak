@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="کبوتر با صدای بلند گفت: مورچه‌ی عزیز! دوست خوب من! از تو ممنون‌ام.">
+	<timings text="کبوتر با صدای بلند گفت: مورچه‌ی عزیز! دوست خوب من! از تو ممنونم.">
 		<timing id="0" start="0" end="0.523021" text="کبوتر"/>
 		<timing id="1" start="0.685714" end="0.7996371882086167" text="با"/>
 		<timing id="2" start="0.8685714285714285" end="1.2879818594104309" text="صدای"/>
@@ -14,6 +14,6 @@
 		<timing id="9" start="5.514621" end="5.855056689342404" text="من"/>
 		<timing id="10" start="6.315102" end="6.553832199546485" text="از"/>
 		<timing id="11" start="6.557975" end="6.773696145124717" text="تو"/>
-		<timing id="12" start="6.781678" end="8.026848072562359" text="ممنون‌ام"/>
+		<timing id="12" start="6.781678" end="8.026848072562359" text="ممنونم"/>
 	</timings>
 </xml>

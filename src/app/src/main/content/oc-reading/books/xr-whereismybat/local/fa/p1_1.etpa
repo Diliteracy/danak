@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="من چوبِ بازی‌ام را گم کرده‌ام.">
+	<timings text="من چوبِ بازیم را گم کرده‌ام.">
 		<timing id="0" start="0" end="0.23147392290249433" text="من" />
 		<timing id="1" start="0.245986" end="0.5456689342403628" text="چوب" />
-		<timing id="2" start="0.554376" end="1.0267573696145125" text="بازی‌ام" />
+		<timing id="2" start="0.554376" end="1.0267573696145125" text="بازیم" />
 		<timing id="3" start="1.036916" end="1.2052607709750567" text="را" />
 		<timing id="4" start="1.222675" end="1.47156462585034" text="گم" />
 		<timing id="5" start="1.4802721088435373" end="2.211700680272109" text="کرده‌ام" />

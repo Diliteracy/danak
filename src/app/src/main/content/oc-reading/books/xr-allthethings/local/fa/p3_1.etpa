@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="من می‌خواهم وقتی بزرگ شدم یک بازیکن فوتبال بشوم و گل پیروزی تیم‌ام را من بزنم.">
+	<timings text="من می‌خواهم وقتی بزرگ شدم یک بازیکن فوتبال بشوم و گل پیروزی تیمم را من بزنم.">
 		<timing id="0" start="0" end="0.20825396825396825" text="من" />
 		<timing id="1" start="0.238004" end="0.6501587301587302" text="می‌خواهم" />
 		<timing id="2" start="0.676762" end="1.0100680272108844" text="وقتی" />
@@ -14,7 +14,7 @@
 		<timing id="9" start="4.362448" end="4.538049886621315" text="و" />
 		<timing id="10" start="4.5678" end="4.892154195011338" text="گل" />
 		<timing id="11" start="4.939319" end="5.439319" text="پیروزی" />
-		<timing id="12" start="5.474829" end="5.904399092970522" text="تیم‌ام" />
+		<timing id="12" start="5.474829" end="5.904399092970522" text="تیمم" />
 		<timing id="13" start="5.942131" end="6.170702947845805" text="را" />
 		<timing id="14" start="6.269387" end="6.619863945578231" text="من" />
 		<timing id="15" start="6.694603" end="7.774331065759637" text="بزنم" />

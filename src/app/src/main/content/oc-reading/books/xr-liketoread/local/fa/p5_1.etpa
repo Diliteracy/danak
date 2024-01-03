@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="مادر و مادربزرگ‌ام سرشان شلوغ است.">
+	<timings text="مادر و مادربزرگم سرشان شلوغ است.">
 		<timing id="0" start="0" end="0.42811791383219955" text="مادر"/>
 		<timing id="1" start="0.47165532879818595" end="0.5717913832199546" text="و"/>
-		<timing id="2" start="0.57983" end="1.4701133786848073" text="مادربزرگ‌ام"/>
+		<timing id="2" start="0.57983" end="1.4701133786848073" text="مادربزرگم"/>
 		<timing id="3" start="1.6014512471655329" end="2.1151927437641724" text="سرشان"/>
 		<timing id="4" start="2.1834013605442175" end="2.6659410430839" text="شلوغ"/>
 		<timing id="5" start="2.7174603174603176" end="3.2754648526077097" text="است"/>
