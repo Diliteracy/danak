@@ -2,12 +2,9 @@ package org.danakapp.danak.feature.explore.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.explore.domain.model.Unit
 import org.danakapp.danak.feature.explore.domain.model.toUnit
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
-import org.danakapp.danak.feature.explore.domain.model.Unit
 import javax.inject.Inject
 
 /**
@@ -26,23 +23,28 @@ class GetExploreUnits @Inject constructor(
      * @param listId The ID of the list to retrieve units from.
      * @param pageNumber The page number of the units to retrieve.
      * @param sessionUnitCount The number of units to retrieve per session.
-     * @return A Resource object containing a list of Unit objects.
+     * @return State object containing a list of Unit objects.
      */
     suspend operator fun invoke(
         listId: Long,
         pageNumber: Int,
         sessionUnitCount: Int
-    ): Resource<List<Unit>> {
-        try {
-            return Resource.Success(exploreRepository.getUnits(
-                listId, pageNumber, sessionUnitCount
-            ).map { it.toUnit() })
+    ): State {
+        return try {
+            State.Succeed(
+                exploreRepository.getUnits(listId, pageNumber, sessionUnitCount)
+                    .map { it.toUnit() })
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_get_explore_units))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        data class Succeed(val units: List<Unit>) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

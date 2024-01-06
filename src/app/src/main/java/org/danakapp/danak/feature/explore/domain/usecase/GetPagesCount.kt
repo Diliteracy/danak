@@ -2,9 +2,6 @@ package org.danakapp.danak.feature.explore.domain.usecase
 
 import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import javax.inject.Inject
 import kotlin.math.ceil
@@ -24,19 +21,24 @@ class GetPagesCount @Inject constructor(
      *
      * @param listId The ID of the list to calculate pages count for.
      * @param unitCountPerSession The number of units per session.
-     * @return A Resource object containing the count of pages as an integer.
+     * @return State object containing the count of pages as an integer.
      */
-    suspend operator fun invoke(listId: Long, unitCountPerSession: Int): Resource<Int> {
+    suspend operator fun invoke(listId: Long, unitCountPerSession: Int): State {
         return try {
             val unitsCount = exploreRepository.getUnitsCount(listId)
             val pagesCount = ceil((unitsCount / unitCountPerSession).toDouble()).toInt()
-            Resource.Success(pagesCount)
+            State.Succeed(pagesCount)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            Resource.Error(StringResource(R.string.error_get_pages_count))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        data class Succeed(val pageCount: Int) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }
