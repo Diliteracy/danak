@@ -65,6 +65,8 @@ class BatteryFragment : Fragment() {
                                 R.id.startupFragment, false
                             )
                         }
+
+                        BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {}
                     }
                 }
             }

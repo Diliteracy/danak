@@ -52,8 +52,11 @@ class BatteryViewModel @Inject constructor(
                         _uiEvents.send(UiEvents.BatteryChargedEnough)
                     }
 
+                    GetBatteryStatus.State.VeryLow -> {
+                        _uiEvents.send(UiEvents.BatteryLevelIsVeryLow)
+                    }
+
                     GetBatteryStatus.State.Low -> {}
-                    GetBatteryStatus.State.VeryLow -> {}
                     is GetBatteryStatus.State.Failed -> {}
                 }
             }
@@ -62,5 +65,6 @@ class BatteryViewModel @Inject constructor(
 
     sealed class UiEvents {
         object BatteryChargedEnough : UiEvents()
+        object BatteryLevelIsVeryLow : UiEvents()
     }
 }
