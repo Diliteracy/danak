@@ -7,7 +7,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.library.domain.model.Unit
 import org.danakapp.danak.feature.library.domain.usecase.GetSessionLibraryUnits
 import javax.inject.Inject
@@ -36,12 +35,12 @@ class LibraryViewModel @Inject constructor(
     fun startLibrary() {
         viewModelScope.launch {
             if (_libraryUnits.value == null) {
-                when (val resource = getSessionLibraryUnits()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _libraryUnits.value = resource.data
+                when (val result = getSessionLibraryUnits()) {
+                    is GetSessionLibraryUnits.State.Succeed -> {
+                        _libraryUnits.value = result.units
                     }
+
+                    is GetSessionLibraryUnits.State.Failed -> {}
                 }
             }
 
