@@ -128,7 +128,7 @@ class StartupViewModel @Inject constructor(
                 return@launch
             }
             when (checkAssetsAvailability()) {
-                is CheckAssetsAvailability.State.Error,
+                is CheckAssetsAvailability.State.Failed,
                 is CheckAssetsAvailability.State.AssetsUnavailable -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
                     _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))

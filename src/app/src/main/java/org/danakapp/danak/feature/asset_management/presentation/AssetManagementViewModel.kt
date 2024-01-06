@@ -3,11 +3,25 @@ package org.danakapp.danak.feature.asset_management.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
-import androidx.work.*
+import androidx.work.BackoffPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.StringResource
@@ -95,7 +109,7 @@ class AssetManagementViewModel @Inject constructor(
                     startOfflineInstallation()
                 }
                 CheckOfflineInstallationAvailability.State.OfflineInstallationUnAvailable,
-                is CheckOfflineInstallationAvailability.State.CheckingFailed -> {
+                is CheckOfflineInstallationAvailability.State.Failed -> {
                     startOnlineInstallation()
                 }
             }
