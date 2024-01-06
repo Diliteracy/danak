@@ -191,15 +191,14 @@ class StartupViewModel @Inject constructor(
                     }
                 }
             }
-            when (val shouldShowAboutUsResource = shouldShowAboutUs()) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (shouldShowAboutUsResource.data!!) {
-                        _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
-                        return@launch
-                    }
+            when (shouldShowAboutUs()) {
+                ShouldShowAboutUs.State.ShouldShow -> {
+                    _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                    return@launch
                 }
+
+                ShouldShowAboutUs.State.ShouldNotShow -> {}
+                is ShouldShowAboutUs.State.Failed -> {}
             }
             when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
                 sessionData.activeUser!!.id,

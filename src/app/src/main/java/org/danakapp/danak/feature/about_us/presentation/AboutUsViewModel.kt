@@ -7,7 +7,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.about_us.domain.usecase.DisableAboutUs
 import javax.inject.Inject
 
@@ -40,11 +39,11 @@ class AboutUsViewModel @Inject constructor(
         viewModelScope.launch {
             delay(15000)
             when (disableAboutUs()) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+                DisableAboutUs.State.Disabled -> {
                     _uiEvents.send(UiEvents.TimerFinished)
                 }
+
+                is DisableAboutUs.State.Failed -> {}
             }
         }
     }
