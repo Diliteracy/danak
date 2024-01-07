@@ -46,7 +46,8 @@ class SimpleSettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val activeUserNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_user_name)
         val activeListNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_list_name)
-        val activeListProgressBar = view.findViewById<LinearProgressIndicator>(R.id.lpi_list_progress)
+        val activeListProgressBar =
+            view.findViewById<LinearProgressIndicator>(R.id.lpi_list_progress)
         val activeListProgressTextView = view.findViewById<MaterialTextView>(R.id.tw_list_progress)
         val advancedSettingsAnswerInputLayout =
             view.findViewById<TextInputLayout>(R.id.til_advanced_settings_answer)
@@ -71,9 +72,12 @@ class SimpleSettingsFragment : Fragment() {
                                         R.id.startupFragment, false
                                     )
                             }
+
                             is SettingsViewModel.SettingsUiEvents.ExplorerError -> {
-                                advancedSettingsAnswerInputLayout.error = it.errorMessage.asString(requireContext())
+                                advancedSettingsAnswerInputLayout.error =
+                                    getString(it.errorMessageId)
                             }
+
                             is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalExploreFragment(
@@ -81,6 +85,7 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalListManagementFragment(
@@ -88,14 +93,18 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is SettingsViewModel.SettingsUiEvents.ProgressError -> {
-                                advancedSettingsAnswerInputLayout.error = it.errorMessage.asString(requireContext())
+                                advancedSettingsAnswerInputLayout.error =
+                                    getString(it.errorMessageId)
                             }
+
                             SettingsViewModel.SettingsUiEvents.ProgressUpdated -> {
                                 findNavControllerById(R.id.nav_host_fragment).popBackStack(
                                     R.id.startupFragment, false
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
@@ -103,6 +112,7 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.ReviewPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionSettingsFragmentToReviewFragment(
@@ -110,10 +120,12 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.StartUnitErrorUnitNotFound -> {
                                 advancedSettingsAnswerInputLayout.error =
                                     resources.getString(R.string.error_unit_not_found)
                             }
+
                             is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalUnitFragment(
@@ -123,6 +135,7 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections.actionGlobalUserManagementFragment(
@@ -130,22 +143,26 @@ class SimpleSettingsFragment : Fragment() {
                                     )
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
                                 findNavControllerById(R.id.nav_host_fragment).navigate(
                                     SettingsFragmentDirections
                                         .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.ReportPasswordEntered -> {
                                 requireContext().startService(
                                     Intent(requireContext(), ReportProgressService::class.java)
                                 )
                                 findNavControllerById(R.id.nav_host_fragment).navigateUp()
                             }
+
                             SettingsViewModel.SettingsUiEvents.ErrorWrongAnswer -> {
                                 advancedSettingsAnswerInputLayout.error =
                                     resources.getString(R.string.error_wrong_answer)
                             }
+
                             is SettingsViewModel.SettingsUiEvents.UserProgressInActiveListRetrieved -> {
                                 activeListProgressBar.max = it.listProgress.totalUnitsCount
                                 activeListProgressBar.progress = it.listProgress.completedUnitsCount
@@ -155,6 +172,7 @@ class SimpleSettingsFragment : Fragment() {
                                     it.listProgress.totalUnitsCount
                                 )
                             }
+
                             SettingsViewModel.SettingsUiEvents.RightAdvancedSettingsAnswerEntered -> {
                                 findNavController().navigate(
                                     SimpleSettingsFragmentDirections

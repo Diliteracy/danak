@@ -5,14 +5,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.settings.domain.model.AdvancedSettingsQuestion
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
 import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
@@ -104,20 +104,49 @@ class SettingsViewModel @Inject constructor(
 
                 availablePasswords.contains("explorer")
                         && input.startsWith("explorer") -> {
-                    when (val validateResult =
+                    when (val result =
                         validateExplorerPassword(input, activeListId, unitsCountPerSession)) {
-                        is Resource.Error -> {
+                        is ValidateExplorerPassword.State.Succeed -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerPasswordEntered(result.pageNumber)
+                            )
+                        }
+
+                        ValidateExplorerPassword.State.PageNumberIsEmpty -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerPasswordEntered(1)
+                            )
+                        }
+
+                        ValidateExplorerPassword.State.PageNumberIsLessThanOne -> {
                             _uiEvents.send(
                                 SettingsUiEvents.ExplorerError(
-                                    validateResult.message ?: StringResource(R.string.error)
+                                    R.string.error_page_number_cannot_be_less_than_or_equal_to_zero
                                 )
                             )
                         }
 
-                        is Resource.Loading -> {}
-                        is Resource.Success -> {
+                        ValidateExplorerPassword.State.PageNumberIsMoreThanTotalPages -> {
                             _uiEvents.send(
-                                SettingsUiEvents.ExplorerPasswordEntered(validateResult.data!!)
+                                SettingsUiEvents.ExplorerError(
+                                    R.string.error_page_number_cannot_be_more_than_pages_count
+                                )
+                            )
+                        }
+
+                        ValidateExplorerPassword.State.PageNumberIsNotNumeric -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerError(
+                                    R.string.error_page_number_must_be_numeric
+                                )
+                            )
+                        }
+
+                        is ValidateExplorerPassword.State.Failed -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ExplorerError(
+                                    R.string.error_check_if_explorer_password_is_correct
+                                )
                             )
                         }
                     }
@@ -125,49 +154,81 @@ class SettingsViewModel @Inject constructor(
 
                 availablePasswords.contains("progress")
                         && input.startsWith(BuildConfig.PROGRESS_PASSWORD) -> {
-                    when (val validateResult = validateProgressPassword(input, activeListId)) {
-                        is Resource.Error -> {
-                            _uiEvents.send(
-                                SettingsUiEvents.ProgressError(
-                                    validateResult.message ?: StringResource(R.string.error)
-                                )
-                            )
-                        }
-
-                        is Resource.Loading -> {
-                        }
-
-                        is Resource.Success -> {
-                            when (val updateResult = updateUserProgress(
+                    when (validateProgressPassword(input, activeListId)) {
+                        ValidateProgressPassword.State.Succeed -> {
+                            when (updateUserProgress(
                                 Integer.parseInt(input.substring(BuildConfig.PROGRESS_PASSWORD.length)),
                                 userId,
                                 activeListId
                             )) {
-                                is Resource.Error -> {
+                                UpdateUserProgress.State.Succeed -> {
+                                    _uiEvents.send(SettingsUiEvents.ProgressUpdated)
+                                }
+
+                                is UpdateUserProgress.State.Failed -> {
                                     _uiEvents.send(
                                         SettingsUiEvents.ProgressError(
-                                            updateResult.message ?: StringResource(R.string.error)
+                                            R.string.error_update_user_progress
                                         )
                                     )
                                 }
-
-                                is Resource.Loading -> {}
-                                is Resource.Success -> {
-                                    _uiEvents.send(SettingsUiEvents.ProgressUpdated)
-                                }
                             }
+                        }
+
+                        ValidateProgressPassword.State.ProgressIsEmpty -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    R.string.error_progress_cannot_be_empty
+                                )
+                            )
+                        }
+
+                        ValidateProgressPassword.State.ProgressIsLessThanZero -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    R.string.error_progress_cannot_be_less_than_zero
+                                )
+                            )
+                        }
+
+                        ValidateProgressPassword.State.ProgressIsMoreThanListSize -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    R.string.error_progress_cannot_be_more_than_list_size
+                                )
+                            )
+                        }
+
+                        ValidateProgressPassword.State.ProgressIsNotNumeric -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    R.string.error_progress_must_be_numeric
+                                )
+                            )
+                        }
+
+                        is ValidateProgressPassword.State.Failed -> {
+                            _uiEvents.send(
+                                SettingsUiEvents.ProgressError(
+                                    R.string.error_check_if_progress_password_is_correct
+                                )
+                            )
                         }
                     }
                 }
+
                 availablePasswords.contains("refreshDB") && input == "refreshDB" -> {
                     _uiEvents.send(SettingsUiEvents.RefreshDatabaseEntered)
                 }
+
                 availablePasswords.contains("report") && input == "report" -> {
                     _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
                 }
+
                 _advancedSettingsQuestion.value!!.answers.contains(input.lowercase()) -> {
                     _uiEvents.send(SettingsUiEvents.RightAdvancedSettingsAnswerEntered)
                 }
+
                 else -> {
                     _uiEvents.send(SettingsUiEvents.ErrorWrongAnswer)
                 }
@@ -190,13 +251,13 @@ class SettingsViewModel @Inject constructor(
 
         viewModelScope.launch {
             when (val result = getUserProgressInActiveList(userId, listId)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+                is GetUserProgressInActiveList.State.Succeed -> {
                     _uiEvents.send(
-                        SettingsUiEvents.UserProgressInActiveListRetrieved(result.data!!)
+                        SettingsUiEvents.UserProgressInActiveListRetrieved(result.progress)
                     )
                 }
+
+                is GetUserProgressInActiveList.State.Failed -> {}
             }
         }
     }
@@ -212,10 +273,10 @@ class SettingsViewModel @Inject constructor(
         object StartUnitErrorUnitNotFound : SettingsUiEvents()
 
         data class ExplorerPasswordEntered(val pageNumber: Int) : SettingsUiEvents()
-        data class ExplorerError(val errorMessage: StringResource) : SettingsUiEvents()
+        data class ExplorerError(val errorMessageId: Int) : SettingsUiEvents()
 
         object ProgressUpdated : SettingsUiEvents()
-        data class ProgressError(val errorMessage: StringResource) : SettingsUiEvents()
+        data class ProgressError(val errorMessageId: Int) : SettingsUiEvents()
 
         object RefreshDatabaseEntered : SettingsUiEvents()
 
