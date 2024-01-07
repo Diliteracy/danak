@@ -34,9 +34,9 @@ import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.startup.data.repository.CorrectTimeRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
+import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
-import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.danakapp.danak.feature.unit.data.repository.LocalUnitRepository
@@ -91,6 +91,12 @@ abstract class RepositoryModule {
     abstract fun bindNightRepository(
         localNightRepository: LocalNightRepository
     ): NightRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartupNightRepository(
+        localNightRepository: org.danakapp.danak.feature.startup.data.repository.LocalNightRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.NightRepository
 
     @Binds
     @Singleton

@@ -10,19 +10,13 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import javax.inject.Inject
 
 /**
  * This class represents a ViewModel for handling night-related functionality.
  *
- * It is annotated with [@HiltViewModel] for dependency injection.
- *
  * The ViewModel is responsible for managing the business logic and state related to night functionality.
- *
- * @see ViewModel
- * @see HiltViewModel
  */
 @HiltViewModel
 class NightViewModel @Inject constructor(
@@ -45,14 +39,14 @@ class NightViewModel @Inject constructor(
             if (!_isNightModeEnable.value)
                 return
             viewModelScope.launch {
-                when (val result = isCurrentTimeInNightHours()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        if (result.data!!)
-                            _uiEvents.send(UiEvents.ItIsNightTime)
-                        else
-                            _uiEvents.send(UiEvents.ItIsDayTime)
+                when (isCurrentTimeInNightHours()) {
+                    is IsCurrentTimeInNightHours.State.Failed,
+                    IsCurrentTimeInNightHours.State.IsNotInNightHours -> {
+                        _uiEvents.send(UiEvents.ItIsDayTime)
+                    }
+
+                    IsCurrentTimeInNightHours.State.IsInNightHours -> {
+                        _uiEvents.send(UiEvents.ItIsNightTime)
                     }
                 }
             }
@@ -90,15 +84,16 @@ class NightViewModel @Inject constructor(
         if (!isNightModeEnable())
             return false
 
-        var result = false
-        when (val resource = isCurrentTimeInNightHours()) {
-            is Resource.Error -> {}
-            is Resource.Loading -> {}
-            is Resource.Success -> {
-                result = resource.data!!
+        return when (isCurrentTimeInNightHours()) {
+            is IsCurrentTimeInNightHours.State.Failed,
+            IsCurrentTimeInNightHours.State.IsNotInNightHours -> {
+                false
+            }
+
+            IsCurrentTimeInNightHours.State.IsInNightHours -> {
+                true
             }
         }
-        return result
     }
 
     sealed class UiEvents {

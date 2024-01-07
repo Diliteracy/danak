@@ -17,11 +17,11 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
-import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
 import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
+import org.danakapp.danak.feature.startup.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
@@ -35,11 +35,7 @@ import javax.inject.Inject
 /**
  * This class represents a ViewModel for the startup screen of the application.
  *
- * It is annotated with [HiltViewModel] for dependency injection using Hilt.
- *
  * The ViewModel is responsible for managing the business logic and state related to the startup screen.
- *
- * @see HiltViewModel
  */
 @HiltViewModel
 class StartupViewModel @Inject constructor(
@@ -177,17 +173,16 @@ class StartupViewModel @Inject constructor(
                 }
             }
             if (isNightModeEnable) {
-                when (val nightHourResource = isCurrentTimeInNightHours()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        if (nightHourResource.data!!) {
-                            _uiEvents.send(
-                                StartupUiEvents.ItIsNightTime(sessionData)
-                            )
-                            return@launch
-                        }
+                when (isCurrentTimeInNightHours()) {
+                    IsCurrentTimeInNightHours.State.IsInNightHours -> {
+                        _uiEvents.send(
+                            StartupUiEvents.ItIsNightTime(sessionData)
+                        )
+                        return@launch
                     }
+
+                    is IsCurrentTimeInNightHours.State.Failed -> {}
+                    IsCurrentTimeInNightHours.State.IsNotInNightHours -> {}
                 }
             }
             when (shouldShowAboutUs()) {
