@@ -17,11 +17,11 @@ import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
-import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
-import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
-import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
+import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
+import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
+import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
@@ -163,18 +163,17 @@ class StartupViewModel @Inject constructor(
                     )
                 }
             }
-            when (val listResource = getActiveStudyList(sessionData.activeUser!!.id)) {
-                is Resource.Error -> {
+            when (val result = getActiveStudyList(sessionData.activeUser!!.id)) {
+                is GetActiveStudyList.State.Succeed -> {
+                    sessionData = sessionData.copy(
+                        activeList = result.activeStudyList.toSessionDataList()
+                    )
+                }
+
+                is GetActiveStudyList.State.Failed -> {
                     sessionData = sessionData.copy(activeList = null)
                     _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
                     return@launch
-                }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    sessionData = sessionData.copy(
-                        activeList = listResource.data!!.toSessionDataList()
-                    )
                 }
             }
             if (isNightModeEnable) {
@@ -219,22 +218,15 @@ class StartupViewModel @Inject constructor(
                     if (sessionData.isWorkDayCompleted) {
                         _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
                     } else {
-                        when (val isActiveListCompletedResource =
-                            isActiveListCompleted(sessionData.activeUser!!.id)) {
-                            is Resource.Error -> {
+                        when (isActiveListCompleted(sessionData.activeUser!!.id)) {
+                            IsActiveListCompleted.State.IsComplete,
+                            is IsActiveListCompleted.State.Failed -> {
                                 sessionData = sessionData.copy(activeList = null)
                                 _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
                                 return@launch
                             }
 
-                            is Resource.Loading -> {}
-                            is Resource.Success -> {
-                                if (isActiveListCompletedResource.data!!) {
-                                    sessionData = sessionData.copy(activeList = null)
-                                    _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
-                                    return@launch
-                                }
-                            }
+                            IsActiveListCompleted.State.IsNotComplete -> {}
                         }
                         _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
                     }

@@ -8,7 +8,6 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.startup.domain.usecase.ReportUsersProgress
 
 /**
@@ -48,13 +47,11 @@ class ProgressReportWorker @AssistedInject constructor(
         val deviceId = Settings.Secure
             .getString(applicationContext.contentResolver, Settings.Secure.ANDROID_ID)
         return when (reportUsersProgress(deviceId)) {
-            is Resource.Error -> {
-                Result.retry()
-            }
-            is Resource.Success -> {
+            ReportUsersProgress.State.Succeed -> {
                 Result.success()
             }
-            else -> {
+
+            is ReportUsersProgress.State.Failed -> {
                 Result.retry()
             }
         }

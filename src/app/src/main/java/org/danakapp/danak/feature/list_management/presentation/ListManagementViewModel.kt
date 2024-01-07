@@ -5,7 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
@@ -34,25 +38,37 @@ class ListManagementViewModel @Inject constructor(
     private val _uiEvent = Channel<ListManagementUiEvents>()
     val uiEvents = _uiEvent.receiveAsFlow()
 
-    private val _listsState =
-        MutableStateFlow<Resource<List<ListWithUserProgress>>>(Resource.Loading())
-    val listsState = _listsState.asStateFlow()
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading = _isLoading.asStateFlow()
+
+    private val _lists = MutableStateFlow<List<ListWithUserProgress>?>(null)
+    val lists = _lists.asStateFlow()
 
     /**
      * Starts the list management process.
      *
      * This method retrieves the session data from the session state and extracts the user ID from it.
      * It then calls the [getStudyListsWithProgressStatus] function to retrieve study lists with their progress status.
-     * The resulting lists are assigned to the [_listsState] LiveData object.
-     *
-     * @see getStudyListsWithProgressStatus
-     * @see _listsState
      */
     fun startListManagement() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         getStudyListsWithProgressStatus(userId).onEach {
-            _listsState.value = it
+            when (it) {
+                GetStudyListsWithProgressStatus.State.Loading -> {
+                    _isLoading.value = true
+                }
+
+                is GetStudyListsWithProgressStatus.State.Succeed -> {
+                    _isLoading.value = false
+                    _lists.value = it.lists
+                }
+
+                is GetStudyListsWithProgressStatus.State.Failed -> {
+                    _isLoading.value = false
+                    _lists.value = null
+                }
+            }
         }.launchIn(viewModelScope)
     }
 
@@ -74,13 +90,13 @@ class ListManagementViewModel @Inject constructor(
             val sessionData = sessionState.get<SessionData>("sessionData")!!
             val userId = sessionData.activeUser!!.id
             when (changeActiveStudyList(userId, listId)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+                ChangeActiveStudyList.State.Succeed -> {
                     _uiEvent.send(
                         ListManagementUiEvents.ActiveListChanged
                     )
                 }
+
+                is ChangeActiveStudyList.State.Failed -> {}
             }
         }
     }
@@ -106,15 +122,19 @@ class ListManagementViewModel @Inject constructor(
             val sessionData = sessionState.get<SessionData>("sessionData")!!
             val userId = sessionData.activeUser!!.id
             when (changeActiveStudyList(userId, listId)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (removeUserProgressInList(userId, listId) is Resource.Success) {
-                        _uiEvent.send(
-                            ListManagementUiEvents.ActiveListChanged
-                        )
+                ChangeActiveStudyList.State.Succeed -> {
+                    when (removeUserProgressInList(userId, listId)) {
+                        RemoveUserProgressInList.State.Succeed -> {
+                            _uiEvent.send(
+                                ListManagementUiEvents.ActiveListChanged
+                            )
+                        }
+
+                        is RemoveUserProgressInList.State.Failed -> {}
                     }
                 }
+
+                is ChangeActiveStudyList.State.Failed -> {}
             }
         }
     }
@@ -137,13 +157,13 @@ class ListManagementViewModel @Inject constructor(
             val sessionData = sessionState.get<SessionData>("sessionData")!!
             val userId = sessionData.activeUser!!.id
             when (changeActiveStudyList(userId, listId)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+                ChangeActiveStudyList.State.Succeed -> {
                     _uiEvent.send(
                         ListManagementUiEvents.ActiveListChanged
                     )
                 }
+
+                is ChangeActiveStudyList.State.Failed -> {}
             }
         }
     }

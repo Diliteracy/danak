@@ -87,28 +87,6 @@ class LocalListRepository @Inject constructor(
     }
 
     /**
-     * Checks if the active study list for a specific user is completed.
-     *
-     * This method checks if the active study list for a specific user is completed by comparing the number of completed units with the total number of units in the list.
-     * The userId parameter specifies the ID of the user.
-     *
-     * @param userId The ID of the user.
-     * @return True if the active study list is completed, false otherwise.
-     * @see ListDAO
-     * @see UnitExtraDataManager
-     * @see UnitListDAO
-     */
-    override suspend fun isActiveStudyListCompleted(userId: Long): Boolean {
-        val activeList = listDAO.getListById(unitExtraDataManager.getActiveStudyList(userId))
-            ?: return true
-        val totalUnits = unitListDAO.getUnitCountByListId(activeList.id)
-        val completedUnits = userActivityDAO
-            .getLastUserActivityStepInList(userId, activeList.id)?.toInt() ?: 0
-        return completedUnits >= totalUnits
-    }
-
-
-    /**
      * Resets the work day completion status for a specific user and study list.
      *
      * This method resets the work day completion status for a specific user and study list using the [UnitExtraDataManager] class.
