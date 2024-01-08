@@ -15,11 +15,18 @@ class ReportUnitFinishedEvent @Inject constructor(
      * @param attributes A map of additional attributes related to the event.
      *
      */
-    operator fun invoke(attributes: Map<String, Any>) {
-        try {
+    operator fun invoke(attributes: Map<String, Any>): State {
+        return try {
             logger.reportEvent("Unit finished", attributes)
+            State.Succeed
         } catch (e: Exception) {
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }
