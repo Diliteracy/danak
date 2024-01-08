@@ -82,6 +82,12 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindSettingsUnitRepository(
+        localUnitRepository: org.danakapp.danak.feature.settings.data.repository.LocalUnitRepository
+    ): org.danakapp.danak.feature.settings.domain.repository.UnitRepository
+
+    @Binds
+    @Singleton
     abstract fun bindPlayZoneRepository(
         localPlayZoneRepository: LocalPlayZoneRepository
     ): PlayZoneRepository

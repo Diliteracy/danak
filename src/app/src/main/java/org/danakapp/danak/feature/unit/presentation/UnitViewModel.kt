@@ -7,7 +7,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.unit.domain.model.Unit
 import org.danakapp.danak.feature.unit.domain.usecase.GetDistinctPassedUnitsData
@@ -35,11 +34,9 @@ class UnitViewModel @Inject constructor(
      */
     fun prepareUnit(unitId: String) {
         viewModelScope.launch {
-            when (val resource = getUnitDetail(unitId)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    val unit = resource.data!!
+            when (val result = getUnitDetail(unitId)) {
+                is GetUnitDetail.State.Succeed -> {
+                    val unit = result.unit
                     if (isUnitDiagnostics(unit.target)) {
                         val sessionData = sessionState.get<SessionData>("sessionData")!!
                         val userId = sessionData.activeUser!!.id
@@ -62,6 +59,8 @@ class UnitViewModel @Inject constructor(
                         _uiEvents.send(UiEvents.ReadyToStartUnit(unit))
                     }
                 }
+
+                is GetUnitDetail.State.Failed -> {}
             }
         }
     }

@@ -11,15 +11,14 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.settings.domain.model.AdvancedSettingsQuestion
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.usecase.GetUnitDetail
 import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
 import org.danakapp.danak.feature.settings.domain.usecase.UpdateUserProgress
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateExplorerPassword
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateProgressPassword
-import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import org.onebillion.utils.ConfigManager
 import javax.inject.Inject
 
@@ -91,13 +90,12 @@ class SettingsViewModel @Inject constructor(
                         && input.startsWith("@") -> {
                     val unitId = input.substring(1)
                     when (getUnitDetail(unitId)) {
-                        is Resource.Error -> {
-                            _uiEvents.send(SettingsUiEvents.StartUnitErrorUnitNotFound)
+                        is GetUnitDetail.State.Succeed -> {
+                            _uiEvents.send(SettingsUiEvents.StartUnitPasswordEntered(unitId))
                         }
 
-                        is Resource.Loading -> {}
-                        is Resource.Success -> {
-                            _uiEvents.send(SettingsUiEvents.StartUnitPasswordEntered(unitId))
+                        is GetUnitDetail.State.Failed -> {
+                            _uiEvents.send(SettingsUiEvents.StartUnitErrorUnitNotFound)
                         }
                     }
                 }
