@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.settings.domain.usecase.ReportUsersProgress
 import javax.inject.Inject
 

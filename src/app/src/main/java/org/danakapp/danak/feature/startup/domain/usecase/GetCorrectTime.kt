@@ -1,9 +1,5 @@
 package org.danakapp.danak.feature.startup.domain.usecase
 
-import android.util.Log
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.CorrectTime
 import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository

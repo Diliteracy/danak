@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.list_management.domain.model.ListWithUserProgress
 import org.danakapp.danak.feature.list_management.domain.usecase.ChangeActiveStudyList
@@ -75,15 +74,7 @@ class ListManagementViewModel @Inject constructor(
     /**
      * Handles the click event when a list is started.
      *
-     * This method retrieves the session data from the session state and extracts the user ID from it.
-     * It then calls the [changeActiveStudyList] function to change the active study list for the user.
-     * The result of the function call is checked and appropriate actions are taken based on the result.
-     * If the result is [Resource.Success], the [ListManagementUiEvents.ActiveListChanged] event is sent via the [_uiEvent] channel.
-     *
      * @param listId The ID of the list to start.
-     * @see changeActiveStudyList
-     * @see _uiEvent
-     * @see ListManagementUiEvents.ActiveListChanged
      */
     fun onStartClick(listId: Long) {
         viewModelScope.launch {
@@ -105,17 +96,7 @@ class ListManagementViewModel @Inject constructor(
     /**
      * Handles the click event when the "Start Over" button is clicked.
      *
-     * This method retrieves the session data from the session state and extracts the user ID from it.
-     * It then calls the [changeActiveStudyList] function to change the active study list for the user.
-     * The result of the function call is checked and appropriate actions are taken based on the result.
-     * If the result is [Resource.Success], the [removeUserProgressInList] function is called to remove the user's progress in the list.
-     * If the removal is successful, the [ListManagementUiEvents.ActiveListChanged] event is sent via the [_uiEvent] channel.
-     *
      * @param listId The ID of the list to start over.
-     * @see changeActiveStudyList
-     * @see removeUserProgressInList
-     * @see _uiEvent
-     * @see ListManagementUiEvents.ActiveListChanged
      */
     fun onStartOverClick(listId: Long) {
         viewModelScope.launch {
@@ -142,15 +123,7 @@ class ListManagementViewModel @Inject constructor(
     /**
      * Handles the click event when the "Continue" button is clicked.
      *
-     * This method retrieves the session data from the session state and extracts the user ID from it.
-     * It then calls the [changeActiveStudyList] function to change the active study list for the user.
-     * The result of the function call is checked and appropriate actions are taken based on the result.
-     * If the result is [Resource.Success], the [ListManagementUiEvents.ActiveListChanged] event is sent via the [_uiEvent] channel.
-     *
      * @param listId The ID of the list to continue.
-     * @see changeActiveStudyList
-     * @see _uiEvent
-     * @see ListManagementUiEvents.ActiveListChanged
      */
     fun onContinueClick(listId: Long) {
         viewModelScope.launch {
