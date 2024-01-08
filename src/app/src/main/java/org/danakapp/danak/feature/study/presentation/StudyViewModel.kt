@@ -12,9 +12,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.usecase.AdvanceUserProgress
 import org.danakapp.danak.feature.study.domain.usecase.GetLastCompletedStudyUnitStep
@@ -53,12 +51,12 @@ class StudyViewModel @Inject constructor(
                 val sessionData = sessionState.get<SessionData>("sessionData")!!
                 val userId = sessionData.activeUser!!.id
                 val listId = sessionData.activeList!!.id
-                when (val resource = getStudyUnitIndex(userId, listId)) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        result = resource.data!!
+                when (val usecaseResult = getStudyUnitIndex(userId, listId)) {
+                    is GetStudyUnitIndex.State.Succeed -> {
+                        result = usecaseResult.studyUnitIndex
                     }
+
+                    is GetStudyUnitIndex.State.Failed -> {}
                 }
             }
             return result
@@ -66,7 +64,7 @@ class StudyViewModel @Inject constructor(
 
     private val _sessionStarColors = MutableStateFlow<List<Int>?>(null)
 
-    private val _uiEvents = Channel<StudyUiEvents>()
+    private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     private var _unitStartTime: Long = 0
@@ -88,42 +86,41 @@ class StudyViewModel @Inject constructor(
         val listUnitCountPerSession = sessionData.activeList!!.unitCountPerSession
         viewModelScope.launch {
             if (_sessionUnits.value == null) {
-                when (val resource =
-                    getSessionStudyUnits(userId, listId, listUnitCountPerSession)) {
-                    is Resource.Error -> {
+                when (val result = getSessionStudyUnits(userId, listId, listUnitCountPerSession)) {
+                    is GetSessionStudyUnits.State.Succeed -> {
+                        _sessionUnits.value = result.units
+                    }
+
+                    is GetSessionStudyUnits.State.Failed -> {
                         _uiEvents.send(
-                            StudyUiEvents.ErrorStartingStudy(
-                                resource.message ?: StringResource(R.string.error)
+                            UiEvents.ErrorStartingStudy(
+                                R.string.error_get_session_study_units
                             )
                         )
                         return@launch
-                    }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _sessionUnits.value = resource.data
                     }
                 }
             }
 
             if (_sessionStarColors.value == null) {
-                when (val resource = getSessionStarColors(_sessionUnits.value!!.size)) {
-                    is Resource.Error -> {
+                when (val result = getSessionStarColors(_sessionUnits.value!!.size)) {
+                    is GetSessionStarColors.State.Succeed -> {
+                        _sessionStarColors.value = result.starColors
+                    }
+
+                    is GetSessionStarColors.State.Failed -> {
                         _uiEvents.send(
-                            StudyUiEvents.ErrorStartingStudy(
-                                resource.message ?: StringResource(R.string.error)
+                            UiEvents.ErrorStartingStudy(
+                                R.string.error_get_session_star_colors
                             )
                         )
                         return@launch
-                    }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _sessionStarColors.value = resource.data
                     }
                 }
             }
 
             _uiEvents.send(
-                StudyUiEvents.StudyStarted(
+                UiEvents.StudyStarted(
                     _sessionUnits.value!!.size,
                     _sessionStarColors.value!!.subList(0, _sessionStudyUnitIndex - 1)
                 )
@@ -131,12 +128,12 @@ class StudyViewModel @Inject constructor(
 
             if (_sessionStudyUnitIndex > _sessionUnits.value!!.size) {
                 setStudyWorkDayComplete(userId, listId)
-                _uiEvents.send(StudyUiEvents.StudyCompleted)
+                _uiEvents.send(UiEvents.StudyCompleted)
                 return@launch
             }
 
             _uiEvents.send(
-                StudyUiEvents.ReadyForStudyUnit(
+                UiEvents.ReadyForStudyUnit(
                     _sessionStudyUnitIndex,
                     _sessionUnits.value!!.size
                 )
@@ -161,48 +158,53 @@ class StudyViewModel @Inject constructor(
             val unitIcon =
                 getStudyUnitIconPath(_sessionUnits.value!![_sessionStudyUnitIndex - 1].icon)
 
-            when (val resource = getLastCompletedStudyUnitStep(userId, listId)) {
-                is Resource.Error -> {
-                    _uiEvents.send(
-                        StudyUiEvents.ErrorPreparingNextStudyUnit(
-                            resource.message ?: StringResource(R.string.error)
-                        )
-                    )
-                }
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+            when (val result = getLastCompletedStudyUnitStep(userId, listId)) {
+                is GetLastCompletedStudyUnitStep.State.Succeed -> {
                     when {
-                        resource.data!! >= listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
+                        result.lastCompletedUnitStep >= listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
                             _uiEvents.send(
-                                StudyUiEvents.FirstUnitOfTheDayForUserWithExperience(unitIcon)
+                                UiEvents.FirstUnitOfTheDayForUserWithExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
+
+                        result.lastCompletedUnitStep < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 1 -> {
                             _uiEvents.send(
-                                StudyUiEvents.FirstUnitOfTheDayForUserWithoutExperience(unitIcon)
+                                UiEvents.FirstUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 2 -> {
+
+                        result.lastCompletedUnitStep < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 2 -> {
                             _uiEvents.send(
-                                StudyUiEvents.SecondUnitOfTheDayForUserWithoutExperience(unitIcon)
+                                UiEvents.SecondUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 3 -> {
+
+                        result.lastCompletedUnitStep < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 3 -> {
                             _uiEvents.send(
-                                StudyUiEvents.ThirdUnitOfTheDayForUserWithoutExperience(unitIcon)
+                                UiEvents.ThirdUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
-                        resource.data!! < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 4 -> {
+
+                        result.lastCompletedUnitStep < listUnitCountPerSession * 4 && _sessionStudyUnitIndex == 4 -> {
                             _uiEvents.send(
-                                StudyUiEvents.FourthUnitOfTheDayForUserWithoutExperience(unitIcon)
+                                UiEvents.FourthUnitOfTheDayForUserWithoutExperience(unitIcon)
                             )
                         }
+
                         else -> {
                             _uiEvents.send(
-                                StudyUiEvents.OtherUnitsOfTheDay(unitIcon)
+                                UiEvents.OtherUnitsOfTheDay(unitIcon)
                             )
                         }
                     }
+                }
+
+                is GetLastCompletedStudyUnitStep.State.Failed -> {
+                    _uiEvents.send(
+                        UiEvents.ErrorPreparingNextStudyUnit(
+                            R.string.error_get_last_completed_unit_step
+                        )
+                    )
                 }
             }
         }
@@ -221,7 +223,7 @@ class StudyViewModel @Inject constructor(
             _unitStartTime = SystemClock.elapsedRealtime()
             val unit = _sessionUnits.value!![_sessionStudyUnitIndex - 1]
             _uiEvents.send(
-                StudyUiEvents.ReadyForStartUnit(
+                UiEvents.ReadyForStartUnit(
                     unit.id,
                     _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
                 )
@@ -248,23 +250,23 @@ class StudyViewModel @Inject constructor(
         val listId = sessionData.activeList!!.id
         _unitEndTime = SystemClock.elapsedRealtime()
         viewModelScope.launch {
-            when (val resource = advanceUserProgress(userId, listId, _unitEndTime - _unitStartTime)) {
-                is Resource.Error -> {
+            when (advanceUserProgress(userId, listId, _unitEndTime - _unitStartTime)) {
+                AdvanceUserProgress.State.Succeed -> {
                     _uiEvents.send(
-                        StudyUiEvents.ErrorSubmittingUserProgress(
-                            resource.message ?: StringResource(R.string.error)
-                        )
-                    )
-                }
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    _uiEvents.send(
-                        StudyUiEvents.StudyUnitCompleted(
+                        UiEvents.StudyUnitCompleted(
                             _sessionStudyUnitIndex - 1,
                             _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
                         )
                     )
                     prepareNextStudyUnit()
+                }
+
+                is AdvanceUserProgress.State.Failed -> {
+                    _uiEvents.send(
+                        UiEvents.ErrorSubmittingUserProgress(
+                            R.string.error_advance_user_progress
+                        )
+                    )
                 }
             }
         }
@@ -302,10 +304,10 @@ class StudyViewModel @Inject constructor(
         increaseStudyUnitIndex(userId, listId)
         if (_sessionStudyUnitIndex > _sessionUnits.value!!.size) {
             setStudyWorkDayComplete(userId, listId)
-            _uiEvents.send(StudyUiEvents.StudyCompleted)
+            _uiEvents.send(UiEvents.StudyCompleted)
         } else {
             _uiEvents.send(
-                StudyUiEvents.ReadyForStudyUnit(
+                UiEvents.ReadyForStudyUnit(
                     _sessionStudyUnitIndex,
                     _sessionUnits.value!!.size
                 )
@@ -323,45 +325,45 @@ class StudyViewModel @Inject constructor(
         return "masterlists/icons/$iconName.png"
     }
 
-    sealed class StudyUiEvents {
+    sealed class UiEvents {
         data class StudyStarted(
             val currentSessionUnitsCount: Int,
             val starColors: List<Int>
         ) :
-            StudyUiEvents()
+            UiEvents()
 
-        object StudyCompleted : StudyUiEvents()
+        object StudyCompleted : UiEvents()
 
         data class ReadyForStudyUnit(
             val currentStudyUnitIndex: Int,
             val sessionUnitsCount: Int
-        ) : StudyUiEvents()
+        ) : UiEvents()
 
-        data class ReadyForStartUnit(val unitId: String, val starColor: Int) : StudyUiEvents()
+        data class ReadyForStartUnit(val unitId: String, val starColor: Int) : UiEvents()
 
-        data class StudyUnitCompleted(val starIndex: Int, val starColor: Int) : StudyUiEvents()
+        data class StudyUnitCompleted(val starIndex: Int, val starColor: Int) : UiEvents()
 
-        data class FirstUnitOfTheDayForUserWithExperience(val unitIcon: String) : StudyUiEvents()
+        data class FirstUnitOfTheDayForUserWithExperience(val unitIcon: String) : UiEvents()
 
-        data class FirstUnitOfTheDayForUserWithoutExperience(val unitIcon: String) : StudyUiEvents()
+        data class FirstUnitOfTheDayForUserWithoutExperience(val unitIcon: String) : UiEvents()
 
         data class SecondUnitOfTheDayForUserWithoutExperience(val unitIcon: String) :
-            StudyUiEvents()
+            UiEvents()
 
-        data class ThirdUnitOfTheDayForUserWithoutExperience(val unitIcon: String) : StudyUiEvents()
+        data class ThirdUnitOfTheDayForUserWithoutExperience(val unitIcon: String) : UiEvents()
 
         data class FourthUnitOfTheDayForUserWithoutExperience(val unitIcon: String) :
-            StudyUiEvents()
+            UiEvents()
 
-        data class OtherUnitsOfTheDay(val unitIcon: String) : StudyUiEvents()
+        data class OtherUnitsOfTheDay(val unitIcon: String) : UiEvents()
 
-        data class ErrorStartingStudy(val errorMessage: StringResource) :
-            StudyUiEvents()
+        data class ErrorStartingStudy(val errorMessageId: Int) :
+            UiEvents()
 
-        data class ErrorPreparingNextStudyUnit(val errorMessage: StringResource) :
-            StudyUiEvents()
+        data class ErrorPreparingNextStudyUnit(val errorMessageId: Int) :
+            UiEvents()
 
-        data class ErrorSubmittingUserProgress(val errorMessage: StringResource) :
-            StudyUiEvents()
+        data class ErrorSubmittingUserProgress(val errorMessageId: Int) :
+            UiEvents()
     }
 }

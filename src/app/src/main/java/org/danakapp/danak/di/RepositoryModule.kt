@@ -70,6 +70,12 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindStartupStudyRepository(
+        localStudyRepository: org.danakapp.danak.feature.startup.data.repository.LocalStudyRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.StudyRepository
+
+    @Binds
+    @Singleton
     abstract fun bindUnitRepository(
         localUnitRepository: LocalUnitRepository
     ): UnitRepository

@@ -18,13 +18,13 @@ import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
 import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
+import org.danakapp.danak.feature.startup.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.startup.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
-import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.user_management.data.toSessionDataUser
 import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
 import java.util.Date
@@ -194,37 +194,39 @@ class StartupViewModel @Inject constructor(
                 ShouldShowAboutUs.State.ShouldNotShow -> {}
                 is ShouldShowAboutUs.State.Failed -> {}
             }
-            when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
+            when (checkIfStudyWorkDayIsComplete(
                 sessionData.activeUser!!.id,
                 sessionData.activeList!!.id
             )) {
-                is Resource.Error -> {
+                CheckIfStudyWorkDayIsComplete.State.IsComplete -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = true
+                    )
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
+                }
+
+                CheckIfStudyWorkDayIsComplete.State.IsNotComplete -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = false
+                    )
+                    when (isActiveListCompleted(sessionData.activeUser!!.id)) {
+                        IsActiveListCompleted.State.IsComplete,
+                        is IsActiveListCompleted.State.Failed -> {
+                            sessionData = sessionData.copy(activeList = null)
+                            _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                            return@launch
+                        }
+
+                        IsActiveListCompleted.State.IsNotComplete -> {}
+                    }
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                }
+
+                is CheckIfStudyWorkDayIsComplete.State.Failed -> {
                     sessionData = sessionData.copy(
                         isWorkDayCompleted = false
                     )
                     _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
-                }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    sessionData = sessionData.copy(
-                        isWorkDayCompleted = checkWorkDayResource.data!!
-                    )
-                    if (sessionData.isWorkDayCompleted) {
-                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
-                    } else {
-                        when (isActiveListCompleted(sessionData.activeUser!!.id)) {
-                            IsActiveListCompleted.State.IsComplete,
-                            is IsActiveListCompleted.State.Failed -> {
-                                sessionData = sessionData.copy(activeList = null)
-                                _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
-                                return@launch
-                            }
-
-                            IsActiveListCompleted.State.IsNotComplete -> {}
-                        }
-                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
-                    }
                 }
             }
         }

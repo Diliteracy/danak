@@ -1,9 +1,6 @@
 package org.danakapp.danak.feature.study.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
@@ -27,22 +24,26 @@ class AdvanceUserProgress @Inject constructor(
      * @param userId The ID of the user.
      * @param listId The ID of the list.
      * @param timeSpent The time that user spent to complete the last unit.
-     * @return A  Resource  object that contains the result of the operation.
+     * @return State object that contains the result of the operation.
      *
      */
-    suspend operator fun invoke(userId: Long, listId: Long, timeSpent: Long): Resource<Unit?> {
-        try {
+    suspend operator fun invoke(userId: Long, listId: Long, timeSpent: Long): State {
+        return try {
             val lastCompletedStep = max(studyRepository.getLastCompletedUnitStep(userId, listId), 0)
-            val unitListId = studyRepository.getUnitListId(listId, lastCompletedStep + 1)
-                ?: return Resource.Error(StringResource(R.string.error_advance_user_progress))
+            val unitListId = studyRepository.getUnitListId(listId, lastCompletedStep + 1)!!
             studyRepository.setUserProgressInStudyUnits(userId, unitListId, timeSpent)
-            return Resource.Success(null)
+            State.Succeed
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_advance_user_progress))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }
