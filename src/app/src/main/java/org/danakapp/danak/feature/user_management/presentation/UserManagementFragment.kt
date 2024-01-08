@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.user_management.presentation
 
-import android.content.DialogInterface
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -27,7 +26,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
-import dagger.hilt.android.qualifiers.ActivityContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
@@ -116,7 +114,7 @@ class UserManagementFragment : Fragment() {
                             is UserManagementViewModel.UiEvents.FailedSaveUser -> {
                                 Toast.makeText(
                                     requireContext(),
-                                    it.message.asString(requireContext()),
+                                    getString(it.messageId),
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -124,7 +122,7 @@ class UserManagementFragment : Fragment() {
                             is UserManagementViewModel.UiEvents.SavedUserSuccessfully -> {
                                 Toast.makeText(
                                     requireContext(),
-                                    it.message.asString(requireContext()),
+                                    getString(it.messageId),
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -177,8 +175,8 @@ class UserManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.formTitle.collectLatest {
-                        formTitle.text = it?.asString(requireContext()) ?: ""
+                    viewModel.formTitle.collectLatest { title ->
+                        formTitle.text = title?.let { getString(it) } ?: ""
                     }
                 }
                 launch {

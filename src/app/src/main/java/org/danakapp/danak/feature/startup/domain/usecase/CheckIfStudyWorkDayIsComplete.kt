@@ -1,11 +1,8 @@
-package org.danakapp.danak.feature.study.domain.usecase
+package org.danakapp.danak.feature.startup.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
-import org.danakapp.danak.feature.study.domain.repository.StudyRepository
+import org.danakapp.danak.feature.startup.domain.repository.StudyRepository
 import javax.inject.Inject
 
 /**
@@ -25,22 +22,32 @@ class CheckIfStudyWorkDayIsComplete @Inject constructor(
      *
      * @param userId The ID of the user.
      * @param listId The ID of the list.
-     * @return A  Resource  object that contains a boolean indicating if the study work day is complete.
+     * @return State object that contains a boolean indicating if the study work day is complete.
      *
      */
-    suspend operator fun invoke(userId: Long, listId: Long): Resource<Boolean> {
+    suspend operator fun invoke(userId: Long, listId: Long): State {
         try {
             if (studyRepository.isStudyWorkDayChanged(userId, listId)) {
                 studyRepository.resetStudyWorkDay(userId, listId)
-                return Resource.Success(false)
+                return State.IsNotComplete
             }
-            return Resource.Success(studyRepository.isStudyWorkDayComplete(userId, listId))
+            return if (studyRepository.isStudyWorkDayComplete(userId, listId)) {
+                State.IsComplete
+            } else {
+                State.IsNotComplete
+            }
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_check_if_study_work_day_is_complete))
+            return State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object IsComplete : State()
+        object IsNotComplete : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

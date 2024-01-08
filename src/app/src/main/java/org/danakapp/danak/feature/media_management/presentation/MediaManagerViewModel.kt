@@ -1,29 +1,18 @@
 package org.danakapp.danak.feature.media_management.presentation
 
-import android.content.Context
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.SessionData
-import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.core.cache.PlayZoneMediaManager
-import org.danakapp.danak.core.cache.PreferencesManager
 import org.danakapp.danak.feature.media_management.domin.usecase.DeleteMediaItem
 import org.danakapp.danak.feature.media_management.domin.usecase.FileState
 import org.danakapp.danak.feature.media_management.domin.usecase.GetMediaList
 import org.danakapp.danak.feature.media_management.domin.usecase.MoveMediaItem
-import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneMedia
-import org.danakapp.danak.feature.play_zone.domain.model.toVideoMedia
-import org.danakapp.danak.feature.play_zone.domain.usecase.DeleteUserPlayZoneMedia
-import org.danakapp.danak.feature.play_zone.domain.usecase.GetSessionPlayZoneUnits
-import org.danakapp.danak.feature.play_zone.domain.usecase.GetUserPlayZoneMedia
 import java.io.File
 import javax.inject.Inject
 

@@ -17,13 +17,20 @@ class SetErrorEnvironmentValues @Inject constructor(
      * @param environmentValues A HashMap containing the environment values to be set.
      *
      */
-    operator fun invoke(environmentValues: HashMap<String, String>) {
-        try {
+    operator fun invoke(environmentValues: HashMap<String, String>): State {
+        return try {
             environmentValues.map {
                 logger.putErrorEnvironmentValue(it.key, it.value)
             }
+            State.Succeed
         } catch (e: Exception) {
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

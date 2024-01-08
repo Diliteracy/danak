@@ -2,9 +2,6 @@ package org.danakapp.danak.feature.play_zone.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneMedia
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import javax.inject.Inject
@@ -16,8 +13,6 @@ import javax.inject.Inject
  *
  * @param logger The logger instance used for reporting errors.
  * @param playZoneRepository The repository instance for accessing play zone data.
- * @see Logger
- * @see PlayZoneRepository
  */
 class DeleteUserPlayZoneMedia @Inject constructor(
     private val logger: Logger,
@@ -32,22 +27,23 @@ class DeleteUserPlayZoneMedia @Inject constructor(
      *
      * @param userId The ID of the user.
      * @param playZoneMedia The play zone media to be deleted.
-     * @return A [Resource] object representing the result of the deletion operation.
-     *         If the deletion is successful, a [Resource.Success] object with a null value is returned.
-     *         If an error occurs during the deletion, a [Resource.Error] object with an error message is returned.
-     * @see PlayZoneRepository
-     * @see Resource
+     * @return State object representing the result of the deletion operation.
      */
-    suspend operator fun invoke(userId: Long, playZoneMedia: PlayZoneMedia): Resource<Unit?> {
+    suspend operator fun invoke(userId: Long, playZoneMedia: PlayZoneMedia): State {
         return try {
             playZoneRepository.deleteUserPlayZoneMedia(userId, playZoneMedia.toHashMap())
-            Resource.Success(null)
+            State.Succeed
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            Resource.Error(StringResource(R.string.error_delete_play_zone_media))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

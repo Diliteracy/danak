@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.settings.domain.usecase.ReportUsersProgress
 import javax.inject.Inject
 
@@ -68,9 +67,9 @@ class ReportProgressService : Service() {
         reportUsersProgress(Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID))
             .onEach {
                 when (it) {
-                    is Resource.Error -> {
+                    is ReportUsersProgress.State.Failed -> {
                         val updatedNotification = notification.setContentTitle(
-                            it.message?.asString(this) ?: getString(R.string.error)
+                            it.throwable.localizedMessage ?: getString(R.string.error)
                         ).setOngoing(false)
 
                         notificationManager.notify(
@@ -81,8 +80,8 @@ class ReportProgressService : Service() {
                         stopForeground(STOP_FOREGROUND_DETACH)
                         stopSelf()
                     }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
+
+                    ReportUsersProgress.State.Succeed -> {
                         val updatedNotification = notification.setContentTitle(
                             getString(R.string.children_progress_report_sent)
                         ).setOngoing(false)

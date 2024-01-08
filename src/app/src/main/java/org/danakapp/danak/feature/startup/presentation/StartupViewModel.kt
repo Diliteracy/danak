@@ -13,20 +13,19 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
-import org.danakapp.danak.feature.list_management.domain.model.toSessionDataList
-import org.danakapp.danak.feature.list_management.domain.usecase.GetActiveStudyList
-import org.danakapp.danak.feature.list_management.domain.usecase.IsActiveListCompleted
-import org.danakapp.danak.feature.night.domain.usecase.IsCurrentTimeInNightHours
+import org.danakapp.danak.feature.startup.data.toSessionDataUser
+import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
+import org.danakapp.danak.feature.startup.domain.usecase.CheckIfStudyWorkDayIsComplete
+import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
+import org.danakapp.danak.feature.startup.domain.usecase.GetActiveUser
 import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
+import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
+import org.danakapp.danak.feature.startup.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
-import org.danakapp.danak.feature.study.domain.usecase.CheckIfStudyWorkDayIsComplete
-import org.danakapp.danak.feature.user_management.data.toSessionDataUser
-import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
 import java.util.Date
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
@@ -35,11 +34,7 @@ import javax.inject.Inject
 /**
  * This class represents a ViewModel for the startup screen of the application.
  *
- * It is annotated with [HiltViewModel] for dependency injection using Hilt.
- *
  * The ViewModel is responsible for managing the business logic and state related to the startup screen.
- *
- * @see HiltViewModel
  */
 @HiltViewModel
 class StartupViewModel @Inject constructor(
@@ -128,7 +123,7 @@ class StartupViewModel @Inject constructor(
                 return@launch
             }
             when (checkAssetsAvailability()) {
-                is CheckAssetsAvailability.State.Error,
+                is CheckAssetsAvailability.State.Failed,
                 is CheckAssetsAvailability.State.AssetsUnavailable -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
                     _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
@@ -149,96 +144,87 @@ class StartupViewModel @Inject constructor(
                 ShouldUpdateListsAndUnitsInDatabase.State.ShouldNotUpdateDatabase -> {
                 }
             }
-            when (val userResource = getActiveUser()) {
-                is Resource.Error -> {
+            when (val result = getActiveUser()) {
+                is GetActiveUser.State.Succeed -> {
+                    sessionData = sessionData.copy(
+                        activeUser = result.user.toSessionDataUser()
+                    )
+                }
+
+                is GetActiveUser.State.Failed -> {
                     sessionData = sessionData.copy(activeUser = null)
                     _uiEvents.send(StartupUiEvents.ActiveUserNotFound(sessionData))
                     return@launch
                 }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
+            }
+            when (val result = getActiveStudyList(sessionData.activeUser!!.id)) {
+                is GetActiveStudyList.State.Succeed -> {
                     sessionData = sessionData.copy(
-                        activeUser = userResource.data!!.toSessionDataUser()
+                        activeList = result.activeStudyList.toSessionDataList()
                     )
                 }
-            }
-            when (val listResource = getActiveStudyList(sessionData.activeUser!!.id)) {
-                is Resource.Error -> {
+
+                is GetActiveStudyList.State.Failed -> {
                     sessionData = sessionData.copy(activeList = null)
                     _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
                     return@launch
                 }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    sessionData = sessionData.copy(
-                        activeList = listResource.data!!.toSessionDataList()
-                    )
-                }
             }
             if (isNightModeEnable) {
-                when (val nightHourResource = isCurrentTimeInNightHours()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        if (nightHourResource.data!!) {
-                            _uiEvents.send(
-                                StartupUiEvents.ItIsNightTime(sessionData)
-                            )
-                            return@launch
-                        }
-                    }
-                }
-            }
-            when (val shouldShowAboutUsResource = shouldShowAboutUs()) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (shouldShowAboutUsResource.data!!) {
-                        _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                when (isCurrentTimeInNightHours()) {
+                    IsCurrentTimeInNightHours.State.IsInNightHours -> {
+                        _uiEvents.send(
+                            StartupUiEvents.ItIsNightTime(sessionData)
+                        )
                         return@launch
                     }
+
+                    is IsCurrentTimeInNightHours.State.Failed -> {}
+                    IsCurrentTimeInNightHours.State.IsNotInNightHours -> {}
                 }
             }
-            when (val checkWorkDayResource = checkIfStudyWorkDayIsComplete(
+            when (shouldShowAboutUs()) {
+                ShouldShowAboutUs.State.ShouldShow -> {
+                    _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                    return@launch
+                }
+
+                ShouldShowAboutUs.State.ShouldNotShow -> {}
+                is ShouldShowAboutUs.State.Failed -> {}
+            }
+            when (checkIfStudyWorkDayIsComplete(
                 sessionData.activeUser!!.id,
                 sessionData.activeList!!.id
             )) {
-                is Resource.Error -> {
+                CheckIfStudyWorkDayIsComplete.State.IsComplete -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = true
+                    )
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
+                }
+
+                CheckIfStudyWorkDayIsComplete.State.IsNotComplete -> {
+                    sessionData = sessionData.copy(
+                        isWorkDayCompleted = false
+                    )
+                    when (isActiveListCompleted(sessionData.activeUser!!.id)) {
+                        IsActiveListCompleted.State.IsComplete,
+                        is IsActiveListCompleted.State.Failed -> {
+                            sessionData = sessionData.copy(activeList = null)
+                            _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                            return@launch
+                        }
+
+                        IsActiveListCompleted.State.IsNotComplete -> {}
+                    }
+                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                }
+
+                is CheckIfStudyWorkDayIsComplete.State.Failed -> {
                     sessionData = sessionData.copy(
                         isWorkDayCompleted = false
                     )
                     _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
-                }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    sessionData = sessionData.copy(
-                        isWorkDayCompleted = checkWorkDayResource.data!!
-                    )
-                    if (sessionData.isWorkDayCompleted) {
-                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
-                    } else {
-                        when (val isActiveListCompletedResource =
-                            isActiveListCompleted(sessionData.activeUser!!.id)) {
-                            is Resource.Error -> {
-                                sessionData = sessionData.copy(activeList = null)
-                                _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
-                                return@launch
-                            }
-
-                            is Resource.Loading -> {}
-                            is Resource.Success -> {
-                                if (isActiveListCompletedResource.data!!) {
-                                    sessionData = sessionData.copy(activeList = null)
-                                    _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
-                                    return@launch
-                                }
-                            }
-                        }
-                        _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
-                    }
                 }
             }
         }

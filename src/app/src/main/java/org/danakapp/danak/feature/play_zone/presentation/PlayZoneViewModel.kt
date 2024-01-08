@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneMedia
 import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneUnit
@@ -51,21 +50,16 @@ class PlayZoneViewModel @Inject constructor(
      *
      * This method is responsible for initializing and preparing the play zone before starting it.
      * It retrieves the necessary data and sends UI events to indicate the readiness to start.
-     *
-     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
-     *
-     * @see kotlinx.coroutines.launch
-     * @see viewModelScope
      */
     fun startPlayZone() {
         viewModelScope.launch {
             if (_playZoneUnits.value == null) {
-                when (val resource = getSessionPlayZoneUnits()) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _playZoneUnits.value = resource.data
+                when (val result = getSessionPlayZoneUnits()) {
+                    is GetSessionPlayZoneUnits.State.Succeed -> {
+                        _playZoneUnits.value = result.units
                     }
+
+                    is GetSessionPlayZoneUnits.State.Failed -> {}
                 }
             }
 
@@ -139,27 +133,25 @@ class PlayZoneViewModel @Inject constructor(
      * This method is responsible for saving a new media to the play zone.
      * It retrieves the necessary session data, saves the media, retrieves the updated play zone media,
      * and sends a UI event to indicate the successful saving of the new media.
-     *
-     * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
-     *
-     * @param mediaData The data of the new media to be saved.
-     * @see kotlinx.coroutines.launch
-     * @see viewModelScope
      */
     fun saveNewMedia(mediaData: String) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         viewModelScope.launch {
-            saveUserPlayZoneMedia(userId, mediaData)
+            when (saveUserPlayZoneMedia(userId, mediaData)) {
+                SaveUserPlayZoneMedia.State.Succeed -> {
+                    retrievePlayZoneMedia()
 
-            retrievePlayZoneMedia()
+                    _uiEvents.send(
+                        PlayZoneUiEvents.NewMediaSaved(
+                            _playZoneMedias.value!![0].thumbnail,
+                            _playZoneMedias.value!![0].borderColor
+                        )
+                    )
+                }
 
-            _uiEvents.send(
-                PlayZoneUiEvents.NewMediaSaved(
-                    _playZoneMedias.value!![0].thumbnail,
-                    _playZoneMedias.value!![0].borderColor
-                )
-            )
+                is SaveUserPlayZoneMedia.State.Failed -> {}
+            }
         }
     }
 
@@ -173,20 +165,22 @@ class PlayZoneViewModel @Inject constructor(
      * The method uses coroutines and the [viewModelScope] to perform asynchronous operations.
      *
      * @param mediaIndex The index of the media to be deleted.
-     * @see kotlinx.coroutines.launch
-     * @see viewModelScope
      */
     fun deleteMedia(mediaIndex: Int) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         viewModelScope.launch {
-            deleteUserPlayZoneMedia(userId, _playZoneMedias.value!![mediaIndex])
+            when (deleteUserPlayZoneMedia(userId, _playZoneMedias.value!![mediaIndex])) {
+                DeleteUserPlayZoneMedia.State.Succeed -> {
+                    retrievePlayZoneMedia()
 
-            retrievePlayZoneMedia()
+                    _uiEvents.send(
+                        PlayZoneUiEvents.MediaDeleted(mediaIndex)
+                    )
+                }
 
-            _uiEvents.send(
-                PlayZoneUiEvents.MediaDeleted(mediaIndex)
-            )
+                is DeleteUserPlayZoneMedia.State.Failed -> {}
+            }
         }
     }
 
@@ -196,22 +190,16 @@ class PlayZoneViewModel @Inject constructor(
      * This method is responsible for retrieving the play zone media for the active user.
      * It retrieves the necessary session data, calls the appropriate API or method to retrieve the media,
      * and updates the [_playZoneMedias] value with the retrieved data.
-     *
-     * The method is marked as private and suspend, indicating that it should only be called within the class
-     * and that it can be suspended during execution.
-     *
-     * @see kotlinx.coroutines.Dispatchers
-     * @see kotlinx.coroutines.withContext
      */
     private suspend fun retrievePlayZoneMedia() {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
-        when (val resource = getUserPlayZoneMedia(userId)) {
-            is Resource.Error -> {}
-            is Resource.Loading -> {}
-            is Resource.Success -> {
-                _playZoneMedias.value = resource.data
+        when (val result = getUserPlayZoneMedia(userId)) {
+            is GetUserPlayZoneMedia.State.Succeed -> {
+                _playZoneMedias.value = result.medias
             }
+
+            is GetUserPlayZoneMedia.State.Failed -> {}
         }
     }
 

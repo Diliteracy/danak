@@ -2,12 +2,9 @@ package org.danakapp.danak.feature.unit.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
+import org.danakapp.danak.feature.unit.domain.model.Unit
 import org.danakapp.danak.feature.unit.domain.model.toUnit
 import org.danakapp.danak.feature.unit.domain.repository.UnitRepository
-import org.danakapp.danak.feature.unit.domain.model.Unit
 import javax.inject.Inject
 
 /**
@@ -22,21 +19,25 @@ class GetUnitDetail @Inject constructor(
      * Retrieves the details of a unit based on the provided unit ID.
      *
      * @param unitId The ID of the unit.
-     * @return A Resource object containing the unit details if successful, or an error message if unsuccessful.
+     * @return State object containing the unit details if successful, or an error message if unsuccessful.
      *
      */
-    suspend operator fun invoke(unitId: String): Resource<Unit> {
-        try {
-            val unitEntity = unitRepository.getUnitDetail(unitId)
-                ?: return Resource.Error(StringResource(R.string.error_get_unit_detail))
+    suspend operator fun invoke(unitId: String): State {
+        return try {
+            val unitEntity = unitRepository.getUnitDetail(unitId)!!
             val unit = unitEntity.toUnit()
-            return Resource.Success(unit)
+            State.Succeed(unit)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_get_unit_detail))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        data class Succeed(val unit: Unit) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

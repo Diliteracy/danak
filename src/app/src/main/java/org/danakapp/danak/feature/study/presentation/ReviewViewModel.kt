@@ -10,9 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.usecase.CheckIfNewLevelReached
 import org.danakapp.danak.feature.study.domain.usecase.GetCurrentReachedLevel
@@ -46,7 +44,7 @@ class ReviewViewModel @Inject constructor(
 
     private val _sessionStarColors = MutableStateFlow<List<Int>?>(null)
 
-    private val _uiEvents = Channel<ReviewUiEvents>()
+    private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     /**
@@ -59,7 +57,7 @@ class ReviewViewModel @Inject constructor(
             val unit = _sessionUnits.value!![unitIndex]
 
             _uiEvents.send(
-                ReviewUiEvents.ReadyForStartUnit(
+                UiEvents.ReadyForStartUnit(
                     unit.id,
                     _sessionStarColors.value!![unitIndex]
                 )
@@ -81,36 +79,35 @@ class ReviewViewModel @Inject constructor(
         val listUnitCountPerSession = sessionData.activeList!!.unitCountPerSession
         viewModelScope.launch {
             if (_sessionUnits.value == null) {
-                when (val resource =
-                    getSessionStudyUnits(userId, listId, listUnitCountPerSession)) {
-                    is Resource.Error -> {
+                when (val result = getSessionStudyUnits(userId, listId, listUnitCountPerSession)) {
+                    is GetSessionStudyUnits.State.Succeed -> {
+                        _sessionUnits.value = result.units
+                    }
+
+                    is GetSessionStudyUnits.State.Failed -> {
                         _uiEvents.send(
-                            ReviewUiEvents.ErrorStartingReview(
-                                resource.message ?: StringResource(R.string.error)
+                            UiEvents.ErrorStartingReview(
+                                R.string.error_get_session_study_units
                             )
                         )
                         return@launch
-                    }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _sessionUnits.value = resource.data
                     }
                 }
             }
 
             if (_sessionStarColors.value == null) {
-                when (val resource = getSessionStarColors(_sessionUnits.value!!.size)) {
-                    is Resource.Error -> {
+                when (val result = getSessionStarColors(_sessionUnits.value!!.size)) {
+                    is GetSessionStarColors.State.Succeed -> {
+                        _sessionStarColors.value = result.starColors
+                    }
+
+                    is GetSessionStarColors.State.Failed -> {
                         _uiEvents.send(
-                            ReviewUiEvents.ErrorStartingReview(
-                                resource.message ?: StringResource(R.string.error)
+                            UiEvents.ErrorStartingReview(
+                                R.string.error_get_session_star_colors
                             )
                         )
                         return@launch
-                    }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        _sessionStarColors.value = resource.data
                     }
                 }
             }
@@ -120,13 +117,47 @@ class ReviewViewModel @Inject constructor(
                 unitIcons.add(getStudyUnitSmallIconPath(it.icon))
             }
             if (sessionState.get<Boolean>("withPresenter")!!) {
-                val totalLevelCount = getTotalLevelCount(listId).data!!
-                val isNewLevelReached = checkIfNewLevelReached(userId, listId).data!!
-                val levelColors =
-                    getSessionLevelColors(getCurrentReachedLevel(userId, listId).data!!).data!!
+                val totalLevelCount = when (val result = getTotalLevelCount(listId)) {
+                    is GetTotalLevelCount.State.Succeed -> {
+                        result.totalLevelCount
+                    }
+
+                    is GetTotalLevelCount.State.Failed -> {
+                        0
+                    }
+                }
+                val isNewLevelReached = when (checkIfNewLevelReached(userId, listId)) {
+                    CheckIfNewLevelReached.State.IsNewLevelReached -> {
+                        true
+                    }
+
+                    is CheckIfNewLevelReached.State.Failed,
+                    CheckIfNewLevelReached.State.IsNotNewLevelReached -> {
+                        false
+                    }
+                }
+                val currentReachedLevel =
+                    when (val result = getCurrentReachedLevel(userId, listId)) {
+                        is GetCurrentReachedLevel.State.Succeed -> {
+                            result.reachedLevel
+                        }
+
+                        is GetCurrentReachedLevel.State.Failed -> {
+                            0
+                        }
+                    }
+                val levelColors = when (val result = getSessionLevelColors(currentReachedLevel)) {
+                    is GetSessionLevelColors.State.Succeed -> {
+                        result.levelColors
+                    }
+
+                    is GetSessionLevelColors.State.Failed -> {
+                        emptyList()
+                    }
+                }
 
                 _uiEvents.send(
-                    ReviewUiEvents.ReadyForStartReviewWithPresenter(
+                    UiEvents.ReadyForStartReviewWithPresenter(
                         _sessionStarColors.value!!,
                         unitIcons,
                         totalLevelCount,
@@ -135,10 +166,19 @@ class ReviewViewModel @Inject constructor(
                     )
                 )
             } else {
-                val reviewedUnitIndexes = getReviewedUnitIndexes(userId, listId).data!!
+                val reviewedUnitIndexes =
+                    when (val result = getReviewedUnitIndexes(userId, listId)) {
+                        is GetReviewedUnitIndexes.State.Succeed -> {
+                            result.unitIndexes
+                        }
+
+                        is GetReviewedUnitIndexes.State.Failed -> {
+                            emptyList()
+                        }
+                    }
 
                 _uiEvents.send(
-                    ReviewUiEvents.ReadyForStartReviewWithoutPresenter(
+                    UiEvents.ReadyForStartReviewWithoutPresenter(
                         _sessionStarColors.value!!, unitIcons, reviewedUnitIndexes
                     )
                 )
@@ -168,7 +208,7 @@ class ReviewViewModel @Inject constructor(
             setReviewedUnitIndex(userId, listId, unitIndex)
 
             _uiEvents.send(
-                ReviewUiEvents.ReviewUnitCompleted(unitIndex, _sessionStarColors.value!![unitIndex])
+                UiEvents.ReviewUnitCompleted(unitIndex, _sessionStarColors.value!![unitIndex])
             )
         }
     }
@@ -183,7 +223,7 @@ class ReviewViewModel @Inject constructor(
      */
     fun onPlayZoneBoxClick() {
         viewModelScope.launch {
-            _uiEvents.send(ReviewUiEvents.ReadyForOpenPlayZone)
+            _uiEvents.send(UiEvents.ReadyForOpenPlayZone)
         }
     }
 
@@ -201,29 +241,29 @@ class ReviewViewModel @Inject constructor(
         return "masterlists/icons/${iconName}_small.png"
     }
 
-    sealed class ReviewUiEvents {
+    sealed class UiEvents {
         data class ReadyForStartReviewWithPresenter(
             val starColors: List<Int>,
             val unitIcons: List<String>,
             val totalLevelCount: Int,
             val levelColors: List<Int>,
             val isNewLevelReached: Boolean
-        ) : ReviewUiEvents()
+        ) : UiEvents()
 
         data class ReadyForStartReviewWithoutPresenter(
             val starColors: List<Int>,
             val unitIcons: List<String>,
             val reviewedUnitIndexes: List<Int>
-        ) : ReviewUiEvents()
+        ) : UiEvents()
 
-        data class ErrorStartingReview(val errorMessage: StringResource) :
-            ReviewUiEvents()
+        data class ErrorStartingReview(val errorMessageId: Int) :
+            UiEvents()
 
         data class ReadyForStartUnit(val unitId: String, val starColor: Int) :
-            ReviewUiEvents()
+            UiEvents()
 
-        object ReadyForOpenPlayZone : ReviewUiEvents()
+        object ReadyForOpenPlayZone : UiEvents()
 
-        data class ReviewUnitCompleted(val unitIndex: Int, val starColor: Int) : ReviewUiEvents()
+        data class ReviewUnitCompleted(val unitIndex: Int, val starColor: Int) : UiEvents()
     }
 }

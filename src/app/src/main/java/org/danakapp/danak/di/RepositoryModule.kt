@@ -34,9 +34,9 @@ import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.startup.data.repository.CorrectTimeRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
+import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
-import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.danakapp.danak.feature.unit.data.repository.LocalUnitRepository
@@ -64,15 +64,33 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindStartupUserRepository(
+        localUserRepository: org.danakapp.danak.feature.startup.data.repository.LocalUserRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.UserRepository
+
+    @Binds
+    @Singleton
     abstract fun bindStudyRepository(
         localStudyRepository: LocalStudyRepository
     ): StudyRepository
 
     @Binds
     @Singleton
+    abstract fun bindStartupStudyRepository(
+        localStudyRepository: org.danakapp.danak.feature.startup.data.repository.LocalStudyRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.StudyRepository
+
+    @Binds
+    @Singleton
     abstract fun bindUnitRepository(
         localUnitRepository: LocalUnitRepository
     ): UnitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsUnitRepository(
+        localUnitRepository: org.danakapp.danak.feature.settings.data.repository.LocalUnitRepository
+    ): org.danakapp.danak.feature.settings.domain.repository.UnitRepository
 
     @Binds
     @Singleton
@@ -91,6 +109,12 @@ abstract class RepositoryModule {
     abstract fun bindNightRepository(
         localNightRepository: LocalNightRepository
     ): NightRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartupNightRepository(
+        localNightRepository: org.danakapp.danak.feature.startup.data.repository.LocalNightRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.NightRepository
 
     @Binds
     @Singleton

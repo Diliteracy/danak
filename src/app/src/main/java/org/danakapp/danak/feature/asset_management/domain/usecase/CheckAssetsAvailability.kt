@@ -39,13 +39,13 @@ class CheckAssetsAvailability @Inject constructor(
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return State.Error(e.localizedMessage)
+            return State.Failed(e)
         }
     }
 
     sealed class State {
         object AssetsAvailable : State()
         object AssetsUnavailable : State()
-        data class Error(val errorMessage: String?) : State()
+        data class Failed(val throwable: Throwable?) : State()
     }
 }

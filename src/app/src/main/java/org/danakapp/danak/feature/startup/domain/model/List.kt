@@ -1,4 +1,4 @@
-package org.danakapp.danak.feature.list_management.domain.model
+package org.danakapp.danak.feature.startup.domain.model
 
 import org.danakapp.danak.core.SessionDataList
 import org.danakapp.danak.core.database.entity.ListEntity

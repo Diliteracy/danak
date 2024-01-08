@@ -37,13 +37,6 @@ interface ListRepository {
     suspend fun removeUserProgress(userId: Long, listId: Long)
 
     /**
-     * Returns true if active list for given user is completed.
-     *
-     * @return true if the active study list is completed, false otherwise.
-     */
-    suspend fun isActiveStudyListCompleted(userId: Long): Boolean
-
-    /**
      * Resets work day completion status for given user in given list to default value (false).
      *
      * @param userId

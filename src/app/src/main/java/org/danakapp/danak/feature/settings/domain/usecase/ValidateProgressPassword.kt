@@ -4,9 +4,6 @@ import kotlinx.coroutines.CancellationException
 import org.apache.commons.lang3.StringUtils
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
@@ -16,7 +13,7 @@ import javax.inject.Inject
  * The logic of the code should not be changed under any circumstance.
  *
  * @param logger The logger used for logging errors.
- * @param settingsRepository The repository used for accessing settings.
+ * @param userListRepository The repository used for accessing user List.
  */
 class ValidateProgressPassword @Inject constructor(
     private val logger: Logger,
@@ -28,29 +25,38 @@ class ValidateProgressPassword @Inject constructor(
      *
      * @param password The progress password to be validated.
      * @param activeListId The ID of the active list.
-     * @return A [Resource] object representing the validation result.
+     * @return State object representing the validation result.
      */
-    suspend operator fun invoke(password: String, activeListId: Long): Resource<Unit?> {
+    suspend operator fun invoke(password: String, activeListId: Long): State {
         return try {
             val unitsCount = userListRepository.getUnitsCount(activeListId)
             val progress = password.substring(BuildConfig.PROGRESS_PASSWORD.length)
             when {
                 progress.isEmpty() ->
-                    Resource.Error(StringResource(R.string.error_progress_cannot_be_empty))
+                    State.ProgressIsEmpty
                 !StringUtils.isNumeric(progress) ->
-                    Resource.Error(StringResource(R.string.error_progress_must_be_numeric))
+                    State.ProgressIsNotNumeric
                 Integer.parseInt(progress) < 0 ->
-                    Resource.Error(StringResource(R.string.error_progress_cannot_be_less_than_zero))
+                    State.ProgressIsLessThanZero
                 Integer.parseInt(progress) > unitsCount ->
-                    Resource.Error(StringResource(R.string.error_progress_cannot_be_more_than_list_size))
-                else -> Resource.Success(null)
+                    State.ProgressIsMoreThanListSize
+                else -> State.Succeed
             }
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            Resource.Error(StringResource(R.string.error_check_if_progress_password_is_correct))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        object ProgressIsEmpty : State()
+        object ProgressIsNotNumeric : State()
+        object ProgressIsLessThanZero : State()
+        object ProgressIsMoreThanListSize : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

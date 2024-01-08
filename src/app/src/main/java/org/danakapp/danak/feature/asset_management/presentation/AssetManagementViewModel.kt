@@ -3,14 +3,27 @@ package org.danakapp.danak.feature.asset_management.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
-import androidx.work.*
+import androidx.work.BackoffPolicy
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequest
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckOfflineInstallationAvailability
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
@@ -47,7 +60,7 @@ class AssetManagementViewModel @Inject constructor(
     private val _stopButtonVisibility = MutableStateFlow(false)
     val stopButtonVisibility = _stopButtonVisibility.asStateFlow()
 
-    private val _error = MutableStateFlow<StringResource?>(null)
+    private val _error = MutableStateFlow<Error?>(null)
     val error = _error.asStateFlow()
 
     private val _image = MutableStateFlow<Int?>(null)
@@ -77,9 +90,6 @@ class AssetManagementViewModel @Inject constructor(
     )
     private var imageJob: Job? = null
 
-    private val _isDatabaseBeingUpdated = MutableStateFlow(false)
-    val isDatabaseBeingUpdated = _isDatabaseBeingUpdated.asStateFlow()
-
     /**
      * This method is responsible for starting the assets installation process. It first checks if offline installation is available or not.
      * If offline installation is available, it starts the installation process offline, otherwise it starts the installation process online.
@@ -95,7 +105,7 @@ class AssetManagementViewModel @Inject constructor(
                     startOfflineInstallation()
                 }
                 CheckOfflineInstallationAvailability.State.OfflineInstallationUnAvailable,
-                is CheckOfflineInstallationAvailability.State.CheckingFailed -> {
+                is CheckOfflineInstallationAvailability.State.Failed -> {
                     startOnlineInstallation()
                 }
             }
@@ -151,7 +161,7 @@ class AssetManagementViewModel @Inject constructor(
                     _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
                     return@onEach
                 } else if (it.state == WorkInfo.State.CANCELLED) {
-                    _error.value = StringResource(R.string.assets_installation_stopped)
+                    _error.value = Error.Stopped
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
                     stopImageSlider()
@@ -178,11 +188,7 @@ class AssetManagementViewModel @Inject constructor(
                     }
                     InstallAssetsOffline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
-                        _error.value = if (errorMessage != null) {
-                            StringResource(R.string.custom, errorMessage)
-                        } else {
-                            StringResource(R.string.error_install_assets)
-                        }
+                        _error.value = Error.Failed(errorMessage)
                         _retryButtonVisibility.value = true
                         _stopButtonVisibility.value = false
                         stopImageSlider()
@@ -228,7 +234,7 @@ class AssetManagementViewModel @Inject constructor(
                     _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
                     return@onEach
                 } else if (it.state == WorkInfo.State.CANCELLED) {
-                    _error.value = StringResource(R.string.assets_installation_stopped)
+                    _error.value = Error.Stopped
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
                     stopImageSlider()
@@ -257,11 +263,7 @@ class AssetManagementViewModel @Inject constructor(
                     }
                     InstallAssetsOnline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
-                        _error.value = if (errorMessage != null) {
-                            StringResource(R.string.custom, errorMessage)
-                        } else {
-                            StringResource(R.string.error_install_assets)
-                        }
+                        _error.value = Error.Failed(errorMessage)
                         _retryButtonVisibility.value = true
                         _stopButtonVisibility.value = false
                         stopImageSlider()
@@ -298,5 +300,10 @@ class AssetManagementViewModel @Inject constructor(
 
     sealed class UiEvents {
         object AssetsInstallationFinishedSuccessfully : UiEvents()
+    }
+
+    sealed class Error {
+        object Stopped : Error()
+        data class Failed(val errorMessage: String?) : Error()
     }
 }
