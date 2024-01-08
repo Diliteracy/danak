@@ -168,7 +168,7 @@ public class OC_Alpha3 extends OC_Alpha
         loadPointer(POINTER_MIDDLE);
         OC_Generic.pointer_moveToRelativePointOnScreen(0.9f, 1.3f, 0f, 0.1f, true, this);
         //  q
-        OBControl box = boxes.get(lastBox - 1);
+        OBControl box = boxes.get(0);
         PointF position = OC_Generic.copyPoint(box.position());
         position.y += 0.75 * box.height();
         //
