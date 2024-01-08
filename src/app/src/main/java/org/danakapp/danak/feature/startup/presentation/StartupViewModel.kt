@@ -13,20 +13,19 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.about_us.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckAssetsAvailability
+import org.danakapp.danak.feature.startup.data.toSessionDataUser
 import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
 import org.danakapp.danak.feature.startup.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
+import org.danakapp.danak.feature.startup.domain.usecase.GetActiveUser
 import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.startup.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
-import org.danakapp.danak.feature.user_management.data.toSessionDataUser
-import org.danakapp.danak.feature.user_management.domain.usecase.GetActiveUser
 import java.util.Date
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
@@ -145,18 +144,17 @@ class StartupViewModel @Inject constructor(
                 ShouldUpdateListsAndUnitsInDatabase.State.ShouldNotUpdateDatabase -> {
                 }
             }
-            when (val userResource = getActiveUser()) {
-                is Resource.Error -> {
+            when (val result = getActiveUser()) {
+                is GetActiveUser.State.Succeed -> {
+                    sessionData = sessionData.copy(
+                        activeUser = result.user.toSessionDataUser()
+                    )
+                }
+
+                is GetActiveUser.State.Failed -> {
                     sessionData = sessionData.copy(activeUser = null)
                     _uiEvents.send(StartupUiEvents.ActiveUserNotFound(sessionData))
                     return@launch
-                }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    sessionData = sessionData.copy(
-                        activeUser = userResource.data!!.toSessionDataUser()
-                    )
                 }
             }
             when (val result = getActiveStudyList(sessionData.activeUser!!.id)) {
