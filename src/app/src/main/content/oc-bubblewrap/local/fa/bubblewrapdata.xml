@@ -250,4 +250,14 @@
         <location>ارسنجان، فارس</location>
         <description>این درخت توانسته ریشه‌هایش را از داخل این صخره‌ی بزرگ به خاک برساند.</description>
     </element>
+    <element id="51" image="51_anushe_ansari" map="earthmap_west_asia" pinloc="0.54,0.40">
+        <title>انوشه انصاری</title>
+        <location>مشهد</location>
+        <description>او اولین زن فضانورد ایرانی است.</description>
+    </element>
+    <element id="52" image="52_firuz_naderi" map="earthmap_west_asia" pinloc="0.48,0.47">
+        <title>فیروز نادری</title>
+        <location>شیراز</location>
+        <description>او یکی از دانشمندان ایرانی، در سازمان فضایی ناسا بود.</description>
+    </element>
 </root>
