@@ -6,8 +6,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.danakapp.danak.di.qualifiers.OfflineInstallation
 import org.danakapp.danak.di.qualifiers.OnlineInstallation
-import org.danakapp.danak.feature.about_us.data.repository.LocalAboutUsRepository
-import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
 import org.danakapp.danak.feature.asset_management.data.repository.DeviceStorageAssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
@@ -134,15 +132,15 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindAboutUsRepository(
-        localAboutUsRepository: LocalAboutUsRepository
-    ): AboutUsRepository
-
-    @Binds
-    @Singleton
     abstract fun bindAssetManagementRepository(
         localAssetManagementRepository: LocalAssetManagementRepository
     ): AssetManagementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartupAssetManagementRepository(
+        localAssetManagementRepository: org.danakapp.danak.feature.startup.data.repository.LocalAssetManagementRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.AssetManagementRepository
 
     @Binds
     @Singleton

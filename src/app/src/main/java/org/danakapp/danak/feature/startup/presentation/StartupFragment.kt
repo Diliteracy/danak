@@ -100,10 +100,6 @@ class StartupFragment : Fragment() {
                             StartupFragmentDirections
                                 .actionStartupFragmentToHomeFragment(event.sessionData)
 
-                        is StartupViewModel.UiEvents.AboutUsDoesNotAlreadyShown ->
-                            StartupFragmentDirections
-                                .actionGlobalAboutUsFragment(event.sessionData)
-
                         is StartupViewModel.UiEvents.NewUpdateIsAvailable ->
                             StartupFragmentDirections
                                 .actionGlobalInAppUpdateFragment()

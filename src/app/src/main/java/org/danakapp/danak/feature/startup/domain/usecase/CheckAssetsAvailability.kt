@@ -1,9 +1,9 @@
-package org.danakapp.danak.feature.asset_management.domain.usecase
+package org.danakapp.danak.feature.startup.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
-import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
+import org.danakapp.danak.feature.startup.domain.model.AssetsDeliveryType
+import org.danakapp.danak.feature.startup.domain.repository.AssetManagementRepository
 import javax.inject.Inject
 
 /**
