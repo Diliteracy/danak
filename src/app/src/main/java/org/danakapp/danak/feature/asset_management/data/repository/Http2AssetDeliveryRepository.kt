@@ -151,7 +151,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
         send(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
 
-        val concurrentDownloadCount = 50
+        val concurrentDownloadCount = 4
         val maxRetryCount = 5
         val retryDelayMillis = 1000L
         val ftpServers = listOf(Constants.DOWNLOAD_BASE_URL, Constants.DOWNLOAD_ALTERNATE_BASE_URL)
