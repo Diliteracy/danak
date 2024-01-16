@@ -698,5 +698,33 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "2353"
+    },
+    {
+        "id": "W6O",
+        "target": "OC_BubbleWrap",
+        "config": "oc-bubblewrap",
+        "params": "bubblewrap/image=51/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_wrap",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2353"
+    },
+    {
+        "id": "sur",
+        "target": "OC_BubbleWrap",
+        "config": "oc-bubblewrap",
+        "params": "bubblewrap/image=52/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_wrap",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2353"
     }
 ]
