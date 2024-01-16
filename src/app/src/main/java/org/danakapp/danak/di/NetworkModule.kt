@@ -14,12 +14,10 @@ import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.DownloadService
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
-import org.danakapp.danak.di.qualifiers.TimeApi
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.AppVersionApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
-import org.danakapp.danak.feature.startup.data.data_source.remote.CheckTimeApiService
 import org.danakapp.danak.feature.user_management.data.data_source.RegisterDeviceService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
@@ -111,9 +109,8 @@ object NetworkModule {
         httpClient.protocols(listOf(Protocol.HTTP_1_1, Protocol.HTTP_2))
         httpClient.dispatcher(Dispatcher().apply { maxRequests = 100 })
         httpClient
-            .connectTimeout(60, TimeUnit.SECONDS)
-            .writeTimeout(60, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(0, TimeUnit.SECONDS)
+            .readTimeout(0, TimeUnit.SECONDS)
         return httpClient.build()
     }
 
@@ -123,36 +120,4 @@ object NetworkModule {
     fun provideDownloadService(@Download retrofit: Retrofit): DownloadService {
         return retrofit.create(DownloadService::class.java)
     }
-
-    @Singleton
-    @Provides
-    @TimeApi
-    fun provideTimeCheckApiService(@TimeApi retrofit: Retrofit): CheckTimeApiService {
-        return retrofit.create(CheckTimeApiService::class.java)
-    }
-
-    @Singleton
-    @Provides
-    @TimeApi
-    fun provideRetrofitForTime(@TimeApi client: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl(Constants.TIME_API_BASE_URL)
-            .client(client)
-            .addConverterFactory(MoshiConverterFactory.create(Moshi.Builder().build()))
-            .build()
-    }
-
-    @Singleton
-    @Provides
-    @TimeApi
-    fun provideTimeOkHttpClient(): OkHttpClient {
-        val httpClient = OkHttpClient.Builder()
-        if (org.danakapp.core.BuildConfig.DEBUG) {
-            val logging = HttpLoggingInterceptor()
-            logging.level = HttpLoggingInterceptor.Level.BASIC
-            httpClient.addInterceptor(logging)
-        }
-        return httpClient.build()
-    }
-
 }

@@ -21,13 +21,10 @@ import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
 import org.danakapp.danak.feature.startup.domain.usecase.CheckIfStudyWorkDayIsComplete
 import org.danakapp.danak.feature.startup.domain.usecase.GetActiveStudyList
 import org.danakapp.danak.feature.startup.domain.usecase.GetActiveUser
-import org.danakapp.danak.feature.startup.domain.usecase.GetCorrectTime
 import org.danakapp.danak.feature.startup.domain.usecase.IsActiveListCompleted
 import org.danakapp.danak.feature.startup.domain.usecase.IsCurrentTimeInNightHours
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldAskForNewUpdate
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldUpdateListsAndUnitsInDatabase
-import java.util.Date
-import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -47,52 +44,10 @@ class StartupViewModel @Inject constructor(
     private val isActiveListCompleted: IsActiveListCompleted,
     private val shouldUpdateListsAndUnitsInDatabase: ShouldUpdateListsAndUnitsInDatabase,
     private val shouldAskForNewUpdate: ShouldAskForNewUpdate,
-    private val timeCheck: GetCorrectTime,
     private val workManager: WorkManager
 ) : ViewModel() {
-    private val _uiEvents = Channel<StartupUiEvents>()
+    private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
-
-    private val _shouldDisplayTimeDialog = Channel<Boolean>()
-    val shouldDisplayTimeDialog = _shouldDisplayTimeDialog.receiveAsFlow()
-
-
-    init {
-        retrieveCorrectTime()
-    }
-
-
-    /**
-     * This is a private function called "retrieveCorrectTime" that retrieves the correct time for the default time zone and
-     * updates the state of the view model accordingly.
-     * The function uses the "viewModelScope.launch" coroutine builder to launch a new coroutine.
-     * It then calls the "timeCheck" function with the ID of the default time zone and waits for the result.
-    If the result is a "GetCorrectTime.State.Success" object,the function calculates the difference between the current system time and
-    the server timestamp (in seconds) and checks if it is within 5 minutes. If it is,
-    the function sends a message to the view model to display the time. If not,
-    the function sends a message to the view model to display a dialog to set the time.
-    If the result is a "GetCorrectTime.State.Error" object, the function does nothing.
-     */
-    private fun retrieveCorrectTime() {
-        viewModelScope.launch {
-
-            when (val timeState = timeCheck.invoke(TimeZone.getDefault().id)) {
-
-                is GetCorrectTime.State.Success -> {
-                    val fiveMin = 1000 * 60 * 5
-                    val differ = (Date().time.div(1000) - (timeState.correctTime?.unixtime ?: 0))
-
-                    if (differ < fiveMin && differ > -fiveMin)  //server timestamp is within 5 minutes of current system time
-                        _shouldDisplayTimeDialog.send(false)
-                    else
-                        _shouldDisplayTimeDialog.send(true)
-
-                }
-
-                is GetCorrectTime.State.Error -> {}
-            }
-        }
-    }
 
     /**
      * This function retrieves session data based on various conditions and sends appropriate events.
@@ -119,14 +74,14 @@ class StartupViewModel @Inject constructor(
             ) {
                 // stop assets installation process because a new version is ready to install
                 workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
-                _uiEvents.send(StartupUiEvents.NewUpdateIsAvailable)
+                _uiEvents.send(UiEvents.NewUpdateIsAvailable)
                 return@launch
             }
             when (checkAssetsAvailability()) {
                 is CheckAssetsAvailability.State.Failed,
                 is CheckAssetsAvailability.State.AssetsUnavailable -> {
                     sessionData = sessionData.copy(isAllAssetsAvailable = false)
-                    _uiEvents.send(StartupUiEvents.AssetsNotComplete(sessionData))
+                    _uiEvents.send(UiEvents.AssetsNotComplete(sessionData))
                     return@launch
                 }
 
@@ -137,7 +92,7 @@ class StartupViewModel @Inject constructor(
             when (shouldUpdateListsAndUnitsInDatabase()) {
                 ShouldUpdateListsAndUnitsInDatabase.State.ShouldUpdateDatabase,
                 is ShouldUpdateListsAndUnitsInDatabase.State.CheckingFailed -> {
-                    _uiEvents.send(StartupUiEvents.DatabaseNeedsUpdating(sessionData))
+                    _uiEvents.send(UiEvents.DatabaseNeedsUpdating(sessionData))
                     return@launch
                 }
 
@@ -153,7 +108,7 @@ class StartupViewModel @Inject constructor(
 
                 is GetActiveUser.State.Failed -> {
                     sessionData = sessionData.copy(activeUser = null)
-                    _uiEvents.send(StartupUiEvents.ActiveUserNotFound(sessionData))
+                    _uiEvents.send(UiEvents.ActiveUserNotFound(sessionData))
                     return@launch
                 }
             }
@@ -166,7 +121,7 @@ class StartupViewModel @Inject constructor(
 
                 is GetActiveStudyList.State.Failed -> {
                     sessionData = sessionData.copy(activeList = null)
-                    _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                    _uiEvents.send(UiEvents.ActiveListNotFound(sessionData))
                     return@launch
                 }
             }
@@ -174,7 +129,7 @@ class StartupViewModel @Inject constructor(
                 when (isCurrentTimeInNightHours()) {
                     IsCurrentTimeInNightHours.State.IsInNightHours -> {
                         _uiEvents.send(
-                            StartupUiEvents.ItIsNightTime(sessionData)
+                            UiEvents.ItIsNightTime(sessionData)
                         )
                         return@launch
                     }
@@ -185,7 +140,7 @@ class StartupViewModel @Inject constructor(
             }
             when (shouldShowAboutUs()) {
                 ShouldShowAboutUs.State.ShouldShow -> {
-                    _uiEvents.send(StartupUiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                    _uiEvents.send(UiEvents.AboutUsDoesNotAlreadyShown(sessionData))
                     return@launch
                 }
 
@@ -200,7 +155,7 @@ class StartupViewModel @Inject constructor(
                     sessionData = sessionData.copy(
                         isWorkDayCompleted = true
                     )
-                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsComplete(sessionData))
+                    _uiEvents.send(UiEvents.StudyWorkDayIsComplete(sessionData))
                 }
 
                 CheckIfStudyWorkDayIsComplete.State.IsNotComplete -> {
@@ -211,20 +166,20 @@ class StartupViewModel @Inject constructor(
                         IsActiveListCompleted.State.IsComplete,
                         is IsActiveListCompleted.State.Failed -> {
                             sessionData = sessionData.copy(activeList = null)
-                            _uiEvents.send(StartupUiEvents.ActiveListNotFound(sessionData))
+                            _uiEvents.send(UiEvents.ActiveListNotFound(sessionData))
                             return@launch
                         }
 
                         IsActiveListCompleted.State.IsNotComplete -> {}
                     }
-                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                    _uiEvents.send(UiEvents.StudyWorkDayIsNotComplete(sessionData))
                 }
 
                 is CheckIfStudyWorkDayIsComplete.State.Failed -> {
                     sessionData = sessionData.copy(
                         isWorkDayCompleted = false
                     )
-                    _uiEvents.send(StartupUiEvents.StudyWorkDayIsNotComplete(sessionData))
+                    _uiEvents.send(UiEvents.StudyWorkDayIsNotComplete(sessionData))
                 }
             }
         }
@@ -280,27 +235,25 @@ class StartupViewModel @Inject constructor(
         )
     }
 
-    fun getTestState() = StartupUiEvents.NewUpdateIsAvailable
+    sealed class UiEvents {
+        data class AssetsNotComplete(val sessionData: SessionData) : UiEvents()
 
-    sealed class StartupUiEvents {
-        data class AssetsNotComplete(val sessionData: SessionData) : StartupUiEvents()
+        data class DatabaseNeedsUpdating(val sessionData: SessionData) : UiEvents()
 
-        data class DatabaseNeedsUpdating(val sessionData: SessionData) : StartupUiEvents()
+        data class ActiveUserNotFound(val sessionData: SessionData) : UiEvents()
 
-        data class ActiveUserNotFound(val sessionData: SessionData) : StartupUiEvents()
+        data class ActiveListNotFound(val sessionData: SessionData) : UiEvents()
 
-        data class ActiveListNotFound(val sessionData: SessionData) : StartupUiEvents()
+        data class ItIsNightTime(val sessionData: SessionData) : UiEvents()
 
-        data class ItIsNightTime(val sessionData: SessionData) : StartupUiEvents()
-
-        data class AboutUsDoesNotAlreadyShown(val sessionData: SessionData) : StartupUiEvents()
+        data class AboutUsDoesNotAlreadyShown(val sessionData: SessionData) : UiEvents()
 
         data class StudyWorkDayIsComplete(val sessionData: SessionData) :
-            StartupUiEvents()
+            UiEvents()
 
         data class StudyWorkDayIsNotComplete(val sessionData: SessionData) :
-            StartupUiEvents()
+            UiEvents()
 
-        object NewUpdateIsAvailable : StartupUiEvents()
+        object NewUpdateIsAvailable : UiEvents()
     }
 }

@@ -2,8 +2,10 @@ package org.danakapp.danak.feature.asset_management.data.repository
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
@@ -13,7 +15,8 @@ import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
-import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
+import org.danakapp.danak.feature.asset_management.domain.model.AssetListInfo
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationState
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import javax.inject.Inject
 
@@ -41,17 +44,20 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
     /**
      * Retrieves asset information for needed and unneeded assets stored on the device.
      *
-     * @return A list of {@link AssetInfo} objects containing information about the assets.
+     * @return object containing information about the assets.
      */
-    override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
+    override suspend fun retrieveAssetsInfo(): AssetListInfo {
         val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
         val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
         if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
-            return storedNeededAssetsInfo.map {
-                it.toAssetInfo(shouldDelete = false)
-            } + storedUnneededAssetsInfo.map {
-                it.toAssetInfo(shouldDelete = true)
-            }
+            return AssetListInfo(
+                neededAssets = storedNeededAssetsInfo.map {
+                    it.toAssetInfo()
+                },
+                unneededAssets = storedUnneededAssetsInfo.map {
+                    it.toAssetInfo()
+                }
+            )
         }
 
         val zipFile =
@@ -72,7 +78,10 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
             }
         )
 
-        return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
+        return AssetListInfo(
+            neededAssets = assetsInfo.files.map { it.toAssetInfo() },
+            unneededAssets = emptyList()
+        )
     }
 
 
@@ -80,8 +89,6 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
      * Installs the needed assets on the device.
      */
     override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
-        var assetsInstallationStatus = AssetsInstallationStatus(0, 0)
-
         val zipFile =
             AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
         AssetUtils.extractDirectoryFromZipFile(
@@ -92,24 +99,33 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         ).collectLatest {
             when (it) {
                 is AssetUtils.ExtractProgress.InProgress -> {
-                    assetsInstallationStatus =
-                        assetsInstallationStatus.copy(
+                    send(
+                        AssetsInstallationState.Installing(
                             percentage = it.progressPercentage.toFloat()
                         )
-                    send(assetsInstallationStatus)
+                    )
                 }
+
                 AssetUtils.ExtractProgress.Completed -> {
                     assetsExtraDataManager.removeAllAssetsFromNeededAssets()
                     assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
                     zipFile.delete()
                     unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-                    this.close()
+                    send(
+                        AssetsInstallationState.Completed
+                    )
                 }
+
                 is AssetUtils.ExtractProgress.Failed -> {
-                    throw it.error
+                    send(
+                        AssetsInstallationState.Failed(it.error)
+                    )
                 }
+
                 AssetUtils.ExtractProgress.Cancelled -> {
-                    this.close()
+                    send(
+                        AssetsInstallationState.Failed(Exception("Cancelled!"))
+                    )
                 }
             }
         }
@@ -120,11 +136,13 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
      * Deletes the unneeded assets from the device.
      */
     override suspend fun deleteAssets(assets: List<AssetInfo>) {
-        // delete all asset files on device
-        AssetUtils.assetsRoot.deleteRecursively()
-        AssetUtils.assetsRoot.mkdirs()
+        withContext(Dispatchers.IO) {
+            // delete all asset files on device
+            AssetUtils.assetsRoot.deleteRecursively()
+            AssetUtils.assetsRoot.mkdirs()
 
-        // remove assets' info from shared preferences
-        assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
+            // remove assets' info from shared preferences
+            assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
+        }
     }
 }

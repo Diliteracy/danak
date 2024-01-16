@@ -31,10 +31,8 @@ import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneReposit
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalUserListRepository
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
-import org.danakapp.danak.feature.startup.data.repository.CorrectTimeRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
-import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
 import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
@@ -195,13 +193,6 @@ abstract class RepositoryModule {
     abstract fun bindDeviceDataRepository(
         localDeviceDataRepository: LocalDeviceDataRepository
     ): DeviceDataRepository
-
-
-    @Binds
-    @Singleton
-    abstract fun bindTimeCheckRepository(
-        correctTimeRepository: CorrectTimeRepository
-    ): CheckTimeRepository
 
     @Binds
     @Singleton

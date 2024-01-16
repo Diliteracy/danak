@@ -27,8 +27,9 @@ import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.R
 import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
+import org.danakapp.danak.feature.asset_management.domain.model.AssetListInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
-import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationState
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import org.danakapp.danak.util.md5
 import java.io.File
@@ -62,20 +63,25 @@ class Http2AssetDeliveryRepository @Inject constructor(
     /**
      * Retrieves the information of the assets from the HTTP2 server.
      *
-     * @return The list of AssetInfo objects containing the information of the assets
+     * @return object containing needed and unneeded assets info.
      */
-    override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
+    override suspend fun retrieveAssetsInfo(): AssetListInfo {
         val currentVersionCode = BuildConfig.VERSION_CODE
         val lastRetrievedAssetsInfoVersionCode =
             assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode
 
         // retrieve assets info from cache if correct cache already exists.
-        if (lastRetrievedAssetsInfoVersionCode == currentVersionCode) {
-            return assetsExtraDataManager.neededAssets.map {
-                it.toAssetInfo(shouldDelete = false)
-            } + assetsExtraDataManager.unneededAssets.map {
-                it.toAssetInfo(shouldDelete = true)
-            }
+        if (!assetsExtraDataManager.requiredAssets.isNullOrEmpty() &&
+            lastRetrievedAssetsInfoVersionCode == currentVersionCode
+        ) {
+            return AssetListInfo(
+                neededAssets = assetsExtraDataManager.neededAssets.map {
+                    it.toAssetInfo()
+                },
+                unneededAssets = assetsExtraDataManager.unneededAssets.map {
+                    it.toAssetInfo()
+                }
+            )
         }
 
         // retrieve and cache required assets for current version code from server.
@@ -89,6 +95,11 @@ class Http2AssetDeliveryRepository @Inject constructor(
             token = "Bearer $assetDownloaderToken",
             versionCode = currentVersionCode
         )
+
+        if (requiredAssetsInfo.files.isEmpty()) {
+            throw Exception("Cannot retrieve required assets.")
+        }
+
         assetsExtraDataManager.removeAllAssetsFromRequiredAssets()
         assetsExtraDataManager.addAssetsToRequiredAssets(
             requiredAssetsInfo.files.map {
@@ -124,27 +135,25 @@ class Http2AssetDeliveryRepository @Inject constructor(
 
         assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = currentVersionCode
 
-        return unneededAssetFiles + neededAssetFiles
+        return AssetListInfo(neededAssets = neededAssetFiles, unneededAssets = unneededAssetFiles)
     }
 
     /**
      * This function installs the needed assets by downloading them from the server and saving them to the device.
-     * It takes in a list of [AssetInfo] objects and returns a Flow of [AssetsInstallationStatus] objects.
-     * The [AssetsInstallationStatus] object contains information about the total size of needed assets, the size of installed assets and the progress of installation.
+     * It takes in a list of [AssetInfo] objects and returns a Flow of [AssetsInstallationState] objects.
+     * The [AssetsInstallationState] object contains information about the total size of needed assets, the size of installed assets and the progress of installation.
      *
      * @param assets The list of [AssetInfo] objects to be installed.
-     * @return A Flow of [AssetsInstallationStatus] objects.
+     * @return A Flow of [AssetsInstallationState] objects.
      */
     override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         val totalNeededAssetsSize = assetsExtraDataManager.totalAssetsSize
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
-        var assetsInstallationStatus =
-            AssetsInstallationStatus(totalNeededAssetsSize, installedNeededAssetsSize)
-        send(assetsInstallationStatus)
+        send(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
 
-        val concurrentDownloadCount = 4
+        val concurrentDownloadCount = 50
         val maxRetryCount = 5
-        val retryDelayMillis = 5000L
+        val retryDelayMillis = 1000L
         val ftpServers = listOf(Constants.DOWNLOAD_BASE_URL, Constants.DOWNLOAD_ALTERNATE_BASE_URL)
 
         val semaphore = Semaphore(concurrentDownloadCount)
@@ -176,11 +185,12 @@ class Http2AssetDeliveryRepository @Inject constructor(
                                         progressBytes += bytes
                                         bytes = inputStream.read(buffer)
                                         installedNeededAssetsSize += bytes
-                                        assetsInstallationStatus =
-                                            assetsInstallationStatus.copy(
-                                                installedAssetsSize = installedNeededAssetsSize
+                                        send(
+                                            AssetsInstallationState.Installing(
+                                                totalNeededAssetsSize,
+                                                installedNeededAssetsSize
                                             )
-                                        send(assetsInstallationStatus)
+                                        )
                                     }
                                     outputStream.flush()
                                 }
@@ -192,18 +202,22 @@ class Http2AssetDeliveryRepository @Inject constructor(
                                     installedNeededAssetsSize
                                 val assetInfoPair = assetInfo.toAssetFile()
                                 assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
-                                assetsInstallationStatus = assetsInstallationStatus.copy(
-                                    installedAssetsSize = installedNeededAssetsSize
+                                send(
+                                    AssetsInstallationState.Installing(
+                                        totalNeededAssetsSize,
+                                        installedNeededAssetsSize
+                                    )
                                 )
-                                send(assetsInstallationStatus)
 
                                 break
                             } catch (e: Exception) {
                                 installedNeededAssetsSize -= progressBytes
-                                assetsInstallationStatus = assetsInstallationStatus.copy(
-                                    installedAssetsSize = installedNeededAssetsSize
+                                send(
+                                    AssetsInstallationState.Installing(
+                                        totalNeededAssetsSize,
+                                        installedNeededAssetsSize
+                                    )
                                 )
-                                send(assetsInstallationStatus)
 
                                 // retry this single download for several times
                                 // before throwing the exception
@@ -217,7 +231,9 @@ class Http2AssetDeliveryRepository @Inject constructor(
                             }
                         }
                     } catch (e: Exception) {
-                        throw e
+                        send(
+                            AssetsInstallationState.Failed(e)
+                        )
                     } finally {
                         semaphore.release()
                     }
@@ -228,6 +244,10 @@ class Http2AssetDeliveryRepository @Inject constructor(
             assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
             assetsExtraDataManager.installedAssetsSize = 0
             unitExtraDataManager.setShouldUpdateUnitsInDb(true)
+
+            send(
+                AssetsInstallationState.Completed
+            )
         }
     }
 
@@ -236,11 +256,13 @@ class Http2AssetDeliveryRepository @Inject constructor(
      * @param assets A list of AssetInfo objects representing the assets to be deleted.
      */
     override suspend fun deleteAssets(assets: List<AssetInfo>) {
-        assets.forEach {
-            val file = File(it.path)
-            file.delete()
-            val asset = it.toAssetFile()
-            assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
+        withContext(Dispatchers.IO) {
+            assets.forEach {
+                val file = File(it.path)
+                file.delete()
+                val asset = it.toAssetFile()
+                assetsExtraDataManager.removeAssetFromUnneededAssets(asset)
+            }
         }
     }
 
@@ -270,8 +292,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
                     AssetInfo(
                         checksum = "",
                         path = filePath,
-                        size = 0,
-                        shouldDelete = true
+                        size = 0
                     )
                 }
         }
@@ -309,7 +330,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
                     if (fileNeedsUpdate) {
                         mutex.withLock {
                             totalNeededAssetsSize += assetFile.size
-                            neededAssetFiles.add(assetFile.toAssetInfo(shouldDelete = false))
+                            neededAssetFiles.add(assetFile.toAssetInfo())
                         }
                     }
                 }
