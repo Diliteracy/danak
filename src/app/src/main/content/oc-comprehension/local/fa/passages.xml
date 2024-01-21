@@ -340,8 +340,8 @@
             <passage id="p.passage_2">عمو بابک به دیدن آن‌ها می‌آمد.</passage>
             <passage id="p.passage_3">او صدای پا را از بیرون شنید.</passage>
             <passage id="p.passage_4">نوشین به بیرون دوید تا عمویش بابک را ملاقات کند.</passage>
-            <passage id="p.passage_5">عمو بابک جعبه بزرگی از پرتقال حمل می‌کرد.</passage>
-            <passage id="p.passage_6">او جعبه پرتقال را پایین گذاشت و نوشین را در آغوش گرفت.</passage>
+            <passage id="p.passage_5">عمو بابک جعبه‌ی بزرگی از پرتقال حمل می‌کرد.</passage>
+            <passage id="p.passage_6">او جعبه‌ی پرتقال را پایین گذاشت و نوشین را در آغوش گرفت.</passage>
             <passage id="p.passage_7">او شش پرتقال به نوشین داد.</passage>
             <passage id="p.passage_8">نوشین پرتقال‌ها را با برادرش تقسیم کرد.</passage>
         </passages>
@@ -1419,10 +1419,10 @@
             <passage id="p.passage_1">یک روز، ترنم یک دانه‌ی گوجه‌فرنگی پیدا کرد.</passage>
             <passage id="p.passage_2">خیلی کوچک بود.</passage>
             <passage id="p.passage_3">آن را بیرون از خانه کاشت و آبیاری کرد.</passage>
-            <passage id="p.passage_4">یک هفته بعد، در خواب دید</passage>
+            <passage id="p.passage_4">یک هفته‌ی بعد، در خواب دید</passage>
             <passage id="p.passage_5">که هر روز بوته‌ی گوجه بزرگ و سبز می‌شد.</passage>
             <passage id="p.passage_6">در نهایت، ترنم شاهد تولد گوجه‌ی سبز بود.</passage>
-            <passage id="p.passage_7">گوجه‌های سبز رشد کردند و رشد کردند تا زمانی که رسیده و قرمز شدند!</passage>
+            <passage id="p.passage_7">گوجه‌های سبز رشد کردند و رشد کردند تا زمانی که رسیده و بزرگ و قرمز شدند!</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">ترنم چه چیزی پیدا کرد؟</question>
@@ -3089,8 +3089,8 @@
             <passage id="p.passage_1">رامین در حال خوردن انبه بود.</passage>
             <passage id="p.passage_2">شیرین و آبدار بود.</passage>
             <passage id="p.passage_3">در حالی که مشغول میوه خوردن بود، برادرش از اتاق بیرون آمد و یک تکه انبه خواست.</passage>
-            <passage id="p.passage_4">مادر گفت: "رامین لطفا آن را به برادرت هم بده."</passage>
-            <passage id="p.passage_5">رامین نمی‌خواست به برادرش بدهد، اما همانطور که مادرش می‌خواست انجام داد.</passage>
+            <passage id="p.passage_4">مادر گفت: "رامین لطفاً آن را به برادرت هم بده."</passage>
+            <passage id="p.passage_5">رامین نمی‌خواست به برادرش بدهد، اما همان‌طور که مادرش می‌خواست انجام داد.</passage>
             <passage id="p.passage_6">برادر رامین انبه را روی بینی او مالید و خندید.</passage>
             <passage id="p.passage_7">رامین هم خندید.</passage>
         </passages>
@@ -3164,7 +3164,7 @@
             <passage id="p.passage_2">مادربزرگ آنا دورتر زندگی می‌کرد.</passage>
             <passage id="p.passage_3">مادر از آنا پرسید که آیا می‌خواهد چیزی برای مادربزرگش بنویسد.</passage>
             <passage id="p.passage_4">آنا نامه‌ای نوشت تا درباره‌ی دوست جدیدش به نام سیمین به مادربزرگ بگوید.</passage>
-            <passage id="p.passage_5">چند هفته بعد، مادربزرگ نامه‌ای برای آنا و مادر فرستاد.</passage>
+            <passage id="p.passage_5">چند هفته‌ی بعد، مادربزرگ نامه‌ای برای آنا و مادر فرستاد.</passage>
             <passage id="p.passage_6">او در نامه نوشته بود که به کلاس گلدوزی رفته است.</passage>
         </passages>
         <qu id="q1.qu">
@@ -3327,7 +3327,7 @@
     </cq>
     <cq changetoken="20180717.141517140" id="lc12">
         <passages id="p.passages">
-            <passage id="p.passage_1">آنا و علی با هم مسابقه دو دادند.</passage>
+            <passage id="p.passage_1">آنا و علی با هم مسابقه‌ی دو دادند.</passage>
             <passage id="p.passage_2">علی در حال پیروزی بود، اما ناگهان، از شدت درد فریاد زد.</passage>
             <passage id="p.passage_3">او روی میخ پا گذاشته بود.</passage>
             <passage id="p.passage_4">آنا می‌خواست به او کمک کند.</passage>
