@@ -2978,13 +2978,13 @@
             <passage id="p.passage_7">او می‌خواهد داستان افرادی را که ملاقات می‌کند تعریف کند.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">مینا می‌خواهد چه کسی باشد؟</question>
+            <question id="q1.question">مینا می‌خواهد چه شغلی داشته باشد؟</question>
             <answer id="q1.answer_1">معلم</answer>
             <answer id="q1.answer_2">دکتر</answer>
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا تارا می‌خواهد معلم شود؟</question>
+            <question id="q2.question">چرا مینا می‌خواهد معلم شود؟</question>
             <answer id="q2.answer_1">او می‌خواهد با کودکان کار کند.</answer>
             <answer id="q2.answer_2">او می‌خواهد به فضا برود.</answer>
             <correct id="q2.correct">3</correct>
@@ -3107,13 +3107,13 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">چه کسی یک تکه انبه رامین می‌خواست؟</question>
+            <question id="q3.question">چه کسی یک تکه‌ی انبه‌ی رامین را می‌خواست؟</question>
             <answer id="q3.answer_1">برادرش</answer>
             <answer id="q3.answer_2">مادرش</answer>
             <correct id="q3.correct">3</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">آیا رامین می‌خواست انبه را با او به بدهد ؟</question>
+            <question id="q4.question">آیا رامین می‌خواست انبه را به او بدهد؟</question>
             <answer id="q4.answer_1">خیر</answer>
             <answer id="q4.answer_2">بله</answer>
             <correct id="q4.correct">5</correct>
@@ -3134,7 +3134,7 @@
             <passage id="p.passage_5">جاسم دوست داشت او را در هوا بگیرد، اما از خواب بیدار شد.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">پروانه جاسم از چه چیزی ساخته شده است؟</question>
+            <question id="q1.question">پروانه‌ی جاسم از چه چیزی ساخته شده است؟</question>
             <answer id="q1.answer_1">برگ</answer>
             <answer id="q1.answer_2">کاغذ</answer>
             <correct id="q1.correct">1</correct>
@@ -3180,9 +3180,9 @@
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">آنا در نامه درباره چه چیزی نوشته است؟</question>
+            <question id="q3.question">آنا در نامه درباره‌ی چه چیزی نوشته است؟</question>
             <answer id="q3.answer_1">دوست جدیدش سیمین</answer>
-            <answer id="q3.answer_2">برادرزاده او باران</answer>
+            <answer id="q3.answer_2">برادرزاده‌ی او باران</answer>
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
@@ -3576,7 +3576,7 @@
             <question id="q5.question">آیا لاله در پایان به دیدن دوستانش رفت؟</question>
             <answer id="q5.answer_1">بله</answer>
             <answer id="q5.answer_2">خیر</answer>
-            <correct id="q5.correct">10</correct>
+            <correct id="q5.correct">9</correct>
         </qu>
     </cq>
     <cq changetoken="20180717.141517140" id="lc18">
@@ -3598,7 +3598,7 @@
             <correct id="q1.correct">2</correct>
         </qu>
         <qu id="q2.qu">
-            <question id="q2.question">چرا رعنا احساس نا امیدی کرد؟</question>
+            <question id="q2.question">چرا رعنا احساس ناامیدی کرد؟</question>
             <answer id="q2.answer_1">او نمی‌دانست چگونه شمارش کند.</answer>
             <answer id="q2.answer_2">او فقط یک سنگ جمع کرد.</answer>
             <correct id="q2.correct">4,5</correct>
@@ -3821,7 +3821,7 @@
             <correct id="q4.correct">8</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">آیا مادر از شیوا خواسته که برای او آواز بخواند؟</question>
+            <question id="q5.question">آیا مادر از شیوا خواست که برای او آواز بخواند؟</question>
             <answer id="q5.answer_1">خیر</answer>
             <answer id="q5.answer_2">بله</answer>
             <correct id="q5.correct">9,10</correct>
@@ -3852,7 +3852,7 @@
             <correct id="q2.correct">3</correct>
         </qu>
         <qu id="q3.qu">
-            <question id="q3.question">ایا او می‌تواند دست‌هایش را به انگشتان پاهایش برساند؟</question>
+            <question id="q3.question">آیا او می‌تواند دست‌هایش را به انگشتان پاهایش برساند؟</question>
             <answer id="q3.answer_1">بله.</answer>
             <answer id="q3.answer_2">خیر.</answer>
             <correct id="q3.correct">4</correct>
@@ -3904,7 +3904,7 @@
             <correct id="q4.correct">5</correct>
         </qu>
         <qu id="q5.qu">
-            <question id="q5.question">فرید هفته آینده چه خواهد کرد؟</question>
+            <question id="q5.question">فرید هفته‌ی آینده چه خواهد کرد؟</question>
             <answer id="q5.answer_1">آموزش خواندن به برادر کوچکترش</answer>
             <answer id="q5.answer_2">آموزش شمارش به برادر کوچکترش</answer>
             <correct id="q5.correct">6</correct>
@@ -3987,7 +3987,7 @@
         </qu>
         <qu id="q5.qu">
             <question id="q5.question">لیلا وقتی بزرگ شد می‌خواهد چه کار کند؟</question>
-            <answer id="q5.answer_1">یادگیری درباره فضا</answer>
+            <answer id="q5.answer_1">یادگیری درباره‌ی فضا</answer>
             <answer id="q5.answer_2">یادگیری در مورد حیوانات</answer>
             <correct id="q5.correct">7</correct>
         </qu>
@@ -4002,7 +4002,7 @@
             <passage id="p.passage_6">او سعی می‌کند فردا به دیدن مادربزرگ و خرید موز برود.</passage>
         </passages>
         <qu id="q1.qu">
-            <question id="q1.question">پدر فریده را برای خرید چه چیزی به بازار می‌فرستد؟</question>
+            <question id="q1.question">پدر، فریده را برای خرید چه چیزی به بازار می‌فرستد؟</question>
             <answer id="q1.answer_1">موز</answer>
             <answer id="q1.answer_2">هندوانه</answer>
             <correct id="q1.correct">2</correct>
@@ -4015,7 +4015,7 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">عمو به فریده می‌گوید چه کار کند؟</question>
-            <answer id="q3.answer_1">به خانه مادربزرگ برود</answer>
+            <answer id="q3.answer_1">به خانه‌ی مادربزرگ برود</answer>
             <answer id="q3.answer_2">از پدربزرگ دیدن کند</answer>
             <correct id="q3.correct">4</correct>
         </qu>
@@ -4057,7 +4057,7 @@
         </qu>
         <qu id="q3.qu">
             <question id="q3.question">ندا چگونه به خانه می‌رسد؟</question>
-            <answer id="q3.answer_1">او راه خود را از راهی که آمد دنبال می‌کند.</answer>
+            <answer id="q3.answer_1">او راه خود را از راهی که آمده، دنبال می‌کند.</answer>
             <answer id="q3.answer_2">او از کسی می‌خواهد که به او کمک کند.</answer>
             <correct id="q3.correct">4</correct>
         </qu>
@@ -4103,7 +4103,7 @@
             <correct id="q3.correct">4</correct>
         </qu>
         <qu id="q4.qu">
-            <question id="q4.question">پرنده سعید به چه شکلی درآمد؟</question>
+            <question id="q4.question">پرنده‌ی سعید به چه شکلی درآمد؟</question>
             <answer id="q4.answer_1">مثلث</answer>
             <answer id="q4.answer_2">مربع</answer>
             <correct id="q4.correct">6</correct>
