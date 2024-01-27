@@ -16,7 +16,7 @@ ASSETS_PASSWORD=
 APPMETRICA_API_KEY=
 APPMETRICA_POST_API_KEY=
 ```
-Put snippet above in your `local.properties` file then provide required API keys and credentials for each line.
+Put snippet above in a file named `secrets.properties`, then provide required API keys and credentials for each line.
 The ASSETS_* properties are needed for accessing and downloading asset files from server. You don't really need these for working with application except if you want to work with parts related to asset management. In that case you can put a random string into these properties.
 AppMetrica is used for crash, error and event reporting.
 
