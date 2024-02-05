@@ -4,6 +4,8 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
@@ -77,7 +79,11 @@ class ReportProgressService : Service() {
                             updatedNotification.build()
                         )
 
-                        stopForeground(STOP_FOREGROUND_DETACH)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                            stopForeground(STOP_FOREGROUND_DETACH)
+                        } else {
+                            stopForeground(false)
+                        }
                         stopSelf()
                     }
 
@@ -91,14 +97,26 @@ class ReportProgressService : Service() {
                             updatedNotification.build()
                         )
 
-                        stopForeground(STOP_FOREGROUND_DETACH)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                            stopForeground(STOP_FOREGROUND_DETACH)
+                        } else {
+                            stopForeground(false)
+                        }
                         stopSelf()
                     }
                 }
             }
             .launchIn(serviceScope)
 
-        startForeground(Constants.REPORT_NOTIFICATION_ID, notification.build())
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(Constants.REPORT_NOTIFICATION_ID, notification.build())
+        } else {
+            startForeground(
+                Constants.REPORT_NOTIFICATION_ID,
+                notification.build(),
+                FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            )
+        }
 
         return super.onStartCommand(intent, flags, startId)
     }

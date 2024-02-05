@@ -1,8 +1,10 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
+import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.hilt.work.HiltWorker
@@ -118,14 +120,12 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setProgress(0, 0, true)
-                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setProgress(0, 0, true)
+                .setContentTitle(applicationContext.getString(R.string.installing_assets))
+                .build()
         )
     }
 
@@ -144,18 +144,16 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setProgress(
-                        100,
-                        progressPercentage.toInt(),
-                        false
-                    )
-                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setProgress(
+                    100,
+                    progressPercentage.toInt(),
+                    false
+                )
+                .setContentTitle(applicationContext.getString(R.string.installing_assets))
+                .build()
         )
     }
 
@@ -164,18 +162,16 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
      * This method is responsible for notifying the user that the asset installation process has been completed.
      */
     private suspend fun notifyCompletedState() {
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setProgress(0, 0, false)
-                    .setContentTitle(
-                        applicationContext.getString(R.string.finish_installation)
-                    )
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setProgress(0, 0, false)
+                .setContentTitle(
+                    applicationContext.getString(R.string.finish_installation)
+                )
+                .build()
         )
     }
 
@@ -198,18 +194,35 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setProgress(0, 0, false)
-                    .setContentTitle(
-                        applicationContext.getString(R.string.error_install_assets)
-                    )
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setProgress(0, 0, false)
+                .setContentTitle(
+                    applicationContext.getString(R.string.error_install_assets)
+                )
+                .build()
         )
+    }
+
+    private suspend fun setForegroundNotification(notificationId: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            setForeground(
+                ForegroundInfo(
+                    notificationId,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                )
+            )
+        } else {
+            setForeground(
+                ForegroundInfo(
+                    notificationId,
+                    notification
+                )
+            )
+        }
     }
 }
