@@ -20,11 +20,10 @@ secretProperties.load(new FileInputStream(secretPropertiesFile))
 
 android {
     namespace "org.danakapp.danak"
-    compileSdkVersion 34
-    buildToolsVersion '30.0.3'
     defaultConfig {
         multiDexEnabled true
         applicationId 'org.kcis.savadd'
+        compileSdk 34
         minSdkVersion 22
         targetSdkVersion 34
         versionCode 94
