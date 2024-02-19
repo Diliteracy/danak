@@ -1,0 +1,44 @@
+[
+    {
+        "id": "cwE",
+        "target": "OC_Alpha1",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "alpha1/uppercase=false/demo=false/letters=ا,ب,پ,ت,ث,ج,چ,ح,خ,د,ذ,ر,ز,ژ,س,ش,ص,ض,ط,ظ,ع,غ,ف,ق,ک,گ,ل,م,ن,و,ه,ی/targetletters=ب,ت,ح,ض,پ,ج,ک,ت/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1924",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2085"
+    },
+    {
+        "id": "0PW",
+        "target": "OC_Alpha1",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "alpha1/uppercase=false/demo=false/letters=ا,ب,پ,ت,ث,ج,چ,ح,خ,د,ذ,ر,ز,ژ,س,ش,ص,ض,ط,ظ,ع,غ,ف,ق,ک,گ,ل,م,ن,و,ه,ی/targetletters=غ,ق,م,پ,ص,و,ظ,ض/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1953",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2116"
+    },
+    {
+        "id": "c7c",
+        "target": "OC_Alpha1",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "alpha1/uppercase=false/demo=true/letters=ا,ب,پ,ت,ث,ج,چ,ح,خ,د,ذ,ر,ز,ژ,س,ش,ص,ض,ط,ظ,ع,غ,ف,ق,ک,گ,ل,م,ن,و,ه,ی/targetletters=ج,ف,ط,د,ن,گ,ض,ق,ع,چ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2237",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2426"
+    }
+]
