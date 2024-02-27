@@ -1,10 +1,6 @@
 package command
 
-import scripts.word.UnitsXMLMaker
-import scripts.word.UnitsXmlLineMaker
-import scripts.word.WordChecker
-import scripts.word.WordReplacer
-import scripts.word.FcLetCreator
+import scripts.word.*
 
 class WordCommandFactory : GenericCommandFactory() {
     /* Factory pattern */
@@ -16,6 +12,7 @@ class WordCommandFactory : GenericCommandFactory() {
             addCommand("WordChecker") { execute(WordChecker()) }
             addCommand("WordReplacer") { execute(WordReplacer()) }
             addCommand("FcLetCreator") { execute(FcLetCreator()) }
+            addCommand("ListSearchEngine") { execute(ListSearchEngine()) }
             setupCommandMenu {
                 showCommandsList("Word Menu")
             }
