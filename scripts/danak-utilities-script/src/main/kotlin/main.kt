@@ -14,5 +14,5 @@ fun main(args: Array<String>) {
 
 
 fun showBanner() {
-    Ui.println({}.javaClass.getResource("banner.txt").readText(), Color.ORANGE)
+    {}.javaClass.getResource("banner.txt")?.let { Ui.println(it.readText(), Color.ORANGE) }
 }
