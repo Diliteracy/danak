@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="پسرها تیرکمان‌شان را آماده کردند. نه! ">
+	<timings text="پسرها تیرکمانشان را آماده کردند. نه! ">
 		<timing id="0" start="0" end="0.669750566893424" text="پسرها"/>
-		<timing id="1" start="0.757551" end="1.6087074829931973" text="تیرکمان‌شان"/>
+		<timing id="1" start="0.757551" end="1.6087074829931973" text="تیرکمانشان"/>
 		<timing id="2" start="1.629024" end="1.8554195011337868" text="را"/>
 		<timing id="3" start="1.900408" end="2.373514739229025" text="آماده"/>
 		<timing id="4" start="2.410521" end="3.0672108843537416" text="کردند"/>
