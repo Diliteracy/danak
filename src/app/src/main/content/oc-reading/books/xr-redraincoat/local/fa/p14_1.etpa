@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="مادر او را صدا زد: «فراموش کردی بارانی‌ات را ببری، مانی!»">
+	<timings text="مادر او را صدا زد: «فراموش کردی بارانیت را ببری، مانی!»">
 		<timing id="0" start="0" end="0.46947845804988664" text="مادر" />
 		<timing id="1" start="0.486167" end="0.5630839002267574" text="او" />
 		<timing id="2" start="0.582675" end="0.6733786848072563" text="را" />
@@ -9,7 +9,7 @@
 		<timing id="4" start="1.047074" end="1.547074" text="زد" />
 		<timing id="5" start="2.51356" end="3.1927437641723357" text="فراموش" />
 		<timing id="6" start="3.210473" end="3.611428571428571" text="کردی" />
-		<timing id="7" start="3.627392" end="4.237641723356009" text="بارانی‌ات" />
+		<timing id="7" start="3.627392" end="4.237641723356009" text="بارانیت" />
 		<timing id="8" start="4.271746" end="4.460408163265306" text="را" />
 		<timing id="9" start="4.483648" end="4.932789115646258" text="ببری" />
 		<timing id="10" start="4.958911564625851" end="6.1249886621315195" text="مانی" />
