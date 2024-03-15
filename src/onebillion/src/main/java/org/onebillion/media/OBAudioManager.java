@@ -4,9 +4,9 @@ import android.content.res.AssetFileDescriptor;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.xml.OBXMLManager;
@@ -144,7 +144,10 @@ public class OBAudioManager
                 }
             }
         }
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                fileName,
+                new Exception(fileName + " not found."));
         return "placeholders/placeholder_ogg.ogg";
     }
 
@@ -168,7 +171,10 @@ public class OBAudioManager
             }
             if (fd == null)
             {
-                YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+                YandexMetrica.reportError(
+                        Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                        fileName,
+                        new Exception(fileName + " not found."));
                 fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath("placeholders/placeholder_ogg.ogg");
             }
         }

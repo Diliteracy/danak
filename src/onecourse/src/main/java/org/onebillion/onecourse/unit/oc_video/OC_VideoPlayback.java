@@ -13,6 +13,7 @@ import android.view.View;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -21,7 +22,6 @@ import org.onebillion.media.OBImageManager;
 import org.onebillion.onecourse.OC_SectionController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.opengl.OBRenderer;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBSystemsManager;
 import org.onebillion.utils.OBUtils;
@@ -749,7 +749,10 @@ public class OC_VideoPlayback extends OC_SectionController
         // mohammad: use placeholder if movie not found.
         AssetFileDescriptor fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath(movieName);
         if (fd == null) {
-            YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, movieName);
+            YandexMetrica.reportError(
+                    Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                    movieName,
+                    new Exception(movieName + " not found."));
             fd = AssetUtils.INSTANCE.getAssetFileDescriptorForPath("placeholders/placeholder_mp4.mp4");
         }
         videoPlayer.startPlayingAtTime(fd, 0, new MediaPlayer.OnPreparedListener()

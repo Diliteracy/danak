@@ -4,15 +4,15 @@ import org.danakapp.danak.core.logger.Logger
 import javax.inject.Inject
 
 /**
- * The SetErrorEnvironmentValues class is responsible for setting error environment values.
+ * The SetEnvironmentValues class is responsible for setting environment values.
  *
  */
-class SetErrorEnvironmentValues @Inject constructor(
+class SetEnvironmentValues @Inject constructor(
     private val logger: Logger
 ) {
 
     /**
-     * This function is invoked to set error environment values.
+     * This function is invoked to set environment values.
      *
      * @param environmentValues A HashMap containing the environment values to be set.
      *
@@ -20,7 +20,7 @@ class SetErrorEnvironmentValues @Inject constructor(
     operator fun invoke(environmentValues: HashMap<String, String>): State {
         return try {
             environmentValues.map {
-                logger.putErrorEnvironmentValue(it.key, it.value)
+                logger.putEnvironmentValue(it.key, it.value)
             }
             State.Succeed
         } catch (e: Exception) {

@@ -20,4 +20,5 @@ object Constants {
     const val IN_APP_UPDATE_WORKER = "in_app_update_worker"
     const val IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID = "in_app_update_notification_channel_id"
     const val IN_APP_UPDATE_NOTIFICATION_ID = 4
+    const val ASSET_FILE_NOT_FOUND_ERROR = "Asset file not found."
 }

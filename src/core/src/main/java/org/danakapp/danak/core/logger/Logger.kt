@@ -15,12 +15,12 @@ interface Logger {
 
 
     /**
-     * Adds an environment value for error reporting.
+     * Adds an environment value for reporting.
      *
      * @param key   The key of the environment value.
      * @param value The value of the environment value.
      */
-    fun putErrorEnvironmentValue(key: String, value: String)
+    fun putEnvironmentValue(key: String, value: String)
 
     /**
      * Reports an event.
