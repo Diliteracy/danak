@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.startup.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import javax.inject.Inject
 
@@ -35,6 +36,12 @@ class GetLastAvailableAppVersion @Inject constructor(
             val lastAvailableAppVersion = inAppUpdateRepository.retrieveLastAvailableAppVersion()
             inAppUpdateRepository.setAvailableUpdateVersion(lastAvailableAppVersion)
             return State.Success
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Error(e)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

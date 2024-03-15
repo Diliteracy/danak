@@ -12,6 +12,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.DownloadService
+import org.danakapp.danak.core.logger.ErrorLoggingInterceptor
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
@@ -48,6 +49,7 @@ object NetworkModule {
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)
         }
+        httpClient.addInterceptor(ErrorLoggingInterceptor())
         return httpClient.build()
     }
 
@@ -106,6 +108,7 @@ object NetworkModule {
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)
         }
+        httpClient.addInterceptor(ErrorLoggingInterceptor())
         httpClient.protocols(listOf(Protocol.HTTP_1_1, Protocol.HTTP_2))
         httpClient.dispatcher(Dispatcher().apply { maxRequests = 100 })
         httpClient
