@@ -18,4 +18,5 @@ object Constants {
     const val ASSETS_OFFLINE_INSTALLATION_WORKER = "assets_offline_installation_worker"
     const val ASSETS_ONLINE_INSTALLATION_WORKER = "assets_online_installation_worker"
     const val IN_APP_UPDATE_WORKER = "in_app_update_worker"
+    const val ASSET_FILE_NOT_FOUND_ERROR = "Asset file not found."
 }

@@ -27,6 +27,7 @@ import android.util.Log;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -47,7 +48,6 @@ import org.onebillion.thread.OBConditionLock;
 import org.onebillion.thread.OBRunnableSyncUI;
 import org.onebillion.thread.OBRunnableUI;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUserPressedBackException;
 import org.onebillion.utils.OBUtils;
@@ -350,7 +350,10 @@ public class OBSectionController extends OBViewController {
             if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) return fullPath;
         }
         // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                fileName,
+                new Exception(fileName + " not found."));
         if (fileName.endsWith(".ogg")) {
             return "placeholders/placeholder_ogg.ogg";
         } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
