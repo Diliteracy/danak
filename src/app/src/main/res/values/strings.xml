@@ -133,4 +133,7 @@
     <string name="dialog_time_positive">تغییر</string>
     <string name="dialog_time_negative">خیر</string>
     <string name="empty_media_list">موردی برای نمایش وجود ندارد</string>
+    <string name="in_app_update">بروزرسانی درون برنامه‌ای</string>
+    <string name="in_app_update_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به بروزرسانی درون برنامه ای داناک</string>
+    <string name="new_version_available">نسخه‌ی جدیدی از داناک موجود است.</string>
 </resources>

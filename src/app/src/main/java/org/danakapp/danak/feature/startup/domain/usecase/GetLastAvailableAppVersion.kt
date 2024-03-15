@@ -34,7 +34,7 @@ class GetLastAvailableAppVersion @Inject constructor(
         return try {
             val lastAvailableAppVersion = inAppUpdateRepository.retrieveLastAvailableAppVersion()
             inAppUpdateRepository.setAvailableUpdateVersion(lastAvailableAppVersion)
-            return State.Success
+            return State.Success(lastAvailableAppVersion.versionCode)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
@@ -45,7 +45,7 @@ class GetLastAvailableAppVersion @Inject constructor(
     }
 
     sealed class State {
-        object Success : State()
+        data class Success(val lastAvailableAppVersionCode: Int) : State()
         data class Error(val error: Throwable) : State()
     }
 }
