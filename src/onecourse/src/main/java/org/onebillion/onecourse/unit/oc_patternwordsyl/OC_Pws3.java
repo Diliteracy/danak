@@ -89,7 +89,11 @@ public class OC_Pws3 extends OC_Pws {
             for (String phonemeid : patternDict.get(key)) {
                 if (componentDict.containsKey(phonemeid)) {
                     OBPhoneme pho = componentDict.get(phonemeid);
-                    OBLabel targetLabel = new OBLabel(pho.text, font);
+                    // mohammad: adding some random character while creating the label
+                    // and then change the label's text to what it should be
+                    // will fix cuts at the start or end of some words
+                    OBLabel targetLabel = new OBLabel("8" + pho.text + "8", font);
+                    targetLabel.setString(pho.text);
                     targetLabel.setColour(eventColours.get("normal"));
                     targetLabel.enable();
                     targetLabel.setProperty("pattern", key);
