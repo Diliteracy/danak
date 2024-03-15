@@ -194,6 +194,12 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindTelemetryDeviceDataRepository(
+        localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
+    ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
+
+    @Binds
+    @Singleton
     abstract fun bindMediaManager(
         mediaManagerRepository: LocalMediaManagerRepository
     ): MediaManagerRepository
