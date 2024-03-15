@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.cache.DeviceExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
@@ -110,10 +111,11 @@ class LocalUserListRepository @Inject constructor(
                             lastName = entry.key.third,
                             activities = entry.value.map {
                                 ActivityDto(
-                                    it.uniqueListName,
-                                    it.persianListName,
-                                    it.totalUnits,
-                                    it.completedUnits
+                                    uniqueListName = it.uniqueListName,
+                                    persianListName = it.persianListName,
+                                    totalUnitsCount = it.totalUnits,
+                                    completedUnitsCount = it.completedUnits,
+                                    appVersionName = BuildConfig.VERSION_NAME
                                 )
                             })
                     }
