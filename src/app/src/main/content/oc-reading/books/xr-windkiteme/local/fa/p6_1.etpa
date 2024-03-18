@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="باد خیلی قوی است! من نمی‌دانم بادبادک‌ام الان کجاست.">
+	<timings text="باد خیلی قوی است! من نمی‌دانم بادبادکم الان کجاست.">
 		<timing id="0" start="0" end="0.2706575963718821" text="باد" />
 		<timing id="1" start="0.289523" end="0.9346031746031747" text="خیلی" />
 		<timing id="2" start="0.96" end="1.3191836734693878" text="قوی" />
 		<timing id="3" start="1.3605442176870748" end="1.8568707482993196" text="است" />
 		<timing id="4" start="2.311836" end="2.540408163265306" text="من" />
 		<timing id="5" start="2.557823129251701" end="3.1709750566893424" text="نمی‌دانم" />
-		<timing id="6" start="3.215963718820862" end="3.980045351473923" text="بادبادک‌ام" />
+		<timing id="6" start="3.215963718820862" end="3.980045351473923" text="بادبادکم" />
 		<timing id="7" start="3.996009" end="4.41687074829932" text="الان" />
 		<timing id="8" start="4.471292" end="5.3093877551020405" text="کجاست" />
 	</timings>

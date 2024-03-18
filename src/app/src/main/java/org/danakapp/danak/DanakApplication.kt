@@ -11,6 +11,8 @@ import androidx.work.Configuration
 import com.yandex.metrica.YandexMetrica
 import com.yandex.metrica.YandexMetricaConfig
 import dagger.hilt.android.HiltAndroidApp
+import io.tempo.Tempo
+import io.tempo.timeSources.SlackSntpTimeSource
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.PlayZoneMediaManager
@@ -27,9 +29,11 @@ class DanakApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        activateTempo()
         populateAssetProperties()
         createReportNotificationChannel()
         createAssetsInstallationNotificationChannel()
+        createInAppUpdateNotificationChannel()
         activateAppMetrica()
     }
 
@@ -97,6 +101,30 @@ class DanakApplication : Application(), Configuration.Provider {
     }
 
     /**
+     * Creates a notification channel for in app updates.
+     *
+     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
+     *
+     * The channel has low importance, meaning that the notifications
+     * will not interrupt the user and will be shown silently.
+     */
+    private fun createInAppUpdateNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                Constants.IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID,
+                getString(R.string.in_app_update),
+                NotificationManager.IMPORTANCE_LOW
+            )
+            channel.description =
+                getString(R.string.assets_installation_notification_channel_description)
+
+            val notificationManager =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+
+    /**
      * This function is used to activate the AppMetrica analytics library.
      */
     private fun activateAppMetrica() {
@@ -123,5 +151,15 @@ class DanakApplication : Application(), Configuration.Provider {
         AssetUtils.standardTypeFace =
             Typeface.createFromAsset(assets, "onebillionreader-Regular.otf")
         AssetUtils.resources = resources
+    }
+
+    /**
+     * This function is used to activate the Tempo time library.
+     */
+    private fun activateTempo() {
+        Tempo.initialize(
+            application = this,
+            timeSources = listOf(SlackSntpTimeSource(ntpPool = "0.asia.pool.ntp.org"))
+        )
     }
 }

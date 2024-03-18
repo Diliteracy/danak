@@ -1,15 +1,22 @@
 package org.danakapp.danak
 
+import android.Manifest
 import android.content.res.Configuration
 import android.media.AudioManager
 import android.os.AsyncTask
+import android.os.Build
 import android.os.Bundle
 import android.util.DisplayMetrics
 import android.util.LayoutDirection
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import org.danakapp.danak.core.cache.PreferencesManager
 import org.onebillion.media.OBAudioManager
@@ -25,9 +32,9 @@ import java.util.concurrent.ThreadPoolExecutor
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(R.style.AppTheme)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         setContentView(R.layout.activity_main)
 
@@ -48,6 +55,8 @@ class MainActivity : AppCompatActivity() {
         )
         volumeControlStream = AudioManager.STREAM_MUSIC
 
+
+
         try {
             OBAudioManager()
             setUpConfig()
@@ -58,6 +67,7 @@ class MainActivity : AppCompatActivity() {
             e.printStackTrace()
         }
     }
+
 
     override fun onPause() {
         super.onPause()

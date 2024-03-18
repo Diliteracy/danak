@@ -5,8 +5,6 @@ import io.getSrcDirectory
 import scripts.asset.AssetCommands
 import scripts.asset.PushAllAssets
 import scripts.asset.SetupDatabase
-import scripts.qa.GitCheckout
-import scripts.qa.GitUpdate
 import scripts.qa.InstallApk
 
 class QaCommandFactory : GenericCommandFactory() {
@@ -15,7 +13,7 @@ class QaCommandFactory : GenericCommandFactory() {
         val srcDirectory = getSrcDirectory()
         val assetCommands = AssetCommands(getContentDirectory())
         return QaCommandFactory().apply {
-            addCommand(BackCommand) { }
+            addCommand(backCommand) { }
             addCommand("Install App") {
                 execute(InstallApk(srcDirectory))
                 execute(PushAllAssets(assetCommands))

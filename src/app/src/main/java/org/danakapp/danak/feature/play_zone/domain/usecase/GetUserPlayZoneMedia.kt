@@ -1,11 +1,8 @@
 package org.danakapp.danak.feature.play_zone.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.core.cache.PlayZoneMediaManager
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneMedia
 import org.danakapp.danak.feature.play_zone.domain.model.toDoodleMedia
 import org.danakapp.danak.feature.play_zone.domain.model.toTypeWriteMedia
@@ -19,9 +16,7 @@ import javax.inject.Inject
  * It is responsible for invoking the retrieval of user play zone media through the [PlayZoneRepository].
  *
  * @param logger The logger instance used for reporting errors.
- * @param playZoneRepository The repository instance for accessing play zone data.
- * @see Logger
- * @see PlayZoneRepository
+ * @param playZoneRepository The repository instance for accessing play zone data
  */
 class GetUserPlayZoneMedia @Inject constructor(
     private val logger: Logger,
@@ -35,15 +30,10 @@ class GetUserPlayZoneMedia @Inject constructor(
      * The user ID parameter determines which user's media to retrieve.
      *
      * @param userId The ID of the user whose play zone media to retrieve.
-     * @return A [Resource] object representing the result of the retrieval operation.
-     *         If the retrieval is successful, a [Resource.Success] object with a list of [PlayZoneMedia] objects is returned.
-     *         If an error occurs during the retrieval, a [Resource.Error] object with an error message is returned.
-     * @see PlayZoneRepository
-     * @see Resource
-     * @see PlayZoneMedia
+     * @return State object representing the result of the retrieval operation.
      */
-    suspend operator fun invoke(userId: Long): Resource<List<PlayZoneMedia>> {
-        try {
+    suspend operator fun invoke(userId: Long): State {
+        return try {
             val medias = playZoneRepository.getUserPlayZoneMedias(userId).map {
                 when (it["type"]) {
                     PlayZoneMediaManager.MEDIA_DOODLE.toString() -> toDoodleMedia(it)
@@ -52,13 +42,18 @@ class GetUserPlayZoneMedia @Inject constructor(
                     else -> null
                 }
             }
-            return Resource.Success(medias.filterNotNull())
+            State.Succeed(medias.filterNotNull())
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_get_play_zone_media))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        data class Succeed(val medias: List<PlayZoneMedia>) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

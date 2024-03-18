@@ -1,11 +1,7 @@
 package org.danakapp.danak.feature.study.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 
@@ -24,18 +20,23 @@ class GetTotalLevelCount @Inject constructor(
      * Retrieves the total level count for a given list ID.
      *
      * @param listId The ID of the list.
-     * @return A [Resource] object containing the total level count.
+     * @return State object containing the total level count.
      *
      */
-    suspend operator fun invoke(listId: Long): Resource<Int> {
-        try {
-            return Resource.Success(studyRepository.getTotalLevelCount(listId))
+    suspend operator fun invoke(listId: Long): State {
+        return try {
+            State.Succeed(studyRepository.getTotalLevelCount(listId))
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            return Resource.Error(StringResource(R.string.error_get_session_level_count))
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        data class Succeed(val totalLevelCount: Int) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

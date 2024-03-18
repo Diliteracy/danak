@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="بعد لباس‌های‌ام را می‌پوشم.">
+	<timings text="بعد لباس‌هایم را می‌پوشم.">
 		<timing id="0" start="0" end="0.523021" text="بعد" />
-		<timing id="1" start="0.757551" end="1.6580498866213151" text="لباس‌های‌ام" />
+		<timing id="1" start="0.757551" end="1.6580498866213151" text="لباس‌هایم" />
 		<timing id="2" start="1.674013" end="1.8365532879818594" text="را" />
 		<timing id="3" start="1.853968253968254" end="2.9235374149659865" text="می‌پوشم" />
 	</timings>

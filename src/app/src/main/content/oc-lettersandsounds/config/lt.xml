@@ -2,6 +2,7 @@
 <events>
 	<event id="mastera" scenes="a,a2,b,c,d,e,f,g,g2,h,i,j,k,k2,l,n" >
 		<rectangle id="letterrect" pos="0.495209,0.502508" src="letterrect" fill="255,38,0" fillopacity="0.192224" zpos="0" hidden="true" widthtracksheight="true" x="0.295048" y="0.213715" width="0.400322" height="0.577586" pxwidth="409.93" pxheight="443.586" />
+		<path id="line" pos="0.500127,0.386275" src="line" fill="171,80,109" stroke="163,59,93" strokewidth="3" zpos="0.002" hidden="true" d="M0.02872 0.3863L0.9715 0.3863" />
 	</event>
 	<event id="intro" >
 		<vector id="presenter" anchor="0.5,1" pos="0.470482,1.03894" src="anna" zpos="2" />

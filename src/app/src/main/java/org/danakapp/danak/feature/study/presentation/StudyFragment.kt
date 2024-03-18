@@ -136,17 +136,17 @@ class StudyFragment : Fragment() {
                 launch {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
-                            is StudyViewModel.StudyUiEvents.StudyStarted -> {
+                            is StudyViewModel.UiEvents.StudyStarted -> {
                                 menu.resetStarBar(it.currentSessionUnitsCount)
                                 if (it.starColors.isNotEmpty()) {
                                     menu.setStarBarColors(it.starColors)
                                     menu.showStarBar()
                                 }
                             }
-                            is StudyViewModel.StudyUiEvents.ErrorStartingStudy -> {
+                            is StudyViewModel.UiEvents.ErrorStartingStudy -> {
 
                             }
-                            is StudyViewModel.StudyUiEvents.StudyCompleted -> {
+                            is StudyViewModel.UiEvents.StudyCompleted -> {
                                 findNavController().navigate(
                                     StudyFragmentDirections.actionStudyFragmentToReviewFragment(
                                         args.sessionData,
@@ -154,7 +154,7 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
-                            is StudyViewModel.StudyUiEvents.ReadyForStudyUnit -> {
+                            is StudyViewModel.UiEvents.ReadyForStudyUnit -> {
                                 if (nightViewModel.isNightTime()) {
                                     findNavController().navigate(
                                         StudyFragmentDirections.actionGlobalNightFragment(
@@ -168,36 +168,40 @@ class StudyFragment : Fragment() {
                                     viewModel.prepareStudyUnit()
                                 }
                             }
-                            is StudyViewModel.StudyUiEvents.ErrorPreparingNextStudyUnit -> {
+                            is StudyViewModel.UiEvents.ErrorPreparingNextStudyUnit -> {
 
                             }
-                            is StudyViewModel.StudyUiEvents.FirstUnitOfTheDayForUserWithExperience -> {
+                            is StudyViewModel.UiEvents.FirstUnitOfTheDayForUserWithExperience -> {
                                 menu.sayGreetingAndDay(it.unitIcon)
                             }
-                            is StudyViewModel.StudyUiEvents.FirstUnitOfTheDayForUserWithoutExperience -> {
+                            is StudyViewModel.UiEvents.FirstUnitOfTheDayForUserWithoutExperience -> {
                                 menu.sayIntroduction(it.unitIcon)
                             }
-                            is StudyViewModel.StudyUiEvents.SecondUnitOfTheDayForUserWithoutExperience -> {
+                            is StudyViewModel.UiEvents.SecondUnitOfTheDayForUserWithoutExperience -> {
                                 menu.sayNowTouchThisBigButton(it.unitIcon)
                             }
-                            is StudyViewModel.StudyUiEvents.ThirdUnitOfTheDayForUserWithoutExperience -> {
-                                menu.animateBigIcon(it.unitIcon, true)
+                            is StudyViewModel.UiEvents.ThirdUnitOfTheDayForUserWithoutExperience -> {
+                                menu.animateBigIcon(it.unitIcon, false)
                                 menu.sayLetsSeeWhatsNext()
                             }
-                            is StudyViewModel.StudyUiEvents.FourthUnitOfTheDayForUserWithoutExperience -> {
+                            is StudyViewModel.UiEvents.FourthUnitOfTheDayForUserWithoutExperience -> {
                                 menu.animateBigIcon(it.unitIcon, true)
                                 menu.sayYouKnowWhatToDo()
                             }
-                            is StudyViewModel.StudyUiEvents.OtherUnitsOfTheDay -> {
+                            is StudyViewModel.UiEvents.OtherUnitsOfTheDay -> {
                                 menu.animateBigIcon(it.unitIcon, true)
                                 menu.sayTouchTheBigButton()
                             }
-                            is StudyViewModel.StudyUiEvents.ReadyForStartUnit -> {
+                            is StudyViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         viewModel.submitUserProgress()
+                                    }
+                                    val remedialUnits = bundle.getStringArrayList("remedialUnits")
+                                    if (remedialUnits != null) {
+                                        viewModel.submitRemedialUnits(remedialUnits)
                                     }
                                 }
                                 findNavController().navigate(
@@ -210,8 +214,8 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
-                            is StudyViewModel.StudyUiEvents.ErrorSubmittingUserProgress -> {}
-                            is StudyViewModel.StudyUiEvents.StudyUnitCompleted -> {
+                            is StudyViewModel.UiEvents.ErrorSubmittingUserProgress -> {}
+                            is StudyViewModel.UiEvents.StudyUnitCompleted -> {
                                 ConfigManager.getInstance().updateConfigPaths(
                                     "menu",
                                     true,

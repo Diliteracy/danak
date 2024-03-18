@@ -22,7 +22,7 @@
 		<vector id="objja2" pos="0.259007,0.714193" src="4_plate" scalex="2.75323" scaley="2.75323" shadowcolour="208,208,208" shadowopacity="0.8" shadowradius="0" shadowxoffset="3" shadowyoffset="3" zpos="2.006" />
 		<vector id="objjb1" pos="0.58782,0.720108" src="4_mug" scalex="2.10856" scaley="2.10856" shadowcolour="208,208,208" shadowopacity="0.8" shadowradius="0" shadowxoffset="3" shadowyoffset="3" zpos="2.004" />
 		<vector id="objjb2" pos="0.258258,0.284612" src="4_mug" scalex="2.10856" scaley="2.10856" shadowcolour="208,208,208" shadowopacity="0.8" shadowradius="0" shadowxoffset="3" shadowyoffset="3" zpos="2.003" />
-		<vector id="objpot1" pos="0.909932,0.736674" src="4_pinkCircle" scalex="1.262" scaley="1.262" zpos="2" fillcolour="255,139,226" />
+		<vector id="objpot1" pos="0.909932,0.736674" src="4_pinkCircle" scalex="1.262" scaley="1.262" zpos="2" fillcolour="231,122,163" />
 		<vector id="objpot2" pos="0.909932,0.542587" src="4_lightBlueCircle" scalex="1.262" scaley="1.262" zpos="2.001" fillcolour="147,218,248" />
 		<vector id="objpot3" pos="0.909932,0.355036" src="4_yellowCircle" scalex="1.262" scaley="1.262" zpos="2.002" />
 	</event>
@@ -51,7 +51,7 @@
 		<vector id="objpot1" pos="0.908958,0.48112" src="4_greyCircle" scalex="1.262" scaley="1.262" zpos="2.002" fillcolour="154,154,154" />
 		<vector id="objpot2" pos="0.909932,0.309245" src="4_orangeCircle" scalex="1.262" scaley="1.262" zpos="2.003" fillcolour="255,112,5" />
 		<vector id="objpot3" pos="0.909932,0.652995" src="4_greenCircle" scalex="1.262" scaley="1.262" zpos="2" fillcolour="16,226,4" />
-		<vector id="objpot4" pos="0.909932,0.823568" src="4_pinkCircle" scalex="1.262" scaley="1.262" zpos="2.001" fillcolour="255,98,255" />
+		<vector id="objpot4" pos="0.909932,0.823568" src="4_pinkCircle" scalex="1.262" scaley="1.262" zpos="2.001" fillcolour="231,122,163" />
 	</event>
 	<event id="4i" targetpot="objpot4" targetitem="objjb" >
 	</event>
@@ -92,12 +92,16 @@
 		<vector id="objjb12" pos="0.434781,0.151351" parent="boyrect" src="4_balloon3" scalex="0.814414" scaley="0.784653" zpos="3.006" />
 		<vector id="objjb13" pos="0.768074,0.156089" parent="boyrect" src="4_balloon4" scalex="0.840432" scaley="0.840432" zpos="3.005" />
 		<vector id="objjbBoy" pos="0.503127,0.497701" parent="boyrect" src="4_boyBalloons" scalex="0.791486" scaley="0.791486" zpos="3.003" />
-		<vector id="objpot1" pos="0.909932,0.725184" src="4_lightBlueCircle" scalex="1.262" scaley="1.262" zpos="3.02" fillcolour="147,218,248" />
-		<vector id="objpot2" pos="0.909932,0.238485" src="4_redCircle" scalex="1.262" scaley="1.262" zpos="3.018" fillcolour="255,5,5" />
-		<vector id="objpot3" pos="0.909932,0.401011" src="4_yellowCircle" scalex="1.262" scaley="1.262" zpos="3.019" fillcolour="255,230,4" />
-		<vector id="objpot4" pos="0.909932,0.887817" src="4_greenCircle" scalex="1.262" scaley="1.262" zpos="3.021" fillcolour="16,226,4" />
-		<vector id="objpot5" pos="0.909932,0.561381" src="4_darkBlueCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="1,105,255" />
-		<rectangle id="Rectangle5" pos="0.967932,0.457787" src="Rectangle5" fill="255,255,255" zpos="3.002" x="0.81749" y="-0.0995687" width="0.300884" height="1.11471" />
-		<rectangle id="Rectangle6" pos="0.954331,0.503499" src="Rectangle6" fill="229,229,229" fillopacity="0.91" zpos="3.001" x="0.810461" y="-0.0221608" width="0.287739" height="1.05132" />
+		<vector id="objpot1" pos="0.940932,0.238485" src="4_redCircle" scalex="1.262" scaley="1.262" zpos="3.018" fillcolour="255,5,5" />
+		<vector id="objpot2" pos="0.940932,0.401011" src="4_yellowCircle" scalex="1.262" scaley="1.262" zpos="3.019" fillcolour="255,230,4" />
+		<vector id="objpot3" pos="0.940932,0.561381" src="4_orangeCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="255,112,5" />
+		<vector id="objpot4" pos="0.940932,0.725184" src="4_lightBlueCircle" scalex="1.262" scaley="1.262" zpos="3.02" fillcolour="147,218,248" />
+		<vector id="objpot5" pos="0.940932,0.887817" src="4_greenCircle" scalex="1.262" scaley="1.262" zpos="3.021" fillcolour="16,226,4" />
+		<vector id="objpot6" pos="0.840932,0.319748" src="4_greyCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="154,154,154" />
+		<vector id="objpot7" pos="0.840932,0.481196" src="4_brownCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="151,80,34" />
+		<vector id="objpot8" pos="0.840932,0.6432825" src="4_pinkCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="231,122,163" />
+		<vector id="objpot9" pos="0.840932,0.8065005" src="4_blackCircle" scalex="1.262" scaley="1.262" zpos="3.022" fillcolour="60,60,60" />
+		<rectangle id="Rectangle5" pos="0.785,0.457787" src="Rectangle5" fill="255,255,255" zpos="3.002" x="0.785" y="-0.0995687" width="0.500884" height="1.11471" />
+		<rectangle id="Rectangle6" pos="0.954331,0.503499" src="Rectangle6" fill="229,229,229" fillopacity="0.0" zpos="3.001" x="0.810461" y="-0.0221608" width="0.287739" height="1.05132" />
 	</event>
 </events>

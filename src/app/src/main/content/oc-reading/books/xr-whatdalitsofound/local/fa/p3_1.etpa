@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="دانا به اطراف‌اش نگاه کرد. هیچ‌کس آن‌جا نبود. ">
+	<timings text="دانا به اطرافش نگاه کرد. هیچ‌کس آن‌جا نبود. ">
 		<timing id="0" start="0" end="0.5587301587301587" text="دانا" />
 		<timing id="1" start="0.5717913832199546" end="0.671201814058957" text="به" />
-		<timing id="2" start="0.728526" end="1.4672108843537415" text="اطراف‌اش" />
+		<timing id="2" start="0.728526" end="1.4672108843537415" text="اطرافش" />
 		<timing id="3" start="1.491152" end="1.991152" text="نگاه" />
 		<timing id="4" start="2.007423" end="2.507423" text="کرد" />
 		<timing id="5" start="3.021496" end="3.719546485260771" text="هیچ‌کس" />

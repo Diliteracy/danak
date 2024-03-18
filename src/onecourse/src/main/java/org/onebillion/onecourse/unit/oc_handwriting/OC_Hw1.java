@@ -147,9 +147,9 @@ public class OC_Hw1 extends OC_Hw
         {
             playAudioQueuedScene("DEMO",0.3f,true);
             waitForSecs(0.3f);
-            demoLetterPaths();
-            waitForSecs(1f);
             showLinesAndGuide(guideGroup);
+            waitForSecs(0.3f);
+            demoLetterPaths();
         }
 
         startScene();
@@ -233,11 +233,11 @@ public class OC_Hw1 extends OC_Hw
             loadPointer(POINTER_LEFT);
             moveScenePointer(OB_Maths.locationForRect(0.9f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO2",0,0.3f);
             moveScenePointer(OB_Maths.locationForRect(0.8f,0.8f,objectDict.get("board").frame()),-30,0.5f,"DEMO2",1,0.3f);
-            demoLetterPaths();
-
-            waitForSecs(0.3f);
 
             showLinesAndGuide(guideGroup);
+            waitForSecs(0.3f);
+            demoLetterPaths();
+
             waitForSecs(0.3f);
             moveScenePointer(OB_Maths.locationForRect(0.4f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO3",0,0.3f);
             demoPointerTracePath();
@@ -259,9 +259,9 @@ public class OC_Hw1 extends OC_Hw
             moveScenePointer(OB_Maths.locationForRect(0.4f,0.9f,objectDict.get("board").frame()),-40,0.5f,"DEMO4",0,0.3f);
         }
 
-        demoLetterPaths();
-        waitForSecs(0.3f);
         showLinesAndGuide(guideGroup);
+        waitForSecs(0.3f);
+        demoLetterPaths();
         waitForSecs(0.3f);
 
         moveScenePointer(OB_Maths.locationForRect(0.4f,0.8f,objectDict.get("board").frame()),-40,0.5f,"DEMO5",0,0.3f);
@@ -314,6 +314,7 @@ public class OC_Hw1 extends OC_Hw
     public void demowrite_1() throws Exception
     {
         lockScreen();
+        animateLinesOn();
         List<OBControl> paths = exampleGroup.filterMembers("Path.*",true);
         for(OBControl path : paths)
         {
@@ -322,7 +323,6 @@ public class OC_Hw1 extends OC_Hw
         }
         unlockScreen();
 
-        animateLinesOn();
         loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(0.4f,0.7f,objectDict.get("board").frame()),-40,0.5f,"DEMO",0,0.5f);
         thePointer.hide();

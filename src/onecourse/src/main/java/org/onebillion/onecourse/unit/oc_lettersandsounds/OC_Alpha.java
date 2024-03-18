@@ -57,14 +57,14 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         boxHighColour = ((OBPath) objectDict.get("boxhiswatch")).fillColor();
         //
         OBPath c = (OBPath) objectDict.get("_box1");
-        PointF topLeft = c.position();
+        PointF topRight = c.position();
         //
         c = (OBPath) objectDict.get("_box2");
-        PointF bottomRight = c.position();
+        PointF bottomLeft = c.position();
         //
         int i = 0, row = 0, col = 0;
-        float y = topLeft.y;
-        yinc = bottomRight.y - y;
+        float y = topRight.y;
+        yinc = bottomLeft.y - y;
         //
         boxes = new ArrayList<OBPath>();
         backs = new ArrayList<OBGroup>();
@@ -73,7 +73,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         while (i < letters.size())
         {
             OBPath box = (OBPath) c.copy();
-            float x = OB_Maths.interpolateVal(topLeft.x, bottomRight.x, col * 1.0f / (float) (boxesPerRow - 1));
+            float x = OB_Maths.interpolateVal(topRight.x, bottomLeft.x, col * 1.0f / (float) (boxesPerRow - 1));
             box.setPosition(x, y);
             attachControl(box);
             boxes.add(box);
@@ -185,6 +185,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         ropePath.setLineWidth(rope.lineWidth());
         ropePath.setStrokeColor(rope.strokeColor());
         ropePath.setZPosition(rope.zPosition());
+        ropePath.setScaleX(-1f);
         ropePath.show();
         ropePath.setNeedsRetexture();
         attachControl(ropePath);
@@ -196,12 +197,8 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         }
         else
         {
-            UPath deconPath = deconstructedPath("mastera", "ropestart");
-            PointF firstPoint = deconPath.subPaths.get(0).elements.get(0).pt0;
-            position = OC_Generic.copyPoint(boxes.get(0).position());
-            PointF diff = OB_Maths.DiffPoints(position, firstPoint);
-            PointF newRopePosition = OB_Maths.AddPoints(rope.position(), diff);
-            rope.setPosition(newRopePosition);
+            rope.setLeft(ropePath.firstPoint().x);
+            rope.setScaleX(-1f);
             //
             rope.setProperty("originalPosition", rope.getWorldPosition());
             rope.setProperty("finalPosition", rope.getWorldPosition());
@@ -220,6 +217,8 @@ public class OC_Alpha extends OC_Generic_WordsEvent
             PointF diff = OB_Maths.DiffPoints(position, firstPoint);
             PointF newRopePosition = OB_Maths.AddPoints(rope.position(), diff);
             rope.setPosition(newRopePosition);
+            rope.setRight(ropePath.lastPoint().x);
+            rope.setScaleX(-1f);
             //
             rope.setProperty("originalPosition", rope.getWorldPosition());
             rope.setProperty("finalPosition", rope.getWorldPosition());
@@ -289,7 +288,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void doAudio (String scene) throws Exception
     {
-        String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+        String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
         List reparr = new ArrayList();
         reparr.addAll(currentAudio("PROMPT.REPEAT"));
         reparr.add(300);
@@ -309,7 +308,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void endBody ()
     {
-        final String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+        final String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
         //
         List reminderAudio = currentAudio("PROMPT.REMINDER");
         if (reminderAudio != null)
@@ -380,7 +379,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         highlightBox(targ, true);
         try
         {
-            String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+            String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
             int idx = boxes.indexOf(targ);
             if (letters.get(idx).equals(targetLetters.get(currNo)))
             {

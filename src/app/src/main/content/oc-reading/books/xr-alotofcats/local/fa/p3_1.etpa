@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="گاهی، گربه‌های‌ام خیلی خوب هستند. آن‌ها بازی می‌کنند.">
+	<timings text="گاهی، گربه‌هایم خیلی خوب هستند. آن‌ها بازی می‌کنند.">
 		<timing id="0" start="0" end="0.523021" text="گاهی" />
-		<timing id="1" start="0.68136" end="1.474467120181406" text="گربه‌های‌ام" />
+		<timing id="1" start="0.68136" end="1.474467120181406" text="گربه‌هایم" />
 		<timing id="2" start="1.573877" end="2.076734693877551" text="خیلی" />
 		<timing id="3" start="2.0963265306122447" end="2.3212698412698414" text="خوب" />
 		<timing id="4" start="2.337959" end="2.9736054421768707" text="هستند" />

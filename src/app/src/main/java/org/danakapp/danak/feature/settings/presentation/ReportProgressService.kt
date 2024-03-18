@@ -4,6 +4,8 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
 import androidx.core.app.NotificationCompat
@@ -16,7 +18,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.settings.domain.usecase.ReportUsersProgress
 import javax.inject.Inject
 
@@ -68,9 +69,9 @@ class ReportProgressService : Service() {
         reportUsersProgress(Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID))
             .onEach {
                 when (it) {
-                    is Resource.Error -> {
+                    is ReportUsersProgress.State.Failed -> {
                         val updatedNotification = notification.setContentTitle(
-                            it.message?.asString(this) ?: getString(R.string.error)
+                            it.throwable.localizedMessage ?: getString(R.string.error)
                         ).setOngoing(false)
 
                         notificationManager.notify(
@@ -78,11 +79,15 @@ class ReportProgressService : Service() {
                             updatedNotification.build()
                         )
 
-                        stopForeground(STOP_FOREGROUND_DETACH)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                            stopForeground(STOP_FOREGROUND_DETACH)
+                        } else {
+                            stopForeground(false)
+                        }
                         stopSelf()
                     }
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
+
+                    ReportUsersProgress.State.Succeed -> {
                         val updatedNotification = notification.setContentTitle(
                             getString(R.string.children_progress_report_sent)
                         ).setOngoing(false)
@@ -92,14 +97,26 @@ class ReportProgressService : Service() {
                             updatedNotification.build()
                         )
 
-                        stopForeground(STOP_FOREGROUND_DETACH)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                            stopForeground(STOP_FOREGROUND_DETACH)
+                        } else {
+                            stopForeground(false)
+                        }
                         stopSelf()
                     }
                 }
             }
             .launchIn(serviceScope)
 
-        startForeground(Constants.REPORT_NOTIFICATION_ID, notification.build())
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(Constants.REPORT_NOTIFICATION_ID, notification.build())
+        } else {
+            startForeground(
+                Constants.REPORT_NOTIFICATION_ID,
+                notification.build(),
+                FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            )
+        }
 
         return super.onStartCommand(intent, flags, startId)
     }

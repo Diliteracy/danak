@@ -39,7 +39,7 @@ public class OC_Sm3a extends OC_Sm3 {
             initialSoundId = initialText;
         } else {
             OBWord rw = (OBWord) wordDict.get(currWordID);
-            String properPrefix= startsWithSpecialCharacters(rw.text);
+            String properPrefix = startsWithSpecialCharacters(rw.text);
             initialText = properPrefix == null ? rw.phonemesIgnoreWordComponents().get(0).text : properPrefix;
             initialSoundId = null;
         }
@@ -69,7 +69,11 @@ public class OC_Sm3a extends OC_Sm3 {
     }
 
     private String startsWithSpecialCharacters(String text) {
-        String[] specials = new String[]{"عا", "اُ", "اِ", "اَ", "ای", "او", "عَ", "عُ", "عِ"};
+        String sp = parameters.get("specials");
+        if (sp == null) {
+            return null;
+        }
+        String[] specials = sp.split(",");
 
         for (String item : specials){
             if (text.startsWith(item))

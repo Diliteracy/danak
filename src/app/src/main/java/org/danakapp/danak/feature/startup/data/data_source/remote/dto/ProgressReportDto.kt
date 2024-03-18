@@ -5,6 +5,7 @@ import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)
 data class ProgressReportDto(
-    @Json(name = "tablet") val tabletId: String,
+    @Json(name = "tabletId") val deviceUniversalId: Long?,
+    @Json(name = "tablet") val androidId: String,
     @Json(name = "users") val users: List<UserDto>
 )

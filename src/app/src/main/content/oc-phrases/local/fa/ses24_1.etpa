@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="یک مهندس روبه‌رویِ یک دیوارِ آجری ایستاده است">
+	<timings text="یک مهندس روبرویِ یک دیوارِ آجری ایستاده است">
 		<timing id="0" start="0" end="1.689251700680272" text="یک" />
 		<timing id="1" start="2.798004" end="4.957460317460318" text="مهندس" />
-		<timing id="2" start="6.884716" end="9.566621315192744" text="روبه‌رویِ" />
+		<timing id="2" start="6.884716" end="9.566621315192744" text="روبرویِ" />
 		<timing id="3" start="11.023673" end="12.527165532879819" text="یک" />
 		<timing id="4" start="13.577868" end="15.737324263038548" text="دیوارِ" />
 		<timing id="5" start="17.40916" end="19.568616780045353" text="آجری" />

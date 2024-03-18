@@ -25,14 +25,21 @@ class SetReviewedUnitIndex @Inject constructor(
      * @param unitIndex The index of the unit to set as reviewed.
      *
      */
-    suspend operator fun invoke(userId: Long, listId: Long, unitIndex: Int) {
-        try {
+    suspend operator fun invoke(userId: Long, listId: Long, unitIndex: Int): State {
+        return try {
             studyRepository.setReviewedUnitIndex(userId, listId, unitIndex)
+            State.Succeed
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

@@ -21,8 +21,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import kotlin.math.roundToInt
 
 /**
  * This class represents a fragment for managing assets.
@@ -134,13 +134,20 @@ class AssetManagementFragment : Fragment() {
                     viewModel.error.collectLatest {
                         if (it == null) {
                             setMessage(
-                                StringResource(R.string.installing_assets).asString(
-                                    requireContext()
-                                ), Color.BLACK
+                                getString(R.string.installing_assets), Color.BLACK
                             )
                         } else {
+                            val errorMessage = when (it) {
+                                AssetManagementViewModel.Error.Stopped -> {
+                                    getString(R.string.assets_installation_stopped)
+                                }
+
+                                is AssetManagementViewModel.Error.Failed -> {
+                                    it.errorMessage ?: getString(R.string.error_install_assets)
+                                }
+                            }
                             setMessage(
-                                it.asString(requireContext()),
+                                errorMessage,
                                 ContextCompat.getColor(requireContext(), R.color.red)
                             )
                         }
@@ -153,18 +160,6 @@ class AssetManagementFragment : Fragment() {
                         } else {
                             imageView.visibility = View.VISIBLE
                             imageView.setImageResource(it)
-                        }
-                    }
-                }
-                launch {
-                    viewModel.isDatabaseBeingUpdated.collectLatest {
-                        if (it) {
-                            setIndeterminateProgress(true)
-                            setMessage(
-                                StringResource(R.string.finishing_installation).asString(
-                                    requireContext()
-                                ), ContextCompat.getColor(requireContext(), R.color.blue)
-                            )
                         }
                     }
                 }
@@ -207,7 +202,7 @@ class AssetManagementFragment : Fragment() {
      */
     private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
-        progressBar.progress = progressPercentage.toInt()
+        progressBar.progress = progressPercentage.roundToInt()
         percentageView.text = getString(
             R.string.percentage,
             progressPercentage

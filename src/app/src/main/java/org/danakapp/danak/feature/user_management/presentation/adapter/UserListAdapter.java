@@ -53,6 +53,8 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
 
             nameView = itemView.findViewById(R.id.name);
             statusView = itemView.findViewById(R.id.status);
+
+            nameView.setSelected(true);
         }
 
         public void setName(String name) {

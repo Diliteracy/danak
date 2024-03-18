@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="اچوو! آن‌قدر بلند عطسه کرد که موش‌ها به لانه‌های‌شان فرار کردند.">
+	<timings text="اچوو! آن‌قدر بلند عطسه کرد که موش‌ها به لانه‌هایشان فرار کردند.">
 		<timing id="0" start="0" end="0.5899319727891157" text="اچوو"/>
 		<timing id="1" start="1.391746" end="2.110113378684807" text="آن‌قدر"/>
 		<timing id="2" start="2.167437641723356" end="2.716734693877551" text="بلند"/>

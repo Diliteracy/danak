@@ -7,7 +7,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
-import androidx.fragment.app.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.clearFragmentResult
+import androidx.fragment.app.clearFragmentResultListener
+import androidx.fragment.app.setFragmentResult
+import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -16,11 +22,11 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.PlayZoneMenu
 import org.onebillion.opengl.OBGLView
@@ -186,7 +192,7 @@ class PlayZoneFragment : Fragment() {
             setFragmentResult(
                 Constants.PLAYZONE_REQUEST_KEY, bundleOf("backButtonClicked" to true)
             )
-            lifecycleScope.launchWhenStarted {
+            viewLifecycleOwner.lifecycleScope.launch {
                 findNavController().navigateUp()
             }
         }

@@ -95,10 +95,11 @@ interface StudyRepository {
     /**
      * Sets given unitList as completed for given user.
      *
-     * @param userId
-     * @param unitListId
+     * @param userId The ID of the user.
+     * @param unitListId The ID of the unit list.
+     * @param timeSpent The time that user spent to complete the unit.
      */
-    suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long)
+    suspend fun setUserProgressInStudyUnits(userId: Long, unitListId: Long, timeSpent: Long)
 
     /**
      * Returns specific number of random level colors.
@@ -159,4 +160,13 @@ interface StudyRepository {
      * @param unitIndex
      */
     suspend fun setReviewedUnitIndex(userId: Long, listId: Long, unitIndex: Int)
+
+    /**
+     * Saves remedial units that are from given list for given user.
+     *
+     * @param userId The user id of the user that remedial units will be saved for.
+     * @param listId The list id of the list that remedial units are from.
+     * @param unitIds The remedial units' ids.
+     */
+    suspend fun saveRemedialUnits(userId: Long, listId: Long, unitIds: List<String>)
 }

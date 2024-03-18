@@ -430,12 +430,12 @@ public class OC_BubbleWrap extends OC_SectionController
         float fitWidth = textBox.width()*0.7f;
         float fitHeight = textBox.height()*0.45f;
         textLabels = new ArrayList<>();
-        float textLeftDist = 0.015f * textBox.width();
+        float textDist = 0.015f * textBox.width();
         OBLabel titleLabel = new OBLabel(titleNode.contents,OBUtils.StandardReadingFontOfSize(50));
         if(titleLabel.width() > fitWidth)
             titleLabel.setScale(fitWidth/titleLabel.width());
         titleLabel.setPosition(OB_Maths.locationForRect(0.5f,0.12f,textBox.frame()));
-        titleLabel.setLeft(textBox.left() + textLeftDist);
+        titleLabel.setRight(textBox.right() - textDist);
         titleLabel.setZPosition(5);
         titleLabel.setColour(Color.BLACK);
         titleLabel.hide();
@@ -446,7 +446,7 @@ public class OC_BubbleWrap extends OC_SectionController
             locationLabel.setScale(fitWidth/locationLabel.width());
 
         locationLabel.setPosition(OB_Maths.locationForRect(0.5f,0.35f,textBox.frame()));
-        locationLabel.setLeft(textBox.left() + textLeftDist);
+        locationLabel.setRight(textBox.right() - textDist);
         locationLabel.setZPosition(5);
         locationLabel.setColour(Color.BLACK);
         locationLabel.hide();
@@ -456,7 +456,7 @@ public class OC_BubbleWrap extends OC_SectionController
         OBLabel descLabel = new OBLabel(descNode.contents,OBUtils.StandardReadingFontOfSize(titleLabel.scale()*locationLabel.scale()*30));
         descLabel.setMaxWidth(textBox.width()*0.7f);
         OBTextLayer textLayer = (OBTextLayer)descLabel.layer;
-        textLayer.justification = OBTextLayer.JUST_LEFT;
+        textLayer.justification = OBTextLayer.JUST_RIGHT;
         descLabel.sizeToBoundingBox();
         if(descLabel.height() > fitHeight)
         {
@@ -472,8 +472,16 @@ public class OC_BubbleWrap extends OC_SectionController
                 descLabel.setScale(descLabel.scale() * fitHeight/descLabel.height());
         }
 
+        // mohammad: this fixes the cut off caused by right justification.
+        descLabel.setBounds(
+                descLabel.bounds.left,
+                descLabel.bounds.top,
+                textLayer.stLayout.getLineRight(0),
+                descLabel.bounds.bottom
+        );
+
         descLabel.setPosition(OB_Maths.locationForRect(0.5f,0.7f,textBox.frame()));
-        descLabel.setLeft(textBox.left() + textLeftDist);
+        descLabel.setRight(textBox.right() - textDist);
         descLabel.setZPosition(5);
         descLabel.setColour(Color.BLACK);
         descLabel.hide();
@@ -495,10 +503,10 @@ public class OC_BubbleWrap extends OC_SectionController
         earthMap.hide();
         attachControl(earthMap);
         OBControl pin = objectDict.get("earthmap_pin");
+        pin.setScale(0.5f);
         pin.setZPosition(51);
         pin.setAnchorPoint(new PointF(0.5f, 1));
-        pin.setPosition(OB_Maths.locationForRect(pinLoc, earthMap.frame));
-
+        pin.setPosition(OB_Maths.locationForRect(pinLoc, earthMap.frame()));
     }
 
     public void showPhase1() throws Exception
@@ -634,7 +642,7 @@ public class OC_BubbleWrap extends OC_SectionController
         float targetScale = objectDict.get("text_box").width() *0.25f /(earthMap.height()/earthMap.scale());
         OBAnimationGroup.runAnims(Arrays.asList(OBAnim.scaleAnim(targetScale,earthMap) ,
                 OBAnim.scaleAnim(startScale,pin) ,
-                OBAnim.moveAnim(OB_Maths.locationForRect(0.865f,0.5f,objectDict.get("text_box") .frame()) ,earthMap) ,
+                OBAnim.moveAnim(OB_Maths.locationForRect(1f - 0.865f,0.5f,objectDict.get("text_box") .frame()) ,earthMap) ,
                 blockAnim),1.5,true
                 ,OBAnim.ANIM_EASE_IN_EASE_OUT,this);
 
@@ -658,7 +666,7 @@ public class OC_BubbleWrap extends OC_SectionController
                 animateEarthAndPin();
             OBLabel label = textLabels.get(i);
             label.setColour(Color.RED);
-            playAudio(String.format("%s_%s",currentObjectId,i+1));
+            playAudio(String.format("%s%s_%s", getPresenterPrefix(), currentObjectId, i+1));
             waitAudio();
             if(!first && statusChanged(time))
                 break;

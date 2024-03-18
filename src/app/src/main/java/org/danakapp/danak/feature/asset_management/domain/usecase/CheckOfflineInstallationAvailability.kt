@@ -37,13 +37,13 @@ class CheckOfflineInstallationAvailability @Inject constructor(
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            State.CheckingFailed(e)
+            State.Failed(e)
         }
     }
 
     sealed class State {
         object OfflineInstallationAvailable : State()
         object OfflineInstallationUnAvailable : State()
-        data class CheckingFailed(val error: Throwable) : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

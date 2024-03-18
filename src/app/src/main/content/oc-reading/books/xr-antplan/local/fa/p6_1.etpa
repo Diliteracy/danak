@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="ملکه غذا می‌خواهد. او می‌خواهد انبارِ غذای‌اش پر باشد.">
+	<timings text="ملکه غذا می‌خواهد. او می‌خواهد انبارِ غذایش پر باشد.">
 		<timing id="0" start="0" end="0.523021" text="ملکه"/>
 		<timing id="1" start="0.761904" end="1.1798639455782314" text="غذا"/>
 		<timing id="2" start="1.1878458049886622" end="1.700181" text="می‌خواهد"/>

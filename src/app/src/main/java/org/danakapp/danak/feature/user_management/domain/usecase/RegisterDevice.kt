@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.user_management.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
 import org.danakapp.danak.util.getDeviceName
 import javax.inject.Inject
@@ -33,6 +34,12 @@ class RegisterDevice @Inject constructor(
             )
             deviceDataRepository.setDeviceRegistered(deviceId)
             State.DeviceRegistered
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Error(e.localizedMessage)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

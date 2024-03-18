@@ -246,8 +246,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 playAudio(getAudioForScene("sfx", "onestar").get(0));
 
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.pathMoveAnim(star, path, false, 0),
-                        OBAnim.rotationAnim((float) Math.toRadians(1440), star),
-                        OBAnim.scaleAnim(target.scale(), star))
+                                OBAnim.rotationAnim((float) Math.toRadians(1440), star),
+                                OBAnim.scaleAnim(target.scale(), star))
                         , 1.5, true, OBAnim.ANIM_EASE_OUT, this);
                 playSfxAudio("starsettle", false);
                 lockScreen();
@@ -375,15 +375,14 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                long time = setStatus(STATUS_AWAITING_CLICK);
-                if (!statusChanged(time))
-                    presenter.speak(
-                            (List<Object>) (Object) getAudioForScene(
-                                    "now_touch_this_big_button",
-                                    "DEMO"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "now_touch_this_big_button",
+                                "DEMO"), this);
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
+                long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     playButtonAudio("now_touch_this_big_button", time);
 
@@ -401,21 +400,22 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
+                walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
                 presenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "lets_see_whats_next",
                                 "DEMO"), this);
+                waitForSecs(0.3f);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                long time = setStatus(STATUS_AWAITING_CLICK);
-                if (!statusChanged(time))
-                    presenter.speak(
-                            (List<Object>) (Object) getAudioForScene(
-                                    "lets_see_whats_next",
-                                    "DEMO2"), this);
+                presenter.speak(
+                        (List<Object>) (Object) getAudioForScene(
+                                "lets_see_whats_next",
+                                "DEMO2"), this);
                 waitForSecs(0.3f);
                 presenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
+                long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     playButtonAudio("lets_see_whats_next", time);
 
@@ -461,9 +461,9 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                                 "DEMO2"), this);
                 waitForSecs(0.3f);
                 waitSFX();
-                long time = setStatus(STATUS_AWAITING_CLICK);
                 presenter.moveHandfromIndex(3, 0, 0.2);
                 walkPresenterOut();
+                long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
                     playButtonAudio("introduction", time);
 
@@ -527,16 +527,14 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 animateBigIcon(iconPath, false);
                 presenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                long time = setStatus(STATUS_AWAITING_CLICK);
                 presenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "greeting",
                                 "DEMO4"), this);
                 waitForSecs(0.3f);
-                if (!statusChanged(time)) {
-                    presenter.moveHandfromIndex(3, 0, 0.2f);
-                    walkPresenterOut();
-                }
+                presenter.moveHandfromIndex(3, 0, 0.2f);
+                walkPresenterOut();
+                long time = setStatus(STATUS_AWAITING_CLICK);
                 waitForSecs(5f);
                 if (!statusChanged(time))
                     playButtonAudio("greeting", time);

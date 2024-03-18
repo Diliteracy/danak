@@ -5,10 +5,10 @@ import android.graphics.BitmapFactory;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.model.OB_MutFloat;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBGroup;
@@ -58,7 +58,10 @@ public class OBImageManager
                     return fullPath;
             }
         }
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, imageName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                imageName,
+                new Exception(imageName + " not found."));
         return "placeholders/placeholder_png_jpg.png";
     }
 

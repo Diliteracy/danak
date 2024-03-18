@@ -163,7 +163,11 @@ public class OC_MakeSylWord extends OC_SectionController
 
         OBPhoneme main = (OBPhoneme)curWord.get("main");
 
-        fullWordLabel = new OBLabel(main.text ,font,fontSize);
+        // mohammad: adding some random character while creating the label
+        // and then change the label's text to what it should be
+        // will fix cuts at the start or end of some words
+        fullWordLabel = new OBLabel("." + main.text + ".",font,fontSize);
+        fullWordLabel.setString(main.text);
         fullWordLabel.setColour(Color.BLACK);
         fullWordLabel.setZPosition(10);
         fullWordLabel.setPosition(textBox.position());
@@ -191,22 +195,6 @@ public class OC_MakeSylWord extends OC_SectionController
                 float left = bb.left;
 
                 OBLabel partLabel= new OBLabel(textPart.text,font,fontSize);
-                //shaheen: we dont need this as library added
-                // mohammad: so we can control how vowels show
-//                switch (textPart.text) {
-//                    case "ُ": // zame
-//                        partLabel = new OBLabel("اُ",font,fontSize);
-//                        break;
-//                    case "ِ": // kasre
-//                        partLabel = new OBLabel("اِ",font,fontSize);
-//                        break;
-//                    case "َ": // fathe
-//                        partLabel = new OBLabel("اَ",font,fontSize);
-//                        break;
-//                    default:
-//                        partLabel = new OBLabel(textPart.text,font,fontSize);
-//                }
-                //shaheen: end
                 partLabel.setColour(Color.BLACK);
                 partLabel.setPosition(fullWordLabel.position());
                 partLabel.setScale(fullWordLabel.scale());

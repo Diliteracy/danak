@@ -1,11 +1,13 @@
 package org.danakapp.danak.feature.asset_management.domain.usecase
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.mapLatest
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.di.qualifiers.OfflineInstallation
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationState
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import javax.inject.Inject
 
@@ -28,21 +30,28 @@ class InstallAssetsOffline @Inject constructor(
      * Completed indicates that the installation has completed successfully.
      * Failed indicates that the installation has failed and includes the error.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     operator fun invoke() = channelFlow {
         try {
             send(State.Preparing)
             val assetsInfo = assetDeliveryRepository.retrieveAssetsInfo()
-            assetDeliveryRepository.deleteUnneededAssets(assetsInfo.filter { it.shouldDelete })
-            assetDeliveryRepository.installNeededAssets(assetsInfo.filter { !it.shouldDelete })
-                .onCompletion {
-                    if (it == null) {
-                        send(State.Completed)
-                    } else {
-                        throw it
+            assetDeliveryRepository.deleteAssets(assetsInfo.unneededAssets)
+            assetDeliveryRepository.installAssets(assetsInfo.neededAssets)
+                .mapLatest {
+                    when (it) {
+                        is AssetsInstallationState.Installing -> {
+                            State.Installing(it.percentage)
+                        }
+                        AssetsInstallationState.Completed -> {
+                            State.Completed
+                        }
+                        is AssetsInstallationState.Failed -> {
+                            State.Failed(it.throwable)
+                        }
                     }
                 }
                 .collectLatest {
-                    send(State.Installing(it.percentage))
+                    send(it)
                 }
         } catch (e: Exception) {
             if (e is CancellationException) {

@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -20,10 +19,9 @@ import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.feature.list_management.presentation.adapter.ListsRecyclerAdapter
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
 /**
  * This class represents a fragment for managing lists.
@@ -59,18 +57,20 @@ class ListManagementFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.listsState.collectLatest {
-                        when (it) {
-                            is Resource.Error -> {}
-                            is Resource.Loading -> {
-                                listsRecyclerView.visibility = View.INVISIBLE
-                                loadingProgressBar.visibility = View.VISIBLE
-                            }
-                            is Resource.Success -> {
-                                loadingProgressBar.visibility = View.INVISIBLE
-                                listsRecyclerView.visibility = View.VISIBLE
-                                adapter.submitList(it.data)
-                            }
+                    viewModel.lists.collectLatest {
+                        if (it != null) {
+                            adapter.submitList(it)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.isLoading.collectLatest {
+                        if (it) {
+                            listsRecyclerView.visibility = View.INVISIBLE
+                            loadingProgressBar.visibility = View.VISIBLE
+                        } else {
+                            loadingProgressBar.visibility = View.INVISIBLE
+                            listsRecyclerView.visibility = View.VISIBLE
                         }
                     }
                 }

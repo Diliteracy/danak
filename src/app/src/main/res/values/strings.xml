@@ -89,11 +89,13 @@
     <string name="error_check_should_update_database_for_dev_flavor">خطا هنگام بررسی آپدیت دیتابیس برای نسخه دولوپر</string>
     <string name="error_check_if_active_list_is_completed">خطا هنگام بررسی اتمام لیست فعال</string>
     <string name="error_get_user_progress_in_active_list">خطا در هنگام دریافت مقدار پیشرفت کاربر در لیست فعال</string>
-    <string name="advanced_settings">تنظیمات پیشرفته</string>
+    <string name="advanced_settings"> تنظیمات پیشرفته</string>
+    <string name="enter_Advanced_settings"> ورود به تنظیمات پیشرفته</string>
     <string name="answer">پاسخ…</string>
     <string name="manage_users">مدیریت کاربران</string>
     <string name="manage_courses">مدیریت دوره‌ها</string>
     <string name="explore_units">کاوش یکانه‌ها</string>
+    <string name="media_manager">مدیریت رسانه </string>
     <string-array name="settings_questions">
         <item>شهر معروف که برج ایفل در آن قرار دارد کدام است؟|پاریس</item>
         <item>نزدیک ترین سیاره به خورشید چیست؟|عطارد,تیر</item>
@@ -120,4 +122,18 @@
     <string name="error_updating_app">خطا در نصب نسخه جدید</string>
     <string name="device_registered">دستگاه در سرور ثبت شد.</string>
     <string name="error_registering_device">خطا در هنگام ثبت دستگاه در سرور.</string>
+    <string name="error_getting_correct_time">خطا هنگام گرفتن زمان</string>
+    <string name="dialog_time_Title">زمان دستگاه درست نیست.</string>
+    <string name="yes">بله </string>
+    <string name="dialog_success_copy_Title">فایل با موفقیت کپی شد.</string>
+    <string name="dialog_failed_copy_Title">کپی کردن فایل با مشکل خورد.</string>
+    <string name="dialog_view_copied_file">آیا نیاز به نمایش فایل کپی شده دارید؟</string>
+    <string name="dialog_copy_try_again">می خواهی دوباره امتحان کنی</string>
+    <string name="dialog_time_msg">لطفا دکمه تغییر رو بزنید و وارد صفحه تنظیمات شده و زمان دستگاه را درست کنید.</string>
+    <string name="dialog_time_positive">تغییر</string>
+    <string name="dialog_time_negative">خیر</string>
+    <string name="empty_media_list">موردی برای نمایش وجود ندارد</string>
+    <string name="in_app_update">بروزرسانی درون برنامه‌ای</string>
+    <string name="in_app_update_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به بروزرسانی درون برنامه ای داناک</string>
+    <string name="new_version_available">نسخه‌ی جدیدی از داناک موجود است.</string>
 </resources>

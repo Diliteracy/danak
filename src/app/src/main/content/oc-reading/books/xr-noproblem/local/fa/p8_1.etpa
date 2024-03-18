@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="کیوان دست ندارد. اما گُل‌های زیادی برای تیم‌اش می‌زند.">
+	<timings text="کیوان دست ندارد. اما گُل‌های زیادی برای تیمش می‌زند.">
 		<timing id="0" start="0" end="0.4048979591836735" text="کیوان" />
 		<timing id="1" start="0.421112" end="0.8736507936507937" text="دست" />
 		<timing id="2" start="0.904565" end="1.4418140589569162" text="ندارد" />
@@ -9,7 +9,7 @@
 		<timing id="4" start="2.131156" end="2.6267573696145123" text="گل‌های" />
 		<timing id="5" start="2.637947" end="3.246439909297052" text="زیادی" />
 		<timing id="6" start="3.414784" end="3.776145124716553" text="برای" />
-		<timing id="7" start="3.790764" end="4.179591836734694" text="تیم‌اش" />
+		<timing id="7" start="3.790764" end="4.179591836734694" text="تیمش" />
 		<timing id="8" start="4.207891" end="5.033650793650794" text="می‌زند" />
 	</timings>
 </xml>

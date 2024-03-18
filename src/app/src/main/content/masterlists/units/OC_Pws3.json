@@ -59,7 +59,7 @@
         "id": "oE2",
         "target": "OC_Pws3",
         "config": "oc-patternwordsyl,oc-literacy-gen",
-        "params": "pws/location=end/pattern=true/demo=true/words=یر:fc_n_زیر,fc_n_پیر,fc_n_فَقیر,fc_n_تَصویر;ره:fc_n_پَنجِره,fc_n_مَنظَره,fc_n_حَشَره,fc_n_زَنجِره",
+        "params": "pws/location=end/pattern=true/demo=true/words=یر:fc_n_زیر,fc_n_پیر,fc_n_فَقیر,fc_n_تَصویر;ره:fc_n_پَنجِره,fc_n_مَنظَره,fc_n_حَشَره,",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

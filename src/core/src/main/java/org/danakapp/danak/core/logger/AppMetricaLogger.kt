@@ -23,12 +23,12 @@ class AppMetricaLogger @Inject constructor() : Logger {
     }
 
     /**
-     * Adds an environment value for error reporting to Yandex Metrica.
+     * Adds an environment value for reporting to Yandex Metrica.
      *
      * @param key   The key of the environment value.
      * @param value The value of the environment value.
      */
-    override fun putErrorEnvironmentValue(key: String, value: String) {
+    override fun putEnvironmentValue(key: String, value: String) {
         YandexMetrica.putErrorEnvironmentValue(key, value)
     }
 

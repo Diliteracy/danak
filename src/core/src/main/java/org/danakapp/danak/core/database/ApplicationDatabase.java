@@ -11,17 +11,17 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import org.danakapp.danak.core.database.converter.EnumConverter;
 import org.danakapp.danak.core.database.dao.ListDAO;
+import org.danakapp.danak.core.database.dao.RemedialUnitDAO;
 import org.danakapp.danak.core.database.dao.UnitDAO;
 import org.danakapp.danak.core.database.dao.UnitListDAO;
 import org.danakapp.danak.core.database.dao.UserActivityDAO;
 import org.danakapp.danak.core.database.dao.UserDAO;
-import org.danakapp.danak.core.database.dao.UserPenaltyDAO;
 import org.danakapp.danak.core.database.entity.ListEntity;
+import org.danakapp.danak.core.database.entity.RemedialUnitEntity;
 import org.danakapp.danak.core.database.entity.UnitEntity;
 import org.danakapp.danak.core.database.entity.UnitListEntity;
 import org.danakapp.danak.core.database.entity.UserActivityEntity;
 import org.danakapp.danak.core.database.entity.UserEntity;
-import org.danakapp.danak.core.database.entity.UserPenaltyEntity;
 
 @Database(entities = {
         ListEntity.class,
@@ -29,9 +29,9 @@ import org.danakapp.danak.core.database.entity.UserPenaltyEntity;
         UnitListEntity.class,
         UserActivityEntity.class,
         UserEntity.class,
-        UserPenaltyEntity.class},
+        RemedialUnitEntity.class},
         exportSchema = false,
-        version = 6)
+        version = 8)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     public static final String DB_NAME = "danak_db";
@@ -47,12 +47,20 @@ public abstract class ApplicationDatabase extends RoomDatabase {
 
     public abstract UserActivityDAO userActivityDAO();
 
-    public abstract UserPenaltyDAO userPenaltyDAO();
+    public abstract RemedialUnitDAO remedialUnitDAO();
 
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                    .addMigrations(
+                            MIGRATION_1_2,
+                            MIGRATION_2_3,
+                            MIGRATION_3_4,
+                            MIGRATION_4_5,
+                            MIGRATION_5_6,
+                            MIGRATION_6_7,
+                            MIGRATION_7_8
+                    )
                     .build();
         return instance;
     }
@@ -112,6 +120,38 @@ public abstract class ApplicationDatabase extends RoomDatabase {
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("ALTER TABLE UserEntity "
                     + " ADD COLUMN universalId INTEGER DEFAULT null");
+        }
+    };
+
+    public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("DROP TABLE IF EXISTS UserPenalty");
+            database.execSQL("CREATE TABLE RemedialUnitEntity(" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "userId INTEGER NOT NULL, " +
+                    "listId INTEGER NOT NULL, " +
+                    "unitId TEXT NOT NULL, " +
+                    "doneTimeStamp INTEGER, " +
+                    "CONSTRAINT fk_UserEntity_RemedialUnitEntity " +
+                    "FOREIGN KEY (userId) REFERENCES UserEntity(id) " +
+                    "ON DELETE CASCADE, " +
+                    "CONSTRAINT fk_ListEntity_RemedialUnitEntity " +
+                    "FOREIGN KEY (listId) REFERENCES ListEntity(id) " +
+                    "ON DELETE CASCADE," +
+                    "CONSTRAINT fk_UnitEntity_RemedialUnitEntity " +
+                    "FOREIGN KEY (unitId) REFERENCES UnitEntity(id) " +
+                    "ON DELETE CASCADE)");
+        }
+    };
+
+    public static final Migration MIGRATION_7_8 = new Migration(7, 8) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE UserActivityEntity "
+                    + " ADD COLUMN timeSpent INTEGER DEFAULT NULL");
+            database.execSQL("ALTER TABLE UserActivityEntity "
+                    + " ADD COLUMN isTimestampReliable INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="مامان گفت می‌توانم عروسک‌ام را با خود به سفر بیاورم.">
+	<timings text="مامان گفت می‌توانم عروسکم را با خود به سفر بیاورم.">
 		<timing id="0" start="0.667573" end="2.391673847379981" text="مامان" />
 		<timing id="1" start="3.895147" end="5.317383569273161" text="گفت" />
 		<timing id="2" start="7.314285" end="9.270588922637451" text="می‌توانم" />
-		<timing id="3" start="10.675374" end="12.567821517304457" text="عروسک‌ام" />
+		<timing id="3" start="10.675374" end="12.567821517304457" text="عروسکم" />
 		<timing id="4" start="13.444353" end="14.744683313493146" text="را" />
 		<timing id="5" start="15.714104" end="16.933162810395665" text="با" />
 		<timing id="6" start="18.001269" end="19.115836967572886" text="خود" />

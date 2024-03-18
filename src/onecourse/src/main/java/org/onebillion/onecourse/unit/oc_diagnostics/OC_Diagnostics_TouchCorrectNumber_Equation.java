@@ -1,4 +1,3 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager.kDistractorsNumberRange;
@@ -11,6 +10,7 @@ import static org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 
 import android.graphics.Color;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -64,7 +64,7 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
     public List<OC_DiagnosticsQuestion> generateQuestionsForExercise(String eventUUID) throws Exception
     {
         List result = new ArrayList<>();
-        Map exerciseData = OC_DiagnosticsManager.sharedManager().parametersForEvent(eventUUID);
+        Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         List<String> rangeArray = Arrays.asList(((String) exerciseData.get(kOptionsNumberRange)).split("-"));
         //
         String operator = (String) exerciseData.get(kNumberOperator);
@@ -160,4 +160,4 @@ public class OC_Diagnostics_TouchCorrectNumber_Equation extends OC_Diagnostics_T
     }
 
 
-}*/
+}

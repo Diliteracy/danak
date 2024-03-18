@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="سارا گفت: «آقای بهنام پول‌اش را گم کرده است. او خیلی ناراحت است.»">
+	<timings text="سارا گفت: «آقای بهنام پولش را گم کرده است. او خیلی ناراحت است.»">
 		<timing id="0" start="0" end="0.392562358276644" text="سارا" />
 		<timing id="1" start="0.5434920634920635" end="0.9817687074829932" text="گفت" />
 		<timing id="2" start="1.40916" end="1.7864852607709751" text="آقای" />
 		<timing id="3" start="1.827845" end="2.2291156462585033" text="بهنام" />
-		<timing id="4" start="2.252335" end="2.5861224489795918" text="پول‌اش" />
+		<timing id="4" start="2.252335" end="2.5861224489795918" text="پولش" />
 		<timing id="5" start="2.597732" end="2.6840816326530614" text="را" />
 		<timing id="6" start="2.705124" end="2.969251700680272" text="گم" />
 		<timing id="7" start="2.990294" end="3.3313378684807256" text="کرده" />

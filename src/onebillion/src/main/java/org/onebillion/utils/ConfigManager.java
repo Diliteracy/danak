@@ -49,7 +49,6 @@ public class ConfigManager {
     private final int localisationSkinColourIndex = 3;
     private final String localisationClothColour = "177,33,254";
     private final String localisationLanguageId = "fa";
-    private final String localisationFallbackLanguageId = "en_GB";
 
     // Battery
     private final int lowBatteryLevel = 15;
@@ -212,8 +211,6 @@ public class ConfigManager {
         List<String> languages = new ArrayList<>();
         if (language != null) languages.add(language);
         if (!languages.contains(localisationLanguageId)) languages.add(localisationLanguageId);
-        if (!languages.contains(localisationFallbackLanguageId))
-            languages.add(localisationFallbackLanguageId);
         //
         for (String availableLanguage : languages) {
             for (String dir : searchPaths) {
@@ -328,10 +325,6 @@ public class ConfigManager {
 
     public String getLocalisationLanguageId() {
         return localisationLanguageId;
-    }
-
-    public String getLocalisationFallbackLanguageId() {
-        return localisationFallbackLanguageId;
     }
 
     public int getLowBatteryLevel() {

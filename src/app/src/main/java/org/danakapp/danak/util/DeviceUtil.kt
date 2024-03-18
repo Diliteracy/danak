@@ -1,6 +1,8 @@
 package org.danakapp.danak.util
 
+import android.content.Context
 import android.os.Build
+import android.provider.Settings
 import java.util.Locale
 
 
@@ -19,3 +21,7 @@ fun getDeviceName(): String {
         } + " " + model
     }
 }
+
+fun isTimeAutomatic(c: Context)=
+     Settings.Global.getInt(c.contentResolver, Settings.Global.AUTO_TIME, 0) == 1
+

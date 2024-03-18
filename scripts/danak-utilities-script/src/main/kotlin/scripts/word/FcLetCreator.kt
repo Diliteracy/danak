@@ -15,7 +15,7 @@ class FcLetCreator : Executable {
         ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV, "Please select CSV", isDir = false,
                 FileNameExtensionFilter("CSV FILES", "csv"))
 
-        val dir = OpenFileDialog().open(
+        val dir = Ui.showOpenFileDialog(
                 "Select a Directory",
                 true, null
         )

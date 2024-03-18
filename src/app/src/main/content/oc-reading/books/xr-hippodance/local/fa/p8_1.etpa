@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="قطره‌های اشک‌اش روی یک ملخ می‌افتد. ملخ می‌رقصد.">
+	<timings text="قطره‌های اشکش روی یک ملخ می‌افتد. ملخ می‌رقصد.">
 		<timing id="0" start="0" end="0.5884807256235828" text="قطره‌های"/>
-		<timing id="1" start="0.607346" end="1.2408163265306122" text="اشک‌اش"/>
+		<timing id="1" start="0.607346" end="1.2408163265306122" text="اشکش"/>
 		<timing id="2" start="1.533242" end="1.8387301587301588" text="روی"/>
 		<timing id="3" start="1.852517" end="2.0310204081632652" text="یک"/>
 		<timing id="4" start="2.057141" end="2.5331519274376415" text="ملخ"/>

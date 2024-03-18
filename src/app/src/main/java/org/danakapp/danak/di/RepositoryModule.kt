@@ -6,8 +6,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.danakapp.danak.di.qualifiers.OfflineInstallation
 import org.danakapp.danak.di.qualifiers.OnlineInstallation
-import org.danakapp.danak.feature.about_us.data.repository.LocalAboutUsRepository
-import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
 import org.danakapp.danak.feature.asset_management.data.repository.DeviceStorageAssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
@@ -23,6 +21,8 @@ import org.danakapp.danak.feature.list_management.data.repository.LocalListRepos
 import org.danakapp.danak.feature.list_management.data.repository.LocalUnitListRepository
 import org.danakapp.danak.feature.list_management.domain.repository.ListRepository
 import org.danakapp.danak.feature.list_management.domain.repository.UnitListRepository
+import org.danakapp.danak.feature.media_management.data.repository.LocalMediaManagerRepository
+import org.danakapp.danak.feature.media_management.domin.repository.MediaManagerRepository
 import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
@@ -60,15 +60,33 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindStartupUserRepository(
+        localUserRepository: org.danakapp.danak.feature.startup.data.repository.LocalUserRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.UserRepository
+
+    @Binds
+    @Singleton
     abstract fun bindStudyRepository(
         localStudyRepository: LocalStudyRepository
     ): StudyRepository
 
     @Binds
     @Singleton
+    abstract fun bindStartupStudyRepository(
+        localStudyRepository: org.danakapp.danak.feature.startup.data.repository.LocalStudyRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.StudyRepository
+
+    @Binds
+    @Singleton
     abstract fun bindUnitRepository(
         localUnitRepository: LocalUnitRepository
     ): UnitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsUnitRepository(
+        localUnitRepository: org.danakapp.danak.feature.settings.data.repository.LocalUnitRepository
+    ): org.danakapp.danak.feature.settings.domain.repository.UnitRepository
 
     @Binds
     @Singleton
@@ -90,6 +108,12 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindStartupNightRepository(
+        localNightRepository: org.danakapp.danak.feature.startup.data.repository.LocalNightRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.NightRepository
+
+    @Binds
+    @Singleton
     abstract fun bindBatteryRepository(
         localBatteryRepository: LocalBatteryRepository
     ): BatteryRepository
@@ -108,15 +132,15 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindAboutUsRepository(
-        localAboutUsRepository: LocalAboutUsRepository
-    ): AboutUsRepository
-
-    @Binds
-    @Singleton
     abstract fun bindAssetManagementRepository(
         localAssetManagementRepository: LocalAssetManagementRepository
     ): AssetManagementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartupAssetManagementRepository(
+        localAssetManagementRepository: org.danakapp.danak.feature.startup.data.repository.LocalAssetManagementRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.AssetManagementRepository
 
     @Binds
     @Singleton
@@ -167,4 +191,16 @@ abstract class RepositoryModule {
     abstract fun bindDeviceDataRepository(
         localDeviceDataRepository: LocalDeviceDataRepository
     ): DeviceDataRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTelemetryDeviceDataRepository(
+        localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
+    ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindMediaManager(
+        mediaManagerRepository: LocalMediaManagerRepository
+    ): MediaManagerRepository
 }

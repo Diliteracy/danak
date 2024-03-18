@@ -79,4 +79,86 @@
 			<phrase>cf_scrape</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_alph1_nowletspractisethenamesofletters</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_alph1_listenandwatchme</phrase>
+			<phrase>sama_alph1_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alph1_listenthentouchtheletter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_alph1_listenthentouchtheletter</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sama_alph1_listenthentouchtheletter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_alph1_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_d">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_alph1_right</phrase>
+			<phrase>sama_alph1_nowtrysomemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_alph1_listenthentouchtheletter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_alph1_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_e">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_alph1_listenthentouchtheletter</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_alph1_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_alph1_welldoneyouchosethelettersyouheard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="fullalphin">
+			<phrase>paper_scrunch_1_quieter</phrase>
+		</phrasegroup>
+		<phrasegroup id="splat">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="click">
+			<phrase>cf_fingersnap</phrase>
+		</phrasegroup>
+		<phrasegroup id="tap">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="picon">
+			<phrase>hard_snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="picoff">
+			<phrase>suction_plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="wordoff">
+			<phrase>takeaway_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="blend">
+			<phrase>cf_scrape</phrase>
+		</phrasegroup>
+		<phrasegroup id="blending">
+			<phrase>cf_scrape</phrase>
+		</phrasegroup>
+	</event>
 </audio>

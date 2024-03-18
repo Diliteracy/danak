@@ -1,16 +1,20 @@
 package org.danakapp.danak.feature.user_management.presentation
 
-import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combineTransform
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
-import org.danakapp.danak.core.Resource
-import org.danakapp.danak.core.StringResource
 import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.usecase.ChangeActiveUser
@@ -45,7 +49,7 @@ class UserManagementViewModel @Inject constructor(
 
     private val _currentUserId = MutableStateFlow<Long?>(null)
 
-    private val _formTitle = MutableStateFlow<StringResource?>(null)
+    private val _formTitle = MutableStateFlow<Int?>(null)
     val formTitle = _formTitle.asStateFlow()
 
     private val _formFirstName = MutableStateFlow("")
@@ -92,16 +96,17 @@ class UserManagementViewModel @Inject constructor(
     fun retrieveUsers() {
         getUsers().onEach {
             when (it) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    if (it.data.isNullOrEmpty()) {
+                is GetUsers.State.Succeed -> {
+                    if (it.users.isEmpty()) {
                         _finishButtonVisible.value = false
                     } else {
                         _finishButtonVisible.value = true
-                        _users.value = it.data!!
+                        _users.value = it.users
                     }
                 }
+
+                GetUsers.State.Loading -> {}
+                is GetUsers.State.Failed -> {}
             }
         }.launchIn(viewModelScope)
     }
@@ -113,14 +118,19 @@ class UserManagementViewModel @Inject constructor(
      *
      */
     fun onUserItemClick(user: User) {
-        changeActiveUser(user.id)
-        _currentUserId.value = user.id
-        _formTitle.value = StringResource(R.string.edit_user)
-        _formFirstNameEnable.value = true
-        _formLastNameEnable.value = true
-        _formFirstName.value = user.firstName
-        _formLastName.value = user.lastName
-        retrieveUsers()
+        when (changeActiveUser(user.id)) {
+            ChangeActiveUser.State.Succeed -> {
+                _currentUserId.value = user.id
+                _formTitle.value = R.string.edit_user
+                _formFirstNameEnable.value = true
+                _formLastNameEnable.value = true
+                _formFirstName.value = user.firstName
+                _formLastName.value = user.lastName
+                retrieveUsers()
+            }
+
+            is ChangeActiveUser.State.Failed -> {}
+        }
     }
 
     /**
@@ -128,18 +138,10 @@ class UserManagementViewModel @Inject constructor(
      */
     fun onSaveButtonClick() {
         viewModelScope.launch {
-            when (val result =
-                saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
-                is Resource.Error -> {
+            when (saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
+                SaveUser.State.UserCreated -> {
                     _uiEvents.send(
-                        UiEvents.FailedSaveUser(result.message!!)
-                    )
-                }
-
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    _uiEvents.send(
-                        UiEvents.SavedUserSuccessfully(result.data!!)
+                        UiEvents.SavedUserSuccessfully(R.string.user_created)
                     )
                     _formFirstNameEnable.value = false
                     _formLastNameEnable.value = false
@@ -147,6 +149,30 @@ class UserManagementViewModel @Inject constructor(
                     _formFirstName.value = ""
                     _formLastName.value = ""
                     retrieveUsers()
+                }
+
+                SaveUser.State.UserUpdated -> {
+                    _uiEvents.send(
+                        UiEvents.SavedUserSuccessfully(R.string.user_updated)
+                    )
+                    _formFirstNameEnable.value = false
+                    _formLastNameEnable.value = false
+                    _formTitle.value = null
+                    _formFirstName.value = ""
+                    _formLastName.value = ""
+                    retrieveUsers()
+                }
+
+                SaveUser.State.UserAlreadyExist -> {
+                    _uiEvents.send(
+                        UiEvents.FailedSaveUser(R.string.error_user_already_exist)
+                    )
+                }
+
+                is SaveUser.State.Failed -> {
+                    _uiEvents.send(
+                        UiEvents.FailedSaveUser(R.string.error_save_user)
+                    )
                 }
             }
         }
@@ -157,7 +183,7 @@ class UserManagementViewModel @Inject constructor(
      */
     fun onNewUserButtonClick() {
         _currentUserId.value = null
-        _formTitle.value = StringResource(R.string.add_user)
+        _formTitle.value = R.string.add_user
         _formFirstNameEnable.value = true
         _formLastNameEnable.value = true
         _formFirstName.value = ""
@@ -199,8 +225,8 @@ class UserManagementViewModel @Inject constructor(
     }
 
     sealed class UiEvents {
-        data class SavedUserSuccessfully(val message: StringResource) : UiEvents()
-        data class FailedSaveUser(val message: StringResource) : UiEvents()
+        data class SavedUserSuccessfully(val messageId: Int) : UiEvents()
+        data class FailedSaveUser(val messageId: Int) : UiEvents()
         object DeviceNotRegistered : UiEvents()
         object DeviceRegistered : UiEvents()
         data class FailedRegisterDevice(val message: String) : UiEvents()

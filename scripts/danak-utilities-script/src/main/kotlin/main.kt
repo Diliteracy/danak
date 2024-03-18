@@ -1,8 +1,9 @@
 import command.MainCommandFactory
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 
 fun main(args: Array<String>) {
+    Ui.initializeUi()
+
     showBanner()
     try {
         MainCommandFactory().initialize()
@@ -13,5 +14,5 @@ fun main(args: Array<String>) {
 
 
 fun showBanner() {
-    colorPrint({}.javaClass.getResource("banner.txt").readText(), ConsoleColors.YELLOW)
+    {}.javaClass.getResource("banner.txt")?.let { Ui.println(it.readText(), Color.ORANGE) }
 }

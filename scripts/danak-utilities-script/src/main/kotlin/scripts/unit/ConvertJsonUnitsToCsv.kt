@@ -1,34 +1,30 @@
 package scripts.unit
 
+import Ui
 import io.OpenFileDialog
 import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVPrinter
 import scripts.Executable
 import scripts.unit.model.UnitModel
-import utils.ConsoleColors
-import utils.colorPrint
-import java.io.BufferedWriter
+import java.awt.Color
 import java.io.File
-import java.nio.file.Paths
-import javax.swing.filechooser.FileNameExtensionFilter
 
 class ConvertJsonUnitsToCsv(private val unitsDirectory: String) : Executable {
     private val allUnits = mutableListOf<UnitModel>()
 
     override fun entryPoint() {
-        colorPrint("Loading units from $unitsDirectory", ConsoleColors.BLUE_BOLD)
+        Ui.println("Loading units from $unitsDirectory", Color.BLUE)
         reloadAllUnits()
 
-        val csvFileDirectory = OpenFileDialog().open(
+        val csvFileDirectory = Ui.showOpenFileDialog(
             "Select a directory to store csv file.",
             true,
             null
         )
         if (csvFileDirectory.isNullOrBlank()) {
-            colorPrint("Please select a directory to store csv file.", ConsoleColors.RED)
+            Ui.println("Please select a directory to store csv file.", Color.RED)
             return
         }
 
@@ -68,7 +64,7 @@ class ConvertJsonUnitsToCsv(private val unitsDirectory: String) : Executable {
         csvPrinter.flush()
         csvPrinter.close()
 
-        colorPrint("Done!", ConsoleColors.GREEN_BOLD)
+        Ui.println("Done!", Color.GREEN)
     }
 
     private fun reloadAllUnits() {

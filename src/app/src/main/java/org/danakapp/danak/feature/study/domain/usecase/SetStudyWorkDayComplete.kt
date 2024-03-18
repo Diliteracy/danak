@@ -25,14 +25,21 @@ class SetStudyWorkDayComplete @Inject constructor(
      * @param listId The ID of the list.
      *
      */
-    suspend operator fun invoke(userId: Long, listId: Long) {
-        try {
+    suspend operator fun invoke(userId: Long, listId: Long): State {
+        return try {
             studyRepository.setStudyWorkDayComplete(userId, listId)
+            State.Succeed
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Failed(e)
         }
+    }
+
+    sealed class State {
+        object Succeed : State()
+        data class Failed(val throwable: Throwable) : State()
     }
 }

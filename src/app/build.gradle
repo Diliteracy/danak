@@ -14,21 +14,20 @@ repositories {
     maven { url 'https://maven.google.com' }
 }
 
-def localPropertiesFile = rootProject.file("local.properties")
-def localProperties = new Properties()
-localProperties.load(new FileInputStream(localPropertiesFile))
+def secretPropertiesFile = rootProject.file("secrets.properties")
+def secretProperties = new Properties()
+secretProperties.load(new FileInputStream(secretPropertiesFile))
 
 android {
     namespace "org.danakapp.danak"
-    compileSdkVersion 34
-    buildToolsVersion '30.0.3'
     defaultConfig {
         multiDexEnabled true
         applicationId 'org.kcis.savadd'
+        compileSdk 34
         minSdkVersion 22
         targetSdkVersion 34
-        versionCode 82
-        versionName "0.66.1"
+        versionCode 98
+        versionName "0.67"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
@@ -75,13 +74,13 @@ android {
             resValue "string", "app_name", "داناک"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"http2"'
-            buildConfigField 'String', 'ASSETS_API_USERNAME', '"' + localProperties['ASSETS_API_USERNAME'] + '"'
-            buildConfigField 'String', 'ASSETS_API_PASSWORD', '"' + localProperties['ASSETS_API_PASSWORD'] + '"'
-            buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
-            buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
-            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
-            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
-            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + localProperties['REGISTER_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_API_USERNAME', '"' + secretProperties['ASSETS_API_USERNAME'] + '"'
+            buildConfigField 'String', 'ASSETS_API_PASSWORD', '"' + secretProperties['ASSETS_API_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_USERNAME', '"' + secretProperties['ASSETS_USERNAME'] + '"'
+            buildConfigField 'String', 'ASSETS_PASSWORD', '"' + secretProperties['ASSETS_PASSWORD'] + '"'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + secretProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + secretProperties['PROGRESS_PASSWORD'] + '"'
+            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + secretProperties['REGISTER_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -91,13 +90,13 @@ android {
             resValue "string", "app_name", "کودک-dev"
             buildConfigField 'String', 'SETTINGS_FILE', '"child_fa.plist"'
             buildConfigField 'String', 'ASSETS_TYPE', '"dev"'
-            buildConfigField 'String', 'ASSETS_API_USERNAME', '"' + localProperties['ASSETS_API_USERNAME'] + '"'
-            buildConfigField 'String', 'ASSETS_API_PASSWORD', '"' + localProperties['ASSETS_API_PASSWORD'] + '"'
-            buildConfigField 'String', 'ASSETS_USERNAME', '"' + localProperties['ASSETS_USERNAME'] + '"'
-            buildConfigField 'String', 'ASSETS_PASSWORD', '"' + localProperties['ASSETS_PASSWORD'] + '"'
-            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + localProperties['APPMETRICA_API_KEY'] + '"'
-            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + localProperties['PROGRESS_PASSWORD'] + '"'
-            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + localProperties['REGISTER_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_API_USERNAME', '"' + secretProperties['ASSETS_API_USERNAME'] + '"'
+            buildConfigField 'String', 'ASSETS_API_PASSWORD', '"' + secretProperties['ASSETS_API_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_USERNAME', '"' + secretProperties['ASSETS_USERNAME'] + '"'
+            buildConfigField 'String', 'ASSETS_PASSWORD', '"' + secretProperties['ASSETS_PASSWORD'] + '"'
+            buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + secretProperties['APPMETRICA_API_KEY'] + '"'
+            buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + secretProperties['PROGRESS_PASSWORD'] + '"'
+            buildConfigField 'String', 'REGISTER_PASSWORD', '"' + secretProperties['REGISTER_PASSWORD'] + '"'
             manifestPlaceholders = [
                     appIcon: "@mipmap/ic_launcher"
             ]
@@ -113,7 +112,7 @@ android {
     }
 
     appmetrica {
-        postApiKey = { applicationVariant -> localProperties['APPMETRICA_POST_API_KEY'] }
+        postApiKey = { applicationVariant -> secretProperties['APPMETRICA_POST_API_KEY'] }
         // or postApiKey = "Post Api key"
         enable = { applicationVariant -> true }    // Optional.
         mappingBuildTypes = ['release']            // Optional.
@@ -192,4 +191,6 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
     testImplementation 'org.mockito:mockito-core:4.11.0'
 //    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.0'
+
+    implementation 'com.github.AllanHasegawa.Tempo:tempo:1.3.0-alpha01'
 }

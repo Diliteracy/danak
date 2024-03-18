@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="او سنگ‌هایی را که در راه‌اش بودند شوت می‌کرد.">
+	<timings text="او سنگ‌هایی را که در راهش بودند شوت می‌کرد.">
 		<timing id="0" start="1.137777" end="2.1652687576619916" text="او" />
 		<timing id="1" start="3.390113" end="5.381247045604076" text="سنگ‌هایی" />
 		<timing id="2" start="7.51746" end="8.649433106575964" text="را" />
 		<timing id="3" start="10.478004" end="11.609986890734202" text="که" />
 		<timing id="4" start="12.66068" end="13.902959079826172" text="در" />
-		<timing id="5" start="15.11619" end="16.57906218816884" text="راه‌اش" />
+		<timing id="5" start="15.11619" end="16.57906218816884" text="راهش" />
 		<timing id="6" start="18.128979" end="19.742783290941073" text="بودند" />
 		<timing id="7" start="22.018321" end="23.15610942747959" text="شوت" />
 		<timing id="8" start="24.247437" end="25.47230122015692" text="می‌کرد." />

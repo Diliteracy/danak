@@ -6,17 +6,20 @@ import android.content.res.Resources
 import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
+import android.os.Environment
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import net.lingala.zip4j.ZipFile
 import net.lingala.zip4j.progress.ProgressMonitor
+import org.danakapp.danak.core.SessionData
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.logging.Level
 import java.util.logging.Logger
+
 
 object AssetUtils {
     lateinit var assetsRoot: File
@@ -261,17 +264,111 @@ object AssetUtils {
                 ProgressMonitor.Result.SUCCESS -> {
                     send(ExtractProgress.Completed)
                 }
+
                 ProgressMonitor.Result.ERROR -> {
                     send(ExtractProgress.Failed(progressMonitor.exception))
                 }
+
                 ProgressMonitor.Result.CANCELLED -> {
                     send(ExtractProgress.Cancelled)
                 }
+
                 else -> {}
             }
 
             awaitClose()
         }
+    }
+
+    fun getListOfMediaInDirectory(): List<File>? {
+        deleteEmptyFilesInPlayZoneVideoDirectory()
+        return playZoneMediaDirectory.listFiles()?.asList()
+            ?.filterNot { it.name.startsWith("thumb") || it.name.startsWith("doodle") }
+
+    }
+
+    fun deleteFileInDirectory(file: File): Boolean {
+        playZoneMediaDirectory.listFiles()?.asList()?.find { it == file }.let {
+            val isFileDeleted = file.delete()
+            if (isFileDeleted) {
+
+                getThumbOfFile(it)?.delete()
+            }
+            return isFileDeleted
+        }
+    }
+
+    fun getThumbOfFile(file: File?): File? {
+        return playZoneMediaDirectory.listFiles()?.asList()?.find {
+            it.name.contains(file!!.name.split(".").first()) &&
+                    it.name.contains(".jpg")
+        }
+    }
+
+
+    fun copyFileToDownloadDirectory(file: File): CopyFileState {
+        return copyTheFile(playZoneMediaDirectory.path, "/${file.name}", copyPath())
+
+    }
+
+    private fun copyTheFile(
+        inputPath: String,
+        inputFile: String,
+        outputPath: String
+    ): CopyFileState {
+        val inputStream: InputStream?
+        val out: OutputStream?
+        try {
+
+            val dir = File(outputPath)
+            if (!dir.exists()) {
+                dir.mkdirs()
+            }
+            inputStream = FileInputStream(inputPath + inputFile)
+            out = FileOutputStream(outputPath + inputFile)
+            val buffer = ByteArray(1024)
+            var read: Int
+            while (inputStream.read(buffer).also { read = it } != -1) {
+                out.write(buffer, 0, read)
+            }
+            inputStream.close()
+
+            out.flush()
+            out.close()
+
+            return CopyFileState.Copied
+        } catch (e: java.lang.Exception) {
+            return if (e.message?.contains("Permission denied") == true)
+                CopyFileState.PermissionDenied
+            else CopyFileState.Error
+
+        }
+    }
+
+    private fun isSdCardAvailable(): Boolean {
+        val isSDPresent = Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED
+        val isSDSupportedDevice = Environment.isExternalStorageRemovable()
+        return isSDPresent && isSDSupportedDevice
+    }
+
+    fun copyPath(): String {
+        val downloadDirectory =
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
+        val danakDirectory = "/Danak/"
+        val destinedDirectory = if (isSdCardAvailable()) (System.getenv("SECONDARY_STORAGE")
+            ?: downloadDirectory) + danakDirectory
+        else downloadDirectory + danakDirectory
+
+        if (!File(destinedDirectory).isDirectory)
+            File(destinedDirectory).mkdir()
+
+        return destinedDirectory
+    }
+
+    sealed class CopyFileState {
+        object Copied : CopyFileState()
+        object Error : CopyFileState()
+        object PermissionDenied : CopyFileState()
     }
 
     sealed class ExtractProgress {
@@ -281,3 +378,4 @@ object AssetUtils {
         object Cancelled : ExtractProgress()
     }
 }
+

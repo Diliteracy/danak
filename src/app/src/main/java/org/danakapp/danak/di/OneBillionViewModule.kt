@@ -16,6 +16,7 @@ import dagger.hilt.android.scopes.FragmentScoped
 import org.onebillion.FilamentModelRenderer
 import org.onebillion.ModelRenderer
 import org.onebillion.controller.OBMainViewController
+import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 import org.onebillion.opengl.OBGLView
 import org.onebillion.opengl.OBRenderer
 import java.util.concurrent.locks.ReentrantLock
@@ -78,5 +79,11 @@ object OneBillionViewModule {
         surfaceView.setBackgroundColor(Color.TRANSPARENT)
         surfaceView.holder.setFormat(PixelFormat.TRANSLUCENT)
         return surfaceView
+    }
+
+    @Provides
+    @FragmentScoped
+    fun provideOCDiagnosticsManager(): OC_DiagnosticsManager {
+        return OC_DiagnosticsManager()
     }
 }

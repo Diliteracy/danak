@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="یکی از آن‌ها به‌سوی بهاره آمد و از او خواست تا به کلاس‌اش بیاید.">
+	<timings text="یکی از آن‌ها به‌سوی بهاره آمد و از او خواست تا به کلاسش بیاید.">
 		<timing id="0" start="0" end="0.2967800453514739" text="یکی" />
 		<timing id="1" start="0.320725" end="0.48689342403628116" text="از" />
 		<timing id="2" start="0.5326077097505669" end="0.9287981859410431" text="آن‌ها" />
@@ -14,7 +14,7 @@
 		<timing id="9" start="3.186722" end="3.71156462585034" text="خواست" />
 		<timing id="10" start="3.91619" end="4.03374149659864" text="تا" />
 		<timing id="11" start="4.043173" end="4.16" text="به" />
-		<timing id="12" start="4.170158" end="4.776054421768707" text="کلاس‌اش" />
+		<timing id="12" start="4.170158" end="4.776054421768707" text="کلاسش" />
 		<timing id="13" start="4.788221" end="5.468299319727891" text="بیاید" />
 	</timings>
 </xml>

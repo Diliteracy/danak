@@ -1,10 +1,10 @@
 package scripts.word
 
+import Ui
 import io.FileRW
 import io.OpenFileDialog
 import scripts.Executable
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 import javax.swing.filechooser.FileNameExtensionFilter
 
 class UnitsXmlLineMaker : Executable {
@@ -15,13 +15,14 @@ class UnitsXmlLineMaker : Executable {
 
         ).checkAndOpen(OpenFileDialog.DefAddressEnum.CSV,            "Please select CSV", isDir = false,
             FileNameExtensionFilter("CSV FILES", "csv"))
-        val pathToText = OpenFileDialog(
-
-        ).open(            "Please select TEXT", isDir = false,
-            FileNameExtensionFilter("TEXT FILES", "txt"))
+        val pathToText = Ui.showOpenFileDialog(
+            "Please select TEXT",
+            isDir = false,
+            FileNameExtensionFilter("TEXT FILES", "txt")
+        )
 
         val maker = XmlLineMaker(FileRW(pathToCSV!!).readFileAsLines())
-        colorPrint("Please enter line numbers in this order: firstNumber secondNumber",ConsoleColors.GREEN_BOLD)
+        Ui.println("Please enter line numbers in this order: firstNumber secondNumber", Color.GREEN)
         while (true) {
             val (beginIndex, endIndex) = readInts()
             val textLines = FileRW(pathToText!!).readFileAsLines()

@@ -18,10 +18,12 @@ import org.onebillion.widget.OBPresenter;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     public static String ClassName = "LowBatteryMenu";
     private OBPresenter presenter;
+    private final AtomicBoolean isCharging = new AtomicBoolean(false);
 
     @Override
     public String sectionName() {
@@ -74,60 +76,66 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
                         parameters, true);
     }
 
-    public void showChargingCable() {
+    public void showChargingAnimation() {
         OBUtils.runOnOtherThread(() -> {
-            setStatus(STATUS_BUSY);
-            setTabletStatus(0);
+            isCharging.set(true);
+
+            presenter.speak(null, this);
+            walkPresenterOut();
+
+            if (isCharging.get())
+                setTabletStatus(0);
             try {
-                animateCharging();
+                if (isCharging.get())
+                    animateCharging();
             } catch (Exception e) {
                 e.printStackTrace();
             }
-//        try {
-//            if (!this._aborting)
-//                OBSystemsManager.sharedManager.screenLock();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-            setTabletStatus(-1);
-            setStatus(STATUS_IDLE);
         });
     }
 
 
-    public void showChargingCableWithPresenter() {
+    public void presenterAskForCharging() {
         OBUtils.runOnOtherThread(() -> {
+            isCharging.set(false);
 
-            setStatus(STATUS_BUSY);
+            setTabletStatus(1);
+            objectDict.get("cable").setRight(0);
 
-            walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
+            if (!isCharging.get())
+                walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"), true);
             try {
                 waitForSecs(0.3f);
-                presenter.speak(
-                        (List<Object>) (Object) getAudioForScene(
-                                "battery", "DEMO"), this);
+                if (!isCharging.get())
+                    presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "battery", "DEMO"), this);
                 waitForSecs(0.3f);
-                presenter.moveHandfromIndex(0, 4, 0.5);
+                if (!isCharging.get())
+                    presenter.moveHandfromIndex(0, 4, 0.5);
                 final OBSectionController controller = this;
-                OBUtils.runOnOtherThread(() -> presenter.speak(
-                        (List<Object>) (Object) getAudioForScene(
-                                "battery", "DEMO2"), controller));
+                if (!isCharging.get())
+                    OBUtils.runOnOtherThread(() -> presenter.speak(
+                            (List<Object>) (Object) getAudioForScene(
+                                    "battery", "DEMO2"), controller));
 
-                animateCable();
-
+                if (!isCharging.get())
+                    animateCable();
             } catch (Exception e) {
                 e.printStackTrace();
             }
 
-            walkPresenterOut();
+            if (!isCharging.get())
+                walkPresenterOut();
             try {
                 if (!this._aborting)
                     OBSystemsManager.sharedManager.screenLock();
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            setTabletStatus(-1);
-            setStatus(STATUS_IDLE);
+            if (!isCharging.get()) {
+                animateLowBattery();
+            }
         });
     }
 
@@ -142,7 +150,9 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
         for (int i = 0; i < 3; i++) {
             chargingLight.hide();
             waitForSecs(0.5);
-            chargingLight.show();
+            if (isCharging.get()) {
+                chargingLight.show();
+            }
             waitForSecs(0.5);
         }
     }
@@ -151,11 +161,29 @@ public class LowBatteryMenu extends OC_Menu implements ILowBatteryMenu {
     private void animateCable() throws Exception {
         OBControl cable = objectDict.get("cable");
         for (int i = 0; i < 3; i++) {
+            if (!isCharging.get()) {
+                cable.setRight(0);
+                cable.show();
+                PointF targetLoc = (PointF) cable.propertyValue("dest_loc");
+                OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(targetLoc, cable)), 2f, true, OBAnim.ANIM_EASE_OUT, this);
+                waitForSecs(1);
+            }
+        }
+        if (!isCharging.get())
             cable.setRight(0);
-            cable.show();
-            PointF targetLoc = (PointF) cable.propertyValue("dest_loc");
-            OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim(targetLoc, cable)), 2f, true, OBAnim.ANIM_EASE_OUT, this);
-            waitForSecs(1);
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    private void animateLowBattery() throws Exception {
+        OBGroup tablet = (OBGroup) objectDict.get("tablet");
+        OBControl lowLevelBattery = tablet.objectDict.get("level_1");
+        for (int i = 0; i < 3; i++) {
+            lowLevelBattery.hide();
+            waitForSecs(0.5);
+            if (!isCharging.get()) {
+                lowLevelBattery.show();
+            }
+            waitForSecs(0.5);
         }
     }
 

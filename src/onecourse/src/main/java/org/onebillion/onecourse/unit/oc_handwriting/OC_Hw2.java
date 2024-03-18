@@ -215,6 +215,7 @@ public class OC_Hw2 extends OC_Hw
     {
         presenterOpening();
 
+        animateLinesOn();
         loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(0.8f,1f,board.frame()),-30,0.5f,"DEMO2",0,0.3f);
         moveScenePointer(OB_Maths.locationForRect(0.6f,0.9f,board.frame()),-25,0.5f,"DEMO2",1,0.3f);
@@ -225,7 +226,6 @@ public class OC_Hw2 extends OC_Hw
         waitForSecs(0.5f);
 
         showLettersAndPlay();
-        animateLinesOn();
 
         moveScenePointer(OB_Maths.locationForRect(1f,1.05f,convertRectFromControl(guideGroup.bounds(),guideGroup)),-20,0.5f,"DEMO3",0,0.3f);
         playAudioScene("DEMO3",1,false);
@@ -246,6 +246,8 @@ public class OC_Hw2 extends OC_Hw
     public void demoNewWord() throws Exception
     {
 
+        animateLinesOn();
+        waitForSecs(0.3f);
         playAudioQueuedScene("DEMO",true);
         waitForSecs(0.3f);
         showPicture();
@@ -254,7 +256,6 @@ public class OC_Hw2 extends OC_Hw
         waitForSecs(0.5f);
         showLettersAndPlay();
 
-        animateLinesOn();
     }
 
 

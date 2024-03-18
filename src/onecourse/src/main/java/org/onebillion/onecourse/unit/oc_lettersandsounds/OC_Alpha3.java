@@ -168,7 +168,7 @@ public class OC_Alpha3 extends OC_Alpha
         loadPointer(POINTER_MIDDLE);
         OC_Generic.pointer_moveToRelativePointOnScreen(0.9f, 1.3f, 0f, 0.1f, true, this);
         //  q
-        OBControl box = boxes.get(lastBox - 1);
+        OBControl box = boxes.get(0);
         PointF position = OC_Generic.copyPoint(box.position());
         position.y += 0.75 * box.height();
         //
@@ -268,7 +268,7 @@ public class OC_Alpha3 extends OC_Alpha
             String letterAudioName = letters.get(i).toLowerCase();
             if (!letterAudioName.startsWith("alph_"))
             {
-                letterAudioName = String.format("alph_%s", letterAudioName);
+                letterAudioName = String.format("%salph_%s", getPresenterPrefix(), letterAudioName);
             }
             playAudioQueued(new ArrayList(Arrays.asList(letterAudioName)), false);
             //
@@ -359,7 +359,7 @@ public class OC_Alpha3 extends OC_Alpha
             String letterAudioName = letters.get(i).toLowerCase();
             if (!letterAudioName.startsWith("alph_"))
             {
-                letterAudioName = String.format("alph_%s", letterAudioName);
+                letterAudioName = String.format("%salph_%s", getPresenterPrefix(), letterAudioName);
             }
             playAudioQueued(new ArrayList(Arrays.asList(letterAudioName)), false);
             //

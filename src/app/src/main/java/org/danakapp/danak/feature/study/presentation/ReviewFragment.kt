@@ -129,8 +129,8 @@ class ReviewFragment : Fragment() {
                 launch {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
-                            is ReviewViewModel.ReviewUiEvents.ErrorStartingReview -> {}
-                            is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithPresenter -> {
+                            is ReviewViewModel.UiEvents.ErrorStartingReview -> {}
+                            is ReviewViewModel.UiEvents.ReadyForStartReviewWithPresenter -> {
                                 menu.resetStarBar(it.starColors.size)
                                 menu.setStarBarColors(it.starColors)
                                 menu.showStarBar()
@@ -146,7 +146,7 @@ class ReviewFragment : Fragment() {
                                     it.levelColors
                                 )
                             }
-                            is ReviewViewModel.ReviewUiEvents.ReadyForStartReviewWithoutPresenter -> {
+                            is ReviewViewModel.UiEvents.ReadyForStartReviewWithoutPresenter -> {
                                 menu.resetGrid(it.unitIcons)
                                 menu.showGrid()
 
@@ -154,7 +154,7 @@ class ReviewFragment : Fragment() {
 
                                 menu.setIconsStarColor(it.reviewedUnitIndexes, it.starColors)
                             }
-                            is ReviewViewModel.ReviewUiEvents.ReadyForStartUnit -> {
+                            is ReviewViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
@@ -177,10 +177,10 @@ class ReviewFragment : Fragment() {
                                     )
                                 )
                             }
-                            is ReviewViewModel.ReviewUiEvents.ReviewUnitCompleted -> {
+                            is ReviewViewModel.UiEvents.ReviewUnitCompleted -> {
                                 menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
                             }
-                            ReviewViewModel.ReviewUiEvents.ReadyForOpenPlayZone -> {
+                            ReviewViewModel.UiEvents.ReadyForOpenPlayZone -> {
                                 clearFragmentResult(Constants.PLAYZONE_REQUEST_KEY)
                                 setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("backButtonClicked", false)) {

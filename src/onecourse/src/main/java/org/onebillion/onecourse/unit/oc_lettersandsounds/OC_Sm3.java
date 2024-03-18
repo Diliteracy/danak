@@ -151,7 +151,11 @@ public class OC_Sm3 extends OC_Sm2
     public void setUpLabel(String tx)
     {
         Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
-        label = new OBLabel(tx,tf,textSize);
+        // mohammad: adding some random character while creating the label
+        // and then change the label's text to what it should be
+        // will fix cuts at the start or end of some words
+        label = new OBLabel("888" + tx + "888",tf,textSize);
+        label.setString(tx);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
         label.hide();

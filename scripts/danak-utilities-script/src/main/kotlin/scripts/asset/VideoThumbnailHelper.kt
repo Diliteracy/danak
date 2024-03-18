@@ -9,13 +9,12 @@ class VideoThumbnailHelper : Executable {
     
     override fun entryPoint() {
 
-        val img = OpenFileDialog().open(
+        val img = Ui.showOpenFileDialog(
                 "Select a Directory",
                 true, null
         )
 
-        val vid = OpenFileDialog(
-        ).open("Please select a video", isDir = false,
+        val vid = Ui.showOpenFileDialog("Please select a video", isDir = false,
                 FileNameExtensionFilter("mp4 FILES", "mp4"))
 
         val a: String? = vid?.substringAfterLast("/")

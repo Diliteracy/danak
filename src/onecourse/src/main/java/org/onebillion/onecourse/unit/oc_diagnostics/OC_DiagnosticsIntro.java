@@ -1,8 +1,9 @@
-/*
 package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import android.graphics.PointF;
+import android.os.Bundle;
 
+import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
@@ -14,10 +15,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-*/
 /**
  * Created by pedroloureiro on 03/05/2018.
- *//*
+ */
 
 
 public class OC_DiagnosticsIntro extends OC_Diagnostics
@@ -29,6 +29,7 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
     public void prepare()
     {
+        OC_DiagnosticsManager.getInstance().prepare();
         super.prepare();
         String endValue = parameters.get("end");
         endSequence = endValue != null && endValue.equals("true");
@@ -43,15 +44,9 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
             int totalQuestions = 10;
             String totalQuestionsParameter = parameters.get("questions");
             if (totalQuestionsParameter != null) totalQuestions = Integer.parseInt(totalQuestionsParameter);
-            //
-//            OCM_FatControlleunitsFromMasterlistr fatController = (OCM_FatController) MainActivity.mainActivity.fatController;
-            int thresholdWeek =1; */
-/*fatController.getCurrentWeek();*//*
 
-            String thresholdWeekParameter = parameters.get("week");
-            if (thresholdWeekParameter != null) thresholdWeek = Integer.parseInt(thresholdWeekParameter);
             //
-            OC_DiagnosticsManager.sharedManager().resetDiagnostics(totalQuestions, thresholdWeek, (String) params, fixedEvents, debugFlag);
+            OC_DiagnosticsManager.getInstance().resetDiagnostics(totalQuestions, (String) params, fixedEvents, debugFlag);
         }
         OBGroup presenterControl = (OBGroup) objectDict.get("presenter");
         if (presenterControl != null)
@@ -85,15 +80,19 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
     public void finishEvent()
     {
-//        if(MainActivity.mainActivity.fatController.getClass() == OCM_FatController.class)
-//        {
-//            OCM_FatController fatController = (OCM_FatController)MainActivity.mainActivity.fatController;
-//            fatController.completeEventWithStar(this,false);
-//        }
-//        else
-//        {
-            fin();
-//        }
+        try {
+            waitForSecs(0.3);
+            playAudioQueuedScene("finale", "DEMO", true);
+
+            Bundle additionalData = new Bundle();
+            List<String> remedialUnits = OC_DiagnosticsManager.getInstance().getRemedialUnits();
+            if (!remedialUnits.isEmpty()) {
+                additionalData.putStringArrayList("remedialUnits", new ArrayList<>(remedialUnits));
+            }
+            OBMainViewController.getInstance().sectionFin(this, additionalData);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void start()
@@ -109,7 +108,7 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
             else
             {
                 OBLogger.log("OC_DiagnosticsIntro --> fixed events detected --> loading first question");
-                OC_DiagnosticsManager.sharedManager().loadCurrentQuestion();
+                OC_DiagnosticsManager.getInstance().loadCurrentQuestion();
             }
         }
         else
@@ -150,14 +149,14 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
         PointF destPos = new PointF(bounds().width() + 2.5f * front.width(), currPos.y);
         presenter.walk(destPos);
         //
-        OC_DiagnosticsManager.sharedManager().loadCurrentQuestion();
+        OC_DiagnosticsManager.getInstance().loadCurrentQuestion();
     }
 
 
     public void demoexit() throws Exception
     {
         setStatus(STATUS_BUSY);
-        int wrongAnswers = OC_DiagnosticsManager.sharedManager().WrongAnswers();
+        int wrongAnswers = OC_DiagnosticsManager.getInstance().WrongAnswers();
         String audioScene = wrongAnswers == 0 ? "DEMO" : wrongAnswers == 1 ? "DEMO2" : wrongAnswers == 2 ? "DEMO3" : "DEMO4";
         List audioFiles = getAudioForScene(currentEvent(), audioScene);
         //
@@ -178,11 +177,8 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
 
 }
 
-*/
-/*
 
 
 
 
 
- */

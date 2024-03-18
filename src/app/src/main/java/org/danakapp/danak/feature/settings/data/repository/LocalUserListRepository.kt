@@ -1,5 +1,7 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import org.danakapp.danak.BuildConfig
+import org.danakapp.danak.core.cache.DeviceExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
@@ -30,7 +32,8 @@ class LocalUserListRepository @Inject constructor(
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
     @Api private val reportProgressApiService: ReportProgressApiService,
-    private val unitExtraDataManager: UnitExtraDataManager
+    private val unitExtraDataManager: UnitExtraDataManager,
+    private val deviceExtraDataManager: DeviceExtraDataManager
 ) : UserListRepository {
 
     /**
@@ -65,7 +68,9 @@ class LocalUserListRepository @Inject constructor(
                 userId,
                 unitList!!.id,
                 System.currentTimeMillis(),
-                true
+                false,
+                true,
+                0
             )
         )
     }
@@ -93,7 +98,8 @@ class LocalUserListRepository @Inject constructor(
     override suspend fun reportUsersProgress(deviceId: String) {
         val result = reportProgressApiService.sendProgressReport(
             ProgressReportDto(
-                tabletId = deviceId,
+                deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
+                androidId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
                         Triple(it.userUniversalId, it.userFirstName, it.userLastName)
@@ -105,10 +111,11 @@ class LocalUserListRepository @Inject constructor(
                             lastName = entry.key.third,
                             activities = entry.value.map {
                                 ActivityDto(
-                                    it.uniqueListName,
-                                    it.persianListName,
-                                    it.totalUnits,
-                                    it.completedUnits
+                                    uniqueListName = it.uniqueListName,
+                                    persianListName = it.persianListName,
+                                    totalUnitsCount = it.totalUnits,
+                                    completedUnitsCount = it.completedUnits,
+                                    appVersionName = BuildConfig.VERSION_NAME
                                 )
                             })
                     }
@@ -116,6 +123,9 @@ class LocalUserListRepository @Inject constructor(
         )
 
         // update local database by values returned from server
+        result.deviceUniversalId?.let {
+            deviceExtraDataManager.deviceUniversalId = it
+        }
         result.users.forEach { user ->
             user.activities.forEach { activity ->
                 val userEntity = getUserFromLocalDatabase(
@@ -146,7 +156,9 @@ class LocalUserListRepository @Inject constructor(
                                 userEntity.id,
                                 unitList.id,
                                 System.currentTimeMillis(),
-                                true
+                                false,
+                                true,
+                                0
                             )
                         )
                     }

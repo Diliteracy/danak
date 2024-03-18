@@ -60,7 +60,11 @@ public class OC_Generic_WordsEvent extends OC_Generic_Event
     public OBLabel action_setupLabel (String text)
     {
         Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
-        OBLabel label = new OBLabel(text, tf, applyGraphicScale(textSize));
+        // mohammad: adding some random character while creating the label
+        // and then change the label's text to what it should be
+        // will fix cuts at the start or end of some words
+        OBLabel label = new OBLabel("." + text + ".", tf, applyGraphicScale(textSize));
+        label.setString(text);
         label.setColour(Color.BLACK);
         label.setZPosition(OC_Generic.getNextZPosition(this));
         label.texturise(false, this);

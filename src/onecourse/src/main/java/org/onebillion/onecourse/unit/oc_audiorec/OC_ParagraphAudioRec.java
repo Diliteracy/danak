@@ -12,6 +12,7 @@ import org.onebillion.utils.OBUtils;
 import org.onebillion.utils.OB_Maths;
 import org.onebillion.widget.OBControl;
 import org.onebillion.widget.OBLabel;
+import org.onebillion.widget.OBTextLayer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -106,7 +107,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
 
     public String audioForSentence(int sno)
     {
-        return String.format("comp_%s_p_p_%s",currPassage.passageID,sno + 1);
+        return String.format("%scomp_%s_p_p_%s", getPresenterPrefix(), currPassage.passageID, sno + 1);
     }
 
     public void setUpPassage()
@@ -128,6 +129,15 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         passageLabel.sizeToBoundingBoxMaxWidth(textBox.width());
         passageLabel.setLeft(textBox.left());
         passageLabel.setTop(textBox.top());
+        OBTextLayer textLayer = (OBTextLayer)passageLabel.layer;
+        textLayer.justification = OBTextLayer.JUST_RIGHT;
+
+        passageLabel.setBounds(
+                passageLabel.bounds.left,
+                passageLabel.bounds.top,
+                textLayer.stLayout.getLineRight(0),
+                passageLabel.bounds.bottom
+        );
         RectF f = new RectF(passageLabel.frame());
         //f.bottom += textSize / 2; //Hack due to last line being lost
         passageLabel.setFrame(f);
@@ -250,7 +260,7 @@ public class OC_ParagraphAudioRec extends OC_AudioRecSection
         if(!OBUtils.getBooleanValue(parameters.get("example")))        highlightCurrentSentence();
         if(thePointer == null || thePointer.hidden)        loadPointer(POINTER_LEFT);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",0,0.3f);
-        moveScenePointer(OB_Maths.locationForRect(0.2f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);
+        moveScenePointer(OB_Maths.locationForRect(0.8f,0.2f,passageLabel.frame()),-25,0.5f,"DEMO",1,0.3f);
         moveScenePointer(OB_Maths.locationForRect(1.1f,0.9f,recordingButton.control.frame()),-30,0.5f,"DEMO",2,0.5f);
         thePointer.hide();
     }

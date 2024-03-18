@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
 	<creator program="KCIS-SavadD"/>
-	<timings text="اما الان گرم است و پونه خواب‌اش می‌آید. به‌زودی خواب‌اش می‌برد.">
+	<timings text="اما الان گرم است و پونه خوابش می‌آید. به‌زودی خوابش می‌برد.">
 		<timing id="0" start="0" end="0.30113378684807257" text="اما"/>
 		<timing id="1" start="0.35845804988662133" end="0.8337414965986395" text="الان"/>
 		<timing id="2" start="0.9614512471655329" end="1.2763718820861678" text="گرم"/>
 		<timing id="3" start="1.3866666666666667" end="1.8031746031746032" text="است"/>
 		<timing id="4" start="2.021882" end="2.2109750566893425" text="و"/>
 		<timing id="5" start="2.246944" end="2.746944" text="پونه"/>
-		<timing id="6" start="2.819047" end="3.3414965986394556" text="خواب‌اش"/>
+		<timing id="6" start="2.819047" end="3.3414965986394556" text="خوابش"/>
 		<timing id="7" start="3.4205895691609975" end="4.1440362811791385" text="می‌آید"/>
 		<timing id="8" start="5.339863" end="5.916734693877551" text="به‌زودی"/>
-		<timing id="9" start="6.108299" end="6.749750566893424" text="خواب‌اش"/>
+		<timing id="9" start="6.108299" end="6.749750566893424" text="خوابش"/>
 		<timing id="10" start="6.780226" end="7.56390022675737" text="می‌برد"/>
 	</timings>
 </xml>

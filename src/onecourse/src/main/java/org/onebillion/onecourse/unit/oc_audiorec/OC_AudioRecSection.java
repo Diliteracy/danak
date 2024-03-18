@@ -270,7 +270,11 @@ public class OC_AudioRecSection extends OC_SectionController
     public OBLabel labelForText(String text,OBFont font)
     {
         OBControl textBox = objectDict.get("textbox");
-        OBLabel label = new OBLabel(text,font);
+        // mohammad: adding some random character while creating the label
+        // and then change the label's text to what it should be
+        // will fix cuts at the start or end of some words
+        OBLabel label = new OBLabel("8888" + text + "8888",font);
+        label.setString(text);
         label.setColour(Color.BLACK);
         label.setPosition(textBox.position());
         label.hide();

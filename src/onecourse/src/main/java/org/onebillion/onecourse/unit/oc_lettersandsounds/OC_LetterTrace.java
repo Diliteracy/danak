@@ -50,6 +50,10 @@ public class OC_LetterTrace extends OC_LTrace
         OBPath swatch = (OBPath)objectDict.get("letterswatch");
         hiColour = swatch.fillColor();
         normalColour = paths.get(0).strokeColor();
+
+        // mohammad
+        setupLineForPersianWord(xboxes.get(0));
+
         for(OBPath p : paths)
         {
             p.setStrokeColor(normalColour);
@@ -266,6 +270,9 @@ public class OC_LetterTrace extends OC_LTrace
 
     public void demoa() throws Exception
     {
+        // mohammad
+        OBAnimationGroup.runAnims(List.of(OBAnim.propertyAnim("strokeEnd", 1, line)), 0.5f, true, OBAnim.ANIM_EASE_IN_EASE_OUT, this);
+
         List<OBAnim> anims = new ArrayList<>();
         for (OBControl obj : paths)
             anims.add(OBAnim.moveAnim((PointF) obj.propertyValue("origpos"),obj));

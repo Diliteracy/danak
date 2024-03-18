@@ -17,8 +17,8 @@ import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.LowBatteryMenu
 import org.onebillion.opengl.OBGLView
@@ -65,7 +65,8 @@ class BatteryFragment : Fragment() {
                                 R.id.startupFragment, false
                             )
                         }
-                        else -> {}
+
+                        BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {}
                     }
                 }
             }
@@ -79,10 +80,18 @@ class BatteryFragment : Fragment() {
             mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnSectionStartListener {
-            menu.showChargingCableWithPresenter()
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    viewModel.isCharging.collectLatest {
+                        if (it)
+                            menu.showChargingAnimation()
+                        else
+                            menu.presenterAskForCharging()
+                    }
+                }
+            }
         }
     }
-
 
     override fun onPause() {
         super.onPause()

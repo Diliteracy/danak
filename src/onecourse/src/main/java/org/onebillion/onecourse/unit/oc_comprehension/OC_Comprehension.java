@@ -2,6 +2,7 @@ package org.onebillion.onecourse.unit.oc_comprehension;
 
 import static org.onebillion.onecourse.unit.oc_prepr3.OC_PrepR3.LoadPassagesXML;
 import static org.onebillion.widget.OBLabel.OBLABEL_ALIGN_LEFT;
+import static org.onebillion.widget.OBLabel.OBLABEL_ALIGN_RIGHT;
 
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -17,6 +18,7 @@ import org.onebillion.widget.OBControl;
 import org.onebillion.widget.OBGroup;
 import org.onebillion.widget.OBLabel;
 import org.onebillion.widget.OBPresenter;
+import org.onebillion.widget.OBTextLayer;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -83,20 +85,13 @@ public class OC_Comprehension extends OC_SectionController
     {
         OBControl questionRect = objectDict.get("questionrect");
         OBLabel qlab = new OBLabel(tx,font);
-        qlab.setLineSpaceAdd(lineSpacing);
 
         qlab.setZPosition(10);
         qlab.setColour(Color.BLACK);
-        qlab.setAlignment(OBLABEL_ALIGN_LEFT);
 
         //qlab.setWrapped(true);
-        qlab.setMaxWidth(questionRect.width());
-        qlab.sizeToBoundingBox();
-        qlab.setLeft(questionRect.left());
+        qlab.setRight(questionRect.right());
         qlab.setTop(questionRect.top());
-        RectF f = qlab.frame();
-        //f.height() += 2; //Hack due to last line being lost
-        qlab.setFrame(f);
 
         return qlab;
     }
@@ -105,9 +100,7 @@ public class OC_Comprehension extends OC_SectionController
     {
         OC_PrepR3.Est3_Question qu = currPassage.questions.get(questionNo);
 
-        OBLabel tempLab = createQuestionLabelFromText("Ay");
         questionLabel = createQuestionLabelFromText(qu.questionText);
-        questionLabel.setBottom(tempLab.bottom());
         questionLabel.hide();
         attachControl(questionLabel);
 
@@ -117,9 +110,6 @@ public class OC_Comprehension extends OC_SectionController
         OBControl but1 = objectDict.get("button1");
         for(String ansstr : qu.answers)
         {
-            OBGroup but = (OBGroup) but1.copy();
-            but.show();
-            but.objectDict.get("normal").setShadow(0,0.1f,0,applyGraphicScale(3),Color.BLACK);
             OBLabel lab = new OBLabel(ansstr,font);
             lab.setZPosition(10);
             lab.setColour(Color.BLACK);
@@ -127,13 +117,18 @@ public class OC_Comprehension extends OC_SectionController
             lab.setAlignment(OBLABEL_ALIGN_LEFT);
             lab.sizeToBoundingBoxMaxWidth(rect.width());
 
+            OBGroup but = (OBGroup) but1.copy();
+            but.setRight(rect.right());
+            but.show();
+            but.objectDict.get("normal").setShadow(0,0.1f,0,applyGraphicScale(3),Color.BLACK);
+
             RectF bb = new RectF(lab.bounds());
             if (bb.width() < rect.width())
             {
                 bb.right = rect.width();
                 lab.setBounds(bb);
             }
-            lab.setLeft(rect.left());
+            lab.setRight(but.left() - but.width() / 2);
             lab.setTop(rect.top());
 
             OBGroup gp = new OBGroup(Arrays.asList(but,lab));
@@ -175,31 +170,12 @@ public class OC_Comprehension extends OC_SectionController
             c.hide();
             idx++;
         }
-        List<OBControl> allcontrols = new ArrayList<>(Arrays.asList((OBControl)questionLabel));
-        allcontrols.addAll(answerControls);
-        float minx = bounds() .width();
-        float maxx = 0;
-        for(OBControl c : allcontrols)
-        {
-            if(c.left() < minx)
-                minx = c.left();
-            if(c.right() > maxx)
-                maxx = c.right();
-        }
-        float margin = (bounds() .width() -(maxx - minx)) / 2;
-        float xdiff = margin - questionLabel.left();
-        for(OBControl c : allcontrols)
-        {
-            PointF pos = c.position();
-            pos.x += xdiff;
-            c.setPosition(pos);
-        }
     }
 
     public void replayAudio()
     {
         if(busyStatuses.contains(status()))
-        return;
+            return;
         if(currentEvent().equals("e"))
         {
             setStatus(status());
@@ -232,7 +208,7 @@ public class OC_Comprehension extends OC_SectionController
             long token = takeSequenceLockInterrupt(true);
             waitForSecs(0.3f);
             checkSequenceToken(token);
-            String fn = String.format("%s_%s_q%s_q",audioPrefix,currPassage.passageID,questionNo + 1);
+            String fn = String.format("%s%s_%s_q%s_q",getPresenterPrefix(),audioPrefix,currPassage.passageID,questionNo + 1);
             waitForSecs(0.3f);
             questionLabel.setColour(Color.RED);
             playAudioQueued(Arrays.asList((Object)fn),true);
@@ -268,7 +244,7 @@ public class OC_Comprehension extends OC_SectionController
 
      public OBConditionLock playAnswerNo(int answerno) throws Exception
     {
-        String fn = String.format("%s_%s_q%s_a_%s",audioPrefix,currPassage.passageID,questionNo + 1,answerno+1);
+        String fn =String.format("%s%s_%s_q%s_a%s",getPresenterPrefix(),audioPrefix,currPassage.passageID,questionNo + 1,answerno+1);
         return playAudioQueued(Arrays.asList((Object)fn),false);
     }
 
@@ -315,7 +291,7 @@ public class OC_Comprehension extends OC_SectionController
             waitForSecs(0.3f);
             if(playQuestionAudio)
             {
-                String fn = String.format("%s_%s_q%s_q",audioPrefix,currPassage.passageID,questionNo + 1);
+                String fn = String.format("%s%s_%s_q%s_q",getPresenterPrefix(),audioPrefix,currPassage.passageID,questionNo + 1);
                 playSfxAudio("newquestion",false);
                 questionLabel.show();
                 waitForSecs(0.3f);

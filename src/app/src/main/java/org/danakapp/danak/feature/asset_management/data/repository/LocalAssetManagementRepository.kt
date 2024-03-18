@@ -14,17 +14,6 @@ import javax.inject.Inject
 class LocalAssetManagementRepository @Inject constructor(
     private val assetsExtraDataManager: AssetsExtraDataManager
 ) : AssetManagementRepository {
-
-    /**
-     * Checks if the assets are ready for use.
-     * @return A boolean indicating whether the assets are ready or not.
-     */
-    override fun areAssetsReady(): Boolean {
-        return assetsExtraDataManager.neededAssets.isEmpty() &&
-                assetsExtraDataManager.unneededAssets.isEmpty() &&
-                assetsExtraDataManager.lastInstalledVersionCode == BuildConfig.VERSION_CODE
-    }
-
     /**
      * Returns a list of available assets delivery types.
      * @return A list of AssetsDeliveryType objects representing the available delivery types.

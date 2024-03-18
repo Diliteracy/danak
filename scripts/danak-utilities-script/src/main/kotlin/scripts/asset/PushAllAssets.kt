@@ -1,8 +1,8 @@
 package scripts.asset
 
+import Ui
 import scripts.Executable
-import utils.ConsoleColors
-import utils.colorPrint
+import java.awt.Color
 
 class PushAllAssets(val assetCommands: AssetCommands) : Executable {
     override fun entryPoint() {
@@ -13,6 +13,6 @@ class PushAllAssets(val assetCommands: AssetCommands) : Executable {
         assetCommands.copyAssetsToInternalStorage()
         assetCommands.removeAssetsFromTempDirectory()
 
-        colorPrint("Done!", ConsoleColors.BLUE_BOLD)
+        Ui.println("Done!", Color.BLUE)
     }
 }

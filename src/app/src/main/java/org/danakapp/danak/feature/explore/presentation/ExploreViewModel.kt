@@ -11,11 +11,10 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.danakapp.danak.core.Resource
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.feature.explore.domain.model.Unit
 import org.danakapp.danak.feature.explore.domain.usecase.GetExploreUnits
 import org.danakapp.danak.feature.explore.domain.usecase.GetPagesCount
-import org.danakapp.danak.feature.explore.domain.model.Unit
 import javax.inject.Inject
 
 /**
@@ -55,12 +54,12 @@ class ExploreViewModel @Inject constructor(
                 val sessionData = stateHandle.get<SessionData>("sessionData")!!
                 val listId = sessionData.activeList!!.id
                 val unitsPerSession = sessionData.activeList!!.unitCountPerSession
-                when (val resource = getPagesCount(listId, unitsPerSession)) {
-                    is Resource.Error -> {}
-                    is Resource.Loading -> {}
-                    is Resource.Success -> {
-                        result = resource.data!!
+                when (val usecaseResult = getPagesCount(listId, unitsPerSession)) {
+                    is GetPagesCount.State.Succeed -> {
+                        result = usecaseResult.pageCount
                     }
+
+                    is GetPagesCount.State.Failed -> {}
                 }
             }
             return result
@@ -111,18 +110,17 @@ class ExploreViewModel @Inject constructor(
 
         viewModelScope.launch {
             when (val result = getExploreUnits(listId, pageNumber, unitsPerSession)) {
-                is Resource.Error -> {}
-                is Resource.Loading -> {}
-                is Resource.Success -> {
-                    _units.value = result.data!!.map {
+                is GetExploreUnits.State.Succeed -> {
+                    _units.value = result.units.map {
                         it.icon = getStudyUnitSmallIconPath(it.icon)
                         it
                     }
                 }
+
+                is GetExploreUnits.State.Failed -> {}
             }
         }
     }
-
 
     /**
      * Handles the click event on a unit icon.
@@ -167,7 +165,7 @@ class ExploreViewModel @Inject constructor(
      * @return The path for the small study unit icon.
      */
     private fun getStudyUnitSmallIconPath(iconName: String): String {
-        return "masterlists/community_fa/icons/${iconName}_small.png"
+        return "masterlists/icons/${iconName}_small.png"
     }
 
     sealed class UiEvents {

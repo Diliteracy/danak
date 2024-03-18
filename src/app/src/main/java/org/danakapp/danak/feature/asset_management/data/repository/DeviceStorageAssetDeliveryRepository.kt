@@ -2,20 +2,22 @@ package org.danakapp.danak.feature.asset_management.data.repository
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.asset.AssetUtils
-import org.danakapp.danak.core.cache.AssetFile
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.FirstInstallationAssetsInfoDto
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.toAssetInfo
+import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
+import org.danakapp.danak.feature.asset_management.data.toAssetFile
+import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
-import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationStatus
+import org.danakapp.danak.feature.asset_management.domain.model.AssetListInfo
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationState
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
-import java.io.File
 import javax.inject.Inject
 
 /**
@@ -24,7 +26,6 @@ import javax.inject.Inject
  *
  * @property assetsExtraDataManager The manager for handling extra data related to assets.
  * @property unitExtraDataManager The manager for handling extra data related to units.
- *
  */
 class DeviceStorageAssetDeliveryRepository @Inject constructor(
     private val assetsExtraDataManager: AssetsExtraDataManager,
@@ -43,20 +44,20 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
     /**
      * Retrieves asset information for needed and unneeded assets stored on the device.
      *
-     * @return A list of {@link AssetInfo} objects containing information about the assets.
-     *
-     * @throws IOException if an error occurs while reading the zip file containing the assets.
-     * @throws JsonSyntaxException if an error occurs while parsing the JSON asset information.
+     * @return object containing information about the assets.
      */
-    override suspend fun retrieveAssetsInfo(): List<AssetInfo> {
+    override suspend fun retrieveAssetsInfo(): AssetListInfo {
         val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
         val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
         if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
-            return storedNeededAssetsInfo.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = false)
-            } + storedUnneededAssetsInfo.map {
-                AssetInfo(checksum = it.checksum, path = it.path, shouldDelete = true)
-            }
+            return AssetListInfo(
+                neededAssets = storedNeededAssetsInfo.map {
+                    it.toAssetInfo()
+                },
+                unneededAssets = storedUnneededAssetsInfo.map {
+                    it.toAssetInfo()
+                }
+            )
         }
 
         val zipFile =
@@ -67,35 +68,27 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
             filePath = "D_${BuildConfig.VERSION_CODE}.json"
         )
         val gson = Gson()
-        val type = object : TypeToken<FirstInstallationAssetsInfoDto>() {}.type
-        val assetsInfo = gson.fromJson<FirstInstallationAssetsInfoDto>(assetsInfoString, type)
+        val type = object : TypeToken<RequiredAssetsInfoDto>() {}.type
+        val assetsInfo = gson.fromJson<RequiredAssetsInfoDto>(assetsInfoString, type)
 
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
         assetsExtraDataManager.addAssetsToNeededAssets(
             assetsInfo.files.map {
-                AssetFile(path = it.path, checksum = it.checksum)
+                it.toAssetFile()
             }
         )
-        assetsExtraDataManager.addAssetsToUnneededAssets(
-            assetsExtraDataManager.availableAssetsOnDevice
-        )
-        assetsExtraDataManager.removeAllAssetsFromAvailableAssetsOnDevice()
 
-        return assetsInfo.files.map { it.toAssetInfo(shouldDelete = false) }
+        return AssetListInfo(
+            neededAssets = assetsInfo.files.map { it.toAssetInfo() },
+            unneededAssets = emptyList()
+        )
     }
 
 
     /**
      * Installs the needed assets on the device.
-     *
-     * @param assets A list of {@link AssetInfo} objects containing information about the assets to be installed.
-     *
-     * @throws IOException if an error occurs while extracting the assets from the zip file.
-     * @throws CancellationException if the installation process is cancelled.
      */
-    override suspend fun installNeededAssets(assets: List<AssetInfo>) = channelFlow {
-        var assetsInstallationStatus = AssetsInstallationStatus(0, 0)
-
+    override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         val zipFile =
             AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
         AssetUtils.extractDirectoryFromZipFile(
@@ -106,27 +99,33 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
         ).collectLatest {
             when (it) {
                 is AssetUtils.ExtractProgress.InProgress -> {
-                    assetsInstallationStatus =
-                        assetsInstallationStatus.copy(
+                    send(
+                        AssetsInstallationState.Installing(
                             percentage = it.progressPercentage.toFloat()
                         )
-                    send(assetsInstallationStatus)
-                }
-                AssetUtils.ExtractProgress.Completed -> {
-                    assetsExtraDataManager.addAssetsToAvailableAssetsOnDevice(
-                        assetsExtraDataManager.neededAssets
                     )
+                }
+
+                AssetUtils.ExtractProgress.Completed -> {
                     assetsExtraDataManager.removeAllAssetsFromNeededAssets()
                     assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
                     zipFile.delete()
                     unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-                    this.close()
+                    send(
+                        AssetsInstallationState.Completed
+                    )
                 }
+
                 is AssetUtils.ExtractProgress.Failed -> {
-                    throw it.error
+                    send(
+                        AssetsInstallationState.Failed(it.error)
+                    )
                 }
+
                 AssetUtils.ExtractProgress.Cancelled -> {
-                    this.close()
+                    send(
+                        AssetsInstallationState.Failed(Exception("Cancelled!"))
+                    )
                 }
             }
         }
@@ -135,16 +134,15 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
 
     /**
      * Deletes the unneeded assets from the device.
-     *
-     * @param assets A list of {@link AssetInfo} objects containing information about the assets to be deleted.
      */
-    override suspend fun deleteUnneededAssets(assets: List<AssetInfo>) {
-        // delete all asset files on device
-        AssetUtils.assetsRoot.deleteRecursively()
-        AssetUtils.assetsRoot.mkdirs()
+    override suspend fun deleteAssets(assets: List<AssetInfo>) {
+        withContext(Dispatchers.IO) {
+            // delete all asset files on device
+            AssetUtils.assetsRoot.deleteRecursively()
+            AssetUtils.assetsRoot.mkdirs()
 
-        // remove assets' info from shared preferences
-        assetsExtraDataManager.removeAllAssetsFromAvailableAssetsOnDevice()
-        assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
+            // remove assets' info from shared preferences
+            assetsExtraDataManager.removeAllAssetsFromUnNeededAssets()
+        }
     }
 }

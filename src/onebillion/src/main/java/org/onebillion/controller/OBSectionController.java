@@ -27,6 +27,7 @@ import android.util.Log;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -47,7 +48,6 @@ import org.onebillion.thread.OBConditionLock;
 import org.onebillion.thread.OBRunnableSyncUI;
 import org.onebillion.thread.OBRunnableUI;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUserPressedBackException;
 import org.onebillion.utils.OBUtils;
@@ -138,6 +138,7 @@ public class OBSectionController extends OBViewController {
     private String saveLanguage;
 
     String presenterPrefix = "";
+    String numbersPresenterPrefix = null;
 
     public float topColour[] = {1, 1, 1, 1};
     float bottomColour[] = {1, 1, 1, 1};
@@ -349,7 +350,10 @@ public class OBSectionController extends OBViewController {
             if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) return fullPath;
         }
         // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                fileName,
+                new Exception(fileName + " not found."));
         if (fileName.endsWith(".ogg")) {
             return "placeholders/placeholder_ogg.ogg";
         } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
@@ -457,6 +461,14 @@ public class OBSectionController extends OBViewController {
         String presenterName = parameters.get("presenterName");
         presenterPrefix = presenterName == null
                 || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_";
+
+        String numbersPresenterName = parameters.get("numbersPresenterName");
+        if (numbersPresenterName != null) {
+            numbersPresenterPrefix =
+                    numbersPresenterName.isEmpty() ? "" : numbersPresenterName.toLowerCase() + "_";
+        } else {
+            numbersPresenterPrefix = null;
+        }
 
         eventsDict = loadXML(getConfigPath(sectionName() + ".xml"));
         loadAudioXML(getConfigPath(sectionAudioName() + "audio.xml"));
@@ -1514,7 +1526,11 @@ public class OBSectionController extends OBViewController {
     void _playAudio(String fileName) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             if (fileName != null && (fileName.startsWith("n_") || fileName.startsWith("plc")))
-                OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+                if (numbersPresenterPrefix != null) {
+                    OBAudioManager.audioManager.startPlaying(numbersPresenterPrefix + fileName);
+                } else {
+                    OBAudioManager.audioManager.startPlaying(presenterPrefix + fileName);
+                }
             else
                 OBAudioManager.audioManager.startPlaying(fileName);
         } else {
@@ -2234,7 +2250,7 @@ public class OBSectionController extends OBViewController {
             if (ksc.startsWith("_"))
                 continue;
 
-            Map<String, List> scene = (Map<String, List>) getAudioScene(ksc);
+            Map<String, List> scene = (Map<String, List>) audioScenes.get(ksc);
             Set<String> ks = new HashSet<>();
             ks.addAll(scene.keySet());
             //
@@ -2319,6 +2335,10 @@ public class OBSectionController extends OBViewController {
         t.preScale(r.width(), r.height());
         p.transformByMatrix(t);
         return p;
+    }
+
+    public String getPresenterPrefix() {
+        return presenterPrefix;
     }
 }
 
