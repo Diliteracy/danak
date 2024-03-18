@@ -3,8 +3,8 @@
 	<creator program="KCIS-SavadD" />
 	<timings text="عروس یک دسته‌گل در دستش دارد">
 		<timing id="0" start="0.069659" end="0.8707482993197279" text="عروس" />
-		<timing id="1" start="0.946213" end="1.340952380952381" text="یک" />
-		<timing id="2" start="1.370706" end="2.536780045351474" text="دسته‌گل" />
+		<timing id="1" start="0.946213" end="1.320952380952381" text="یک" />
+		<timing id="2" start="1.410706" end="2.536780045351474" text="دسته‌گل" />
 		<timing id="3" start="2.652879" end="2.9605442176870747" text="در" />
 		<timing id="4" start="3.006984" end="3.767437641723356" text="دستش" />
 		<timing id="5" start="3.854512" end="5.079365079365079" text="دارد" />
