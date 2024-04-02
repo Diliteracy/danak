@@ -14,8 +14,8 @@ import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.R
 import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
 import org.danakapp.danak.feature.asset_management.domain.model.AssetInfo
-import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetListInfo
+import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsInstallationState
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import javax.inject.Inject
@@ -47,36 +47,32 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
      * @return object containing information about the assets.
      */
     override suspend fun retrieveAssetsInfo(): AssetListInfo {
-        val storedNeededAssetsInfo = assetsExtraDataManager.neededAssets
-        val storedUnneededAssetsInfo = assetsExtraDataManager.unneededAssets
-        if (storedNeededAssetsInfo.isNotEmpty() || storedUnneededAssetsInfo.isNotEmpty()) {
-            return AssetListInfo(
-                neededAssets = storedNeededAssetsInfo.map {
-                    it.toAssetInfo()
-                },
-                unneededAssets = storedUnneededAssetsInfo.map {
-                    it.toAssetInfo()
-                }
-            )
-        }
+        val currentVersionCode = BuildConfig.VERSION_CODE
 
         val zipFile =
-            AssetUtils.getFileFromExternalFilesDirectory("${BuildConfig.VERSION_CODE}.zip")
+            AssetUtils.getFileFromExternalFilesDirectory("$currentVersionCode.zip")
         val assetsInfoString = AssetUtils.readTextFileFromZipFile(
             zipFile = zipFile,
             zipPassword = BuildConfig.ASSETS_PASSWORD,
-            filePath = "D_${BuildConfig.VERSION_CODE}.json"
+            filePath = "D_$currentVersionCode.json"
         )
         val gson = Gson()
         val type = object : TypeToken<RequiredAssetsInfoDto>() {}.type
         val assetsInfo = gson.fromJson<RequiredAssetsInfoDto>(assetsInfoString, type)
 
         assetsExtraDataManager.totalAssetsSize = assetsInfo.size
+        assetsExtraDataManager.addAssetsToRequiredAssets(
+            assetsInfo.files.map {
+                it.toAssetFile()
+            }
+        )
         assetsExtraDataManager.addAssetsToNeededAssets(
             assetsInfo.files.map {
                 it.toAssetFile()
             }
         )
+
+        assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = currentVersionCode
 
         return AssetListInfo(
             neededAssets = assetsInfo.files.map { it.toAssetInfo() },
@@ -114,18 +110,21 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
                     send(
                         AssetsInstallationState.Completed
                     )
+                    this.close()
                 }
 
                 is AssetUtils.ExtractProgress.Failed -> {
                     send(
                         AssetsInstallationState.Failed(it.error)
                     )
+                    this.close()
                 }
 
                 AssetUtils.ExtractProgress.Cancelled -> {
                     send(
                         AssetsInstallationState.Failed(Exception("Cancelled!"))
                     )
+                    this.close()
                 }
             }
         }

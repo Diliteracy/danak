@@ -171,6 +171,7 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
                 .setContentTitle(
                     applicationContext.getString(R.string.finish_installation)
                 )
+                .setContentText(null)
                 .build()
         )
     }
