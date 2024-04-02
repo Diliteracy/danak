@@ -146,6 +146,26 @@ class UserManagementFragment : Fragment() {
                                 alert.show()
                             }
 
+                            is UserManagementViewModel.UiEvents.DeviceAlreadyRegistered -> {
+                                val alert: AlertDialog.Builder =
+                                    AlertDialog.Builder(requireContext())
+                                val edittext = EditText(requireActivity())
+                                edittext.setText(it.deviceId)
+                                alert.setMessage(getString(R.string.settings_password))
+                                alert.setView(edittext)
+                                alert.setPositiveButton(
+                                    getString(R.string.submit)
+                                ) { _, _ ->
+                                    val password = edittext.text.toString()
+                                    val androidId = Settings.Secure.getString(
+                                        requireContext().contentResolver,
+                                        Settings.Secure.ANDROID_ID
+                                    )
+                                    viewModel.registerDeviceInServer(password, androidId)
+                                }
+                                alert.show()
+                            }
+
                             UserManagementViewModel.UiEvents.DeviceRegistered -> {
                                 Toast.makeText(
                                     requireContext(),

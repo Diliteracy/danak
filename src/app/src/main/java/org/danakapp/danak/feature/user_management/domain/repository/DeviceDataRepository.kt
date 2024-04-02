@@ -28,4 +28,11 @@ interface DeviceDataRepository {
      * @param deviceId The device ID.
      */
     fun setDeviceRegistered(deviceId: String)
+
+    /**
+     * Retrieves device id if it is set.
+     *
+     * @return device id if it is set, otherwise null.
+     */
+    fun getDeviceId(): String?
 }
