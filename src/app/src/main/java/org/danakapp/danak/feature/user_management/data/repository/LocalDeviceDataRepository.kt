@@ -52,4 +52,13 @@ class LocalDeviceDataRepository @Inject constructor(
     override fun setDeviceRegistered(deviceId: String) {
         deviceExtraDataManager.deviceIdentifier = deviceId
     }
+
+    /**
+     * Retrieves device id if it is set.
+     *
+     * @return device id if it is set, otherwise null.
+     */
+    override fun getDeviceId(): String? {
+        return deviceExtraDataManager.deviceIdentifier
+    }
 }

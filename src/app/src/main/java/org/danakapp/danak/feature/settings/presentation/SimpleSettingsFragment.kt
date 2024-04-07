@@ -55,6 +55,8 @@ class SimpleSettingsFragment : Fragment() {
             view.findViewById<TextInputEditText>(R.id.et_advanced_settings_answer)
         val submitButton = view.findViewById<MaterialButton>(R.id.bt_settings_submit)
 
+        activeUserNameTextView.isSelected = true
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {

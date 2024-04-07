@@ -1,8 +1,10 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
+import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.hilt.work.HiltWorker
@@ -95,14 +97,17 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                         InstallAssetsOnline.State.Preparing -> {
                             notifyPreparingState()
                         }
+
                         is InstallAssetsOnline.State.Installing -> {
                             notifyInstallingState(it.installedAssetsSize, it.totalAssetsSize)
                         }
+
                         InstallAssetsOnline.State.Completed -> {
                             notifyCompletedState()
 
                             result = Result.success()
                         }
+
                         is InstallAssetsOnline.State.Failed -> {
                             notifyFailedState(it.throwable)
 
@@ -137,14 +142,12 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
-                    .setProgress(0, 0, true)
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setContentTitle(applicationContext.getString(R.string.installing_assets))
+                .setProgress(0, 0, true)
+                .build()
         )
     }
 
@@ -168,25 +171,23 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setProgress(
-                        100,
-                        (installedAssetsSize * 100 / totalAssetsSize).toInt(),
-                        false
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setProgress(
+                    100,
+                    (installedAssetsSize * 100 / totalAssetsSize).toInt(),
+                    false
+                )
+                .setContentTitle(applicationContext.getString(R.string.installing_assets))
+                .setContentText(
+                    applicationContext.getString(
+                        R.string.installation_progress,
+                        installedAssetsSize / 1024 / 1024,
+                        totalAssetsSize / 1024 / 1024
                     )
-                    .setContentTitle(applicationContext.getString(R.string.installing_assets))
-                    .setContentText(
-                        applicationContext.getString(
-                            R.string.installation_progress,
-                            installedAssetsSize / 1024 / 1024,
-                            totalAssetsSize / 1024 / 1024
-                        )
-                    )
-                    .build()
-            )
+                )
+                .build()
         )
     }
 
@@ -199,19 +200,17 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
      * @throws Exception if there is an error during the notification process.
      */
     private suspend fun notifyCompletedState() {
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setProgress(0, 0, false)
-                    .setContentTitle(
-                        applicationContext.getString(R.string.finish_installation)
-                    )
-                    .setContentText(null)
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setProgress(0, 0, false)
+                .setContentTitle(
+                    applicationContext.getString(R.string.finish_installation)
+                )
+                .setContentText(null)
+                .build()
         )
     }
 
@@ -233,19 +232,36 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             .build()
         setProgress(data)
 
-        setForeground(
-            ForegroundInfo(
-                Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
-                progressNotification
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setProgress(0, 0, false)
-                    .setContentTitle(
-                        applicationContext.getString(R.string.error_install_assets)
-                    )
-                    .setContentText(null)
-                    .build()
-            )
+        setForegroundNotification(
+            notificationId = Constants.ASSETS_INSTALLATION_PROGRESS_NOTIFICATION_ID,
+            notification = progressNotification
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setProgress(0, 0, false)
+                .setContentTitle(
+                    applicationContext.getString(R.string.error_install_assets)
+                )
+                .setContentText(null)
+                .build()
         )
+    }
+
+    private suspend fun setForegroundNotification(notificationId: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            setForeground(
+                ForegroundInfo(
+                    notificationId,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                )
+            )
+        } else {
+            setForeground(
+                ForegroundInfo(
+                    notificationId,
+                    notification
+                )
+            )
+        }
     }
 }

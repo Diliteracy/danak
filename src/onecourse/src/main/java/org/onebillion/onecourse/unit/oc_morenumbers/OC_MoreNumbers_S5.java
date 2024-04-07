@@ -70,7 +70,7 @@ public class OC_MoreNumbers_S5 extends OC_SectionController
             control.setProperty("startcol",standardColour);
             colourObj((OBGroup)control, false);
             OC_MoreNumbers_Additions.insertIntoGroup((OBGroup)control,OBUtils.getIntValue((String)control.attributes().get("num")),
-                    120*control.height()/300.0f, Color.BLACK, OB_Maths.locationForRect(0.5f,0.3f,control.frame()), this);
+                    95*control.height()/300.0f, Color.BLACK, OB_Maths.locationForRect(0.5f,0.3f,control.frame()), this);
             control.setZPosition ( 2);
             PointF loc = OBMisc.copyPoint(control.position());
             loc.y = loc.y + bounds().height() * 0.5f * (indexes.get(index++) +2);

@@ -3,8 +3,10 @@ package org.onebillion.onecourse.unit.oc_lettersandsounds;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.graphics.Typeface;
 import android.view.View;
 
+import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.media.OBAudioManager;
@@ -35,7 +37,7 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
 {
     protected static final float FIRST_REMINDER_DELAY = 6.0f;
     protected static final float SECOND_REMINDER_DELAY = 4.0f;
-
+    private static final int PART_MARGIN = 5;
 
     List<List<OBPhoneme>> words;
     List<OBLabel> labels;
@@ -177,7 +179,20 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
             OBPhoneme word = set.get(i - 1);
             if (word != null)
             {
-                OBLabel label = action_setupLabel(word.text);
+                Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
+                // mohammad: adding some random character while creating the label
+                // and then change the label's text to what it should be
+                // will fix cuts at the end of some words
+                OBLabel label = new OBLabel(word.text + "88", tf, applyGraphicScale(textSize));
+                label.setString(word.text);
+                label.setColour(Color.BLACK);
+                label.setZPosition(OC_Generic.getNextZPosition(this));
+                label.texturise(false, this);
+                //
+                label.hide();
+                label.disable();
+                attachControl(label);
+
                 labels.add(label);
                 OBControl marker = objectDict.get(String.format("pos_%s_%s", wordsPerSet, i));
                 label.setPosition(new PointF(midWayX, marker.position().y));
@@ -479,19 +494,37 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         OBLabel label = action_getCorrectLabel();
         //
         List<OBPhoneme> breakdown = correctAnswer.phonemesPersian();
+        List<OBLabel> partLabels = new ArrayList<>();
+        label.hide();
+        float totalWidth = 0f;
+        for (OBPhoneme sound : breakdown) {
+            OBLabel partLabel = new OBLabel(sound.text, label.typeface(), label.fontSize());
+            totalWidth += partLabel.width();
+        }
+        float partRight = label.position().x + (totalWidth / 2) + PART_MARGIN;
+        for (OBPhoneme sound : breakdown) {
+            OBLabel partLabel = new OBLabel(sound.text, label.typeface(), label.fontSize());
+            partLabel.setPosition(label.position());
+            partLabel.setRight(partRight);
+            partLabel.show();
+            attachControl(partLabel);
+            partLabels.add(partLabel);
+            partRight -= partLabel.width() + PART_MARGIN;
+        }
         //
         String filename = new String(correctAnswer.audio()).replace("fc_", "fc_let_");
         AssetFileDescriptor fd = OBAudioManager.audioManager.getAudioPathFD(filename);
         if (fd == null)
         {
-            Integer startRange = 0;
-            //
-            for (OBPhoneme sound : breakdown)
+            for (int i = 0 ; i < partLabels.size() ; i++)
             {
+                OBPhoneme sound = breakdown.get(i);
                 playAudio(sound.audio());
                 //
-                Integer endRange = startRange + sound.text.length();
-                action_highlightWord(correctAnswer, label, startRange, endRange, true);
+                if (i > 0) {
+                    partLabels.get(i - 1).setColour(Color.BLACK);
+                }
+                partLabels.get(i).setColour(Color.RED);
                 //
                 avatarShowMouthFrameForText(sound.text, false);
                 waitForSecs(0.3);
@@ -505,8 +538,6 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 if (_aborting) return;
                 //
                 avatarShowMouthFrame("mouth_2");
-                //
-                startRange += sound.text.length();
             }
         }
         else
@@ -514,10 +545,10 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
             playAudio(filename);
             //
             Double startTime = OC_Generic.currentTime();
-            Integer startRange = 0;
             //
-            for (OBPhoneme sound : breakdown)
+            for (int i = 0 ; i < partLabels.size() ; i++)
             {
+                OBPhoneme sound = breakdown.get(i);
                 Double timeStart = (Double) sound.timings.get(0);
                 Double timeEnd = (Double) sound.timings.get(1);
                 //
@@ -525,17 +556,11 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 Double waitTime = timeStart - currTime;
                 if (waitTime > 0.0) waitForSecs(waitTime);
                 if (_aborting) return;
-                //
-                Integer endRange = startRange + sound.text.length();
 
-                // mohammad: skip space and half-space
-                String text = correctAnswer.text.substring(startRange, endRange);
-                if (text.equals("\u200c") || text.equals(" ")) {
-                    startRange++;
-                    endRange++;
+                if (i > 0) {
+                    partLabels.get(i - 1).setColour(Color.BLACK);
                 }
-
-                action_highlightWord(correctAnswer, label, startRange, endRange, true);
+                partLabels.get(i).setColour(Color.RED);
                 //
                 avatarShowMouthFrameForText(sound.text, false);
                 waitForSecs(0.3);
@@ -551,14 +576,16 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 if (_aborting) return;
                 //
                 avatarShowMouthFrame("mouth_2");
-                //
-                startRange += sound.text.length();
             }
             waitAudio();
             if (_aborting) return;
         }
         //
-        action_highlightWord(correctAnswer, label, 0, correctAnswer.text.length(), false);
+        for (OBLabel partLabel : partLabels) {
+            partLabel.hide();
+            detachControl(partLabel);
+        }
+        label.show();
         avatarShowMouthFrame("mouth_0");
         //
         waitForSecs(0.3);
@@ -567,7 +594,6 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         avatarSay_word(true);
         //
         waitForSecs(0.3);
-        if (_aborting) return;
     }
 
 
@@ -579,15 +605,32 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
             OBLabel label = action_getCorrectLabel();
             //
             List<OBSyllable> breakdown = correctAnswer.syllables();
+            List<OBLabel> partLabels = new ArrayList<>();
+            label.hide();
+            float totalWidth = 0f;
+            for (OBPhoneme sound : breakdown) {
+                OBLabel partLabel = new OBLabel(sound.text, label.typeface(), label.fontSize());
+                totalWidth += partLabel.width();
+            }
+            float partRight = label.position().x + (totalWidth / 2) + PART_MARGIN;
+            for (OBSyllable sound : breakdown) {
+                OBLabel partLabel = new OBLabel(sound.text, label.typeface(), label.fontSize());
+                partLabel.setPosition(label.position());
+                partLabel.setRight(partRight);
+                partLabel.show();
+                attachControl(partLabel);
+                partLabels.add(partLabel);
+                partRight -= partLabel.width() + PART_MARGIN;
+            }
             //
             String filename = new String(correctAnswer.audio()).replace("fc_", "fc_syl_");
             playAudio(filename);
             //
             Double startTime = OC_Generic.currentTime();
-            Integer startRange = 0;
             //
-            for (OBSyllable syllable : breakdown)
+            for (int i = 0 ; i < partLabels.size() ; i++)
             {
+                OBSyllable syllable = breakdown.get(i);
                 Double timeStart = (Double) syllable.timings.get(0);
                 Double timeEnd = (Double) syllable.timings.get(1);
                 //
@@ -595,8 +638,10 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 Double waitTime = timeStart - currTime;
                 if (waitTime > 0.0) waitForSecs(waitTime);
                 //
-                Integer endRange = startRange + syllable.text.length();
-                action_highlightWord(correctAnswer, label, startRange, endRange, true);
+                if (i > 0) {
+                    partLabels.get(i - 1).setColour(Color.BLACK);
+                }
+                partLabels.get(i).setColour(Color.RED);
                 //
                 avatarShowMouthFrameForText(syllable.text, false);
                 waitForSecs(0.3);
@@ -609,12 +654,14 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
                 if (waitTime > 0) waitForSecs(waitTime);
                 //
                 avatarShowMouthFrame("mouth_2");
-                //
-                startRange += syllable.text.length();
             }
             waitAudio();
             //
-            action_highlightWord(correctAnswer, label, 0, correctAnswer.text.length(), false);
+            for (OBLabel partLabel : partLabels) {
+                partLabel.hide();
+                detachControl(partLabel);
+            }
+            label.show();
             avatarShowMouthFrame("mouth_0");
             waitForSecs(0.3);
             //
@@ -710,25 +757,6 @@ public class OC_TalkingHead extends OC_Generic_WordsEvent
         String frame = (endFrame ? "mouth_2" : "mouth_1");
         avatarShowMouthFrame(frame);
     }
-
-
-    public void action_highlightWord(OBWord word, OBLabel label, Integer startRange, Integer endRange, Boolean high)
-    {
-        lockScreen();
-        if (high)
-        {
-            ((OBTextLayer) label.layer).setHighRange(startRange, endRange, Color.RED);
-            label.setNeedsRetexture();
-        }
-        else
-        {
-            ((OBTextLayer) label.layer).setHighRange(-1, -1, Color.BLACK);
-            label.setColour(Color.BLACK);
-            label.setNeedsRetexture();
-        }
-        unlockScreen();
-    }
-
 
     public Boolean selectWord(OBLabel targetLabel) throws Exception
     {

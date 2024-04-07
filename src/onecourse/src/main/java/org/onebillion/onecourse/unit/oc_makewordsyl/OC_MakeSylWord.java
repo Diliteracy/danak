@@ -163,7 +163,11 @@ public class OC_MakeSylWord extends OC_SectionController
 
         OBPhoneme main = (OBPhoneme)curWord.get("main");
 
-        fullWordLabel = new OBLabel(main.text ,font,fontSize);
+        // mohammad: adding some random character while creating the label
+        // and then change the label's text to what it should be
+        // will fix cuts at the start or end of some words
+        fullWordLabel = new OBLabel("." + main.text + ".",font,fontSize);
+        fullWordLabel.setString(main.text);
         fullWordLabel.setColour(Color.BLACK);
         fullWordLabel.setZPosition(10);
         fullWordLabel.setPosition(textBox.position());

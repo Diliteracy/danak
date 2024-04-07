@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import kotlin.math.roundToInt
 
 /**
  * This class represents a fragment for managing assets.
@@ -201,7 +202,7 @@ class AssetManagementFragment : Fragment() {
      */
     private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
-        progressBar.progress = progressPercentage.toInt()
+        progressBar.progress = progressPercentage.roundToInt()
         percentageView.text = getString(
             R.string.percentage,
             progressPercentage

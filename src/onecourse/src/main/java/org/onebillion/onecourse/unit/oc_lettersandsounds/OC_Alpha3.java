@@ -268,7 +268,7 @@ public class OC_Alpha3 extends OC_Alpha
             String letterAudioName = letters.get(i).toLowerCase();
             if (!letterAudioName.startsWith("alph_"))
             {
-                letterAudioName = String.format("alph_%s", letterAudioName);
+                letterAudioName = String.format("%salph_%s", getPresenterPrefix(), letterAudioName);
             }
             playAudioQueued(new ArrayList(Arrays.asList(letterAudioName)), false);
             //
@@ -359,7 +359,7 @@ public class OC_Alpha3 extends OC_Alpha
             String letterAudioName = letters.get(i).toLowerCase();
             if (!letterAudioName.startsWith("alph_"))
             {
-                letterAudioName = String.format("alph_%s", letterAudioName);
+                letterAudioName = String.format("%salph_%s", getPresenterPrefix(), letterAudioName);
             }
             playAudioQueued(new ArrayList(Arrays.asList(letterAudioName)), false);
             //

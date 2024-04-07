@@ -1,8 +1,6 @@
 package org.danakapp.danak.feature.startup.presentation
 
 import android.Manifest
-import android.content.Context
-import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -14,7 +12,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -75,39 +72,35 @@ class StartupFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiEvents.collectLatest { event ->
                     val destination = when (event) {
-                        is StartupViewModel.StartupUiEvents.AssetsNotComplete ->
+                        is StartupViewModel.UiEvents.AssetsNotComplete ->
                             StartupFragmentDirections
                                 .actionGlobalAssetManagementFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.DatabaseNeedsUpdating ->
+                        is StartupViewModel.UiEvents.DatabaseNeedsUpdating ->
                             StartupFragmentDirections
                                 .actionGlobalInDatabaseSaveListsAndUnitsFragment()
 
-                        is StartupViewModel.StartupUiEvents.ActiveUserNotFound ->
+                        is StartupViewModel.UiEvents.ActiveUserNotFound ->
                             StartupFragmentDirections
                                 .actionGlobalUserManagementFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.ActiveListNotFound ->
+                        is StartupViewModel.UiEvents.ActiveListNotFound ->
                             StartupFragmentDirections
                                 .actionGlobalListManagementFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.ItIsNightTime ->
+                        is StartupViewModel.UiEvents.ItIsNightTime ->
                             StartupFragmentDirections
                                 .actionGlobalNightFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsComplete ->
+                        is StartupViewModel.UiEvents.StudyWorkDayIsComplete ->
                             StartupFragmentDirections
                                 .actionStartupFragmentToReviewFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.StudyWorkDayIsNotComplete ->
+                        is StartupViewModel.UiEvents.StudyWorkDayIsNotComplete ->
                             StartupFragmentDirections
                                 .actionStartupFragmentToHomeFragment(event.sessionData)
 
-                        is StartupViewModel.StartupUiEvents.AboutUsDoesNotAlreadyShown ->
-                            StartupFragmentDirections
-                                .actionGlobalAboutUsFragment(event.sessionData)
-
-                        is StartupViewModel.StartupUiEvents.NewUpdateIsAvailable ->
+                        is StartupViewModel.UiEvents.NewUpdateIsAvailable ->
                             StartupFragmentDirections
                                 .actionGlobalInAppUpdateFragment()
                     }
@@ -116,17 +109,10 @@ class StartupFragment : Fragment() {
             }
         }
 
-        lifecycleScope.launch {
-            viewModel.shouldDisplayTimeDialog.collectLatest {
-                if (it)
-                    displayTimeDialog(requireContext())
-            }
-        }
-
         val requestPermissionLauncher = registerForActivityResult(
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissionRequestsResult ->
-            if (permissionRequestsResult.values.all { isGranted -> isGranted == true }) {
+            if (permissionRequestsResult.values.all { isGranted -> isGranted }) {
                 viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
                 viewModel.startProgressReportWorker()
                 viewModel.startInAppUpdateWorker()
@@ -180,21 +166,5 @@ class StartupFragment : Fragment() {
         return if (isSDKCompatible) {
             ContextCompat.checkSelfPermission(requireContext(), permission)
         } else result
-    }
-
-    private fun displayTimeDialog(requireContext: Context) {
-        val alert = AlertDialog.Builder(requireContext)
-        alert.setTitle(R.string.dialog_time_Title)
-        alert.setMessage(R.string.dialog_time_msg)
-
-        alert.setPositiveButton(R.string.dialog_time_positive) { dialog, _ ->
-            requireContext.startActivity(Intent(Settings.ACTION_DATE_SETTINGS))
-            dialog.dismiss()
-        }
-        alert.setNegativeButton(R.string.dialog_time_negative) { dialog, _ ->
-            dialog.dismiss()
-        }
-
-        alert.show()
     }
 }

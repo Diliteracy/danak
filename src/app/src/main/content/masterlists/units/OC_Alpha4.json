@@ -3,7 +3,7 @@
         "id": "iuu",
         "target": "OC_Alpha4",
         "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "alpha3;alpha4/bpm=70/sfx=beat_5/uppercase=false/letters=آ,ب,پ,ت,ث,ج,چ,ح,خ,د,ذ,ر,ز,ژ,س,ش,ص,ض,ط,ظ,ع,غ,ف,ق,ک,گ,ل,م,ن,و,ه,ی/presenterName=sama",
+        "params": "alpha3;alpha4/bpm=35/sfx=beat_5/uppercase=false/letters=ا,ب,پ,ت,ث,ج,چ,ح,خ,د,ذ,ر,ز,ژ,س,ش,ص,ض,ط,ظ,ع,غ,ف,ق,ک,گ,ل,م,ن,و,ه,ی/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

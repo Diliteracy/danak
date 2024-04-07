@@ -181,7 +181,7 @@ class StudyFragment : Fragment() {
                                 menu.sayNowTouchThisBigButton(it.unitIcon)
                             }
                             is StudyViewModel.UiEvents.ThirdUnitOfTheDayForUserWithoutExperience -> {
-                                menu.animateBigIcon(it.unitIcon, true)
+                                menu.animateBigIcon(it.unitIcon, false)
                                 menu.sayLetsSeeWhatsNext()
                             }
                             is StudyViewModel.UiEvents.FourthUnitOfTheDayForUserWithoutExperience -> {

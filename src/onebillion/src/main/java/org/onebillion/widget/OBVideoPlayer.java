@@ -13,6 +13,7 @@ import android.view.Surface;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.controller.OBSectionController;
@@ -23,7 +24,6 @@ import org.onebillion.opengl.OBRenderer;
 import org.onebillion.opengl.SurfaceShaderProgram;
 import org.onebillion.opengl.TextureRect;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUtils;
 
@@ -107,7 +107,10 @@ public class OBVideoPlayer extends OBControl
                 }
             }
         }
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, videoName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                videoName,
+                new Exception(videoName + " not found."));
         return "placeholders/placeholder_mp4.mp4";
     }
 

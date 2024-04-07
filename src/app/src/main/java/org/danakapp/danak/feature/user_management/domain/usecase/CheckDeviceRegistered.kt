@@ -23,8 +23,9 @@ class CheckDeviceRegistered @Inject constructor(
      */
     operator fun invoke(): State {
         return try {
-            if (deviceDataRepository.isDeviceRegistered()) {
-                State.DeviceRegistered
+            val deviceId = deviceDataRepository.getDeviceId()
+            if (deviceDataRepository.isDeviceRegistered() && deviceId != null) {
+                State.DeviceRegistered(deviceId)
             } else {
                 State.DeviceNotRegistered
             }
@@ -38,7 +39,7 @@ class CheckDeviceRegistered @Inject constructor(
     }
 
     sealed class State {
-        object DeviceRegistered : State()
+        data class DeviceRegistered(val deviceId: String) : State()
         object DeviceNotRegistered : State()
         data class Error(val errorMessage: String?) : State()
     }

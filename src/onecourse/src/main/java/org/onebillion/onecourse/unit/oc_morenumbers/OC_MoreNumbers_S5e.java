@@ -89,7 +89,7 @@ public class OC_MoreNumbers_S5e extends OC_SectionController
 
         }
         String[] nums= eventAttributes.get("num").split(",");
-        float fontSize = applyGraphicScale(115);
+        float fontSize = applyGraphicScale(95);
         int index = 1;
         for(String num : nums)
         {

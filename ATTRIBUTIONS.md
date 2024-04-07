@@ -52,5 +52,7 @@ We would like to thank the photographers and image libraries whose images have c
 - **48_flying_fish**, © Smithsonian Institute: [original](https://commons.m.wikimedia.org/wiki/File:Hirundichthys,_Juvenile_(Flying_Fish).jpg) available under the terms of the No known copyright restrictions.
 - **49_caracal**, © Habib M’henni: [original](https://fa.m.wikipedia.org/wiki/%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87:Caracl_(01),_Paris,_d%C3%A9cembre_2013.jpg) available under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.en).
 - **50_morvarid_sabz**, © Gholam Hossein Zare: [original](https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D9%88%D8%A7%D8%B1%DB%8C%D8%AF_%D8%B3%D8%A8%D8%B2_%D8%A7%D8%B1%D8%B3%D9%86%D8%AC%D8%A7%D9%86_2.jpg) available under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en).
+- **51_anushe_ansari**: [original](https://commons.wikimedia.org/wiki/File:Anousheh_Ansari_after_landing.jpg) available under Public Domain.
+- **52_firuz_naderi**: Available under Public Domain.
 
 Every effort has been made to credit each image accurately, but please do get in touch if you find that anything is missing or incorrect.

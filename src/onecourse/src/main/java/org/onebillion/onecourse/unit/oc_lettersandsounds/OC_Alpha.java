@@ -288,7 +288,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void doAudio (String scene) throws Exception
     {
-        String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+        String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
         List reparr = new ArrayList();
         reparr.addAll(currentAudio("PROMPT.REPEAT"));
         reparr.add(300);
@@ -308,7 +308,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
 
     public void endBody ()
     {
-        final String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+        final String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
         //
         List reminderAudio = currentAudio("PROMPT.REMINDER");
         if (reminderAudio != null)
@@ -379,7 +379,7 @@ public class OC_Alpha extends OC_Generic_WordsEvent
         highlightBox(targ, true);
         try
         {
-            String letterAudio = String.format("alph_%s", targetLetters.get(currNo));
+            String letterAudio = String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo));
             int idx = boxes.indexOf(targ);
             if (letters.get(idx).equals(targetLetters.get(currNo)))
             {

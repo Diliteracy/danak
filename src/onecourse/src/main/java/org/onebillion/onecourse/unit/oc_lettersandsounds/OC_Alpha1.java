@@ -3,6 +3,7 @@ package org.onebillion.onecourse.unit.oc_lettersandsounds;
 import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.PointF;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.view.View;
 
@@ -36,18 +37,18 @@ public class OC_Alpha1 extends OC_Wordcontroller
     public void layOutBoxes()
     {
         OBPath c = (OBPath) objectDict.get("_box1");
-        PointF topleft = c.position();
+        PointF topRight = c.position();
         c = (OBPath) objectDict.get("_box2");
-        PointF bottomright = c.position();
+        PointF bottomLeft = c.position();
         boxLowColour = c.fillColor();
         List<OBControl> mBoxes = new ArrayList<>();
         int i = 0,row=0,col=0;
-        float y = topleft.y;
-        yinc = bottomright.y - y;
+        float y = topRight.y;
+        yinc = bottomLeft.y - y;
         while(i < letters.size() )
         {
             OBControl box = c.copy();
-            float x = OB_Maths.interpolateVal(topleft.x, bottomright.x, col * 1.0f /(boxesPerRow - 1));
+            float x = OB_Maths.interpolateVal(topRight.x, bottomLeft.x, col * 1.0f /(boxesPerRow - 1));
             box.setPosition(x, y);
             attachControl(box);
             mBoxes.add(box);
@@ -70,67 +71,70 @@ public class OC_Alpha1 extends OC_Wordcontroller
         OBControl mainRect = objectDict.get("mainrect");
         OBControl cornerRect = objectDict.get("cornerrect");
         float w = cornerRect.width();
+        float r = mainRect.right();
+        float l = mainRect.left();
         boolean finished = false;
         int startBox = 0;
         Path p = new Path();
         OBControl bx = boxes.get(0);
         p.moveTo(bx.position().x,bx.position().y);
-        while(!finished)
+        while (!finished)
         {
             int lastBox = startBox + boxesPerRow - 1;
-            if(lastBox >= boxes.size() )
+            if (lastBox >= boxes.size())
             {
-                lastBox = boxes.size()  - 1;
-                if(lastBox <= startBox)
+                lastBox = boxes.size() - 1;
+                if (lastBox <= startBox)
+                {
                     break;
+                }
             }
-            bx = boxes.get(lastBox);
-            p.lineTo(bx.position().x,bx.position().y);
-            if(lastBox == boxes.size()  - 1)
-                break;
+            PointF position = OC_Generic.copyPoint(boxes.get(lastBox).position());
+            p.lineTo(position.x, position.y);
+            if (lastBox == boxes.size() - 1) break;
+            //
             float y = boxes.get(lastBox).position().y;
             float nexty = y + yinc * 0.5f;
             float nx = mainRect.right() - w;
             p.lineTo(nx, y);
+            //
             float toy = y + w;
-            float cp1x = nx + w * 0.5f,cp1y = y;
-            float cp2x = mainRect.right(),cp2y = toy - w * 0.5f;
-            p.cubicTo(cp1x,cp1y,cp2x,cp2y,mainRect.right(), toy);
+            p.cubicTo(nx + w * 0.5f, y, r, toy - w * 0.5f, r, toy);
+            //
             toy = nexty - w;
-            p.lineTo(mainRect.right(), toy);
-            cp1x = mainRect.right();cp1y = toy + w * 0.5f;
-            cp2x = mainRect.right() - w * 0.5f;cp2y = nexty;
-            p.cubicTo(cp1x,cp1y,cp2x,cp2y,mainRect.right() - w,nexty);
-            p.lineTo(mainRect.left() + w, nexty);
-
+            p.lineTo(r, toy);
+            p.cubicTo(r, toy + w * 0.5f, r - w * 0.5f, nexty, r - w, nexty);
+            p.lineTo(l + w, nexty);
+            //
             toy = nexty + w;
-            cp1x = mainRect.left() + w * 0.5f;cp1y = nexty;
-            cp2x = mainRect.left(); cp2y = nexty + w * 0.5f;
-            p.cubicTo(cp1x,cp1y,cp2x,cp2y,mainRect.left(), toy);
+            p.cubicTo(l + w * 0.5f, nexty, l, nexty + w * 0.5f, l, toy);
+            //
             nexty = nexty + yinc * 0.5f;
-            p.lineTo(mainRect.left(), nexty-w);
-            cp1x = mainRect.left();cp1y = nexty - w * 0.5f;
-            cp2x = mainRect.left() + w * 0.5f;cp2y = nexty;
-            p.cubicTo(cp1x,cp1y,cp2x,cp2y,mainRect.left() + w, nexty);
-
-
-            startBox =(int)lastBox + 1;
+            p.lineTo(l, nexty - w);
+            p.cubicTo(l, nexty - w * 0.5f, l + w * 0.5f, nexty, l + w, nexty);
+            //
+            startBox = lastBox + 1;
         }
+        p.lineTo(boxes.get(boxes.size() - boxesPerRow).position().x, boxes.get(boxes.size() - boxesPerRow).position().y);
         OBPath rope = (OBPath) objectDict.get("ropestart");
         OBPath path = new OBPath(p);
-        path.setFillColor(0);
-        path.setStrokeColor(rope.strokeColor());
+        path.sizeToBox(new RectF(bounds()));
         path.setLineWidth(rope.lineWidth());
-        path.sizeToBoundingBoxIncludingStroke();
+        path.setStrokeColor(rope.strokeColor());
+        path.setZPosition(rope.zPosition());
+        path.setScaleX(-1f);
+        path.show();
+        path.setNeedsRetexture();
         attachControl(path);
         objectDict.put("path",path);
-        PointF pt = convertPointFromControl(rope.firstPoint(),rope);
-        PointF diff = OB_Maths.DiffPoints(boxes.get(0).position(), pt);
-        rope.setPosition(OB_Maths.AddPoints(rope.position(), diff));
+        rope.setLeft(path.firstPoint().x);
+        rope.setScaleX(-1f);
         rope = (OBPath) objectDict.get("ropeend");
-        pt = convertPointFromControl(rope.firstPoint(),rope);
-        diff = OB_Maths.DiffPoints(boxes.get(boxes.size()  - 1).position(), pt);
+        PointF pt = convertPointFromControl(rope.firstPoint(),rope);
+        PointF diff = OB_Maths.DiffPoints(boxes.get(boxes.size()  - 1).position(), pt);
         rope.setPosition(OB_Maths.AddPoints(rope.position(), diff));
+        rope.setRight(boxes.get(boxes.size() - 1).position().x);
+        rope.setScaleX(-1f);
     }
 
     public void layOutLabels()
@@ -206,12 +210,12 @@ public class OC_Alpha1 extends OC_Wordcontroller
         List reparr = new ArrayList<>();
         reparr.addAll(currentAudio("PROMPT.REPEAT"));
         reparr.add(300);
-        reparr.add(String.format("alph_%s",targetLetters.get(currNo).toLowerCase()));
+        reparr.add(String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo).toLowerCase()));
         setReplayAudio(reparr);
         playAudioQueuedScene("PROMPT",true);
 
         waitForSecs(0.3f);
-        List ls = Arrays.asList(String.format("alph_%s",targetLetters.get(currNo).toLowerCase()));
+        List ls = Arrays.asList(String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo).toLowerCase()));
         playAudioQueued(ls,false);
 
     }
@@ -239,7 +243,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
                         {
                             if(sttime == statusTime)
                             {
-                                List ls = Arrays.asList(String.format("alph_%s",targetLetters.get(currNo).toLowerCase()));
+                                List ls = Arrays.asList(String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo).toLowerCase()));
                                 playAudioQueued(ls,false);
                             }
                         }
@@ -300,7 +304,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
         playAudioScene("DEMO",0,true);
         waitForSecs(0.3f);
 
-        List ls = Arrays.asList(String.format("alph_%s",targetLetters.get(currNo).toLowerCase()));
+        List ls = Arrays.asList(String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo).toLowerCase()));
         playAudioQueued(ls,false);
 
         movePointerToPoint(OB_Maths.locationForRect(0.7f, 0.7f, box.frame()),-0.7f,true);
@@ -340,7 +344,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
             {
                 playSfxAudio("click",true);
                 waitForSecs(0.4f);
-                List ls = Arrays.asList(String.format("alph_%s",letters.get(idx).toLowerCase()));
+                List ls = Arrays.asList(String.format("%salph_%s", getPresenterPrefix(), letters.get(idx).toLowerCase()));
                 playAudioQueued(ls,true);
 
                 waitForSecs(0.4f);
@@ -354,7 +358,7 @@ public class OC_Alpha1 extends OC_Wordcontroller
                 waitSFX();
                 setReplayAudio(saverep);
                 highlightBox(targ,false);
-                List ls = Arrays.asList(String.format("alph_%s",targetLetters.get(currNo).toLowerCase()));
+                List ls = Arrays.asList(String.format("%salph_%s", getPresenterPrefix(), targetLetters.get(currNo).toLowerCase()));
                 playAudioQueued(ls,false);
                 setStatus(saveStatus);
             }

@@ -1,30 +1,35 @@
 package org.danakapp.danak.feature.telemetry.presentation
 
+import android.annotation.SuppressLint
+import android.provider.Settings
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.unit.OpenType
+import org.danakapp.danak.feature.telemetry.domain.usecase.GetDeviceIdentifier
 import org.danakapp.danak.feature.telemetry.domain.usecase.ReportBackButtonClickedEvent
 import org.danakapp.danak.feature.telemetry.domain.usecase.ReportScreenOpenedEvent
 import org.danakapp.danak.feature.telemetry.domain.usecase.ReportUnitFinishedEvent
-import org.danakapp.danak.feature.telemetry.domain.usecase.SetErrorEnvironmentValues
+import org.danakapp.danak.feature.telemetry.domain.usecase.SetEnvironmentValues
 import javax.inject.Inject
 
 /**
- * The TelemetryViewModel class is a Hilt ViewModel used for handling telemetry data.
- *
- * @constructor Creates an instance of the TelemetryViewModel class.
+ * The TelemetryViewModel class is a ViewModel used for handling telemetry data.
  */
 @HiltViewModel
 class TelemetryViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
-    private val setErrorEnvironmentValues: SetErrorEnvironmentValues,
+    private val setEnvironmentValues: SetEnvironmentValues,
     private val reportScreenOpenedEvent: ReportScreenOpenedEvent,
     private val reportBackButtonClickedEvent: ReportBackButtonClickedEvent,
-    private val reportUnitFinishedEvent: ReportUnitFinishedEvent
+    private val reportUnitFinishedEvent: ReportUnitFinishedEvent,
+    private val getDeviceIdentifier: GetDeviceIdentifier
 ) : ViewModel() {
-
+    @SuppressLint("HardwareIds")
+    private val androidId =
+        Settings.Secure.getString(AssetUtils.contentResolver, Settings.Secure.ANDROID_ID)
 
     /**
      * This function is used to report the resumption of a screen.
@@ -33,10 +38,9 @@ class TelemetryViewModel @Inject constructor(
      *
      */
     fun reportScreenResume(screenName: String) {
-        setErrorEnvironmentValues(populateEnvironmentValues(screenName))
+        setEnvironmentValues(populateEnvironmentValues(screenName))
         reportScreenOpenedEvent(screenName, populateEnvironmentValues(screenName))
     }
-
 
     /**
      * This function is used to report the click of the back button on a screen.
@@ -58,7 +62,6 @@ class TelemetryViewModel @Inject constructor(
         reportUnitFinishedEvent(populateEnvironmentValues(screenName))
     }
 
-
     /**
      * This function is used to populate the environment values for reporting purposes.
      *
@@ -66,18 +69,29 @@ class TelemetryViewModel @Inject constructor(
      * @return A HashMap containing the environment values.
      */
     private fun populateEnvironmentValues(screenName: String): HashMap<String, String> {
-        val errorEnvironmentValues = hashMapOf("Screen" to screenName)
+        val environmentValues = hashMapOf("Screen" to screenName)
 
         val sessionData = stateHandle.get<SessionData>("sessionData")
-        sessionData?.activeUser?.let { errorEnvironmentValues["Active User"] = it.toString() }
-        sessionData?.activeList?.let { errorEnvironmentValues["Active List"] = it.toString() }
+        sessionData?.activeUser?.let { environmentValues["Active User"] = it.toString() }
+        sessionData?.activeList?.let { environmentValues["Active List"] = it.toString() }
 
         val unitId = stateHandle.get<String>("unitId")
-        unitId?.let { errorEnvironmentValues["Unit"] = it }
+        unitId?.let { environmentValues["Unit"] = it }
 
         val unitOpenType = stateHandle.get<OpenType>("openType")
-        unitOpenType?.let { errorEnvironmentValues["Unit OpenType"] = it.name }
+        unitOpenType?.let { environmentValues["Unit OpenType"] = it.name }
 
-        return errorEnvironmentValues
+        environmentValues["Android ID"] = androidId
+        when (val result = getDeviceIdentifier()) {
+            is GetDeviceIdentifier.State.Succeed -> {
+                result.deviceIdentifier?.let {
+                    environmentValues["Device Identifier"] = it
+                }
+            }
+
+            is GetDeviceIdentifier.State.Failed -> {}
+        }
+
+        return environmentValues
     }
 }

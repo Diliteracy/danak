@@ -6,8 +6,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.danakapp.danak.di.qualifiers.OfflineInstallation
 import org.danakapp.danak.di.qualifiers.OnlineInstallation
-import org.danakapp.danak.feature.about_us.data.repository.LocalAboutUsRepository
-import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
 import org.danakapp.danak.feature.asset_management.data.repository.DeviceStorageAssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
@@ -31,10 +29,8 @@ import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneReposit
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalUserListRepository
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
-import org.danakapp.danak.feature.startup.data.repository.CorrectTimeRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
-import org.danakapp.danak.feature.startup.domain.repository.CheckTimeRepository
 import org.danakapp.danak.feature.startup.domain.repository.InAppUpdateRepository
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
 import org.danakapp.danak.feature.study.data.repository.LocalStudyRepository
@@ -136,15 +132,15 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindAboutUsRepository(
-        localAboutUsRepository: LocalAboutUsRepository
-    ): AboutUsRepository
-
-    @Binds
-    @Singleton
     abstract fun bindAssetManagementRepository(
         localAssetManagementRepository: LocalAssetManagementRepository
     ): AssetManagementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartupAssetManagementRepository(
+        localAssetManagementRepository: org.danakapp.danak.feature.startup.data.repository.LocalAssetManagementRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.AssetManagementRepository
 
     @Binds
     @Singleton
@@ -196,12 +192,11 @@ abstract class RepositoryModule {
         localDeviceDataRepository: LocalDeviceDataRepository
     ): DeviceDataRepository
 
-
     @Binds
     @Singleton
-    abstract fun bindTimeCheckRepository(
-        correctTimeRepository: CorrectTimeRepository
-    ): CheckTimeRepository
+    abstract fun bindTelemetryDeviceDataRepository(
+        localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
+    ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
 
     @Binds
     @Singleton
