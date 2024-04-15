@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.CheckOfflineInstallationAvailability
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
@@ -63,32 +62,21 @@ class AssetManagementViewModel @Inject constructor(
     private val _error = MutableStateFlow<Error?>(null)
     val error = _error.asStateFlow()
 
-    private val _image = MutableStateFlow<Int?>(null)
-    val image = _image.asStateFlow()
+    private val _fact = MutableStateFlow<String?>(null)
+    val fact = _fact.asStateFlow()
 
-    private val images = listOf(
-        R.drawable.loading_a,
-        R.drawable.loading_b,
-        R.drawable.loading_c,
-        R.drawable.loading_d,
-        R.drawable.loading_e,
-        R.drawable.loading_f,
-        R.drawable.loading_g,
-        R.drawable.loading_h,
-        R.drawable.loading_i,
-        R.drawable.loading_j,
-        R.drawable.loading_k,
-        R.drawable.loading_l,
-        R.drawable.loading_m,
-        R.drawable.loading_n,
-        R.drawable.loading_o,
-        R.drawable.loading_p,
-        R.drawable.loading_q,
-        R.drawable.loading_r,
-        R.drawable.loading_s,
-        R.drawable.loading_t
-    )
-    private var imageJob: Job? = null
+    private val facts = mutableListOf<String>()
+    private var factJob: Job? = null
+
+    /**
+     * Populates facts to show while assets installation is running.
+     *
+     * @param localFacts facts that are stored in app.
+     */
+    fun populateFacts(localFacts: List<String>) {
+        // TODO: get facts from server if available
+        facts.addAll(localFacts)
+    }
 
     /**
      * This method is responsible for starting the assets installation process. It first checks if offline installation is available or not.
@@ -164,7 +152,7 @@ class AssetManagementViewModel @Inject constructor(
                     _error.value = Error.Stopped
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
-                    stopImageSlider()
+                    stopFactSlider()
                     return@onEach
                 }
                 when (it.progress.getString("state")) {
@@ -175,7 +163,7 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = -1f
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
-                        startImageSlider()
+                        startFactSlider()
                     }
                     InstallAssetsOffline.State.Installing::class.simpleName -> {
                         _error.value = null
@@ -184,14 +172,14 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = it.progress.getFloat("progressPercentage", 0f)
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
-                        startImageSlider()
+                        startFactSlider()
                     }
                     InstallAssetsOffline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
                         _error.value = Error.Failed(errorMessage)
                         _retryButtonVisibility.value = true
                         _stopButtonVisibility.value = false
-                        stopImageSlider()
+                        stopFactSlider()
                     }
                 }
             }.launchIn(viewModelScope)
@@ -237,7 +225,7 @@ class AssetManagementViewModel @Inject constructor(
                     _error.value = Error.Stopped
                     _stopButtonVisibility.value = false
                     _retryButtonVisibility.value = true
-                    stopImageSlider()
+                    stopFactSlider()
                     return@onEach
                 }
                 when (it.progress.getString("state")) {
@@ -248,7 +236,7 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = -1f
                         _totalAssetsSize.value = 0
                         _installedAssetsSize.value = 0
-                        startImageSlider()
+                        startFactSlider()
                     }
                     InstallAssetsOnline.State.Installing::class.simpleName -> {
                         val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
@@ -259,43 +247,43 @@ class AssetManagementViewModel @Inject constructor(
                         _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
                         _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
                         _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
-                        startImageSlider()
+                        startFactSlider()
                     }
                     InstallAssetsOnline.State.Failed::class.simpleName -> {
                         val errorMessage = it.progress.getString("errorMessage")
                         _error.value = Error.Failed(errorMessage)
                         _retryButtonVisibility.value = true
                         _stopButtonVisibility.value = false
-                        stopImageSlider()
+                        stopFactSlider()
                     }
                 }
             }.launchIn(viewModelScope)
     }
 
     /**
-     * This method starts the image slider, which randomly selects and displays images from a list with a delay of 10 seconds between each image.
-     * @return void
+     * This method starts the fact slider, which randomly selects and displays facts from
+     * a list with a delay of 10 seconds between each fact.
      */
-    private fun startImageSlider() {
-        if (imageJob != null) {
+    private fun startFactSlider() {
+        if (factJob != null) {
             return
         }
-        imageJob = viewModelScope.launch {
+        factJob = viewModelScope.launch {
             while (isActive) {
-                _image.value = images.random()
+                _fact.value = facts.random()
                 delay(10000)
             }
         }
     }
 
     /**
-     * This method stops the image slider and cancels any ongoing job. It also sets the image value to null.
-     * @return void
+     * This method stops the fact slider and cancels any ongoing job.
+     * It also sets the fact value to null.
      */
-    private suspend fun stopImageSlider() {
-        imageJob?.cancelAndJoin()
-        imageJob = null
-        _image.value = null
+    private suspend fun stopFactSlider() {
+        factJob?.cancelAndJoin()
+        factJob = null
+        _fact.value = null
     }
 
     sealed class UiEvents {

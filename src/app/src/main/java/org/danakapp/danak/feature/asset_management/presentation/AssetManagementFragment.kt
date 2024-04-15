@@ -2,13 +2,14 @@ package org.danakapp.danak.feature.asset_management.presentation
 
 import android.graphics.Color
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
 import androidx.appcompat.widget.AppCompatButton
-import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -40,7 +41,7 @@ class AssetManagementFragment : Fragment() {
     private lateinit var progressBar: ProgressBar
     private lateinit var retryView: AppCompatButton
     private lateinit var stopView: AppCompatButton
-    private lateinit var imageView: AppCompatImageView
+    private lateinit var factsView: MaterialTextView
 
     /**
      * Inflates the layout for this fragment.
@@ -74,7 +75,7 @@ class AssetManagementFragment : Fragment() {
         progressBar = view.findViewById(R.id.download_progressbar)
         retryView = view.findViewById(R.id.retry_button)
         stopView = view.findViewById(R.id.stop_button)
-        imageView = view.findViewById(R.id.image_view)
+        factsView = view.findViewById(R.id.facts_textview)
 
         setDefaultValues()
 
@@ -154,12 +155,13 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.image.collectLatest {
+                    viewModel.fact.collectLatest {
                         if (it == null) {
-                            imageView.visibility = View.INVISIBLE
+                            factsView.visibility = View.INVISIBLE
                         } else {
-                            imageView.visibility = View.VISIBLE
-                            imageView.setImageResource(it)
+                            factsView.visibility = View.VISIBLE
+                            factsView.text = HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_LEGACY)
+                            factsView.movementMethod = LinkMovementMethod.getInstance()
                         }
                     }
                 }
@@ -174,6 +176,7 @@ class AssetManagementFragment : Fragment() {
             viewModel.stopAssetsInstallation()
         }
 
+        viewModel.populateFacts(resources.getStringArray(R.array.facts).asList())
         viewModel.startAssetsInstallation()
     }
 
@@ -191,7 +194,6 @@ class AssetManagementFragment : Fragment() {
      * Sets the default values.
      */
     private fun setDefaultValues() {
-        imageView.visibility = View.INVISIBLE
         setMessage(getString(R.string.checking_necessary_asset_files), Color.BLACK)
     }
 

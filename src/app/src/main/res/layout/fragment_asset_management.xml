@@ -7,8 +7,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/title_textview"
-        style="@style/TextAppearance.Material3.TitleLarge"
-        app:fontFamily="@font/amoozak_regular"
+        android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignEnd="@id/download_progressbar"
@@ -30,8 +29,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/percentage_textview"
-        style="@style/TextAppearance.Material3.BodySmall"
-        app:fontFamily="@font/amoozak_regular"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/download_progressbar"
@@ -40,8 +38,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/progress_textview"
-        style="@style/TextAppearance.Material3.BodySmall"
-        app:fontFamily="@font/amoozak_regular"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/download_progressbar"
@@ -72,24 +69,31 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/message_textview"
-        style="@style/TextAppearance.Material3.BodyLarge"
-        app:fontFamily="@font/amoozak_regular"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/retry_button"
         android:layout_centerHorizontal="true"
-        android:layout_margin="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
         android:gravity="center"
         android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
         tools:text="فایل دانلود شد" />
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/image_view"
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/facts_textview"
         android:layout_width="match_parent"
-        android:layout_height="fill_parent"
-        android:layout_below="@+id/message_textview"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/message_textview"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
         android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_margin="8dp"
-        android:foregroundGravity="center"/>
+        tools:text="داناک نرم‌افزار آموزشی جامعی است که آموزش را از سطح پایه آغاز می‌کند و کودک را به مهارت خواندن (روان‌خوانی)، نوشتن، درک مطلب و شُمارورزی می‌رساند."/>
+
 </RelativeLayout>
