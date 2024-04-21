@@ -17,11 +17,8 @@
 #}
 
 -keepnames class androidx.navigation.fragment.NavHostFragment
-
--keep class org.danakapp.danak.**,** { *; }
--keep interface org.danakapp.danak.**,** { *; }
--dontshrink
--dontoptimize
+-keep class org.onebillion.**,** { *; }
+-keep interface org.onebillion.**,** { *; }
 
 -dontwarn com.oracle.svm.core.annotate.Delete
 -dontwarn com.oracle.svm.core.annotate.Substitute
