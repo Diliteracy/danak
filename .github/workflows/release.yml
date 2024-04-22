@@ -39,6 +39,13 @@ jobs:
           method: 'GET'
           bearerToken: ${{ fromJson(steps.authentication.outputs.response).id_token }}
           preventFailureOnNoResponse: 'true'
+
+      - name: Mirror assets
+        uses: fjogeleit/http-request-action@v1
+        with:
+          url: 'https://api-ir.danakapp.org/api/mirror-assets?token=${{ fromJson(steps.authentication.outputs.response).id_token }}&tag=${{ github.ref_name }}'
+          method: 'GET'
+          preventFailureOnNoResponse: 'true'
   
   build-apks:
     name: Build APKs
