@@ -302,6 +302,64 @@ public class OC_Alpha3 extends OC_Alpha
         }
     }
 
+    /**
+     * Mohammad: without using beats we ensure each letter name's audio will be played.
+     */
+    public void action_introLetters_wait_for_each_letter () throws Exception
+    {
+        String sfx = parameters.get("sfx");
+        //
+        for (int i = firstBox; i < lastBox; i++)
+        {
+            checkSuspendLock();
+            //
+            playSfxAudio(sfx, false);
+            //
+            lockScreen();
+            if (i > 1 && i % boxesPerRow == 0 && currentEvent().equals(events.get(0)))
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    labels.get(j).setOpacity(0.3f);
+                    labels.get(j).setColour(Color.BLACK);
+                }
+            }
+            //
+            OBLabel label = labels.get(i);
+            label.setOpacity(1.0f);
+            label.setColour(Color.RED);
+            label.show();
+            unlockScreen();
+            //
+            String letterAudioName = letters.get(i).toLowerCase();
+            if (!letterAudioName.startsWith("alph_"))
+            {
+                letterAudioName = String.format("%salph_%s", getPresenterPrefix(), letterAudioName);
+            }
+            playAudioQueued(new ArrayList(Arrays.asList(letterAudioName)), true);
+            //
+            lockScreen();
+            if (i == lastBox - 1)
+            {
+                for (int j = firstBox; j < lastBox; j++)
+                {
+                    label = labels.get(j);
+                    OBPath box = boxes.get(j);
+                    //
+                    label.setOpacity(1.0f);
+                    label.setColour(Color.BLACK);
+                    label.setScale(1.0f);
+                    box.setScale(1.0f);
+                    box.setFillColor(boxLowColour);
+                }
+            }
+            else
+            {
+                labels.get(i).setColour(Color.BLACK);
+            }
+            unlockScreen();
+        }
+    }
 
     public void action_introLetters_rhythm () throws Exception
     {
@@ -405,7 +463,10 @@ public class OC_Alpha3 extends OC_Alpha
         //
         if (sfx != null)
         {
-            action_introLetters_beat();
+            // Mohammad: changed this method to ensure playing each letter name's audio file.
+            // action_introLetters_beat();
+            action_introLetters_wait_for_each_letter();
+            // end
         }
         else if (rhythm != null)
         {
