@@ -8,7 +8,7 @@
 	<event id="passage" >
 		<vector id="arrow" pos="0.95097,0.92063" src="arrow_next" scalex="0.6475" scaley="0.6475" zpos="2.002" hidden="true" />
 		<circle id="centrepoint" pos="0.500336,0.475286" src="centrepoint" fill="255,0,0" stroke="0,0,255" strokewidth="2" zpos="2.003" hidden="true" x="0.492523" y="0.464869" width="0.015625" height="0.0208333" />
-		<vector id="smalltick" pos="0.503048,0.905932" src="tick" scalex="0.210288" scaley="0.210288" zpos="2.001" />
+		<vector id="smalltick" pos="0.503048,0.905932" src="green_tick" scalex="0.210288" scaley="0.210288" zpos="2.001" />
 		<rectangle id="textbox" pos="0.499874,0.475759" src="textbox" fill="0,0,255" fillopacity="0.309392" zpos="2" hidden="true" x="0.0707588" y="0.112503" width="0.858231" height="0.726512" />
 	</event>
 	<event id="question" >
