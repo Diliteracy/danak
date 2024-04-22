@@ -20,7 +20,5 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--keep class org.danakapp.danak.core.**,** { *; }
--keep interface org.danakapp.danak.core.**,** { *; }
--dontshrink
--dontoptimize
+-keep class org.onebillion.**,** { *; }
+-keep interface org.onebillion.**,** { *; }
