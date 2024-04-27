@@ -57,6 +57,7 @@ class UnitFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
+        glSurfaceView.keepScreenOn = true
         return glSurfaceView
     }
 
