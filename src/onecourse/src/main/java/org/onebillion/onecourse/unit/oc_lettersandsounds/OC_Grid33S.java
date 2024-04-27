@@ -215,21 +215,19 @@ public class OC_Grid33S extends OC_Wordcontroller {
                 gotItWrongWithSfx();
                 waitSFX();
                 setReplayAudio(saverep);
-                setStatus(saveStatus);
                 OBUtils.runOnOtherThread(new OBUtils.RunLambda() {
                     public void run() throws Exception {
-                        playAudioPlusWord(currentAudio("INCORRECT"));
-                    }
-                });
-                OBUtils.runOnOtherThreadDelayed(0.2f, new OBUtils.RunLambda() {
-                    public void run() throws Exception {
+                        playAudioQueued(
+                                new ArrayList<>(currentAudio("INCORRECT")),
+                                true);
                         targ.lowlight();
+                        playFirstSound();
+                        setStatus(saveStatus);
                     }
                 });
             }
         } catch (Exception exception) {
         }
-
     }
 
     public Object findTarget(PointF pt) {
