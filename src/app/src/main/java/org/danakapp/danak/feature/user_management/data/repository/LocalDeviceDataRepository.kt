@@ -61,4 +61,14 @@ class LocalDeviceDataRepository @Inject constructor(
     override fun getDeviceId(): String? {
         return deviceExtraDataManager.deviceIdentifier
     }
+
+    /**
+     * Retrieves device id from server.
+     *
+     * @param androidId the android id that device id will retrieved for.
+     * @return device id saved on server or null nothing saved for given android id.
+     */
+    override suspend fun getDeviceIdFromServer(androidId: String): String? {
+        return registerDeviceService.retrieveDeviceInfo(androidId).deviceIdentifier
+    }
 }

@@ -190,9 +190,9 @@ class UserManagementViewModel @Inject constructor(
         _formLastName.value = ""
     }
 
-    fun onHiddenBoxClick() {
+    fun onHiddenBoxClick(androidId: String) {
         viewModelScope.launch {
-            when (val result = checkDeviceRegistered()) {
+            when (val result = checkDeviceRegistered(androidId)) {
                 CheckDeviceRegistered.State.DeviceNotRegistered -> {
                     _uiEvents.send(UiEvents.DeviceNotRegistered)
                 }

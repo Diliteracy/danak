@@ -1,8 +1,11 @@
 package org.danakapp.danak.feature.user_management.data.data_source
 
+import org.danakapp.danak.feature.user_management.data.data_source.remote.dto.DeviceInfoDto
 import org.danakapp.danak.feature.user_management.data.data_source.remote.dto.RegisterDeviceDto
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface RegisterDeviceService {
 
@@ -14,4 +17,12 @@ interface RegisterDeviceService {
      */
     @POST("/api/tablets")
     suspend fun registerDevice(@Body registerDeviceDto: RegisterDeviceDto)
+
+    /**
+     * Retrieves device info from server.
+     *
+     * @param androidId which device's info to be retrieved.
+     */
+    @GET("/api/tablet-by-android-id")
+    suspend fun retrieveDeviceInfo(@Query("androidId") androidId: String): DeviceInfoDto
 }
