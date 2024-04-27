@@ -103,7 +103,12 @@ class UserManagementFragment : Fragment() {
             )
 
         hiddenBox.setOnLongClickListener(5000L) {
-            viewModel.onHiddenBoxClick()
+            viewModel.onHiddenBoxClick(
+                androidId = Settings.Secure.getString(
+                    requireContext().contentResolver,
+                    Settings.Secure.ANDROID_ID
+                )
+            )
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -175,11 +180,6 @@ class UserManagementFragment : Fragment() {
                             }
 
                             is UserManagementViewModel.UiEvents.FailedRegisterDevice -> {
-                                Toast.makeText(
-                                    requireContext(),
-                                    R.string.error_registering_device,
-                                    Toast.LENGTH_LONG
-                                ).show()
                             }
                         }
                     }
