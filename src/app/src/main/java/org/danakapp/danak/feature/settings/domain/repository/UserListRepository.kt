@@ -1,6 +1,7 @@
 package org.danakapp.danak.feature.settings.domain.repository
 
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.model.ProgressReport
 
 interface UserListRepository {
     /**
@@ -41,8 +42,9 @@ interface UserListRepository {
      * Reports progress of all users on this device in each list.
      *
      * @param deviceId
+     * @return result of progress report.
      */
-    suspend fun reportUsersProgress(deviceId: String)
+    suspend fun reportUsersProgress(deviceId: String): ProgressReport
 
     /**
      * Changes active study list of given user with given list id.
@@ -51,4 +53,11 @@ interface UserListRepository {
      * @param listId
      */
     suspend fun setActiveStudyList(userId: Long, listId: Long)
+
+    /**
+     * Updates local database by values returned from server.
+     *
+     * @param progressReport values that returned from server.
+     */
+    suspend fun updateLocalDatabase(progressReport: ProgressReport)
 }
