@@ -14,7 +14,9 @@ import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgres
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgressReport
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.model.ProgressReport
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
@@ -94,8 +96,9 @@ class LocalUserListRepository @Inject constructor(
      * Reports users' progress by sending a progress report to the API service.
      *
      * @param deviceId The ID of the device.
+     * @return result of progress report.
      */
-    override suspend fun reportUsersProgress(deviceId: String) {
+    override suspend fun reportUsersProgress(deviceId: String): ProgressReport {
         val result = reportProgressApiService.sendProgressReport(
             ProgressReportDto(
                 deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
@@ -122,23 +125,31 @@ class LocalUserListRepository @Inject constructor(
             )
         )
 
-        // update local database by values returned from server
-        result.deviceUniversalId?.let {
+        return result.toProgressReport()
+    }
+
+    /**
+     * Updates local database by values returned from server.
+     *
+     * @param progressReport values that returned from server.
+     */
+    override suspend fun updateLocalDatabase(progressReport: ProgressReport) {
+        progressReport.deviceUniversalId?.let {
             deviceExtraDataManager.deviceUniversalId = it
         }
-        result.users.forEach { user ->
-            user.activities.forEach { activity ->
-                val userEntity = getUserFromLocalDatabase(
-                    universalId = user.universalId!!,
-                    firstName = user.firstName,
-                    lastName = user.lastName
-                )
-                if (userEntity?.universalId == null) {
-                    // set user's universal id into local database
-                    userEntity?.universalId = user.universalId
-                    userDAO.updateUser(userEntity)
-                }
+        progressReport.users.forEach { user ->
+            val userEntity = getUserFromLocalDatabase(
+                universalId = user.universalId!!,
+                firstName = user.firstName,
+                lastName = user.lastName
+            )
+            if (userEntity?.universalId == null) {
+                // set user's universal id into local database
+                userEntity?.universalId = user.universalId
+                userDAO.updateUser(userEntity)
+            }
 
+            user.activities.forEach { activity ->
                 val listId = listDAO.getListIdByName(activity.uniqueListName)!!
                 val unitList = unitListDAO.getUnitList(
                     listId = listId,

@@ -27,7 +27,17 @@ class ReportUsersProgress @Inject constructor(
      */
     suspend operator fun invoke(deviceId: String): State {
         return try {
-            progressMonitoringRepository.reportUsersProgress(deviceId)
+            val reportResult = progressMonitoringRepository.reportUsersProgress(deviceId)
+            progressMonitoringRepository.updateLocalDatabase(reportResult)
+            val serverAssignedDeviceId = reportResult.deviceUniversalId ?: -1
+            logger.reportEvent(
+                "Progress Report",
+                mapOf(
+                    "Device Id Assign By Server" to serverAssignedDeviceId,
+                    "Android Id" to reportResult.androidId,
+                    "Full Result" to reportResult.toString()
+                )
+            )
             State.Succeed
         } catch (e: NetworkCallException) {
             logger.putEnvironmentValue("Request", e.requestDetails)

@@ -127,7 +127,6 @@ public class OC_Compare_S1 extends OC_SectionController {
 
     private void demo1b() throws Exception {
         demoButtons();
-        nextScene();
 
         playAudioScene("DEMO",0,false);
         movePointerToPoint(OB_Maths.locationForRect(0.5f,
