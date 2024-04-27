@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
-	<event id="mastera" scenes="intro,1b,1c,1d,1e,1f,1g,1h,1i,1j,1k,1l,1m,1n,1o,1p,1q,1r,1s,1t" colour="227,251,229" >
-	</event>
-	<event id="intro" >
-		<vector id="obj_1" pos="0.715231,0.550033" src="detailedshoe" scalex="-0.912" scaley="0.91222" fill="247,12,0"  zpos="2.001" />
-		<vector id="obj_2" pos="0.318165,0.465355" src="detailedshoe" scalex="-1.346" scaley="1.34627" zpos="2" />
+	<event id="mastera" scenes="1b,1c,1d,1e,1f,1g,1h,1i,1j,1k,1l,1m,1n,1o,1p,1q,1r,1s,1t" colour="227,251,229" >
 	</event>
 	<event id="1b" >
 		<vector id="obj_1" pos="0.715231,0.550033" src="detailedshoe" scalex="-0.912" scaley="0.91222" fill="247,12,0"  zpos="2.001" />
