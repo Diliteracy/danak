@@ -58,6 +58,7 @@ class InAppUpdateWorker @AssistedInject constructor(
                         .setSmallIcon(R.drawable.ic_launcher_foreground)
                         .setOnlyAlertOnce(true)
                         .setOngoing(false)
+                        .setAutoCancel(true)
                         .setContentTitle(applicationContext.getString(R.string.new_version_available))
                         .setContentIntent(
                             PendingIntent.getActivity(
