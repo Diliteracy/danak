@@ -35,4 +35,12 @@ interface DeviceDataRepository {
      * @return device id if it is set, otherwise null.
      */
     fun getDeviceId(): String?
+
+    /**
+     * Retrieves device id from server.
+     *
+     * @param androidId the android id that device id will retrieved for.
+     * @return device id saved on server or null nothing saved for given android id.
+     */
+    suspend fun getDeviceIdFromServer(androidId: String): String?
 }
