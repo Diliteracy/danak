@@ -265,4 +265,272 @@
 			<phrase>light_click_3</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_nowyoullsaywordsoutloudforme</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.DEMO">
+			<phrase>sama_grec_nowyoullsaywordsoutloudforme</phrase>
+			<phrase>sama_grec_theyaremadeupwords</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.DEMO">
+			<phrase>sama_grec_nowyoullsaysyllablesoutloudforme</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.DEMO">
+			<phrase>sama_grec_nowyoullsaynumbersoutloudforme</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_grec_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_nowyoullsaythesewordsoutloud</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.DEMO">
+			<phrase>sama_grec_nowforsomewords</phrase>
+			<phrase>sama_grec_theyaremadeupwords</phrase>
+			<phrase>sama_grec_youllsaythemoutloud</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.DEMO">
+			<phrase>sama_grec_nowyoullsaythesesyllablesoutloud</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.DEMO">
+			<phrase>sama_grec_nowyoullsaythesenumbersoutloud</phrase>
+			<phrase>sama_grec_youcancheckifyouwereright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_example">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_watchme</phrase>
+			<phrase>sama_grec_itouchthebutton</phrase>
+			<phrase>sama_grec_itouchitagain</phrase>
+			<phrase>sama_grec_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordoutloud</phrase>
+			<phrase>sama_grec_touchagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.DEMO">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordoutloud</phrase>
+			<phrase>sama_grec_touchagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.DEMO">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythesyllableoutloud</phrase>
+			<phrase>sama_grec_touchagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.DEMO">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythenumberoutloud</phrase>
+			<phrase>sama_grec_touchagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythesyllableinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythenumberinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_speakloudly</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_grec_nowlisten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_grec_didyougetitright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_nextone</phrase>
+			<phrase>sama_grec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.DEMO">
+			<phrase>sama_grec_nextone</phrase>
+			<phrase>sama_grec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.DEMO">
+			<phrase>sama_grec_nextone</phrase>
+			<phrase>sama_grec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.DEMO">
+			<phrase>sama_grec_nextone</phrase>
+			<phrase>sama_grec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythesyllableinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythenumberinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_grec_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_grec_didyougetitright</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythesyllableinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythenumberinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythewordinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythesyllableinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.PROMPT.REPEAT">
+			<phrase>sama_grec_touchthebutton</phrase>
+			<phrase>sama_grec_saythenumberinthebox</phrase>
+			<phrase>sama_grec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_grec_icanthearyou</phrase>
+			<phrase>sama_grec_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_grec_verygoodyoureadwordsoutloud</phrase>
+		</phrasegroup>
+		<phrasegroup id="NW.DEMO">
+			<phrase>sama_grec_greatyoureadmadeupwordsoutloud</phrase>
+		</phrasegroup>
+		<phrasegroup id="SYL.DEMO">
+			<phrase>sama_grec_goodyousaidsyllablesoutloud</phrase>
+		</phrasegroup>
+		<phrasegroup id="NUM.DEMO">
+			<phrase>sama_grec_greatyousaidnumbersoutloud</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="ping">
+			<phrase>cf_beep_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberin">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="allnumbersoff">
+			<phrase>pop_water_droplet_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="numberoff">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="click">
+			<phrase>cf_fingersnap_shorter_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="newnumberson">
+			<phrase>click_snap_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonready">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="cancel">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonon">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="fillgrid">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="hilite">
+			<phrase>light_click_3</phrase>
+		</phrasegroup>
+	</event>
 </audio>
