@@ -137,7 +137,7 @@ public class OC_Lg5 extends OC_Lg
         {
             String name = (String)shapeData.get("name");
             String category = (String)shapeData.get("category");
-            String audio = (String)shapeData.get("audio");
+            String audio = String.format("%s%s", getPresenterPrefix(), (String) shapeData.get("audio"));
             OBPhoneme phon = new OBPhoneme(category,audio);
             phon.properties.put("shape_name",name);
             shapesPhonemesDict.put(name,phon);
