@@ -62,10 +62,12 @@ public class OC_Lg2 extends OC_Lg
 
         for(String letter : letters)
         {
-            String audioId = String.format("alph_%s",letter.toLowerCase());
+            String audioId = String.format("%salph_%s", getPresenterPrefix(), letter);
             String letterId = audioId;
-            if(letter.toUpperCase().equals(letter))
-                letterId = String.format("cap_%s",letterId);
+
+            // mohammad: commented it because we don't have capital letters in persian
+//            if(letter.toUpperCase().equals(letter))
+//                letterId = String.format("cap_%s",letterId);
 
             if(tempLetterPhonemes.get(letterId) != null)
             {
