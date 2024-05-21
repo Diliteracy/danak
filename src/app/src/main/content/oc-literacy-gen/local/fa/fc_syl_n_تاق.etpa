@@ -1,0 +1,6 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="تاق" frames="73728">
+		<timing id="0" start="0.660" end="1.667" startframe="29092" framelength="44444" text="تاق"/>
+	</timings>
+</xml>

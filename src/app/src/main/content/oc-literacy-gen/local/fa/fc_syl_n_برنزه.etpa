@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="ب رن زه" frames="172032">
+		<timing id="0" start="0.213" end="1.074" startframe="9402" framelength="37952" text="ب"/>
+		<timing id="1" start="1.555" end="2.481" startframe="68577" framelength="40835" text="رن"/>
+		<timing id="2" start="3.000" end="3.879" startframe="132315" framelength="38752" text="زه"/>
+	</timings>
+</xml>

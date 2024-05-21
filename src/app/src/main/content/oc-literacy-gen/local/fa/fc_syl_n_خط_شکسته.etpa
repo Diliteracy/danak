@@ -1,0 +1,10 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="خط ط ش کس ته" frames="258029">
+		<timing id="0" start="0.000" end="1.232" startframe="0" framelength="54328" text="خط"/>
+		<timing id="1" start="1.461" end="2.269" startframe="64438" framelength="35619" text="ط"/>
+		<timing id="2" start="2.525" end="3.444" startframe="111334" framelength="40568" text="ش"/>
+		<timing id="3" start="3.823" end="4.745" startframe="168594" framelength="40653" text="کس"/>
+		<timing id="4" start="4.970" end="5.851" startframe="219183" framelength="38846" text="ته"/>
+	</timings>
+</xml>

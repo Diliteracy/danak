@@ -1,0 +1,10 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="گو نی ی ز غال" frames="284665">
+		<timing id="0" start="0.279" end="1.101" startframe="12289" framelength="36269" text="گو"/>
+		<timing id="1" start="1.491" end="2.449" startframe="65739" framelength="42267" text="نی"/>
+		<timing id="2" start="2.742" end="3.890" startframe="120933" framelength="50618" text="ی"/>
+		<timing id="3" start="3.987" end="5.027" startframe="175824" framelength="45847" text="ز"/>
+		<timing id="4" start="5.493" end="6.455" startframe="242249" framelength="42416" text="غال"/>
+	</timings>
+</xml>

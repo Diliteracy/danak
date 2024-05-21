@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="شا نه ها" frames="172032">
+		<timing id="0" start="0.206" end="1.192" startframe="9101" framelength="43447" text="شا"/>
+		<timing id="1" start="1.668" end="2.532" startframe="73572" framelength="38107" text="نه"/>
+		<timing id="2" start="2.966" end="3.901" startframe="130809" framelength="41223" text="ها"/>
+	</timings>
+</xml>

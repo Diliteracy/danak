@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="ان گش تان" frames="169961">
+		<timing id="0" start="0.216" end="1.094" startframe="9509" framelength="38750" text="ان"/>
+		<timing id="1" start="1.725" end="2.511" startframe="76068" framelength="34682" text="گش"/>
+		<timing id="2" start="2.908" end="3.744" startframe="128255" framelength="36871" text="تان"/>
+	</timings>
+</xml>

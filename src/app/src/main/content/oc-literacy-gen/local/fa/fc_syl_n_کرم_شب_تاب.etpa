@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="کر م شب تاب" frames="214016">
+		<timing id="0" start="0.253" end="1.026" startframe="11144" framelength="34097" text="کر"/>
+		<timing id="1" start="1.325" end="2.127" startframe="58448" framelength="35373" text="م"/>
+		<timing id="2" start="2.421" end="3.311" startframe="106774" framelength="39244" text="شب"/>
+		<timing id="3" start="3.700" end="4.683" startframe="163155" framelength="43380" text="تاب"/>
+	</timings>
+</xml>

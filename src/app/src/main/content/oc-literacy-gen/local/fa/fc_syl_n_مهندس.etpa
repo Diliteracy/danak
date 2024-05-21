@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="م هن دس" frames="170975">
+		<timing id="0" start="0.000" end="0.891" startframe="0" framelength="39303" text="م"/>
+		<timing id="1" start="1.432" end="2.281" startframe="63168" framelength="37414" text="هن"/>
+		<timing id="2" start="2.988" end="3.877" startframe="131757" framelength="39218" text="دس"/>
+	</timings>
+</xml>
