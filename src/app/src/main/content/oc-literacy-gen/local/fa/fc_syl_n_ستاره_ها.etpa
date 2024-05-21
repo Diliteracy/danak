@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="س تا ره ها" frames="212958">
+		<timing id="0" start="0.390" end="1.270" startframe="17221" framelength="38789" text="س"/>
+		<timing id="1" start="1.662" end="2.525" startframe="73286" framelength="38052" text="تا"/>
+		<timing id="2" start="2.889" end="3.754" startframe="127392" framelength="38144" text="ره"/>
+		<timing id="3" start="4.026" end="4.829" startframe="177525" framelength="35433" text="ها"/>
+	</timings>
+</xml>

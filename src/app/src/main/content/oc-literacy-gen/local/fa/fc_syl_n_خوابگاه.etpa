@@ -1,0 +1,7 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="خواب گاه" frames="109544">
+		<timing id="0" start="0.097" end="0.983" startframe="4265" framelength="39078" text="خواب"/>
+		<timing id="1" start="1.266" end="1.945" startframe="55840" framelength="29933" text="گاه"/>
+	</timings>
+</xml>

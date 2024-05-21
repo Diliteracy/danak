@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="سا زن ده" frames="170975">
+		<timing id="0" start="0.261" end="1.139" startframe="11522" framelength="38692" text="سا"/>
+		<timing id="1" start="1.496" end="2.335" startframe="65974" framelength="37016" text="زن"/>
+		<timing id="2" start="2.917" end="3.672" startframe="128655" framelength="33297" text="ده"/>
+	</timings>
+</xml>

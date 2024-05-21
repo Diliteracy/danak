@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="پر تاب کر دن" frames="223232">
+		<timing id="0" start="0.000" end="1.093" startframe="0" framelength="48196" text="پر"/>
+		<timing id="1" start="1.369" end="2.357" startframe="60364" framelength="43573" text="تاب"/>
+		<timing id="2" start="2.719" end="3.623" startframe="119928" framelength="39844" text="کر"/>
+		<timing id="3" start="4.187" end="5.062" startframe="184629" framelength="38603" text="دن"/>
+	</timings>
+</xml>

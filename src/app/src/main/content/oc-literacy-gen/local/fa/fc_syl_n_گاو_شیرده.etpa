@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="گا و شیر ده" frames="186366">
+		<timing id="0" start="0.272" end="1.035" startframe="11975" framelength="33661" text="گا"/>
+		<timing id="1" start="1.128" end="2.069" startframe="49761" framelength="41481" text="و"/>
+		<timing id="2" start="2.310" end="3.194" startframe="101870" framelength="38985" text="شیر"/>
+		<timing id="3" start="3.439" end="4.169" startframe="151664" framelength="32186" text="ده"/>
+	</timings>
+</xml>

@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="م داد شم عی" frames="172032">
+		<timing id="0" start="0.178" end="0.872" startframe="7853" framelength="30583" text="م"/>
+		<timing id="1" start="1.192" end="1.825" startframe="52578" framelength="27917" text="داد"/>
+		<timing id="2" start="1.998" end="2.907" startframe="88105" framelength="40076" text="شم"/>
+		<timing id="3" start="3.162" end="3.901" startframe="139450" framelength="32582" text="عی"/>
+	</timings>
+</xml>

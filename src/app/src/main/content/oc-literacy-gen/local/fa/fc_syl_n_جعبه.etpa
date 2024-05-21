@@ -1,0 +1,7 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="جع به" frames="113645">
+		<timing id="0" start="0.423" end="1.185" startframe="18644" framelength="33615" text="جع"/>
+		<timing id="1" start="1.703" end="2.358" startframe="75091" framelength="28913" text="به"/>
+	</timings>
+</xml>
