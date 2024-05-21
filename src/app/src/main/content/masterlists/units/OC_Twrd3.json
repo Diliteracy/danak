@@ -1,0 +1,72 @@
+[
+    {
+        "id": "Rap",
+        "target": "OC_Twrd3",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=true/keyaudio=false/image=true/words=fc_n_گَوَزن,fc_n_آشیانه,fc_n_شیشه,fc_n_جوهَر/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2357",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2556"
+    },
+    {
+        "id": "mgO",
+        "target": "OC_Twrd3",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=true/keyaudio=false/image=true/words=fc_n_چوب_رَختی,fc_n_کوه,fc_n_جیب,fc_n_شاخ/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2387",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2588"
+    },
+    {
+        "id": "If5",
+        "target": "OC_Twrd3",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=false/keyaudio=false/image=true/words=fc_n_باتری,fc_n_زَن,fc_n_پَرچَم,fc_n_روباه/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2403",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2606"
+    },
+    {
+        "id": "bZz",
+        "target": "OC_Twrd3",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=false/keyaudio=false/image=true/words=fc_n_خوراک,fc_n_سپهر,fc_n_هَواپِیما,fc_n_دِرَختان/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2417",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2621"
+    },
+    {
+        "id": "4Kx",
+        "target": "OC_Twrd3",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=false/keyaudio=false/image=true/words=fc_n_یازدَه,fc_n_تُرشی,fc_n_هُلو,fc_n_دِهکَده/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2433",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2638"
+    }
+]

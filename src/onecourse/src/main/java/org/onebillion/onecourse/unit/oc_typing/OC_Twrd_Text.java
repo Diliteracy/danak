@@ -134,13 +134,13 @@ public class OC_Twrd_Text extends OC_Twrd
         }
 
         PointF loc = OBMisc.copyPoint(screenLabel.getWorldPosition());
-        loc.y += OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
+        loc.y += OBUtils.getFontCapHeight(font.typeFace, font.size) + screenLine.lineWidth();
         for(Map<String,Object> letterDict : currentWordData)
         {
             String letter = (String)letterDict.get("display");
             int index = (int)letterDict.get("index");
             RectF selectionRect = OBUtils.getBoundsForSelectionInLabel(index, index + letter.length(), screenLabel);
-            letterDict.put("line_width", selectionRect.width());
+            letterDict.put("line_width", Math.max(selectionRect.width(), 30.0f));
             letterDict.put("line_loc", new PointF(selectionRect.centerX(),loc.y));
         }
 
