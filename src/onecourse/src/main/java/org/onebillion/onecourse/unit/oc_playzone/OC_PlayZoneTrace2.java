@@ -5,6 +5,7 @@ import static org.onebillion.utils.OB_Maths.OffsetPoint;
 import android.graphics.PointF;
 import android.graphics.RectF;
 
+import org.danakapp.danak.core.persian_letter_handler.PersianEngineWrapper;
 import org.onebillion.thread.OBConditionLock;
 import org.onebillion.utils.OBUtils;
 import org.onebillion.widget.OBControl;
@@ -32,7 +33,7 @@ public class OC_PlayZoneTrace2 extends OC_PlayZoneTrace
         groupList = new ArrayList<>();
         word = OBUtils.coalesce(parameters.get("word") , "fc_dog");
         wordDict = OBUtils.LoadWordComponentsXML(true);
-        wordText = wordDict.get(word).text;
+        wordText = new PersianEngineWrapper().reshapeErab(wordDict.get(word).text);
 
         events = new ArrayList(Arrays.asList("word","b","worddone"));
         Map ed = loadXML(getConfigPath(String.format("%s.xml",tracingFileName())));
@@ -80,14 +81,14 @@ public class OC_PlayZoneTrace2 extends OC_PlayZoneTrace
             RectF f = xb.frame();
             xboxeswidth += f.width();
         }
-        float left =(bounds() .width() - xboxeswidth) / 2;
+        float right = bounds().width() - ((bounds().width() - xboxeswidth) / 2);
         for(int i = 0;i < xboxes.size();i++)
         {
             OBControl xb = xboxes.get(i);
-            float xdiff = left - xb.left();
+            float xdiff = right - xb.right();
             OBControl g = groupList.get(i);
             g.setPosition(OffsetPoint(g.position(), xdiff, 0));
-            left += xb.width();
+            right -= xb.width();
         }
         bottomGroupList = new ArrayList<>();
         float bottomdiff = objectDict.get("letterrect1").bottom() - bottom;
