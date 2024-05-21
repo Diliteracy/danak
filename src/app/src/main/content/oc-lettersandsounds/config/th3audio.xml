@@ -73,4 +73,80 @@
 			<phrase>spatter_pop_5</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th3_letspractiselistening</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th3_listen</phrase>
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+			<phrase>sama_th3_itouchone</phrase>
+			<phrase>sama_th3_thentheother</phrase>
+			<phrase>sama_th3_rememberthisletsyoulistenagain</phrase>
+			<phrase>sama_th3_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th3_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+			<phrase>sama_th3_touchonethentouchtheother</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT2">
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th3_listenagain</phrase>
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="NONE">
+			<phrase>sama_th3_listenagain</phrase>
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_d">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_th3_nowtrysomemorechoosethetwothatsaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th3_listenagain</phrase>
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_e">
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th3_listenagain</phrase>
+			<phrase>sama_th3_whichtwosaidthesame</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="FINAL">
+			<phrase>sama_th3_great</phrase>
+			<phrase>sama_th3_youpractisedlistening</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="touch">
+			<phrase>click_plastic_single_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="popon">
+			<phrase>spatter_pop_5</phrase>
+		</phrasegroup>
+	</event>
 </audio>

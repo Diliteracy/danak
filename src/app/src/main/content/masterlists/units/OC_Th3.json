@@ -1,0 +1,58 @@
+[
+    {
+        "id": "N1h",
+        "target": "OC_Th3",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th3/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_آب,fc_n_آب,fc_n_آرد;fc_n_آب,fc_n_آش,fc_n_آب;fc_n_آتَش,fc_n_آتَش,fc_n_آرد;fc_n_آفتاب,fc_n_آسمان,fc_n_آفتاب;fc_n_آجیل,fc_n_آجیل,fc_n_آچار;fc_n_آهو,fc_n_آهو,fc_n_آبی;fc_n_آش,fc_n_آشیانه,fc_n_آش;fc_n_آرِزو,fc_n_آیِنه,fc_n_آرِزو/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0006",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "40"
+    },
+    {
+        "id": "Ekr",
+        "target": "OC_Th3",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th3/presenter=false/mode=word/showText=true/demo=true/sets=fc_n_سیب,fc_n_سَبز,fc_n_سیب;fc_n_سوت,fc_n_سوت,fc_n_سیب;fc_n_سَبَد,fc_n_سَبز,fc_n_سَبَد;fc_n_سار,fc_n_ساز,fc_n_ساز;fc_n_سَر,fc_n_سَرد,fc_n_سَر;fc_n_سایه,fc_n_سیاه,fc_n_سایه;fc_n_سوزَن,fc_n_سوسک,fc_n_سوسک;fc_n_سَرباز,fc_n_ساز,fc_n_سَرباز/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0006",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "40"
+    },
+    {
+        "id": "jn4",
+        "target": "OC_Th3",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th6/mode=sfx/showText=false/demo=true/sets=th_sfx_animal_duck,th_sfx_animal_frog,th_sfx_animal_duck;th_sfx_animal_sheep,th_sfx_animal_hen,th_sfx_animal_hen;th_sfx_animal_monkey,th_sfx_animal_frog,th_sfx_animal_frog;th_sfx_instrument_drum,th_sfx_car_horn,th_sfx_instrument_drum;th_sfx_instrument_maracas,th_sfx_instrument_drum,th_sfx_instrument_maracas;th_sfx_bell_3,th_sfx_blop_1,th_sfx_blop_1;th_sfx_clack_2,th_sfx_notes_sequence_2,th_sfx_notes_sequence_2;th_sfx_whistle_1,th_sfx_woosh_1,th_sfx_woosh_1/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0006",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "40"
+    },
+    {
+        "id": "qsB",
+        "target": "OC_Th3",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th3/mode=phoneme/showText=false/demo=false/sets=is_چ,is_ج,is_چ;is_ز,is_س,is_ز;is_ق,is_ق,is_گ;is_ق,is_ژ,is_ق;is_خ,is_خ,is_ج;is_آ,is_آ,is_اَ;is_ج,is_ج,is_ح;is_ق,is_ف,is_ق;is_او,is_او,is_و;is_ژ,is_ر,is_ژ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0006",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "40"
+    }
+]
