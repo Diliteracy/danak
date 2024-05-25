@@ -94,6 +94,7 @@ class HomeFragment : Fragment() {
                         add("progress")
                         if (BuildConfig.FLAVOR == "ChildDev") add("refreshDB")
                         add("report")
+                        add("assets")
                     }.toTypedArray()
                 )
             )

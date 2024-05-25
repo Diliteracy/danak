@@ -202,7 +202,7 @@ class AssetManagementFragment : Fragment() {
      */
     private fun setProgress(progressPercentage: Float) {
         setIndeterminateProgress(false)
-        progressBar.progress = progressPercentage.roundToInt()
+        progressBar.progress = progressPercentage.takeUnless { it.isNaN() }?.roundToInt() ?: 0
         percentageView.text = getString(
             R.string.percentage,
             progressPercentage
