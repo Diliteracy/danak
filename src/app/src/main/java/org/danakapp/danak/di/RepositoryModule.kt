@@ -27,7 +27,9 @@ import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
+import org.danakapp.danak.feature.settings.data.repository.LocalAssetsRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalUserListRepository
+import org.danakapp.danak.feature.settings.domain.repository.AssetsRepository
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
@@ -191,6 +193,12 @@ abstract class RepositoryModule {
     abstract fun bindDeviceDataRepository(
         localDeviceDataRepository: LocalDeviceDataRepository
     ): DeviceDataRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAssetsRepository(
+        localAssetsRepository: LocalAssetsRepository
+    ): AssetsRepository
 
     @Binds
     @Singleton

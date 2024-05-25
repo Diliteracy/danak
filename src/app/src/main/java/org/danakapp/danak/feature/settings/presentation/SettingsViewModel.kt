@@ -16,6 +16,7 @@ import org.danakapp.danak.feature.settings.domain.model.AdvancedSettingsQuestion
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
 import org.danakapp.danak.feature.settings.domain.usecase.GetUnitDetail
 import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
+import org.danakapp.danak.feature.settings.domain.usecase.ResetAssetsInfo
 import org.danakapp.danak.feature.settings.domain.usecase.UpdateUserProgress
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateExplorerPassword
 import org.danakapp.danak.feature.settings.domain.usecase.ValidateProgressPassword
@@ -36,7 +37,8 @@ class SettingsViewModel @Inject constructor(
     private val validateProgressPassword: ValidateProgressPassword,
     private val updateUserProgress: UpdateUserProgress,
     private val validateExplorerPassword: ValidateExplorerPassword,
-    private val getUserProgressInActiveList: GetUserProgressInActiveList
+    private val getUserProgressInActiveList: GetUserProgressInActiveList,
+    private val resetAssetsInfo: ResetAssetsInfo
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -223,6 +225,17 @@ class SettingsViewModel @Inject constructor(
                     _uiEvents.send(SettingsUiEvents.ReportPasswordEntered)
                 }
 
+                availablePasswords.contains("assets") && input == "assets" -> {
+                    when (resetAssetsInfo()) {
+                        is ResetAssetsInfo.State.Failed -> {
+                            _uiEvents.send(SettingsUiEvents.ErrorWrongAnswer)
+                        }
+                        ResetAssetsInfo.State.Succeed -> {
+                            _uiEvents.send(SettingsUiEvents.AssetsPasswordEntered)
+                        }
+                    }
+                }
+
                 _advancedSettingsQuestion.value!!.answers.contains(input.lowercase()) -> {
                     _uiEvents.send(SettingsUiEvents.RightAdvancedSettingsAnswerEntered)
                 }
@@ -286,5 +299,7 @@ class SettingsViewModel @Inject constructor(
             SettingsUiEvents()
 
         object RightAdvancedSettingsAnswerEntered : SettingsUiEvents()
+
+        object AssetsPasswordEntered : SettingsUiEvents()
     }
 }
