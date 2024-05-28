@@ -196,4 +196,203 @@
 			<phrase>switch_click_light</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_letspractisereadingoutloud</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_psrec_doyourbest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_letspractisereadingoutloud</phrase>
+			<phrase>sama_psrec_doyourbest</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_example">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_firstwatchme</phrase>
+			<phrase>sama_psrec_itouchthebutton</phrase>
+			<phrase>sama_psrec_itouchitagain</phrase>
+			<phrase>sama_psrec_nowyourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readthisoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ALT.DEMO">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readthesentenceoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ALT.PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_psrec_nowlisten</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_psrec_didyougetitright</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW">
+			<phrase>sama_psrec_touchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_psrec_touchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_speakloudly</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_dothesameforthisspeakloudly</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ALT.PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_psrec_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL2">
+			<phrase>sama_psrec_howdidyoudothistime</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_psrec_touchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ALT.INCORRECT">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ALT.INCORRECT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_psrec_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_psrec_touchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_psrec_touchthebutton</phrase>
+			<phrase>sama_psrec_readoutloud</phrase>
+			<phrase>sama_psrec_thentouchthebuttonagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="ARROW.REPEAT">
+			<phrase>sama_psrec_touchthearrow</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT2">
+			<phrase>sama_psrec_icanthearyou</phrase>
+			<phrase>sama_psrec_tryagain</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_psrec_youpractisedreadingoutloudgood</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="wordson">
+			<phrase>liquid_splat</phrase>
+		</phrasegroup>
+		<phrasegroup id="click">
+			<phrase>cf_fingersnap</phrase>
+		</phrasegroup>
+		<phrasegroup id="ping">
+			<phrase>cf_beep_b</phrase>
+		</phrasegroup>
+		<phrasegroup id="picon">
+			<phrase>click_snap_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>suction_plop</phrase>
+		</phrasegroup>
+		<phrasegroup id="arrowon">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonon">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="buttonready">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="cancel">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+	</event>
 </audio>
