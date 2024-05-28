@@ -2340,5 +2340,9 @@ public class OBSectionController extends OBViewController {
     public String getPresenterPrefix() {
         return presenterPrefix;
     }
+
+    public void setPresenterPrefix(String presenterPrefix) {
+        this.presenterPrefix = presenterPrefix;
+    }
 }
 
