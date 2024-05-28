@@ -2221,6 +2221,20 @@ public class OBSectionController extends OBViewController {
         goToCard(nextSection, param, withAnimation);
     }
 
+    public void goToCard(final Class nextSection, final String param, final boolean withAnimation, String configName, String presenterName) {
+        ConfigManager.getInstance().updateConfigPaths(configName, false);
+        _aborting = true;
+        OBUtils.runOnMainThread(new OBUtils.RunLambda() {
+            @Override
+            public void run() throws Exception {
+                String params = param;
+                if (presenterName != null && !presenterName.isEmpty())
+                    params += "/presenterName=" + presenterName;
+                OBMainViewController.getInstance().pushViewController(nextSection, withAnimation, true, params, true);
+            }
+        });
+    }
+
     public void reprompt(final long sttime, final List<Object> audio, float delaySecs) {
         reprompt(sttime, audio, delaySecs, null);
     }
@@ -2339,6 +2353,10 @@ public class OBSectionController extends OBViewController {
 
     public String getPresenterPrefix() {
         return presenterPrefix;
+    }
+
+    public void setPresenterPrefix(String presenterPrefix) {
+        this.presenterPrefix = presenterPrefix;
     }
 }
 

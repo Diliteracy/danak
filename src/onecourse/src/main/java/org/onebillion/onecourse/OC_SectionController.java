@@ -472,4 +472,10 @@ public class OC_SectionController extends OBSectionController {
         Class cls = OBMainViewController.getInstance().controllerClass("OC_ScoreHammer", "oc-playzone");
         goToCard(cls, String.format("scorehammer;%s/score=%s", script, scoreOutOfTen), false, "oc-playzone");
     }
+
+    public void showScoreHammerScore(int scoreOutOfTen, boolean questionMode, String presenterName) {
+        String script = questionMode ? "scorehammer1" : "scorehammer2";
+        Class cls = OBMainViewController.getInstance().controllerClass("OC_ScoreHammer", "oc-playzone");
+        goToCard(cls, String.format("scorehammer;%s/score=%s", script, scoreOutOfTen), false, "oc-playzone", presenterName);
+    }
 }

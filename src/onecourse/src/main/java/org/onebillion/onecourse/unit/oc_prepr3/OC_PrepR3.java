@@ -63,7 +63,7 @@ public class OC_PrepR3 extends OC_Reading
     OBLabel layOutBox;
     OBGroup textGroup;
     String audioPrefix;
-    boolean manualLayoutMode = true;
+    boolean manualLayoutMode = false;
     List<List<OBReadingWord>> laidOutLines;
     List<OBControl>backingRects;
     List<OBControl>randomQs;
@@ -142,6 +142,10 @@ public class OC_PrepR3 extends OC_Reading
 
     public void miscSetUp()
     {
+        String presenterName = parameters.get("presenterName");
+        setPresenterPrefix(presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_");
+
         passageDict = LoadPassagesXML(getLocalPath("passages.xml"));
         loadEvent("mastera");
         hiColour = objectDict.get("hiswatch").fillColor();
@@ -251,7 +255,7 @@ public class OC_PrepR3 extends OC_Reading
 
     public void fin()
     {
-        showScoreHammerScore((int)(score * 10.0/totalQuestions),false);
+        showScoreHammerScore((int)(score * 10.0/totalQuestions),false, "");
     }
 
 
@@ -470,9 +474,20 @@ public class OC_PrepR3 extends OC_Reading
         {
             RectF f = new RectF(textBox.frame());
             layOutBox = new OBLabel(passageText.toString(),font);
-            layOutBox.setJustification(OBTextLayer.JUST_LEFT);
             layOutBox.setFrame(f);
+            layOutBox.setHeight(layOutBox.layer.bounds().height());
             layOutBox.setMaxWidth(f.width());
+            layOutBox.setJustification(OBTextLayer.JUST_RIGHT);
+            layOutBox.sizeToBoundingBox();
+
+            // mohammad: this fixes the cut off caused by right justification.
+            layOutBox.setBounds(
+                    layOutBox.bounds.left,
+                    layOutBox.bounds.top,
+                    ((OBTextLayer) layOutBox.layer).stLayout.getLineRight(0),
+                    ((OBTextLayer) layOutBox.layer).bounds().bottom
+            );
+
             attachControl(layOutBox);
         }
 
@@ -537,19 +552,21 @@ public class OC_PrepR3 extends OC_Reading
     public void demointro() throws Exception
     {
         setStatus(STATUS_DOING_DEMO);
-        audioPrefix = currentAudio("DEMO").get(0);
+        audioPrefix = currentAudio("DEMO").get(0).replaceFirst(getPresenterPrefix(), "");
         int r = audioPrefix.indexOf("_");
         audioPrefix = audioPrefix.substring(0,r);
         playAudioQueuedScene("DEMO",0.4f,true);
         waitForSecs(0.4f);
-        PointF destpt = positionForFirstWord();
-        PointF startpt = pointForDestPoint(destpt,25);
-        loadPointerStartPoint(startpt,destpt);
-        movePointerToPoint(destpt,-1,true);
-        playAudioQueuedScene("DEMO2",true);
-        waitForSecs(0.4f);
-        thePointer.hide();
-        setReplayAudio((List)currentAudio("DEMO2"));
+        if (manualLayoutMode) {
+            PointF destpt = positionForFirstWord();
+            PointF startpt = pointForDestPoint(destpt, 25);
+            loadPointerStartPoint(startpt, destpt);
+            movePointerToPoint(destpt, -1, true);
+            playAudioQueuedScene("DEMO2", true);
+            waitForSecs(0.4f);
+            thePointer.hide();
+            setReplayAudio((List) currentAudio("DEMO2"));
+        }
         nextScene();
     }
 
@@ -565,16 +582,16 @@ public class OC_PrepR3 extends OC_Reading
         {
             int ni = n;
             highlightedIdx = ni - 1;
-            lockScreen();
-            backingRects = createBackingRects(laidOutLines);
-            //layOutBox.layer.setNeedsDisplay();
-            for (OBControl c : backingRects)
-                c.show();
-            textGroup.setNeedsRetexture();
-            textGroup.invalidate();
-            unlockScreen();
-            playSfxAudio("tap",false);
-            waitForSecs(0.7f);
+//            lockScreen();
+//            backingRects = createBackingRects(laidOutLines);
+//            //layOutBox.layer.setNeedsDisplay();
+//            for (OBControl c : backingRects)
+//                c.show();
+//            textGroup.setNeedsRetexture();
+//            textGroup.invalidate();
+//            unlockScreen();
+//            playSfxAudio("tap",false);
+//            waitForSecs(0.7f);
             playAudioForSentence(ni);
             waitForSecs(0.3f);
         }
@@ -585,6 +602,8 @@ public class OC_PrepR3 extends OC_Reading
     public void clearPassage()
     {
         lockScreen();
+        detachControl(layOutBox);
+        layOutBox = null;
         detachControl(textGroup);
         textGroup = null;
         deleteControls("arrow");
@@ -601,7 +620,7 @@ public class OC_PrepR3 extends OC_Reading
         Est3_Question qu = currPassage.questions.get(questionNo);
         int r = qu.questionID.indexOf(".");
         String qid = qu.questionID.substring(0,r);
-        String fn = String.format("%s_%s_%s_q",audioPrefix,currPassage.passageID,qid);
+        String fn = String.format("%s%s_%s_%s_q",getPresenterPrefix(),audioPrefix,currPassage.passageID,qid);
         playAudioQueued(Arrays.asList((Object)fn),true);
     }
 
@@ -610,13 +629,13 @@ public class OC_PrepR3 extends OC_Reading
         Est3_Question qu = currPassage.questions.get(questionNo);
         int r = qu.questionID.indexOf(".");
         String qid = qu.questionID.substring(0,r);
-        String fn = String.format("%s_%s_%s_a_%s",audioPrefix,currPassage.passageID,qid,ano);
+        String fn = String.format("%s%s_%s_%s_a_%s",getPresenterPrefix(),audioPrefix,currPassage.passageID,qid,ano);
         playAudioQueued(Arrays.asList((Object)fn),true);
     }
 
     public void playAudioForSentence(int sno) throws Exception
     {
-        String fn = String.format("%s_%s_p_p_%s",audioPrefix,currPassage.passageID,sno);
+        String fn = String.format("%s%s_%s_p_p_%s",getPresenterPrefix(),audioPrefix,currPassage.passageID,sno);
         playAudioQueued(Arrays.asList((Object)fn),true);
     }
 
@@ -751,11 +770,6 @@ public class OC_PrepR3 extends OC_Reading
 
     public void collectData()
     {
-        //todo
-//        if (shouldCollectMiscData())
-//        {
-//            collectMiscData("incorrect",Arrays.asList(collectionPassageID,collectionQuestionNo,collectionAnswerNo));
-//        }
     }
 
     public void checkButton(OBControl targ)
