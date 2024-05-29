@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="زمین خشک است" frames="97216">
+		<timing id="0" start="0.257" end="0.894" startframe="11325" framelength="28122" text="زمین"/>
+		<timing id="1" start="0.912" end="1.524" startframe="40228" framelength="26959" text="خشک"/>
+		<timing id="2" start="1.538" end="2.204" startframe="67834" framelength="29382" text="است"/>
+	</timings>
+</xml>

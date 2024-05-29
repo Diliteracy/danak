@@ -179,19 +179,19 @@ public class OC_PrepR4Trace extends OC_SectionController
         return g;
     }
 
-    public void positionGroup(OBGroup g,OBControl xbox,float left,float bottom)
+    public void positionGroup(OBGroup g,OBControl xbox,float right,float bottom)
     {
         float ydiff = xbox.bottom() - bottom;
-        float xdiff = xbox.left() - left;
+        float xdiff = right - xbox.right();
         if(xdiff != 0 || ydiff != 0)
         {
             PointF pos = new PointF();
             pos.set(g.position());
             pos.y -= ydiff;
             pos.x -= xdiff;
-            g.setPosition(pos);
-            xbox.setLeft(left);
+            xbox.setRight(right);
             xbox.setBottom(bottom);
+            g.setPosition(xbox.position());
         }
     }
 
@@ -218,9 +218,9 @@ public class OC_PrepR4Trace extends OC_SectionController
                 }
             }
         }
-        float left = objectDict.get("letterrect0").left();
+        float right = objectDict.get("letterrect0").right();
         float spwidth = spaceWidth();
-        float rlimit = objectDict.get("textarea").right();
+        float llimit = objectDict.get("textarea").left();
 
         int chidx = 0;
         for(String wordText : words)
@@ -234,23 +234,23 @@ public class OC_PrepR4Trace extends OC_SectionController
                     chi = chidx + i;
                     OBControl xb = xboxes.get(chi);
                     OBGroup g = groupList.get(chi);
-                    positionGroup(g,xb,left,bottom);
-                    if(g.right() > rlimit)
+                    positionGroup(g,xb,right,bottom);
+                    if(g.left() < llimit)
                     {
                         xplaced = false;
                         break;
                     }
-                    left += xb.width();
+                    right -= xb.width();
                     xplaced = true;
                 }
                 if(xplaced)
                 {
-                    left += spwidth;
+                    right -= spwidth;
                     chidx = chi + 1;
                 }
                 else
                 {
-                    left = objectDict.get("letterrect0").left();
+                    right = objectDict.get("letterrect0").right();
                     bottom += objectDict.get("letterrect0").height() * 1.5;
                 }
             }
@@ -434,7 +434,7 @@ public class OC_PrepR4Trace extends OC_SectionController
 
     public void bringOnThings(String audioFileName) throws Exception
     {
-        timings = loadTimings(getLocalPath(String.format("%s%s.etpa",filePrefix() ,sentenceid)));
+        timings = loadTimings(getLocalPath(String.format("%s%s%s.etpa",getPresenterPrefix(),filePrefix() ,sentenceid)));
         playAudio(audioFileName);
         long startTime = SystemClock.uptimeMillis();
         int nextch = 0;
@@ -464,7 +464,7 @@ public class OC_PrepR4Trace extends OC_SectionController
         waitForSecs(0.2f);
         playAudioQueuedScene("PROMPT",true);
         waitForSecs(0.4f);
-        String fileName = String.format("%s%s",filePrefix() ,sentenceid);
+        String fileName = String.format("%s%s%s",getPresenterPrefix(),filePrefix() ,sentenceid);
         bringOnThings(fileName);
         setReplayAudio(Arrays.asList((Object)fileName));
         OBUtils.runOnOtherThreadDelayed(5,new OBUtils.RunLambda()

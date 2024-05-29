@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="من میتوانم بنویسم" frames="125888">
+		<timing id="0" start="0.202" end="0.525" startframe="8906" framelength="14243" text="من"/>
+		<timing id="1" start="0.545" end="1.580" startframe="24053" framelength="45614" text="میتوانم"/>
+		<timing id="2" start="1.588" end="2.838" startframe="70040" framelength="55133" text="بنویسم"/>
+	</timings>
+</xml>
