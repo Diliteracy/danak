@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180606.164649550">
+	<event id="intro1">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_nowyoulluseanumberlinetoaddnumbers</phrase>
+			<phrase>spnl_itsfun</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>spnl_getready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="intro2">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_nowyoulluseanumberlinetoaddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="example">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_look</phrase>
+			<phrase>spnl_whatstheanswer</phrase>
+			<phrase>spnl_heresthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>spnl_watchme</phrase>
+			<phrase>spnl_itouchthefirstnumber</phrase>
+			<phrase>spnl_nowitsonthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>spnl_itouchthesecondnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>spnl_lookatthesemarks</phrase>
+			<phrase>spnl_theymatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO5">
+			<phrase>spnl_sowhatstheanswer</phrase>
+			<phrase>spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO6">
+			<phrase>spnl_theanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO7">
+			<phrase>spnl_itsinplace</phrase>
+			<phrase>spnl_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="1_1">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_whatstheanswer</phrase>
+			<phrase>spnl_heresthenumberline</phrase>
+			<phrase>spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>spnl_nowitsonthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="1_2">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_touchthesecondnumbertoshowthemarks</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>spnl_touchthesecondnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="1_3">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_whatstheanswer</phrase>
+			<phrase>spnl_countalongthenumberlinestartinghere</phrase>
+			<phrase>spnl_thenchoosetheanswerfromhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_countalongthenumberline</phrase>
+			<phrase>spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>spnl_good</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>spnl_letscheck</phrase>
+			<phrase>spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>spnl_countalongthenumberline</phrase>
+			<phrase>spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2_1">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_nowtrythisone</phrase>
+			<phrase>spnl_toucheachnumberwhenitgoesred</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2_3">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_nowcountalongthenumberline</phrase>
+			<phrase>spnl_andchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_countalongthenumberline</phrase>
+			<phrase>spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>spnl_good</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>spnl_letscheck</phrase>
+			<phrase>spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3_1">
+		<phrasegroup id="PROMPT">
+			<phrase>spnl_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="3_3">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_nowcount</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>spnl_andchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_countalongthenumberline</phrase>
+			<phrase>spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>spnl_letscheck</phrase>
+			<phrase>spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="default_1">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="default_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="default_3">
+		<phrasegroup id="PROMPT">
+			<phrase>spnl_findtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_countalongthenumberline</phrase>
+			<phrase>spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>spnl_letscheck</phrase>
+			<phrase>spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="last_1">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_thelastone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>spnl_welldone</phrase>
+			<phrase>spnl_youusedanumberlinetoaddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="eqnon">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="line">
+			<phrase>click_snap_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="red">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="start">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="unit">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="ten">
+			<phrase>click_snap_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="firstmark" vol="0.3">
+			<phrase>note_beepey_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="thickmark" vol="0.3">
+			<phrase>note_beepey_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="othermark" vol="0.3">
+			<phrase>note_beepey_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>segment</phrase>
+		</phrasegroup>
+		<phrasegroup id="ans">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="final">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>thud_short_1</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_nowyoulluseanumberlinetoaddnumbers</phrase>
+			<phrase>sama_spnl_itsfun</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_spnl_getready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_nowyoulluseanumberlinetoaddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_example">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_look</phrase>
+			<phrase>sama_spnl_whatstheanswer</phrase>
+			<phrase>sama_spnl_heresthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_spnl_watchme</phrase>
+			<phrase>sama_spnl_itouchthefirstnumber</phrase>
+			<phrase>sama_spnl_nowitsonthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sama_spnl_itouchthesecondnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO4">
+			<phrase>sama_spnl_lookatthesemarks</phrase>
+			<phrase>sama_spnl_theymatchthenumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO5">
+			<phrase>sama_spnl_sowhatstheanswer</phrase>
+			<phrase>sama_spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO6">
+			<phrase>sama_spnl_theanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO7">
+			<phrase>sama_spnl_itsinplace</phrase>
+			<phrase>sama_spnl_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_whatstheanswer</phrase>
+			<phrase>sama_spnl_heresthenumberline</phrase>
+			<phrase>sama_spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sama_spnl_nowitsonthenumberline</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sama_spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_touchthesecondnumbertoshowthemarks</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sama_spnl_touchthesecondnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1_3">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_whatstheanswer</phrase>
+			<phrase>sama_spnl_countalongthenumberlinestartinghere</phrase>
+			<phrase>sama_spnl_thenchoosetheanswerfromhere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_countalongthenumberline</phrase>
+			<phrase>sama_spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sama_spnl_good</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_spnl_letscheck</phrase>
+			<phrase>sama_spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sama_spnl_countalongthenumberline</phrase>
+			<phrase>sama_spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_nowtrythisone</phrase>
+			<phrase>sama_spnl_toucheachnumberwhenitgoesred</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sama_spnl_touchthefirstnumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2_3">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_nowcountalongthenumberline</phrase>
+			<phrase>sama_spnl_andchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_countalongthenumberline</phrase>
+			<phrase>sama_spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sama_spnl_good</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_spnl_letscheck</phrase>
+			<phrase>sama_spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3_1">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_spnl_youknowwhattodo</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3_3">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_nowcount</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sama_spnl_andchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_countalongthenumberline</phrase>
+			<phrase>sama_spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_spnl_letscheck</phrase>
+			<phrase>sama_spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default_1">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default_2">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default_3">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_spnl_findtheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_countalongthenumberline</phrase>
+			<phrase>sama_spnl_thenchoosetheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_spnl_thisistheanswer</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_spnl_letscheck</phrase>
+			<phrase>sama_spnl_wecountonfromthisnumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_last_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_thelastone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_spnl_touchtherednumber</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_spnl_welldone</phrase>
+			<phrase>sama_spnl_youusedanumberlinetoaddnumbers</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="eqnon">
+			<phrase>click_chink</phrase>
+		</phrasegroup>
+		<phrasegroup id="line">
+			<phrase>click_snap_2</phrase>
+		</phrasegroup>
+		<phrasegroup id="red">
+			<phrase>switch_click_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="start">
+			<phrase>click_hard_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="unit">
+			<phrase>light_click_4</phrase>
+		</phrasegroup>
+		<phrasegroup id="ten">
+			<phrase>click_snap_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="firstmark" vol="0.3">
+			<phrase>note_beepey_8</phrase>
+		</phrasegroup>
+		<phrasegroup id="thickmark" vol="0.3">
+			<phrase>note_beepey_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="othermark" vol="0.3">
+			<phrase>note_beepey_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="slide">
+			<phrase>segment</phrase>
+		</phrasegroup>
+		<phrasegroup id="ans">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="final">
+			<phrase>ping_5</phrase>
+		</phrasegroup>
+		<phrasegroup id="alloff">
+			<phrase>thud_short_1</phrase>
+		</phrasegroup>
+	</event>
+</audio>
