@@ -424,18 +424,22 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
             highlightAndSpeakComponents(wordLabels,words.get(currNo),currWord,fileName);
 
             blendLabels(wordLabels);
+            lockScreen();
+            for (OBLabel label : wordLabels) {
+                label.hide();
+                mainLabel.show();
+            }
+            unlockScreen();
 
             waitForSecs(0.5f);
 
             lockScreen();
-            for(OBLabel l : wordLabels)
-                SetColourForLabel(l,Color.RED );
+            SetColourForLabel(mainLabel, Color.RED);
             unlockScreen();
             playCurrentWordWait(true);
             waitForSecs(0.3f);
             lockScreen();
-            for(OBLabel l : wordLabels)
-                SetColourForLabel(l,Color.BLACK );
+            SetColourForLabel(mainLabel, Color.BLACK);
             unlockScreen();
             waitForSecs(0.6f);
             if(showImage)

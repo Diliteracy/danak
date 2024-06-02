@@ -3,7 +3,7 @@
         "id": "SSq",
         "target": "OC_G3x3syl1",
         "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "g3x3syl1/demo=true/words=fc_n_خوابگاه,fc_n_مغرور,fc_n_کمر,fc_n_ممنوع,fc_n_مزه,fc_n_کشو,fc_n_رییس,fc_n_sama_آبگیر/distractors=بو,حی/presenterName=sama",
+        "params": "g3x3syl1/demo=true/words=fc_n_خوابگاه,fc_n_مغرور,fc_n_کمر,fc_n_ممنوع,fc_n_مزه,fc_n_کشو,fc_n_sama_آبگیر/distractors=بو,حی/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
