@@ -129,7 +129,7 @@
         "id": "ZDS",
         "target": "OC_Lg4",
         "config": "oc-listeninggame,oc-literacy-gen",
-        "params": "lg/type=image/presenter=false/mode1b=fc_n_جغد,fc_n_چکمه,fc_n_تاس_ها,fc_n_لیمو,fc_n_سنگ_ها/size=3/trials=10/distractors=fc_n_خَیاط,fc_n_طَبَقه,fc_n_بَستَنی,fc_n_بِرِنج/presenterName=sama",
+        "params": "lg/type=image/presenter=false/mode1b=fc_n_sama_جارو,fc_n_چکمه,fc_n_تاس_ها,fc_n_لیمو,fc_n_سنگ_ها/size=3/trials=10/distractors=fc_n_خَیاط,fc_n_طَبَقه,fc_n_بَستَنی,fc_n_بِرِنج/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
