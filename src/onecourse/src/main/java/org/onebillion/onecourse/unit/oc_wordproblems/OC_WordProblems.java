@@ -176,10 +176,10 @@ public class OC_WordProblems extends OC_SectionController
             }
             equationString += String.format(" = %s",eqPart2);
         }
-        String part1Audio = String.format("wpt%s_q%s_str_%s", currentQuestionType, currentQuestionNum, eqPart1);
-        String part2Audio = String.format("wpt%s_q%s_%s_%s", currentQuestionType,currentQuestionNum,currentMode, eqPart2);
-        String endAudio = String.format("wpt%s_q%s_end", currentQuestionType,currentQuestionNum);
-        String answerAudio = String.format("wpt%s_q%s_ans_%s", currentQuestionType,currentQuestionNum, eqPart3);
+        String part1Audio = String.format("%swpt%s_q%s_str_%s", getPresenterPrefix(), currentQuestionType, currentQuestionNum, eqPart1);
+        String part2Audio = String.format("%swpt%s_q%s_%s_%s", getPresenterPrefix(), currentQuestionType,currentQuestionNum,currentMode, eqPart2);
+        String endAudio = String.format("%swpt%s_q%s_end", getPresenterPrefix(), currentQuestionType,currentQuestionNum);
+        String answerAudio = String.format("%swpt%s_q%s_ans_%s", getPresenterPrefix(), currentQuestionType,currentQuestionNum, eqPart3);
         questionAudio  = Arrays.asList(part1Audio,part2Audio,endAudio);
         feedbackAudio  = Arrays.asList(part1Audio,part2Audio,answerAudio);
         List<Integer> choices = new ArrayList<>();
@@ -324,18 +324,6 @@ public class OC_WordProblems extends OC_SectionController
             playCurrentAudio("INCORRECT",1,true);
             waitForSecs(0.5f);
             performSel("demoFeedback",String.format("%s",currentQuestionType));
-            //todo
-//            if(shouldCollectMiscData())
-//            {
-//                List<Integer> ans = new ArrayList<>();
-//                ans.add(currentQuestionType);
-//                ans.add(currentQuestionNum);
-//                ans.add(eqPart1);
-//                ans.add(eqPart2);
-//                ans.add((int)targ.propertyValue("val"));
-//                wrongAnsList.add(ans);
-//                collectMiscData("wrong", wrongAnsList);
-//            }
             nextScene();
         }
     }
