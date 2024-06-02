@@ -20,7 +20,7 @@
 		<text id="gridtext"  pos="0.374393,0.368604" src="gridtext" fill="209,225,255" zpos="0.004" hidden="true" x="0.325996" y="0.301809" width="0.0967941" height="0.133591">
 <tspan x="0.0504453" y="0.67253" font-family="Helvetica" font-size="72.000000" fill="rgb(0%,0%,0%)" >ch</tspan>
 		</text>
-		<path id="lne0" pos="0.36016,0.877677" parent="picrect" src="lne0" fill="255,255,255" stroke="255,38,0" strokewidth="9.54" zpos="0.002" d="M0.242425 0.877677L0.477894 0.877677" />
-		<path id="lne1" pos="0.640792,0.877677" parent="picrect" src="lne1" fill="255,255,255" stroke="86,86,86" strokewidth="9.54" zpos="0.003" d="M0.523057 0.877677L0.758526 0.877677" />
+		<path id="lne0" pos="0.640792,0.877677" parent="picrect" src="lne0" fill="255,255,255" stroke="255,38,0" strokewidth="9.54" zpos="0.003" d="M0.523057 0.877677L0.758526 0.877677" />
+		<path id="lne1" pos="0.36016,0.877677" parent="picrect" src="lne1" fill="255,255,255" stroke="86,86,86" strokewidth="9.54" zpos="0.002" d="M0.242425 0.877677L0.477894 0.877677" />
 	</event>
 </events>

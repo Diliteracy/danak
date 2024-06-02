@@ -141,13 +141,13 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     {
         Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(currWord,tf,bigTextSize);
-        List<Float> lefts = new ArrayList<>();
+        List<Float> rights = new ArrayList<>();
         int i = 0;
         for(OBSyllable syl : currReadingWord.syllables())
         {
             String sound = syl.text;
             float f = label.textOffset(i);
-            lefts.add(f);
+            rights.add(f);
             i += syl.text.length();
         }
 
@@ -162,7 +162,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
             pt.set(dashes.get(i).position());
             pt.y -= applyGraphicScale(8);
             l.setPosition(pt);
-            l.setLeft(mainLabel.left() + lefts.get(i));
+            l.setRight(mainLabel.right() - rights.get(i));
             PointF pt2 = new PointF();
             pt2.set(l.position());
             l.setProperty("endposition",pt2);
@@ -391,7 +391,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
                     public void run() throws Exception
                     {
                         List ws = new ArrayList(currentAudio("INCORRECT"));
-                        ws.add(words.get(currNo));
+                        ws.addAll(arrayOfCurrentWord());
 
                         playAudioQueued(ws);
                     }
