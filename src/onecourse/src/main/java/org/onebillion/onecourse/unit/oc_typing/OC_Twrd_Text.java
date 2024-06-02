@@ -483,7 +483,7 @@ public class OC_Twrd_Text extends OC_Twrd
         if(imageMode)
         {
             picture.show();
-            picturebg.show();
+//            picturebg.show();
         }
         playSfxAudio("wordon",false);
         unlockScreen();
@@ -496,7 +496,7 @@ public class OC_Twrd_Text extends OC_Twrd
         {
             lockScreen();
             picture.show();
-            picturebg.show();
+//            picturebg.show();
             playSfxAudio("wordon",false);
             unlockScreen();
             waitSFX();
