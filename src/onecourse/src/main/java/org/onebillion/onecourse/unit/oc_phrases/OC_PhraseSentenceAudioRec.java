@@ -88,6 +88,11 @@ public class OC_PhraseSentenceAudioRec extends OC_PhraseSentence
     public void miscSetUp()
     {
         setStatus(STATUS_BUSY);
+
+        String presenterName = parameters.get("presenterName");
+        setPresenterPrefix(presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_");
+
         loadEvent("mastera");
         nextButton = OC_AudioRecSection.loadNextButton(this);
         audioRecorder = new OBAudioRecorder(AssetUtils.INSTANCE.getFilePathForTempFile(), this);
