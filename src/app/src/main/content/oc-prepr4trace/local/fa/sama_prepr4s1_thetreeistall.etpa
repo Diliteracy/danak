@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="درخت بلند است" frames="96192">
+		<timing id="0" start="0.189" end="0.800" startframe="8326" framelength="26961" text="درخت"/>
+		<timing id="1" start="0.870" end="1.472" startframe="38353" framelength="26544" text="بلند"/>
+		<timing id="2" start="1.530" end="2.181" startframe="67493" framelength="28699" text="است"/>
+	</timings>
+</xml>
