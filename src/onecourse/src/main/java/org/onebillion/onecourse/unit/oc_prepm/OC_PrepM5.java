@@ -79,7 +79,7 @@ public class OC_PrepM5 extends OC_PrepMWithVideo
 
     public void fin()
     {
-        showScoreHammerScore(score*2,false);
+        showScoreHammerScore(score*2,false, "");
     }
 
     public void touchDownAtPoint(final PointF pt, View v)

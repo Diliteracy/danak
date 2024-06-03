@@ -180,7 +180,7 @@ public class OC_PrepM6 extends OC_SectionController
     @Override
     public void fin()
     {
-        showScoreHammerScore(score*2,false);
+        showScoreHammerScore(score*2,false, "");
     }
 
     @Override
