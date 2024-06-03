@@ -135,18 +135,18 @@ public class OC_GridAudioRec extends OC_AudioRecSection
         float lineWidth = box.borderWidth;
         PointF centrePoint = OB_Maths.locationForRect(0.5f,0.5f,workRect.frame());
         float top =  (float)Math.floor(centrePoint.y - (gridSizeY/2.0) *box.height() +(gridSizeY/2.0) *lineWidth);
-        float startLeft = (float)Math.floor(centrePoint.x - (gridSizeX/2.0) *box.width() +(gridSizeX/2.0) *lineWidth);
+        float startRight = (float)Math.floor(centrePoint.x + (gridSizeX/2.0) * box.width() + (gridSizeX/2.0) * lineWidth);
         for(int i=1; i<=gridSizeY; i++)
         {
-            float left = startLeft;
+            float right = startRight;
             List<OBControl> boxes = new ArrayList<>();
             for(int j=1; j<=gridSizeX; j++)
             {
                 OBPath boxCopy = (OBPath)box.copy();
                 attachControl(boxCopy);
                 boxCopy.setTop(top);
-                boxCopy.setLeft(left);
-                left = boxCopy.right() - lineWidth;
+                boxCopy.setRight(right);
+                right = boxCopy.left() + lineWidth;
                 boxCopy.hide();
                 boxes.add(boxCopy);
                 boxCopy.setZPosition(5);
