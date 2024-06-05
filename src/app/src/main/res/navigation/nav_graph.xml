@@ -286,6 +286,21 @@
         app:popUpTo="@id/startupFragment"
         app:popUpToInclusive="false" />
     <fragment
+        android:id="@+id/aboutUsFragment"
+        android:name="org.danakapp.danak.feature.about_us.presentation.AboutUsFragment"
+        android:label="AboutUsFragment" >
+        <argument
+            android:name="sessionData"
+            app:argType="org.danakapp.danak.core.SessionData" />
+    </fragment>
+    <action
+        android:id="@+id/action_global_aboutUsFragment"
+        app:destination="@id/aboutUsFragment"
+        app:enterAnim="@anim/nav_default_enter_anim"
+        app:exitAnim="@anim/nav_default_exit_anim"
+        app:popEnterAnim="@anim/nav_default_pop_enter_anim"
+        app:popExitAnim="@anim/nav_default_pop_exit_anim" />
+    <fragment
         android:id="@+id/inDatabaseSaveListsAndUnitsFragment"
         android:name="org.danakapp.danak.feature.list_management.presentation.InDatabaseSaveListsAndUnitsFragment"
         android:label="InDatabaseSaveListsAndUnitsFragment" />
