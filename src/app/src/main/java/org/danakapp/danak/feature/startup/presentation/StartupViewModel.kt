@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.feature.startup.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.startup.data.toSessionDataUser
 import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
 import org.danakapp.danak.feature.startup.domain.usecase.CheckAssetsAvailability
@@ -39,6 +40,7 @@ class StartupViewModel @Inject constructor(
     private val checkIfStudyWorkDayIsComplete: CheckIfStudyWorkDayIsComplete,
     private val isCurrentTimeInNightHours: IsCurrentTimeInNightHours,
     private val checkAssetsAvailability: CheckAssetsAvailability,
+    private val shouldShowAboutUs: ShouldShowAboutUs,
     private val isActiveListCompleted: IsActiveListCompleted,
     private val shouldUpdateListsAndUnitsInDatabase: ShouldUpdateListsAndUnitsInDatabase,
     private val shouldAskForNewUpdate: ShouldAskForNewUpdate,
@@ -59,6 +61,7 @@ class StartupViewModel @Inject constructor(
      * - Retrieves the active user. If no active user is found, it sends an `ActiveUserNotFound` event.
      * - Retrieves the active study list. If no active list is found, it sends an `ActiveListNotFound` event.
      * - If night mode is enabled, checks if the current time is within night hours. If it is, it sends an `ItIsNightTime` event.
+     * - Checks if the about us section should be shown. If it should, it sends an `AboutUsDoesNotAlreadyShown` event.
      * - Checks if the study work day is complete. If it is, it sends a `StudyWorkDayIsComplete` event. If not, it checks if the active list is completed. If the active list is completed, it sends an `ActiveListNotFound` event. Otherwise, it sends a `StudyWorkDayIsNotComplete` event.
      */
     fun retrieveSessionData(isNightModeEnable: Boolean) {
@@ -134,6 +137,15 @@ class StartupViewModel @Inject constructor(
                     is IsCurrentTimeInNightHours.State.Failed -> {}
                     IsCurrentTimeInNightHours.State.IsNotInNightHours -> {}
                 }
+            }
+            when (shouldShowAboutUs()) {
+                ShouldShowAboutUs.State.ShouldShow -> {
+                    _uiEvents.send(UiEvents.AboutUsDoesNotAlreadyShown(sessionData))
+                    return@launch
+                }
+
+                ShouldShowAboutUs.State.ShouldNotShow -> {}
+                is ShouldShowAboutUs.State.Failed -> {}
             }
             when (checkIfStudyWorkDayIsComplete(
                 sessionData.activeUser!!.id,
@@ -233,6 +245,8 @@ class StartupViewModel @Inject constructor(
         data class ActiveListNotFound(val sessionData: SessionData) : UiEvents()
 
         data class ItIsNightTime(val sessionData: SessionData) : UiEvents()
+
+        data class AboutUsDoesNotAlreadyShown(val sessionData: SessionData) : UiEvents()
 
         data class StudyWorkDayIsComplete(val sessionData: SessionData) :
             UiEvents()
