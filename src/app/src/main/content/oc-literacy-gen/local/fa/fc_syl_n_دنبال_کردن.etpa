@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="دن بال کر دن" frames="191482">
+		<timing id="0" start="0.487" end="1.184" startframe="21472" framelength="30722" text="دن"/>
+		<timing id="1" start="1.297" end="1.979" startframe="57184" framelength="30086" text="بال"/>
+		<timing id="2" start="2.240" end="2.928" startframe="98775" framelength="30345" text="کر"/>
+		<timing id="3" start="3.236" end="4.004" startframe="142716" framelength="33874" text="دن"/>
+	</timings>
+</xml>

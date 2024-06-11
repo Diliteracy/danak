@@ -6,6 +6,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import org.danakapp.danak.di.qualifiers.OfflineInstallation
 import org.danakapp.danak.di.qualifiers.OnlineInstallation
+import org.danakapp.danak.feature.about_us.data.repository.LocalAboutUsRepository
+import org.danakapp.danak.feature.about_us.domain.repository.AboutUsRepository
 import org.danakapp.danak.feature.asset_management.data.repository.DeviceStorageAssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
@@ -27,7 +29,9 @@ import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
 import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
+import org.danakapp.danak.feature.settings.data.repository.LocalAssetsRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalUserListRepository
+import org.danakapp.danak.feature.settings.domain.repository.AssetsRepository
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteInAppUpdateRepository
 import org.danakapp.danak.feature.startup.data.repository.RemoteProgressMonitoringRepository
@@ -194,7 +198,31 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindAssetsRepository(
+        localAssetsRepository: LocalAssetsRepository
+    ): AssetsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTelemetryDeviceDataRepository(
+        localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
+    ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
+
+    @Binds
+    @Singleton
     abstract fun bindMediaManager(
         mediaManagerRepository: LocalMediaManagerRepository
     ): MediaManagerRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAboutUsRepository(
+        localAboutUsRepository: LocalAboutUsRepository
+    ): AboutUsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStartUpAboutUsRepository(
+        localAboutUsRepository: org.danakapp.danak.feature.startup.data.repository.LocalAboutUsRepository
+    ): org.danakapp.danak.feature.startup.domain.repository.AboutUsRepository
 }

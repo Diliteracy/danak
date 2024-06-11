@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <cq changetoken="20180731.111933180" id="1">
+        <passages id="p.passages">
+            <passage id="p.passage_1">مریم یک فیل دید.</passage>
+            <passage id="p.passage_2">او گوش‌های خاکستری داشت.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">مریم چه دید؟</question>
+            <answer id="q1.answer_1">فیل</answer>
+            <answer id="q1.answer_2">یک زرافه</answer>
+            <answer id="q1.answer_3">پروانه</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">گوش‌های فیل چه رنگی بود؟</question>
+            <answer id="q2.answer_1">خاکستری</answer>
+            <answer id="q2.answer_2">سبز</answer>
+            <answer id="q2.answer_3">آبی</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="2">
+        <passages id="p.passages">
+            <passage id="p.passage_1">بز در کوه زندگی می‌کند.</passage>
+            <passage id="p.passage_2">او برگ درختان را می‌خورد.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">بز کجا زندگی می‌کند؟</question>
+            <answer id="q1.answer_1">در کوهستان</answer>
+            <answer id="q1.answer_2">در نزدیکی دریاچه</answer>
+            <answer id="q1.answer_3">در جنگل</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">بز چه می‌خورد؟</question>
+            <answer id="q2.answer_1">برگ درختان</answer>
+            <answer id="q2.answer_2">گوشت</answer>
+            <answer id="q2.answer_3">شن</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="3">
+        <passages id="p.passages">
+            <passage id="p.passage_1">رویا کفش خود را گم کرده است.</passage>
+            <passage id="p.passage_2">کفش رویا قهوه‌ای است.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">رویا چه چیزی را گم کرده است؟</question>
+            <answer id="q1.answer_1">کفشش</answer>
+            <answer id="q1.answer_2">کلاهش</answer>
+            <answer id="q1.answer_3">پیراهنش</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">کفش رویا چه رنگی است؟</question>
+            <answer id="q2.answer_1">قهوه‌ای</answer>
+            <answer id="q2.answer_2">صورتی</answer>
+            <answer id="q2.answer_3">زرد</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="4">
+        <passages id="p.passages">
+            <passage id="p.passage_1">مادربزرگ میلاد خیلی پیر است.</passage>
+            <passage id="p.passage_2">میلاد فکر می‌کند مادر بزرگش از درخت تنومد کنار خانه مسن‌تر است.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">چه کسی پیر است؟</question>
+            <answer id="q1.answer_1">مادربزرگ</answer>
+            <answer id="q1.answer_2">مادر</answer>
+            <answer id="q1.answer_3">پدر</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">میلاد چه فکری درباره سن مادربزرگ می‌کند؟</question>
+            <answer id="q2.answer_1">مادربزرگ از درخت تنومند مسن‌تر است.</answer>
+            <answer id="q2.answer_2">مادربزرگ از خانم همسایه جوان‌تر است.</answer>
+            <answer id="q2.answer_3">مادربزرگ از مادرش بزرگتر است.</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="5">
+        <passages id="p.passages">
+            <passage id="p.passage_1">چند میمون در جنگل وجود دارد.</passage>
+            <passage id="p.passage_2">آن‌ها به زبان خودشان با صدای بلند صحبت می‌کنند.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">میمون‌ها در کجا زندگی می‌کنند؟</question>
+            <answer id="q1.answer_1">دشت</answer>
+            <answer id="q1.answer_2">جنگل</answer>
+            <answer id="q1.answer_3">حیات‌وحش</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">میمون‌ها چگونه باهم ارتباط برقرار می‌کنند؟</question>
+            <answer id="q2.answer_1">آن‌ها باهم صحبت می‌کنند.</answer>
+            <answer id="q2.answer_2">آن‌ها حرکات خاصی دارند.</answer>
+            <answer id="q2.answer_3">آن‌ها یکدیگر را لمس می‌کنند.</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="6">
+        <passages id="p.passages">
+            <passage id="p.passage_1">تارا پنج برادر دارد.</passage>
+            <passage id="p.passage_2">آن‌ها هر شب قصه‌هایی برای تارا می‌گویند.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">تارا چند برادر دارد؟</question>
+            <answer id="q1.answer_1">پنج</answer>
+            <answer id="q1.answer_2">شش</answer>
+            <answer id="q1.answer_3">هفت</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">آن‌ها چه کار می‌کنند؟</question>
+            <answer id="q2.answer_1">آن‌هابرای تارا داستان می‌گویند.</answer>
+            <answer id="q2.answer_2">آن‌ها در حال پختن سوپ هستند.</answer>
+            <answer id="q2.answer_3">آن‌ها تارا را تعقیب می‌کنند.</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="7">
+        <passages id="p.passages">
+            <passage id="p.passage_1">هفت نفر در اتوبوس هستند.</passage>
+            <passage id="p.passage_2">آن‌ها به شهر می‌روند.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">چند نفر در اتوبوس هستند؟</question>
+            <answer id="q1.answer_1">هفت</answer>
+            <answer id="q1.answer_2">شش</answer>
+            <answer id="q1.answer_3">پنج</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">آن‌ها به کجا می‌روند؟</question>
+            <answer id="q2.answer_1">شهر</answer>
+            <answer id="q2.answer_2">دریا</answer>
+            <answer id="q2.answer_3">روستا</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="8">
+        <passages id="p.passages">
+            <passage id="p.passage_1">عنکبوت در تار خود نشسته است.</passage>
+            <passage id="p.passage_2">مگسی در حال پرواز بود که به تار عنکبوت برخورد و به آن چسبید.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">عنکبوت کجا بود؟</question>
+            <answer id="q1.answer_1">در تار خود</answer>
+            <answer id="q1.answer_2">چسبیده به سقف اتاق</answer>
+            <answer id="q1.answer_3">روی برگ</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">چه چیزی به تار عنکبوت چسبید؟</question>
+            <answer id="q2.answer_1">مگس</answer>
+            <answer id="q2.answer_2">سوسک</answer>
+            <answer id="q2.answer_3">مورچه</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="9">
+        <passages id="p.passages">
+            <passage id="p.passage_1">کیمیا چند چوب پیدا کرده است.</passage>
+            <passage id="p.passage_2">او با چوب‌ها یک قایق ساخت.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">کیمیا چه چیزی پیدا کرده است؟</question>
+            <answer id="q1.answer_1">چوب</answer>
+            <answer id="q1.answer_2">سنگ</answer>
+            <answer id="q1.answer_3">سیب</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">کیمیا با چوب‌ها چه ساخت؟</question>
+            <answer id="q2.answer_1">قایق</answer>
+            <answer id="q2.answer_2">خانه</answer>
+            <answer id="q2.answer_3">یک بسته</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="10">
+        <passages id="p.passages">
+            <passage id="p.passage_1">باد شدیدی وزید و کلاه علی را برداشت.</passage>
+            <passage id="p.passage_2">علی به دنبال کلاه دوید و آن را روی درخت پیدا کرد.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">باد کدام یک را با خود برد؟</question>
+            <answer id="q1.answer_1">کلاه</answer>
+            <answer id="q1.answer_2">دستکش</answer>
+            <answer id="q1.answer_3">ژاکت</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">علی کلاه خود را کجا پیدا کرد؟</question>
+            <answer id="q2.answer_1">روی درخت</answer>
+            <answer id="q2.answer_2">در دریا</answer>
+            <answer id="q2.answer_3">زیر سنگ</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="11">
+        <passages id="p.passages">
+            <passage id="p.passage_1">جاوید آواز خواندن را دوست دارد.</passage>
+            <passage id="p.passage_2">او برای خانوادش آواز می‌خواند.</passage>
+            <passage id="p.passage_3">او می‌خواهد در مسابقه آواز خوانی مدرسه شرکت کند.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">جاوید به چه کاری علاقه دارد؟</question>
+            <answer id="q1.answer_1">آواز خواندن</answer>
+            <answer id="q1.answer_2">نقاشی</answer>
+            <answer id="q1.answer_3">خواندن</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">او برای چه کسانی آواز می‌خواند؟</question>
+            <answer id="q2.answer_1">خانواده‌اش و گوسفندان</answer>
+            <answer id="q2.answer_2">دوستانش و خرگوش‌ها</answer>
+            <answer id="q2.answer_3">هم‌کلاسی‌هایش و خانواده‌اش</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">جاوید در چه مسابقه‌ای می‌خواهد شرکت می‌کند؟</question>
+            <answer id="q3.answer_1">آوازخوانی</answer>
+            <answer id="q3.answer_2">کتاب‌خوانی</answer>
+            <answer id="q3.answer_3">نقاشی</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="12">
+        <passages id="p.passages">
+            <passage id="p.passage_1">کودکانِ در مدرسه با شادی بازی می‌کردند و به سوی یکدیگَر برف پرتاب می‌کردند.</passage>
+            <passage id="p.passage_2">کفش فرشته تر شده بود. او گفت:" برف بد است زیرا کفشم را تر کرده است."</passage>
+            <passage id="p.passage_3">دوستش فرزانه گفت:" برف نیاز است. اگر نباشد آب نداریم، تشنه می‌مانیم."</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">کودکان در مدرسه چه کار می‌کردند؟</question>
+            <answer id="q1.answer_1">برف بازی می‌کردند.</answer>
+            <answer id="q1.answer_2">سرود می‌خواندند.</answer>
+            <answer id="q1.answer_3">کتاب می‌خواندند.</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">چه کسی از برف بدش می‌آمد؟</question>
+            <answer id="q2.answer_1">مهدیه</answer>
+            <answer id="q2.answer_2">فرشته</answer>
+            <answer id="q2.answer_3">مهسا</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">چرا برف نیاز است؟</question>
+            <answer id="q3.answer_1">زیرا آب را زیاد می‌کند.</answer>
+            <answer id="q3.answer_2">زیرا برف زیباست.</answer>
+            <answer id="q3.answer_3">زیرا از گرما جلوگیری می‌کند.</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="13">
+        <passages id="p.passages">
+            <passage id="p.passage_1">پژوی آژانس از گاراژ بیرون آمد و به سوی خانه‌ی ژاله و منیژه رفت تا آن‌ها را به سر کار ببرد.</passage>
+            <passage id="p.passage_2">یک ماشین که سرعتش زیاد بود و با تلفن همراه هم صحبت می‌کرد،</passage>
+            <passage id="p.passage_3">ناگهان با پژو آژانس برخورد کرد و هر دو واژگون شدند.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">آژانس به کجا می‌رفت؟</question>
+            <answer id="q1.answer_1">خانه‌ی ژاله و منیژه می‌رفت.</answer>
+            <answer id="q1.answer_2">سرکار می‌رفت.</answer>
+            <answer id="q1.answer_3">وارد گاراژ می‌شد.</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">راننده ماشین در حال چه کاری بود؟</question>
+            <answer id="q2.answer_1">با تلفن همراهش صحبت می‌کرد</answer>
+            <answer id="q2.answer_2">در حال تخمه شکستن بود</answer>
+            <answer id="q2.answer_3">موسیقی گوش می‌داد</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">در نهایت چه اتفاقی برای آژانس افتاد؟</question>
+            <answer id="q3.answer_1">واژگون شد.</answer>
+            <answer id="q3.answer_2">به مقصد رسید.</answer>
+            <answer id="q3.answer_3">به گاراژ رفت.</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="14">
+        <passages id="p.passages">
+            <passage id="p.passage_1">ما دیروز به خانه‌ی خاله خانم رفتیم. او خواهر مادرم است.</passage>
+            <passage id="p.passage_2">پسر خاله‌ام در تخت خواب خوابیده بود خاله گفت:"قبل از خوابیدن برای او کتاب خوانده‌ام</passage>
+            <passage id="p.passage_3">زیرا خالِد کتاب‌خوانی را بسیار زیاد دوست دارد."</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">آن‌ها دیروز به کجا رفته بودند؟</question>
+            <answer id="q1.answer_1">خانه خواهر مادر</answer>
+            <answer id="q1.answer_2">خانه مادربزرگ</answer>
+            <answer id="q1.answer_3">خانه خواهر پدر</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">پسر خاله کجا بود؟</question>
+            <answer id="q2.answer_1">تخت‌خواب</answer>
+            <answer id="q2.answer_2">مدرسه</answer>
+            <answer id="q2.answer_3">سرکار</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">خالد چه چیز را دوست دارد؟</question>
+            <answer id="q3.answer_1">کتاب‌‌خوانی</answer>
+            <answer id="q3.answer_2">داستان نویسی</answer>
+            <answer id="q3.answer_3">شعر خوانی</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="15">
+        <passages id="p.passages">
+            <passage id="p.passage_1">بهار شده بود. بلبل آواز می‌خواند. فیل به سویش رفت و یک شاخه گل نیلی به او داد.</passage>
+            <passage id="p.passage_2">زیرا بلبل با آواز زیبایش آن‌ها را شادمان کرده بود. لک‌لک با منقارش برای او کف زد.</passage>
+            <passage id="p.passage_3">بلبل از اینکه دوستانش را شاد کرده بود در دلش به خود آفرین گفت و قول داد که تمام آفریدگان خدا را دوست داشته باشد.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">فیل چگونه از بلبل تشکر کرد؟</question>
+            <answer id="q1.answer_1">به آن گل داد.</answer>
+            <answer id="q1.answer_2">به آن آب پاشید.</answer>
+            <answer id="q1.answer_3">گوش‌هایش را تکان داد.</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">لک‌لک برای تشویق بلبل چه کار کرد؟</question>
+            <answer id="q2.answer_1">با منقارش کف زد.</answer>
+            <answer id="q2.answer_2">او را نوک زد.</answer>
+            <answer id="q2.answer_3">پرواز کرد.</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">بلبل در دل چه قولی به خود داد؟</question>
+            <answer id="q3.answer_1">تمام آفریدگان خدا را دوست داشته باشد.</answer>
+            <answer id="q3.answer_2">آواز بخواند.</answer>
+            <answer id="q3.answer_3">با دوستانش خوش رفتار باشد.</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="16">
+        <passages id="p.passages">
+            <passage id="p.passage_1">دیروز با مادر ودایی باقر به بازار رفتیم. مادر در مغازه‌ای وسایل آشپزخانه دید.</passage>
+            <passage id="p.passage_2">قوری، بشقاب وقندان قرمز بودند. مغازه‌دار می‌گفت چاقو وقاشق از کُرُم ساخته شده‌اند و با شستن رنگ آن نمی‌رود.</passage>
+            <passage id="p.passage_3">اسباب را خریدیم و با تاکسی به خانه برگشتیم.</passage>
+            <passage id="p.passage_4">بعد از شام مادر در قوری جدید چای دم کرد.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">آن‌ها دیروز به کجا رفتند؟</question>
+            <answer id="q1.answer_1">بازار</answer>
+            <answer id="q1.answer_2">مسجد</answer>
+            <answer id="q1.answer_3">خانه دایی</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">در مغازه چه وسایلی قرمز بودند؟</question>
+            <answer id="q2.answer_1">قوری، قندان، بشقاب</answer>
+            <answer id="q2.answer_2">سینی، بشقاب، قندان</answer>
+            <answer id="q2.answer_3">قندان، قاشق، چنگال</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">آن‌ها با چه وسیله‌ای به خانه بازگشتند؟</question>
+            <answer id="q3.answer_1">تاکسی</answer>
+            <answer id="q3.answer_2">ماشین دایی باقر</answer>
+            <answer id="q3.answer_3">اتوبوس</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+        <qu id="q4.qu">
+            <question id="q4.question">مادر بعد از شام چه کار کرد؟</question>
+            <answer id="q4.answer_1">چای دم کرد.</answer>
+            <answer id="q4.answer_2">ظرف‌ها را شست.</answer>
+            <answer id="q4.answer_3">به آسمان نگاه کرد.</answer>
+            <correct id="q4.correct">4</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="17">
+        <passages id="p.passages">
+            <passage id="p.passage_1">تابستان با پدر و مادر به گیلان رفتیم. ماشین ما کنار یک شالیزار ایستاد.</passage>
+            <passage id="p.passage_2">پدر گفت مردان و زنان کشاورز در این جا برنج کاشته‌اند. پنج گنجشک را دیدیم که روی درخت نارنج لانه داشتند.</passage>
+            <passage id="p.passage_3">مجید پسر شالیکار برای گنجشک‌ها برنج ریخت. پدرش برای او سه جوجه‌ی رنگی خریده بود.</passage>
+            <passage id="p.passage_4">خورشید غروب کرد و ما به سوی مسافرخانه رفتیم.</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">ماشین کجا توقف کرد؟</question>
+            <answer id="q1.answer_1">کنار شالیزار</answer>
+            <answer id="q1.answer_2">کنار برکه</answer>
+            <answer id="q1.answer_3">نزدیک کوهستان</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">لانه گنجشک‌ها کجا بود؟</question>
+            <answer id="q2.answer_1">روی درخت نارنج</answer>
+            <answer id="q2.answer_2">روی درخت گردو</answer>
+            <answer id="q2.answer_3">روی دیوار</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">پدر مجید برای او چه خریده بود؟</question>
+            <answer id="q3.answer_1">سه جوجه رنگی</answer>
+            <answer id="q3.answer_2">شش کتاب داستان</answer>
+            <answer id="q3.answer_3">یک ماشین اسباب بازی</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+        <qu id="q4.qu">
+            <question id="q4.question">آن‌ها هنگام غروب چه کردند؟</question>
+            <answer id="q4.answer_1">به سمت مسافرخانه رفتند.</answer>
+            <answer id="q4.answer_2">آن‌ها کنار شالیزار چادر زدند.</answer>
+            <answer id="q4.answer_3">آن‌ها به خانه بازگشتند.</answer>
+            <correct id="q4.correct">4</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="18">
+        <passages id="p.passages">
+            <passage id="p.passage_1">خورشيد از پشت تپه بالا آمده بود. ما با آواز خروس از خواب بيدار شديم. بابا گفت:"چه خروس خوش آوازي!"</passage>
+            <passage id="p.passage_2">دايی گفت:"دو روز پيش آن را در بازار ديدم نوكش شكسته بود خريدمش و با خود به خانه آوردم</passage>
+            <passage id="p.passage_3">او را به دام پزشكي بردم دامپزشک خروس را درمان كرد</passage>
+            <passage id="p.passage_4">و حالا به راحتي دانه مي خورد و هر روز با آوازش ما را بيدار مي‌كند."</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">چه صدایی آن‌ها را از خواب بیدار کرد؟</question>
+            <answer id="q1.answer_1">صدای خروس</answer>
+            <answer id="q1.answer_2">صدای بلبل</answer>
+            <answer id="q1.answer_3">صدای خرس</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">خروس چه مشکلی داشت؟</question>
+            <answer id="q2.answer_1">نوکش شکسته بود</answer>
+            <answer id="q2.answer_2">پایش شکسته بود</answer>
+            <answer id="q2.answer_3">بالش شکسته بود</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">دایی با خروس چه کار کرد؟</question>
+            <answer id="q3.answer_1">آن را به دام پزشکی برد</answer>
+            <answer id="q3.answer_2">آن را کشت</answer>
+            <answer id="q3.answer_3">او را رها کرد</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+        <qu id="q4.qu">
+            <question id="q4.question">خروس داشتن چه فایده‌ای دارد؟</question>
+            <answer id="q4.answer_1">برای ما آواز می‌خواند.</answer>
+            <answer id="q4.answer_2">دانه می‌خورد.</answer>
+            <answer id="q4.answer_3">شب‌ها آواز می‌خواند.</answer>
+            <correct id="q4.correct">4</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="19">
+        <passages id="p.passages">
+            <passage id="p.passage_1">نرگس از دوستانش می‌پرسد که آیا شما دریا را دیده‌اید؟</passage>
+            <passage id="p.passage_2">نرگس می‌گوید:" در کنار دریا صدف‌های سفید را مشاهده کردم.</passage>
+            <passage id="p.passage_3">من می‌دانم که پرندگان دریایی ماهی‌های ریز و درشت را شکار می‌کنند."</passage>
+            <passage id="p.passage_4">لاله می‌گوید:" دریا جانوران مخصوص مانند نهنگ، کوسه، اره ماهی و هشت‌پا دارد."</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">نرگس چه سوالی از دوستانش می‌پرسد؟</question>
+            <answer id="q1.answer_1">آیا شما دریا را دیده‌اید؟</answer>
+            <answer id="q1.answer_2">آیا شما به مسافرت رفته‌اید؟</answer>
+            <answer id="q1.answer_3">آیا شما صدف دیده‌اید؟</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">چه چیزی در کنار دریا وجود دارد؟</question>
+            <answer id="q2.answer_1">صدف</answer>
+            <answer id="q2.answer_2">خوراکی</answer>
+            <answer id="q2.answer_3">گربه</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">پرنده دریایی چه چیزی ‌می‌خورد؟</question>
+            <answer id="q3.answer_1">ماهی</answer>
+            <answer id="q3.answer_2">دانه</answer>
+            <answer id="q3.answer_3">میوه</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+        <qu id="q4.qu">
+            <question id="q4.question">کدام در دریا زندگی نمی‌کند؟</question>
+            <answer id="q4.answer_1">سگ</answer>
+            <answer id="q4.answer_2">کوسه</answer>
+            <answer id="q4.answer_3">هشت‌پا</answer>
+            <correct id="q4.correct">4</correct>
+        </qu>
+    </cq>
+    <cq changetoken="20180731.111933180" id="20">
+        <passages id="p.passages">
+            <passage id="p.passage_1">چوپان گوسفندان را به چراگاه می‌برد.</passage>
+            <passage id="p.passage_2">چوپان برای گوسفندان در چراگاه نی می‌زند.</passage>
+            <passage id="p.passage_3">در همان زمان آزاده در و امین در نزدیکی چادر چوپان بودند.</passage>
+            <passage id="p.passage_4">آزاده به مادرش گفت:"چوپان در چادر نبود حدس می‌زنم در چراگاه باشد."</passage>
+        </passages>
+        <qu id="q1.qu">
+            <question id="q1.question">چوپان گوسفندان را به کجا می‌برد؟</question>
+            <answer id="q1.answer_1">چراگاه</answer>
+            <answer id="q1.answer_2">باغ</answer>
+            <answer id="q1.answer_3">مزرعه</answer>
+            <correct id="q1.correct">1</correct>
+        </qu>
+        <qu id="q2.qu">
+            <question id="q2.question">چوپان در چراگاه چه کار می‌کند؟</question>
+            <answer id="q2.answer_1">او برای گوسفندان نی می‌زند.</answer>
+            <answer id="q2.answer_2">او پنهان شده است.</answer>
+            <answer id="q2.answer_3">او می‌خوابد.</answer>
+            <correct id="q2.correct">2</correct>
+        </qu>
+        <qu id="q3.qu">
+            <question id="q3.question">آزاده و امین کجا بودند؟</question>
+            <answer id="q3.answer_1">آن‌ها در نزدیک چادر چوپان بودند.</answer>
+            <answer id="q3.answer_2">آن‌ها در مدرسه بودند.</answer>
+            <answer id="q3.answer_3">آن‌ها در خانه بودند.</answer>
+            <correct id="q3.correct">3</correct>
+        </qu>
+        <qu id="q4.qu">
+            <question id="q4.question">آزاده حدس زد چوپان کجا باشد؟</question>
+            <answer id="q4.answer_1">چراگاه</answer>
+            <answer id="q4.answer_2">روستا</answer>
+            <answer id="q4.answer_3">مسجد</answer>
+            <correct id="q4.correct">4</correct>
+        </qu>
+    </cq>
+</root>

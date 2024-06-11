@@ -33,6 +33,7 @@ class DanakApplication : Application(), Configuration.Provider {
         populateAssetProperties()
         createReportNotificationChannel()
         createAssetsInstallationNotificationChannel()
+        createInAppUpdateNotificationChannel()
         activateAppMetrica()
     }
 
@@ -88,6 +89,30 @@ class DanakApplication : Application(), Configuration.Provider {
             val channel = NotificationChannel(
                 Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID,
                 getString(R.string.assets_installation),
+                NotificationManager.IMPORTANCE_LOW
+            )
+            channel.description =
+                getString(R.string.assets_installation_notification_channel_description)
+
+            val notificationManager =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+
+    /**
+     * Creates a notification channel for in app updates.
+     *
+     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
+     *
+     * The channel has low importance, meaning that the notifications
+     * will not interrupt the user and will be shown silently.
+     */
+    private fun createInAppUpdateNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                Constants.IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID,
+                getString(R.string.in_app_update),
                 NotificationManager.IMPORTANCE_LOW
             )
             channel.description =

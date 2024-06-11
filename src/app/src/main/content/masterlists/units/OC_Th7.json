@@ -1,0 +1,44 @@
+[
+    {
+        "id": "QCf",
+        "target": "OC_Th7",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th7/demo=true/words=nw_چویا,nw_جوسا,nw_تالبیس;nw_زینگی,nw_بُچی,nw_آودی;nw_فویرِه,nw_گوگو,nw_کابه;nw_نَهُف,nw_پیتو,nw_پومودی;nw_خُبهَر,nw_ثِبَل,nw_نافو;nw_جَرَب,nw_شِبَکِن,nw_سِیبَر;nw_ذُلَب,nw_کیلی,nw_شِلفا/answers=nw_جوسا,nw_آودی,nw_فویرِه,nw_پومودی,nw_خُبهَر,nw_سِیبَر,nw_شِلفا/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2003",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2170"
+    },
+    {
+        "id": "Fyg",
+        "target": "OC_Th7",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th7/demo=false/words=nw_سُطَرِف,nw_نُتَراس,nw_نِداهو;nw_کُبیف,nw_آریو,nw_چَلیمبی;nw_دایفو,nw_کیلی,nw_لاشیما;nw_اِجما,nw_توآینا,nw_یَنُدا;nw_ووب,nw_زیهو,nw_آودی;nw_وینجا,nw_پوگُل,nw_بوب;nw_یوهار,nw_سِیبَر,nw_وارِدا/answers=nw_نُتَراس,nw_چَلیمبی,nw_کیلی,nw_اِجما,nw_ووب,nw_بوب,nw_یوهار/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2063",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2235"
+    },
+    {
+        "id": "nxX",
+        "target": "OC_Th7",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "th7/demo=false/words=nw_آنزیپا,nw_باب,nw_چوشو;nw_دانگو,nw_اِجما,nw_چَلیمبی;nw_بوزانگا,nw_چویا,nw_بَلو;nw_غارَب,nw_یَزرِب,nw_ثیز;nw_سیتونو,nw_تالبیس,nw_میبِلا;nw_گوگو,nw_فابی,nw_اَبایی;nw_چونَکا,nw_ویلی,nw_زینگی/answers=nw_آنزیپا,nw_اِجما,nw_بوزانگا,nw_ثیز,nw_تالبیس,nw_فابی,nw_زینگی/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2123",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2300"
+    }
+]

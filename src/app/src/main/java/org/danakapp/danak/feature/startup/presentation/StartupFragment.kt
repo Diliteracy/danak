@@ -103,6 +103,10 @@ class StartupFragment : Fragment() {
                         is StartupViewModel.UiEvents.NewUpdateIsAvailable ->
                             StartupFragmentDirections
                                 .actionGlobalInAppUpdateFragment()
+
+                        is StartupViewModel.UiEvents.AboutUsDoesNotAlreadyShown ->
+                            StartupFragmentDirections
+                                .actionGlobalAboutUsFragment(event.sessionData)
                     }
                     findNavController().navigate(destination)
                 }

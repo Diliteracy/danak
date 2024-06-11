@@ -62,6 +62,11 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
     public void miscSetUp()
     {
         setStatus(STATUS_BUSY);
+
+        String presenterName = parameters.get("presenterName");
+        setPresenterPrefix(presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_");
+
         loadEvent("master");
         screenLine =(OBPath)objectDict.get("line");
         screenLine.sizeToBoundingBoxIncludingStroke();
@@ -102,7 +107,8 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         typewriterManager = new OC_TypewriterManager(parameters.get("keyboard"), objectDict.get("keyboard_rect"),
                 (OBPath)objectDict.get("button_normal"),(OBPath)objectDict.get("button_disabled"),
                 getAudioForScene("sfx","click").get(0), this);
-        typewriterManager.lockKeysForString(parameters.get("locked"));
+        if (parameters.get("locked") != null)
+            typewriterManager.lockKeysForString(parameters.get("locked"));
         typewriterManager.setSpecialAudio(getAudioForScene("sfx","fullstop").get(0),OC_TypewriterManager.KEY_DOT);
         typewriterManager.setSpecialAudio(getAudioForScene("sfx","spacebar").get(0),OC_TypewriterManager.KEY_SPACE);
         if(sentenceMode)
@@ -163,7 +169,7 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         currentReadingWords = readingWords;
         if(sentenceMode)
         {
-            float leftAlign = -1, startY = -1, difAlign = 0;
+            float rightAlign = -1, startY = -1, difAlign = 0;
             for(OBReadingPara readingPara : paragraphs)
             {
                 for(OBReadingWord readingWord : readingPara.words)
@@ -171,18 +177,18 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
                     if(readingWord.label != null)
                     {
                         OBLabel label = readingWord.label;
-                        if(leftAlign < 0)
+                        if(rightAlign < 0)
                         {
-                            leftAlign = label.left();
+                            rightAlign = label.right();
                             startY = label.position().y;
                         }
                         if(Math.abs(startY - label.position().y) > applyGraphicScale(5))
                         {
                             startY = label.position().y;
-                            difAlign = label.left() - leftAlign;
+                            difAlign = label.right() - rightAlign;
                         }
                         if(difAlign != 0)
-                            label.setLeft(label.left() - difAlign);
+                            label.setRight(label.right() - difAlign);
                     }
                 }}
 
@@ -577,13 +583,13 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
             }
         }
         PointF lineLoc = OBMisc.copyPoint(currentLabel.getWorldPosition());
-        lineLoc.y += OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + screenLine.lineWidth();
+        lineLoc.y += OBUtils.getFontCapHeight(font.typeFace, font.size) + screenLine.lineWidth();
         for(Map<String,Object> letterDict : currentWordData)
         {
             String letter = (String)letterDict.get("display");
             int index = (int)letterDict.get("range");
             RectF selectionRect = OBUtils.getBoundsForSelectionInLabel(index, index + letter.length(), readingWord.label);
-            letterDict.put("line_width", selectionRect.width());
+            letterDict.put("line_width", Math.max(selectionRect.width(), 30.0f));
             letterDict.put("line_loc", new PointF(selectionRect.centerX(),lineLoc.y));
         }
 
@@ -591,18 +597,18 @@ public class OC_PhraseSentenceType extends OC_PhraseSentence implements OC_Typew
         Map<String,Object> attr = new ArrayMap<>();
         attr.put("font",font);
         float spaceWidth = WidthOfText(" ", attr, 0);
-        int wordPoolSize = sentenceMode ? currentReadingWords.size()-3 : currentReadingWords.size()-2;
+        int wordPoolSize = currentReadingWords.size()-3;
         if(currentWordIndex <= wordPoolSize)
         {
             Map<String,Object> letterDict = new ArrayMap();
-            letterDict.put("line_loc",new PointF(rect.right + spaceWidth*0.5f,lineLoc.y));
+            letterDict.put("line_loc",new PointF(rect.left - spaceWidth*0.5f,lineLoc.y));
             letterDict.put("line_width",spaceWidth);
             letterDict.put("letter",OC_TypewriterManager.KEY_SPACE);
             letterDict.put("key",typewriterManager.keyboardKeys.get(OC_TypewriterManager.KEY_SPACE));
             letterDict.put("range",-1);
             currentWordData.add(letterDict);
         }
-        else if(sentenceMode && currentWordIndex == currentReadingWords.size()-1)
+        else if(currentWordIndex == currentReadingWords.size()-1)
         {
             Map<String,Object> letterDict = new ArrayMap();
             letterDict.put("line_loc",new PointF(rect.centerX(), lineLoc.y));

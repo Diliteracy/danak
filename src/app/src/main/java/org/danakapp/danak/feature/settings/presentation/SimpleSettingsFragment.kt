@@ -183,6 +183,13 @@ class SimpleSettingsFragment : Fragment() {
                                         )
                                 )
                             }
+
+                            SettingsViewModel.SettingsUiEvents.AssetsPasswordEntered -> {
+                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                    SettingsFragmentDirections
+                                        .actionGlobalAssetManagementFragment(args.sessionData)
+                                )
+                            }
                         }
                     }
                 }

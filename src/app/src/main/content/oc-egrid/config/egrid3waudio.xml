@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20170308.200348256">
+	<event id="1">
+		<phrasegroup id="DEMO">
+			<phrase>egrid3w_nowyoucantestyourself</phrase>
+			<phrase>egrid3w_whenawordturnsbluesayit</phrase>
+			<phrase>egrid3w_thentouchittohearit</phrase>
+			<phrase>egrid3w_starthere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>egrid3w_saytheblueword</phrase>
+			<phrase>egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>egrid3w_ifyousaiditcorrectlywelldone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>egrid3w_saytheblueword</phrase>
+			<phrase>egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="2">
+		<phrasegroup id="DEMO">
+			<phrase>egrid3w_nowdotherest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>egrid3w_saytheblueword</phrase>
+			<phrase>egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>egrid3w_saytheblueword</phrase>
+			<phrase>egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="default">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>egrid3w_saytheblueword</phrase>
+			<phrase>egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="finale">
+		<phrasegroup id="DEMO">
+			<phrase>egrid3w_greatyoupractisedreadingwords</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="red">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="gridshow">
+			<phrase>paper_scrunch_1_quieter</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_egrid3w_nowyoucantestyourself</phrase>
+			<phrase>sama_egrid3w_whenawordturnsbluesayit</phrase>
+			<phrase>sama_egrid3w_thentouchittohearit</phrase>
+			<phrase>sama_egrid3w_starthere</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_egrid3w_saytheblueword</phrase>
+			<phrase>sama_egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+		<phrasegroup id="CORRECT">
+			<phrase>sama_egrid3w_ifyousaiditcorrectlywelldone</phrase>
+		</phrasegroup>
+		<phrasegroup id="REMIND">
+			<phrase>sama_egrid3w_saytheblueword</phrase>
+			<phrase>sama_egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_egrid3w_nowdotherest</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sama_egrid3w_saytheblueword</phrase>
+			<phrase>sama_egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_egrid3w_saytheblueword</phrase>
+			<phrase>sama_egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_egrid3w_saytheblueword</phrase>
+			<phrase>sama_egrid3w_thentouchittoseeifyouwerecorrect</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_egrid3w_greatyoupractisedreadingwords</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="red">
+			<phrase>click_plastic_single</phrase>
+		</phrasegroup>
+		<phrasegroup id="gridshow">
+			<phrase>paper_scrunch_1_quieter</phrase>
+		</phrasegroup>
+	</event>
+</audio>

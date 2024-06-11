@@ -1,0 +1,44 @@
+[
+    {
+        "id": "lfG",
+        "target": "OC_PrepR3",
+        "config": "oc-prepr3,oc-playzone,oc-literacy-gen",
+        "params": "prepr3/qcard=2/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepr",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "MNG",
+        "target": "OC_PrepR3",
+        "config": "oc-prepr3,oc-playzone,oc-literacy-gen",
+        "params": "prepr3/qcard=3/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepr",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "JxO",
+        "target": "OC_PrepR3",
+        "config": "oc-prepr3,oc-playzone,oc-literacy-gen",
+        "params": "prepr3/qcard=4/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepr",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    }
+]

@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="آسمان آبی است" frames="111552">
+		<timing id="0" start="0.245" end="1.185" startframe="10793" framelength="41458" text="آسمان"/>
+		<timing id="1" start="1.229" end="1.795" startframe="54177" framelength="24972" text="آبی"/>
+		<timing id="2" start="1.833" end="2.529" startframe="80844" framelength="30663" text="است"/>
+	</timings>
+</xml>

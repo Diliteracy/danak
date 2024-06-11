@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf8'?>
 <xml>
 	<creator program="KCIS-SavadD" />
-	<timings text="مادر می‌گوید: «مسواک زدن دندان‌های‌ات را فراموش نکن.»">
+	<timings text="مادر می‌گوید: «مسواک زدن دندان‌هایت را فراموش نکن.»">
 		<timing id="0" start="0" end="0.5333333333333333" text="مادر" />
 		<timing id="1" start="0.555827" end="1.1718820861678005" text="می‌گوید" />
 		<timing id="2" start="1.433106" end="1.9236281179138321" text="مسواک" />
 		<timing id="3" start="1.935963" end="2.3582766439909295" text="زدن" />
-		<timing id="4" start="2.377142" end="3.180408163265306" text="دندان‌های‌ات" />
+		<timing id="4" start="2.377142" end="3.180408163265306" text="دندان‌هایت" />
 		<timing id="5" start="3.221768707482993" end="3.3647165532879817" text="را" />
 		<timing id="6" start="3.405351" end="4.024308390022676" text="فراموش" />
 		<timing id="7" start="4.037628" end="4.9806802721088435" text="نکن" />

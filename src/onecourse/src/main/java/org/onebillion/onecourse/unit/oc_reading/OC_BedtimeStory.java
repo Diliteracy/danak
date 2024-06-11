@@ -326,8 +326,9 @@ public class OC_BedtimeStory extends OC_SectionController
 
     public void stopAllAudio ()
     {
-        super.stopAllAudio();
-        if (player != null)
-            player.stopPlaying();
+        // mohammad: i commented these lines so that app keeps playing the story when screen is off.
+//        super.stopAllAudio();
+//        if (player != null)
+//            player.stopPlaying();
     }
 }

@@ -74,15 +74,14 @@ public class OC_Twrd1 extends OC_Twrd
     {
         line.sizeToBoundingBoxIncludingStroke();
         OBLabel label = new OBLabel("0",font);
-        label.setAlignment(OBLabel.OBLABEL_ALIGN_LEFT);
         label.setColour(Color.BLACK);
         PointF loc = OBMisc.copyPoint(line.getWorldPosition());
-        loc.y -= OBUtils.getFontCapHeight(font.typeFace, font.size)/2.0f + line.lineWidth();
+        loc.y -= OBUtils.getFontCapHeight(font.typeFace, font.size)/3.4f + line.lineWidth();
         label.setPosition(loc);
-        label.setLeft(line.left());
+        label.setRight(line.right());
         label.setString("");
         label.setProperty("start_top",label.top());
-        label.setProperty("start_left",label.left());
+        label.setProperty("start_right",label.right());
         label.setProperty("line",line);
         attachControl(label);
         label.setZPosition(10);
@@ -148,7 +147,7 @@ public class OC_Twrd1 extends OC_Twrd
             labelFull = true;
         }
         label.setTop((float)label.propertyValue("start_top"));
-        label.setLeft((float)label.propertyValue("start_left"));
+        label.setRight((float)label.propertyValue("start_right"));
 
        return labelFull;
     }

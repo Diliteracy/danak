@@ -228,11 +228,11 @@ public class OC_PhraseSentenceRead extends OC_PhraseSentence
         {
             warray = wordExtents.get(0);
             f = warray.get(0).frame;
-            destpoint = OB_Maths.locationForRect(0.1f, 1f, f);
+            destpoint = OB_Maths.locationForRect(0.9f, 1f, f);
             if(!(destpoint.equals(thePointer.position())))
                 movePointerToPoint(destpoint,-0.8f,true);
             f = warray.get(1).frame;
-            PointF destpoint2 = OB_Maths.locationForRect(0.9f, 1f, f);
+            PointF destpoint2 = OB_Maths.locationForRect(0.1f, 1f, f);
             if(!destpoint.equals(destpoint2))
                 movePointerToPoint(destpoint2,-0.6f,true);
             wordExtents.remove(0);

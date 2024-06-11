@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.startup.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
 import javax.inject.Inject
 
@@ -26,8 +27,24 @@ class ReportUsersProgress @Inject constructor(
      */
     suspend operator fun invoke(deviceId: String): State {
         return try {
-            progressMonitoringRepository.reportUsersProgress(deviceId)
+            val reportResult = progressMonitoringRepository.reportUsersProgress(deviceId)
+            progressMonitoringRepository.updateLocalDatabase(reportResult)
+            val serverAssignedDeviceId = reportResult.deviceUniversalId ?: -1
+            logger.reportEvent(
+                "Progress Report",
+                mapOf(
+                    "Device Id Assign By Server" to serverAssignedDeviceId,
+                    "Android Id" to reportResult.androidId,
+                    "Full Result" to reportResult.toString()
+                )
+            )
             State.Succeed
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            State.Failed(e)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

@@ -27,6 +27,7 @@ import android.util.Log;
 
 import com.yandex.metrica.YandexMetrica;
 
+import org.danakapp.danak.core.Constants;
 import org.danakapp.danak.core.asset.AssetUtils;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
@@ -47,7 +48,6 @@ import org.onebillion.thread.OBConditionLock;
 import org.onebillion.thread.OBRunnableSyncUI;
 import org.onebillion.thread.OBRunnableUI;
 import org.onebillion.utils.ConfigManager;
-import org.onebillion.utils.Constants;
 import org.onebillion.utils.OBLogger;
 import org.onebillion.utils.OBUserPressedBackException;
 import org.onebillion.utils.OBUtils;
@@ -350,7 +350,10 @@ public class OBSectionController extends OBViewController {
             if (AssetUtils.INSTANCE.isFileExistsAtPath(fullPath)) return fullPath;
         }
         // mohammad: return a placeholder file path if the desired file is an image, a video or an audio
-        YandexMetrica.reportError(Constants.ASSET_FILE_NOT_FOUND_ERROR, fileName);
+        YandexMetrica.reportError(
+                Constants.ASSET_FILE_NOT_FOUND_ERROR,
+                fileName,
+                new Exception(fileName + " not found."));
         if (fileName.endsWith(".ogg")) {
             return "placeholders/placeholder_ogg.ogg";
         } else if (fileName.endsWith(".png") || fileName.endsWith(".jpg")) {
@@ -2218,6 +2221,20 @@ public class OBSectionController extends OBViewController {
         goToCard(nextSection, param, withAnimation);
     }
 
+    public void goToCard(final Class nextSection, final String param, final boolean withAnimation, String configName, String presenterName) {
+        ConfigManager.getInstance().updateConfigPaths(configName, false);
+        _aborting = true;
+        OBUtils.runOnMainThread(new OBUtils.RunLambda() {
+            @Override
+            public void run() throws Exception {
+                String params = param;
+                if (presenterName != null && !presenterName.isEmpty())
+                    params += "/presenterName=" + presenterName;
+                OBMainViewController.getInstance().pushViewController(nextSection, withAnimation, true, params, true);
+            }
+        });
+    }
+
     public void reprompt(final long sttime, final List<Object> audio, float delaySecs) {
         reprompt(sttime, audio, delaySecs, null);
     }
@@ -2336,6 +2353,10 @@ public class OBSectionController extends OBViewController {
 
     public String getPresenterPrefix() {
         return presenterPrefix;
+    }
+
+    public void setPresenterPrefix(String presenterPrefix) {
+        this.presenterPrefix = presenterPrefix;
     }
 }
 

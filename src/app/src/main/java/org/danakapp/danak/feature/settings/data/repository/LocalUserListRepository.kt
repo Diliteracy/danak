@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.cache.DeviceExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
 import org.danakapp.danak.core.database.dao.ListDAO
@@ -8,12 +9,15 @@ import org.danakapp.danak.core.database.dao.UserActivityDAO
 import org.danakapp.danak.core.database.dao.UserDAO
 import org.danakapp.danak.core.database.entity.UserActivityEntity
 import org.danakapp.danak.core.database.entity.UserEntity
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgressReport
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.model.ProgressReport
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import javax.inject.Inject
 
@@ -32,7 +36,8 @@ class LocalUserListRepository @Inject constructor(
     private val userActivityDAO: UserActivityDAO,
     @Api private val reportProgressApiService: ReportProgressApiService,
     private val unitExtraDataManager: UnitExtraDataManager,
-    private val deviceExtraDataManager: DeviceExtraDataManager
+    private val deviceExtraDataManager: DeviceExtraDataManager,
+    private val logger: Logger
 ) : UserListRepository {
 
     /**
@@ -93,50 +98,62 @@ class LocalUserListRepository @Inject constructor(
      * Reports users' progress by sending a progress report to the API service.
      *
      * @param deviceId The ID of the device.
+     * @return result of progress report.
      */
-    override suspend fun reportUsersProgress(deviceId: String) {
-        val result = reportProgressApiService.sendProgressReport(
-            ProgressReportDto(
-                deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
-                androidId = deviceId,
-                users = userActivityDAO.getUsersActivityInLists()
-                    .groupBy {
-                        Triple(it.userUniversalId, it.userFirstName, it.userLastName)
-                    }
-                    .map { entry ->
-                        UserDto(
-                            universalId = entry.key.first,
-                            firstName = entry.key.second,
-                            lastName = entry.key.third,
-                            activities = entry.value.map {
-                                ActivityDto(
-                                    it.uniqueListName,
-                                    it.persianListName,
-                                    it.totalUnits,
-                                    it.completedUnits
-                                )
-                            })
-                    }
-            )
+    override suspend fun reportUsersProgress(deviceId: String): ProgressReport {
+        val progressData = ProgressReportDto(
+            deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
+            androidId = deviceId,
+            users = userActivityDAO.getUsersActivityInLists()
+                .groupBy {
+                    Triple(it.userUniversalId, it.userFirstName, it.userLastName)
+                }
+                .map { entry ->
+                    UserDto(
+                        universalId = entry.key.first,
+                        firstName = entry.key.second,
+                        lastName = entry.key.third,
+                        activities = entry.value.map {
+                            ActivityDto(
+                                uniqueListName = it.uniqueListName,
+                                persianListName = it.persianListName,
+                                totalUnitsCount = it.totalUnits,
+                                completedUnitsCount = it.completedUnits,
+                                appVersionName = BuildConfig.VERSION_NAME
+                            )
+                        })
+                }
         )
+        val result = reportProgressApiService.sendProgressReport(progressData)
 
-        // update local database by values returned from server
-        result.deviceUniversalId?.let {
+        // TODO: Remove this from here
+        compareRequestAndResponse(progressData, result)
+
+        return result.toProgressReport()
+    }
+
+    /**
+     * Updates local database by values returned from server.
+     *
+     * @param progressReport values that returned from server.
+     */
+    override suspend fun updateLocalDatabase(progressReport: ProgressReport) {
+        progressReport.deviceUniversalId?.let {
             deviceExtraDataManager.deviceUniversalId = it
         }
-        result.users.forEach { user ->
-            user.activities.forEach { activity ->
-                val userEntity = getUserFromLocalDatabase(
-                    universalId = user.universalId!!,
-                    firstName = user.firstName,
-                    lastName = user.lastName
-                )
-                if (userEntity?.universalId == null) {
-                    // set user's universal id into local database
-                    userEntity?.universalId = user.universalId
-                    userDAO.updateUser(userEntity)
-                }
+        progressReport.users.forEach { user ->
+            val userEntity = getUserFromLocalDatabase(
+                universalId = user.universalId!!,
+                firstName = user.firstName,
+                lastName = user.lastName
+            )
+            if (userEntity?.universalId == null) {
+                // set user's universal id into local database
+                userEntity?.universalId = user.universalId
+                userDAO.updateUser(userEntity)
+            }
 
+            user.activities.forEach { activity ->
                 val listId = listDAO.getListIdByName(activity.uniqueListName)!!
                 val unitList = unitListDAO.getUnitList(
                     listId = listId,
@@ -193,5 +210,79 @@ class LocalUserListRepository @Inject constructor(
             return userEntity
         }
         return userEntity
+    }
+
+    /**
+     * Compares and reports progress differences between server and client to appmetrica.
+     * TODO: Remove this method when it is not needed anymore to debug progress report.
+     */
+    private fun compareRequestAndResponse(
+        request: ProgressReportDto,
+        response: ProgressReportDto
+    ) {
+        val reportData = mutableMapOf<String, String>()
+
+        // 1
+        if (request.androidId != response.androidId) {
+            reportData["Android Id Mismatch"] =
+                "Request: ${request.androidId} - Response: ${response.androidId}"
+        }
+
+        // 2 and 4 and 5 and 6
+        request.users.forEach { requestUser ->
+            requestUser.universalId?.let { requestUserId ->
+                val responseUser = response.users.find { it.universalId == requestUserId }
+                // 4
+                if (requestUserId != responseUser?.universalId) {
+                    reportData["User Id Mismatch"] =
+                        "Request: $requestUser - Response: $responseUser"
+                }
+
+                // 2
+                if (requestUser.firstName != responseUser?.firstName) {
+                    reportData["User FirstName Mismatch"] =
+                        "Request: $requestUser - Response: $responseUser"
+                }
+                if (requestUser.lastName != responseUser?.lastName) {
+                    reportData["User LastName Mismatch"] =
+                        "Request: $requestUser - Response: $responseUser"
+                }
+
+                // 5
+                if (requestUser.activities.size != responseUser?.activities?.size) {
+                    reportData["List Count Mismatch"] =
+                        "Request: ${requestUser.activities.size} - Response: ${responseUser?.activities?.size}"
+                }
+
+                // 6
+                requestUser.activities.forEach { requestUserList ->
+                    val responseUserList =
+                        responseUser?.activities?.find { it.uniqueListName == requestUserList.uniqueListName }
+                    if (requestUserList.totalUnitsCount != responseUserList?.totalUnitsCount) {
+                        reportData["List Total Units Count Mismatch"] =
+                            "Request: $requestUserList - Response: $responseUserList"
+                    }
+                    if (requestUserList.completedUnitsCount != responseUserList?.completedUnitsCount) {
+                        reportData["List Completed Units Count Mismatch"] =
+                            "Request: $requestUserList - Response: $responseUserList"
+                    }
+                }
+            }
+        }
+
+        // 3
+        request.deviceUniversalId?.let {
+            if (it != response.deviceUniversalId) {
+                reportData["Internal Tablet Id Mismatch"] =
+                    "Request: ${request.deviceUniversalId} - Response: ${response.deviceUniversalId}"
+            }
+        }
+
+        // report
+        if (reportData.isNotEmpty()) {
+            reportData["Request Data"] = request.toString()
+            reportData["Response Data"] = response.toString()
+            logger.reportEvent("Problems in progress report", reportData)
+        }
     }
 }

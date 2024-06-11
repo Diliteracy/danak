@@ -1,0 +1,16 @@
+[
+    {
+        "id": "0r0",
+        "target": "OC_PrepM5",
+        "config": "oc-prepm,oc-numeracy-gen",
+        "params": "prepm5/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepm",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    }
+]

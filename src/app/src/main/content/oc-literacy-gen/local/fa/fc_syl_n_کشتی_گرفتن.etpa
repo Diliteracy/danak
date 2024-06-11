@@ -1,0 +1,10 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="کش تی گ رف تن" frames="317431">
+		<timing id="0" start="0.223" end="1.277" startframe="9853" framelength="46475" text="کش"/>
+		<timing id="1" start="1.802" end="2.744" startframe="79471" framelength="41539" text="تی"/>
+		<timing id="2" start="3.304" end="4.170" startframe="145728" framelength="38160" text="گ"/>
+		<timing id="3" start="4.597" end="5.627" startframe="202714" framelength="45456" text="رف"/>
+		<timing id="4" start="5.927" end="6.988" startframe="261389" framelength="46764" text="تن"/>
+	</timings>
+</xml>

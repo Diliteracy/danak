@@ -90,7 +90,7 @@ public class OC_PrepM3 extends OC_PrepMWithVideo
 
     public void fin()
     {
-        showScoreHammerScore(score,false);
+        showScoreHammerScore(score,false, "");
     }
 
     public void touchDownAtPoint(PointF pt, View v)

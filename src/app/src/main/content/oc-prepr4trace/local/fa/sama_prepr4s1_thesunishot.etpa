@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="هوا گرم است" frames="95168">
+		<timing id="0" start="0.140" end="0.842" startframe="6183" framelength="30953" text="هوا"/>
+		<timing id="1" start="0.847" end="1.357" startframe="37368" framelength="22475" text="گرم"/>
+		<timing id="2" start="1.366" end="2.107" startframe="60239" framelength="32682" text="است"/>
+	</timings>
+</xml>

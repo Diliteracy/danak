@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="راه رف تن" frames="164845">
+		<timing id="0" start="0.421" end="1.221" startframe="18585" framelength="35259" text="راه"/>
+		<timing id="1" start="1.565" end="2.377" startframe="69010" framelength="35830" text="رف"/>
+		<timing id="2" start="2.777" end="3.738" startframe="122486" framelength="42359" text="تن"/>
+	</timings>
+</xml>

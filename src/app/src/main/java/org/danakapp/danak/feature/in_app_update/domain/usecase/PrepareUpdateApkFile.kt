@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onCompletion
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
 import java.io.File
 import javax.inject.Inject
@@ -52,6 +53,12 @@ class PrepareUpdateApkFile @Inject constructor(
                         }
                 }
             }
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            send(State.Error(e))
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

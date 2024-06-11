@@ -190,14 +190,15 @@ class UserManagementViewModel @Inject constructor(
         _formLastName.value = ""
     }
 
-    fun onHiddenBoxClick() {
+    fun onHiddenBoxClick(androidId: String) {
         viewModelScope.launch {
-            when (val result = checkDeviceRegistered()) {
+            when (val result = checkDeviceRegistered(androidId)) {
                 CheckDeviceRegistered.State.DeviceNotRegistered -> {
                     _uiEvents.send(UiEvents.DeviceNotRegistered)
                 }
 
-                CheckDeviceRegistered.State.DeviceRegistered -> {
+                is CheckDeviceRegistered.State.DeviceRegistered -> {
+                    _uiEvents.send(UiEvents.DeviceAlreadyRegistered(result.deviceId))
                 }
 
                 is CheckDeviceRegistered.State.Error -> {
@@ -228,6 +229,7 @@ class UserManagementViewModel @Inject constructor(
         data class SavedUserSuccessfully(val messageId: Int) : UiEvents()
         data class FailedSaveUser(val messageId: Int) : UiEvents()
         object DeviceNotRegistered : UiEvents()
+        data class DeviceAlreadyRegistered(val deviceId: String) : UiEvents()
         object DeviceRegistered : UiEvents()
         data class FailedRegisterDevice(val message: String) : UiEvents()
     }

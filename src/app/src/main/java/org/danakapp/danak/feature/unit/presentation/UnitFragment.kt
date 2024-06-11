@@ -46,9 +46,6 @@ class UnitFragment : Fragment() {
     lateinit var glSurfaceView: OBGLView
 
     @Inject
-    lateinit var modelSurfaceView: SurfaceView
-
-    @Inject
     lateinit var mainViewController: OBMainViewController
 
     @Inject
@@ -60,10 +57,8 @@ class UnitFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         OBMainViewController.setInstance(mainViewController)
-        val frameLayout = FrameLayout(requireContext())
-        frameLayout.addView(glSurfaceView)
-        frameLayout.addView(modelSurfaceView)
-        return frameLayout
+        glSurfaceView.keepScreenOn = true
+        return glSurfaceView
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

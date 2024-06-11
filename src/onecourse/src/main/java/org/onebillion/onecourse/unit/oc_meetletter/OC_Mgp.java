@@ -618,7 +618,11 @@ public class OC_Mgp extends OC_SectionController
             if(locs.size() <= i)
                 break;
             OBPhoneme pho = letters.get(i);
-            OBLabel letterLabel = new OBLabel(pho.text,font,fontSize);
+            // mohammad: adding some random character while creating the label
+            // and then change the label's text to what it should be
+            // will fix cuts at the start or end of some words
+            OBLabel letterLabel = new OBLabel("8" + pho.text + "8",font,fontSize);
+            letterLabel.setString(pho.text);
             letterLabel.setColour(Color.BLACK);
             letterLabel.setZPosition(20);
             letterLabel.setProperty("start_scale",letterLabel.scale());

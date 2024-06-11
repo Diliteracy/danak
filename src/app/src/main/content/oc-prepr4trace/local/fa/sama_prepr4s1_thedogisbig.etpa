@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="سگ بزرگ است" frames="100288">
+		<timing id="0" start="0.115" end="0.732" startframe="5074" framelength="27227" text="سگ"/>
+		<timing id="1" start="0.802" end="1.482" startframe="35356" framelength="29985" text="بزرگ"/>
+		<timing id="2" start="1.519" end="2.224" startframe="66983" framelength="31078" text="است"/>
+	</timings>
+</xml>

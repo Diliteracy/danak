@@ -1,0 +1,30 @@
+[
+    {
+        "id": "cII",
+        "target": "OC_Egrid2",
+        "config": "oc-egrid,oc-literacy-gen",
+        "params": "egrid;egrid2/targets=fc_n_ستاره,fc_n_سرسره,fc_n_نشستم,fc_n_هنگام,fc_n_گذشته,fc_n_یاقوت,fc_n_sama_بیابان,fc_n_دانایی,fc_n_دلپذیر/row=3/column=3/demo=true/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0289",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "313"
+    },
+    {
+        "id": "vaR",
+        "target": "OC_Egrid2",
+        "config": "oc-egrid,oc-literacy-gen",
+        "params": "egrid;egrid2/targets=fc_n_راننده,fc_n_دوچرخه,fc_n_رزمنده,fc_n_صبحانه,fc_n_مرغابی,fc_n_معصومه,fc_n_نمکدان,fc_n_همکاری,fc_n_پاکیزه/row=3/column=3/demo=false/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0289",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "313"
+    }
+]

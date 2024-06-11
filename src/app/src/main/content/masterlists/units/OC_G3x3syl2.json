@@ -1,0 +1,16 @@
+[
+    {
+        "id": "vxT",
+        "target": "OC_G3x3syl2",
+        "config": "oc-lettersandsounds,oc-literacy-gen",
+        "params": "g3x3syl1;g3x3syl2/demo=true/words=سو,شی;جا,نا;طو,سی;جا,ری;طا,ها/distractors=وا,پی,بَم,سِر/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0184",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "200"
+    }
+]

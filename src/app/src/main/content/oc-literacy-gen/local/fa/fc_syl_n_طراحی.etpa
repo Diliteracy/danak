@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="طر را حی" frames="123876">
+		<timing id="0" start="0.233" end="0.906" startframe="10276" framelength="29682" text="طر"/>
+		<timing id="1" start="1.150" end="1.956" startframe="50705" framelength="35548" text="را"/>
+		<timing id="2" start="2.079" end="2.809" startframe="91673" framelength="32203" text="حی"/>
+	</timings>
+</xml>
