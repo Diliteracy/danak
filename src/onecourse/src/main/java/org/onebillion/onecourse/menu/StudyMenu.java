@@ -485,7 +485,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 waitSFX();
                 waitForSecs(0.3f);
                 animateBigIcon(iconPath, false);
-                listPresenter.moveHandfromIndex(0, 3, 0.2);
+                listPresenter.moveHandfromIndex(0, 3, 0.3);
                 waitForSecs(0.3f);
                 listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
@@ -493,7 +493,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                                 "DEMO2"), this);
                 waitForSecs(0.3f);
                 waitSFX();
-                listPresenter.moveHandfromIndex(3, 0, 0.2);
+                listPresenter.moveHandfromIndex(3, 0, 0.3);
                 walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
