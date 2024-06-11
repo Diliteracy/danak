@@ -28,19 +28,26 @@ import org.onebillion.widget.OBImage;
 import org.onebillion.widget.OBLabel;
 import org.onebillion.widget.OBPath;
 import org.onebillion.widget.OBPresenter;
+import org.onebillion.xml.OBXMLManager;
+import org.onebillion.xml.OBXMLNode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class StudyMenu extends OC_Menu implements IStudyMenu {
     public static String ClassName = "StudyMenu";
     private OBImage currentBigIcon, nextBigIcon;
-    private OBPresenter presenter;
     private final ReentrantLock presenterLock = new ReentrantLock();
     private OBLabel bottomRightLabel;
     private OnBigIconClickEvent onBigIconClickEvent;
+    private PresenterIntroduction presenterIntroduction;
+    private OBPresenter listPresenter;
 
     @Override
     public String sectionName() {
@@ -72,12 +79,8 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
         attachControl(bottomRightLabel);
 
         // presenter
-        presenter = OBPresenter.characterWithGroup((OBGroup) objectDict.get("presenter"));
-        presenter.control.setZPosition(200);
-        presenter.control.setProperty("start_loc", OBMisc.copyPoint(presenter.control.position()));
-        presenter.faceFront();
-        presenter.control.setRight(0);
-        presenter.control.setProperty("end_loc", OBMisc.copyPoint(presenter.control.position()));
+        presenterIntroduction = new PresenterIntroduction("introduction.xml");
+        listPresenter = presenterIntroduction.presenters.get(presenterIntroduction.presenters.size() - 1).getObPresenter();
     }
 
     @Override
@@ -139,19 +142,36 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     }
 
     private void walkPresenterIn(PointF pt) {
-        if (Math.abs(pt.x - presenter.control.position().x) < applyGraphicScale(10))
+        if (Math.abs(pt.x - listPresenter.control.position().x) < applyGraphicScale(10))
             return;
-        if (presenter.control.hidden) {
-            presenter.control.setPosition((PointF) presenter.control.propertyValue("end_loc"));
-            presenter.control.show();
+        if (listPresenter.control.hidden) {
+            listPresenter.control.setPosition((PointF) listPresenter.control.propertyValue("end_loc"));
+            listPresenter.control.show();
         }
-        presenter.walk(pt);
-        presenter.faceFront();
+        listPresenter.walk(pt);
+        listPresenter.faceFront();
     }
 
     private void walkPresenterOut() {
-        presenter.walk((PointF) presenter.control.propertyValue("end_loc"));
-        presenter.control.hide();
+        listPresenter.walk((PointF) listPresenter.control.propertyValue("end_loc"));
+        listPresenter.control.hide();
+    }
+
+    private void walkPresentersIn() {
+        for (int i = 0; i < presenterIntroduction.presenters.size(); i++) {
+            OBPresenter presenter = presenterIntroduction.presenters.get(i).obPresenter;
+            OBUtils.runOnOtherThread(() -> {
+                PointF pt = (PointF) presenter.control.propertyValue("start_loc");
+                if (Math.abs(pt.x - presenter.control.position().x) < applyGraphicScale(10))
+                    return;
+                if (presenter.control.hidden) {
+                    presenter.control.setPosition((PointF) presenter.control.propertyValue("end_loc"));
+                    presenter.control.show();
+                }
+                presenter.walk(pt);
+                presenter.faceFront();
+            });
+        }
     }
 
     private void setObjectShadow(OBControl obj, OBControl shadow) {
@@ -371,16 +391,16 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
+                walkPresenterIn((PointF) listPresenter.control.propertyValue("start_loc"));
                 animateBigIcon(iconPath, false);
-                presenter.moveHandfromIndex(0, 3, 0.2f);
+                listPresenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "now_touch_this_big_button",
                                 "DEMO"), this);
                 waitForSecs(0.3f);
-                presenter.moveHandfromIndex(3, 0, 0.2f);
+                listPresenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
@@ -400,20 +420,20 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                walkPresenterIn((PointF) presenter.control.propertyValue("start_loc"));
-                presenter.speak(
+                walkPresenterIn((PointF) listPresenter.control.propertyValue("start_loc"));
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "lets_see_whats_next",
                                 "DEMO"), this);
                 waitForSecs(0.3f);
-                presenter.moveHandfromIndex(0, 3, 0.2f);
+                listPresenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "lets_see_whats_next",
                                 "DEMO2"), this);
                 waitForSecs(0.3f);
-                presenter.moveHandfromIndex(3, 0, 0.2f);
+                listPresenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
@@ -433,18 +453,30 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                PointF loc = new PointF(0.5f * this.bounds().width(), presenter.control.position().y);
                 playSfxAudio("musical_sting", false);
-                walkPresenterIn(loc);
+                walkPresentersIn();
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak(
-                        (List<Object>) (Object) getAudioForScene(
-                                "introduction",
-                                "DEMO"), this);
+                for (int i = 0; i < presenterIntroduction.getPhraseAudios().size(); i++) {
+                    PresenterIntroduction.Phrase phrase = presenterIntroduction.getPhraseAudios().get(i);
+                    phrase.getPresenter().getObPresenter().speak(List.of(Objects.requireNonNull(phrase.getAudioFile())), this);
+                    waitAudio();
+                    waitForSecs(0.3f);
+                }
                 waitForSecs(0.5f);
-                presenter.walk((PointF) presenter.control.propertyValue("start_loc"));
-                presenter.faceFront();
+                for (PresenterIntroduction.Presenter presenter : presenterIntroduction.getPresenters()) {
+                    OBUtils.runOnOtherThread(() -> {
+                        if (presenter.getPresenterPrefix() == getPresenterPrefix()) {
+                            presenter.getObPresenter().walk(
+                                    (PointF) presenter.getObPresenter().control.propertyValue("final_loc"));
+                            presenter.getObPresenter().faceFront();
+                        } else {
+                            presenter.getObPresenter().walk(
+                                    (PointF) presenter.getObPresenter().control.propertyValue("end_loc"));
+                            presenter.getObPresenter().control.hide();
+                        }
+                    });
+                }
                 waitForSecs(0.3f);
                 lockScreen();
                 showStarBar();
@@ -453,15 +485,15 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 waitSFX();
                 waitForSecs(0.3f);
                 animateBigIcon(iconPath, false);
-                presenter.moveHandfromIndex(0, 3, 0.2);
+                listPresenter.moveHandfromIndex(0, 3, 0.3);
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "introduction",
                                 "DEMO2"), this);
                 waitForSecs(0.3f);
                 waitSFX();
-                presenter.moveHandfromIndex(3, 0, 0.2);
+                listPresenter.moveHandfromIndex(3, 0, 0.3);
                 walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 if (!statusChanged(time))
@@ -481,12 +513,12 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                PointF loc = new PointF(0.5f * this.bounds().width(), presenter.control.position().y);
+                PointF loc = new PointF(0.5f * this.bounds().width(), listPresenter.control.position().y);
                 playSfxAudio("musical_sting", false);
                 walkPresenterIn(loc);
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "greeting", "DEMO"), this);
                 waitForSecs(0.3f);
@@ -497,7 +529,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 dayLabel.show();
                 waitSFX();
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) Arrays.asList(getAudioForScene(
                                 "greeting",
                                 "DEMO2").get(dayNum - 1)), this);
@@ -505,13 +537,13 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
 
                 List<String> audios = getAudioForScene(
                         "greeting", "DEMO3");
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) Arrays.asList(
                                 audios.get(OB_Maths.randomInt(0,
                                         audios.size() - 1))), this);
                 waitForSecs(0.3f);
-                presenter.walk((PointF) presenter.control.propertyValue("start_loc"));
-                presenter.faceFront();
+                listPresenter.walk((PointF) listPresenter.control.propertyValue("start_loc"));
+                listPresenter.faceFront();
                 waitForSecs(0.3f);
                 playSfxAudio("dayoff", false);
                 if (dayLabel != null)
@@ -525,14 +557,14 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 waitSFX();
                 waitForSecs(0.3f);
                 animateBigIcon(iconPath, false);
-                presenter.moveHandfromIndex(0, 3, 0.2f);
+                listPresenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
-                presenter.speak(
+                listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "greeting",
                                 "DEMO4"), this);
                 waitForSecs(0.3f);
-                presenter.moveHandfromIndex(3, 0, 0.2f);
+                listPresenter.moveHandfromIndex(3, 0, 0.2f);
                 walkPresenterOut();
                 long time = setStatus(STATUS_AWAITING_CLICK);
                 waitForSecs(5f);
@@ -660,5 +692,142 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
     @Override
     public void setBottomRightLabel(String text) {
         bottomRightLabel.setString(text == null ? "---" : text);
+    }
+
+    class PresenterIntroduction {
+        private final List<Presenter> presenters = new ArrayList<>();
+        private final List<Phrase> phraseAudios = new ArrayList<>();
+
+        public PresenterIntroduction(String xmlPath) {
+            OBXMLNode xmlNode;
+            try {
+                OBXMLManager xmlManager = new OBXMLManager();
+                List<OBXMLNode> xl = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getConfigPath(xmlPath)));
+                xmlNode = xl.get(0);
+                OBXMLNode objects = xmlNode.childrenOfType("objects").get(0);
+
+                List<String> enterOrder = Arrays.asList(objects.attributes.get("enter_order").split(","));
+                List<String> randomPresenters = new ArrayList<>();
+                Map<String, OBGroup> presenterImages = new HashMap<>();
+                for (OBXMLNode object : objects.children) {
+                    String presenterPrefix = object.attributeStringValue("id");
+                    if (Objects.equals(presenterPrefix, "DEFAULT")) {
+                        presenterPrefix = "";
+                    } else {
+                        presenterPrefix += "_";
+                    }
+                    String posstr = (String) object.attributes.get("pos");
+                    PointF pos = null;
+                    if (posstr != null) {
+                        pos = OBUtils.pointFromString(posstr);
+                    }
+                    String src = object.attributeStringValue("src");
+                    if (!enterOrder.contains(object.attributeStringValue("id"))) {
+                        randomPresenters.add(presenterPrefix);
+                    }
+                    presenterImages.put(presenterPrefix, loadVectorWithName(src, pos, new RectF(bounds()), false));
+                }
+                if (enterOrder.contains("LIST")) {
+                    randomPresenters.remove(getPresenterPrefix());
+                }
+                Collections.shuffle(randomPresenters);
+                Map<String, Presenter> presenterMap = new HashMap<>();
+                for (int i = 0; i < enterOrder.size(); i++) {
+                    if (Objects.equals(enterOrder.get(i), "LIST")) {
+                        Presenter presenter = new Presenter(getPresenterPrefix(), setupPresenter(presenterImages.get(getPresenterPrefix()), i + 1, enterOrder.size()));
+                        presenters.add(presenter);
+                        presenterMap.put(getPresenterPrefix(), presenter);
+                    } else if (Objects.equals(enterOrder.get(i), "RANDOM")) {
+                        String presenterPrefix = randomPresenters.get(0);
+                        Presenter presenter = new Presenter(presenterPrefix, setupPresenter(presenterImages.get(presenterPrefix), i + 1, enterOrder.size()));
+                        presenters.add(presenter);
+                        presenterMap.put(presenterPrefix, presenter);
+                        randomPresenters.remove(0);
+                    } else {
+                        String presenterPrefix = "";
+                        if (!Objects.equals(enterOrder.get(i), "DEFAULT")) {
+                            presenterPrefix = enterOrder.get(i) + "_";
+                        }
+                        Presenter presenter = new Presenter(presenterPrefix, setupPresenter(presenterImages.get(presenterPrefix), i + 1, enterOrder.size()));
+                        presenters.add(presenter);
+                        presenterMap.put(presenterPrefix, presenter);
+                    }
+                }
+
+                OBXMLNode phrases = xmlNode.childrenOfType("phrases").get(0);
+                for (OBXMLNode phrase : phrases.children) {
+                    int index = Integer.parseInt(phrase.attributeStringValue("index"));
+                    String presenter = phrase.attributeStringValue("presenter");
+                    String presenterPrefix = "";
+                    if (Objects.equals(presenter, "LIST")) {
+                        presenterPrefix = getPresenterPrefix();
+                    } else if (!Objects.equals(presenter, "DEFAULT")) {
+                        presenterPrefix = presenter + "_";
+                    }
+                    String phraseAudioFile = presenterPrefix + phrase.contents;
+                    phraseAudios.add(index, new Phrase(presenterMap.get(presenterPrefix), phraseAudioFile));
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        private OBPresenter setupPresenter(OBGroup presenterImage, int presenterOrder, int presentersCount) {
+            int firstPresenterX = bounds().width() / (presentersCount + 1);
+            OBPresenter presenter = OBPresenter.characterWithGroup(presenterImage);
+            presenter.control.setZPosition(200);
+            presenter.control.setProperty("final_loc", new PointF(presenter.control.position().x, presenter.control.position().y));
+            presenter.control.setProperty("start_loc", new PointF(firstPresenterX * presenterOrder, presenter.control.position().y));
+            presenter.faceFront();
+            presenter.control.setRight(0);
+            presenter.control.setProperty("end_loc", new PointF(firstPresenterX * presenterOrder - bounds().width(), presenter.control.position().y));
+            attachControl(presenter.control);
+            presenter.control.setHidden(true);
+            return presenter;
+        }
+
+        public List<Presenter> getPresenters() {
+            return presenters;
+        }
+
+        public List<Phrase> getPhraseAudios() {
+            return phraseAudios;
+        }
+
+        class Presenter {
+            private final String presenterPrefix;
+            private final OBPresenter obPresenter;
+
+            public Presenter(String presenterPrefix, OBPresenter obPresenter) {
+                this.presenterPrefix = presenterPrefix;
+                this.obPresenter = obPresenter;
+            }
+
+            public String getPresenterPrefix() {
+                return presenterPrefix;
+            }
+
+            public OBPresenter getObPresenter() {
+                return obPresenter;
+            }
+        }
+
+        class Phrase {
+            private final Presenter presenter;
+            private final String audioFile;
+
+            public Phrase(Presenter presenter, String audioFile) {
+                this.presenter = presenter;
+                this.audioFile = audioFile;
+            }
+
+            public Presenter getPresenter() {
+                return presenter;
+            }
+
+            public String getAudioFile() {
+                return audioFile;
+            }
+        }
     }
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<introduction>
+	<objects enter_order="RANDOM,RANDOM,LIST">
+		<vector id="DEFAULT" pos="0.110596,0.72814" src="anna" scalex="1.13012" scaley="1.13012" shadowcolour="0,0,0" shadowopacity="0.132601" shadowradius="0" shadowxoffset="0" shadowyoffset="5" zpos="0.004" hidden="true" />
+		<vector id="sam" pos="0.110596,0.72814" src="sam_anna" scalex="1.13012" scaley="1.13012" shadowcolour="0,0,0" shadowopacity="0.132601" shadowradius="0" shadowxoffset="0" shadowyoffset="5" zpos="0.004" hidden="true" />
+		<vector id="sama" pos="0.110596,0.72814" src="sama_anna" scalex="1.13012" scaley="1.13012" shadowcolour="0,0,0" shadowopacity="0.132601" shadowradius="0" shadowxoffset="0" shadowyoffset="5" zpos="0.004" hidden="true" />
+	</objects>
+	<phrases>
+		<phrase index="0" presenter="DEFAULT">intro_hello</phrase>
+		<phrase index="1" presenter="sam">intro_hello</phrase>
+		<phrase index="2" presenter="sama">intro_hello</phrase>
+		<phrase index="3" presenter="sam">intro_youaregoingtodosomethingamazing</phrase>
+		<phrase index="4" presenter="sama">intro_youwilllearn</phrase>
+		<phrase index="5" presenter="DEFAULT">intro_toread</phrase>
+		<phrase index="6" presenter="sam">intro_towrite</phrase>
+		<phrase index="7" presenter="DEFAULT">intro_anddomaths</phrase>
+		<phrase index="8" presenter="sama">intro_andwewillhelpyou</phrase>
+		<phrase index="9" presenter="LIST">intro_soletsgetgoing</phrase>
+	</phrases>
+</introduction>
