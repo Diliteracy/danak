@@ -26,7 +26,7 @@ class GetPagesCount @Inject constructor(
     suspend operator fun invoke(listId: Long, unitCountPerSession: Int): State {
         return try {
             val unitsCount = exploreRepository.getUnitsCount(listId)
-            val pagesCount = ceil((unitsCount / unitCountPerSession).toDouble()).toInt()
+            val pagesCount = ceil(unitsCount * 1f / unitCountPerSession).toInt()
             State.Succeed(pagesCount)
         } catch (e: Exception) {
             if (e is CancellationException) {
