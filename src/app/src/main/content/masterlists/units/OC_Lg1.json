@@ -1384,5 +1384,33 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "151"
+    },
+    {
+        "id": "6We",
+        "target": "OC_Lg1",
+        "config": "oc-listeninggame,oc-literacy-gen",
+        "params": "lg/type=small/presenter=false/mode1a=isyl_بُن;isyl_تَک;isyl_تیـ;isyl_حیـ;isyl_شَـ;isyl_صُـ/mode1b=isyl_ضِت;isyl_طُج;isyl_ظَب;isyl_فِش;isyl_قُف;isyl_لُم;isyl_مُف;isyl_نِک/size=3/trials=15/distractors=isyl_هَـ",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_39004",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "188"
+    },
+    {
+        "id": "BIx",
+        "target": "OC_Lg1",
+        "config": "oc-listeninggame,oc-literacy-gen",
+        "params": "lg/type=small/presenter=false/mode1b=isyl_وَج;isyl_پَس;isyl_چَـ;isyl_ژَر;isyl_کُـ;isyl_گُم;isyl_فَر;isyl_راد;isyl_دیـ;isyl_خُـ;isyl_حِر;isyl_حور;isyl_جَر;isyl_تار;isyl_ژا;isyl_پـَ;isyl_ها/size=4/trials=25/distractors=isyl_ما",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_39004",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "197"
     }
 ]
