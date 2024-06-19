@@ -391,7 +391,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                walkPresenterIn((PointF) listPresenter.control.propertyValue("start_loc"));
+                walkPresenterIn((PointF) listPresenter.control.propertyValue("final_loc"));
                 animateBigIcon(iconPath, false);
                 listPresenter.moveHandfromIndex(0, 3, 0.2f);
                 waitForSecs(0.3f);
@@ -420,7 +420,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                 presenterLock.lock();
                 setStatus(STATUS_BUSY);
 
-                walkPresenterIn((PointF) listPresenter.control.propertyValue("start_loc"));
+                walkPresenterIn((PointF) listPresenter.control.propertyValue("final_loc"));
                 listPresenter.speak(
                         (List<Object>) (Object) getAudioForScene(
                                 "lets_see_whats_next",
@@ -542,7 +542,7 @@ public class StudyMenu extends OC_Menu implements IStudyMenu {
                                 audios.get(OB_Maths.randomInt(0,
                                         audios.size() - 1))), this);
                 waitForSecs(0.3f);
-                listPresenter.walk((PointF) listPresenter.control.propertyValue("start_loc"));
+                listPresenter.walk((PointF) listPresenter.control.propertyValue("final_loc"));
                 listPresenter.faceFront();
                 waitForSecs(0.3f);
                 playSfxAudio("dayoff", false);
