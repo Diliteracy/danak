@@ -37,7 +37,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
         for(String w : words)
         {
             OBWord rw = (OBWord) wordDict.get(w);
-            for(OBSyllable syll : rw.syllables() )
+            for(OBSyllable syll : rw.syllablesPersian() )
                 set.add(syll.text);
         }
         if(set.size()  < squares.size() )
@@ -126,7 +126,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public List pickSyllables(OBWord rw)
     {
         Set<String> sylls = new HashSet();
-        for (OBSyllable syl : rw.syllables())
+        for (OBSyllable syl : rw.syllablesPersian())
             sylls.add(syl.text);
         List allSyls = Arrays.asList(syllableSet.toArray());
         int i = 0;
@@ -143,7 +143,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
         OBLabel label = new OBLabel(currWord,tf,bigTextSize);
         List<Float> rights = new ArrayList<>();
         int i = 0;
-        for(OBSyllable syl : currReadingWord.syllables())
+        for(OBSyllable syl : currReadingWord.syllablesPersian())
         {
             String sound = syl.text;
             float f = label.textOffset(i);
@@ -153,7 +153,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
 
         i = 0;
         List<OBLabel>ls = new ArrayList<>();
-        for(OBSyllable syl : currReadingWord.syllables())
+        for(OBSyllable syl : currReadingWord.syllablesPersian())
         {
             String sound = syl.text;
             OBLabel l = setUpWordLabel(sound);
@@ -262,7 +262,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public List<OBControl> syllableSquaresForWord(String wordId)
     {
         OBWord rw = (OBWord) wordDict.get(wordId);
-        List<OBSyllable> sylls = rw.syllables();
+        List<OBSyllable> sylls = rw.syllablesPersian();
         List<OBControl> squs = new ArrayList<>();
         for(int i = 0;i < sylls.size();i++)
         {
@@ -338,7 +338,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public void nextComponent()
     {
         componentNo++;
-        if(componentNo >= currReadingWord.syllables().size())
+        if(componentNo >= currReadingWord.syllablesPersian().size())
         {
             try
             {
@@ -368,7 +368,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
         try
         {
             int idx = squares.indexOf((Object)targ);
-            if(labels.get(idx).propertyValue("sound").equals(currReadingWord.syllables().get(componentNo).text))
+            if(labels.get(idx).propertyValue("sound").equals(currReadingWord.syllablesPersian().get(componentNo).text))
             {
                 playSfxAudio("touch",false);
                 waitForSecs(0.2f);
