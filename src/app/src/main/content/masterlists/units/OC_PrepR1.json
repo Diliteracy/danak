@@ -59,7 +59,7 @@
         "id": "pbD",
         "target": "OC_PrepR1",
         "config": "oc-prepr,oc-literacy-gen",
-        "params": "prepr1/mode=a/row=3/column=3/max=5/targets=isyl_بی,isyl_ثا,isyl_خو,isyl_دو,isyl_رو,isyl_سا,isyl_ظُ,isyl_لا,isyl_وِ,isyl_چی/presenterName=sama",
+        "params": "prepr1/mode=a/row=3/column=3/max=5/targets=isyl_بی,isyl_کا,isyl_خو,isyl_دو,isyl_رو,isyl_سا,isyl_ظُ,isyl_لا,isyl_وِ,isyl_چی/presenterName=sama",
         "targetDuration": "1500",
         "passThreshold": "0.5",
         "lang": "fa",
