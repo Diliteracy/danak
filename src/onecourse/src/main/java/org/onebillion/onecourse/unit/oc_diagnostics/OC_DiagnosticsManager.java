@@ -398,7 +398,7 @@ public class OC_DiagnosticsManager {
         if (questionEvents == null || questionEvents.size() <= currentQuestionIndex) return null;
         //
         String eventUUID = (String) questionEvents.get(currentQuestionIndex);
-        return "o";
+        return eventUUID;
     }
 
 
