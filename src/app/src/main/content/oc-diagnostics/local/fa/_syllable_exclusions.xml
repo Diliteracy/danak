@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <exclusions>
     <exclusion>isyl_تا,isyl_تو,isyl_تی,isyl_تار,isyl_تـَ,isyl_تور,isyl_تَر,isyl_تَک,isyl_تُر,isyl_تُـ,isyl_تِش,isyl_تِـ,isyl_تِل,isyl_تِه,isyl_تیـ,isyl_طا,isyl_طِه,isyl_طو,isyl_طَ,isyl_طِ,isyl_طی,isyl_طار,isyl_طوط,isyl_طَر,isyl_طُج,isyl_طِب,isyl_طِم,isyl_طِک,isyl_طیـ</exclusion>
-    <exclusion>isyl_ثا,isyl_ثِه,isyl_ثو,isyl_ثَ,isyl_ثـَ,isyl_ثُ,isyl_ثـُ,isyl_ثی,isyl_ثار,isyl_ثَم,isyl_ثُر,isyl_ثُل,isyl_ثِب,isyl_ثِر,isyl_ثِش,isyl_ثِـ,isyl_ثیـ,isyl_سا,isyl_سِه,isyl_سو,isyl_سی,isyl_سار,isyl_سـِ,isyl_سوپ,isyl_سَـ,isyl_سَم,isyl_سُـ,isyl_سِب,isyl_سِر,isyl_سیـ,isyl_صا,isyl_صِه,isyl_صو,isyl_صَ,isyl_صـَ,isyl_صی,isyl_صیـ,isyl_صار,isyl_صور,isyl_صَش,isyl_صَم,isyl_صُر,isyl_صُـ,isyl_صِـ,isyl_صِم,isyl_صِک</exclusion>
+    <exclusion>isyl_ثا,isyl_ثِه,isyl_ثو,isyl_ﺜَ,isyl_ثـَ,isyl_ﺜُ,isyl_ثـُ,isyl_ثی,isyl_ثار,isyl_ثَم,isyl_ثُر,isyl_ثُل,isyl_ثِب,isyl_ثِر,isyl_ثِش,isyl_ثِـ,isyl_ثیـ,isyl_سا,isyl_سِه,isyl_سو,isyl_سی,isyl_سار,isyl_سـِ,isyl_سوپ,isyl_سَـ,isyl_سَم,isyl_سُـ,isyl_سِب,isyl_سِر,isyl_سیـ,isyl_صا,isyl_صِه,isyl_صو,isyl_ﺼَ,isyl_صـَ,isyl_صی,isyl_صیـ,isyl_صار,isyl_صور,isyl_صَش,isyl_صَم,isyl_صُر,isyl_صُـ,isyl_صِـ,isyl_صِم,isyl_صِک</exclusion>
     <exclusion>isyl_حا,isyl_حِه,isyl_حو,isyl_حی,isyl_حار,isyl_حور,isyl_حَر,isyl_حَـ,isyl_حُـ,isyl_حُم,isyl_حِر,isyl_حِش,isyl_حِـ,isyl_حیـ,isyl_ها,isyl_هِه,isyl_هو,isyl_هی,isyl_هار,isyl_هور,isyl_هَـ,isyl_هُص,isyl_هُـ,isyl_هُم,isyl_هِر,isyl_هِش,isyl_هِـ,isyl_هِق,isyl_هیـ</exclusion>
     <exclusion>isyl_ذا,isyl_ذِه,isyl_ذو,isyl_ذَ,isyl_ذُ,isyl_ذِ,isyl_ذی,isyl_ذار,isyl_ذَش,isyl_ذُر,isyl_ذُک,isyl_ذِف,isyl_ذِم,isyl_ذیـ,isyl_زا,isyl_زِه,isyl_زو,isyl_زَ,isyl_زُ,isyl_زِ,isyl_زی,isyl_زار,isyl_زور,isyl_زَر,isyl_زَش,isyl_زُر,isyl_زُم,isyl_زیـ,isyl_ضا,isyl_ضو,isyl_ضی,isyl_ضار,isyl_ضور,isyl_ضَش,isyl_ضِت,isyl_ضِر,isyl_ضِـ,isyl_ضِق,isyl_ضِم,isyl_ضَل,isyl_ضِل,isyl_ظا,isyl_ظِه,isyl_ظو,isyl_ظَ,isyl_ظُ,isyl_ظِ,isyl_ظی,isyl_ظار,isyl_ظَب,isyl_ظَم,isyl_ظُج,isyl_ظُر,isyl_ظِر,isyl_ظِل,isyl_ظیـ,isyl_ظَرف</exclusion>
     <exclusion>isyl_غا,isyl_غِه,isyl_غو,isyl_غی,isyl_غار,isyl_غاز,isyl_غوث,isyl_غَـ,isyl_غَم,isyl_غُس,isyl_غُـ,isyl_غُل,isyl_غِر,isyl_غِـ,isyl_غیـ,isyl_قا,isyl_قِه,isyl_قو,isyl_قی,isyl_قور,isyl_قَر,isyl_قَـ,isyl_قُـ,isyl_قُف,isyl_قُل,isyl_قُم,isyl_قِر,isyl_قِش,isyl_قِـ,isyl_قیـ</exclusion>
 
-    <exclusion>isyl_پَ,isyl_پـَ</exclusion>
-    <exclusion>isyl_پِ,isyl_پـِ</exclusion>
+    <exclusion>isyl_ﭙَ,isyl_پـَ</exclusion>
+    <exclusion>isyl_ﭙِ,isyl_پـِ</exclusion>
     <exclusion>isyl_چی,isyl_چیـ</exclusion>
     <exclusion>isyl_ژی,isyl_ژیـ</exclusion>
-    <exclusion>isyl_گُ,isyl_گـُ</exclusion>
-    <exclusion>isyl_بَ,isyl_بَـ</exclusion>
+    <exclusion>isyl_ﮕُ,isyl_گـُ</exclusion>
+    <exclusion>isyl_ﺒَ,isyl_بَـ</exclusion>
     <exclusion>isyl_بی,isyl_بیـ</exclusion>
     <exclusion>isyl_جیـ,isyl_جی</exclusion>
     <exclusion>isyl_خیـ,isyl_خی</exclusion>

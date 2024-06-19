@@ -162,7 +162,7 @@
         <syllable id="isyl_با">ب/ا</syllable>
         <syllable id="isyl_بِه">ب/ِ/ه</syllable>
         <syllable id="isyl_بو">ب/و</syllable>
-        <syllable id="isyl_بَ">ب/َ</syllable>
+        <syllable id="isyl_ﺒَ">ﺒ/َ</syllable>
         <syllable id="isyl_بی">ب/ی</syllable>
         <syllable id="isyl_تا">ت/ا</syllable>
         <syllable id="isyl_تو">ت/و</syllable>
@@ -170,9 +170,9 @@
         <syllable id="isyl_ثا">ث/ا</syllable>
         <syllable id="isyl_ثِه">ث/ِ/ه</syllable>
         <syllable id="isyl_ثو">ث/و</syllable>
-        <syllable id="isyl_ثَ">ث/َ</syllable>
+        <syllable id="isyl_ﺜَ">ﺜ/َ</syllable>
         <syllable id="isyl_ثـَ">ث/ـ/َ</syllable>
-        <syllable id="isyl_ثُ">ث/ُ</syllable>
+        <syllable id="isyl_ﺜُ">ﺜ/ُ</syllable>
         <syllable id="isyl_ثـُ">ث/ـ/ُ</syllable>
         <syllable id="isyl_ثی">ث/ی</syllable>
         <syllable id="isyl_جا">ج/ا</syllable>
@@ -227,7 +227,7 @@
         <syllable id="isyl_صا">ص/ا</syllable>
         <syllable id="isyl_صِه">ص/ِ/ه</syllable>
         <syllable id="isyl_صو">ص/و</syllable>
-        <syllable id="isyl_صَ">ص/َ</syllable>
+        <syllable id="isyl_ﺼَ">ﺼ/َ</syllable>
         <syllable id="isyl_صـَ">ص/ـ/َ</syllable>
         <syllable id="isyl_صی">ص/ی</syllable>
         <syllable id="isyl_صیـ">ص/ی/ـ</syllable>
@@ -269,7 +269,7 @@
         <syllable id="isyl_ما">م/ا</syllable>
         <syllable id="isyl_مِه">م/ِ/ه</syllable>
         <syllable id="isyl_مو">م/و</syllable>
-        <syllable id="isyl_مِ">م/ِ</syllable>
+        <syllable id="isyl_ﻤِ">ﻤ/ِ</syllable>
         <syllable id="isyl_می">م/ی</syllable>
         <syllable id="isyl_نا">ن/ا</syllable>
         <syllable id="isyl_نِه">ن/ِ/ه</syllable>
@@ -289,9 +289,9 @@
         <syllable id="isyl_پا">پ/ا</syllable>
         <syllable id="isyl_پِه">پ/ِ/ه</syllable>
         <syllable id="isyl_پو">پ/و</syllable>
-        <syllable id="isyl_پَ">پ/َ</syllable>
+        <syllable id="isyl_ﭙَ">ﭙ/َ</syllable>
         <syllable id="isyl_پـَ">پ/ـ/َ</syllable>
-        <syllable id="isyl_پِ">پ/ِ</syllable>
+        <syllable id="isyl_ﭙِ">ﭙ/ِ</syllable>
         <syllable id="isyl_پـِ">پ/ـ/ِ</syllable>
         <syllable id="isyl_پی">پ/ی</syllable>
         <syllable id="isyl_چا">چ/ا</syllable>
@@ -310,13 +310,13 @@
         <syllable id="isyl_کا">ک/ا</syllable>
         <syllable id="isyl_کِه">ک/ِ/ه</syllable>
         <syllable id="isyl_کو">ک/و</syllable>
-        <syllable id="isyl_کَ">ک/َ</syllable>
+        <syllable id="isyl_ﮑَ">ﮑ/َ</syllable>
         <syllable id="isyl_کَـ">ک/َ/ـ</syllable>
         <syllable id="isyl_کی">ک/ی</syllable>
         <syllable id="isyl_گا">گ/ا</syllable>
         <syllable id="isyl_گِه">گ/ِ/ه</syllable>
         <syllable id="isyl_گو">گ/و</syllable>
-        <syllable id="isyl_گُ">گ/ُ</syllable>
+        <syllable id="isyl_ﮕُ">ﮕ/ُ</syllable>
         <syllable id="isyl_گـُ">گ/ـ/ُ</syllable>
         <syllable id="isyl_گی">گ/ی</syllable>
         <syllable id="isyl_یا">ی/ا</syllable>
