@@ -17,7 +17,7 @@
         "id": "PUp",
         "target": "OC_PhraseSentenceAudioRec",
         "config": "oc-phrases,oc-literacy-gen",
-        "params": "psrec/mode=sentence/presenter=false/example=false/targets=se158,se157,se18,se120/presenterName=sama",
+        "params": "psrec/mode=sentence/presenter=false/example=false/targets=se158,se157,se18,se121/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
