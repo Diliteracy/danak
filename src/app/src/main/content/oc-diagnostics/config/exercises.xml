@@ -76,7 +76,7 @@
         </remedialUnits>
     </exercise>
     <!-- Invented Word Decoding -->
-    <exercise id="f" target="OC_Diagnostics_TouchCorrectObject" background="literacy" layout="3x3" total_questions="3" total_options="9" class_filter="oc_lg1,oc_th7" parameter_filter="mode1a,mode1b,words" parameter_prefix="fc_n_">
+    <exercise id="f" target="OC_Diagnostics_TouchCorrectObject" background="literacy" layout="3x3" total_questions="3" total_options="9" class_filter="oc_lg1,oc_th7" parameter_filter="mode1a,mode1b,words" parameter_prefix="nw_">
         <remedialUnits>
             <remedialUnit target="oc_segblend3"     parameters="words"          prefix="fc_n_"    filter="segblend3;sbs4/mode=syllable"/>     <!-- 1879 -->
             <remedialUnit target="oc_fc1"           parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 0543 -->
@@ -234,18 +234,19 @@
         </remedialUnits>
     </exercise>
     <!-- Initial Syllable Identification -->
-    <exercise id="p" target="OC_Diagnostics_TouchCorrectWord_InitialSyllable" background="literacy" layout="3x3_words" total_questions="1" total_options="9" parameter_max_word_length="6" class_filter="oc_lg1" parameter_filter="mode1a,mode1b" parameter_prefix="fc_n_">
-        <remedialUnits>
-            <remedialUnit target="oc_fc1"           parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 0829 -->
-            <remedialUnit target="oc_crdp"          parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 0288 -->
-            <remedialUnit target="oc_crdw"          parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 1908 -->
-            <remedialUnit target="oc_makesylword"   parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 1322 -->
-            <remedialUnit target="oc_lg1"           parameters="mode1a,mode1b"  prefix="isyl_"  filter=""/>                                 <!-- 1323 -->
-            <remedialUnit target="oc_segblend3"     parameters="words"          prefix="fc_n_"    filter="segblend3;sbs4"/>                   <!-- 1326 -->
-            <remedialUnit target="oc_pws2"          parameters="syllables"      prefix="isyl_"  filter=""/>                                 <!-- 0902 -->
-            <remedialUnit target="oc_sm2"           parameters="words"          prefix="fc_n_"    filter=""/>                                 <!-- 0093 -->
-            <remedialUnit target="oc_wordaudiorec"  parameters="words"          prefix="fc_n_"    filter="mode=syllable"/>                    <!-- 0382 -->
-            <remedialUnit target="oc_lg1"           parameters="mode1a,mode1b"  prefix="isyl_"  filter=""/>                                 <!-- 1368 -->
-        </remedialUnits>
-    </exercise>
+<!--    mohammad: i commented this exercises because it didn't work with our words    -->
+<!--    <exercise id="p" target="OC_Diagnostics_TouchCorrectWord_InitialSyllable" background="literacy" layout="3x3_words" total_questions="1" total_options="9" parameter_max_word_length="6" class_filter="oc_lg1" parameter_filter="mode1a,mode1b" parameter_prefix="fc_n_">-->
+<!--        <remedialUnits>-->
+<!--            <remedialUnit target="oc_fc1"           parameters="words"          prefix="fc_n_"    filter=""/>                                 &lt;!&ndash; 0829 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_crdp"          parameters="words"          prefix="fc_n_"    filter=""/>                                 &lt;!&ndash; 0288 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_crdw"          parameters="words"          prefix="fc_n_"    filter=""/>                                 &lt;!&ndash; 1908 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_makesylword"   parameters="words"          prefix="fc_n_"    filter=""/>                                 &lt;!&ndash; 1322 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_lg1"           parameters="mode1a,mode1b"  prefix="isyl_"  filter=""/>                                 &lt;!&ndash; 1323 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_segblend3"     parameters="words"          prefix="fc_n_"    filter="segblend3;sbs4"/>                   &lt;!&ndash; 1326 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_pws2"          parameters="syllables"      prefix="isyl_"  filter=""/>                                 &lt;!&ndash; 0902 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_sm2"           parameters="words"          prefix="fc_n_"    filter=""/>                                 &lt;!&ndash; 0093 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_wordaudiorec"  parameters="words"          prefix="fc_n_"    filter="mode=syllable"/>                    &lt;!&ndash; 0382 &ndash;&gt;-->
+<!--            <remedialUnit target="oc_lg1"           parameters="mode1a,mode1b"  prefix="isyl_"  filter=""/>                                 &lt;!&ndash; 1368 &ndash;&gt;-->
+<!--        </remedialUnits>-->
+<!--    </exercise>-->
 </exercises>

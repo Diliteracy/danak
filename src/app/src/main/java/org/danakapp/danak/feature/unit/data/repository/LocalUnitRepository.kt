@@ -50,4 +50,16 @@ class LocalUnitRepository @Inject constructor(
                 it.toUnit()
             }
     }
+
+    /**
+     * Returns all units available in app.
+     *
+     * @return list of all units.
+     */
+    override suspend fun getAllUnits(): List<Unit> {
+        return unitDAO.getAllUnits()
+            ?.map {
+                it.toUnit()
+            } ?: emptyList()
+    }
 }

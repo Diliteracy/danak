@@ -20,4 +20,11 @@ interface UnitRepository {
      * @return List of passed units.
      */
     suspend fun getUserPassedUnitsInList(userId: Long, listId: Long): List<Unit>
+
+    /**
+     * Returns all units available in app.
+     *
+     * @return list of all units.
+     */
+    suspend fun getAllUnits(): List<Unit>
 }

@@ -22,4 +22,7 @@ interface UnitDAO {
 
     @Query("SELECT * FROM UnitEntity WHERE id = :id")
     suspend fun getUnit(id: String?): UnitEntity?
+
+    @Query("SELECT * FROM UnitEntity")
+    suspend fun getAllUnits(): List<UnitEntity>?
 }

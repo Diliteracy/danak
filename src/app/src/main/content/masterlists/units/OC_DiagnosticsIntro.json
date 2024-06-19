@@ -3,7 +3,7 @@
         "id": "ENn",
         "target": "OC_DiagnosticsIntro",
         "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
-        "params": "diagnostics",
+        "params": "diagnostics/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",

@@ -2,10 +2,8 @@ package org.danakapp.danak.feature.unit.presentation
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
@@ -78,7 +76,7 @@ class UnitFragment : Fragment() {
 
                         is UnitViewModel.UiEvents.ReadyToStartDiagnosticsUnit -> {
                             OC_DiagnosticsManager.setInstance(diagnosticsManager)
-                            diagnosticsManager.setPassedUnits(it.passedUnitsData)
+                            diagnosticsManager.setPassedUnits(it.allUnitsData)
                             ConfigManager.getInstance().updateConfigPaths(
                                 it.unit.config, false, "fa"
                             )

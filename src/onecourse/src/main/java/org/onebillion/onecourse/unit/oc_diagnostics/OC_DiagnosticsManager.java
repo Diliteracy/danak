@@ -190,7 +190,7 @@ public class OC_DiagnosticsManager {
         startingParameters = parameters;
         debugEnabled = debugValue;
         idleTimeout = 18;
-        maxWrongAnswers = 3;
+        maxWrongAnswers = 100; // mohammad: default was 3. i changed it to a big number to disable this limitation.
         fixedEvents = events;
         //
         if (fixedEvents != null) {
@@ -398,7 +398,7 @@ public class OC_DiagnosticsManager {
         if (questionEvents == null || questionEvents.size() <= currentQuestionIndex) return null;
         //
         String eventUUID = (String) questionEvents.get(currentQuestionIndex);
-        return eventUUID;
+        return "o";
     }
 
 
