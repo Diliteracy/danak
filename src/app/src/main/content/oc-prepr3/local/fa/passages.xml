@@ -63,7 +63,7 @@
     <cq changetoken="20180731.111933180" id="4">
         <passages id="p.passages">
             <passage id="p.passage_1">مادربزرگ میلاد خیلی پیر است.</passage>
-            <passage id="p.passage_2">میلاد فکر می‌کند مادر بزرگش از درخت تنومد کنار خانه مسن‌تر است.</passage>
+            <passage id="p.passage_2">میلاد فکر می‌کند مادربزرگش از درخت تنومد کنار خانه مسن‌تر است.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">چه کسی پیر است؟</question>
@@ -87,8 +87,8 @@
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">میمون‌ها در کجا زندگی می‌کنند؟</question>
-            <answer id="q1.answer_1">دشت</answer>
-            <answer id="q1.answer_2">جنگل</answer>
+            <answer id="q1.answer_1">جنگل</answer>
+            <answer id="q1.answer_2">دشت</answer>
             <answer id="q1.answer_3">حیات‌وحش</answer>
             <correct id="q1.correct">1</correct>
         </qu>
@@ -143,7 +143,7 @@
     <cq changetoken="20180731.111933180" id="8">
         <passages id="p.passages">
             <passage id="p.passage_1">عنکبوت در تار خود نشسته است.</passage>
-            <passage id="p.passage_2">مگسی در حال پرواز بود که به تار عنکبوت برخورد و به آن چسبید.</passage>
+            <passage id="p.passage_2">مگسی در حال پرواز بود که به تار عنکبوت برخورد کرد و به آن چسبید.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">عنکبوت کجا بود؟</question>
@@ -203,8 +203,8 @@
     <cq changetoken="20180731.111933180" id="11">
         <passages id="p.passages">
             <passage id="p.passage_1">جاوید آواز خواندن را دوست دارد.</passage>
-            <passage id="p.passage_2">او برای خانوادش آواز می‌خواند.</passage>
-            <passage id="p.passage_3">او می‌خواهد در مسابقه آواز خوانی مدرسه شرکت کند.</passage>
+            <passage id="p.passage_2">او برای خانواده‌اش آواز می‌خواند.</passage>
+            <passage id="p.passage_3">او می‌خواهد در مسابقه‌ی آوازخوانی مدرسه شرکت کند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">جاوید به چه کاری علاقه دارد؟</question>
@@ -215,9 +215,9 @@
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">او برای چه کسانی آواز می‌خواند؟</question>
-            <answer id="q2.answer_1">خانواده‌اش و گوسفندان</answer>
-            <answer id="q2.answer_2">دوستانش و خرگوش‌ها</answer>
-            <answer id="q2.answer_3">هم‌کلاسی‌هایش و خانواده‌اش</answer>
+            <answer id="q2.answer_1">خانواده‌اش</answer>
+            <answer id="q2.answer_2">دوستانش</answer>
+            <answer id="q2.answer_3">هم‌کلاسی‌هایش</answer>
             <correct id="q2.correct">2</correct>
         </qu>
         <qu id="q3.qu">
@@ -243,8 +243,8 @@
         </qu>
         <qu id="q2.qu">
             <question id="q2.question">چه کسی از برف بدش می‌آمد؟</question>
-            <answer id="q2.answer_1">مهدیه</answer>
-            <answer id="q2.answer_2">فرشته</answer>
+            <answer id="q2.answer_1">فرشته</answer>
+            <answer id="q2.answer_2">مهدیه</answer>
             <answer id="q2.answer_3">مهسا</answer>
             <correct id="q2.correct">2</correct>
         </qu>
@@ -260,7 +260,7 @@
         <passages id="p.passages">
             <passage id="p.passage_1">پژوی آژانس از گاراژ بیرون آمد و به سوی خانه‌ی ژاله و منیژه رفت تا آن‌ها را به سر کار ببرد.</passage>
             <passage id="p.passage_2">یک ماشین که سرعتش زیاد بود و با تلفن همراه هم صحبت می‌کرد،</passage>
-            <passage id="p.passage_3">ناگهان با پژو آژانس برخورد کرد و هر دو واژگون شدند.</passage>
+            <passage id="p.passage_3">ناگهان با پژوی آژانس برخورد کرد و هر دو واژگون شدند.</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">آژانس به کجا می‌رفت؟</question>
@@ -287,7 +287,7 @@
     <cq changetoken="20180731.111933180" id="14">
         <passages id="p.passages">
             <passage id="p.passage_1">ما دیروز به خانه‌ی خاله خانم رفتیم. او خواهر مادرم است.</passage>
-            <passage id="p.passage_2">پسر خاله‌ام در تخت خواب خوابیده بود خاله گفت:"قبل از خوابیدن برای او کتاب خوانده‌ام</passage>
+            <passage id="p.passage_2">پسر خاله‌ام در تخت خواب خوابیده بود. خاله گفت:"قبل از خوابیدن برای او کتاب خوانده‌ام.</passage>
             <passage id="p.passage_3">زیرا خالِد کتاب‌خوانی را بسیار زیاد دوست دارد."</passage>
         </passages>
         <qu id="q1.qu">
@@ -314,7 +314,7 @@
     </cq>
     <cq changetoken="20180731.111933180" id="15">
         <passages id="p.passages">
-            <passage id="p.passage_1">بهار شده بود. بلبل آواز می‌خواند. فیل به سویش رفت و یک شاخه گل نیلی به او داد.</passage>
+            <passage id="p.passage_1">بهار شده بود. بلبل آواز می‌خواند. فیل به سویش رفت و یک شاخه گل نیلی رنگ به او داد.</passage>
             <passage id="p.passage_2">زیرا بلبل با آواز زیبایش آن‌ها را شادمان کرده بود. لک‌لک با منقارش برای او کف زد.</passage>
             <passage id="p.passage_3">بلبل از اینکه دوستانش را شاد کرده بود در دلش به خود آفرین گفت و قول داد که تمام آفریدگان خدا را دوست داشته باشد.</passage>
         </passages>
@@ -342,8 +342,8 @@
     </cq>
     <cq changetoken="20180731.111933180" id="16">
         <passages id="p.passages">
-            <passage id="p.passage_1">دیروز با مادر ودایی باقر به بازار رفتیم. مادر در مغازه‌ای وسایل آشپزخانه دید.</passage>
-            <passage id="p.passage_2">قوری، بشقاب وقندان قرمز بودند. مغازه‌دار می‌گفت چاقو وقاشق از کُرُم ساخته شده‌اند و با شستن رنگ آن نمی‌رود.</passage>
+            <passage id="p.passage_1">دیروز با مادر و دایی باقر به بازار رفتیم. مادر در مغازه‌ای وسایل آشپزخانه دید.</passage>
+            <passage id="p.passage_2">قوری، بشقاب و قندان قرمز بودند. مغازه‌دار می‌گفت چاقو و قاشق از کروم ساخته شده‌اند و با شستن رنگ آن نمی‌رود.</passage>
             <passage id="p.passage_3">اسباب را خریدیم و با تاکسی به خانه برگشتیم.</passage>
             <passage id="p.passage_4">بعد از شام مادر در قوری جدید چای دم کرد.</passage>
         </passages>
@@ -414,9 +414,9 @@
     </cq>
     <cq changetoken="20180731.111933180" id="18">
         <passages id="p.passages">
-            <passage id="p.passage_1">خورشيد از پشت تپه بالا آمده بود. ما با آواز خروس از خواب بيدار شديم. بابا گفت:"چه خروس خوش آوازي!"</passage>
-            <passage id="p.passage_2">دايی گفت:"دو روز پيش آن را در بازار ديدم نوكش شكسته بود خريدمش و با خود به خانه آوردم</passage>
-            <passage id="p.passage_3">او را به دام پزشكي بردم دامپزشک خروس را درمان كرد</passage>
+            <passage id="p.passage_1">خورشید از پشت تپه بالا آمده بود. ما با آواز خروس از خواب بيدار شديم. بابا گفت:"چه خروس خوش آوازي!"</passage>
+            <passage id="p.passage_2">دايی گفت:"دو روز پيش آن را در بازار ديدم نوكش شكسته بود. خريدمش و با خود به خانه آوردم.</passage>
+            <passage id="p.passage_3">او را به دام‌پزشكي بردم. دام‌پزشک خروس را درمان كرد.</passage>
             <passage id="p.passage_4">و حالا به راحتي دانه مي خورد و هر روز با آوازش ما را بيدار مي‌كند."</passage>
         </passages>
         <qu id="q1.qu">
@@ -453,7 +453,7 @@
             <passage id="p.passage_1">نرگس از دوستانش می‌پرسد که آیا شما دریا را دیده‌اید؟</passage>
             <passage id="p.passage_2">نرگس می‌گوید:" در کنار دریا صدف‌های سفید را مشاهده کردم.</passage>
             <passage id="p.passage_3">من می‌دانم که پرندگان دریایی ماهی‌های ریز و درشت را شکار می‌کنند."</passage>
-            <passage id="p.passage_4">لاله می‌گوید:" دریا جانوران مخصوص مانند نهنگ، کوسه، اره ماهی و هشت‌پا دارد."</passage>
+            <passage id="p.passage_4">لاله می‌گوید:" دریا جانوران مخصوص مانند نهنگ، کوسه، اره‌ماهی و هشت‌پا دارد."</passage>
         </passages>
         <qu id="q1.qu">
             <question id="q1.question">نرگس چه سوالی از دوستانش می‌پرسد؟</question>
@@ -488,7 +488,7 @@
         <passages id="p.passages">
             <passage id="p.passage_1">چوپان گوسفندان را به چراگاه می‌برد.</passage>
             <passage id="p.passage_2">چوپان برای گوسفندان در چراگاه نی می‌زند.</passage>
-            <passage id="p.passage_3">در همان زمان آزاده در و امین در نزدیکی چادر چوپان بودند.</passage>
+            <passage id="p.passage_3">در همان زمان آزاده و امین در نزدیکی چادر چوپان بودند.</passage>
             <passage id="p.passage_4">آزاده به مادرش گفت:"چوپان در چادر نبود حدس می‌زنم در چراگاه باشد."</passage>
         </passages>
         <qu id="q1.qu">
