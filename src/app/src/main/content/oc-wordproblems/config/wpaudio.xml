@@ -100,7 +100,6 @@
 	<event id="sama_intro1">
 		<phrasegroup id="DEMO">
 			<phrase>sama_wp_nowforsomemathsproblems</phrase>
-			<phrase>sama_wp_youwillsolvethem</phrase>
 		</phrasegroup>
 		<phrasegroup id="DEMO2">
 			<phrase>sama_wp_listencarefully</phrase>
@@ -109,7 +108,6 @@
 	<event id="sama_intro2">
 		<phrasegroup id="DEMO">
 			<phrase>sama_wp_nowforsomemathsproblems</phrase>
-			<phrase>sama_wp_youwillsolvethem</phrase>
 		</phrasegroup>
 	</event>
 	<event id="sama_1">
