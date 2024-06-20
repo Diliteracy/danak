@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <events>
-	<event id="master" colour_highlight="228,45,169" scenes="q1,q2,q3,q4,q5" >
+	<event id="master" colour_highlight="228,45,169" scenes="q1,q2,q3,q5" >
 		<rectangle id="bottom_bar" pos="0.5,0.905169" src="bottom_bar" fill="224,246,255" zpos="0.003" hidden="true" x="-0.00564194" y="0.801224" width="1.01128" height="0.207891" />
 		<rectangle id="eq_box" pos="0.5,0.852806" src="eq_box" fill="255,255,255" zpos="0" hidden="true" widthtracksheight="true" x="0.0953541" y="0.760859" width="0.809292" height="0.183894" pxwidth="828.715" pxheight="141.23" />
 		<rectangle id="video_box" pos="0.5,0.432192" src="video_box" fill="255,255,255" zpos="0.001" hidden="true" widthtracksheight="true" x="0.13768" y="0.15447" width="0.72464" height="0.555445" pxwidth="742.031" pxheight="426.582" />
