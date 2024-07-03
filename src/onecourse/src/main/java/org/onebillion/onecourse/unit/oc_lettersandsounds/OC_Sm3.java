@@ -415,7 +415,7 @@ public class OC_Sm3 extends OC_Sm2
     public void highlightAndSpeakSylls(String wid,boolean leaveHighlighted)
     {
         OBWord w = (OBWord) wordDict.get(currWordID);
-        highlightAndSpeakSyllablesForWord(w,leaveHighlighted);
+        highlightAndSpeakWord(w, leaveHighlighted);
     }
 
 }
