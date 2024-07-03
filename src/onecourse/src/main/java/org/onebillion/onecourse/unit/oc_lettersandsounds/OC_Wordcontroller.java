@@ -136,6 +136,19 @@ public class OC_Wordcontroller extends OC_SectionController {
         }
     }
 
+    public void highlightAndSpeakWord(final OBWord w) {
+        try {
+            String wordID = w.soundid;
+            highlightWrd(w, 0, w.text.length(), true);
+            playAudioQueued(Collections.singletonList((Object) wordID), true);
+            highlightWrd(w, 0, w.text.length(), false);
+            waitForSecs(0.3f);
+        } catch (Exception exception) {
+            // do nothing
+        }
+        OBUtils.runOnMainThread(() -> highlightWrd(w, 0, w.text.length(), false));
+    }
+
     public void highlightAndSpeakSyllablesForWord(final OBWord w) {
         highlightAndSpeakSyllablesForWord(w, false);
     }
