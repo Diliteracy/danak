@@ -3016,7 +3016,8 @@ Define the test mode that will be conducted in this Unit.
 ### Example
 
 1. puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آب,fc_n_آتَش,fc_n_آرد,fc_n_آفتاب/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
-2. puzzle;js/format=puzzle9/showtext=initial/demo=true/preassembled=true/words=fc_n_آجیل,fc_n_آیِنه,fc_n_آفتاب_گَردان,fc_n_آموزِگار/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
+2. puzzle;js/format=puzzle4/showtext=none/demo=false/preassembled=false/words=fc_n_بادکُنَک,fc_n_بادبادَک,fc_n_طَبل,fc_n_عَروسَک,fc_n_مِداد,fc_n_چِراغ_قُوه,fc_n_چادُر,fc_n_چَتر/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
+3. puzzle;js/format=puzzle9/showtext=word/demo=false/preassembled=false/words=fc_n_فُروشگاه,fc_n_آزمون,fc_n_دانِشگاه,fc_n_دَبِستان/specials=عا,اُ,اِ,اَ,ای,او,عَ,عُ,عِ
 
 ### puzzle;js
 
@@ -3024,11 +3025,13 @@ First parameters define unit xml and audio target.
 
 ### format: string
 
-Define the type of format for puzzles in the Unit.
+Defines how many pieces the puzzles will have. It can be `puzzle4` or `puzzle9`.
 
 ### showtext: string
 
-Define how to show text for the puzzle.
+Defines how to show text for the puzzles.
+
+**If set to `word` then all elements in `words` list must have fc_syl files.**
 
 ### demo: boolean
 
