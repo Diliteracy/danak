@@ -120,6 +120,7 @@ public class OBLabel extends OBControl
             ((OBTextLayer)layer).setHighRange(st,en,colour);
             setNeedsRetexture();
             invalidate();
+            sizeToBoundingBox();
         }
      }
 
