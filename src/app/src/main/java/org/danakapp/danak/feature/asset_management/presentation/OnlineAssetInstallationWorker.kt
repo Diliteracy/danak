@@ -228,7 +228,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
                 "state",
                 InstallAssetsOnline.State.Failed::class.simpleName
             )
-            .putString("errorMessage", throwable.localizedMessage)
+            .putString("errorMessage", applicationContext.getString(R.string.error_network_failed))
             .build()
         setProgress(data)
 
