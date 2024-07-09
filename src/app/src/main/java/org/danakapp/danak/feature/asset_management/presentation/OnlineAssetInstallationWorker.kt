@@ -16,11 +16,13 @@ import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.retry
+import kotlinx.coroutines.flow.takeWhile
 import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
@@ -86,12 +88,14 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
      *
      * @throws Exception if there is an error during the installation process.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     override suspend fun doWork(): Result {
         return try {
             var result: Result? = null
             val maxRetryCount = 10L
             val retryDelayMillis = 10000L
             installAssetsOnline()
+                .takeWhile { !isStopped }
                 .mapLatest {
                     when (it) {
                         InstallAssetsOnline.State.Preparing -> {
