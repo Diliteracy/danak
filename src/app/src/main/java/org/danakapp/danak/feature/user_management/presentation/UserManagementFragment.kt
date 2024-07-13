@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.user_management.presentation
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -11,20 +12,17 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.AppCompatImageView
-import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -33,6 +31,7 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
+import org.danakapp.danak.util.navigateSafely
 import org.danakapp.danak.util.setOnLongClickListener
 
 
@@ -41,16 +40,12 @@ import org.danakapp.danak.util.setOnLongClickListener
  */
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
-    private val viewModel: UserManagementViewModel by viewModels()
+    private val viewModel: UserManagementViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
-    private val args: UserManagementFragmentArgs by navArgs()
 
     private lateinit var finishButton: AppCompatImageButton
-    private lateinit var formTitle: MaterialTextView
-    private lateinit var formFirstName: TextInputEditText
-    private lateinit var formLastName: TextInputEditText
-    private lateinit var formSaveButton: MaterialButton
     private lateinit var addNewUserButton: MaterialButton
+    private lateinit var recoverUserButton: MaterialButton
     private lateinit var usersRecyclerView: RecyclerView
     private lateinit var hiddenBox: AppCompatImageView
 
@@ -67,22 +62,13 @@ class UserManagementFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_user_management, container, false)
     }
 
+    @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         finishButton = view.findViewById(R.id.finish_button)
-        formTitle = view.findViewById(R.id.form_title)
-        formFirstName = view.findViewById(R.id.et_first_name)
-        formLastName = view.findViewById(R.id.et_last_name)
-        formSaveButton = view.findViewById(R.id.form_save)
         addNewUserButton = view.findViewById(R.id.add_user)
+        recoverUserButton = view.findViewById(R.id.recover_user)
         usersRecyclerView = view.findViewById(R.id.user_list)
         hiddenBox = view.findViewById(R.id.hidden_box)
-
-        formFirstName.addTextChangedListener {
-            viewModel.setFirstName(it.toString())
-        }
-        formLastName.addTextChangedListener {
-            viewModel.setLastName(it.toString())
-        }
 
         finishButton.setOnClickListener {
             findNavController().popBackStack(
@@ -114,25 +100,9 @@ class UserManagementFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.uiEvents.collectLatest {
+                    viewModel.registerDeviceUiEvents.collectLatest {
                         when (it) {
-                            is UserManagementViewModel.UiEvents.FailedSaveUser -> {
-                                Toast.makeText(
-                                    requireContext(),
-                                    getString(it.messageId),
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
-
-                            is UserManagementViewModel.UiEvents.SavedUserSuccessfully -> {
-                                Toast.makeText(
-                                    requireContext(),
-                                    getString(it.messageId),
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
-
-                            UserManagementViewModel.UiEvents.DeviceNotRegistered -> {
+                            UserManagementViewModel.RegisterDeviceUiEvents.DeviceNotRegistered -> {
                                 val alert: AlertDialog.Builder =
                                     AlertDialog.Builder(requireContext())
                                 val edittext = EditText(requireActivity())
@@ -151,7 +121,7 @@ class UserManagementFragment : Fragment() {
                                 alert.show()
                             }
 
-                            is UserManagementViewModel.UiEvents.DeviceAlreadyRegistered -> {
+                            is UserManagementViewModel.RegisterDeviceUiEvents.DeviceAlreadyRegistered -> {
                                 val alert: AlertDialog.Builder =
                                     AlertDialog.Builder(requireContext())
                                 val edittext = EditText(requireActivity())
@@ -171,7 +141,7 @@ class UserManagementFragment : Fragment() {
                                 alert.show()
                             }
 
-                            UserManagementViewModel.UiEvents.DeviceRegistered -> {
+                            UserManagementViewModel.RegisterDeviceUiEvents.DeviceRegistered -> {
                                 Toast.makeText(
                                     requireContext(),
                                     R.string.device_registered,
@@ -179,57 +149,26 @@ class UserManagementFragment : Fragment() {
                                 ).show()
                             }
 
-                            is UserManagementViewModel.UiEvents.FailedRegisterDevice -> {
+                            is UserManagementViewModel.RegisterDeviceUiEvents.FailedRegisterDevice -> {
                             }
                         }
                     }
                 }
                 launch {
                     viewModel.users.collectLatest {
-                        adapter.setOnItemClickListener { index: Int ->
+                        adapter.setOnItemClickListener { index ->
                             val item: UserWithActiveness = it[index]
                             viewModel.onUserItemClick(item.user)
                         }
+                        adapter.setOnEditUserClickListener { index ->
+                            val item: UserWithActiveness = it[index]
+                            findNavController().navigateSafely(
+                                UserManagementFragmentDirections
+                                    .actionUserManagementFragmentToEditUserFragment(item.user.id)
+                            )
+                        }
                         usersRecyclerView.adapter = adapter
                         adapter.submitList(it)
-                    }
-                }
-                launch {
-                    viewModel.formTitle.collectLatest { title ->
-                        formTitle.text = title?.let { getString(it) } ?: ""
-                    }
-                }
-                launch {
-                    viewModel.formFirstName.collectLatest {
-                        val cursorPosition =
-                            if (formFirstName.text.toString().length > it.length) it.length
-                            else formFirstName.selectionEnd
-                        formFirstName.setText(it)
-                        formFirstName.setSelection(cursorPosition)
-                    }
-                }
-                launch {
-                    viewModel.formFirstNameEnable.collectLatest {
-                        formFirstName.isEnabled = it
-                    }
-                }
-                launch {
-                    viewModel.formLastName.collectLatest {
-                        val cursorPosition =
-                            if (formLastName.text.toString().length > it.length) it.length
-                            else formLastName.selectionEnd
-                        formLastName.setText(it)
-                        formLastName.setSelection(cursorPosition)
-                    }
-                }
-                launch {
-                    viewModel.formLastNameEnable.collectLatest {
-                        formLastName.isEnabled = it
-                    }
-                }
-                launch {
-                    viewModel.formSaveButtonEnable.collectLatest {
-                        formSaveButton.isEnabled = it
                     }
                 }
                 launch {
@@ -242,11 +181,15 @@ class UserManagementFragment : Fragment() {
 
         viewModel.retrieveUsers()
 
-        formSaveButton.setOnClickListener {
-            viewModel.onSaveButtonClick()
-        }
         addNewUserButton.setOnClickListener {
-            viewModel.onNewUserButtonClick()
+            findNavController().navigateSafely(
+                UserManagementFragmentDirections.actionUserManagementFragmentToAddUserFragment()
+            )
+        }
+        recoverUserButton.setOnClickListener {
+            findNavController().navigateSafely(
+                UserManagementFragmentDirections.actionUserManagementFragmentToRecoverUserFragment()
+            )
         }
     }
 

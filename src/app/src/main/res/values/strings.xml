@@ -68,12 +68,17 @@
     <string name="please_wait">لطفا صبر کنید</string>
     <string name="finishing_installation">در حال تکمیل فرآیند نصب</string>
     <string name="add_user">افزودن کاربر</string>
+    <string name="recover_user">بازیابی کاربر</string>
     <string name="first_name">نام</string>
     <string name="last_name">نام خانوادگی</string>
+    <string name="recovery_phrase">عبارت بازیابی</string>
     <string name="save">ذخیره</string>
+    <string name="recover">بازیابی</string>
     <string name="edit_user">ویرایش کاربر</string>
+    <string name="edit">ویرایش</string>
     <string name="error_get_all_users">خطا در هنگام دریافت اطلاعات تمام کاربرها</string>
     <string name="error_change_active_user">خطا هنگام تغییر کاربر فعال</string>
+    <string name="error_retrieve_user_info">خطا هنگام دریافت اطلاعات کاربر</string>
     <string name="error_user_already_exist">نام و نام خانوادگی تکراری است.</string>
     <string name="user_created">کاربر افزوده شد.</string>
     <string name="user_updated">کاربر ویرایش شد.</string>
