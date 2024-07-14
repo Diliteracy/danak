@@ -3,7 +3,6 @@ package org.danakapp.danak.feature.user_management.domain.usecase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flow
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.feature.user_management.data.toUserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
@@ -26,7 +25,7 @@ class GetUsers @Inject constructor(
     operator fun invoke() = flow {
         try {
             emit(State.Loading)
-            emit(State.Succeed(userRepository.getUsers().map { it.toUserWithActiveness() }))
+            emit(State.Succeed(userRepository.getUsers()))
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

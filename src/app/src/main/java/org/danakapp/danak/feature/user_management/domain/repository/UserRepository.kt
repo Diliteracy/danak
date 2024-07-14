@@ -1,9 +1,8 @@
 package org.danakapp.danak.feature.user_management.domain.repository
 
-import org.danakapp.danak.core.database.entity.UserEntity
-import org.danakapp.danak.core.database.entity.UserWithActivenessEntity
 import org.danakapp.danak.feature.user_management.domain.model.Activity
 import org.danakapp.danak.feature.user_management.domain.model.User
+import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActivity
 
 
@@ -13,14 +12,14 @@ interface UserRepository {
      *
      * @return the active user
      */
-    suspend fun getActiveUser(): UserEntity?
+    suspend fun getActiveUser(): User?
 
     /**
      * Returns all users.
      *
      * @return A list of  UserWithActivenessEntity objects representing the users with their activeness status.
      */
-    suspend fun getUsers(): List<UserWithActivenessEntity>
+    suspend fun getUsers(): List<UserWithActiveness>
 
     /**
      * Returns a user using its name.

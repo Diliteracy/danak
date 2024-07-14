@@ -13,8 +13,10 @@ import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.user_management.data.data_source.RecoveryUserService
 import org.danakapp.danak.feature.user_management.data.data_source.remote.dto.CredentialDto
 import org.danakapp.danak.feature.user_management.data.toUser
+import org.danakapp.danak.feature.user_management.data.toUserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.model.Activity
 import org.danakapp.danak.feature.user_management.domain.model.User
+import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActivity
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
@@ -30,12 +32,12 @@ class LocalUserRepository @Inject constructor(
     private val listDAO: ListDAO,
     private val unitExtraDataManager: UnitExtraDataManager
 ) : UserRepository {
-    override suspend fun getActiveUser(): UserEntity? {
+    override suspend fun getActiveUser(): User? {
         val activeUserId = unitExtraDataManager.currentUser
         if (activeUserId == -1L) {
             return null
         }
-        return userDAO.getUser(activeUserId)
+        return userDAO.getUser(activeUserId)?.toUser()
     }
 
     /**
@@ -44,7 +46,7 @@ class LocalUserRepository @Inject constructor(
      * @return A list of UserWithActivenessEntity objects.
      *
      */
-    override suspend fun getUsers(): List<UserWithActivenessEntity> {
+    override suspend fun getUsers(): List<UserWithActiveness> {
         val userEntities = userDAO.getUsers()
         val activeUserId: Long = unitExtraDataManager.currentUser
         val userWithActivenessEntities: MutableList<UserWithActivenessEntity> = ArrayList()
@@ -59,7 +61,7 @@ class LocalUserRepository @Inject constructor(
                 }
             }
         }
-        return userWithActivenessEntities
+        return userWithActivenessEntities.map { it.toUserWithActiveness() }
     }
 
     /**
