@@ -35,7 +35,6 @@ class EditUserFragment : DialogFragment() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: EditUserFragmentArgs by navArgs()
 
-    private lateinit var formTitle: MaterialTextView
     private lateinit var formError: MaterialTextView
     private lateinit var formFirstName: TextInputEditText
     private lateinit var formLastName: TextInputEditText
@@ -56,7 +55,6 @@ class EditUserFragment : DialogFragment() {
 
     @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        formTitle = view.findViewById(R.id.form_title)
         formError = view.findViewById(R.id.form_error)
         formFirstName = view.findViewById(R.id.et_first_name)
         formLastName = view.findViewById(R.id.et_last_name)

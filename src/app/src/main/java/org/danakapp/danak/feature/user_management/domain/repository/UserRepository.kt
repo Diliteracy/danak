@@ -2,6 +2,9 @@ package org.danakapp.danak.feature.user_management.domain.repository
 
 import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.core.database.entity.UserWithActivenessEntity
+import org.danakapp.danak.feature.user_management.domain.model.Activity
+import org.danakapp.danak.feature.user_management.domain.model.User
+import org.danakapp.danak.feature.user_management.domain.model.UserWithActivity
 
 
 interface UserRepository {
@@ -18,6 +21,23 @@ interface UserRepository {
      * @return A list of  UserWithActivenessEntity objects representing the users with their activeness status.
      */
     suspend fun getUsers(): List<UserWithActivenessEntity>
+
+    /**
+     * Returns a user using its name.
+     *
+     * @param firstName The firstName of the user.
+     * @param lastName The lastName of the user.
+     * @return The user. null if there is not such a user in database.
+     */
+    suspend fun getUserByName(firstName: String, lastName: String): User?
+
+    /**
+     * Returns a user using its universal id.
+     *
+     * @param universalId The universal id of the user.
+     * @return The user. null if there is not such a user in database.
+     */
+    suspend fun getUserByUniversalId(universalId: Long): User?
 
     /**
      * Changes active user.
@@ -52,4 +72,29 @@ interface UserRepository {
      * @return id of created user
      */
     suspend fun createUser(firstName: String, lastName: String): Long
+
+    /**
+     * Recovers user data from server.
+     *
+     * @param recoveryPhrase The recovery phrase assigned to the user on server.
+     * This is needed to fetch this specific user's data.
+     * @return User data with its activity.
+     */
+    suspend fun recoverUserFromServer(recoveryPhrase: String): UserWithActivity
+
+    /**
+     * Updates user's activity in app's database.
+     *
+     * @param userId The id of the user in database.
+     * @param activities The activities of the user.
+     */
+    suspend fun updateUserActivity(userId: Long, activities: List<Activity>)
+
+    /**
+     * Sets given user's universal id.
+     *
+     * @param userId The user id that will be edited.
+     * @param universalId The universal id that  will be set.
+     */
+    suspend fun setUserUniversalId(userId: Long, universalId: Long)
 }

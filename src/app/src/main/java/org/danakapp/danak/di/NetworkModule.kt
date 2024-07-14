@@ -19,6 +19,7 @@ import org.danakapp.danak.feature.asset_management.data.data_source.remote.Asset
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.AppVersionApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
+import org.danakapp.danak.feature.user_management.data.data_source.RecoveryUserService
 import org.danakapp.danak.feature.user_management.data.data_source.RegisterDeviceService
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
@@ -86,6 +87,13 @@ object NetworkModule {
     @Api
     fun provideRegisterDeviceService(@Api retrofit: Retrofit): RegisterDeviceService {
         return retrofit.create(RegisterDeviceService::class.java)
+    }
+
+    @Singleton
+    @Provides
+    @Api
+    fun provideRecoveryUserService(@Api retrofit: Retrofit): RecoveryUserService {
+        return retrofit.create(RecoveryUserService::class.java)
     }
 
     @Singleton

@@ -76,6 +76,10 @@
     <string name="recover">بازیابی</string>
     <string name="edit_user">ویرایش کاربر</string>
     <string name="edit">ویرایش</string>
+    <string name="recovering">در حال بازیابی کاربر …</string>
+    <string name="error_recovering_user">خطا در هنگام بازیابی کاربر</string>
+    <string name="user_recovered">کاربر %1$s %2$s بازیابی شد.</string>
+    <string name="user_recovered_old_one_renamed">کاربر %1$s %2$s بازیابی و کاربر قدیمی با همین نام ویرایش شد.</string>
     <string name="error_get_all_users">خطا در هنگام دریافت اطلاعات تمام کاربرها</string>
     <string name="error_change_active_user">خطا هنگام تغییر کاربر فعال</string>
     <string name="error_retrieve_user_info">خطا هنگام دریافت اطلاعات کاربر</string>

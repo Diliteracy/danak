@@ -21,6 +21,7 @@ import org.danakapp.danak.feature.user_management.domain.model.UserWithActivenes
 import org.danakapp.danak.feature.user_management.domain.usecase.ChangeActiveUser
 import org.danakapp.danak.feature.user_management.domain.usecase.CheckDeviceRegistered
 import org.danakapp.danak.feature.user_management.domain.usecase.GetUsers
+import org.danakapp.danak.feature.user_management.domain.usecase.RecoverUser
 import org.danakapp.danak.feature.user_management.domain.usecase.RegisterDevice
 import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
 import javax.inject.Inject
@@ -40,13 +41,17 @@ class UserManagementViewModel @Inject constructor(
     private val changeActiveUser: ChangeActiveUser,
     private val saveUser: SaveUser,
     private val checkDeviceRegistered: CheckDeviceRegistered,
-    private val registerDevice: RegisterDevice
+    private val registerDevice: RegisterDevice,
+    private val recoverUser: RecoverUser
 ) : ViewModel() {
     private val _registerDeviceUiEvents = Channel<RegisterDeviceUiEvents>()
     val registerDeviceUiEvents = _registerDeviceUiEvents.receiveAsFlow()
 
     private val _addEditUserUiEvents = Channel<AddEditUserUiEvents>()
     val addEditUserUiEvents = _addEditUserUiEvents.receiveAsFlow()
+
+    private val _recoveryUserUiEvents = Channel<RecoveryUserUiEvents>()
+    val recoveryUserUiEvents = _recoveryUserUiEvents.receiveAsFlow()
 
     private val _users = MutableStateFlow(emptyList<UserWithActiveness>())
     val users = _users.asStateFlow()
@@ -59,6 +64,9 @@ class UserManagementViewModel @Inject constructor(
 
     private val _formRecoveryPhrase = MutableStateFlow("")
     val formRecoveryPhrase = _formRecoveryPhrase.asStateFlow()
+
+    private val _isRecoveryLoading = MutableStateFlow(false)
+    val isRecoveryLoading = _isRecoveryLoading.asStateFlow()
 
     val formSaveButtonEnable =
         _formFirstName.combineTransform(_formLastName) { firstName, lastName ->
@@ -103,6 +111,7 @@ class UserManagementViewModel @Inject constructor(
     fun resetForm() {
         _formFirstName.value = ""
         _formLastName.value = ""
+        _formRecoveryPhrase.value = ""
     }
 
     /**
@@ -186,13 +195,67 @@ class UserManagementViewModel @Inject constructor(
      * Handles the click event when the recover button is clicked.
      */
     fun onRecoverButtonClick() {
+        recoverUser(_formRecoveryPhrase.value).onEach { state ->
+            when (state) {
+                RecoverUser.State.Loading -> {
+                    resetForm()
+                    _isRecoveryLoading.value = true
+                }
 
+                is RecoverUser.State.Failed -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.FailedRecoverUser(R.string.error_recovering_user)
+                    )
+                }
+
+                is RecoverUser.State.UserReplaced -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered_old_one_renamed,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+
+                is RecoverUser.State.UserUpdated -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+
+                is RecoverUser.State.UserRecovered -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+            }
+        }.launchIn(viewModelScope)
     }
 
     /**
      * Retrieves user info from its Id.
      */
-    fun retrieveUserInfo(userId: Long) : User? {
+    fun retrieveUserInfo(userId: Long): User? {
         retrieveUsers()
         return _users.value.find {
             it.user.id == userId
@@ -207,11 +270,19 @@ class UserManagementViewModel @Inject constructor(
                 }
 
                 is CheckDeviceRegistered.State.DeviceRegistered -> {
-                    _registerDeviceUiEvents.send(RegisterDeviceUiEvents.DeviceAlreadyRegistered(result.deviceId))
+                    _registerDeviceUiEvents.send(
+                        RegisterDeviceUiEvents.DeviceAlreadyRegistered(
+                            result.deviceId
+                        )
+                    )
                 }
 
                 is CheckDeviceRegistered.State.Error -> {
-                    _registerDeviceUiEvents.send(RegisterDeviceUiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                    _registerDeviceUiEvents.send(
+                        RegisterDeviceUiEvents.FailedRegisterDevice(
+                            result.errorMessage ?: "خطا"
+                        )
+                    )
                 }
             }
         }
@@ -227,7 +298,11 @@ class UserManagementViewModel @Inject constructor(
                     }
 
                     is RegisterDevice.State.Error -> {
-                        _registerDeviceUiEvents.send(RegisterDeviceUiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                        _registerDeviceUiEvents.send(
+                            RegisterDeviceUiEvents.FailedRegisterDevice(
+                                result.errorMessage ?: "خطا"
+                            )
+                        )
                     }
                 }
             }
@@ -244,5 +319,14 @@ class UserManagementViewModel @Inject constructor(
     sealed class AddEditUserUiEvents {
         data class SavedUserSuccessfully(val messageId: Int) : AddEditUserUiEvents()
         data class FailedSaveUser(val messageId: Int) : AddEditUserUiEvents()
+    }
+
+    sealed class RecoveryUserUiEvents {
+        data class FailedRecoverUser(val messageId: Int) : RecoveryUserUiEvents()
+        data class RecoveredUserSuccessfully(
+            val messageId: Int,
+            val userFirstName: String,
+            val userLastName: String
+        ) : RecoveryUserUiEvents()
     }
 }
