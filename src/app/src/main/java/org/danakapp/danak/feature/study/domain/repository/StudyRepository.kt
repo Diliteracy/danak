@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.study.domain.repository
 
-import org.danakapp.danak.core.database.entity.UnitEntity
 import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
+import org.danakapp.danak.feature.study.domain.model.Unit
 
 interface StudyRepository {
     /**
@@ -65,7 +65,7 @@ interface StudyRepository {
      * @param unitCount number of units which will be in the result list
      * @return a list of units
      */
-    suspend fun getStudyUnits(listId: Long, startStep: Int, unitCount: Int): List<UnitEntity>
+    suspend fun getStudyUnits(listId: Long, startStep: Int, unitCount: Int): List<Unit>
 
     /**
      * Returns the last step the user completed in a given list.
