@@ -7,8 +7,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.unit.domain.model.Unit
-import org.danakapp.danak.feature.unit.domain.usecase.GetAllUnitsData
 import org.danakapp.danak.feature.unit.domain.usecase.GetDistinctPassedUnitsData
 import org.danakapp.danak.feature.unit.domain.usecase.GetUnitDetail
 import javax.inject.Inject
@@ -22,8 +22,7 @@ import javax.inject.Inject
 class UnitViewModel @Inject constructor(
     private val sessionState: SavedStateHandle,
     private val getUnitDetail: GetUnitDetail,
-    private val getDistinctPassedUnitsData: GetDistinctPassedUnitsData,
-    private val getAllUnitsData: GetAllUnitsData
+    private val getDistinctPassedUnitsData: GetDistinctPassedUnitsData
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -34,22 +33,34 @@ class UnitViewModel @Inject constructor(
      * @param unitId The ID of the unit to prepare.
      */
     fun prepareUnit(unitId: String) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        val listId = sessionData.activeList!!.id
+
         viewModelScope.launch {
             when (val result = getUnitDetail(unitId)) {
                 is GetUnitDetail.State.Succeed -> {
                     val unit = result.unit
                     if (isUnitDiagnostics(unit.target)) {
-                        when (val resultGetAllUnits = getAllUnitsData()) {
-                            is GetAllUnitsData.State.Success -> {
+                        val threshold = unit.params.split("/")
+                            .firstOrNull { it.startsWith("threshold=") }
+                            ?.substringAfter("threshold=")
+                            ?.toIntOrNull()
+                        when (val resultGetUnits = getDistinctPassedUnitsData(
+                            userId = userId,
+                            listId = listId,
+                            threshold = threshold
+                        )) {
+                            is GetDistinctPassedUnitsData.State.PassedUnitsReady -> {
                                 _uiEvents.send(
                                     UiEvents.ReadyToStartDiagnosticsUnit(
                                         unit,
-                                        resultGetAllUnits.allUnits
+                                        resultGetUnits.passedUnits
                                     )
                                 )
                             }
 
-                            is GetAllUnitsData.State.Error -> {}
+                            is GetDistinctPassedUnitsData.State.Error -> {}
                         }
                     } else {
                         _uiEvents.send(UiEvents.ReadyToStartUnit(unit))
@@ -69,7 +80,7 @@ class UnitViewModel @Inject constructor(
         data class ReadyToStartUnit(val unit: Unit) : UiEvents()
         data class ReadyToStartDiagnosticsUnit(
             val unit: Unit,
-            val allUnitsData: List<Map<String, String>>
+            val unitsData: List<Map<String, String>>
         ) : UiEvents()
     }
 }

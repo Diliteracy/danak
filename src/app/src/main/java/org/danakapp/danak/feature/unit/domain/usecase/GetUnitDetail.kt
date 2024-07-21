@@ -3,7 +3,6 @@ package org.danakapp.danak.feature.unit.domain.usecase
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.unit.domain.model.Unit
-import org.danakapp.danak.feature.unit.domain.model.toUnit
 import org.danakapp.danak.feature.unit.domain.repository.UnitRepository
 import javax.inject.Inject
 
@@ -24,8 +23,7 @@ class GetUnitDetail @Inject constructor(
      */
     suspend operator fun invoke(unitId: String): State {
         return try {
-            val unitEntity = unitRepository.getUnitDetail(unitId)!!
-            val unit = unitEntity.toUnit()
+            val unit = unitRepository.getUnitDetail(unitId)!!
             State.Succeed(unit)
         } catch (e: Exception) {
             if (e is CancellationException) {

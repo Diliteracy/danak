@@ -59,9 +59,9 @@ interface UnitListDAO {
     @Query(
         "SELECT * FROM UnitListEntity JOIN UnitEntity " +
                 "ON UnitEntity.id = UnitListEntity.unitId " +
-                "WHERE listId = :listId AND step < :endStepExclusive"
+                "WHERE listId = :listId AND step <= :endStepInclusive"
     )
-    suspend fun getStudyUnits(listId: Long, endStepExclusive: Int): List<UnitEntity>
+    suspend fun getStudyUnits(listId: Long, endStepInclusive: Int): List<UnitEntity>
 
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId")
     fun getUnitsByListId(listId: Long): List<UnitListEntity?>?

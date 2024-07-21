@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.danakapp.danak.R
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
+import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestionResult
 import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.usecase.AdvanceUserProgress
 import org.danakapp.danak.feature.study.domain.usecase.GetLastCompletedStudyUnitStep
@@ -20,8 +22,9 @@ import org.danakapp.danak.feature.study.domain.usecase.GetSessionStarColors
 import org.danakapp.danak.feature.study.domain.usecase.GetSessionStudyUnits
 import org.danakapp.danak.feature.study.domain.usecase.GetStudyUnitIndex
 import org.danakapp.danak.feature.study.domain.usecase.IncreaseStudyUnitIndex
-import org.danakapp.danak.feature.study.domain.usecase.SaveRemedialUnitsForUser
+import org.danakapp.danak.feature.study.domain.usecase.SaveUserDiagnosticsActivity
 import org.danakapp.danak.feature.study.domain.usecase.SetStudyWorkDayComplete
+import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsQuestion
 import javax.inject.Inject
 
 /**
@@ -39,7 +42,7 @@ class StudyViewModel @Inject constructor(
     private val setStudyWorkDayComplete: SetStudyWorkDayComplete,
     private val getLastCompletedStudyUnitStep: GetLastCompletedStudyUnitStep,
     private val advanceUserProgress: AdvanceUserProgress,
-    private val saveRemedialUnitsForUser: SaveRemedialUnitsForUser
+    private val saveUserDiagnosticsActivity: SaveUserDiagnosticsActivity
 ) : ViewModel() {
     private val _sessionUnits = MutableStateFlow<List<Unit>?>(null)
     val sessionUnits = _sessionUnits.asStateFlow()
@@ -272,18 +275,60 @@ class StudyViewModel @Inject constructor(
         }
     }
 
-    fun submitRemedialUnits(remedialUnits: List<String>) {
+    /**
+     * Submits user activity in the passed diagnostics unit.
+     *
+     * @param totalQuestionsCount The total number of questions asked.
+     * @param wrongAnswersCount The total number of wrong answers given by the user.
+     * @param askedQuestions The data of all questions in the passed diagnostics unit.
+     * @param remedialUnits The remedial units' id which will be saved for user.
+     * null if there isn't any remedial unit.
+     */
+    fun submitDiagnosticsActivity(
+        totalQuestionsCount: Int,
+        wrongAnswersCount: Int,
+        askedQuestions: List<OC_DiagnosticsQuestion>,
+        remedialUnits: List<String>? = null
+    ) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         val listId = sessionData.activeList!!.id
-        viewModelScope.launch {
-            when (val result = saveRemedialUnitsForUser(userId, listId, remedialUnits)) {
-                is SaveRemedialUnitsForUser.State.Error -> {
+        _unitEndTime = SystemClock.elapsedRealtime()
 
+        viewModelScope.launch {
+            when (saveUserDiagnosticsActivity(
+                userId = userId,
+                listId = listId,
+                timeSpent = _unitEndTime - _unitStartTime,
+                totalQuestionsCount = totalQuestionsCount,
+                wrongAnswersCount = wrongAnswersCount,
+                askedQuestions = askedQuestions.map { question ->
+                    val parameters = question.distractors +
+                            question.correctAnswers.map { it.toString() } +
+                            question.additionalInformation.entries.map { "${it.key}: ${it.value}" }
+                    DiagnosticsQuestion(
+                        eventId = question.eventUUID,
+                        parameters = parameters,
+                        correctAnswers = question.correctAnswers.map { it.toString() },
+                        result = DiagnosticsQuestionResult.valueOf(question.result)
+                    )
+                })) {
+                SaveUserDiagnosticsActivity.State.Succeed -> {
+                    _uiEvents.send(
+                        UiEvents.StudyUnitCompleted(
+                            _sessionStudyUnitIndex - 1,
+                            _sessionStarColors.value!![_sessionStudyUnitIndex - 1]
+                        )
+                    )
+                    prepareNextStudyUnit()
                 }
 
-                SaveRemedialUnitsForUser.State.RemedialUnitsSaved -> {
-
+                is SaveUserDiagnosticsActivity.State.Failed -> {
+                    _uiEvents.send(
+                        UiEvents.ErrorSubmittingUserProgress(
+                            R.string.error_advance_user_progress
+                        )
+                    )
                 }
             }
         }

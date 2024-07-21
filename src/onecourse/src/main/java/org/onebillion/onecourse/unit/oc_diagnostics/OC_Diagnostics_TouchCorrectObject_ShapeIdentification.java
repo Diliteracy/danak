@@ -232,6 +232,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
                 showAnswerFeedback(control);
                 waitForSecs(0.6f);
                 //
+                currentQuestion.result = "CORRECT";
+                OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
                 currNo++;
                 if (currNo >= questions.size())
                 {
@@ -256,6 +258,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
+            currentQuestion.result = "WRONG";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
         }
         //

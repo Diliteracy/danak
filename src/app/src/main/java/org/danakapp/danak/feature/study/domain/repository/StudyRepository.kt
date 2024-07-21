@@ -1,6 +1,7 @@
 package org.danakapp.danak.feature.study.domain.repository
 
 import org.danakapp.danak.core.database.entity.UnitEntity
+import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
 
 interface StudyRepository {
     /**
@@ -169,4 +170,21 @@ interface StudyRepository {
      * @param unitIds The remedial units' ids.
      */
     suspend fun saveRemedialUnits(userId: Long, listId: Long, unitIds: List<String>)
+
+    /**
+     * Saves diagnostics activity data  for given user.
+     *
+     * @param userId The user id.
+     * @param unitListId The unit list id of the diagnostics unit.
+     * @param totalQuestionsCount The total number of questions that asked from user.
+     * @param wrongAnswersCount  The total number of wrong answers that user gave.
+     * @param questions The data of all questions that asked.
+     */
+    suspend fun saveDiagnosticsActivity(
+        userId: Long,
+        unitListId: Long,
+        totalQuestionsCount: Int,
+        wrongAnswersCount: Int,
+        questions: List<DiagnosticsQuestion>
+    )
 }

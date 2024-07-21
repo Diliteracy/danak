@@ -76,7 +76,7 @@ class UnitFragment : Fragment() {
 
                         is UnitViewModel.UiEvents.ReadyToStartDiagnosticsUnit -> {
                             OC_DiagnosticsManager.setInstance(diagnosticsManager)
-                            diagnosticsManager.setPassedUnits(it.allUnitsData)
+                            diagnosticsManager.setPassedUnits(it.unitsData)
                             ConfigManager.getInstance().updateConfigPaths(
                                 it.unit.config, false, "fa"
                             )

@@ -2,6 +2,7 @@ package org.onebillion.onecourse.unit.oc_diagnostics;
 
 import android.graphics.PointF;
 import android.os.Bundle;
+import android.os.Parcelable;
 
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.unit.generic.OC_Generic;
@@ -85,6 +86,12 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
             playAudioQueuedScene("finale", "DEMO", true);
 
             Bundle additionalData = new Bundle();
+            additionalData.putInt("totalQuestionsCount",
+                    OC_DiagnosticsManager.getInstance().getTotalQuestionsCount());
+            additionalData.putInt("wrongAnswersCount",
+                    OC_DiagnosticsManager.getInstance().getWrongAnswersCount());
+            additionalData.putParcelableArrayList("questions",
+                    (ArrayList<? extends Parcelable>) OC_DiagnosticsManager.getInstance().getQuestions());
             List<String> remedialUnits = OC_DiagnosticsManager.getInstance().getRemedialUnits();
             if (!remedialUnits.isEmpty()) {
                 additionalData.putStringArrayList("remedialUnits", new ArrayList<>(remedialUnits));
@@ -102,8 +109,10 @@ public class OC_DiagnosticsIntro extends OC_Diagnostics
         {
             if (endSequence)
             {
-                OBLogger.log("OC_DiagnosticsIntro --> fixed events detected --> exit event");
-                finishEvent();
+                OBUtils.runOnOtherThread(() -> {
+                    OBLogger.log("OC_DiagnosticsIntro --> fixed events detected --> exit event");
+                    finishEvent();
+                });
             }
             else
             {
