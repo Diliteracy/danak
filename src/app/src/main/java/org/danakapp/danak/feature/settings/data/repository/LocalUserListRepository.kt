@@ -1,8 +1,10 @@
 package org.danakapp.danak.feature.settings.data.repository
 
+import io.tempo.Tempo
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.cache.DeviceExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
+import org.danakapp.danak.core.database.dao.DiagnosticsActivityDAO
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
@@ -19,6 +21,10 @@ import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgres
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
 import org.danakapp.danak.feature.settings.domain.model.ProgressReport
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportActivityDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportQuestionDto
+import org.danakapp.danak.feature.settings.domain.model.DiagnosticsActivityReportResult
 import javax.inject.Inject
 
 /**
@@ -34,6 +40,7 @@ class LocalUserListRepository @Inject constructor(
     private val listDAO: ListDAO,
     private val unitListDAO: UnitListDAO,
     private val userActivityDAO: UserActivityDAO,
+    private val diagnosticsActivityDAO: DiagnosticsActivityDAO,
     @Api private val reportProgressApiService: ReportProgressApiService,
     private val unitExtraDataManager: UnitExtraDataManager,
     private val deviceExtraDataManager: DeviceExtraDataManager,
@@ -180,6 +187,72 @@ class LocalUserListRepository @Inject constructor(
                 }
             }
         }
+    }
+
+    /**
+     * Reports diagnostics activity of all users on this device in each list.
+     *
+     * @param deviceId the id which will be included in report as device id
+     * @return result of the diagnostics activity report
+     */
+    override suspend fun reportUsersDiagnosticsActivity(deviceId: String): DiagnosticsActivityReportResult {
+        val storedActivities = diagnosticsActivityDAO.getUnsyncedDiagnosticsActivities()
+        val reportData = DiagnosticsActivityReportDto(
+            deviceUniversalId = deviceExtraDataManager.deviceUniversalId.takeIf { it != -1L },
+            androidId = deviceId,
+            activities = storedActivities.map { activity ->
+                DiagnosticsActivityReportActivityDto(
+                    userId = activity.user.universalId!!,
+                    diagnosticsUnitId = activity.unitAndList.unit.id,
+                    uniqueListName = activity.unitAndList.list.name,
+                    diagnosticsUnitStepInList = activity.unitAndList.unitList.step,
+                    totalQuestionsCount = activity.diagnosticsActivity.totalQuestionsCount,
+                    wrongQuestionsCount = activity.diagnosticsActivity.wrongAnswersCount,
+                    doneTimestamp = activity.diagnosticsActivity.doneTimestamp,
+                    isDoneTimestampReliable = activity.diagnosticsActivity.isDoneTimestampReliable,
+                    questions = activity.questions.map { question ->
+                        DiagnosticsActivityReportQuestionDto(
+                            eventId = question.eventId,
+                            parameters = question.params.split("|"),
+                            correctAnswers = question.correctAnswer.split("|"),
+                            result = question.result.name
+                        )
+                    }
+                )
+            }
+        )
+
+        reportProgressApiService.sendDiagnosticsActivityReport(reportData)
+
+        return DiagnosticsActivityReportResult(
+            syncedActivitiesIds = storedActivities.map { it.diagnosticsActivity.id },
+            syncTimestamp = Tempo.nowOrNull() ?: System.currentTimeMillis()
+        )
+    }
+
+    /**
+     * Retrieves number of diagnostics activities that are on device but are not synced with
+     * server yet for all user in all lists.
+     *
+     * @return The number of unsynced diagnostics activities.
+     */
+    override suspend fun getUnsyncedDiagnosticsActivityCount(): Int {
+        return diagnosticsActivityDAO.countUnsyncedDiagnosticsActivities().toInt()
+    }
+
+    /**
+     * Sets sync with server timestamp for given diagnostics activities
+     *
+     * @param diagnosticsActivityReportResult The result of the sync operation that
+     * timestamps must set according to it
+     */
+    override suspend fun setSyncTimestampForDiagnosticsActivities(
+        diagnosticsActivityReportResult: DiagnosticsActivityReportResult
+    ) {
+        diagnosticsActivityDAO.updateServerSyncTimestamp(
+            diagnosticsActivityReportResult.syncedActivitiesIds,
+            diagnosticsActivityReportResult.syncTimestamp
+        )
     }
 
     /**
