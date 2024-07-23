@@ -193,9 +193,11 @@ class UserManagementViewModel @Inject constructor(
 
     /**
      * Handles the click event when the recover button is clicked.
+     *
+     * @param androidId The android id of this device.
      */
-    fun onRecoverButtonClick() {
-        recoverUser(_formRecoveryPhrase.value).onEach { state ->
+    fun onRecoverButtonClick(androidId: String) {
+        recoverUser(_formRecoveryPhrase.value, androidId).onEach { state ->
             when (state) {
                 RecoverUser.State.Loading -> {
                     resetForm()

@@ -139,17 +139,21 @@ class LocalUserRepository @Inject constructor(
      *
      * @param recoveryPhrase The recovery phrase assigned to the user on server.
      * This is needed to fetch this specific user's data.
+     * @param androidId The android id of this device.
      * @return User data with its activity.
      */
-    override suspend fun recoverUserFromServer(recoveryPhrase: String): UserWithActivity {
+    override suspend fun recoverUserFromServer(
+        recoveryPhrase: String,
+        androidId: String
+    ): UserWithActivity {
         val token = recoveryUserService.authenticateAssetDownloader(
             CredentialDto(
                 userName = BuildConfig.ASSETS_API_USERNAME,
                 password = BuildConfig.ASSETS_API_PASSWORD
             )
         ).token
-        // TODO: remove android id
-        val recoveredUser = recoveryUserService.recoverUser("Bearer $token", "f85f3b6b8971830e", recoveryPhrase)
+        val recoveredUser =
+            recoveryUserService.recoverUser("Bearer $token", androidId, recoveryPhrase)
         return UserWithActivity(
             user = User(
                 id = -1,

@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.user_management.presentation
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -109,7 +110,12 @@ class RecoverUserFragment : DialogFragment() {
         }
 
         formRecoverButton.setOnClickListener {
-            viewModel.onRecoverButtonClick()
+            viewModel.onRecoverButtonClick(
+                Settings.Secure.getString(
+                    requireContext().contentResolver,
+                    Settings.Secure.ANDROID_ID
+                )
+            )
         }
 
         viewModel.resetForm()

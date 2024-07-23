@@ -77,9 +77,10 @@ interface UserRepository {
      *
      * @param recoveryPhrase The recovery phrase assigned to the user on server.
      * This is needed to fetch this specific user's data.
+     * @param androidId The android id of this device.
      * @return User data with its activity.
      */
-    suspend fun recoverUserFromServer(recoveryPhrase: String): UserWithActivity
+    suspend fun recoverUserFromServer(recoveryPhrase: String, androidId: String): UserWithActivity
 
     /**
      * Updates user's activity in app's database.

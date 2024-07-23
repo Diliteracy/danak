@@ -18,13 +18,14 @@ class RecoverUser @Inject constructor(
      * This method is used to recover a user.
      *
      * @param recoveryPhrase The recovery phrase that is set for the user.
+     * @param androidId The android id of this device.
      * @return a Flow of State object representing the result of the operation.
      */
-    operator fun invoke(recoveryPhrase: String) = flow {
+    operator fun invoke(recoveryPhrase: String, androidId: String) = flow {
         try {
             emit(State.Loading)
 
-            val recoveredUser = userRepository.recoverUserFromServer(recoveryPhrase)
+            val recoveredUser = userRepository.recoverUserFromServer(recoveryPhrase, androidId)
 
             val recoveredUserId: Long
             // result of the operation is UserRecovered unless something happens along the way.

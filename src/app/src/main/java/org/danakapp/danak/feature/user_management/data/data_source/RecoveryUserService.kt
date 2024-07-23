@@ -26,11 +26,10 @@ interface RecoveryUserService {
      *
      * @param recoveryPhrase The recovery phrase that is needed for recovering user from server.
      */
-    // TODO: remove android id
     @POST("/api/tablet-users/consume-recovery-phrase")
     suspend fun recoverUser(
         @Header("Authorization") token: String,
-        @Query("androidId") ai: String,
+        @Query("androidId") androidId: String,
         @Query("recoveryPhrase") recoveryPhrase: String
     ): UserActivitiesDto
 }
