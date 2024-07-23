@@ -156,6 +156,8 @@ class UserManagementFragment : Fragment() {
                 }
                 launch {
                     viewModel.users.collectLatest {
+                        usersRecyclerView.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
+
                         adapter.setOnItemClickListener { index ->
                             val item: UserWithActiveness = it[index]
                             viewModel.onUserItemClick(item.user)
