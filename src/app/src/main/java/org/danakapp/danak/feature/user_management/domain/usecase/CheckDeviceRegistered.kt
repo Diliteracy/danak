@@ -4,7 +4,6 @@ import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
-import retrofit2.HttpException
 import javax.inject.Inject
 
 /**
@@ -34,20 +33,18 @@ class CheckDeviceRegistered @Inject constructor(
             } else {
                 State.DeviceNotRegistered
             }
-        } catch (e: HttpException) {
-            if (e.code() == 404) {
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+
+            if (e.responseCode == 404) {
                 // device not found on server
                 State.DeviceNotRegistered
             } else {
                 logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
                 State.Error(e.localizedMessage)
             }
-        } catch (e: NetworkCallException) {
-            logger.putEnvironmentValue("Request", e.requestDetails)
-            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
-            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
-            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            State.Error(e.localizedMessage)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

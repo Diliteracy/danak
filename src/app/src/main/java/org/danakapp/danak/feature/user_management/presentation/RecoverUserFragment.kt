@@ -66,8 +66,11 @@ class RecoverUserFragment : DialogFragment() {
                 launch {
                     viewModel.isRecoveryLoading.collectLatest { isLoading ->
                         if (isLoading) {
+                            formError.visibility = View.INVISIBLE
+                            formRecoveryPhrase.isEnabled = false
                             formRecoverButton.setText(R.string.recovering)
                         } else {
+                            formRecoveryPhrase.isEnabled = true
                             formRecoverButton.setText(R.string.recover)
                         }
                     }

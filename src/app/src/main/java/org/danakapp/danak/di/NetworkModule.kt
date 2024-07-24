@@ -45,7 +45,7 @@ object NetworkModule {
     @Api
     fun provideOkHttpClient(): OkHttpClient {
         val httpClient = OkHttpClient.Builder()
-        if (org.danakapp.core.BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor()
             logging.level = HttpLoggingInterceptor.Level.BASIC
             httpClient.addInterceptor(logging)

@@ -212,6 +212,14 @@ class UserManagementViewModel @Inject constructor(
                     )
                 }
 
+                is RecoverUser.State.InvalidRecoveryPhrase -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.FailedRecoverUser(R.string.error_recovery_phrase_invalid)
+                    )
+                }
+
                 is RecoverUser.State.UserReplaced -> {
                     resetForm()
                     _isRecoveryLoading.value = false

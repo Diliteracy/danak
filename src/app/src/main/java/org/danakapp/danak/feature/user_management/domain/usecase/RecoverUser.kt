@@ -3,6 +3,7 @@ package org.danakapp.danak.feature.user_management.domain.usecase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flow
 import org.danakapp.danak.core.logger.Logger
+import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
 import javax.inject.Inject
 
@@ -72,6 +73,17 @@ class RecoverUser @Inject constructor(
             userRepository.changeActiveUser(recoveredUserId)
 
             emit(state)
+        } catch (e: NetworkCallException) {
+            logger.putEnvironmentValue("Request", e.requestDetails)
+            e.responseCode?.let { logger.putEnvironmentValue("Response Code", it.toString()) }
+            e.responseMessage?.let { logger.putEnvironmentValue("Response Message", it) }
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+
+            if (e.responseCode == 404) {
+                emit(State.InvalidRecoveryPhrase)
+            } else {
+                emit(State.Failed(e))
+            }
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
@@ -86,6 +98,7 @@ class RecoverUser @Inject constructor(
         data class UserRecovered(val firstName: String, val lastName: String) : State()
         data class UserUpdated(val firstName: String, val lastName: String) : State()
         data class UserReplaced(val firstName: String, val lastName: String) : State()
+        object InvalidRecoveryPhrase : State()
         data class Failed(val throwable: Throwable) : State()
     }
 }

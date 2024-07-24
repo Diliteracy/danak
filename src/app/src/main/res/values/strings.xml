@@ -78,6 +78,7 @@
     <string name="edit">ویرایش</string>
     <string name="recovering">در حال بازیابی کاربر …</string>
     <string name="error_recovering_user">خطا در هنگام بازیابی کاربر</string>
+    <string name="error_recovery_phrase_invalid">عبارت بازیابی اشتباه است.</string>
     <string name="user_recovered">کاربر %1$s %2$s بازیابی شد.</string>
     <string name="user_recovered_old_one_renamed">کاربر %1$s %2$s بازیابی و کاربر قدیمی با همین نام ویرایش شد.</string>
     <string name="error_get_all_users">خطا در هنگام دریافت اطلاعات تمام کاربرها</string>
