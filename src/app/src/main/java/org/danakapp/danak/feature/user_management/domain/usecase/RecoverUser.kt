@@ -33,7 +33,7 @@ class RecoverUser @Inject constructor(
             var state: State =
                 State.UserRecovered(recoveredUser.user.firstName, recoveredUser.user.lastName)
 
-            val databaseUser = userRepository.getUserByUniversalId(recoveredUser.user.universalId)
+            val databaseUser = userRepository.getUserByUniversalId(recoveredUser.user.universalId!!)
             if (databaseUser != null) {
                 // if the exact user already exists in database then update it.
                 userRepository.updateUser(
