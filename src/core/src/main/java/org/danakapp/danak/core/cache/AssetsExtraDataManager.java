@@ -19,6 +19,7 @@ public class AssetsExtraDataManager {
     private final String LAST_RETRIEVED_ASSETS_INFO_VERSION_CODE = "last_retrieved_assets_info_version_code";
     private final String TOTAL_ASSETS_SIZE = "total_assets_size";
     private final String INSTALLED_ASSETS_SIZE = "installed_assets_size";
+    private final String OFFLINE_ZIP_FILE_URI = "offline_zip_file_uri";
     private final SharedPreferences generalInfoPrefs;
     private final SharedPreferences requiredAssetsPrefs;
     private final SharedPreferences neededAssetsPrefs;
@@ -290,5 +291,23 @@ public class AssetsExtraDataManager {
      */
     public long getInstalledAssetsSize() {
         return generalInfoPrefs.getLong(INSTALLED_ASSETS_SIZE, 0);
+    }
+
+    /**
+     * Sets the offline assets zip file in the preferences.
+     *
+     * @param zipFileURI the URI of the zip file.
+     */
+    public void setOfflineZipFileURI(String zipFileURI) {
+        generalInfoPrefs.edit().putString(OFFLINE_ZIP_FILE_URI, zipFileURI).apply();
+    }
+
+    /**
+     * Retrieves the offline assets zip file from the preferences.
+     *
+     * @return the offline assets zip file URI in string, or null if not found
+     */
+    public String getOfflineZipFileURI() {
+        return generalInfoPrefs.getString(OFFLINE_ZIP_FILE_URI, null);
     }
 }

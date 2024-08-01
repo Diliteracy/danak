@@ -1,99 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_height="match_parent">
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/title_textview"
-        android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+        android:id="@+id/message_textview"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignEnd="@id/download_progressbar"
         android:layout_marginTop="16dp"
-        tools:text="تست" />
+        android:layout_marginRight="16dp"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="در حال نصب آنلاین فایل‌های مورد نیاز..." />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/error_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginRight="16dp"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        android:textColor="@color/red"
+        android:visibility="gone"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="خطا در هنگام نصب فایل‌های مورد نیاز" />
 
     <ProgressBar
         android:id="@+id/download_progressbar"
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/title_textview"
         android:layout_marginLeft="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginRight="16dp"
-        android:layout_marginBottom="8dp"
         android:max="100"
+        app:layout_constraintTop_toBottomOf="@id/message_textview"
         tools:progress="50" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/percentage_textview"
-        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/download_progressbar"
-        android:layout_alignEnd="@id/download_progressbar"
-        tools:text="50%"/>
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+        app:layout_constraintRight_toRightOf="@id/download_progressbar"
+        app:layout_constraintTop_toBottomOf="@id/download_progressbar"
+        tools:text="50%" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/progress_textview"
-        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/download_progressbar"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:layout_toStartOf="@id/percentage_textview"
-        tools:text="15MB/500MB" />
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+        app:layout_constraintRight_toLeftOf="@id/percentage_textview"
+        app:layout_constraintTop_toBottomOf="@id/download_progressbar"
+        tools:text="۱۵ مگابایت از ۵۰۰ مگابایت" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/retry_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/download_progressbar"
-        android:layout_alignStart="@id/download_progressbar"
-        android:text="@string/retry"
-        android:visibility="invisible"
-        tools:visibility="visible"/>
+        android:layout_marginTop="8dp"
+        android:text="@string/retry_online_installation"
+        app:layout_constraintRight_toRightOf="@id/percentage_textview"
+        app:layout_constraintTop_toBottomOf="@id/percentage_textview" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/stop_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/download_progressbar"
-        android:layout_alignStart="@id/download_progressbar"
-        android:text="@string/stop"
-        android:visibility="invisible"
-        tools:visibility="visible"
-        app:backgroundTint="@color/red"/>
-
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/message_textview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/retry_button"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp"
-        android:gravity="center"
-        android:textAlignment="center"
-        android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-        tools:text="فایل دانلود شد" />
+        android:text="@string/stop"
+        app:backgroundTint="@drawable/red_button_color_state"
+        app:layout_constraintBaseline_toBaselineOf="@id/retry_button"
+        app:layout_constraintLeft_toLeftOf="@id/download_progressbar" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/facts_textview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/message_textview"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="8dp"
         android:gravity="center"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-        android:layout_alignParentBottom="true"
-        tools:text="داناک نرم‌افزار آموزشی جامعی است که آموزش را از سطح پایه آغاز می‌کند و کودک را به مهارت خواندن (روان‌خوانی)، نوشتن، درک مطلب و شُمارورزی می‌رساند."/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/retry_button"
+        tools:text="داناک نرم‌افزار آموزشی جامعی است که آموزش را از سطح پایه آغاز می‌کند و کودک را به مهارت خواندن (روان‌خوانی)، نوشتن، درک مطلب و شُمارورزی می‌رساند." />
 
-</RelativeLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/offline_installation_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="8dp"
+        android:text="@string/install_offline"
+        app:layout_constraintBaseline_toBaselineOf="@id/retry_button"
+        app:layout_constraintRight_toLeftOf="@id/retry_button" />
+</androidx.constraintlayout.widget.ConstraintLayout>

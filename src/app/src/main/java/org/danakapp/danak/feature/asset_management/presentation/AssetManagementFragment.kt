@@ -1,14 +1,13 @@
 package org.danakapp.danak.feature.asset_management.presentation
 
-import android.graphics.Color
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ProgressBar
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatButton
-import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -25,6 +24,7 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import kotlin.math.roundToInt
 
+
 /**
  * This class represents a fragment for managing assets.
  * It extends the Fragment class and provides methods for managing assets.
@@ -36,12 +36,21 @@ class AssetManagementFragment : Fragment() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var messageView: MaterialTextView
+    private lateinit var errorView: MaterialTextView
     private lateinit var percentageView: MaterialTextView
     private lateinit var progressView: MaterialTextView
     private lateinit var progressBar: ProgressBar
     private lateinit var retryView: AppCompatButton
     private lateinit var stopView: AppCompatButton
+    private lateinit var offlineInstallationView: AppCompatButton
     private lateinit var factsView: MaterialTextView
+
+    private val zipFilePickerLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let {
+                viewModel.startOfflineInstallation(it)
+            }
+        }
 
     /**
      * Inflates the layout for this fragment.
@@ -70,14 +79,14 @@ class AssetManagementFragment : Fragment() {
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         messageView = view.findViewById(R.id.message_textview)
+        errorView = view.findViewById(R.id.error_textview)
         percentageView = view.findViewById(R.id.percentage_textview)
         progressView = view.findViewById(R.id.progress_textview)
         progressBar = view.findViewById(R.id.download_progressbar)
         retryView = view.findViewById(R.id.retry_button)
         stopView = view.findViewById(R.id.stop_button)
+        offlineInstallationView = view.findViewById(R.id.offline_installation_button)
         factsView = view.findViewById(R.id.facts_textview)
-
-        setDefaultValues()
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -122,21 +131,30 @@ class AssetManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.retryButtonVisibility.collectLatest {
-                        retryView.visibility = if (it) View.VISIBLE else View.INVISIBLE
+                    viewModel.isRetryOnlineInstallationButtonEnabled.collectLatest {
+                        retryView.isEnabled = it
                     }
                 }
                 launch {
-                    viewModel.stopButtonVisibility.collectLatest {
-                        stopView.visibility = if (it) View.VISIBLE else View.INVISIBLE
+                    viewModel.isStopButtonEnabled.collectLatest {
+                        stopView.isEnabled = it
+                    }
+                }
+                launch {
+                    viewModel.isOfflineInstallationButtonEnabled.collectLatest {
+                        offlineInstallationView.isEnabled = it
+                    }
+                }
+                launch {
+                    viewModel.message.collectLatest {
+                        messageView.text = getString(it)
                     }
                 }
                 launch {
                     viewModel.error.collectLatest {
                         if (it == null) {
-                            setMessage(
-                                getString(R.string.installing_assets), Color.BLACK
-                            )
+                            errorView.visibility = View.GONE
+                            messageView.visibility = View.VISIBLE
                         } else {
                             val errorMessage = when (it) {
                                 AssetManagementViewModel.Error.Stopped -> {
@@ -147,10 +165,9 @@ class AssetManagementFragment : Fragment() {
                                     it.errorMessage ?: getString(R.string.error_install_assets)
                                 }
                             }
-                            setMessage(
-                                errorMessage,
-                                ContextCompat.getColor(requireContext(), R.color.red)
-                            )
+                            errorView.text = errorMessage
+                            messageView.visibility = View.INVISIBLE
+                            errorView.visibility = View.VISIBLE
                         }
                     }
                 }
@@ -160,7 +177,8 @@ class AssetManagementFragment : Fragment() {
                             factsView.visibility = View.INVISIBLE
                         } else {
                             factsView.visibility = View.VISIBLE
-                            factsView.text = HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_LEGACY)
+                            factsView.text =
+                                HtmlCompat.fromHtml(it, HtmlCompat.FROM_HTML_MODE_LEGACY)
                             factsView.movementMethod = LinkMovementMethod.getInstance()
                         }
                     }
@@ -169,15 +187,19 @@ class AssetManagementFragment : Fragment() {
         }
 
         retryView.setOnClickListener {
-            viewModel.startAssetsInstallation()
+            viewModel.startOnlineInstallation()
         }
 
         stopView.setOnClickListener {
             viewModel.stopAssetsInstallation()
         }
 
+        offlineInstallationView.setOnClickListener {
+            zipFilePickerLauncher.launch(arrayOf("application/zip"))
+        }
+
         viewModel.populateFacts(resources.getStringArray(R.array.facts).asList())
-        viewModel.startAssetsInstallation()
+        viewModel.startOnlineInstallation()
     }
 
     /**
@@ -188,13 +210,6 @@ class AssetManagementFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         telemetryViewModel.reportScreenResume(javaClass.simpleName)
-    }
-
-    /**
-     * Sets the default values.
-     */
-    private fun setDefaultValues() {
-        setMessage(getString(R.string.checking_necessary_asset_files), Color.BLACK)
     }
 
     /**
@@ -221,16 +236,5 @@ class AssetManagementFragment : Fragment() {
     private fun setIndeterminateProgress(indeterminate: Boolean) {
         progressBar.isIndeterminate = indeterminate
         percentageView.visibility = View.INVISIBLE
-    }
-
-    /**
-     * Sets the message and color.
-     *
-     * @param message The message to set.
-     * @param color The color to set.
-     */
-    private fun setMessage(message: String, color: Int) {
-        messageView.text = message
-        messageView.setTextColor(color)
     }
 }

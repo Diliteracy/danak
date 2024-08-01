@@ -15,6 +15,11 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapLatest
 import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
@@ -77,31 +82,38 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
      *
      * @throws Exception if there is an error during asset installation.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     override suspend fun doWork(): Result {
         return try {
             var result: Result? = null
-            installAssetsOffline().collect {
-                when (it) {
-                    InstallAssetsOffline.State.Preparing -> {
-                        notifyPreparingState()
-                    }
-                    is InstallAssetsOffline.State.Installing -> {
-                        notifyInstallingState(it.progressPercentage)
-                    }
-                    InstallAssetsOffline.State.Completed -> {
-                        notifyCompletedState()
+            installAssetsOffline()
+                .mapLatest {
+                    when (it) {
+                        InstallAssetsOffline.State.Preparing -> {
+                            notifyPreparingState()
+                        }
 
-                        result = Result.success()
-                        return@collect
-                    }
-                    is InstallAssetsOffline.State.Failed -> {
-                        notifyFailedState(it.throwable)
+                        is InstallAssetsOffline.State.Installing -> {
+                            notifyInstallingState(it.installedAssetsSize, it.totalAssetsSize)
+                        }
 
-                        result = Result.failure()
-                        return@collect
+                        InstallAssetsOffline.State.Completed -> {
+                            notifyCompletedState()
+
+                            result = Result.success()
+                            return@mapLatest
+                        }
+
+                        is InstallAssetsOffline.State.Failed -> {
+                            notifyFailedState(it.throwable)
+
+                            result = Result.failure()
+                            return@mapLatest
+                        }
                     }
                 }
-            }
+                .flowOn(Dispatchers.Main)
+                .collect()
             result ?: Result.failure()
         } catch (e: Exception) {
             Result.failure()
@@ -132,15 +144,17 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
     /**
      * This method is responsible for notifying the user that the asset installation process is in the installing state and the progress percentage.
      *
-     * @param progressPercentage The percentage of the installation progress.
+     * @param installedAssetsSize The size in bytes of the assets that have already been installed.
+     * @param totalAssetsSize The total size in bytes of all assets being installed.
      */
-    private suspend fun notifyInstallingState(progressPercentage: Float) {
+    private suspend fun notifyInstallingState(installedAssetsSize: Long, totalAssetsSize: Long) {
         val data = Data.Builder()
             .putString(
                 "state",
                 InstallAssetsOffline.State.Installing::class.simpleName
             )
-            .putFloat("progressPercentage", progressPercentage)
+            .putLong("totalAssetsSize", totalAssetsSize)
+            .putLong("installedAssetsSize", installedAssetsSize)
             .build()
         setProgress(data)
 
@@ -149,10 +163,17 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
             notification = progressNotification
                 .setProgress(
                     100,
-                    progressPercentage.toInt(),
+                    (installedAssetsSize * 100 / totalAssetsSize).toInt(),
                     false
                 )
                 .setContentTitle(applicationContext.getString(R.string.installing_assets))
+                .setContentText(
+                    applicationContext.getString(
+                        R.string.installation_progress,
+                        installedAssetsSize / 1024 / 1024,
+                        totalAssetsSize / 1024 / 1024
+                    )
+                )
                 .build()
         )
     }

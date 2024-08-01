@@ -56,6 +56,7 @@
     <string name="error_check_should_show_about_us">خطا هنگام بررسی امکان نمایش درباره‌ی ما</string>
     <string name="checking_necessary_asset_files">در حال بررسی فایل های مورد نیاز…</string>
     <string name="retry">تلاش مجدد</string>
+    <string name="retry_online_installation">تلاش مجدد نصب آنلاین</string>
     <string name="error_check_assets_availability">خطا هنگام بررسی وجود فایل‌های مورد نیاز</string>
     <string name="error_check_offline_installation_availability">خطا هنگام بررسی امکان نصب آفلاین</string>
     <string name="batch_folder_found_on_device">پوشه‌ی batch-%d در حافظه‌ی دستگاه یافت شد.</string>
@@ -63,6 +64,8 @@
     <string name="install_offline">نصب آفلاین</string>
     <string name="custom">%1$s</string>
     <string name="installing_assets">در حال نصب فایل‌های مورد نیاز…</string>
+    <string name="installing_assets_offline">در حال نصب آفلاین فایل‌های مورد نیاز…</string>
+    <string name="installing_assets_online">در حال نصب آنلاین فایل‌های مورد نیاز…</string>
     <string name="error_install_assets">خطا هنگام نصب فایل‌های مورد نیاز</string>
     <string name="error_updating_units_and_lists_in_database">خطا هنگام بروزرسانی یکانه‌ها و لیست‌ها در دیتابیس</string>
     <string name="please_wait">لطفا صبر کنید</string>

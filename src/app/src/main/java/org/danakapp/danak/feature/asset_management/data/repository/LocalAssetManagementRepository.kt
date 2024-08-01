@@ -5,6 +5,7 @@ import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.feature.asset_management.domain.model.AssetsDeliveryType
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
+import java.net.URI
 import javax.inject.Inject
 
 /**
@@ -26,5 +27,14 @@ class LocalAssetManagementRepository @Inject constructor(
                 add(AssetsDeliveryType.DEVICE_STORAGE)
             }
         }
+    }
+
+    /**
+     * Sets the zip file for offline assets installation.
+     *
+     * @param zipFileURI The URI of the zip file.
+     */
+    override fun setOfflineAssetsZipFile(zipFileURI: URI) {
+        assetsExtraDataManager.offlineZipFileURI = zipFileURI.toString()
     }
 }
