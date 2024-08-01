@@ -190,6 +190,9 @@ public class OC_Diagnostics extends OC_SectionController
                                 {
                                     OBLogger.log("OC_Diagnostics:doMainXX:Timeout occurred, marking as wrong answer");
                                     gotItWrongWithSfx();
+                                    OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
+                                    currentQuestion.result = "TIMEOUT";
+                                    OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
                                     OC_DiagnosticsManager.getInstance().markQuestion(currentEventUUID, false, Arrays.asList());
                                     return;
                                 }

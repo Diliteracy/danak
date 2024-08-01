@@ -224,6 +224,9 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             //
             toggleTouchedObject(control, false);
             showAnswerFeedback(control);
+            OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
+            currentQuestion.result = "CORRECT";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             currNo++;
             if (currNo >= questions.size())
             {
@@ -247,6 +250,9 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             //
             toggleTouchedObject(control, false);
             showAnswerFeedback(control);
+            OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
+            currentQuestion.result = "WRONG";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
             return;
         }
@@ -272,6 +278,9 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
+            OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
+            currentQuestion.result = "CORRECT";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             currNo++;
             if (currNo >= questions.size())
             {
@@ -295,6 +304,9 @@ public class OC_Diagnostics_TouchCorrectObject extends OC_Diagnostics
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
+            OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
+            currentQuestion.result = "WRONG";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
         }
         setStatus(STATUS_AWAITING_CLICK);

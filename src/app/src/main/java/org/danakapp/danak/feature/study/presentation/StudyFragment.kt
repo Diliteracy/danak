@@ -2,6 +2,7 @@ package org.danakapp.danak.feature.study.presentation
 
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -31,6 +32,7 @@ import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.StudyMenu
+import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsQuestion
 import org.onebillion.opengl.OBGLView
 import org.onebillion.utils.ConfigManager
 import java.util.concurrent.locks.ReentrantLock
@@ -115,6 +117,7 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -129,6 +132,7 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -143,9 +147,11 @@ class StudyFragment : Fragment() {
                                     menu.showStarBar()
                                 }
                             }
+
                             is StudyViewModel.UiEvents.ErrorStartingStudy -> {
 
                             }
+
                             is StudyViewModel.UiEvents.StudyCompleted -> {
                                 findNavController().navigate(
                                     StudyFragmentDirections.actionStudyFragmentToReviewFragment(
@@ -154,6 +160,7 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is StudyViewModel.UiEvents.ReadyForStudyUnit -> {
                                 if (nightViewModel.isNightTime()) {
                                     findNavController().navigate(
@@ -168,40 +175,69 @@ class StudyFragment : Fragment() {
                                     viewModel.prepareStudyUnit()
                                 }
                             }
+
                             is StudyViewModel.UiEvents.ErrorPreparingNextStudyUnit -> {
 
                             }
+
                             is StudyViewModel.UiEvents.FirstUnitOfTheDayForUserWithExperience -> {
                                 menu.sayGreetingAndDay(it.unitIcon)
                             }
+
                             is StudyViewModel.UiEvents.FirstUnitOfTheDayForUserWithoutExperience -> {
                                 menu.sayIntroduction(it.unitIcon)
                             }
+
                             is StudyViewModel.UiEvents.SecondUnitOfTheDayForUserWithoutExperience -> {
                                 menu.sayNowTouchThisBigButton(it.unitIcon)
                             }
+
                             is StudyViewModel.UiEvents.ThirdUnitOfTheDayForUserWithoutExperience -> {
                                 menu.animateBigIcon(it.unitIcon, false)
                                 menu.sayLetsSeeWhatsNext()
                             }
+
                             is StudyViewModel.UiEvents.FourthUnitOfTheDayForUserWithoutExperience -> {
                                 menu.animateBigIcon(it.unitIcon, true)
                                 menu.sayYouKnowWhatToDo()
                             }
+
                             is StudyViewModel.UiEvents.OtherUnitsOfTheDay -> {
                                 menu.animateBigIcon(it.unitIcon, true)
                                 menu.sayTouchTheBigButton()
                             }
+
                             is StudyViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
-                                    if (bundle.getBoolean("unitCompleted", false)) {
-                                        viewModel.submitUserProgress()
+                                    if (!bundle.getBoolean("unitCompleted", false)) {
+                                        return@setFragmentResultListener
                                     }
-                                    val remedialUnits = bundle.getStringArrayList("remedialUnits")
-                                    if (remedialUnits != null) {
-                                        viewModel.submitRemedialUnits(remedialUnits)
+                                    val totalQuestionsCount =
+                                        bundle.getInt("totalQuestionsCount", -1)
+                                    val wrongAnswersCount =
+                                        bundle.getInt("wrongAnswersCount", -1)
+                                    val question =
+                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                            bundle.getParcelableArrayList(
+                                                "questions",
+                                                OC_DiagnosticsQuestion::class.java
+                                            )
+                                        } else {
+                                            bundle.getParcelableArrayList("questions")
+                                        }
+                                    if (totalQuestionsCount != -1 && wrongAnswersCount != -1 && question != null) {
+                                        val remedialUnits =
+                                            bundle.getStringArrayList("remedialUnits")
+                                        viewModel.submitDiagnosticsActivity(
+                                            totalQuestionsCount,
+                                            wrongAnswersCount,
+                                            question,
+                                            remedialUnits
+                                        )
+                                    } else {
+                                        viewModel.submitUserProgress()
                                     }
                                 }
                                 findNavController().navigate(
@@ -214,6 +250,7 @@ class StudyFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is StudyViewModel.UiEvents.ErrorSubmittingUserProgress -> {}
                             is StudyViewModel.UiEvents.StudyUnitCompleted -> {
                                 ConfigManager.getInstance().updateConfigPaths(

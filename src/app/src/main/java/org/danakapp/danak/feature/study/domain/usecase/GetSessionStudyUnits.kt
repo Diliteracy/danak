@@ -3,7 +3,6 @@ package org.danakapp.danak.feature.study.domain.usecase
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.study.domain.model.Unit
-import org.danakapp.danak.feature.study.domain.model.toUnit
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import javax.inject.Inject
 import kotlin.math.max
@@ -42,7 +41,8 @@ class GetSessionStudyUnits @Inject constructor(
                         listId,
                         lastCompletedUnitStep + 1,
                         sessionUnitCount
-                    ).map { it.toUnit() })
+                    )
+                )
             } else {
                 val currentStudyUnitIndex = studyRepository.getStudyUnitIndex(userId, listId)
                 val startStep = max(lastCompletedUnitStep - (currentStudyUnitIndex - 2), 1)
@@ -51,7 +51,8 @@ class GetSessionStudyUnits @Inject constructor(
                         listId,
                         startStep,
                         sessionUnitCount
-                    ).map { it.toUnit() })
+                    )
+                )
             }
         } catch (e: Exception) {
             if (e is CancellationException) {
