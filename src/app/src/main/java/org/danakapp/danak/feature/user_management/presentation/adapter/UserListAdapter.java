@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
+
 import org.danakapp.danak.R;
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness;
 
@@ -18,6 +20,7 @@ import org.danakapp.danak.feature.user_management.domain.model.UserWithActivenes
  */
 public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAdapter.UserListViewHolder> {
     private OnItemClickListener onItemClickListener;
+    private OnEditUserClickListener onEditUserClickListener;
 
     public UserListAdapter(@NonNull DiffCallback diffCallback) {
         super(diffCallback);
@@ -38,21 +41,28 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
         holder.setStatus(item.isActive());
 
         holder.itemView.setOnClickListener((view) -> onItemClickListener.onClick(position));
+        holder.setOnEditButtonClickListener((view) -> onEditUserClickListener.onClick(position));
     }
 
     public void setOnItemClickListener(OnItemClickListener onItemClickListener) {
         this.onItemClickListener = onItemClickListener;
     }
 
+    public void setOnEditUserClickListener(OnEditUserClickListener onEditUserClickListener) {
+        this.onEditUserClickListener = onEditUserClickListener;
+    }
+
     static class UserListViewHolder extends RecyclerView.ViewHolder {
         private final AppCompatTextView nameView;
         private final AppCompatTextView statusView;
+        private final MaterialButton editButtonView;
 
         public UserListViewHolder(@NonNull View itemView) {
             super(itemView);
 
             nameView = itemView.findViewById(R.id.name);
             statusView = itemView.findViewById(R.id.status);
+            editButtonView = itemView.findViewById(R.id.edit_user);
 
             nameView.setSelected(true);
         }
@@ -63,6 +73,10 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
 
         public void setStatus(boolean status) {
             statusView.setVisibility(status ? View.VISIBLE : View.INVISIBLE);
+        }
+
+        public void setOnEditButtonClickListener(View.OnClickListener onClickListener) {
+            editButtonView.setOnClickListener(onClickListener);
         }
     }
 
@@ -85,6 +99,10 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
     }
 
     public interface OnItemClickListener {
+        void onClick(int index);
+    }
+
+    public interface OnEditUserClickListener {
         void onClick(int index);
     }
 }
