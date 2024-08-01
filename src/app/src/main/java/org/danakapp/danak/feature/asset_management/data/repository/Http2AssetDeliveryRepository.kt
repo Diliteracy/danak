@@ -1,13 +1,14 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelChildren
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -149,7 +150,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
     override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         val totalNeededAssetsSize = assetsExtraDataManager.totalAssetsSize
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
-        send(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
+        trySend(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
 
         val concurrentDownloadCount = 4
         val maxRetryCount = 5
@@ -157,98 +158,103 @@ class Http2AssetDeliveryRepository @Inject constructor(
         val ftpServers = listOf(Constants.DOWNLOAD_BASE_URL, Constants.DOWNLOAD_ALTERNATE_BASE_URL)
 
         val semaphore = Semaphore(concurrentDownloadCount)
-        coroutineScope {
-            val deferredList = assets.map { assetInfo ->
-                async(Dispatchers.IO) {
-                    semaphore.acquire()
+        val deferredList = mutableListOf<Deferred<Any>>()
+        for (i in assets.indices) {
+            if (!isActive)
+                break
 
-                    try {
-                        val filePath = assetInfo.path.substringAfter("/")
-                        val destinationFile = File(AssetUtils.assetsRoot, filePath)
-                        destinationFile.canonicalFile.parentFile?.mkdirs()
+            semaphore.acquire()
 
-                        var retryCount = 0
-                        while (true) {
-                            var progressBytes = 0L
-                            var inputStream: InputStream? = null
-                            try {
-                                val response = downloadService.downloadFile(
-                                    url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
-                                )
+            val assetInfo = assets[i]
+            val deferred = async(Dispatchers.IO) {
+                try {
+                    val filePath = assetInfo.path.substringAfter("/")
+                    val destinationFile = File(AssetUtils.assetsRoot, filePath)
+                    destinationFile.canonicalFile.parentFile?.mkdirs()
 
-                                inputStream = response.byteStream()
-                                destinationFile.outputStream().use { outputStream ->
-                                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                                    var bytes = inputStream.read(buffer)
-                                    while (bytes >= 0) {
-                                        outputStream.write(buffer, 0, bytes)
-                                        progressBytes += bytes
-                                        bytes = inputStream.read(buffer)
-                                        installedNeededAssetsSize += bytes
-                                        send(
-                                            AssetsInstallationState.Installing(
-                                                totalNeededAssetsSize,
-                                                installedNeededAssetsSize
-                                            )
+                    var retryCount = 0
+                    while (isActive) {
+                        var progressBytes = 0L
+                        var inputStream: InputStream? = null
+                        try {
+                            val response = downloadService.downloadFile(
+                                url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
+                            )
+
+                            inputStream = response.byteStream()
+                            destinationFile.outputStream().use { outputStream ->
+                                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                                var bytes = inputStream.read(buffer)
+                                while (bytes >= 0 && isActive) {
+                                    outputStream.write(buffer, 0, bytes)
+                                    progressBytes += bytes
+                                    bytes = inputStream.read(buffer)
+                                    installedNeededAssetsSize += bytes
+                                    trySend(
+                                        AssetsInstallationState.Installing(
+                                            totalNeededAssetsSize,
+                                            installedNeededAssetsSize
                                         )
-                                    }
-                                    outputStream.flush()
-                                }
-                                if (destinationFile.md5() != assetInfo.checksum) {
-                                    throw Exception("Checksum mismatch.")
-                                }
-
-                                assetsExtraDataManager.installedAssetsSize =
-                                    installedNeededAssetsSize
-                                val assetInfoPair = assetInfo.toAssetFile()
-                                assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
-                                send(
-                                    AssetsInstallationState.Installing(
-                                        totalNeededAssetsSize,
-                                        installedNeededAssetsSize
                                     )
-                                )
-
-                                break
-                            } catch (e: Exception) {
-                                installedNeededAssetsSize -= progressBytes
-                                send(
-                                    AssetsInstallationState.Installing(
-                                        totalNeededAssetsSize,
-                                        installedNeededAssetsSize
-                                    )
-                                )
-
-                                // retry this single download for several times
-                                // before throwing the exception
-                                retryCount += 1
-                                if (retryCount >= maxRetryCount) {
-                                    throw e
                                 }
-                                delay(retryDelayMillis)
-                            } finally {
-                                inputStream?.close()
+                                outputStream.flush()
                             }
+                            if (destinationFile.md5() != assetInfo.checksum) {
+                                throw Exception("Checksum mismatch.")
+                            }
+
+                            assetsExtraDataManager.installedAssetsSize =
+                                installedNeededAssetsSize
+                            val assetInfoPair = assetInfo.toAssetFile()
+                            assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
+                            trySend(
+                                AssetsInstallationState.Installing(
+                                    totalNeededAssetsSize,
+                                    installedNeededAssetsSize
+                                )
+                            )
+
+                            break
+                        } catch (e: Exception) {
+                            installedNeededAssetsSize -= progressBytes
+                            trySend(
+                                AssetsInstallationState.Installing(
+                                    totalNeededAssetsSize,
+                                    installedNeededAssetsSize
+                                )
+                            )
+
+                            // retry this single download for several times
+                            // before throwing the exception
+                            retryCount += 1
+                            if (retryCount >= maxRetryCount) {
+                                throw e
+                            }
+                            delay(retryDelayMillis)
+                        } finally {
+                            inputStream?.close()
                         }
-                    } catch (e: Exception) {
-                        send(
-                            AssetsInstallationState.Failed(e)
-                        )
-                    } finally {
-                        semaphore.release()
                     }
+                } catch (e: Exception) {
+                    trySend(
+                        AssetsInstallationState.Failed(e)
+                    )
+                    close()
+                } finally {
+                    semaphore.release()
                 }
             }
-            deferredList.awaitAll()
-
-            assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
-            assetsExtraDataManager.installedAssetsSize = 0
-            unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-
-            send(
-                AssetsInstallationState.Completed
-            )
+            deferredList.add(deferred)
         }
+        deferredList.awaitAll()
+
+        assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
+        assetsExtraDataManager.installedAssetsSize = 0
+        unitExtraDataManager.setShouldUpdateUnitsInDb(true)
+
+        trySend(
+            AssetsInstallationState.Completed
+        )
     }
 
     /**

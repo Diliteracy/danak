@@ -10,6 +10,7 @@ import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
@@ -89,11 +91,8 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     /**
-     * This method is responsible for stopping the assets installation process by cancelling all work associated with the "Constants.ASSETS_INSTALLATION_WORKERS" tag.
-     *
-     * @return Nothing
-     *
-     * @throws Exception if an error occurred while cancelling the work associated with the "Constants.ASSETS_INSTALLATION_WORKERS" tag.
+     * This method is responsible for stopping the assets installation process
+     * by cancelling all asset installation works.
      */
     fun stopAssetsInstallation() {
         workManager.cancelAllWorkByTag(Constants.ASSETS_INSTALLATION_WORKERS)
@@ -115,7 +114,7 @@ class AssetManagementViewModel @Inject constructor(
                         _error.value = null
                         _message.value = R.string.checking_necessary_asset_files
                         _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = true
+                        _isStopButtonEnabled.value = false
                         _isOfflineInstallationButtonEnabled.value = false
                         _installationProgress.value = -1f
                         _totalAssetsSize.value = 0
@@ -142,6 +141,7 @@ class AssetManagementViewModel @Inject constructor(
      * It cancels any ongoing installation work, enqueues a unique work request for
      * online installation, and updates the UI based on the work state and progress.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     fun startOnlineInstallation() {
         val onlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
@@ -160,21 +160,21 @@ class AssetManagementViewModel @Inject constructor(
             .asFlow()
             .map { it.firstOrNull() }
             .filterNotNull()
-            .onEach {
+            .mapLatest {
                 if (it.state == WorkInfo.State.SUCCEEDED) {
                     _error.value = null
                     _isRetryOnlineInstallationButtonEnabled.value = false
                     _isStopButtonEnabled.value = false
                     _isOfflineInstallationButtonEnabled.value = false
                     _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
-                    return@onEach
+                    return@mapLatest
                 } else if (it.state == WorkInfo.State.CANCELLED) {
                     _error.value = Error.Stopped
                     _isStopButtonEnabled.value = false
                     _isRetryOnlineInstallationButtonEnabled.value = true
                     _isOfflineInstallationButtonEnabled.value = true
                     stopFactSlider()
-                    return@onEach
+                    return@mapLatest
                 }
 
                 when (it.progress.getString("state")) {
@@ -221,6 +221,7 @@ class AssetManagementViewModel @Inject constructor(
      * It enqueues a unique work request for offline installation,
      * and updates the UI based on the work state and progress.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun setUpOfflineInstallationWorker() {
         val offlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
@@ -238,21 +239,21 @@ class AssetManagementViewModel @Inject constructor(
             .asFlow()
             .map { it.firstOrNull() }
             .filterNotNull()
-            .onEach {
+            .mapLatest {
                 if (it.state == WorkInfo.State.SUCCEEDED) {
                     _error.value = null
                     _isRetryOnlineInstallationButtonEnabled.value = false
                     _isStopButtonEnabled.value = false
                     _isOfflineInstallationButtonEnabled.value = false
                     _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
-                    return@onEach
+                    return@mapLatest
                 } else if (it.state == WorkInfo.State.CANCELLED) {
                     _error.value = Error.Stopped
                     _isStopButtonEnabled.value = false
                     _isRetryOnlineInstallationButtonEnabled.value = true
                     _isOfflineInstallationButtonEnabled.value = true
                     stopFactSlider()
-                    return@onEach
+                    return@mapLatest
                 }
 
                 when (it.progress.getString("state")) {
@@ -260,7 +261,7 @@ class AssetManagementViewModel @Inject constructor(
                         _error.value = null
                         _message.value = R.string.checking_necessary_asset_files
                         _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = true
+                        _isStopButtonEnabled.value = false
                         _isOfflineInstallationButtonEnabled.value = false
                         _installationProgress.value = -1f
                         _totalAssetsSize.value = 0
@@ -274,7 +275,7 @@ class AssetManagementViewModel @Inject constructor(
                         _error.value = null
                         _message.value = R.string.installing_assets_offline
                         _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = true
+                        _isStopButtonEnabled.value = false
                         _isOfflineInstallationButtonEnabled.value = false
                         _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
                         _totalAssetsSize.value = totalAssetsSize / 1024 / 1024

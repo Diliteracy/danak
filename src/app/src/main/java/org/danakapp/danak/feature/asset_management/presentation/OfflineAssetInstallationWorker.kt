@@ -20,10 +20,12 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.takeWhile
 import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
+import org.danakapp.danak.util.throttleLatest
 
 
 /**
@@ -67,13 +69,6 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
                 }
             )
         )
-        .addAction(
-            NotificationCompat.Action(
-                null,
-                applicationContext.getString(R.string.stop),
-                workManager.createCancelPendingIntent(id)
-            )
-        )
 
     /**
      * This method performs the asset installation work.
@@ -87,6 +82,8 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
         return try {
             var result: Result? = null
             installAssetsOffline()
+                .takeWhile { !isStopped }
+                .throttleLatest(1000)
                 .mapLatest {
                     when (it) {
                         InstallAssetsOffline.State.Preparing -> {
