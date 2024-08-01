@@ -67,6 +67,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
             }
         )
 
+        assetsExtraDataManager.lastRetrievedAssetsInfoVersionCode = -1
         assetsExtraDataManager.totalAssetsSize = requiredAssetsInfo.size
         assetsExtraDataManager.installedAssetsSize = 0
 
@@ -99,7 +100,7 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
                             continue
                         }
 
-                        val filename = ze!!.name
+                        val filename = ze!!.name.substringAfter("/")
                         val destinationFile = File(AssetUtils.assetsRoot, filename)
 
                         destinationFile.canonicalFile.parentFile?.mkdirs()
@@ -122,14 +123,16 @@ class DeviceStorageAssetDeliveryRepository @Inject constructor(
                     }
                     zis.close()
 
-                    assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
-                    assetsExtraDataManager.installedAssetsSize = 0
-                    assetsExtraDataManager.removeAllAssetsFromNeededAssets()
-                    unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-                    trySend(
-                        AssetsInstallationState.Completed
-                    )
-                    close()
+                    if (isActive) {
+                        assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
+                        assetsExtraDataManager.installedAssetsSize = 0
+                        assetsExtraDataManager.removeAllAssetsFromNeededAssets()
+                        unitExtraDataManager.setShouldUpdateUnitsInDb(true)
+                        trySend(
+                            AssetsInstallationState.Completed
+                        )
+                        close()
+                    }
                 } catch (e: Exception) {
                     trySend(
                         AssetsInstallationState.Failed(e)

@@ -99,13 +99,21 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     /**
+     * This method is responsible for starting assets installation.
+     */
+    fun startAssetsInstallation() {
+        startOnlineInstallation()
+        setUpOnlineInstallationListener()
+    }
+
+    /**
      * This method is responsible for starting the offline assets installation process.
      * It cancels ongoing online installation worker if there is any.
      *
      * @param zipFileUri The uri of the zip file that contains assets.
      */
     fun startOfflineInstallation(zipFileUri: Uri) {
-        workManager.cancelUniqueWork(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
+        stopAssetsInstallation()
 
         setOfflineAssetsZipFile(URI.create(zipFileUri.toString()))
             .onEach {
@@ -121,9 +129,22 @@ class AssetManagementViewModel @Inject constructor(
                         _installedAssetsSize.value = 0
                         startFactSlider()
                     }
+
                     SetOfflineAssetsZipFile.State.ZipFileSetSuccessfully -> {
-                        setUpOfflineInstallationWorker()
+                        val offlineAssetsInstallationWorkRequest =
+                            OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
+                                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
+                                .build()
+
+                        workManager.enqueueUniqueWork(
+                            Constants.ASSETS_OFFLINE_INSTALLATION_WORKER,
+                            ExistingWorkPolicy.REPLACE,
+                            offlineAssetsInstallationWorkRequest
+                        )
+
+                        setUpOfflineInstallationListener()
                     }
+
                     is SetOfflineAssetsZipFile.State.Failed -> {
                         _error.value = Error.Failed(null)
                         _isRetryOnlineInstallationButtonEnabled.value = true
@@ -139,10 +160,11 @@ class AssetManagementViewModel @Inject constructor(
     /**
      * This method is responsible for starting the online assets installation process.
      * It cancels any ongoing installation work, enqueues a unique work request for
-     * online installation, and updates the UI based on the work state and progress.
+     * online installation.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
     fun startOnlineInstallation() {
+        stopAssetsInstallation()
+
         val onlineAssetsInstallationWorkRequest =
             OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
                 .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
@@ -154,7 +176,13 @@ class AssetManagementViewModel @Inject constructor(
             ExistingWorkPolicy.REPLACE,
             onlineAssetsInstallationWorkRequest
         )
+    }
 
+    /**
+     * Sets up listener for updating ui based on online installation worker.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun setUpOnlineInstallationListener() {
         // there is zero or one worker with this name at a time
         workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
             .asFlow()
@@ -217,23 +245,10 @@ class AssetManagementViewModel @Inject constructor(
     }
 
     /**
-     * Sets up the offline installation worker.
-     * It enqueues a unique work request for offline installation,
-     * and updates the UI based on the work state and progress.
+     * Sets up listener for updating ui based on online installation worker.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun setUpOfflineInstallationWorker() {
-        val offlineAssetsInstallationWorkRequest =
-            OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
-                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
-                .build()
-
-        workManager.enqueueUniqueWork(
-            Constants.ASSETS_OFFLINE_INSTALLATION_WORKER,
-            ExistingWorkPolicy.REPLACE,
-            offlineAssetsInstallationWorkRequest
-        )
-
+    private fun setUpOfflineInstallationListener() {
         // there is zero or one worker with this name at a time
         workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_OFFLINE_INSTALLATION_WORKER)
             .asFlow()

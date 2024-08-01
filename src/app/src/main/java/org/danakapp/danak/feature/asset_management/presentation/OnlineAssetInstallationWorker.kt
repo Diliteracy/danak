@@ -27,6 +27,7 @@ import org.danakapp.danak.MainActivity
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOnline
+import org.danakapp.danak.util.throttleLatest
 
 /**
  * Represents a worker class responsible for online asset installation.
@@ -96,6 +97,7 @@ class OnlineAssetInstallationWorker @AssistedInject constructor(
             val retryDelayMillis = 10000L
             installAssetsOnline()
                 .takeWhile { !isStopped }
+                .throttleLatest(1000)
                 .mapLatest {
                     when (it) {
                         InstallAssetsOnline.State.Preparing -> {

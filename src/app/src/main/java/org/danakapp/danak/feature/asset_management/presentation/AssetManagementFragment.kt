@@ -199,7 +199,7 @@ class AssetManagementFragment : Fragment() {
         }
 
         viewModel.populateFacts(resources.getStringArray(R.array.facts).asList())
-        viewModel.startOnlineInstallation()
+        viewModel.startAssetsInstallation()
     }
 
     /**
