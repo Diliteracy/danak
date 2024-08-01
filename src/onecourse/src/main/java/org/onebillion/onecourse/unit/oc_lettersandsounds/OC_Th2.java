@@ -664,10 +664,10 @@ public class OC_Th2 extends OC_Generic_WordsEvent
             {
                 OBWord rw = (OBWord) wordComponents.get(value);
                 double startTime = OC_Generic.currentTime();
-                double timePerSyllable = duration / (double) rw.syllables().size();
+                double timePerSyllable = duration / (double) rw.syllables.size();
                 int i = 0;
                 //
-                for (OBSyllable syllable : rw.syllables())
+                for (OBSyllable syllable : rw.syllables)
                 {
                     Double currTime = OC_Generic.currentTime() - startTime;
                     Double waitTime = timePerSyllable * i - currTime;
@@ -678,7 +678,7 @@ public class OC_Th2 extends OC_Generic_WordsEvent
                     //
                     action_showMouthFrameForText(object, syllable.text, false);
                     waitForSecs(0.1);
-                    if (i < rw.syllables().size())
+                    if (i < rw.syllables.size())
                         action_showMouthFrameForText(object, syllable.text, true);
                     i++;
                 }
