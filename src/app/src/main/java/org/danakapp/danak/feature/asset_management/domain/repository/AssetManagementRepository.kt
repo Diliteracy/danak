@@ -17,4 +17,12 @@ interface AssetManagementRepository {
      * @param zipFileURI The URI of the zip file.
      */
     fun setOfflineAssetsZipFile(zipFileURI: URI)
+
+    /**
+     * Checks if given file's checksum match the required offline assets installation's zip file.
+     *
+     * @param zipFileURI The URI of the zip file.
+     * @return True if the checksum is matched with required one, false otherwise.
+     */
+    suspend fun isOfflineAssetsZipFileChecksumMatch(zipFileURI: URI): Boolean
 }

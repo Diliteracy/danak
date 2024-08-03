@@ -26,8 +26,14 @@ class SetOfflineAssetsZipFile @Inject constructor(
     operator fun invoke(zipFileURI: URI) = flow {
         try {
             emit(State.Loading)
-            assetManagementRepository.setOfflineAssetsZipFile(zipFileURI)
-            emit(State.ZipFileSetSuccessfully)
+            val isChecksumMatch =
+                assetManagementRepository.isOfflineAssetsZipFileChecksumMatch(zipFileURI)
+            if (isChecksumMatch) {
+                assetManagementRepository.setOfflineAssetsZipFile(zipFileURI)
+                emit(State.ZipFileSetSuccessfully)
+            } else {
+                emit(State.ZipFileChecksumMismatched)
+            }
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
@@ -40,6 +46,7 @@ class SetOfflineAssetsZipFile @Inject constructor(
     sealed class State {
         object Loading : State()
         object ZipFileSetSuccessfully : State()
+        object ZipFileChecksumMismatched : State()
         data class Failed(val throwable: Throwable) : State()
     }
 }

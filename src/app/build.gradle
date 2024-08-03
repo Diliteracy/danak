@@ -66,6 +66,7 @@ android {
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + secretProperties['APPMETRICA_API_KEY'] + '"'
             buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + secretProperties['PROGRESS_PASSWORD'] + '"'
             buildConfigField 'String', 'REGISTER_PASSWORD', '"' + secretProperties['REGISTER_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_ZIP_FILE_CHECKSUM', '"' + secretProperties['ASSETS_ZIP_FILE_CHECKSUM'] + '"'
         }
         ChildDev {
             applicationId 'org.kcis.savadd.child_dev_fa'
@@ -79,6 +80,7 @@ android {
             buildConfigField 'String', 'APPMETRICA_API_KEY', '"' + secretProperties['APPMETRICA_API_KEY'] + '"'
             buildConfigField 'String', 'PROGRESS_PASSWORD', '"' + secretProperties['PROGRESS_PASSWORD'] + '"'
             buildConfigField 'String', 'REGISTER_PASSWORD', '"' + secretProperties['REGISTER_PASSWORD'] + '"'
+            buildConfigField 'String', 'ASSETS_ZIP_FILE_CHECKSUM', '"' + secretProperties['ASSETS_ZIP_FILE_CHECKSUM'] + '"'
         }
     }
 

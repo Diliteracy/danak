@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.takeWhile
+import org.danakapp.danak.R
 import org.danakapp.danak.feature.asset_management.domain.usecase.InstallAssetsOffline
 import org.danakapp.danak.util.throttleLatest
 
@@ -129,7 +130,7 @@ class OfflineAssetInstallationWorker @AssistedInject constructor(
                 "state",
                 InstallAssetsOffline.State.Failed::class.simpleName
             )
-            .putString("errorMessage", throwable.localizedMessage)
+            .putString("errorMessage", applicationContext.getString(R.string.error_install_assets))
             .build()
         setProgress(data)
     }

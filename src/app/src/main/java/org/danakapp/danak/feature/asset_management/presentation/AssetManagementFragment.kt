@@ -20,6 +20,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import kotlin.math.roundToInt
@@ -159,6 +160,13 @@ class AssetManagementFragment : Fragment() {
                             val errorMessage = when (it) {
                                 AssetManagementViewModel.Error.Stopped -> {
                                     getString(R.string.assets_installation_stopped)
+                                }
+
+                                AssetManagementViewModel.Error.OfflineZipFileMismatched -> {
+                                    getString(
+                                        R.string.error_offline_zip_file_mismatch,
+                                        BuildConfig.VERSION_NAME
+                                    )
                                 }
 
                                 is AssetManagementViewModel.Error.Failed -> {

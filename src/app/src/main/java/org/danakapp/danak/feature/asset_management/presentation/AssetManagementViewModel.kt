@@ -10,18 +10,16 @@ import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -80,6 +78,10 @@ class AssetManagementViewModel @Inject constructor(
     private val facts = mutableListOf<String>()
     private var factJob: Job? = null
 
+    private var onlineInstallationListenerJob: Job? = null
+    private var offlineInstallationListenerJob: Job? = null
+    private var offlineInstallationCheckerJob: Job? = null
+
     /**
      * Populates facts to show while assets installation is running.
      *
@@ -103,7 +105,6 @@ class AssetManagementViewModel @Inject constructor(
      */
     fun startAssetsInstallation() {
         startOnlineInstallation()
-        setUpOnlineInstallationListener()
     }
 
     /**
@@ -115,46 +116,59 @@ class AssetManagementViewModel @Inject constructor(
     fun startOfflineInstallation(zipFileUri: Uri) {
         stopAssetsInstallation()
 
-        setOfflineAssetsZipFile(URI.create(zipFileUri.toString()))
-            .onEach {
-                when (it) {
-                    SetOfflineAssetsZipFile.State.Loading -> {
-                        _error.value = null
-                        _message.value = R.string.checking_necessary_asset_files
-                        _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = false
-                        _isOfflineInstallationButtonEnabled.value = false
-                        _installationProgress.value = -1f
-                        _totalAssetsSize.value = 0
-                        _installedAssetsSize.value = 0
-                        startFactSlider()
-                    }
+        offlineInstallationCheckerJob = viewModelScope.launch {
+            tearDownOnlineInstallationListener()
+            tearDownOfflineInstallationListener()
 
-                    SetOfflineAssetsZipFile.State.ZipFileSetSuccessfully -> {
-                        val offlineAssetsInstallationWorkRequest =
-                            OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
-                                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
-                                .build()
+            setOfflineAssetsZipFile(URI.create(zipFileUri.toString()))
+                .collectLatest {
+                    ensureActive()
+                    when (it) {
+                        SetOfflineAssetsZipFile.State.Loading -> {
+                            _error.value = null
+                            _message.value = R.string.checking_necessary_asset_files
+                            _isRetryOnlineInstallationButtonEnabled.value = false
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = false
+                            _installationProgress.value = -1f
+                            _totalAssetsSize.value = 0
+                            _installedAssetsSize.value = 0
+                            startFactSlider()
+                        }
 
-                        workManager.enqueueUniqueWork(
-                            Constants.ASSETS_OFFLINE_INSTALLATION_WORKER,
-                            ExistingWorkPolicy.REPLACE,
-                            offlineAssetsInstallationWorkRequest
-                        )
+                        SetOfflineAssetsZipFile.State.ZipFileSetSuccessfully -> {
+                            val offlineAssetsInstallationWorkRequest =
+                                OneTimeWorkRequest.Builder(OfflineAssetInstallationWorker::class.java)
+                                    .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
+                                    .build()
 
-                        setUpOfflineInstallationListener()
-                    }
+                            workManager.enqueueUniqueWork(
+                                Constants.ASSETS_OFFLINE_INSTALLATION_WORKER,
+                                ExistingWorkPolicy.REPLACE,
+                                offlineAssetsInstallationWorkRequest
+                            )
 
-                    is SetOfflineAssetsZipFile.State.Failed -> {
-                        _error.value = Error.Failed(null)
-                        _isRetryOnlineInstallationButtonEnabled.value = true
-                        _isStopButtonEnabled.value = false
-                        _isOfflineInstallationButtonEnabled.value = true
-                        stopFactSlider()
+                            setUpOfflineInstallationListener()
+                        }
+
+                        SetOfflineAssetsZipFile.State.ZipFileChecksumMismatched -> {
+                            _error.value = Error.OfflineZipFileMismatched
+                            _isRetryOnlineInstallationButtonEnabled.value = true
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = true
+                            stopFactSlider()
+                        }
+
+                        is SetOfflineAssetsZipFile.State.Failed -> {
+                            _error.value = Error.Failed(null)
+                            _isRetryOnlineInstallationButtonEnabled.value = true
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = true
+                            stopFactSlider()
+                        }
                     }
                 }
-            }
-            .launchIn(viewModelScope)
+        }
     }
 
     /**
@@ -165,149 +179,183 @@ class AssetManagementViewModel @Inject constructor(
     fun startOnlineInstallation() {
         stopAssetsInstallation()
 
-        val onlineAssetsInstallationWorkRequest =
-            OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
-                .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
-                .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
-                .build()
+        viewModelScope.launch {
+            tearDownOnlineInstallationListener()
+            tearDownOfflineInstallationListener()
 
-        workManager.enqueueUniqueWork(
-            Constants.ASSETS_ONLINE_INSTALLATION_WORKER,
-            ExistingWorkPolicy.REPLACE,
-            onlineAssetsInstallationWorkRequest
-        )
+            val onlineAssetsInstallationWorkRequest =
+                OneTimeWorkRequest.Builder(OnlineAssetInstallationWorker::class.java)
+                    .addTag(Constants.ASSETS_INSTALLATION_WORKERS)
+                    .setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.SECONDS)
+                    .build()
+
+            workManager.enqueueUniqueWork(
+                Constants.ASSETS_ONLINE_INSTALLATION_WORKER,
+                ExistingWorkPolicy.REPLACE,
+                onlineAssetsInstallationWorkRequest
+            )
+
+            setUpOnlineInstallationListener()
+        }
     }
 
     /**
      * Sets up listener for updating ui based on online installation worker.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun setUpOnlineInstallationListener() {
         // there is zero or one worker with this name at a time
-        workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
-            .asFlow()
-            .map { it.firstOrNull() }
-            .filterNotNull()
-            .mapLatest {
-                if (it.state == WorkInfo.State.SUCCEEDED) {
-                    _error.value = null
-                    _isRetryOnlineInstallationButtonEnabled.value = false
-                    _isStopButtonEnabled.value = false
-                    _isOfflineInstallationButtonEnabled.value = false
-                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
-                    return@mapLatest
-                } else if (it.state == WorkInfo.State.CANCELLED) {
-                    _error.value = Error.Stopped
-                    _isStopButtonEnabled.value = false
-                    _isRetryOnlineInstallationButtonEnabled.value = true
-                    _isOfflineInstallationButtonEnabled.value = true
-                    stopFactSlider()
-                    return@mapLatest
-                }
+        onlineInstallationListenerJob = viewModelScope.launch {
+            workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_ONLINE_INSTALLATION_WORKER)
+                .asFlow()
+                .map { it.firstOrNull() }
+                .filterNotNull()
+                .collectLatest {
+                    ensureActive()
 
-                when (it.progress.getString("state")) {
-                    InstallAssetsOnline.State.Preparing::class.simpleName -> {
+                    if (it.state == WorkInfo.State.SUCCEEDED) {
                         _error.value = null
-                        _message.value = R.string.checking_necessary_asset_files
                         _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = true
-                        _isOfflineInstallationButtonEnabled.value = true
-                        _installationProgress.value = -1f
-                        _totalAssetsSize.value = 0
-                        _installedAssetsSize.value = 0
-                        startFactSlider()
-                    }
-
-                    InstallAssetsOnline.State.Installing::class.simpleName -> {
-                        val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
-                        val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
-                        _error.value = null
-                        _message.value = R.string.installing_assets_online
-                        _isRetryOnlineInstallationButtonEnabled.value = false
-                        _isStopButtonEnabled.value = true
-                        _isOfflineInstallationButtonEnabled.value = true
-                        _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
-                        _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
-                        _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
-                        startFactSlider()
-                    }
-
-                    InstallAssetsOnline.State.Failed::class.simpleName -> {
-                        val errorMessage = it.progress.getString("errorMessage")
-                        _error.value = Error.Failed(errorMessage)
-                        _isRetryOnlineInstallationButtonEnabled.value = true
                         _isStopButtonEnabled.value = false
+                        _isOfflineInstallationButtonEnabled.value = false
+                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                        return@collectLatest
+                    } else if (it.state == WorkInfo.State.CANCELLED) {
+                        _error.value = Error.Stopped
+                        _isStopButtonEnabled.value = false
+                        _isRetryOnlineInstallationButtonEnabled.value = true
                         _isOfflineInstallationButtonEnabled.value = true
                         stopFactSlider()
+                        return@collectLatest
+                    }
+
+                    when (it.progress.getString("state")) {
+                        InstallAssetsOnline.State.Preparing::class.simpleName -> {
+                            _error.value = null
+                            _message.value = R.string.checking_necessary_asset_files
+                            _isRetryOnlineInstallationButtonEnabled.value = false
+                            _isStopButtonEnabled.value = true
+                            _isOfflineInstallationButtonEnabled.value = true
+                            _installationProgress.value = -1f
+                            _totalAssetsSize.value = 0
+                            _installedAssetsSize.value = 0
+                            startFactSlider()
+                        }
+
+                        InstallAssetsOnline.State.Installing::class.simpleName -> {
+                            val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
+                            val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
+                            _error.value = null
+                            _message.value = R.string.installing_assets_online
+                            _isRetryOnlineInstallationButtonEnabled.value = false
+                            _isStopButtonEnabled.value = true
+                            _isOfflineInstallationButtonEnabled.value = true
+                            _installationProgress.value =
+                                installedAssetsSize * 100f / totalAssetsSize
+                            _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
+                            _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
+                            startFactSlider()
+                        }
+
+                        InstallAssetsOnline.State.Failed::class.simpleName -> {
+                            val errorMessage = it.progress.getString("errorMessage")
+                            _error.value = Error.Failed(errorMessage)
+                            _isRetryOnlineInstallationButtonEnabled.value = true
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = true
+                            stopFactSlider()
+                        }
                     }
                 }
-            }.launchIn(viewModelScope)
+        }
     }
 
     /**
      * Sets up listener for updating ui based on online installation worker.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
     private fun setUpOfflineInstallationListener() {
         // there is zero or one worker with this name at a time
-        workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_OFFLINE_INSTALLATION_WORKER)
-            .asFlow()
-            .map { it.firstOrNull() }
-            .filterNotNull()
-            .mapLatest {
-                if (it.state == WorkInfo.State.SUCCEEDED) {
-                    _error.value = null
-                    _isRetryOnlineInstallationButtonEnabled.value = false
-                    _isStopButtonEnabled.value = false
-                    _isOfflineInstallationButtonEnabled.value = false
-                    _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
-                    return@mapLatest
-                } else if (it.state == WorkInfo.State.CANCELLED) {
-                    _error.value = Error.Stopped
-                    _isStopButtonEnabled.value = false
-                    _isRetryOnlineInstallationButtonEnabled.value = true
-                    _isOfflineInstallationButtonEnabled.value = true
-                    stopFactSlider()
-                    return@mapLatest
-                }
+        offlineInstallationListenerJob = viewModelScope.launch {
+            workManager.getWorkInfosForUniqueWorkLiveData(Constants.ASSETS_OFFLINE_INSTALLATION_WORKER)
+                .asFlow()
+                .map { it.firstOrNull() }
+                .filterNotNull()
+                .collectLatest {
+                    ensureActive()
 
-                when (it.progress.getString("state")) {
-                    InstallAssetsOffline.State.Preparing::class.simpleName -> {
+                    if (it.state == WorkInfo.State.SUCCEEDED) {
                         _error.value = null
-                        _message.value = R.string.checking_necessary_asset_files
                         _isRetryOnlineInstallationButtonEnabled.value = false
                         _isStopButtonEnabled.value = false
                         _isOfflineInstallationButtonEnabled.value = false
-                        _installationProgress.value = -1f
-                        _totalAssetsSize.value = 0
-                        _installedAssetsSize.value = 0
-                        startFactSlider()
-                    }
-
-                    InstallAssetsOffline.State.Installing::class.simpleName -> {
-                        val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
-                        val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
-                        _error.value = null
-                        _message.value = R.string.installing_assets_offline
-                        _isRetryOnlineInstallationButtonEnabled.value = false
+                        _uiEvents.send(UiEvents.AssetsInstallationFinishedSuccessfully)
+                        return@collectLatest
+                    } else if (it.state == WorkInfo.State.CANCELLED) {
+                        _error.value = Error.Stopped
                         _isStopButtonEnabled.value = false
-                        _isOfflineInstallationButtonEnabled.value = false
-                        _installationProgress.value = installedAssetsSize * 100f / totalAssetsSize
-                        _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
-                        _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
-                        startFactSlider()
-                    }
-
-                    InstallAssetsOffline.State.Failed::class.simpleName -> {
-                        val errorMessage = it.progress.getString("errorMessage")
-                        _error.value = Error.Failed(errorMessage)
                         _isRetryOnlineInstallationButtonEnabled.value = true
-                        _isStopButtonEnabled.value = false
                         _isOfflineInstallationButtonEnabled.value = true
                         stopFactSlider()
+                        return@collectLatest
+                    }
+
+                    when (it.progress.getString("state")) {
+                        InstallAssetsOffline.State.Preparing::class.simpleName -> {
+                            _error.value = null
+                            _message.value = R.string.checking_necessary_asset_files
+                            _isRetryOnlineInstallationButtonEnabled.value = false
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = false
+                            _installationProgress.value = -1f
+                            _totalAssetsSize.value = 0
+                            _installedAssetsSize.value = 0
+                            startFactSlider()
+                        }
+
+                        InstallAssetsOffline.State.Installing::class.simpleName -> {
+                            val totalAssetsSize = it.progress.getLong("totalAssetsSize", 0)
+                            val installedAssetsSize = it.progress.getLong("installedAssetsSize", 0)
+                            _error.value = null
+                            _message.value = R.string.installing_assets_offline
+                            _isRetryOnlineInstallationButtonEnabled.value = false
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = false
+                            _installationProgress.value =
+                                installedAssetsSize * 100f / totalAssetsSize
+                            _totalAssetsSize.value = totalAssetsSize / 1024 / 1024
+                            _installedAssetsSize.value = installedAssetsSize / 1024 / 1024
+                            startFactSlider()
+                        }
+
+                        InstallAssetsOffline.State.Failed::class.simpleName -> {
+                            val errorMessage = it.progress.getString("errorMessage")
+                            _error.value = Error.Failed(errorMessage)
+                            _isRetryOnlineInstallationButtonEnabled.value = true
+                            _isStopButtonEnabled.value = false
+                            _isOfflineInstallationButtonEnabled.value = true
+                            stopFactSlider()
+                        }
                     }
                 }
-            }.launchIn(viewModelScope)
+        }
+    }
+
+    /**
+     * Tears down listener for updating ui based on online installation worker.
+     */
+    private suspend fun tearDownOnlineInstallationListener() {
+        onlineInstallationListenerJob?.cancelAndJoin()
+        onlineInstallationListenerJob = null
+    }
+
+    /**
+     * Tears down listener for updating ui based on offline installation worker.
+     */
+    private suspend fun tearDownOfflineInstallationListener() {
+        offlineInstallationListenerJob?.cancelAndJoin()
+        offlineInstallationListenerJob = null
+
+        offlineInstallationCheckerJob?.cancelAndJoin()
+        offlineInstallationCheckerJob = null
     }
 
     /**
@@ -342,6 +390,7 @@ class AssetManagementViewModel @Inject constructor(
 
     sealed class Error {
         object Stopped : Error()
+        object OfflineZipFileMismatched : Error()
         data class Failed(val errorMessage: String?) : Error()
     }
 }
