@@ -1,5 +1,7 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -20,10 +22,7 @@ import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
@@ -41,13 +40,11 @@ import javax.inject.Inject
  * Http2AssetDeliveryRepository is an implementation of AssetDeliveryRepository
  * that retrieves assets from an HTTP2 server.
  *
- * @param assetApiService An instance of AssetApiService used to authenticate the asset downloader
  * @param downloadService An instance of DownloadService used to download the assets
  * @param assetsExtraDataManager An instance of AssetsExtraDataManager used to manage the extra data related to assets
  * @param unitExtraDataManager An instance of UnitExtraDataManager used to manage the extra data related to units
  */
 class Http2AssetDeliveryRepository @Inject constructor(
-    @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
     private val assetsExtraDataManager: AssetsExtraDataManager,
     private val unitExtraDataManager: UnitExtraDataManager
@@ -59,7 +56,6 @@ class Http2AssetDeliveryRepository @Inject constructor(
      * @return The delivery type of the assets
      */
     override fun getAssetsDeliveryType() = AssetsDeliveryType.HTTP2
-
 
     /**
      * Retrieves the information of the assets from the HTTP2 server.
@@ -85,21 +81,12 @@ class Http2AssetDeliveryRepository @Inject constructor(
             )
         }
 
-        // retrieve and cache required assets for current version code from server.
-        val assetDownloaderToken = assetApiService.authenticateAssetDownloader(
-            AssetDownloaderCredentialDto(
-                userName = BuildConfig.ASSETS_API_USERNAME,
-                password = BuildConfig.ASSETS_API_PASSWORD
-            )
-        ).token
-        val requiredAssetsInfo = assetApiService.getAssetsInfo(
-            token = "Bearer $assetDownloaderToken",
-            versionCode = currentVersionCode
-        )
-
-        if (requiredAssetsInfo.files.isEmpty()) {
-            throw Exception("Cannot retrieve required assets.")
-        }
+        val assetsInfoString = AssetUtils.readTextFileFromApkAssets(
+            fileName = "D_$currentVersionCode.json"
+        ) ?: throw Exception("Assets info json file not found.")
+        val gson = Gson()
+        val type = object : TypeToken<RequiredAssetsInfoDto>() {}.type
+        val requiredAssetsInfo = gson.fromJson<RequiredAssetsInfoDto>(assetsInfoString, type)
 
         assetsExtraDataManager.removeAllAssetsFromRequiredAssets()
         assetsExtraDataManager.addAssetsToRequiredAssets(
