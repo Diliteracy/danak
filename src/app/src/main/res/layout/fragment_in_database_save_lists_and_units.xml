@@ -14,7 +14,7 @@
         app:layout_constraintBottom_toTopOf="@id/progress_circular"
         app:layout_constraintVertical_chainStyle="packed"
         android:text="@string/finishing_installation"
-        style="@style/TextAppearance.Material3.HeadlineSmall"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
         android:layout_marginBottom="16dp"/>
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
