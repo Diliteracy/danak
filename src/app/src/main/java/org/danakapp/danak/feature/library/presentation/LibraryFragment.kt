@@ -27,6 +27,7 @@ import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.LibraryMenu
 import org.onebillion.opengl.OBGLView
@@ -79,7 +80,7 @@ class LibraryFragment : Fragment() {
                     nightViewModel.uiEvents.collectLatest {
                         when (it) {
                             NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     LibraryFragmentDirections.actionGlobalNightFragment(
                                         args.sessionData
                                     )
@@ -93,7 +94,7 @@ class LibraryFragment : Fragment() {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     LibraryFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
@@ -130,7 +131,7 @@ class LibraryFragment : Fragment() {
                                         )
                                     }
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     LibraryFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
                                         args.sessionData,

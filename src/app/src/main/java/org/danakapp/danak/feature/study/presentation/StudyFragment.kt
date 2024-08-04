@@ -30,6 +30,7 @@ import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.StudyMenu
 import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsQuestion
@@ -89,7 +90,7 @@ class StudyFragment : Fragment() {
             args.sessionData.activeUser!!.lastName
         )
         settingsButton.setOnClickListener {
-            findNavController().navigate(
+            findNavController().navigateSafely(
                 StudyFragmentDirections.actionGlobalSettingsFragment(
                     args.sessionData,
                     arrayOf(
@@ -111,7 +112,7 @@ class StudyFragment : Fragment() {
                     nightViewModel.uiEvents.collectLatest {
                         when (it) {
                             NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     StudyFragmentDirections.actionGlobalNightFragment(
                                         args.sessionData
                                     )
@@ -126,7 +127,7 @@ class StudyFragment : Fragment() {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     StudyFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
@@ -153,7 +154,7 @@ class StudyFragment : Fragment() {
                             }
 
                             is StudyViewModel.UiEvents.StudyCompleted -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     StudyFragmentDirections.actionStudyFragmentToReviewFragment(
                                         args.sessionData,
                                         true
@@ -163,7 +164,7 @@ class StudyFragment : Fragment() {
 
                             is StudyViewModel.UiEvents.ReadyForStudyUnit -> {
                                 if (nightViewModel.isNightTime()) {
-                                    findNavController().navigate(
+                                    findNavController().navigateSafely(
                                         StudyFragmentDirections.actionGlobalNightFragment(
                                             args.sessionData
                                         )
@@ -240,7 +241,7 @@ class StudyFragment : Fragment() {
                                         viewModel.submitUserProgress()
                                     }
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     StudyFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
                                         sessionData = args.sessionData,

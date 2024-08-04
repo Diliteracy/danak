@@ -25,6 +25,7 @@ import org.danakapp.danak.R
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.SplashScreenMenu
 import org.onebillion.opengl.OBGLView
@@ -81,7 +82,7 @@ class HomeFragment : Fragment() {
             args.sessionData.activeUser!!.lastName
         )
         settingsButton.setOnClickListener {
-            findNavController().navigate(
+            findNavController().navigateSafely(
                 HomeFragmentDirections.actionGlobalSettingsFragment(
                     args.sessionData,
                     buildList {
@@ -106,7 +107,7 @@ class HomeFragment : Fragment() {
                     nightViewModel.uiEvents.collectLatest {
                         when (it) {
                             NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     HomeFragmentDirections.actionGlobalNightFragment(
                                         args.sessionData
                                     )
@@ -121,7 +122,7 @@ class HomeFragment : Fragment() {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     HomeFragmentDirections.actionGlobalBatteryFragment(sessionData = args.sessionData)
                                 )
                             }
@@ -134,7 +135,7 @@ class HomeFragment : Fragment() {
                     viewModel.uiEvents.collectLatest { event ->
                         when (event) {
                             is HomeViewModel.HomeUiEvents.UserReadyForStudy -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     HomeFragmentDirections
                                         .actionHomeFragmentToStudyFragment(args.sessionData)
                                 )

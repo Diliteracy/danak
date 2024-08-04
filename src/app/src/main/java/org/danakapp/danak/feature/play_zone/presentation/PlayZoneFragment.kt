@@ -27,6 +27,7 @@ import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.PlayZoneMenu
 import org.onebillion.opengl.OBGLView
@@ -76,7 +77,7 @@ class PlayZoneFragment : Fragment() {
                     nightViewModel.uiEvents.collectLatest {
                         when (it) {
                             NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     PlayZoneFragmentDirections.actionGlobalNightFragment(
                                         args.sessionData
                                     )
@@ -90,7 +91,7 @@ class PlayZoneFragment : Fragment() {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     PlayZoneFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
@@ -123,7 +124,7 @@ class PlayZoneFragment : Fragment() {
                                         menu.resetCircleButtonStatus()
                                     }
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     PlayZoneFragmentDirections.actionPlayZoneFragmentToLibraryFragment(
                                         args.sessionData
                                     )
@@ -155,7 +156,7 @@ class PlayZoneFragment : Fragment() {
                                         viewModel.saveNewMedia(mediaData)
                                     }
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     PlayZoneFragmentDirections.actionGlobalUnitFragment(
                                         unitId = it.unitId,
                                         sessionData = args.sessionData,

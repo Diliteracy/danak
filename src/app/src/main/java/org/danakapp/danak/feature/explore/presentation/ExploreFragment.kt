@@ -29,6 +29,7 @@ import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.GridMenu
 import org.onebillion.opengl.OBGLView
@@ -90,7 +91,7 @@ class ExploreFragment : Fragment() {
             args.sessionData.activeUser!!.lastName
         )
         settingsButton.setOnClickListener {
-            findNavController().navigate(
+            findNavController().navigateSafely(
                 ExploreFragmentDirections.actionGlobalSettingsFragment(
                     args.sessionData,
                     arrayOf(
@@ -112,7 +113,7 @@ class ExploreFragment : Fragment() {
                     nightViewModel.uiEvents.collectLatest {
                         when (it) {
                             NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionGlobalNightFragment(
                                         args.sessionData
                                     )
@@ -126,7 +127,7 @@ class ExploreFragment : Fragment() {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionGlobalBatteryFragment(
                                         args.sessionData
                                     )
@@ -160,7 +161,7 @@ class ExploreFragment : Fragment() {
                                     )
                                     menu.makeMenuClickable()
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
                                         args.sessionData,
@@ -180,7 +181,7 @@ class ExploreFragment : Fragment() {
                                         menu.sayReturnedFromPlayZoneMenu()
                                     }
                                 }
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionExploreFragmentToPlayZoneFragment(
                                         args.sessionData
                                     )

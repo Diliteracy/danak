@@ -12,6 +12,7 @@ import com.google.android.material.button.MaterialButton
 import dagger.hilt.android.AndroidEntryPoint
 import org.danakapp.danak.R
 import org.danakapp.danak.util.findNavControllerById
+import org.danakapp.danak.util.navigateSafely
 
 @AndroidEntryPoint
 class AdvancedSettingsFragment : Fragment() {
@@ -36,22 +37,22 @@ class AdvancedSettingsFragment : Fragment() {
             findNavController().popBackStack()
         }
         manageUserButton.setOnClickListener {
-            findNavControllerById(R.id.nav_host_fragment).navigate(
+            findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                 SettingsFragmentDirections.actionGlobalUserManagementFragment(args.sessionData)
             )
         }
         manageListButton.setOnClickListener {
-            findNavControllerById(R.id.nav_host_fragment).navigate(
+            findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                 SettingsFragmentDirections.actionGlobalListManagementFragment(args.sessionData)
             )
         }
         exploreUnitsButton.setOnClickListener {
-            findNavControllerById(R.id.nav_host_fragment).navigate(
+            findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                 SettingsFragmentDirections.actionGlobalExploreFragment(args.sessionData)
             )
         }
         mediaManagerButton.setOnClickListener {
-            findNavControllerById(R.id.nav_host_fragment).navigate(
+            findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                 SettingsFragmentDirections.actionGlobalMediaManager(args.sessionData)
             )
         }
