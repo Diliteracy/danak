@@ -118,15 +118,11 @@ class UserManagementViewModel @Inject constructor(
      * Retrieves the users data.
      */
     fun retrieveUsers() {
-        getUsers().onEach {
-            when (it) {
+        getUsers().onEach { state ->
+            when (state) {
                 is GetUsers.State.Succeed -> {
-                    if (it.users.isEmpty()) {
-                        _finishButtonVisible.value = false
-                    } else {
-                        _finishButtonVisible.value = true
-                        _users.value = it.users
-                    }
+                    _users.value = state.users
+                    _finishButtonVisible.value = state.users.any { it.isActive }
                 }
 
                 GetUsers.State.Loading -> {}
