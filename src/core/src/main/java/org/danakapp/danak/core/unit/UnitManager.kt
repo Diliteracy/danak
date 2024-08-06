@@ -106,6 +106,18 @@ class UnitManager(
             // list not found in database. add it
             loadList(jsonListEntity, type, jsonFileName)
         }
+
+        // remove lists which are in database but doesn't have a json file
+        val databaseLists = when (type) {
+            ListTypeEntity.STUDY -> database.listDAO().getStudyLists()
+            ListTypeEntity.LIBRARY -> database.listDAO().getLibraryLists()
+            ListTypeEntity.PLAY_ZONE -> database.listDAO().getPlayZoneLists()
+        } ?: emptyList()
+        for (list in databaseLists) {
+            if (list!!.name !in allFiles.map { FilenameUtils.getBaseName(it.name) }) {
+                database.listDAO().deleteList(list.id)
+            }
+        }
     }
 
     /**
@@ -159,7 +171,8 @@ class UnitManager(
         jsonFileName: String
     ) {
         val listEntity = ListEntity(
-            jsonFileName, jsonListEntity.token.toString(),
+            jsonFileName,
+            jsonListEntity.token.toString(),
             type,
             jsonListEntity.name,
             jsonListEntity.order,

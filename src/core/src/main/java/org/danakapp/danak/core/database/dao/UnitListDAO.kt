@@ -1,6 +1,7 @@
 package org.danakapp.danak.core.database.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -62,7 +63,4 @@ interface UnitListDAO {
                 "WHERE listId = :listId AND step <= :endStepInclusive"
     )
     suspend fun getStudyUnits(listId: Long, endStepInclusive: Int): List<UnitEntity>
-
-    @Query("SELECT * FROM UnitListEntity WHERE listId = :listId")
-    fun getUnitsByListId(listId: Long): List<UnitListEntity?>?
 }

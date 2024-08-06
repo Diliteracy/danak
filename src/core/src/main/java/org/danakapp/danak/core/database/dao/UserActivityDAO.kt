@@ -70,7 +70,5 @@ interface UserActivityDAO {
                   WHERE S.id = UserActivityEntity.unitListId
                         AND userId = :userId                        AND listId = :listId)"""
     )
-    suspend fun clearUserActivity(userId: Long, listId: Long) //
-    //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")
-    //    List<OccurrenceEntity> getHowManyOfEachListExistInUnitList(long userId);
+    suspend fun clearUserActivity(userId: Long, listId: Long)
 }
