@@ -838,5 +838,61 @@
         "showBack": "",
         "catAudio": "",
         "ubIndex": "4476"
+    },
+    {
+        "id": "SMY",
+        "target": "OC_GridAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "grec/mode=syllable/presenter=true/example=true/size=4,3/targets=isyl_ثا,isyl_ثـَ,isyl_ثو,isyl_ثیـ,isyl_ثی,isyl_ثِـ,isyl_ثِه,isyl_ثـُ,isyl_ثِب,isyl_ثَم,isyl_ثُر,isyl_ثار,isyl_ثِش,isyl_ثُل,isyl_ثِر/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "3834"
+    },
+    {
+        "id": "ByC",
+        "target": "OC_GridAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "grec/mode=syllable/example=false/size=4,3/targets=isyl_را,isyl_رَ,isyl_رو,isyl_ریـ,isyl_ری,isyl_رِ,isyl_رِه,isyl_رُ,isyl_ری,isyl_رِم,isyl_رُس,isyl_راد,isyl_رَب,isyl_رَگ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "4140"
+    },
+    {
+        "id": "LVE",
+        "target": "OC_GridAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "grec/mode=syllable/presenter=false/example=false/size=4,3/targets=isyl_جا,isyl_جَـ,isyl_جو,isyl_جیـ,isyl_جی,isyl_جِـ,isyl_جِه,isyl_جُـ,isyl_جِب,isyl_جَم,isyl_جُر,isyl_جان,isyl_جوش,isyl_جور,isyl_جَر/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "3852"
+    },
+    {
+        "id": "lop",
+        "target": "OC_GridAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "grec/mode=syllable/example=false/size=4,3/targets=isyl_چا,isyl_چَـ,isyl_چو,isyl_چیـ,isyl_چی,isyl_چِـ,isyl_چِه,isyl_چُـ,isyl_چُم,isyl_چِر,isyl_چار,isyl_چُش,isyl_چور,isyl_چَر/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "4010"
     }
 ]
