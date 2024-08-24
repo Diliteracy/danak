@@ -52,11 +52,10 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
     {
         if (questions == null) return;
         //
-        int totalParameters = filterControls("label.*").size();
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
         String letterCase = (String) exerciseData.get(kLetterCase);
-        for (int i = 0; i < totalParameters; i++)
+        for (int i = 0; i < currentQuestion.distractors.size(); i++)
         {
             OBControl labelBox = objectDict.get(String.format("label%s", i + 1));
             String letterName = currentQuestion.distractors.get(i);
@@ -76,6 +75,7 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
             attachControl(letterLabel);
             detachControl(labelBox);
         }
+        deleteControls("label.*");
     }
 
 
@@ -118,14 +118,12 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
         allParameters.addAll(availableParameters.keySet());
         //
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
-        int possibleAnswerCount = Integer.parseInt((String) exerciseData.get(kTotalAvailableOptions));
+        int possibleAnswerCount = Math.min(
+                allParameters.size(),
+                Integer.parseInt((String) exerciseData.get(kTotalAvailableOptions))
+        );
         String letterCase = (String) exerciseData.get(kLetterCase);
         //
-        if (allParameters.size() < possibleAnswerCount)
-        {
-            OBLogger.log("OC_Diagnostics_TouchCorrectLetter:generateQuestionsForExercise --> ERROR: not enough parameters to run this exercise [%s]", eventUUID);
-            return null;
-        }
         OBXMLManager xmlManager = new OBXMLManager();
         OBXMLNode letterExclusionsXML = xmlManager.parseFile(AssetUtils.INSTANCE.getInputStreamForPath(getLocalPath("_letter_exclusions.xml"))).get(0);
         List<List<String>> letterExclusions = new ArrayList<>();
