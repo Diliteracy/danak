@@ -37,6 +37,8 @@ class UnitManager(
      * The loadUnits method loads units from JSON files and inserts them into the database.
      */
     private suspend fun loadUnits() {
+        database.unitDAO().deleteAllUnits()
+
         val unitsDirectory = File(masterlistsDirectory, unitsPrefix)
         val allFiles = FileUtils
             .listFiles(unitsDirectory, arrayOf("json"), true)
