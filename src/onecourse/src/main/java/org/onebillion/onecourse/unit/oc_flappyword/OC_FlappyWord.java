@@ -28,7 +28,6 @@ import org.onebillion.word.OBWord;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -65,6 +64,8 @@ public class OC_FlappyWord extends OC_SectionController
     OBControl nest;
     boolean letterMode;
     List<Integer> scoresList;
+    private OBPath pictureBackground;
+    private OBControl picture;
 
     public void prepare()
     {
@@ -81,6 +82,10 @@ public class OC_FlappyWord extends OC_SectionController
         super.prepare();
         loadFingers();
         loadEvent("master");
+
+        pictureBackground = (OBPath)objectDict.get("image_box");
+        pictureBackground.sizeToBoundingBoxIncludingStroke();
+
         letterMode = parameters.get("mode").equals("letter");
         //load box
         OBGroup box = (OBGroup)objectDict.get("box_number");
@@ -963,6 +968,8 @@ public class OC_FlappyWord extends OC_SectionController
             partLabel.setProperty("line",smallLine);
         }
 
+        loadCurrentImage(target.soundid);
+        picture.show();
 
         float repos = right - bounds().width();
         if(repos > 0)
@@ -1009,7 +1016,9 @@ public class OC_FlappyWord extends OC_SectionController
                     anims.add(OBAnim.moveAnim((PointF)part.settings.get("word_loc") ,part));
 
                 }
+
                 OBAnimationGroup.runAnims(anims,0.5,true,OBAnim.ANIM_EASE_IN_EASE_OUT,controller);
+
                 lockScreen();
                 bigWordLabel.show();
                 for(OBControl letter : lettersSelection)
@@ -1017,13 +1026,34 @@ public class OC_FlappyWord extends OC_SectionController
                     letter.hide();
 
                 }
-
                 unlockScreen();
+
                 OBAnimationGroup.runAnims(Arrays.asList(OBAnim.moveAnim((PointF)bigWordLabel.propertyValue("dest_loc"),bigWordLabel),
                         OBAnim.scaleAnim((float)bigWordLabel.propertyValue("dest_scale"),bigWordLabel)),1,true,OBAnim.ANIM_EASE_IN_EASE_OUT,controller);
+
+                float defaultPictureScale = picture.scale();
+                OBAnimationGroup.runAnims(
+                        Collections.singletonList(
+                                OBAnim.scaleAnim(defaultPictureScale * 2f, picture)
+                        ),
+                        0.5,
+                        true,
+                        OBAnim.ANIM_EASE_IN_EASE_OUT,
+                        controller);
+
                 waitForSecs(0.3f);
                 OBPhoneme pho = (OBPhoneme)bigWordLabel.propertyValue("phoneme");
                 pho.playAudio(controller,true);
+
+                OBAnimationGroup.runAnims(
+                        Collections.singletonList(
+                                OBAnim.scaleAnim(defaultPictureScale, picture)
+                        ),
+                        0.5,
+                        true,
+                        OBAnim.ANIM_EASE_IN_EASE_OUT,
+                        controller);
+
                 letterBox.openLid(null);
                 letterBox.animateGlowsShow();
                 letterBox.flyObjects(Arrays.asList((OBControl)bigWordLabel), false, true, null);
@@ -1077,7 +1107,21 @@ public class OC_FlappyWord extends OC_SectionController
                 startScrollLoop();
             }
         });
-
     }
 
+    private void loadCurrentImage(String imageName)
+    {
+        if(picture != null)
+            detachControl(picture);
+        picture = loadImageWithName(imageName, pictureBackground.position(), pictureBackground.bounds);
+        if(picture != null)
+        {
+            picture.setScale(pictureBackground.bounds.width()/(picture.width()+applyGraphicScale(20)));
+            picture.setRotation(pictureBackground.rotation);
+            picture.setPosition(pictureBackground.position());
+            picture.setZPosition(100);
+            picture.setAnchorPoint(1f, 1f);
+            picture.hide();
+        }
+    }
 }
