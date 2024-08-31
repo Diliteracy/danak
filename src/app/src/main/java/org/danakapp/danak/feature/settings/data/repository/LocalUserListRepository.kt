@@ -15,6 +15,7 @@ import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.CredentialDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgressReport
@@ -222,7 +223,13 @@ class LocalUserListRepository @Inject constructor(
             }
         )
 
-        reportProgressApiService.sendDiagnosticsActivityReport(reportData)
+        val token = reportProgressApiService.authenticate(
+            CredentialDto(
+                userName = BuildConfig.ASSETS_API_USERNAME,
+                password = BuildConfig.ASSETS_API_PASSWORD
+            )
+        ).token
+        reportProgressApiService.sendDiagnosticsActivityReport("Bearer $token", reportData)
 
         return DiagnosticsActivityReportResult(
             syncedActivitiesIds = storedActivities.map { it.diagnosticsActivity.id },

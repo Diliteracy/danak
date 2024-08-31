@@ -17,7 +17,7 @@ interface RecoveryUserService {
      * @return The authentication response containing the access token.
      */
     @POST("/api/authenticate")
-    suspend fun authenticateAssetDownloader(
+    suspend fun authenticate(
         @Body credentialDto: CredentialDto
     ): AuthenticationResponse
 

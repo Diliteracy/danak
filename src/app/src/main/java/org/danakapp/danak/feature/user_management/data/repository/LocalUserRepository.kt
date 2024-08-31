@@ -146,7 +146,7 @@ class LocalUserRepository @Inject constructor(
         recoveryPhrase: String,
         androidId: String
     ): UserWithActivity {
-        val token = recoveryUserService.authenticateAssetDownloader(
+        val token = recoveryUserService.authenticate(
             CredentialDto(
                 userName = BuildConfig.ASSETS_API_USERNAME,
                 password = BuildConfig.ASSETS_API_PASSWORD

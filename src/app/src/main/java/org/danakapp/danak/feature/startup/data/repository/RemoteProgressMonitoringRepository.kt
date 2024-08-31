@@ -13,6 +13,7 @@ import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.startup.data.data_source.remote.ProgressMonitoringApiService
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.ActivityDto
+import org.danakapp.danak.feature.startup.data.data_source.remote.dto.CredentialDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.DiagnosticsActivityReportActivityDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.DiagnosticsActivityReportDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.DiagnosticsActivityReportQuestionDto
@@ -159,7 +160,13 @@ class RemoteProgressMonitoringRepository @Inject constructor(
             }
         )
 
-        progressMonitoringApiService.sendDiagnosticsActivityReport(reportData)
+        val token = progressMonitoringApiService.authenticate(
+            CredentialDto(
+                userName = BuildConfig.ASSETS_API_USERNAME,
+                password = BuildConfig.ASSETS_API_PASSWORD
+            )
+        ).token
+        progressMonitoringApiService.sendDiagnosticsActivityReport("Bearer $token", reportData)
 
         return DiagnosticsActivityReportResult(
             syncedActivitiesIds = storedActivities.map { it.diagnosticsActivity.id },
