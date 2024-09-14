@@ -30,6 +30,7 @@
 		<vector id="tree_3" pos="0.473419,0.603841" src="tree_3" scalex="1.55115" scaley="1.55115" fill="239,118,187" zpos="0.026" hidden="true" />
 		<vector id="tree_4" pos="0.484839,0.575846" src="tree_4" scalex="1.86934" scaley="1.86934" fill="239,118,187" zpos="0.027" hidden="true" />
 		<rectangle id="word_rect_big" pos="0.490046,0.257327" src="word_rect_big" fill="255,255,255" zpos="0.019" hidden="true" x="0.244915" y="0.175873" width="0.490261" height="0.162908" />
-		<rectangle id="word_rect_small" pos="0.840759,0.928533" src="word_rect_small" fill="255,255,255" zpos="0.02" hidden="true" x="0.695724" y="0.876938" width="0.29007" height="0.10319" />
+		<rectangle id="word_rect_small" pos="0.840759,0.928533" src="word_rect_small" fill="255,255,255" zpos="0.02" hidden="true" x="0.535724" y="0.876938" width="0.29007" height="0.10319" />
+		<rectangle id="image_box" pos="0.825058,0.114451" src="image_box" rotation="-10" fill="255,255,255" stroke="0,0,0" strokewidth="1" zpos="3.002" hidden="true" x="0.866464" y="0.8203261" width="0.117188" height="0.15625" />
 	</event>
 </events>

@@ -1,19 +1,5 @@
 [
     {
-        "id": "ENn",
-        "target": "OC_DiagnosticsIntro",
-        "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
-        "params": "diagnostics/presenterName=sama",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_diagnostics",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "6",
-        "ubIndex": "4486"
-    },
-    {
         "id": "63d",
         "target": "OC_DiagnosticsIntro",
         "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
