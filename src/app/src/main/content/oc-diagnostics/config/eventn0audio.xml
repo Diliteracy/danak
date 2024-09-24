@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180425.131951759">
+	<event id="sama_n01">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchallthetriangles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n02">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchallthecircles</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n03">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchallthesquares</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n04">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchatriangleandasquare</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n05">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchasquareandacircle</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_n06">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_N_touchatriangleandacircle</phrase>
+		</phrasegroup>
+	</event>
+</audio>

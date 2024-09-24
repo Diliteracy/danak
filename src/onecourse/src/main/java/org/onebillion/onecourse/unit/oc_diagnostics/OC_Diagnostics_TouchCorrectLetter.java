@@ -112,10 +112,12 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
     {
         List result = new ArrayList<>();
         Map exerciseData = OC_DiagnosticsManager.getInstance().parametersForEvent(eventUUID);
-        Map availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
+        Map<String, Object> availableParameters = OC_DiagnosticsManager.getInstance().unitsPerParameterForEvent(eventUUID);
         //
         List allParameters = new ArrayList();
-        allParameters.addAll(availableParameters.keySet());
+        for (String parameter : availableParameters.keySet()) {
+            allParameters.add(parameter.substring(parameter.lastIndexOf("is_") + 3));
+        }
         //
         int totalQuestions = Integer.parseInt((String) exerciseData.get(kTotalQuestions));
         int possibleAnswerCount = Math.min(
@@ -151,6 +153,13 @@ public class OC_Diagnostics_TouchCorrectLetter extends OC_Diagnostics_TouchCorre
                 boolean exclusionTriggered = false;
                 for (List<String> exclusionList : letterExclusions)
                 {
+                    // mohammad: when we put single letter as exclusion we want to exclude that letter
+                    // from the question regardless of other letters.
+                    if (exclusionList.size() == 1 && exclusionList.contains(letterName)) {
+                        exclusionTriggered = true;
+                        break;
+                    }
+
                     for (String letter : exclusionList)
                     {
                         if (selectedParameters.contains(letter) && exclusionList.contains(letterName))
