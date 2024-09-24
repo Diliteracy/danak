@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180425.131951759">
-	<event id="sama_c">
+	<event id="sama_c1">
 		<phrasegroup id="PROMPT">
 			<phrase>sama_C_touchthenumber1</phrase>
 			<phrase>sama_C_touchthenumber2</phrase>

@@ -1,7 +1,7 @@
 {
     "name": "داناک یک",
     "presenterName": "",
-    "token": 110,
+    "token": 111,
     "order": 2,
     "sessionUnitCount": 15,
     "units": [
@@ -1087,7 +1087,7 @@
             "kV5",
             "l4S",
             "Bxx",
-            "Wep",
+            "ACQ",
             "jQI",
             "SKB",
             "811",
@@ -1224,7 +1224,7 @@
             "Dt1",
             "8td",
             "Jdd",
-            "sms",
+            "ACQ",
             "LGk",
             "vWg",
             "LM1",

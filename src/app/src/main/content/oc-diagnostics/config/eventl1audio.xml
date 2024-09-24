@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180425.131951759">
-	<event id="sama_l">
+	<event id="sama_l1">
 		<phrasegroup id="DEMO">
 			<phrase>sama_L_listentotheproblem</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sama_l1">
+	<event id="sama_l11">
 		<phrasegroup id="PROMPT">
 			<phrase>sama_L_thereare2applesinabasket</phrase>
 			<phrase>sama_L_thereare3applesinabasket</phrase>
@@ -26,7 +26,7 @@
 			<phrase>sama_L_howmanyapplesarethereinthebasketnow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sama_l2">
+	<event id="sama_l12">
 		<phrasegroup id="PROMPT">
 			<phrase>sama_L_thereare2seedsinapot</phrase>
 			<phrase>sama_L_thereare3seedsinapot</phrase>
@@ -47,7 +47,7 @@
 			<phrase>sama_L_howmanyseedsarethereinthepotnow</phrase>
 		</phrasegroup>
 	</event>
-	<event id="sama_l3">
+	<event id="sama_l13">
 		<phrasegroup id="PROMPT">
 			<phrase>sama_L_thereare2chairsintheroom</phrase>
 			<phrase>sama_L_thereare3chairsintheroom</phrase>

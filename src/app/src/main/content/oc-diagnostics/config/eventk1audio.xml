@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180425.131951759">
+	<event id="sama_k1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_K_listentotheproblem</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_k11">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_K_thereis1monkeyinatree</phrase>
+			<phrase>sama_K_thereare2monkeysinatree</phrase>
+			<phrase>sama_K_thereare3monkeysinatree</phrase>
+			<phrase>sama_K_thereare4monkeysinatree</phrase>
+			<phrase>sama_K_thereare5monkeysinatree</phrase>
+			<phrase>sama_K_thereare6monkeysinatree</phrase>
+			<phrase>sama_K_thereare7monkeysinatree</phrase>
+			<phrase>sama_K_thereare8monkeysinatree</phrase>
+			<phrase>sama_K_thereare9monkeysinatree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_K_1moremonkeyclimbsintothetree</phrase>
+			<phrase>sama_K_2moremonkeysclimbintothetree</phrase>
+			<phrase>sama_K_3moremonkeysclimbintothetree</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_K_howmanymonkeysarethereinthetreenow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_k12">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_K_thereis1chickenintheyard</phrase>
+			<phrase>sama_K_thereare2chickensintheyard</phrase>
+			<phrase>sama_K_thereare3chickensintheyard</phrase>
+			<phrase>sama_K_thereare4chickensintheyard</phrase>
+			<phrase>sama_K_thereare5chickensintheyard</phrase>
+			<phrase>sama_K_thereare6chickensintheyard</phrase>
+			<phrase>sama_K_thereare7chickensintheyard</phrase>
+			<phrase>sama_K_thereare8chickensintheyard</phrase>
+			<phrase>sama_K_thereare9chickensintheyard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_K_1morechickencomesintotheyard</phrase>
+			<phrase>sama_K_2morechickenscomeintotheyard</phrase>
+			<phrase>sama_K_3morechickenscomeintotheyard</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_K_howmanychickensarethereintheyardnow</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_k13">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_K_thereis1personatthemarketstall</phrase>
+			<phrase>sama_K_thereare2peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare3peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare4peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare5peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare6peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare7peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare8peopleatthemarketstall</phrase>
+			<phrase>sama_K_thereare9peopleatthemarketstall</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT2">
+			<phrase>sama_K_1morepersonjoinsthemarketstall</phrase>
+			<phrase>sama_K_2morepeoplejointhemarketstall</phrase>
+			<phrase>sama_K_3morepeoplejointhemarketstall</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT3">
+			<phrase>sama_K_howmanypeoplearethereatthemarketstallnow</phrase>
+		</phrasegroup>
+	</event>
+</audio>

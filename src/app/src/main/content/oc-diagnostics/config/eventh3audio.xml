@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <audio changetoken="20180425.131951759">
-	<event id="sama_b">
+	<event id="sama_h3">
 		<phrasegroup id="PROMPT">
-			<phrase>sama_B_touchthissyllable</phrase>
-		</phrasegroup>
-		<phrasegroup id="NONE">
-			<phrase>sama_B_egch</phrase>
+			<phrase>sama_H_touchthebiggernumber</phrase>
 		</phrasegroup>
 	</event>
 </audio>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <exclusions>
+    <exclusion>خوا</exclusion>
     <exclusion>ﺗ,ﺘ,ﺖ,ت,ﻃ,ﻄ,ﻂ,ط</exclusion>
     <exclusion>ﺛ,ﺜ,ﺚ,ث,ﺳ,ﺴ,ﺲ,س,ﺻ,ﺼ,ﺺ,ص</exclusion>
     <exclusion>ﺣ,ﺤ,ﺢ,ح,ﻫ,ﻬ,ﻪ,ه</exclusion>

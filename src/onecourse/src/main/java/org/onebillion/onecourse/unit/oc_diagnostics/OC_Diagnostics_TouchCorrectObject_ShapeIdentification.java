@@ -25,7 +25,7 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         String scenario = (String) currentQuestion.additionalInformation.get("scenario");
         List replayAudio = new ArrayList();
-        replayAudio.addAll(getAudioForScene(scenario, "PROMPT"));
+        replayAudio.addAll(getAudioForScene(scene + scenario, "PROMPT"));
         setReplayAudio(replayAudio);
         //
         OBLogger.log("Correct answer is [%s]", currentQuestion.correctAnswers);
