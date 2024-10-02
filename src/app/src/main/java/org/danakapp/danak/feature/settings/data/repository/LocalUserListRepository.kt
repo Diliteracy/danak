@@ -16,16 +16,17 @@ import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.settings.data.data_source.remote.ReportProgressApiService
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.CredentialDto
-import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
-import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
-import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgressReport
-import org.danakapp.danak.feature.settings.domain.model.ListProgress
-import org.danakapp.danak.feature.settings.domain.model.ProgressReport
-import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportActivityDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportDto
 import org.danakapp.danak.feature.settings.data.data_source.remote.dto.DiagnosticsActivityReportQuestionDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.ProgressReportDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.UserDto
+import org.danakapp.danak.feature.settings.data.data_source.remote.dto.toProgressReport
 import org.danakapp.danak.feature.settings.domain.model.DiagnosticsActivityReportResult
+import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.model.ProgressReport
+import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
+import org.danakapp.danak.feature.settings.data.model.User
 import javax.inject.Inject
 
 /**
@@ -114,13 +115,14 @@ class LocalUserListRepository @Inject constructor(
             androidId = deviceId,
             users = userActivityDAO.getUsersActivityInLists()
                 .groupBy {
-                    Triple(it.userUniversalId, it.userFirstName, it.userLastName)
+                    User(it.userUniversalId, it.userFirstName, it.userLastName, it.userIsArchived)
                 }
                 .map { entry ->
                     UserDto(
-                        universalId = entry.key.first,
-                        firstName = entry.key.second,
-                        lastName = entry.key.third,
+                        universalId = entry.key.universalId,
+                        firstName = entry.key.firstName,
+                        lastName = entry.key.lastName,
+                        isArchived = entry.key.isArchived,
                         activities = entry.value.map {
                             ActivityDto(
                                 uniqueListName = it.uniqueListName,
@@ -155,11 +157,10 @@ class LocalUserListRepository @Inject constructor(
                 firstName = user.firstName,
                 lastName = user.lastName
             )
-            if (userEntity?.universalId == null) {
-                // set user's universal id into local database
-                userEntity?.universalId = user.universalId
-                userDAO.updateUser(userEntity)
-            }
+
+            userEntity?.universalId = user.universalId
+            userEntity?.isArchived = user.isArchived
+            userDAO.updateUser(userEntity)
 
             user.activities.forEach { activity ->
                 val listId = listDAO.getListIdByName(activity.uniqueListName)!!

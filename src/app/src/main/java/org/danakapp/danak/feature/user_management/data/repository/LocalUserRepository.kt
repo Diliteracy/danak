@@ -46,8 +46,8 @@ class LocalUserRepository @Inject constructor(
      * @return A list of UserWithActivenessEntity objects.
      *
      */
-    override suspend fun getUsers(): List<UserWithActiveness> {
-        val userEntities = userDAO.getUsers()
+    override suspend fun getNonArchivedUsers(): List<UserWithActiveness> {
+        val userEntities = userDAO.getNonArchivedUsers()
         val activeUserId: Long = unitExtraDataManager.currentUser
         val userWithActivenessEntities: MutableList<UserWithActivenessEntity> = ArrayList()
         userEntities?.let {

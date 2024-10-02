@@ -20,7 +20,7 @@ import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.usecase.ChangeActiveUser
 import org.danakapp.danak.feature.user_management.domain.usecase.CheckDeviceRegistered
-import org.danakapp.danak.feature.user_management.domain.usecase.GetUsers
+import org.danakapp.danak.feature.user_management.domain.usecase.GetNonArchivedUsers
 import org.danakapp.danak.feature.user_management.domain.usecase.RecoverUser
 import org.danakapp.danak.feature.user_management.domain.usecase.RegisterDevice
 import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
@@ -29,15 +29,10 @@ import javax.inject.Inject
 
 /**
  * The UserManagementViewModel class is a ViewModel used for managing user-related functionality.
- *
- * @param getUsers The GetUsers use case for retrieving user data.
- * @param changeActiveUser The ChangeActiveUser use case for changing the active user.
- * @param saveUser The SaveUser use case for saving user data.
- *
  */
 @HiltViewModel
 class UserManagementViewModel @Inject constructor(
-    private val getUsers: GetUsers,
+    private val getNonArchivedUsers: GetNonArchivedUsers,
     private val changeActiveUser: ChangeActiveUser,
     private val saveUser: SaveUser,
     private val checkDeviceRegistered: CheckDeviceRegistered,
@@ -118,15 +113,15 @@ class UserManagementViewModel @Inject constructor(
      * Retrieves the users data.
      */
     fun retrieveUsers() {
-        getUsers().onEach { state ->
+        getNonArchivedUsers().onEach { state ->
             when (state) {
-                is GetUsers.State.Succeed -> {
+                is GetNonArchivedUsers.State.Succeed -> {
                     _users.value = state.users
                     _finishButtonVisible.value = state.users.any { it.isActive }
                 }
 
-                GetUsers.State.Loading -> {}
-                is GetUsers.State.Failed -> {}
+                GetNonArchivedUsers.State.Loading -> {}
+                is GetNonArchivedUsers.State.Failed -> {}
             }
         }.launchIn(viewModelScope)
     }

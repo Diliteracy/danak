@@ -2,7 +2,6 @@ package org.danakapp.danak.feature.startup.domain.usecase
 
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
-import org.danakapp.danak.feature.startup.data.toUser
 import org.danakapp.danak.feature.startup.domain.model.User
 import org.danakapp.danak.feature.startup.domain.repository.UserRepository
 import javax.inject.Inject
@@ -15,7 +14,6 @@ class GetActiveUser @Inject constructor(
     private val logger: Logger,
     private val userRepository: UserRepository
 ) {
-
     /**
      * This method is used to get the active user.
      *
@@ -23,9 +21,7 @@ class GetActiveUser @Inject constructor(
      */
     suspend operator fun invoke(): State {
         return try {
-            val userEntity = userRepository.getActiveUser()!!
-            val user = userEntity.toUser()
-            State.Succeed(user)
+            State.Succeed(userRepository.getActiveUser()!!)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

@@ -14,6 +14,9 @@ interface UserDAO {
     @Query("SELECT * FROM UserEntity")
     suspend fun getUsers(): List<UserEntity?>?
 
+    @Query("SELECT * FROM UserEntity WHERE isArchived == 0")
+    suspend fun getNonArchivedUsers(): List<UserEntity?>?
+
     @Query("SELECT * FROM UserEntity WHERE id = :id")
     suspend fun getUser(id: Long): UserEntity?
 

@@ -36,7 +36,7 @@ import org.danakapp.danak.core.database.entity.UserEntity;
         DiagnosticsActivityEntity.class,
         DiagnosticsQuestionEntity.class},
         exportSchema = false,
-        version = 9)
+        version = 10)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     public static final String DB_NAME = "danak_db";
@@ -67,7 +67,8 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                             MIGRATION_5_6,
                             MIGRATION_6_7,
                             MIGRATION_7_8,
-                            MIGRATION_8_9
+                            MIGRATION_8_9,
+                            MIGRATION_9_10
                     )
                     .build();
         return instance;
@@ -182,6 +183,14 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                     "params TEXT NOT NULL, " +
                     "correctAnswer TEXT NOT NULL, " +
                     "result TEXT NOT NULL)");
+        }
+    };
+
+    public static final Migration MIGRATION_9_10 = new Migration(9, 10) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE UserEntity "
+                    + "ADD COLUMN isArchived INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

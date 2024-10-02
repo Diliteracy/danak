@@ -8,14 +8,14 @@ import org.danakapp.danak.feature.user_management.domain.repository.UserReposito
 import javax.inject.Inject
 
 /**
- * This class represents an operation to get all users.
+ * This class represents an operation to get all non archived users.
  */
-class GetUsers @Inject constructor(
+class GetNonArchivedUsers @Inject constructor(
     private val logger: Logger,
     private val userRepository: UserRepository
 ) {
     /**
-     * This method is used to get all users.
+     * This method is used to get all non archived users.
      *
      * @return A Flow object representing the result of the operation.
      *
@@ -25,7 +25,7 @@ class GetUsers @Inject constructor(
     operator fun invoke() = flow {
         try {
             emit(State.Loading)
-            emit(State.Succeed(userRepository.getUsers()))
+            emit(State.Succeed(userRepository.getNonArchivedUsers()))
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

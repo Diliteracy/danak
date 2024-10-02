@@ -20,6 +20,7 @@ import org.danakapp.danak.feature.startup.data.data_source.remote.dto.Diagnostic
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.ProgressReportDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.UserDto
 import org.danakapp.danak.feature.startup.data.data_source.remote.dto.toProgressReport
+import org.danakapp.danak.feature.startup.data.model.User
 import org.danakapp.danak.feature.startup.domain.model.DiagnosticsActivityReportResult
 import org.danakapp.danak.feature.startup.domain.model.ProgressReport
 import org.danakapp.danak.feature.startup.domain.repository.ProgressMonitoringRepository
@@ -54,13 +55,19 @@ class RemoteProgressMonitoringRepository @Inject constructor(
                 androidId = deviceId,
                 users = userActivityDAO.getUsersActivityInLists()
                     .groupBy {
-                        Triple(it.userUniversalId, it.userFirstName, it.userLastName)
+                        User(
+                            it.userUniversalId,
+                            it.userFirstName,
+                            it.userLastName,
+                            it.userIsArchived
+                        )
                     }
                     .map { entry ->
                         UserDto(
-                            universalId = entry.key.first,
-                            firstName = entry.key.second,
-                            lastName = entry.key.third,
+                            universalId = entry.key.universalId,
+                            firstName = entry.key.firstName,
+                            lastName = entry.key.lastName,
+                            isArchived = entry.key.isArchived,
                             activities = entry.value.map {
                                 ActivityDto(
                                     uniqueListName = it.uniqueListName,
@@ -92,11 +99,10 @@ class RemoteProgressMonitoringRepository @Inject constructor(
                 firstName = user.firstName,
                 lastName = user.lastName
             )
-            if (userEntity?.universalId == null) {
-                // set user's universal id into local database
-                userEntity?.universalId = user.universalId
-                userDAO.updateUser(userEntity)
-            }
+
+            userEntity?.universalId = user.universalId
+            userEntity?.isArchived = user.isArchived
+            userDAO.updateUser(userEntity)
 
             user.activities.forEach { activity ->
                 val listId = listDAO.getListIdByName(activity.uniqueListName)!!

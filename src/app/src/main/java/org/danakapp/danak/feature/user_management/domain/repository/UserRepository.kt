@@ -15,11 +15,12 @@ interface UserRepository {
     suspend fun getActiveUser(): User?
 
     /**
-     * Returns all users.
+     * Returns all non archived users and indicates which one is active.
      *
-     * @return A list of  UserWithActivenessEntity objects representing the users with their activeness status.
+     * @return A list of UserWithActivenessEntity objects representing the non archived users
+     * with their activeness status.
      */
-    suspend fun getUsers(): List<UserWithActiveness>
+    suspend fun getNonArchivedUsers(): List<UserWithActiveness>
 
     /**
      * Returns a user using its name.
