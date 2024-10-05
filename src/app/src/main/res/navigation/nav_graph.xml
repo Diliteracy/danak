@@ -198,6 +198,10 @@
         <argument
             android:name="openType"
             app:argType="org.danakapp.danak.core.unit.OpenType" />
+        <argument
+            android:name="unitStepInList"
+            app:argType="integer"
+            android:defaultValue="-1" />
     </fragment>
     <dialog
         android:id="@+id/settingsFragment"

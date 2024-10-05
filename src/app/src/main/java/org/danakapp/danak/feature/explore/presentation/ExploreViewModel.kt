@@ -137,7 +137,8 @@ class ExploreViewModel @Inject constructor(
 
             _uiEvents.send(
                 UiEvents.ReadyForStartUnit(
-                    unit.id
+                    unit.id,
+                    unit.stepInList
                 )
             )
         }
@@ -169,7 +170,7 @@ class ExploreViewModel @Inject constructor(
     }
 
     sealed class UiEvents {
-        data class ReadyForStartUnit(val unitId: String) : UiEvents()
+        data class ReadyForStartUnit(val unitId: String, val unitStepInList: Int) : UiEvents()
         object ReadyForOpenPlayZone : UiEvents()
     }
 }

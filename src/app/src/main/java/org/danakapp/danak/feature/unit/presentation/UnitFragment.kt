@@ -155,7 +155,7 @@ class UnitFragment : Fragment() {
             }
             mainViewController.setTopLabel(getString(R.string.unit_information, args.unitId))
 
-            viewModel.prepareUnit(args.unitId)
+            viewModel.prepareUnit(args.unitId, args.unitStepInList.takeUnless { it == -1 })
         }
     }
 

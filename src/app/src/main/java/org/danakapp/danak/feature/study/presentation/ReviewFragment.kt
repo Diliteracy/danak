@@ -160,7 +160,7 @@ class ReviewFragment : Fragment() {
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
                                 setFragmentResultListener(Constants.UNIT_REQUEST_KEY) { _, bundle ->
                                     if (bundle.getBoolean("unitCompleted", false)) {
-                                        viewModel.completeReviewUnit(it.unitId)
+                                        viewModel.completeReviewUnit(it.unitId, it.unitStepInList)
                                     }
                                     ConfigManager.getInstance().updateConfigPaths(
                                         "menu",
@@ -174,7 +174,8 @@ class ReviewFragment : Fragment() {
                                         unitId = it.unitId,
                                         sessionData = args.sessionData,
                                         openType = OpenType.REVIEW,
-                                        starColor = it.starColor
+                                        starColor = it.starColor,
+                                        unitStepInList = it.unitStepInList
                                     )
                                 )
                             }

@@ -3,7 +3,6 @@ package org.danakapp.danak.feature.explore.domain.usecase
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.explore.domain.model.Unit
-import org.danakapp.danak.feature.explore.domain.model.toUnit
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import javax.inject.Inject
 
@@ -33,7 +32,7 @@ class GetExploreUnits @Inject constructor(
         return try {
             State.Succeed(
                 exploreRepository.getUnits(listId, pageNumber, sessionUnitCount)
-                    .map { it.toUnit() })
+            )
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

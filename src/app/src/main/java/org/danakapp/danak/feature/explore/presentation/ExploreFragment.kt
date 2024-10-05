@@ -119,6 +119,7 @@ class ExploreFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -133,6 +134,7 @@ class ExploreFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -147,7 +149,8 @@ class ExploreFragment : Fragment() {
                                     if (bundle.getBoolean("unitCompleted", false)) {
                                         menu.animateStarToSmallIcon(
                                             viewModel.units.value.indexOfFirst { unit ->
-                                                unit.id == it.unitId
+                                                unit.id == it.unitId &&
+                                                        unit.stepInList == it.unitStepInList
                                             },
                                             OBUtils.colorFromRGBString(
                                                 ConfigManager.getInstance().defaultStarColor
@@ -163,12 +166,14 @@ class ExploreFragment : Fragment() {
                                 }
                                 findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(
-                                        it.unitId,
-                                        args.sessionData,
-                                        OpenType.EXPLORE
+                                        unitId = it.unitId,
+                                        sessionData = args.sessionData,
+                                        openType = OpenType.EXPLORE,
+                                        unitStepInList = it.unitStepInList
                                     )
                                 )
                             }
+
                             ExploreViewModel.UiEvents.ReadyForOpenPlayZone -> {
                                 clearFragmentResult(Constants.PLAYZONE_REQUEST_KEY)
                                 setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->

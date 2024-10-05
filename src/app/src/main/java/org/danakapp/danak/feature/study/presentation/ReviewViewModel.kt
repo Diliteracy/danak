@@ -58,8 +58,9 @@ class ReviewViewModel @Inject constructor(
 
             _uiEvents.send(
                 UiEvents.ReadyForStartUnit(
-                    unit.id,
-                    _sessionStarColors.value!![unitIndex]
+                    unitId = unit.id,
+                    starColor = _sessionStarColors.value!![unitIndex],
+                    unitStepInList = unit.stepInList
                 )
             )
         }
@@ -189,21 +190,17 @@ class ReviewViewModel @Inject constructor(
     /**
      * Completes the review unit with the given unitId.
      *
-     * This method retrieves the session data from the session state and extracts the user ID and list ID from it.
-     * It then launches a coroutine in the viewModelScope to perform the following actions:
-     * 1. Find the index of the unit with the specified unitId in the list of session units.
-     * 2. Calls the setReviewedUnitIndex method to update the reviewed unit index for the user and list.
-     * 3. Sends a UI event indicating that the review unit has been completed, along with the unit index and the star color associated with it.
-     *
      * @param unitId The ID of the unit to be completed.
+     * @param unitStepInList The step of the unit in the list.
      */
-    fun completeReviewUnit(unitId: String) {
+    fun completeReviewUnit(unitId: String, unitStepInList: Int) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         val listId = sessionData.activeList!!.id
         viewModelScope.launch {
             val unitIndex = _sessionUnits.value!!.indexOfFirst {
-                it.id == unitId
+                it.id == unitId &&
+                        it.stepInList == unitStepInList
             }
             setReviewedUnitIndex(userId, listId, unitIndex)
 
@@ -259,8 +256,11 @@ class ReviewViewModel @Inject constructor(
         data class ErrorStartingReview(val errorMessageId: Int) :
             UiEvents()
 
-        data class ReadyForStartUnit(val unitId: String, val starColor: Int) :
-            UiEvents()
+        data class ReadyForStartUnit(
+            val unitId: String,
+            val starColor: Int,
+            val unitStepInList: Int
+        ) : UiEvents()
 
         object ReadyForOpenPlayZone : UiEvents()
 
