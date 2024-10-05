@@ -13,8 +13,8 @@ import org.danakapp.danak.core.database.entity.DiagnosticsQuestionResultEntity
 import org.danakapp.danak.core.database.entity.RemedialUnitEntity
 import org.danakapp.danak.core.database.entity.UserActivityEntity
 import org.danakapp.danak.core.date.DayHelper
-import org.danakapp.danak.feature.study.data.toUnit
 import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
+import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBUtils
@@ -115,7 +115,15 @@ class LocalStudyRepository @Inject constructor(
         listId: Long,
         startStep: Int,
         unitCount: Int
-    ) = unitListDAO.getStudyUnits(listId, startStep, unitCount).map { it.toUnit() }
+    ): List<Unit> {
+        return unitListDAO.getUnitsWithUnitList(listId, startStep, unitCount).map {
+            Unit(
+                id = it.unit.id,
+                icon = it.unit.icon,
+                stepInList = it.unitList.step.toInt()
+            )
+        }
+    }
 
     /**
      * This function is used to retrieve the last completed unit step for a specific user and list.
