@@ -31,8 +31,9 @@ class UnitViewModel @Inject constructor(
      * This method prepares the unit for display by fetching its details.
      *
      * @param unitId The ID of the unit to prepare.
+     * @param unitStepInList The step of the unit in active list.
      */
-    fun prepareUnit(unitId: String) {
+    fun prepareUnit(unitId: String, unitStepInList: Int? = null) {
         val sessionData = sessionState.get<SessionData>("sessionData")!!
         val userId = sessionData.activeUser!!.id
         val listId = sessionData.activeList!!.id
@@ -49,7 +50,8 @@ class UnitViewModel @Inject constructor(
                         when (val resultGetUnits = getDistinctPassedUnitsData(
                             userId = userId,
                             listId = listId,
-                            threshold = threshold
+                            threshold = threshold,
+                            lastPassedStepOverride = unitStepInList?.minus(1)
                         )) {
                             is GetDistinctPassedUnitsData.State.PassedUnitsReady -> {
                                 _uiEvents.send(

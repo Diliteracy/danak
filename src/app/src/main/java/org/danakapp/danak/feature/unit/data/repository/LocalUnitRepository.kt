@@ -30,27 +30,6 @@ class LocalUnitRepository @Inject constructor(
     }
 
     /**
-     * Returns list of units that the given user has passed in the given list.
-     *
-     * @param userId The id of the user.
-     * @param listId The id of the list.
-     * @return List of passed units.
-     */
-    override suspend fun getUserPassedUnitsInList(
-        userId: Long,
-        listId: Long
-    ): List<Unit> {
-        val endStep = userActivityDAO.getLastUserActivityStepInList(
-            userId = userId,
-            listId = listId
-        ) ?: 0
-        return unitListDAO.getStudyUnits(listId = listId, endStepInclusive = endStep.toInt())
-            .map {
-                it.toUnit()
-            }
-    }
-
-    /**
      * Returns list of units that the given user has passed in the given list back to
      * the given threshold.
      *
@@ -63,17 +42,23 @@ class LocalUnitRepository @Inject constructor(
     override suspend fun getUserPassedUnitsInList(
         userId: Long,
         listId: Long,
-        threshold: Int
+        threshold: Int?,
+        lastPassedStepOverride: Int?
     ): List<Unit> {
-        val endStep = userActivityDAO.getLastUserActivityStepInList(
-            userId = userId,
-            listId = listId
-        ) ?: 0
-        return unitListDAO.getStudyUnits(
-            listId = listId,
-            startStep = endStep.toInt() - (threshold - 1),
-            unitCount = threshold
-        ).map { it.toUnit() }
+        val endStep = lastPassedStepOverride
+            ?: (userActivityDAO.getLastUserActivityStepInList(
+                userId = userId,
+                listId = listId
+            )?.toInt() ?: 0)
+        return if (threshold != null) {
+            unitListDAO.getStudyUnits(
+                listId = listId,
+                startStep = endStep - (threshold - 1),
+                unitCount = threshold
+            )
+        } else {
+            unitListDAO.getStudyUnits(listId = listId, endStepInclusive = endStep)
+        }.map { it.toUnit() }
     }
 
     /**

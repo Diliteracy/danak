@@ -1,6 +1,7 @@
 package org.danakapp.danak.feature.explore.data.repository
 
 import org.danakapp.danak.core.database.dao.UnitListDAO
+import org.danakapp.danak.feature.explore.domain.model.Unit
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import javax.inject.Inject
 
@@ -35,5 +36,18 @@ class LocalExploreRepository @Inject constructor(
         listId: Long,
         pageNumber: Int,
         unitCount: Int
-    ) = unitListDAO.getStudyUnits(listId, (pageNumber - 1) * unitCount + 1, unitCount)
+    ): List<Unit> {
+        val unitEntities = unitListDAO.getUnitsWithUnitList(
+            listId = listId,
+            startStep = (pageNumber - 1) * unitCount + 1,
+            unitCount = unitCount
+        )
+        return unitEntities.map {
+            Unit(
+                id = it.unit.id,
+                icon = it.unit.icon,
+                stepInList = it.unitList.step.toInt()
+            )
+        }
+    }
 }
