@@ -38,33 +38,32 @@ class ExploreViewModel @Inject constructor(
     private val _units = MutableStateFlow<List<Unit>>(emptyList())
     val units = _units.asStateFlow()
 
-    private val _pageNumberLabel = MutableStateFlow("")
-    val pageNumberLabel = _pageNumberLabel.asStateFlow().drop(1)
-
     private val _nextPageButtonVisibility = MutableStateFlow(false)
     val nextPageButtonVisibility = _nextPageButtonVisibility.asStateFlow().drop(1)
 
     private val _previousPageButtonVisibility = MutableStateFlow(false)
     val previousPageButtonVisibility = _previousPageButtonVisibility.asStateFlow().drop(1)
 
-    private val pagesCount: Int
-        get() {
-            var result = 1
-            runBlocking {
-                val sessionData = stateHandle.get<SessionData>("sessionData")!!
-                val listId = sessionData.activeList!!.id
-                val unitsPerSession = sessionData.activeList!!.unitCountPerSession
-                when (val usecaseResult = getPagesCount(listId, unitsPerSession)) {
-                    is GetPagesCount.State.Succeed -> {
-                        result = usecaseResult.pageCount
-                    }
+    private val _pagesCount = MutableStateFlow<Int?>(null)
+    val pagesCount = _pagesCount.asStateFlow()
 
-                    is GetPagesCount.State.Failed -> {}
+    private val _pageNumber = MutableStateFlow(1)
+    val pageNumber = _pageNumber.asStateFlow()
+
+    init {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val listId = sessionData.activeList!!.id
+        val unitsPerSession = sessionData.activeList!!.unitCountPerSession
+        viewModelScope.launch {
+            when (val result = getPagesCount(listId, unitsPerSession)) {
+                is GetPagesCount.State.Succeed -> {
+                    _pagesCount.value = result.pageCount
                 }
+
+                is GetPagesCount.State.Failed -> {}
             }
-            return result
         }
-    private val pageNumber = MutableStateFlow(1)
+    }
 
     /**
      * Increases the page number and explores the next page for lazy loading.
@@ -72,8 +71,8 @@ class ExploreViewModel @Inject constructor(
      * This method increments the page number by 1 and then calls the explorePage() method with the updated page number.
      */
     fun exploreNextPage() {
-        pageNumber.value += 1
-        explorePage(pageNumber.value)
+        this._pageNumber.value += 1
+        explorePage(this._pageNumber.value)
     }
 
     /**
@@ -82,8 +81,8 @@ class ExploreViewModel @Inject constructor(
      * This method decrements the page number by 1 and then calls the explorePage() method with the updated page number.
      */
     fun explorePreviousPage() {
-        pageNumber.value -= 1
-        explorePage(pageNumber.value)
+        this._pageNumber.value -= 1
+        explorePage(this._pageNumber.value)
     }
 
     /**
@@ -97,12 +96,10 @@ class ExploreViewModel @Inject constructor(
      * @param pageNumber The page number to explore.
      */
     fun explorePage(pageNumber: Int) {
-        this.pageNumber.value = pageNumber
+        this._pageNumber.value = pageNumber
 
         _previousPageButtonVisibility.value = pageNumber != 1
-        _nextPageButtonVisibility.value = pageNumber != pagesCount
-
-        _pageNumberLabel.value = "صفحه‌ی $pageNumber از $pagesCount"
+        _nextPageButtonVisibility.value = pageNumber != _pagesCount.value
 
         val sessionData = stateHandle.get<SessionData>("sessionData")!!
         val listId = sessionData.activeList!!.id

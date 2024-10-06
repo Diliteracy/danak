@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.clearFragmentResult
@@ -20,6 +21,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -56,6 +60,10 @@ class ExploreFragment : Fragment() {
     private val args: ExploreFragmentArgs by navArgs()
     private val menu = GridMenu()
 
+    private lateinit var fromTotalPagesLabel: MaterialTextView
+    private lateinit var searchEditText: TextInputEditText
+    private lateinit var pageNumberEditText: MaterialAutoCompleteTextView
+
     @Inject
     lateinit var suspendLock: ReentrantLock
 
@@ -72,7 +80,7 @@ class ExploreFragment : Fragment() {
     ): View {
         OBMainViewController.setInstance(mainViewController)
 
-        val view = inflater.inflate(R.layout.fragment_surface, container, false)
+        val view = inflater.inflate(R.layout.fragment_explore, container, false)
         glSurfaceView.parent?.let {
             (it as ViewGroup).removeView(glSurfaceView)
         }
@@ -106,6 +114,10 @@ class ExploreFragment : Fragment() {
                 )
             )
         }
+
+        fromTotalPagesLabel = view.findViewById(R.id.from_total_page_number_label)
+        searchEditText = view.findViewById(R.id.et_search)
+        pageNumberEditText = view.findViewById(R.id.et_page_number)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -223,8 +235,19 @@ class ExploreFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.pageNumberLabel.collectLatest {
-                        menu.setBottomRightLabel(it)
+                    viewModel.pageNumber.collectLatest {
+                        pageNumberEditText.setText(it.toString(), false)
+                    }
+                }
+                launch {
+                    viewModel.pagesCount.collectLatest { pagesCount ->
+                        if (pagesCount == null) {
+                            return@collectLatest
+                        }
+                        val pageNumbers = Array(pagesCount) { "${it + 1}" }
+                        pageNumberEditText.setSimpleItems(pageNumbers)
+
+                        fromTotalPagesLabel.text = getString(R.string.from_total_pages, pagesCount)
                     }
                 }
             }
@@ -255,6 +278,9 @@ class ExploreFragment : Fragment() {
                 menu.hideGrid()
                 viewModel.explorePreviousPage()
                 menu.makeMenuClickable()
+            }
+            pageNumberEditText.addTextChangedListener {
+                viewModel.explorePage(it.toString().toInt())
             }
             viewModel.explorePage(args.initialPageNumber)
         }
