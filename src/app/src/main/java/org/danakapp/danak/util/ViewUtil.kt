@@ -1,13 +1,11 @@
 package org.danakapp.danak.util
 
-import android.Manifest
-import android.app.Activity
-import android.content.pm.PackageManager
-import android.os.Build
+import android.content.Context
 import android.os.Handler
+import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
-import androidx.annotation.RequiresApi
+import android.widget.ScrollView
 
 fun View.setOnLongClickListener(longClickDuration: Long, listener: () -> Unit) {
     setOnTouchListener(object : View.OnTouchListener {
@@ -22,4 +20,12 @@ fun View.setOnLongClickListener(longClickDuration: Long, listener: () -> Unit) {
             return true
         }
     })
+}
+
+class UntouchableScrollView @JvmOverloads constructor(
+    context: Context, attrs: AttributeSet? = null
+) : ScrollView(context, attrs) {
+    override fun onTouchEvent(ev: MotionEvent?): Boolean {
+        return false
+    }
 }

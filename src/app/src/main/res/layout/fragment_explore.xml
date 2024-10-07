@@ -34,7 +34,7 @@
         tools:outlineProvider="background"
         tools:text="@string/app_name" />
 
-    <ScrollView
+    <org.danakapp.danak.util.UntouchableScrollView
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -196,5 +196,5 @@
                 app:layout_constraintBottom_toBottomOf="@id/btn_next_result"
                 app:layout_constraintRight_toLeftOf="@id/btn_next_result" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
+    </org.danakapp.danak.util.UntouchableScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

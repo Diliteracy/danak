@@ -259,6 +259,9 @@ class ExploreViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Updates search variables to show found units.
+     */
     private fun unitsFound(foundUnitsSteps: List<Int>) {
         val sessionData = stateHandle.get<SessionData>("sessionData")!!
         val unitsPerSession = sessionData.activeList!!.unitCountPerSession
@@ -273,6 +276,9 @@ class ExploreViewModel @Inject constructor(
         explorePage(page)
     }
 
+    /**
+     * Resets search variables.
+     */
     private fun resetSearch() {
         _currentFoundUnitIndexInPage.value = -1
         _searchResults.value = emptyList()
