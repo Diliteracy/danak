@@ -100,12 +100,23 @@ class ExploreViewModel @Inject constructor(
     }
 
     /**
+     * Explores the page that user changed to.
+     *
+     * @param newPageNumber The page number that user selected.
+     */
+    fun newPageNumberSelected(newPageNumber: Int) {
+        resetSearch()
+        explorePage(newPageNumber)
+    }
+
+    /**
      * Increases the page number and explores the next page for lazy loading.
      *
      * This method increments the page number by 1 and then calls the explorePage() method with the updated page number.
      */
     fun exploreNextPage() {
         this._pageNumber.value += 1
+        resetSearch()
         explorePage(this._pageNumber.value)
     }
 
@@ -116,6 +127,7 @@ class ExploreViewModel @Inject constructor(
      */
     fun explorePreviousPage() {
         this._pageNumber.value -= 1
+        resetSearch()
         explorePage(this._pageNumber.value)
     }
 

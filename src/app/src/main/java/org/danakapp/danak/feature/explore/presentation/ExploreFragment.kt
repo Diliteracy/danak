@@ -69,7 +69,7 @@ class ExploreFragment : Fragment() {
 
     private lateinit var fromTotalPagesLabel: MaterialTextView
     private lateinit var searchInputLayout: TextInputLayout
-    private lateinit var pageNumberEditText: MaterialAutoCompleteTextView
+    private lateinit var pageNumberLabel: MaterialAutoCompleteTextView
     private lateinit var nextResultButton: MaterialButton
     private lateinit var previousResultButton: MaterialButton
     private lateinit var searchOptions: RadioGroup
@@ -127,7 +127,7 @@ class ExploreFragment : Fragment() {
 
         fromTotalPagesLabel = view.findViewById(R.id.from_total_page_number_label)
         searchInputLayout = view.findViewById(R.id.til_search)
-        pageNumberEditText = view.findViewById(R.id.et_page_number)
+        pageNumberLabel = view.findViewById(R.id.et_page_number)
         nextResultButton = view.findViewById(R.id.btn_next_result)
         previousResultButton = view.findViewById(R.id.btn_previous_result)
         searchOptions = view.findViewById(R.id.search_options)
@@ -229,6 +229,9 @@ class ExploreFragment : Fragment() {
                                         "fa"
                                     )
                                     menu.makeMenuClickable()
+                                    pageNumberLabel.setOnItemClickListener { _, _, position, _ ->
+                                        viewModel.newPageNumberSelected(position + 1)
+                                    }
                                 }
                                 findNavController().navigateSafely(
                                     ExploreFragmentDirections.actionGlobalUnitFragment(
@@ -250,6 +253,9 @@ class ExploreFragment : Fragment() {
                                             "fa"
                                         )
                                         menu.sayReturnedFromPlayZoneMenu()
+                                        pageNumberLabel.setOnItemClickListener { _, _, position, _ ->
+                                            viewModel.newPageNumberSelected(position + 1)
+                                        }
                                     }
                                 }
                                 findNavController().navigateSafely(
@@ -274,8 +280,8 @@ class ExploreFragment : Fragment() {
                                 showGrid()
                                 showPlayZoneBox()
 
+                                removeSmallIconsBorders()
                                 if (foundUnitIndex != -1) {
-                                    removeSmallIconsBorders()
                                     addBorderToSmallIcon(foundUnitIndex, Color.RED, 4)
                                 }
                             }
@@ -301,7 +307,7 @@ class ExploreFragment : Fragment() {
                 }
                 launch {
                     viewModel.pageNumber.collectLatest {
-                        pageNumberEditText.setText(it.toString(), false)
+                        pageNumberLabel.setText(it.toString(), false)
                     }
                 }
                 launch {
@@ -310,7 +316,7 @@ class ExploreFragment : Fragment() {
                             return@collectLatest
                         }
                         val pageNumbers = Array(pagesCount) { "${it + 1}" }
-                        pageNumberEditText.setSimpleItems(pageNumbers)
+                        pageNumberLabel.setSimpleItems(pageNumbers)
 
                         fromTotalPagesLabel.text = getString(R.string.from_total_pages, pagesCount)
                     }
@@ -354,8 +360,8 @@ class ExploreFragment : Fragment() {
                 viewModel.explorePreviousPage()
                 menu.makeMenuClickable()
             }
-            pageNumberEditText.addTextChangedListener {
-                viewModel.explorePage(it.toString().toInt())
+            pageNumberLabel.setOnItemClickListener { _, _, position, _ ->
+                viewModel.newPageNumberSelected(position + 1)
             }
             viewModel.explorePage(args.initialPageNumber)
         }
