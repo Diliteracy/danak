@@ -71,4 +71,16 @@ interface UnitListDAO {
                 "WHERE listId = :listId AND step >= :startStep AND step < :startStep + :unitCount"
     )
     suspend fun getUnitsWithUnitList(listId: Long, startStep: Int, unitCount: Int): List<UnitWithUnitListEntity>
+
+    @Query(
+        "SELECT step FROM UnitListEntity WHERE listId = :listId AND unitId = :unitId"
+    )
+    suspend fun findUnitStepsInListById(listId: Long, unitId: String): List<Long>
+
+    @Query(
+        "SELECT step FROM UnitListEntity JOIN UnitEntity " +
+                "ON UnitEntity.id = UnitListEntity.unitId " +
+                "WHERE listId = :listId AND target = :target"
+    )
+    suspend fun findUnitStepsInListByTarget(listId: Long, target: String): List<Long>
 }

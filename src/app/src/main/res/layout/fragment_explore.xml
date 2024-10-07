@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/frame_surface_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_settings"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_margin="8dp"
+        android:ellipsize="end"
+        android:insetLeft="0dp"
+        android:insetBottom="0dp"
+        android:maxWidth="200dp"
+        android:paddingLeft="-20dp"
+        android:singleLine="true"
+        android:textSize="16sp"
+        app:icon="@drawable/ic_baseline_settings_24"
+        app:iconGravity="start"
+        app:iconSize="48dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:shapeAppearanceOverlay="@style/Circular"
+        app:strokeColor="@color/blue"
+        tools:clipToOutline="true"
+        tools:outlineProvider="background"
+        tools:text="@string/app_name" />
+
+    <org.danakapp.danak.util.UntouchableScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/search_options_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:labelFor="@id/search_options"
+                android:text="@string/search_with"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                app:layout_constraintBottom_toTopOf="@id/search_options"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <RadioGroup
+                android:id="@+id/search_options"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toTopOf="@id/til_search"
+                app:layout_constraintRight_toRightOf="parent"
+                android:layoutDirection="rtl"
+                android:layout_marginRight="8dp"
+                android:textAlignment="textStart"
+                android:layout_gravity="start">
+
+                <RadioButton
+                    android:id="@+id/rb_unit_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right"
+                    android:button="@null"
+                    android:background="?android:selectableItemBackground"
+                    android:drawableRight="?android:attr/listChoiceIndicatorSingle"
+                    android:text="@string/unit_id"
+                    android:checked="true"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="5dp"/>
+
+                <RadioButton
+                    android:id="@+id/rb_unit_target"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right"
+                    android:button="@null"
+                    android:background="?android:selectableItemBackground"
+                    android:drawableRight="?android:attr/listChoiceIndicatorSingle"
+                    android:text="@string/unit_target"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="5dp"/>
+
+            </RadioGroup>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/page_number_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:labelFor="@id/et_page_number"
+                android:text="@string/the_page"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                app:layout_constraintBaseline_toBaselineOf="@id/til_page_number"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_page_number"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:layout_marginBottom="8dp"
+                android:layoutDirection="ltr"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintRight_toLeftOf="@id/page_number_label">
+
+                <AutoCompleteTextView
+                    android:id="@+id/et_page_number"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:maxLines="1"
+                    tools:text="30" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/from_total_page_number_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                app:layout_constraintBaseline_toBaselineOf="@id/til_page_number"
+                app:layout_constraintRight_toLeftOf="@id/til_page_number"
+                tools:text="از ۳۰۰" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_search"
+                style="?attr/textInputOutlinedDenseStyle"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:hint="@string/search"
+                android:layoutDirection="rtl"
+                app:endIconMode="clear_text"
+                app:startIconDrawable="@drawable/ic_baseline_search_24"
+                app:layout_constraintBottom_toTopOf="@id/til_page_number"
+                app:layout_constraintRight_toRightOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_next_result"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                style="?materialButtonOutlinedStyle"
+                app:icon="@drawable/ic_baseline_keyboard_arrow_up_24"
+                android:layout_marginRight="4dp"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:contentDescription="@string/search"
+                app:layout_constraintBottom_toBottomOf="@id/til_search"
+                app:layout_constraintRight_toLeftOf="@id/til_search" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_previous_result"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                style="?materialButtonOutlinedStyle"
+                app:icon="@drawable/ic_baseline_keyboard_arrow_down_24"
+                android:layout_marginRight="4dp"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:contentDescription="@string/search"
+                app:layout_constraintBottom_toBottomOf="@id/btn_next_result"
+                app:layout_constraintRight_toLeftOf="@id/btn_next_result" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </org.danakapp.danak.util.UntouchableScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.explore.domain.usecase
 
-import com.yandex.metrica.YandexMetrica
 import kotlinx.coroutines.CancellationException
+import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import javax.inject.Inject
 import kotlin.math.ceil
@@ -13,6 +13,7 @@ import kotlin.math.ceil
  * @see ExploreRepository
  */
 class GetPagesCount @Inject constructor(
+    private val logger: Logger,
     private val exploreRepository: ExploreRepository
 ) {
 
@@ -32,7 +33,7 @@ class GetPagesCount @Inject constructor(
             if (e is CancellationException) {
                 throw e
             }
-            YandexMetrica.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
+            logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
             State.Failed(e)
         }
     }

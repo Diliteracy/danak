@@ -858,6 +858,19 @@ public class GridMenu extends OC_Menu implements IGridMenu {
     }
 
     @Override
+    public void addBorderToSmallIcon(int index, int color, int size) {
+        smallIcons.get(index).setBorderColor(color);
+        smallIcons.get(index).setBorderWidth(size);
+    }
+
+    @Override
+    public void removeSmallIconsBorders() {
+        for (OBGroup icon : smallIcons) {
+            icon.setBorderWidth(0);
+        }
+    }
+
+    @Override
     public void animateStarToSmallIcon(int smallIconIndex, int color) {
         try {
             OBUtils.runOnOtherThread(() -> {
