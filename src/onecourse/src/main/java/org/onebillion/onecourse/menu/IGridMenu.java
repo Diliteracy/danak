@@ -130,6 +130,19 @@ public interface IGridMenu extends IMenu {
     void shakeSmallIcon(int index, long duration);
 
     /**
+     * Adds border to an icon.
+     * @param index The index of the icon.
+     * @param color The color of the border.
+     * @param size The size of the  border.
+     */
+    void addBorderToSmallIcon(int index, int color, int size);
+
+    /**
+     * Removes all borders of small icons.
+     */
+    void removeSmallIconsBorders();
+
+    /**
      * Place an star from outside of the screen on the star of an icon with an animation.
      * @param smallIconIndex Index of the icon which the animating star will place on.
      * @param color The color of the animation star.

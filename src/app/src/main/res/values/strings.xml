@@ -154,6 +154,9 @@
     <string name="the_page">صفحه‌ی</string>
     <string name="from_total_pages">از %1$d</string>
     <string name="search">جست‌وجو</string>
+    <string name="unit_id">شناسه‌ی یکانه</string>
+    <string name="unit_target">نوع یکانه</string>
+    <string name="search_with">جست‌وجو با …</string>
     <string-array name="facts">
         <item>بر اساس داده‌های مرکز آمار ایران در سال تحصیلی ۱۴۰۱-۱۴۰۲ در مقاطع تحصیلی مختلف ۹۲۹ هزار و ۷۹۸ نفر از تحصیل بازماندند.</item>
         <item>بر اساس آمار بانک جهانی، ۸۹% کودکان در کشورهای کم ‌درآمد، تا ۱۰ سالگی نمی‌توانند یک متنِ ساده را بخوانند.</item>
