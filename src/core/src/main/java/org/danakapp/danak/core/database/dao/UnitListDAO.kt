@@ -42,6 +42,15 @@ interface UnitListDAO {
     )
     suspend fun getPlayZoneUnits(listId: Long): List<UnitEntity?>?
 
+    @Query(
+        "SELECT unitId as id, target, config, params, icon, duration, passThreshold, " +
+                "catAudio, lang, ubIndex, awardStar, showBack " +
+                "FROM (SELECT * FROM UnitListEntity JOIN UnitEntity " +
+                "ON UnitEntity.id = UnitListEntity.unitId " +
+                "WHERE listId = :listId ORDER BY RANDOM()) GROUP BY level"
+    )
+    suspend fun getPlayZoneUnitsDistinctByLevel(listId: Long): List<UnitEntity>?
+
     @Query("SELECT * FROM UnitListEntity WHERE listId = :listId AND step = :step")
     suspend fun getUnitList(listId: Long, step: Long): UnitListEntity?
 

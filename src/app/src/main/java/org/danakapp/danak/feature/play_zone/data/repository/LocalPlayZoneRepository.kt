@@ -4,6 +4,8 @@ import org.danakapp.danak.core.cache.PlayZoneMediaManager
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.entity.UnitEntity
+import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneUnit
+import org.danakapp.danak.feature.play_zone.domain.model.toPlayZoneUnit
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import org.onebillion.onecourse.unit.oc_playzone.PlayZoneMediaUtils
 import org.onebillion.utils.ConfigManager
@@ -25,17 +27,16 @@ class LocalPlayZoneRepository @Inject constructor(
     /**
      * Retrieves a list of distinct play zone units.
      *
-     * This method retrieves distinct play zone units from the local database using the [ListDAO] and [UnitListDAO] classes.
-     *
      * @return A list of [UnitEntity] objects representing the distinct play zone units.
      *         Returns null if no units are found.
      * @see ListDAO
      * @see UnitListDAO
      * @see UnitEntity
      */
-    override suspend fun getDistinctPlayZoneUnits(): List<UnitEntity?>? {
+    override suspend fun getDistinctPlayZoneUnits(): List<PlayZoneUnit> {
         val playZoneLists = listDAO.getPlayZoneLists()
-        return unitListDAO.getPlayZoneUnits(playZoneLists!![0]!!.id)
+        return unitListDAO.getPlayZoneUnitsDistinctByLevel(playZoneLists!![0]!!.id)
+            ?.map { it.toPlayZoneUnit() } ?: emptyList()
     }
 
     /**
@@ -79,11 +80,13 @@ class LocalPlayZoneRepository @Inject constructor(
                 playZoneMediaData["video"],
                 playZoneMediaData["thumbnail"]
             )
+
             PlayZoneMediaManager.MEDIA_DOODLE -> PlayZoneMediaUtils.deleteMediaFile(
                 playZoneMediaData["type"]!!.toInt(),
                 playZoneMediaData["doodle"],
                 playZoneMediaData["thumbnail"]
             )
+
             else -> PlayZoneMediaUtils.deleteMediaFile(
                 playZoneMediaData["type"]!!.toInt(),
                 null,
