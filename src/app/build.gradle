@@ -20,8 +20,8 @@ android {
         compileSdk 34
         minSdkVersion 22
         targetSdkVersion 34
-        versionCode 112
-        versionName "0.68-qa.10"
+        versionCode 113
+        versionName "0.68-qa.11"
         resValue "string", "app_name", "onecourse"
         signingConfig signingConfigs.debug
     }
