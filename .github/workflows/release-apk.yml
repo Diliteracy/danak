@@ -55,9 +55,7 @@ jobs:
 
       - name: Get version code
         run: |
-          cd src
-          chmod +x ./gradlew
-          versionCode=$(./gradlew -q printVersionCode)
+          versionCode=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' src/app/build.gradle)
           echo "VERSION_CODE=$versionCode" >> $GITHUB_ENV
 
       - name: Get authentication token
