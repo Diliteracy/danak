@@ -108,11 +108,16 @@ class ListsRecyclerAdapter :
             startButton.setOnClickListener {
                 onStartClick?.invoke(listWithUserProgress.id)
             }
-            startOverButton.visibility =
-                if (listWithUserProgress.isListCompleted) View.VISIBLE else View.GONE
-            startOverButton.setOnClickListener {
-                onStartOverClick?.invoke(listWithUserProgress.id)
-            }
+
+            // TODO: decide to enable this feature or remove it completely
+            //  when we could track list start overs from server
+//            startOverButton.visibility =
+//                if (listWithUserProgress.isListCompleted) View.VISIBLE else View.GONE
+//            startOverButton.setOnClickListener {
+//                onStartOverClick?.invoke(listWithUserProgress.id)
+//            }
+            startOverButton.visibility = View.GONE
+
             continueButton.visibility =
                 if (!listWithUserProgress.isListCompleted && listWithUserProgress.completedUnitsCount != 0)
                     View.VISIBLE else View.GONE
