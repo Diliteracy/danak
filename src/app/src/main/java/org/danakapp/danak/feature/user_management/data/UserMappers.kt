@@ -14,6 +14,7 @@ fun UserEntity.toUser() = User(
     firstName = this.firstName,
     lastName = this.lastName,
     universalId = this.universalId,
+    isArchived = this.isArchived
 )
 
 /**

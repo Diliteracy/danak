@@ -159,7 +159,8 @@ class LocalUserRepository @Inject constructor(
                 id = -1,
                 firstName = recoveredUser.userFirstName,
                 lastName = recoveredUser.userLastName,
-                universalId = recoveredUser.userUniversalId
+                universalId = recoveredUser.userUniversalId,
+                isArchived = false
             ),
             activities = recoveredUser.activities.map {
                 Activity(
