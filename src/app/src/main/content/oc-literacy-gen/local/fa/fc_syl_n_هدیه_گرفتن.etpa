@@ -1,0 +1,11 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="ه دی یه گ رف تن" frames="362496">
+		<timing id="0" start="0.000" end="1.274" startframe="0" framelength="56191" text="ه"/>
+		<timing id="1" start="1.550" end="2.515" startframe="68371" framelength="42545" text="دی"/>
+		<timing id="2" start="2.955" end="4.058" startframe="130295" framelength="48682" text="یه"/>
+		<timing id="3" start="4.520" end="5.566" startframe="199319" framelength="46146" text="گ"/>
+		<timing id="4" start="5.742" end="6.791" startframe="253219" framelength="46250" text="رف"/>
+		<timing id="5" start="7.280" end="8.220" startframe="321066" framelength="41430" text="تن"/>
+	</timings>
+</xml>

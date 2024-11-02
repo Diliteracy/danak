@@ -40,7 +40,7 @@ class InstallAssetsOffline @Inject constructor(
                 .mapLatest {
                     when (it) {
                         is AssetsInstallationState.Installing -> {
-                            State.Installing(it.percentage)
+                            State.Installing(it.installedAssetsSize, it.totalAssetsSize)
                         }
                         AssetsInstallationState.Completed -> {
                             State.Completed
@@ -64,7 +64,7 @@ class InstallAssetsOffline @Inject constructor(
 
     sealed class State {
         object Preparing : State()
-        data class Installing(val progressPercentage: Float) : State()
+        data class Installing(val installedAssetsSize: Long, val totalAssetsSize: Long) : State()
         object Completed : State()
         data class Failed(val throwable: Throwable) : State()
     }

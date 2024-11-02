@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	
+	<timings text="خار پشت" frames="107456">
+		<timing id="0" start="0.178" end="1.032" startframe="7837" framelength="37677" text="خار"/>
+		<timing id="1" start="1.550" end="2.437" startframe="68364" framelength="39092" text="پشت"/>
+	</timings>
+</xml>

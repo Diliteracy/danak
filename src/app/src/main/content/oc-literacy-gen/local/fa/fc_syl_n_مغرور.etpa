@@ -1,0 +1,7 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="مغ رور" frames="128992">
+		<timing id="0" start="0.406" end="1.364" startframe="17907" framelength="42227" text="مغ"/>
+		<timing id="1" start="2.000" end="2.925" startframe="88219" framelength="40773" text="رور"/>
+	</timings>
+</xml>

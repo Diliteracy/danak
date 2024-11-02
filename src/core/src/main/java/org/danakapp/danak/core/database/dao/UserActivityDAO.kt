@@ -39,7 +39,7 @@ interface UserActivityDAO {
     suspend fun getStudyListsWithUserProgress(userId: Long): List<ListWithProgressEntity>
 
     @Query(
-        "SELECT persianName AS persianListName, name AS uniqueListName, universalId AS userUniversalId, firstName AS userFirstName, lastName AS userLastName, " +
+        "SELECT persianName AS persianListName, name AS uniqueListName, universalId AS userUniversalId, firstName AS userFirstName, lastName AS userLastName, isArchived AS userIsArchived," +
                 "(SELECT COUNT() FROM UnitListEntity " +
                 "WHERE UnitListEntity.listId == ListEntity.id) AS 'totalUnits', " +
                 "(SELECT step FROM UserActivityEntity JOIN UnitListEntity " +
@@ -70,7 +70,5 @@ interface UserActivityDAO {
                   WHERE S.id = UserActivityEntity.unitListId
                         AND userId = :userId                        AND listId = :listId)"""
     )
-    suspend fun clearUserActivity(userId: Long, listId: Long) //
-    //    @Query("SELECT listId,Count(*) as 'occurrence' FROM UnitListEntity WHERE userId=:userId GROUP BY listId")
-    //    List<OccurrenceEntity> getHowManyOfEachListExistInUnitList(long userId);
+    suspend fun clearUserActivity(userId: Long, listId: Long)
 }

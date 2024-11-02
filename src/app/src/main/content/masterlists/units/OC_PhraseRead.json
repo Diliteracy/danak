@@ -1,0 +1,44 @@
+[
+    {
+        "id": "wMj",
+        "target": "OC_PhraseRead",
+        "config": "oc-phrases,oc-literacy-gen",
+        "params": "phrs/intro=true/lrdemo=true/phrases=ph23,ph45,ph72/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1000",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1083"
+    },
+    {
+        "id": "aqz",
+        "target": "OC_PhraseRead",
+        "config": "oc-phrases,oc-literacy-gen",
+        "params": "phrs/intro=false/lrdemo=true/phrases=ph88,ph11,ph17/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1045",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1132"
+    },
+    {
+        "id": "L5c",
+        "target": "OC_PhraseRead",
+        "config": "oc-phrases,oc-literacy-gen",
+        "params": "phrs/intro=false/lrdemo=false/phrases=ph18,ph62,ph63/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_1105",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "1197"
+    }
+]

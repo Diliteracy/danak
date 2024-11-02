@@ -20,6 +20,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Created by pedroloureiro on 03/05/2018.
@@ -77,6 +78,7 @@ public class OC_DiagnosticsManager {
     boolean debugEnabled;           // flag to either show the final feedback from Presenter or show the debug menu with the remedial units
     Map<String, List> unitsByTarget; // units sorted by Target to make it easier to access the units
     Map<String, Map> unitsByUUID;    // units sorted by UUID to make it easier to access directly the unit
+    List<OC_DiagnosticsQuestion> questions = new ArrayList<>(); // list of all questions asked with result of each of them
 
     public static OC_DiagnosticsManager getInstance() {
         return instance;
@@ -175,10 +177,30 @@ public class OC_DiagnosticsManager {
         }
     }
 
+    public void addToQuestions(OC_DiagnosticsQuestion question) {
+        questions.add(question);
+    }
+
+    public List<OC_DiagnosticsQuestion> getQuestions() {
+        return questions;
+    }
+
     public List<String> getRemedialUnits() {
         List<String> result = new ArrayList<>();
         result.addAll(remedialUnits_day1);
         result.addAll(remedialUnits_day2);
+        return result;
+    }
+
+    public int getTotalQuestionsCount() {
+        return questions.size();
+    }
+
+    public int getWrongAnswersCount() {
+        int result = 0;
+        for (OC_DiagnosticsQuestion question : questions) {
+            result = !Objects.equals(question.result, "CORRECT") ? result + 1 : result;
+        }
         return result;
     }
 
@@ -190,7 +212,7 @@ public class OC_DiagnosticsManager {
         startingParameters = parameters;
         debugEnabled = debugValue;
         idleTimeout = 18;
-        maxWrongAnswers = 3;
+        maxWrongAnswers = 100; // mohammad: default was 3. i changed it to a big number to disable this limitation.
         fixedEvents = events;
         //
         if (fixedEvents != null) {

@@ -7,16 +7,17 @@ import android.content.res.Resources.NotFoundException
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Environment
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
-import net.lingala.zip4j.ZipFile
-import net.lingala.zip4j.progress.ProgressMonitor
-import org.danakapp.danak.core.SessionData
-import java.io.*
+import java.io.BufferedReader
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileNotFoundException
+import java.io.FileOutputStream
+import java.io.IOException
+import java.io.InputStream
+import java.io.InputStreamReader
+import java.io.OutputStream
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
 import java.util.logging.Level
 import java.util.logging.Logger
 
@@ -100,6 +101,21 @@ object AssetUtils {
         }
 
         return null
+    }
+
+    /**
+     * This function is used to retrieve an InputStream for a given content uri.
+     *
+     * @param uri The content uri.
+     * @return An InputStream if there is a file, null otherwise.
+     */
+    fun getInputStreamFromContentUri(uri: Uri): InputStream? {
+        return try {
+            contentResolver.openInputStream(uri)
+        } catch (e: FileNotFoundException) {
+            e.printStackTrace()
+            null
+        }
     }
 
     /**
@@ -212,71 +228,16 @@ object AssetUtils {
 
 
     /**
-     * This function is used to read the contents of a text file from a zip file.
+     * This function is used to read the contents of a text file that is in assets folder in apk.
      *
-     * @param zipFile The zip file object.
-     * @param zipPassword The password for the zip file.
-     * @param filePath The path of the text file within the zip file.
+     * @param fileName The name of the text file in assets folder in apk.
      * @return The contents of the text file.
      */
-    fun readTextFileFromZipFile(zipFile: File, zipPassword: String, filePath: String): String {
-        val zip = ZipFile(zipFile, zipPassword.toCharArray())
-        val fileHeader = zip.getFileHeader(filePath)
-        return zip.getInputStream(fileHeader).bufferedReader().use { it.readText() }
-    }
-
-
-    /**
-     * This function is used to extract a directory from a zip file.
-     *
-     * @param zipFile The zip file to extract from.
-     * @param zipPassword The password for the zip file (if applicable).
-     * @param directoryPath The path of the directory to extract.
-     * @param destinationPath The destination path to extract the directory to.
-     * @param includeDirectory Flag to indicate whether to include the directory itself in the extraction.
-     * @return A flow of ExtractProgress objects representing the extraction progress.
-     */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    fun extractDirectoryFromZipFile(
-        zipFile: File,
-        zipPassword: String,
-        directoryPath: String,
-        destinationPath: String,
-        includeDirectory: Boolean = false
-    ): Flow<ExtractProgress> {
-        val zip = ZipFile(zipFile, zipPassword.toCharArray())
-        val progressMonitor = zip.progressMonitor
-
-        zip.isRunInThread = true
-
-        zip.extractFile(
-            directoryPath,
-            destinationPath,
-            if (!includeDirectory) "/" else null
-        )
-
-        return callbackFlow {
-            while (progressMonitor.state != ProgressMonitor.State.READY) {
-                send(ExtractProgress.InProgress(progressMonitor.percentDone))
-            }
-
-            when (progressMonitor.result) {
-                ProgressMonitor.Result.SUCCESS -> {
-                    send(ExtractProgress.Completed)
-                }
-
-                ProgressMonitor.Result.ERROR -> {
-                    send(ExtractProgress.Failed(progressMonitor.exception))
-                }
-
-                ProgressMonitor.Result.CANCELLED -> {
-                    send(ExtractProgress.Cancelled)
-                }
-
-                else -> {}
-            }
-
-            awaitClose()
+    fun readTextFileFromApkAssets(fileName: String): String? {
+        return try {
+            resources.assets.open(fileName).bufferedReader().use { it.readText() }
+        } catch (e: Exception) {
+            null
         }
     }
 
@@ -370,12 +331,4 @@ object AssetUtils {
         object Error : CopyFileState()
         object PermissionDenied : CopyFileState()
     }
-
-    sealed class ExtractProgress {
-        data class InProgress(val progressPercentage: Int) : ExtractProgress()
-        object Completed : ExtractProgress()
-        data class Failed(val error: Throwable) : ExtractProgress()
-        object Cancelled : ExtractProgress()
-    }
 }
-

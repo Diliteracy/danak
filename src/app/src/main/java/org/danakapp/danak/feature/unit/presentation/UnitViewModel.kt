@@ -31,29 +31,38 @@ class UnitViewModel @Inject constructor(
      * This method prepares the unit for display by fetching its details.
      *
      * @param unitId The ID of the unit to prepare.
+     * @param unitStepInList The step of the unit in active list.
      */
-    fun prepareUnit(unitId: String) {
+    fun prepareUnit(unitId: String, unitStepInList: Int? = null) {
+        val sessionData = sessionState.get<SessionData>("sessionData")!!
+        val userId = sessionData.activeUser!!.id
+        val listId = sessionData.activeList!!.id
+
         viewModelScope.launch {
             when (val result = getUnitDetail(unitId)) {
                 is GetUnitDetail.State.Succeed -> {
                     val unit = result.unit
                     if (isUnitDiagnostics(unit.target)) {
-                        val sessionData = sessionState.get<SessionData>("sessionData")!!
-                        val userId = sessionData.activeUser!!.id
-                        val listId = sessionData.activeList!!.id
-                        when (val result = getDistinctPassedUnitsData(userId, listId)) {
+                        val threshold = unit.params.split("/")
+                            .firstOrNull { it.startsWith("threshold=") }
+                            ?.substringAfter("threshold=")
+                            ?.toIntOrNull()
+                        when (val resultGetUnits = getDistinctPassedUnitsData(
+                            userId = userId,
+                            listId = listId,
+                            threshold = threshold,
+                            lastPassedStepOverride = unitStepInList?.minus(1)
+                        )) {
                             is GetDistinctPassedUnitsData.State.PassedUnitsReady -> {
                                 _uiEvents.send(
                                     UiEvents.ReadyToStartDiagnosticsUnit(
                                         unit,
-                                        result.passedUnits
+                                        resultGetUnits.passedUnits
                                     )
                                 )
                             }
 
-                            is GetDistinctPassedUnitsData.State.Error -> {
-
-                            }
+                            is GetDistinctPassedUnitsData.State.Error -> {}
                         }
                     } else {
                         _uiEvents.send(UiEvents.ReadyToStartUnit(unit))
@@ -73,7 +82,7 @@ class UnitViewModel @Inject constructor(
         data class ReadyToStartUnit(val unit: Unit) : UiEvents()
         data class ReadyToStartDiagnosticsUnit(
             val unit: Unit,
-            val passedUnitsData: List<Map<String, String>>
+            val unitsData: List<Map<String, String>>
         ) : UiEvents()
     }
 }

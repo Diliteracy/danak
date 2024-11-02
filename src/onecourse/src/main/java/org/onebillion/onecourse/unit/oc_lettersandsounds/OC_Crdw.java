@@ -381,7 +381,7 @@ public class OC_Crdw extends OC_Wordcontroller
         unlockScreen();
         waitForSecs(0.5f);
 
-        highlightAndSpeakSyllablesForWord(rw);
+        highlightAndSpeakWord(rw);
 
         waitForSecs(0.4f);
 

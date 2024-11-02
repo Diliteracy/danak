@@ -1,0 +1,7 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="رو یا" frames="97280">
+		<timing id="0" start="0.240" end="0.838" startframe="10592" framelength="26377" text="رو"/>
+		<timing id="1" start="1.418" end="2.206" startframe="62526" framelength="34754" text="یا"/>
+	</timings>
+</xml>

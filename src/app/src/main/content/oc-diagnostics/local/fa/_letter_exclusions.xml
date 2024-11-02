@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <exclusions>
-    <exclusion>m,n</exclusion>
-    <exclusion>p,b</exclusion>
-    <exclusion>s,f,v</exclusion>
-    <exclusion>j,y</exclusion>
+    <exclusion>خوا</exclusion>
+    <exclusion>ﺗ,ﺘ,ﺖ,ت,ﻃ,ﻄ,ﻂ,ط</exclusion>
+    <exclusion>ﺛ,ﺜ,ﺚ,ث,ﺳ,ﺴ,ﺲ,س,ﺻ,ﺼ,ﺺ,ص</exclusion>
+    <exclusion>ﺣ,ﺤ,ﺢ,ح,ﻫ,ﻬ,ﻪ,ه</exclusion>
+    <exclusion>ذ,ﺬ,ز,ﺰ,ﺿ,ﻀ,ﺾ,ض,ﻇ,ﻈ,ﻆ,ظ</exclusion>
+    <exclusion>ﻏ,ﻐ,ﻎ,غ,ﻗ,ﻘ,ﻖ,ق</exclusion>
+
+    <exclusion>آ,ا,ﺎ,وا,ﻮا,ﻋﺎ</exclusion>
+    <exclusion>ﺎَ,اَ,َ,ﹷ,ﻋَ,ﻌَ,ﻊَ,عَ</exclusion>
+    <exclusion>ﺎِ,اِ,ِ,ﹻ,ﻋ,ﻌ,ﻊ,ع,ﻋﻪ,ﻌﻪ,ﻋِ,ﻌِ,ﻊِ,عِ</exclusion>
+    <exclusion>ﺎُ,اُ,ُ,ﹹ,و,ﻮ,وو,او,ﻋُ,ﻌُ,ﻊُ,عُ</exclusion>
+    <exclusion>ﺑ,ﺒ,ﺐ,ب</exclusion>
+    <exclusion>ﭘ,ﭙ,ﭗ,پ</exclusion>
+    <exclusion>ﺗ,ﺘ,ﺖ,ت</exclusion>
+    <exclusion>ﺛ,ﺜ,ﺚ,ث</exclusion>
+    <exclusion>ﺟ,ﺠ,ﺞ,ج</exclusion>
+    <exclusion>ﭼ,ﭽ,ﭻ,چ</exclusion>
+    <exclusion>ﺣ,ﺤ,ﺢ,ح</exclusion>
+    <exclusion>ﺧ,ﺨ,ﺦ,خ</exclusion>
+    <exclusion>د,ﺪ</exclusion>
+    <exclusion>ذ,ﺬ</exclusion>
+    <exclusion>ر,ﺮ</exclusion>
+    <exclusion>ز,ﺰ</exclusion>
+    <exclusion>ژ,ﮋ</exclusion>
+    <exclusion>ﺳ,ﺴ,ﺲ,س</exclusion>
+    <exclusion>ﺷ,ﺸ,ﺶ,ش</exclusion>
+    <exclusion>ﺻ,ﺼ,ﺺ,ص</exclusion>
+    <exclusion>ﺿ,ﻀ,ﺾ,ض</exclusion>
+    <exclusion>ﻃ,ﻄ,ﻂ,ط</exclusion>
+    <exclusion>ﻇ,ﻈ,ﻆ,ظ</exclusion>
+    <exclusion>ﻋ,ﻌ,ﻊ,ع</exclusion>
+    <exclusion>ﻏ,ﻐ,ﻎ,غ</exclusion>
+    <exclusion>ﻓ,ﻔ,ﻒ,ف</exclusion>
+    <exclusion>ﻗ,ﻘ,ﻖ,ق</exclusion>
+    <exclusion>ﮐ,ﮑ,ﮏ,ک</exclusion>
+    <exclusion>ﮔ,ﮔ,ﮓ,گ</exclusion>
+    <exclusion>ﻟ,ﻠ,ﻞ,ل</exclusion>
+    <exclusion>ﻣ,ﻤ,ﻢ,م</exclusion>
+    <exclusion>ﻧ,ﻨ,ﻦ,ن</exclusion>
+    <exclusion>و,ﻮ,وو</exclusion>
+    <exclusion>ﻫ,ﻬ,ﻪ,ه</exclusion>
+    <exclusion>ﻳ,ﯿ,ﻳﯿ,ﯽ,ی,یی,اﻳ,ﻌﯽ,ﻌﯿ</exclusion>
+    <exclusion>ﻋﻪ,ﻌﻪ</exclusion>
 </exclusions>

@@ -7,15 +7,18 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.explore.domain.model.Unit
 import org.danakapp.danak.feature.explore.domain.usecase.GetExploreUnits
 import org.danakapp.danak.feature.explore.domain.usecase.GetPagesCount
+import org.danakapp.danak.feature.explore.domain.usecase.SearchUnitsById
+import org.danakapp.danak.feature.explore.domain.usecase.SearchUnitsByTarget
 import javax.inject.Inject
+import kotlin.math.ceil
 
 /**
  * A ViewModel class for the Explore feature.
@@ -30,7 +33,9 @@ import javax.inject.Inject
 class ExploreViewModel @Inject constructor(
     private val stateHandle: SavedStateHandle,
     private val getPagesCount: GetPagesCount,
-    private val getExploreUnits: GetExploreUnits
+    private val getExploreUnits: GetExploreUnits,
+    private val searchUnitsById: SearchUnitsById,
+    private val searchUnitsByTarget: SearchUnitsByTarget
 ) : ViewModel() {
     private val _uiEvents = Channel<UiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
@@ -38,33 +43,71 @@ class ExploreViewModel @Inject constructor(
     private val _units = MutableStateFlow<List<Unit>>(emptyList())
     val units = _units.asStateFlow()
 
-    private val _pageNumberLabel = MutableStateFlow("")
-    val pageNumberLabel = _pageNumberLabel.asStateFlow().drop(1)
-
     private val _nextPageButtonVisibility = MutableStateFlow(false)
     val nextPageButtonVisibility = _nextPageButtonVisibility.asStateFlow().drop(1)
 
     private val _previousPageButtonVisibility = MutableStateFlow(false)
     val previousPageButtonVisibility = _previousPageButtonVisibility.asStateFlow().drop(1)
 
-    private val pagesCount: Int
-        get() {
-            var result = 1
-            runBlocking {
-                val sessionData = stateHandle.get<SessionData>("sessionData")!!
-                val listId = sessionData.activeList!!.id
-                val unitsPerSession = sessionData.activeList!!.unitCountPerSession
-                when (val usecaseResult = getPagesCount(listId, unitsPerSession)) {
-                    is GetPagesCount.State.Succeed -> {
-                        result = usecaseResult.pageCount
-                    }
+    private val _pagesCount = MutableStateFlow<Int?>(null)
+    val pagesCount = _pagesCount.asStateFlow()
 
-                    is GetPagesCount.State.Failed -> {}
-                }
-            }
-            return result
+    private val _pageNumber = MutableStateFlow(1)
+    val pageNumber = _pageNumber.asStateFlow()
+
+    private val _searchQuery = MutableStateFlow("")
+
+    private val _selectedSearchOption = MutableStateFlow(SearchOption.SEARCH_BY_UNIT_ID)
+
+    private val _searchResults = MutableStateFlow(emptyList<Int>())
+
+    private val _currentSearchResultIndex = MutableStateFlow(0)
+
+    private val _currentFoundUnitIndexInPage = MutableStateFlow(-1)
+    val currentFoundUnitIndexInPage = _currentFoundUnitIndexInPage.asStateFlow()
+
+    val nextSearchResultButtonEnabledness =
+        _searchResults.combine(_currentSearchResultIndex) { results, index ->
+            index < results.size - 1
         }
-    private val pageNumber = MutableStateFlow(1)
+
+    val previousSearchResultButtonEnabledness =
+        _searchResults.combine(_currentSearchResultIndex) { results, index ->
+            index > 0 && results.isNotEmpty()
+        }
+
+    init {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val listId = sessionData.activeList!!.id
+        val unitsPerSession = sessionData.activeList!!.unitCountPerSession
+        viewModelScope.launch {
+            when (val result = getPagesCount(listId, unitsPerSession)) {
+                is GetPagesCount.State.Succeed -> {
+                    _pagesCount.value = result.pageCount
+                }
+
+                is GetPagesCount.State.Failed -> {}
+            }
+        }
+    }
+
+    fun setSearchQuery(query: String) {
+        _searchQuery.value = query
+    }
+
+    fun setSearchOption(option: SearchOption) {
+        _selectedSearchOption.value = option
+    }
+
+    /**
+     * Explores the page that user changed to.
+     *
+     * @param newPageNumber The page number that user selected.
+     */
+    fun newPageNumberSelected(newPageNumber: Int) {
+        resetSearch()
+        explorePage(newPageNumber)
+    }
 
     /**
      * Increases the page number and explores the next page for lazy loading.
@@ -72,8 +115,9 @@ class ExploreViewModel @Inject constructor(
      * This method increments the page number by 1 and then calls the explorePage() method with the updated page number.
      */
     fun exploreNextPage() {
-        pageNumber.value += 1
-        explorePage(pageNumber.value)
+        this._pageNumber.value += 1
+        resetSearch()
+        explorePage(this._pageNumber.value)
     }
 
     /**
@@ -82,8 +126,9 @@ class ExploreViewModel @Inject constructor(
      * This method decrements the page number by 1 and then calls the explorePage() method with the updated page number.
      */
     fun explorePreviousPage() {
-        pageNumber.value -= 1
-        explorePage(pageNumber.value)
+        this._pageNumber.value -= 1
+        resetSearch()
+        explorePage(this._pageNumber.value)
     }
 
     /**
@@ -97,12 +142,10 @@ class ExploreViewModel @Inject constructor(
      * @param pageNumber The page number to explore.
      */
     fun explorePage(pageNumber: Int) {
-        this.pageNumber.value = pageNumber
+        this._pageNumber.value = pageNumber
 
         _previousPageButtonVisibility.value = pageNumber != 1
-        _nextPageButtonVisibility.value = pageNumber != pagesCount
-
-        _pageNumberLabel.value = "صفحه‌ی $pageNumber از $pagesCount"
+        _nextPageButtonVisibility.value = pageNumber != _pagesCount.value
 
         val sessionData = stateHandle.get<SessionData>("sessionData")!!
         val listId = sessionData.activeList!!.id
@@ -137,7 +180,8 @@ class ExploreViewModel @Inject constructor(
 
             _uiEvents.send(
                 UiEvents.ReadyForStartUnit(
-                    unit.id
+                    unit.id,
+                    unit.stepInList
                 )
             )
         }
@@ -156,6 +200,104 @@ class ExploreViewModel @Inject constructor(
     }
 
     /**
+     * Searches for units.
+     */
+    fun searchForUnits() {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val listId = sessionData.activeList!!.id
+
+        viewModelScope.launch {
+            when (_selectedSearchOption.value) {
+                SearchOption.SEARCH_BY_UNIT_ID -> {
+                    when (val result = searchUnitsById(listId, _searchQuery.value.trim())) {
+                        is SearchUnitsById.State.UnitFound -> {
+                            unitsFound(result.foundUnitsSteps)
+                        }
+
+                        SearchUnitsById.State.UnitNotFound,
+                        is SearchUnitsById.State.Failed -> {
+                            resetSearch()
+                        }
+                    }
+                }
+
+                SearchOption.SEARCH_BY_UNIT_TARGET -> {
+                    when (val result = searchUnitsByTarget(listId, _searchQuery.value.trim())) {
+                        is SearchUnitsByTarget.State.UnitFound -> {
+                            unitsFound(result.foundUnitsSteps)
+                        }
+
+                        SearchUnitsByTarget.State.UnitNotFound,
+                        is SearchUnitsByTarget.State.Failed -> {
+                            resetSearch()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Explores the page of the next result found for search query.
+     */
+    fun goToNextResult() {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val unitsPerSession = sessionData.activeList!!.unitCountPerSession
+
+        if (_currentSearchResultIndex.value < _searchResults.value.size - 1) {
+            _currentSearchResultIndex.value += 1
+            val searchResult = _searchResults.value[_currentSearchResultIndex.value]
+
+            _currentFoundUnitIndexInPage.value = (searchResult % unitsPerSession) - 1
+            val page = ceil(searchResult.toFloat() / unitsPerSession.toFloat()).toInt()
+            explorePage(page)
+        }
+    }
+
+    /**
+     * Explores the page of the previous result found for search query.
+     */
+    fun goToPreviousResult() {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val unitsPerSession = sessionData.activeList!!.unitCountPerSession
+
+        if (_currentSearchResultIndex.value > 0 && _searchResults.value.isNotEmpty()) {
+            _currentSearchResultIndex.value -= 1
+            val searchResult = _searchResults.value[_currentSearchResultIndex.value]
+
+            _currentFoundUnitIndexInPage.value = (searchResult % unitsPerSession) - 1
+            val page = ceil(searchResult.toFloat() / unitsPerSession.toFloat()).toInt()
+            explorePage(page)
+        }
+    }
+
+    /**
+     * Updates search variables to show found units.
+     */
+    private fun unitsFound(foundUnitsSteps: List<Int>) {
+        val sessionData = stateHandle.get<SessionData>("sessionData")!!
+        val unitsPerSession = sessionData.activeList!!.unitCountPerSession
+
+        _searchResults.value = foundUnitsSteps
+        _currentSearchResultIndex.value = 0
+
+        val searchResult = _searchResults.value[_currentSearchResultIndex.value]
+
+        _currentFoundUnitIndexInPage.value = (searchResult % unitsPerSession) - 1
+        val page = ceil(searchResult.toFloat() / unitsPerSession.toFloat()).toInt()
+        explorePage(page)
+    }
+
+    /**
+     * Resets search variables.
+     */
+    private fun resetSearch() {
+        _currentFoundUnitIndexInPage.value = -1
+        _searchResults.value = emptyList()
+        _currentSearchResultIndex.value = 0
+    }
+
+    /**
      * Retrieves the path for the small study unit icon.
      *
      * This method is responsible for constructing the path for the small study unit icon
@@ -169,7 +311,12 @@ class ExploreViewModel @Inject constructor(
     }
 
     sealed class UiEvents {
-        data class ReadyForStartUnit(val unitId: String) : UiEvents()
+        data class ReadyForStartUnit(val unitId: String, val unitStepInList: Int) : UiEvents()
         object ReadyForOpenPlayZone : UiEvents()
+    }
+
+    enum class SearchOption {
+        SEARCH_BY_UNIT_ID,
+        SEARCH_BY_UNIT_TARGET
     }
 }

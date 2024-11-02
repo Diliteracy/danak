@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.utils.OBLogger
 
 /**
@@ -108,7 +109,7 @@ class StartupFragment : Fragment() {
                             StartupFragmentDirections
                                 .actionGlobalAboutUsFragment(event.sessionData)
                     }
-                    findNavController().navigate(destination)
+                    findNavController().navigateSafely(destination)
                 }
             }
         }

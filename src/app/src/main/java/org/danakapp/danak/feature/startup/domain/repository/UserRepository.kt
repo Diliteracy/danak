@@ -1,6 +1,6 @@
 package org.danakapp.danak.feature.startup.domain.repository
 
-import org.danakapp.danak.core.database.entity.UserEntity
+import org.danakapp.danak.feature.startup.domain.model.User
 
 
 interface UserRepository {
@@ -9,5 +9,5 @@ interface UserRepository {
      *
      * @return the active user
      */
-    suspend fun getActiveUser(): UserEntity?
+    suspend fun getActiveUser(): User?
 }

@@ -10,12 +10,15 @@ import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import org.danakapp.danak.core.database.converter.EnumConverter;
+import org.danakapp.danak.core.database.dao.DiagnosticsActivityDAO;
 import org.danakapp.danak.core.database.dao.ListDAO;
 import org.danakapp.danak.core.database.dao.RemedialUnitDAO;
 import org.danakapp.danak.core.database.dao.UnitDAO;
 import org.danakapp.danak.core.database.dao.UnitListDAO;
 import org.danakapp.danak.core.database.dao.UserActivityDAO;
 import org.danakapp.danak.core.database.dao.UserDAO;
+import org.danakapp.danak.core.database.entity.DiagnosticsActivityEntity;
+import org.danakapp.danak.core.database.entity.DiagnosticsQuestionEntity;
 import org.danakapp.danak.core.database.entity.ListEntity;
 import org.danakapp.danak.core.database.entity.RemedialUnitEntity;
 import org.danakapp.danak.core.database.entity.UnitEntity;
@@ -29,9 +32,11 @@ import org.danakapp.danak.core.database.entity.UserEntity;
         UnitListEntity.class,
         UserActivityEntity.class,
         UserEntity.class,
-        RemedialUnitEntity.class},
+        RemedialUnitEntity.class,
+        DiagnosticsActivityEntity.class,
+        DiagnosticsQuestionEntity.class},
         exportSchema = false,
-        version = 8)
+        version = 10)
 @TypeConverters(EnumConverter.class)
 public abstract class ApplicationDatabase extends RoomDatabase {
     public static final String DB_NAME = "danak_db";
@@ -49,6 +54,8 @@ public abstract class ApplicationDatabase extends RoomDatabase {
 
     public abstract RemedialUnitDAO remedialUnitDAO();
 
+    public abstract DiagnosticsActivityDAO diagnosticsActivityDAO();
+
     public static synchronized ApplicationDatabase getInstance(Context context) {
         if (instance == null)
             instance = Room.databaseBuilder(context.getApplicationContext(), ApplicationDatabase.class, DB_NAME)
@@ -59,7 +66,9 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                             MIGRATION_4_5,
                             MIGRATION_5_6,
                             MIGRATION_6_7,
-                            MIGRATION_7_8
+                            MIGRATION_7_8,
+                            MIGRATION_8_9,
+                            MIGRATION_9_10
                     )
                     .build();
         return instance;
@@ -152,6 +161,36 @@ public abstract class ApplicationDatabase extends RoomDatabase {
                     + " ADD COLUMN timeSpent INTEGER DEFAULT NULL");
             database.execSQL("ALTER TABLE UserActivityEntity "
                     + " ADD COLUMN isTimestampReliable INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
+    public static final Migration MIGRATION_8_9 = new Migration(8, 9) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE DiagnosticsActivityEntity(" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "userId INTEGER NOT NULL, " +
+                    "unitListId INTEGER NOT NULL, " +
+                    "totalQuestionsCount INTEGER NOT NULL, " +
+                    "wrongAnswersCount INTEGER NOT NULL, " +
+                    "doneTimestamp INTEGER NOT NULL, " +
+                    "isDoneTimestampReliable INTEGER NOT NULL DEFAULT 0, " +
+                    "serverSyncTimestamp INTEGER DEFAULT NULL)");
+            database.execSQL("CREATE TABLE DiagnosticsQuestionEntity(" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "activityId INTEGER NOT NULL, " +
+                    "eventId TEXT NOT NULL, " +
+                    "params TEXT NOT NULL, " +
+                    "correctAnswer TEXT NOT NULL, " +
+                    "result TEXT NOT NULL)");
+        }
+    };
+
+    public static final Migration MIGRATION_9_10 = new Migration(9, 10) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE UserEntity "
+                    + "ADD COLUMN isArchived INTEGER NOT NULL DEFAULT 0");
         }
     };
 }

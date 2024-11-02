@@ -38,11 +38,24 @@ jobs:
       - name: Setup gradle
         uses: gradle/gradle-build-action@v2
 
-      - name: Get version code
+      - name: Create secrets.properties
+        env:
+          APPMETRICA_API_KEY: ${{ secrets.APPMETRICA_API_KEY }}
+          APPMETRICA_POST_API_KEY: ${{ secrets.APPMETRICA_POST_API_KEY }}
+          API_USERNAME: ${{ secrets.API_USERNAME }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          PROGRESS_PASSWORD: ${{ secrets.PROGRESS_PASSWORD }}
+          REGISTER_PASSWORD: ${{ secrets.REGISTER_PASSWORD }}
+          ASSETS_ZIP_FILE_CHECKSUM: ${{ inputs.zip_file_checksum }}
         run: |
           cd src
-          chmod +x ./gradlew
-          versionCode=$(./gradlew -q printVersionCode)
+          printf "APPMETRICA_API_KEY=$APPMETRICA_API_KEY\nAPPMETRICA_POST_API_KEY=$APPMETRICA_POST_API_KEY\nASSETS_API_USERNAME=$API_USERNAME\nASSETS_API_PASSWORD=$API_PASSWORD\nASSETS_USERNAME=$FTP_USERNAME\nASSETS_PASSWORD=$FTP_PASSWORD\nPROGRESS_PASSWORD=$PROGRESS_PASSWORD\nREGISTER_PASSWORD=$REGISTER_PASSWORD\nASSETS_ZIP_FILE_CHECKSUM=$ASSETS_ZIP_FILE_CHECKSUM" >> ./secrets.properties
+
+      - name: Get version code
+        run: |
+          versionCode=$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' src/app/build.gradle)
           echo "VERSION_CODE=$versionCode" >> $GITHUB_ENV
 
       - name: Get authentication token
@@ -70,19 +83,8 @@ jobs:
           printf "$ASSETS_INFO" >> src/app/src/main/config/D_$VERSION_CODE.json
 
       - name: Generate release signed apk
-        env:
-          APPMETRICA_API_KEY: ${{ secrets.APPMETRICA_API_KEY }}
-          APPMETRICA_POST_API_KEY: ${{ secrets.APPMETRICA_POST_API_KEY }}
-          API_USERNAME: ${{ secrets.API_USERNAME }}
-          API_PASSWORD: ${{ secrets.API_PASSWORD }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          PROGRESS_PASSWORD: ${{ secrets.PROGRESS_PASSWORD }}
-          REGISTER_PASSWORD: ${{ secrets.REGISTER_PASSWORD }}
-          ASSETS_ZIP_FILE_CHECKSUM: ${{ inputs.zip_file_checksum }}
         run: |
           cd src
-          printf "APPMETRICA_API_KEY=$APPMETRICA_API_KEY\nAPPMETRICA_POST_API_KEY=$APPMETRICA_POST_API_KEY\nASSETS_API_USERNAME=$API_USERNAME\nASSETS_API_PASSWORD=$API_PASSWORD\nASSETS_USERNAME=$FTP_USERNAME\nASSETS_PASSWORD=$FTP_PASSWORD\nPROGRESS_PASSWORD=$PROGRESS_PASSWORD\nREGISTER_PASSWORD=$REGISTER_PASSWORD\nASSETS_ZIP_FILE_CHECKSUM=$ASSETS_ZIP_FILE_CHECKSUM" >> ./secrets.properties
           chmod +x ./gradlew
           ./gradlew assembleChildRelease -Pandroid.injected.signing.store.file="${RUNNER_TEMP}"/keystore/savadd.jks -Pandroid.injected.signing.store.password=${{ secrets.SIGNING_STORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.SIGNING_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.SIGNING_KEY_PASSWORD }}
 

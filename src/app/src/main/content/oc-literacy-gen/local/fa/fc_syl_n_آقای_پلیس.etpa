@@ -1,0 +1,10 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="آ قا ی پ لیس" frames="234479">
+		<timing id="0" start="0.000" end="0.960" startframe="0" framelength="42355" text="آ"/>
+		<timing id="1" start="1.169" end="1.846" startframe="51572" framelength="29843" text="قا"/>
+		<timing id="2" start="1.887" end="2.729" startframe="83238" framelength="37092" text="ی"/>
+		<timing id="3" start="2.821" end="3.581" startframe="124413" framelength="33519" text="پ"/>
+		<timing id="4" start="3.654" end="4.622" startframe="161154" framelength="42666" text="لیس"/>
+	</timings>
+</xml>

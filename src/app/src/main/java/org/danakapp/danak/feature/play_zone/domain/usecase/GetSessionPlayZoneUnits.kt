@@ -3,7 +3,6 @@ package org.danakapp.danak.feature.play_zone.domain.usecase
 import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneUnit
-import org.danakapp.danak.feature.play_zone.domain.model.toPlayZoneUnit
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import javax.inject.Inject
 
@@ -30,7 +29,7 @@ class GetSessionPlayZoneUnits @Inject constructor(
     suspend operator fun invoke(): State {
         return try {
             val units = playZoneRepository.getDistinctPlayZoneUnits()
-            State.Succeed(units!!.filterNotNull().map { it.toPlayZoneUnit() })
+            State.Succeed(units)
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e

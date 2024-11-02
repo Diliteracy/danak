@@ -49,7 +49,7 @@ public class OC_Egrid extends OC_SectionController
         Typeface typeface;
         typeface = AssetUtils.INSTANCE.getStandardTypeFace();
         float distCol = 0.19f;
-        float startLeft  = 0.5f - colCount*distCol/2.0f + 0.5f * distCol;
+        float startRight  = 0.5f + colCount*distCol/2.0f - 0.5f * distCol;
         float distRow = 0.09f;
         float startTop  = 0.5f - rowCount*distRow/2.0f + 0.5f * distRow;
         float maxSize = workRect.width() * distCol*0.9f;
@@ -79,7 +79,7 @@ public class OC_Egrid extends OC_SectionController
             //frame.inset(-applyGraphicScale(2) , -applyGraphicScale(2));
             //label.setFrame(frame);
             label.setColour(Color.BLACK);
-            label.setPosition(OB_Maths.locationForRect(startLeft + distCol*(count%colCount),(float)(startTop + distRow*Math.floor(count/colCount)), workRect.frame()));
+            label.setPosition(OB_Maths.locationForRect(startRight - distCol*(count%colCount),(float)(startTop + distRow*Math.floor(count/colCount)), workRect.frame()));
             attachControl(label);
             label.setProperty("phoneme",pho);
             if(label.width() > maxSize)

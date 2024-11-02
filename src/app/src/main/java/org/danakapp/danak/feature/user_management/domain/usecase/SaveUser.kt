@@ -27,8 +27,21 @@ class SaveUser @Inject constructor(
         lastName: String
     ): State {
         try {
-            if (userRepository.isUserExist(firstName, lastName)) {
-                return State.UserAlreadyExist
+            // if an archived user exists with the same name,
+            // first rename the archived user to avoid conflict
+            userRepository.getUserByName(
+                firstName,
+                lastName
+            )?.let {
+                if (it.isArchived) {
+                    userRepository.updateUser(
+                        it.id,
+                        it.firstName,
+                        "${it.lastName} ${System.currentTimeMillis()}"
+                    )
+                } else {
+                    return State.UserAlreadyExist
+                }
             }
             return if (userId == null) {
                 val createdUserId = userRepository.createUser(firstName, lastName)

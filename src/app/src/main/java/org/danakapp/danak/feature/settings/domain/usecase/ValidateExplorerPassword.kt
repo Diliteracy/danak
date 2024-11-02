@@ -33,7 +33,7 @@ class ValidateExplorerPassword @Inject constructor(
     ): State {
         return try {
             val unitsCount = userListRepository.getUnitsCount(activeListId)
-            val pagesCount = ceil((unitsCount / unitCountPerSession).toDouble()).toInt()
+            val pagesCount = ceil(unitsCount * 1f / unitCountPerSession).toInt()
             val pageNumber = password.substring(8)
             when {
                 pageNumber.isEmpty() ->

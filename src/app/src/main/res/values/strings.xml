@@ -56,6 +56,7 @@
     <string name="error_check_should_show_about_us">خطا هنگام بررسی امکان نمایش درباره‌ی ما</string>
     <string name="checking_necessary_asset_files">در حال بررسی فایل های مورد نیاز…</string>
     <string name="retry">تلاش مجدد</string>
+    <string name="retry_online_installation">تلاش مجدد نصب آنلاین</string>
     <string name="error_check_assets_availability">خطا هنگام بررسی وجود فایل‌های مورد نیاز</string>
     <string name="error_check_offline_installation_availability">خطا هنگام بررسی امکان نصب آفلاین</string>
     <string name="batch_folder_found_on_device">پوشه‌ی batch-%d در حافظه‌ی دستگاه یافت شد.</string>
@@ -63,17 +64,29 @@
     <string name="install_offline">نصب آفلاین</string>
     <string name="custom">%1$s</string>
     <string name="installing_assets">در حال نصب فایل‌های مورد نیاز…</string>
+    <string name="installing_assets_offline">در حال نصب آفلاین فایل‌های مورد نیاز…</string>
+    <string name="installing_assets_online">در حال نصب آنلاین فایل‌های مورد نیاز…</string>
     <string name="error_install_assets">خطا هنگام نصب فایل‌های مورد نیاز</string>
     <string name="error_updating_units_and_lists_in_database">خطا هنگام بروزرسانی یکانه‌ها و لیست‌ها در دیتابیس</string>
     <string name="please_wait">لطفا صبر کنید</string>
     <string name="finishing_installation">در حال تکمیل فرآیند نصب</string>
     <string name="add_user">افزودن کاربر</string>
+    <string name="recover_user">بازیابی کاربر</string>
     <string name="first_name">نام</string>
     <string name="last_name">نام خانوادگی</string>
+    <string name="recovery_phrase">عبارت بازیابی</string>
     <string name="save">ذخیره</string>
+    <string name="recover">بازیابی</string>
     <string name="edit_user">ویرایش کاربر</string>
+    <string name="edit">ویرایش</string>
+    <string name="recovering">در حال بازیابی کاربر …</string>
+    <string name="error_recovering_user">خطا در هنگام بازیابی کاربر</string>
+    <string name="error_recovery_phrase_invalid">عبارت بازیابی اشتباه است.</string>
+    <string name="user_recovered">کاربر %1$s %2$s بازیابی شد.</string>
+    <string name="user_recovered_old_one_renamed">کاربر %1$s %2$s بازیابی و کاربر قدیمی با همین نام ویرایش شد.</string>
     <string name="error_get_all_users">خطا در هنگام دریافت اطلاعات تمام کاربرها</string>
     <string name="error_change_active_user">خطا هنگام تغییر کاربر فعال</string>
+    <string name="error_retrieve_user_info">خطا هنگام دریافت اطلاعات کاربر</string>
     <string name="error_user_already_exist">نام و نام خانوادگی تکراری است.</string>
     <string name="user_created">کاربر افزوده شد.</string>
     <string name="user_updated">کاربر ویرایش شد.</string>
@@ -136,4 +149,17 @@
     <string name="in_app_update">بروزرسانی درون برنامه‌ای</string>
     <string name="in_app_update_notification_channel_description">چنلی برای نمایش نوتیفیکیشن های مربوط به بروزرسانی درون برنامه ای داناک</string>
     <string name="new_version_available">نسخه‌ی جدیدی از داناک موجود است.</string>
+    <string name="error_network_failed">مشکلی در برقراری ارتباط با سرور به وجود آمده است.</string>
+    <string name="error_offline_zip_file_mismatch">فایل زیپ انتخاب شده اشتباه است. فایل معرفی شده برای نسخه‌ی %1$s را انتخاب کنید.</string>
+    <string name="the_page">صفحه‌ی</string>
+    <string name="from_total_pages">از %1$d</string>
+    <string name="search">جست‌وجو</string>
+    <string name="unit_id">شناسه‌ی یکانه</string>
+    <string name="unit_target">گروه یکانه</string>
+    <string name="search_with">جست‌وجو با …</string>
+    <string-array name="facts">
+        <item>بر اساس داده‌های مرکز آمار ایران در سال تحصیلی ۱۴۰۱-۱۴۰۲ در مقاطع تحصیلی مختلف ۹۲۹ هزار و ۷۹۸ نفر از تحصیل بازماندند.</item>
+        <item>بر اساس آمار بانک جهانی، ۸۹% کودکان در کشورهای کم ‌درآمد، تا ۱۰ سالگی نمی‌توانند یک متنِ ساده را بخوانند.</item>
+        <item>داناک نرم‌افزار آموزشی جامعی است که آموزش را از سطح پایه آغاز می‌کند و کودک را به مهارت خواندن (روان‌خوانی)، نوشتن، درک مطلب و شُمارورزی می‌رساند.</item>
+    </string-array>
 </resources>

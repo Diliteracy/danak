@@ -27,6 +27,7 @@ import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.findNavControllerById
+import org.danakapp.danak.util.navigateSafely
 
 @AndroidEntryPoint
 class SimpleSettingsFragment : Fragment() {
@@ -81,7 +82,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             is SettingsViewModel.SettingsUiEvents.ExplorerPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionGlobalExploreFragment(
                                         args.sessionData, it.pageNumber
                                     )
@@ -89,7 +90,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.ListManagementPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionGlobalListManagementFragment(
                                         args.sessionData
                                     )
@@ -108,7 +109,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.ReturnFromReviewPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionSettingsFragmentToHomeFragment(
                                         args.sessionData
                                     )
@@ -116,7 +117,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.ReviewPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionSettingsFragmentToReviewFragment(
                                         args.sessionData, false
                                     )
@@ -129,7 +130,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             is SettingsViewModel.SettingsUiEvents.StartUnitPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionGlobalUnitFragment(
                                         it.unitId,
                                         args.sessionData,
@@ -139,7 +140,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.UserManagementPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections.actionGlobalUserManagementFragment(
                                         args.sessionData
                                     )
@@ -147,7 +148,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.RefreshDatabaseEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections
                                         .actionGlobalInDatabaseSaveListsAndUnitsFragment()
                                 )
@@ -176,7 +177,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.RightAdvancedSettingsAnswerEntered -> {
-                                findNavController().navigate(
+                                findNavController().navigateSafely(
                                     SimpleSettingsFragmentDirections
                                         .actionSimpleSettingsFragmentToAdvancedSettingsFragment(
                                             args.sessionData
@@ -185,7 +186,7 @@ class SimpleSettingsFragment : Fragment() {
                             }
 
                             SettingsViewModel.SettingsUiEvents.AssetsPasswordEntered -> {
-                                findNavControllerById(R.id.nav_host_fragment).navigate(
+                                findNavControllerById(R.id.nav_host_fragment).navigateSafely(
                                     SettingsFragmentDirections
                                         .actionGlobalAssetManagementFragment(args.sessionData)
                                 )

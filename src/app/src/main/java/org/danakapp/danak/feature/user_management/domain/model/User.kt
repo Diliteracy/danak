@@ -4,5 +4,6 @@ data class User(
     val id: Long,
     val firstName: String,
     val lastName: String,
-    val avatar: String? = null
+    val universalId: Long?,
+    val isArchived: Boolean
 )

@@ -19,14 +19,26 @@ class GetDistinctPassedUnitsData @Inject constructor(
      *
      * @param userId The user id that will be used for retrieving passed units.
      * @param listId The list id that will be used for retrieving passed units.
+     * @param threshold The threshold that defines how many units will be returned at most
+     * starting from the last passed unit. If null then there will be no threshold
+     * retrieving everything.
+     * @param lastPassedStepOverride If it's not null then this will be recognized as
+     * the last step that the user passed in list.
      * @return A State object representing the result of the operation.
-     *
-     * @throws CancellationException if the operation is cancelled.
-     * @throws Exception if an error occurs during the operation.
      */
-    suspend operator fun invoke(userId: Long, listId: Long): State {
+    suspend operator fun invoke(
+        userId: Long,
+        listId: Long,
+        threshold: Int? = null,
+        lastPassedStepOverride: Int? = null
+    ): State {
         return try {
-            val passedUnitsData = unitRepository.getUserPassedUnitsInList(userId, listId)
+            val passedUnitsData = unitRepository.getUserPassedUnitsInList(
+                userId = userId,
+                listId = listId,
+                threshold = threshold,
+                lastPassedStepOverride = lastPassedStepOverride
+            )
             return State.PassedUnitsReady(
                 passedUnitsData
                     .distinctBy { it.id }

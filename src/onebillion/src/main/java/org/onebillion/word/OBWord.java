@@ -188,7 +188,7 @@ public class OBWord extends OBSyllable
             if (phonemes.size() == 0) {
                 OBSyllable mergedSyllable = new OBSyllable();
                 mergedSyllable.text = "";
-                for(OBSyllable syllable : syllables()) {
+                for(OBSyllable syllable : syllables) {
                     mergedSyllable.text += syllable.text;
                     mergedSyllable.phonemes.addAll(syllable.phonemes);
                 }
@@ -268,7 +268,7 @@ public class OBWord extends OBSyllable
         if (!phonemesChecked)
         {
             phonemes = new ArrayList<>();
-            for (OBSyllable syllable : syllables())
+            for (OBSyllable syllable : syllables)
             {
                 phonemes.addAll(syllable.phonemes);
             }

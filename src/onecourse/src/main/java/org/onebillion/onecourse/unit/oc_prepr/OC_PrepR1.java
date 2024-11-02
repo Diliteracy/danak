@@ -111,13 +111,7 @@ public class OC_PrepR1 extends OC_Egrid
 
     public void fin()
     {
-        //todo
-//        if (shouldCollectMiscData())
-//        {
-//            if(wrongMap.size() > 0)
-//                collectMiscData("wrong", wrongMap);
-//        }
-        showScoreHammerScore((int)((currentScore*1.0f/maxScore)*10),false);
+        showScoreHammerScore((int)((currentScore*1.0f/maxScore)*10),false, "");
     }
 
     public void nextTarget() throws Exception
@@ -207,7 +201,7 @@ public class OC_PrepR1 extends OC_Egrid
         }
         List<OBLabel> labelRow = getCorrectLabelRow();
         loadPointer(POINTER_LEFT);
-        for(int i=0; i<labelRow.size(); i++)
+        for(int i=labelRow.size() - 1; i>=0; i--)
         {
             OBLabel label = labelRow.get(i);
             movePointerToPoint(OB_Maths.locationForRect(0.6f,1.2f,label.frame()),i==0?0.5f:0.3f,true);

@@ -37,7 +37,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
         for(String w : words)
         {
             OBWord rw = (OBWord) wordDict.get(w);
-            for(OBSyllable syll : rw.syllables() )
+            for(OBSyllable syll : rw.syllablesPersian() )
                 set.add(syll.text);
         }
         if(set.size()  < squares.size() )
@@ -126,7 +126,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public List pickSyllables(OBWord rw)
     {
         Set<String> sylls = new HashSet();
-        for (OBSyllable syl : rw.syllables())
+        for (OBSyllable syl : rw.syllablesPersian())
             sylls.add(syl.text);
         List allSyls = Arrays.asList(syllableSet.toArray());
         int i = 0;
@@ -141,19 +141,19 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     {
         Typeface tf = AssetUtils.INSTANCE.getStandardTypeFace();
         OBLabel label = new OBLabel(currWord,tf,bigTextSize);
-        List<Float> lefts = new ArrayList<>();
+        List<Float> rights = new ArrayList<>();
         int i = 0;
-        for(OBSyllable syl : currReadingWord.syllables())
+        for(OBSyllable syl : currReadingWord.syllablesPersian())
         {
             String sound = syl.text;
             float f = label.textOffset(i);
-            lefts.add(f);
+            rights.add(f);
             i += syl.text.length();
         }
 
         i = 0;
         List<OBLabel>ls = new ArrayList<>();
-        for(OBSyllable syl : currReadingWord.syllables())
+        for(OBSyllable syl : currReadingWord.syllablesPersian())
         {
             String sound = syl.text;
             OBLabel l = setUpWordLabel(sound);
@@ -162,7 +162,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
             pt.set(dashes.get(i).position());
             pt.y -= applyGraphicScale(8);
             l.setPosition(pt);
-            l.setLeft(mainLabel.left() + lefts.get(i));
+            l.setRight(mainLabel.right() - rights.get(i));
             PointF pt2 = new PointF();
             pt2.set(l.position());
             l.setProperty("endposition",pt2);
@@ -262,7 +262,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public List<OBControl> syllableSquaresForWord(String wordId)
     {
         OBWord rw = (OBWord) wordDict.get(wordId);
-        List<OBSyllable> sylls = rw.syllables();
+        List<OBSyllable> sylls = rw.syllablesPersian();
         List<OBControl> squs = new ArrayList<>();
         for(int i = 0;i < sylls.size();i++)
         {
@@ -338,7 +338,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
     public void nextComponent()
     {
         componentNo++;
-        if(componentNo >= currReadingWord.syllables().size())
+        if(componentNo >= currReadingWord.syllablesPersian().size())
         {
             try
             {
@@ -368,7 +368,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
         try
         {
             int idx = squares.indexOf((Object)targ);
-            if(labels.get(idx).propertyValue("sound").equals(currReadingWord.syllables().get(componentNo).text))
+            if(labels.get(idx).propertyValue("sound").equals(currReadingWord.syllablesPersian().get(componentNo).text))
             {
                 playSfxAudio("touch",false);
                 waitForSecs(0.2f);
@@ -391,7 +391,7 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
                     public void run() throws Exception
                     {
                         List ws = new ArrayList(currentAudio("INCORRECT"));
-                        ws.add(words.get(currNo));
+                        ws.addAll(arrayOfCurrentWord());
 
                         playAudioQueued(ws);
                     }
@@ -424,18 +424,22 @@ public class OC_G3x3syl1 extends OC_Grid33Sp
             highlightAndSpeakComponents(wordLabels,words.get(currNo),currWord,fileName);
 
             blendLabels(wordLabels);
+            lockScreen();
+            for (OBLabel label : wordLabels) {
+                label.hide();
+                mainLabel.show();
+            }
+            unlockScreen();
 
             waitForSecs(0.5f);
 
             lockScreen();
-            for(OBLabel l : wordLabels)
-                SetColourForLabel(l,Color.RED );
+            SetColourForLabel(mainLabel, Color.RED);
             unlockScreen();
             playCurrentWordWait(true);
             waitForSecs(0.3f);
             lockScreen();
-            for(OBLabel l : wordLabels)
-                SetColourForLabel(l,Color.BLACK );
+            SetColourForLabel(mainLabel, Color.BLACK);
             unlockScreen();
             waitForSecs(0.6f);
             if(showImage)

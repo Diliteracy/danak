@@ -1,13 +1,16 @@
 package org.danakapp.danak.feature.asset_management.data.repository
 
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelChildren
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -19,10 +22,7 @@ import org.danakapp.danak.core.asset.AssetUtils
 import org.danakapp.danak.core.asset.DownloadService
 import org.danakapp.danak.core.cache.AssetsExtraDataManager
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.di.qualifiers.Download
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.AssetApiService
-import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.AssetDownloaderCredentialDto
 import org.danakapp.danak.feature.asset_management.data.data_source.remote.dto.RequiredAssetsInfoDto
 import org.danakapp.danak.feature.asset_management.data.toAssetFile
 import org.danakapp.danak.feature.asset_management.data.toAssetInfo
@@ -40,13 +40,11 @@ import javax.inject.Inject
  * Http2AssetDeliveryRepository is an implementation of AssetDeliveryRepository
  * that retrieves assets from an HTTP2 server.
  *
- * @param assetApiService An instance of AssetApiService used to authenticate the asset downloader
  * @param downloadService An instance of DownloadService used to download the assets
  * @param assetsExtraDataManager An instance of AssetsExtraDataManager used to manage the extra data related to assets
  * @param unitExtraDataManager An instance of UnitExtraDataManager used to manage the extra data related to units
  */
 class Http2AssetDeliveryRepository @Inject constructor(
-    @Api private val assetApiService: AssetApiService,
     @Download private val downloadService: DownloadService,
     private val assetsExtraDataManager: AssetsExtraDataManager,
     private val unitExtraDataManager: UnitExtraDataManager
@@ -58,7 +56,6 @@ class Http2AssetDeliveryRepository @Inject constructor(
      * @return The delivery type of the assets
      */
     override fun getAssetsDeliveryType() = AssetsDeliveryType.HTTP2
-
 
     /**
      * Retrieves the information of the assets from the HTTP2 server.
@@ -84,21 +81,12 @@ class Http2AssetDeliveryRepository @Inject constructor(
             )
         }
 
-        // retrieve and cache required assets for current version code from server.
-        val assetDownloaderToken = assetApiService.authenticateAssetDownloader(
-            AssetDownloaderCredentialDto(
-                userName = BuildConfig.ASSETS_API_USERNAME,
-                password = BuildConfig.ASSETS_API_PASSWORD
-            )
-        ).token
-        val requiredAssetsInfo = assetApiService.getAssetsInfo(
-            token = "Bearer $assetDownloaderToken",
-            versionCode = currentVersionCode
-        )
-
-        if (requiredAssetsInfo.files.isEmpty()) {
-            throw Exception("Cannot retrieve required assets.")
-        }
+        val assetsInfoString = AssetUtils.readTextFileFromApkAssets(
+            fileName = "D_$currentVersionCode.json"
+        ) ?: throw Exception("Assets info json file not found.")
+        val gson = Gson()
+        val type = object : TypeToken<RequiredAssetsInfoDto>() {}.type
+        val requiredAssetsInfo = gson.fromJson<RequiredAssetsInfoDto>(assetsInfoString, type)
 
         assetsExtraDataManager.removeAllAssetsFromRequiredAssets()
         assetsExtraDataManager.addAssetsToRequiredAssets(
@@ -149,7 +137,7 @@ class Http2AssetDeliveryRepository @Inject constructor(
     override suspend fun installAssets(assets: List<AssetInfo>) = channelFlow {
         val totalNeededAssetsSize = assetsExtraDataManager.totalAssetsSize
         var installedNeededAssetsSize = assetsExtraDataManager.installedAssetsSize
-        send(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
+        trySend(AssetsInstallationState.Installing(totalNeededAssetsSize, installedNeededAssetsSize))
 
         val concurrentDownloadCount = 4
         val maxRetryCount = 5
@@ -157,98 +145,103 @@ class Http2AssetDeliveryRepository @Inject constructor(
         val ftpServers = listOf(Constants.DOWNLOAD_BASE_URL, Constants.DOWNLOAD_ALTERNATE_BASE_URL)
 
         val semaphore = Semaphore(concurrentDownloadCount)
-        coroutineScope {
-            val deferredList = assets.map { assetInfo ->
-                async(Dispatchers.IO) {
-                    semaphore.acquire()
+        val deferredList = mutableListOf<Deferred<Any>>()
+        for (i in assets.indices) {
+            if (!isActive)
+                break
 
-                    try {
-                        val filePath = assetInfo.path.substringAfter("/")
-                        val destinationFile = File(AssetUtils.assetsRoot, filePath)
-                        destinationFile.canonicalFile.parentFile?.mkdirs()
+            semaphore.acquire()
 
-                        var retryCount = 0
-                        while (true) {
-                            var progressBytes = 0L
-                            var inputStream: InputStream? = null
-                            try {
-                                val response = downloadService.downloadFile(
-                                    url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
-                                )
+            val assetInfo = assets[i]
+            val deferred = async(Dispatchers.IO) {
+                try {
+                    val filePath = assetInfo.path.substringAfter("/")
+                    val destinationFile = File(AssetUtils.assetsRoot, filePath)
+                    destinationFile.canonicalFile.parentFile?.mkdirs()
 
-                                inputStream = response.byteStream()
-                                destinationFile.outputStream().use { outputStream ->
-                                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                                    var bytes = inputStream.read(buffer)
-                                    while (bytes >= 0) {
-                                        outputStream.write(buffer, 0, bytes)
-                                        progressBytes += bytes
-                                        bytes = inputStream.read(buffer)
-                                        installedNeededAssetsSize += bytes
-                                        send(
-                                            AssetsInstallationState.Installing(
-                                                totalNeededAssetsSize,
-                                                installedNeededAssetsSize
-                                            )
+                    var retryCount = 0
+                    while (isActive) {
+                        var progressBytes = 0L
+                        var inputStream: InputStream? = null
+                        try {
+                            val response = downloadService.downloadFile(
+                                url = "${ftpServers[retryCount % ftpServers.size]}${assetInfo.path}"
+                            )
+
+                            inputStream = response.byteStream()
+                            destinationFile.outputStream().use { outputStream ->
+                                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                                var bytes = inputStream.read(buffer)
+                                while (bytes >= 0 && isActive) {
+                                    outputStream.write(buffer, 0, bytes)
+                                    progressBytes += bytes
+                                    bytes = inputStream.read(buffer)
+                                    installedNeededAssetsSize += bytes
+                                    trySend(
+                                        AssetsInstallationState.Installing(
+                                            totalNeededAssetsSize,
+                                            installedNeededAssetsSize
                                         )
-                                    }
-                                    outputStream.flush()
-                                }
-                                if (destinationFile.md5() != assetInfo.checksum) {
-                                    throw Exception("Checksum mismatch.")
-                                }
-
-                                assetsExtraDataManager.installedAssetsSize =
-                                    installedNeededAssetsSize
-                                val assetInfoPair = assetInfo.toAssetFile()
-                                assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
-                                send(
-                                    AssetsInstallationState.Installing(
-                                        totalNeededAssetsSize,
-                                        installedNeededAssetsSize
                                     )
-                                )
-
-                                break
-                            } catch (e: Exception) {
-                                installedNeededAssetsSize -= progressBytes
-                                send(
-                                    AssetsInstallationState.Installing(
-                                        totalNeededAssetsSize,
-                                        installedNeededAssetsSize
-                                    )
-                                )
-
-                                // retry this single download for several times
-                                // before throwing the exception
-                                retryCount += 1
-                                if (retryCount >= maxRetryCount) {
-                                    throw e
                                 }
-                                delay(retryDelayMillis)
-                            } finally {
-                                inputStream?.close()
+                                outputStream.flush()
                             }
+                            if (destinationFile.md5() != assetInfo.checksum) {
+                                throw Exception("Checksum mismatch.")
+                            }
+
+                            assetsExtraDataManager.installedAssetsSize =
+                                installedNeededAssetsSize
+                            val assetInfoPair = assetInfo.toAssetFile()
+                            assetsExtraDataManager.removeAssetFromNeededAssets(assetInfoPair)
+                            trySend(
+                                AssetsInstallationState.Installing(
+                                    totalNeededAssetsSize,
+                                    installedNeededAssetsSize
+                                )
+                            )
+
+                            break
+                        } catch (e: Exception) {
+                            installedNeededAssetsSize -= progressBytes
+                            trySend(
+                                AssetsInstallationState.Installing(
+                                    totalNeededAssetsSize,
+                                    installedNeededAssetsSize
+                                )
+                            )
+
+                            // retry this single download for several times
+                            // before throwing the exception
+                            retryCount += 1
+                            if (retryCount >= maxRetryCount) {
+                                throw e
+                            }
+                            delay(retryDelayMillis)
+                        } finally {
+                            inputStream?.close()
                         }
-                    } catch (e: Exception) {
-                        send(
-                            AssetsInstallationState.Failed(e)
-                        )
-                    } finally {
-                        semaphore.release()
                     }
+                } catch (e: Exception) {
+                    trySend(
+                        AssetsInstallationState.Failed(e)
+                    )
+                    close()
+                } finally {
+                    semaphore.release()
                 }
             }
-            deferredList.awaitAll()
-
-            assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
-            assetsExtraDataManager.installedAssetsSize = 0
-            unitExtraDataManager.setShouldUpdateUnitsInDb(true)
-
-            send(
-                AssetsInstallationState.Completed
-            )
+            deferredList.add(deferred)
         }
+        deferredList.awaitAll()
+
+        assetsExtraDataManager.lastInstalledVersionCode = BuildConfig.VERSION_CODE
+        assetsExtraDataManager.installedAssetsSize = 0
+        unitExtraDataManager.setShouldUpdateUnitsInDb(true)
+
+        trySend(
+            AssetsInstallationState.Completed
+        )
     }
 
     /**

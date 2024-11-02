@@ -3,6 +3,7 @@ package org.danakapp.danak.feature.in_app_update.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import org.danakapp.danak.feature.in_app_update.domain.usecase.PrepareUpdateApkFile
@@ -31,6 +32,8 @@ class InAppUpdateViewModel @Inject constructor(
     private val _downloadingApkFileProgress = MutableStateFlow(-1)
     val downloadingApkFileProgress = _downloadingApkFileProgress.asStateFlow()
 
+    private var downloadJob: Job? = null
+
     /**
      * Prepares the APK file for update.
      *
@@ -41,7 +44,10 @@ class InAppUpdateViewModel @Inject constructor(
      * @see UiEvents
      */
     fun prepareApkFile() {
-        prepareUpdateApkFile().onEach {
+        if (downloadJob != null) {
+            return
+        }
+        downloadJob = prepareUpdateApkFile().onEach {
             when (it) {
                 is PrepareUpdateApkFile.State.DownloadInProgress -> {
                     _downloadingApkFileProgress.value = it.progressPercentage

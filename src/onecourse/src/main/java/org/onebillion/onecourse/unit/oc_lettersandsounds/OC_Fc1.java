@@ -353,7 +353,7 @@ public class OC_Fc1 extends OC_Wordcontroller
 
         cardFront.objectDict.get("lab").show();
 
-        highlightAndSpeakSyllablesForWord(currWord);
+        highlightAndSpeakWord(currWord);
         waitForSecs(1f);
 
 
@@ -440,7 +440,7 @@ public class OC_Fc1 extends OC_Wordcontroller
             waitSFX();
             waitForSecs(0.5f);
             String wordID = words.get(currNo);
-            highlightAndSpeakSyllablesForWord(currWord);
+            highlightAndSpeakWord(currWord);
             setStatus(STATUS_AWAITING_CLICK3);
             setReplayAudio(saveReplay);
             deployPulseAnim();

@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="غ ذا پخ تن" frames="245760">
+		<timing id="0" start="0.693" end="1.481" startframe="30571" framelength="34726" text="غ"/>
+		<timing id="1" start="1.786" end="2.685" startframe="78767" framelength="39625" text="ذا"/>
+		<timing id="2" start="3.180" end="4.104" startframe="140221" framelength="40744" text="پخ"/>
+		<timing id="3" start="4.451" end="5.573" startframe="196284" framelength="49476" text="تن"/>
+	</timings>
+</xml>

@@ -25,7 +25,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
         OC_DiagnosticsQuestion currentQuestion = questions.get(currNo);
         String scenario = (String) currentQuestion.additionalInformation.get("scenario");
         List replayAudio = new ArrayList();
-        replayAudio.addAll(getAudioForScene(scenario, "PROMPT"));
+        replayAudio.addAll(getAudioForScene(scene + scenario, "PROMPT"));
+        setReplayAudio(replayAudio);
         //
         OBLogger.log("Correct answer is [%s]", currentQuestion.correctAnswers);
         OBLogger.log("Prompt Audio is [%s]", replayAudio);
@@ -231,6 +232,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
                 showAnswerFeedback(control);
                 waitForSecs(0.6f);
                 //
+                currentQuestion.result = "CORRECT";
+                OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
                 currNo++;
                 if (currNo >= questions.size())
                 {
@@ -255,6 +258,8 @@ public class OC_Diagnostics_TouchCorrectObject_ShapeIdentification extends OC_Di
             showAnswerFeedback(control);
             waitForSecs(0.6f);
             //
+            currentQuestion.result = "WRONG";
+            OC_DiagnosticsManager.getInstance().addToQuestions(currentQuestion);
             OC_DiagnosticsManager.getInstance().markQuestion(eventUUID, false, relevantParametersForRemedialUnits);
         }
         //

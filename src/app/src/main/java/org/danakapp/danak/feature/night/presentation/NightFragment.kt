@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.study.presentation.StudyFragmentDirections
+import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.DisallowHourMenu
 import org.onebillion.opengl.OBGLView
@@ -86,7 +87,7 @@ class NightFragment : Fragment() {
         }
         mainViewController.setOnSectionStartListener {
             menu.secretDialog.setOnSecretAreaClickListener {
-                findNavController().navigate(
+                findNavController().navigateSafely(
                     StudyFragmentDirections.actionGlobalSettingsFragment(
                         args.sessionData,
                         arrayOf(ConfigManager.getInstance().exitNightModePassword),

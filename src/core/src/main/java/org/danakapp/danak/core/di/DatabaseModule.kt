@@ -28,7 +28,9 @@ object DatabaseModule {
                 ApplicationDatabase.MIGRATION_4_5,
                 ApplicationDatabase.MIGRATION_5_6,
                 ApplicationDatabase.MIGRATION_6_7,
-                ApplicationDatabase.MIGRATION_7_8
+                ApplicationDatabase.MIGRATION_7_8,
+                ApplicationDatabase.MIGRATION_8_9,
+                ApplicationDatabase.MIGRATION_9_10
             )
             .build()
     }
@@ -61,5 +63,10 @@ object DatabaseModule {
     @Provides
     fun provideRemedialUnitDao(applicationDatabase: ApplicationDatabase): RemedialUnitDAO {
         return applicationDatabase.remedialUnitDAO()
+    }
+
+    @Provides
+    fun provideDiagnosticsActivityDao(applicationDatabase: ApplicationDatabase): DiagnosticsActivityDAO {
+        return applicationDatabase.diagnosticsActivityDAO()
     }
 }

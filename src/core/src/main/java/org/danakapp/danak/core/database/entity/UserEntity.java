@@ -12,11 +12,13 @@ public class UserEntity {
     public Long universalId;
     public String firstName;
     public String lastName;
+    public boolean isArchived;
 
     public UserEntity(String firstName, String lastName) {
         this.universalId = null;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.isArchived = false;
     }
 
     public long getId() {
@@ -49,6 +51,14 @@ public class UserEntity {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+
+    public boolean isArchived() {
+        return isArchived;
+    }
+
+    public void setArchived(boolean archived) {
+        isArchived = archived;
     }
 
     @NonNull

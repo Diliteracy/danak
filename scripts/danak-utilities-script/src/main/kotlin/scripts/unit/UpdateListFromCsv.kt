@@ -41,9 +41,9 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
         val listName = Ui.showInputDialog(dialogTitle, "Enter list name") as String
         val presenterName =
             Ui.showInputDialog(dialogTitle, "Enter presenter name (Enter empty for using default presenter)") as String
-        val token = Ui.showInputDialog(dialogTitle, "Enter list token") as Int
-        val order = Ui.showInputDialog(dialogTitle, "Enter list order") as Int
-        val sessionUnitCount = Ui.showInputDialog(dialogTitle, "Enter list's session unit count") as Int
+        val token = (Ui.showInputDialog(dialogTitle, "Enter list token") as String).toInt()
+        val order = (Ui.showInputDialog(dialogTitle, "Enter list order") as String).toInt()
+        val sessionUnitCount = (Ui.showInputDialog(dialogTitle, "Enter list's session unit count") as String).toInt()
 
         loadUnits()
 
@@ -52,7 +52,7 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
         var counter = 0
         FileRW(csvFile).readFileAsLines().forEach { row ->
             val columns = row.split(",")
-            if (!columns[0].isBlank()) {
+            if (columns[0].isNotBlank()) {
                 val unitId = columns[0].substring(0, 3)
                 if (isUnitAvailable(unitId)) {
                     if (counter > sessionUnitCount * 7 - 1) {
@@ -75,7 +75,7 @@ class UpdateListFromCsv(private val unitsDirectory: String) : Executable {
         val json = Json {
             prettyPrint = true
         }.encodeToString(list)
-        File(listDirectory, listFileName + ".json").bufferedWriter().use { out ->
+        File(listDirectory, "$listFileName.json").bufferedWriter().use { out ->
             out.write(json)
         }
 

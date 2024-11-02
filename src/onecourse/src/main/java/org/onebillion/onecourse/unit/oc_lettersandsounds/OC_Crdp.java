@@ -397,7 +397,7 @@ public class OC_Crdp extends OC_Wordcontroller
         OBAnimationGroup.runAnims(Arrays.asList(
                 OBAnim.scaleAnim(1.0f,card1)),0.4f,true,OBAnim.ANIM_EASE_IN_EASE_OUT,this);
         OBWord rw = (OBWord) card1.propertyValue("readingword");
-        highlightAndSpeakSyllablesForWord(rw);
+        highlightAndSpeakWord(rw);
     }
 
     public void checkTarget2(Object targ)

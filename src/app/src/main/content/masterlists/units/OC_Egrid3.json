@@ -1,0 +1,44 @@
+[
+    {
+        "id": "DUN",
+        "target": "OC_Egrid3",
+        "config": "oc-egrid,oc-literacy-gen",
+        "params": "egrid;egrid3n/mode=nonword/targets=nw_کامابی,nw_وارِدا,nw_نُفوسی,nw_کَجتام,nw_یَزرِب,nw_کِنگور,nw_یُنِزا,nw_بوزانگا,nw_سُطَرِف/row=3/column=3/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_egrid",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "313"
+    },
+    {
+        "id": "4OF",
+        "target": "OC_Egrid3",
+        "config": "oc-egrid,oc-literacy-gen",
+        "params": "egrid;egrid3s/mode=syllable/targets=isyl_ذِم,isyl_ثِب,isyl_بَـ,isyl_صَم,isyl_طِم,isyl_غُل,isyl_فِه,isyl_لَک,isyl_نِک/row=3/column=3/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_egrid",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "313"
+    },
+    {
+        "id": "Doa",
+        "target": "OC_Egrid3",
+        "config": "oc-egrid,oc-literacy-gen",
+        "params": "egrid;egrid3w/mode=word/targets=fc_n_قاصدک,fc_n_مزرعه,fc_n_منیژه,fc_n_sama_مورچه,fc_n_کبوتر,fc_n_رنگین_کمان,fc_n_خاطرات,fc_n_sama_فوتبال,fc_n_پهناور/row=3/column=3/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_egrid",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "313"
+    }
+]

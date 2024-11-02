@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audio changetoken="20180122.094329140">
+	<event id="intro">
+		<phrasegroup id="DEMO">
+			<phrase>prepr1b_herearesomenonwordsinkiswahilienglishchichewatouchthewordsyouhear</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sfx">
+		<phrasegroup id="gridshow">
+			<phrase>paper_scrunch_1_quieter</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro">
+		<phrasegroup id="DEMO">
+			<phrase>sama_prepr1b_herearesomenonwordsinkiswahilienglishchichewatouchthewordsyouhear</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="gridshow">
+			<phrase>paper_scrunch_1_quieter</phrase>
+		</phrasegroup>
+	</event>
+</audio>

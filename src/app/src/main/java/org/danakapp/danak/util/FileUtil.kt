@@ -1,11 +1,14 @@
 package org.danakapp.danak.util
 
 import java.io.File
+import java.io.InputStream
 import java.security.MessageDigest
 
-fun File.md5(): String {
+fun File.md5() = this.inputStream().md5()
+
+fun InputStream.md5(): String {
     val md = MessageDigest.getInstance("MD5")
-    return this.inputStream().use { fis ->
+    return this.use { fis ->
         val buffer = ByteArray(8192)
         generateSequence {
             when (val bytesRead = fis.read(buffer)) {

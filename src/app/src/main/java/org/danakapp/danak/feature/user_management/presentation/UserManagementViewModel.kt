@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combineTransform
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -19,7 +20,8 @@ import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.usecase.ChangeActiveUser
 import org.danakapp.danak.feature.user_management.domain.usecase.CheckDeviceRegistered
-import org.danakapp.danak.feature.user_management.domain.usecase.GetUsers
+import org.danakapp.danak.feature.user_management.domain.usecase.GetNonArchivedUsers
+import org.danakapp.danak.feature.user_management.domain.usecase.RecoverUser
 import org.danakapp.danak.feature.user_management.domain.usecase.RegisterDevice
 import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
 import javax.inject.Inject
@@ -27,49 +29,49 @@ import javax.inject.Inject
 
 /**
  * The UserManagementViewModel class is a ViewModel used for managing user-related functionality.
- *
- * @param getUsers The GetUsers use case for retrieving user data.
- * @param changeActiveUser The ChangeActiveUser use case for changing the active user.
- * @param saveUser The SaveUser use case for saving user data.
- *
  */
 @HiltViewModel
 class UserManagementViewModel @Inject constructor(
-    private val getUsers: GetUsers,
+    private val getNonArchivedUsers: GetNonArchivedUsers,
     private val changeActiveUser: ChangeActiveUser,
     private val saveUser: SaveUser,
     private val checkDeviceRegistered: CheckDeviceRegistered,
-    private val registerDevice: RegisterDevice
+    private val registerDevice: RegisterDevice,
+    private val recoverUser: RecoverUser
 ) : ViewModel() {
-    private val _uiEvents = Channel<UiEvents>()
-    val uiEvents = _uiEvents.receiveAsFlow()
+    private val _registerDeviceUiEvents = Channel<RegisterDeviceUiEvents>()
+    val registerDeviceUiEvents = _registerDeviceUiEvents.receiveAsFlow()
+
+    private val _addEditUserUiEvents = Channel<AddEditUserUiEvents>()
+    val addEditUserUiEvents = _addEditUserUiEvents.receiveAsFlow()
+
+    private val _recoveryUserUiEvents = Channel<RecoveryUserUiEvents>()
+    val recoveryUserUiEvents = _recoveryUserUiEvents.receiveAsFlow()
 
     private val _users = MutableStateFlow(emptyList<UserWithActiveness>())
     val users = _users.asStateFlow()
 
-    private val _currentUserId = MutableStateFlow<Long?>(null)
-
-    private val _formTitle = MutableStateFlow<Int?>(null)
-    val formTitle = _formTitle.asStateFlow()
-
     private val _formFirstName = MutableStateFlow("")
     val formFirstName = _formFirstName.asStateFlow()
-    private val _formFirstNameEnable = MutableStateFlow(false)
-    val formFirstNameEnable = _formFirstNameEnable.asStateFlow()
 
     private val _formLastName = MutableStateFlow("")
     val formLastName = _formLastName.asStateFlow()
-    private val _formLastNameEnable = MutableStateFlow(false)
-    val formLastNameEnable = _formLastNameEnable.asStateFlow()
+
+    private val _formRecoveryPhrase = MutableStateFlow("")
+    val formRecoveryPhrase = _formRecoveryPhrase.asStateFlow()
+
+    private val _isRecoveryLoading = MutableStateFlow(false)
+    val isRecoveryLoading = _isRecoveryLoading.asStateFlow()
 
     val formSaveButtonEnable =
         _formFirstName.combineTransform(_formLastName) { firstName, lastName ->
             emit(firstName.isNotBlank() && lastName.isNotBlank())
         }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val formRecoverButtonEnable = _formRecoveryPhrase.map { it.isNotBlank() }
+
     private val _finishButtonVisible = MutableStateFlow(false)
     val finishButtonVisible = _finishButtonVisible.asStateFlow()
-
 
     /**
      * Sets the first name value for the form.
@@ -89,24 +91,37 @@ class UserManagementViewModel @Inject constructor(
         _formLastName.value = lastName
     }
 
+    /**
+     * Sets the recovery phrase value for the form.
+     *
+     * @param recoveryPhrase The recovery phrase to be set.
+     */
+    fun setRecoveryPhrase(recoveryPhrase: String) {
+        _formRecoveryPhrase.value = recoveryPhrase
+    }
+
+    /**
+     * Resets form to initial values.
+     */
+    fun resetForm() {
+        _formFirstName.value = ""
+        _formLastName.value = ""
+        _formRecoveryPhrase.value = ""
+    }
 
     /**
      * Retrieves the users data.
      */
     fun retrieveUsers() {
-        getUsers().onEach {
-            when (it) {
-                is GetUsers.State.Succeed -> {
-                    if (it.users.isEmpty()) {
-                        _finishButtonVisible.value = false
-                    } else {
-                        _finishButtonVisible.value = true
-                        _users.value = it.users
-                    }
+        getNonArchivedUsers().onEach { state ->
+            when (state) {
+                is GetNonArchivedUsers.State.Succeed -> {
+                    _users.value = state.users
+                    _finishButtonVisible.value = state.users.any { it.isActive }
                 }
 
-                GetUsers.State.Loading -> {}
-                is GetUsers.State.Failed -> {}
+                GetNonArchivedUsers.State.Loading -> {}
+                is GetNonArchivedUsers.State.Failed -> {}
             }
         }.launchIn(viewModelScope)
     }
@@ -120,12 +135,6 @@ class UserManagementViewModel @Inject constructor(
     fun onUserItemClick(user: User) {
         when (changeActiveUser(user.id)) {
             ChangeActiveUser.State.Succeed -> {
-                _currentUserId.value = user.id
-                _formTitle.value = R.string.edit_user
-                _formFirstNameEnable.value = true
-                _formLastNameEnable.value = true
-                _formFirstName.value = user.firstName
-                _formLastName.value = user.lastName
                 retrieveUsers()
             }
 
@@ -135,43 +144,38 @@ class UserManagementViewModel @Inject constructor(
 
     /**
      * Handles the click event when the save button is clicked.
+     *
+     * @param userId the user id that changes will be saved for it.
+     * Defaults to null, which will cause a new user to be created.
      */
-    fun onSaveButtonClick() {
+    fun onSaveButtonClick(userId: Long? = null) {
         viewModelScope.launch {
-            when (saveUser(_currentUserId.value, _formFirstName.value, _formLastName.value)) {
+            when (saveUser(userId, _formFirstName.value, _formLastName.value)) {
                 SaveUser.State.UserCreated -> {
-                    _uiEvents.send(
-                        UiEvents.SavedUserSuccessfully(R.string.user_created)
+                    _addEditUserUiEvents.send(
+                        AddEditUserUiEvents.SavedUserSuccessfully(R.string.user_created)
                     )
-                    _formFirstNameEnable.value = false
-                    _formLastNameEnable.value = false
-                    _formTitle.value = null
-                    _formFirstName.value = ""
-                    _formLastName.value = ""
+                    resetForm()
                     retrieveUsers()
                 }
 
                 SaveUser.State.UserUpdated -> {
-                    _uiEvents.send(
-                        UiEvents.SavedUserSuccessfully(R.string.user_updated)
+                    _addEditUserUiEvents.send(
+                        AddEditUserUiEvents.SavedUserSuccessfully(R.string.user_updated)
                     )
-                    _formFirstNameEnable.value = false
-                    _formLastNameEnable.value = false
-                    _formTitle.value = null
-                    _formFirstName.value = ""
-                    _formLastName.value = ""
+                    resetForm()
                     retrieveUsers()
                 }
 
                 SaveUser.State.UserAlreadyExist -> {
-                    _uiEvents.send(
-                        UiEvents.FailedSaveUser(R.string.error_user_already_exist)
+                    _addEditUserUiEvents.send(
+                        AddEditUserUiEvents.FailedSaveUser(R.string.error_user_already_exist)
                     )
                 }
 
                 is SaveUser.State.Failed -> {
-                    _uiEvents.send(
-                        UiEvents.FailedSaveUser(R.string.error_save_user)
+                    _addEditUserUiEvents.send(
+                        AddEditUserUiEvents.FailedSaveUser(R.string.error_save_user)
                     )
                 }
             }
@@ -179,30 +183,107 @@ class UserManagementViewModel @Inject constructor(
     }
 
     /**
-     * Handles the click event when the "New User" button is clicked.
+     * Handles the click event when the recover button is clicked.
+     *
+     * @param androidId The android id of this device.
      */
-    fun onNewUserButtonClick() {
-        _currentUserId.value = null
-        _formTitle.value = R.string.add_user
-        _formFirstNameEnable.value = true
-        _formLastNameEnable.value = true
-        _formFirstName.value = ""
-        _formLastName.value = ""
+    fun onRecoverButtonClick(androidId: String) {
+        recoverUser(_formRecoveryPhrase.value, androidId).onEach { state ->
+            when (state) {
+                RecoverUser.State.Loading -> {
+                    resetForm()
+                    _isRecoveryLoading.value = true
+                }
+
+                is RecoverUser.State.Failed -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.FailedRecoverUser(R.string.error_recovering_user)
+                    )
+                }
+
+                is RecoverUser.State.InvalidRecoveryPhrase -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.FailedRecoverUser(R.string.error_recovery_phrase_invalid)
+                    )
+                }
+
+                is RecoverUser.State.UserReplaced -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered_old_one_renamed,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+
+                is RecoverUser.State.UserUpdated -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+
+                is RecoverUser.State.UserRecovered -> {
+                    resetForm()
+                    _isRecoveryLoading.value = false
+                    _recoveryUserUiEvents.send(
+                        RecoveryUserUiEvents.RecoveredUserSuccessfully(
+                            R.string.user_recovered,
+                            state.firstName,
+                            state.lastName
+                        )
+                    )
+                    retrieveUsers()
+                }
+            }
+        }.launchIn(viewModelScope)
+    }
+
+    /**
+     * Retrieves user info from its Id.
+     */
+    fun retrieveUserInfo(userId: Long): User? {
+        retrieveUsers()
+        return _users.value.find {
+            it.user.id == userId
+        }?.user
     }
 
     fun onHiddenBoxClick(androidId: String) {
         viewModelScope.launch {
             when (val result = checkDeviceRegistered(androidId)) {
                 CheckDeviceRegistered.State.DeviceNotRegistered -> {
-                    _uiEvents.send(UiEvents.DeviceNotRegistered)
+                    _registerDeviceUiEvents.send(RegisterDeviceUiEvents.DeviceNotRegistered)
                 }
 
                 is CheckDeviceRegistered.State.DeviceRegistered -> {
-                    _uiEvents.send(UiEvents.DeviceAlreadyRegistered(result.deviceId))
+                    _registerDeviceUiEvents.send(
+                        RegisterDeviceUiEvents.DeviceAlreadyRegistered(
+                            result.deviceId
+                        )
+                    )
                 }
 
                 is CheckDeviceRegistered.State.Error -> {
-                    _uiEvents.send(UiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                    _registerDeviceUiEvents.send(
+                        RegisterDeviceUiEvents.FailedRegisterDevice(
+                            result.errorMessage ?: "خطا"
+                        )
+                    )
                 }
             }
         }
@@ -214,23 +295,39 @@ class UserManagementViewModel @Inject constructor(
                 val deviceId = password.substringAfter(BuildConfig.REGISTER_PASSWORD)
                 when (val result = registerDevice(deviceId, androidId)) {
                     RegisterDevice.State.DeviceRegistered -> {
-                        _uiEvents.send(UiEvents.DeviceRegistered)
+                        _registerDeviceUiEvents.send(RegisterDeviceUiEvents.DeviceRegistered)
                     }
 
                     is RegisterDevice.State.Error -> {
-                        _uiEvents.send(UiEvents.FailedRegisterDevice(result.errorMessage ?: "خطا"))
+                        _registerDeviceUiEvents.send(
+                            RegisterDeviceUiEvents.FailedRegisterDevice(
+                                result.errorMessage ?: "خطا"
+                            )
+                        )
                     }
                 }
             }
         }
     }
 
-    sealed class UiEvents {
-        data class SavedUserSuccessfully(val messageId: Int) : UiEvents()
-        data class FailedSaveUser(val messageId: Int) : UiEvents()
-        object DeviceNotRegistered : UiEvents()
-        data class DeviceAlreadyRegistered(val deviceId: String) : UiEvents()
-        object DeviceRegistered : UiEvents()
-        data class FailedRegisterDevice(val message: String) : UiEvents()
+    sealed class RegisterDeviceUiEvents {
+        object DeviceNotRegistered : RegisterDeviceUiEvents()
+        data class DeviceAlreadyRegistered(val deviceId: String) : RegisterDeviceUiEvents()
+        object DeviceRegistered : RegisterDeviceUiEvents()
+        data class FailedRegisterDevice(val message: String) : RegisterDeviceUiEvents()
+    }
+
+    sealed class AddEditUserUiEvents {
+        data class SavedUserSuccessfully(val messageId: Int) : AddEditUserUiEvents()
+        data class FailedSaveUser(val messageId: Int) : AddEditUserUiEvents()
+    }
+
+    sealed class RecoveryUserUiEvents {
+        data class FailedRecoverUser(val messageId: Int) : RecoveryUserUiEvents()
+        data class RecoveredUserSuccessfully(
+            val messageId: Int,
+            val userFirstName: String,
+            val userLastName: String
+        ) : RecoveryUserUiEvents()
     }
 }

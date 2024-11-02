@@ -2,13 +2,19 @@ package org.danakapp.danak.feature.study.data.repository
 
 import io.tempo.Tempo
 import org.danakapp.danak.core.cache.UnitExtraDataManager
+import org.danakapp.danak.core.database.dao.DiagnosticsActivityDAO
 import org.danakapp.danak.core.database.dao.ListDAO
 import org.danakapp.danak.core.database.dao.RemedialUnitDAO
 import org.danakapp.danak.core.database.dao.UnitListDAO
 import org.danakapp.danak.core.database.dao.UserActivityDAO
+import org.danakapp.danak.core.database.entity.DiagnosticsActivityEntity
+import org.danakapp.danak.core.database.entity.DiagnosticsQuestionEntity
+import org.danakapp.danak.core.database.entity.DiagnosticsQuestionResultEntity
 import org.danakapp.danak.core.database.entity.RemedialUnitEntity
 import org.danakapp.danak.core.database.entity.UserActivityEntity
 import org.danakapp.danak.core.date.DayHelper
+import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
+import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository
 import org.onebillion.utils.ConfigManager
 import org.onebillion.utils.OBUtils
@@ -23,6 +29,7 @@ class LocalStudyRepository @Inject constructor(
     private val userActivityDAO: UserActivityDAO,
     private val listDAO: ListDAO,
     private val remedialUnitDAO: RemedialUnitDAO,
+    private val diagnosticsActivityDAO: DiagnosticsActivityDAO,
     private val unitExtraDataManager: UnitExtraDataManager
 ) : StudyRepository {
 
@@ -108,7 +115,15 @@ class LocalStudyRepository @Inject constructor(
         listId: Long,
         startStep: Int,
         unitCount: Int
-    ) = unitListDAO.getStudyUnits(listId, startStep, unitCount)
+    ): List<Unit> {
+        return unitListDAO.getUnitsWithUnitList(listId, startStep, unitCount).map {
+            Unit(
+                id = it.unit.id,
+                icon = it.unit.icon,
+                stepInList = it.unitList.step.toInt()
+            )
+        }
+    }
 
     /**
      * This function is used to retrieve the last completed unit step for a specific user and list.
@@ -278,5 +293,43 @@ class LocalStudyRepository @Inject constructor(
                 )
             }
         )
+    }
+
+    /**
+     * Saves diagnostics activity data  for given user.
+     *
+     * @param userId The user id.
+     * @param unitListId The unit list id of the diagnostics unit.
+     * @param totalQuestionsCount The total number of questions that asked from user.
+     * @param wrongAnswersCount  The total number of wrong answers that user gave.
+     * @param questions The data of all questions that asked.
+     */
+    override suspend fun saveDiagnosticsActivity(
+        userId: Long,
+        unitListId: Long,
+        totalQuestionsCount: Int,
+        wrongAnswersCount: Int,
+        questions: List<DiagnosticsQuestion>) {
+        val correctTime = Tempo.nowOrNull()
+
+        val activityId = diagnosticsActivityDAO.insertDiagnosticsActivity(
+            DiagnosticsActivityEntity(
+                userId,
+                unitListId,
+                totalQuestionsCount,
+                wrongAnswersCount,
+                correctTime ?: System.currentTimeMillis(),
+                correctTime != null
+            )
+        )
+        diagnosticsActivityDAO.insertDiagnosticsQuestions(questions.map {
+            DiagnosticsQuestionEntity(
+                activityId,
+                it.eventId,
+                it.parameters.joinToString("|"),
+                it.correctAnswers.joinToString("|"),
+                DiagnosticsQuestionResultEntity.valueOf(it.result.name)
+            )
+        })
     }
 }

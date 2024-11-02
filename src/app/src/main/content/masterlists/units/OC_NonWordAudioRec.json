@@ -1,0 +1,44 @@
+[
+    {
+        "id": "8cY",
+        "target": "OC_NonWordAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "nwrec/presenter=true/example=true/words=nw_پوگُل,nw_چویاپ,nw_یوهار,nw_نَهُف,nw_آنزیکی,nw_باوَرا/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "3110"
+    },
+    {
+        "id": "lPn",
+        "target": "OC_NonWordAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "nwrec/presenter=true/example=false/words=nw_پومودی,nw_نِداهو,nw_چَلاتا,nw_لاشیما,nw_جانگِلِه,nw_شِبَکِن/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "3310"
+    },
+    {
+        "id": "nEO",
+        "target": "OC_NonWordAudioRec",
+        "config": "oc-audiorec,oc-literacy-gen",
+        "params": "nwrec/presenter=false/example=false/words=nw_یُنِزا,nw_یَزرِب,nw_کامابی,nw_تواتا,nw_ایلاد,nw_اَبای/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_0023",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "3503"
+    }
+]

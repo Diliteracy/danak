@@ -23,6 +23,10 @@ public class OC_PhraseRead extends OC_PhraseSentenceRead
 {
     public void miscSetUp()
     {
+        String presenterName = parameters.get("presenterName");
+        setPresenterPrefix(presenterName == null
+                || presenterName.isEmpty() ? "" : presenterName.toLowerCase() + "_");
+
         loadEvent("mastera");
         showIntro = OBUtils.coalesce(parameters.get("intro"),"false").equals("true");
         lrDemoRequired = OBUtils.coalesce(parameters.get("lrdemo"),"false").equals("true");

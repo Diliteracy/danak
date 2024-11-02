@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+<cq id="1" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Madi aliona tembo.</passage>
+		<passage id="p.passage_2">Alikuwa na masikio ya kijivu jivu.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Madi">Madi aliona nini?</question>
+		<answer id="q1.answer_1">tembo</answer>
+		<answer id="q1.answer_2">twiga</answer>
+		<answer id="q1.answer_3">kipepeo</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Alikuwa">Masikio yake yalikuwa rangi gani?</question>
+		<answer id="q2.answer_1">rangi ya kijivu jivu</answer>
+		<answer id="q2.answer_2">rangi ya kijani</answer>
+		<answer id="q2.answer_3">buluu</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="2" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Mbuzi anaishi milimani.</passage>
+		<passage id="p.passage_2">Anakula miti.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Mbuzi">Mbuzi anaishi wapi?</question>
+		<answer id="q1.answer_1">milimani</answer>
+		<answer id="q1.answer_2">karibu na ziwa</answer>
+		<answer id="q1.answer_3">msituni</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Anakula">Mbuzi anakula nini?</question>
+		<answer id="q2.answer_1">miti</answer>
+		<answer id="q2.answer_2">nyama</answer>
+		<answer id="q2.answer_3">mchanga</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="3" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Rafii amepoteza kiatu chake.</passage>
+		<passage id="p.passage_2">Ni cha rangi ya kahawia.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Rafii">Rafii amepoteza nini?</question>
+		<answer id="q1.answer_1">kiatu chake</answer>
+		<answer id="q1.answer_2">kofia yake</answer>
+		<answer id="q1.answer_3">shati lake</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Ni">Kiatu cha Rafii ni rangi gani?</question>
+		<answer id="q2.answer_1">rangi ya kahawia</answer>
+		<answer id="q2.answer_2">rangi ya waridi</answer>
+		<answer id="q2.answer_3">rangi ya manjano</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="4" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Bibi ni mzee.</passage>
+		<passage id="p.passage_2">Maria anadhani ni mzee zaidi kuliko mwezi.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Bibi">Nani ni mzee?</question>
+		<answer id="q1.answer_1">Bibi</answer>
+		<answer id="q1.answer_2">Mama</answer>
+		<answer id="q1.answer_3">Baba</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Maria">Nani anafikiri kuwa bibi ni mzee zaidi kuliko mwezi?</question>
+		<answer id="q2.answer_1">Maria</answer>
+		<answer id="q2.answer_2">Tomasi</answer>
+		<answer id="q2.answer_3">Shuwena</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="5" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Kuna kima msituni.</passage>
+		<passage id="p.passage_2">Wanaongea kwa kelele.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Kuna">Nini kipo msituni?</question>
+		<answer id="q1.answer_1">kima</answer>
+		<answer id="q1.answer_2">watu</answer>
+		<answer id="q1.answer_3">magari</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Wanaongea">Kima wanafanya nini?</question>
+		<answer id="q2.answer_1">wanaongea</answer>
+		<answer id="q2.answer_2">wanaogelea</answer>
+		<answer id="q2.answer_3">wanacheza</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="6" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Tami ana kaka watano.</passage>
+		<passage id="p.passage_2">Wanamsimulia hadithi.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Tami">Tami ana kaka wangapi?</question>
+		<answer id="q1.answer_1">watano</answer>
+		<answer id="q1.answer_2">sita</answer>
+		<answer id="q1.answer_3">saba</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Wanamsimulia">Wanafanya nini?</question>
+		<answer id="q2.answer_1">wanamsimulia hadithi</answer>
+		<answer id="q2.answer_2">wanapika supu</answer>
+		<answer id="q2.answer_3">wanamfukuza</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="7" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Kuna watu saba katika basi.</passage>
+		<passage id="p.passage_2">Wote wanakwenda mjini.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Kuna">Kuna watu wangapi katika basi?</question>
+		<answer id="q1.answer_1">saba</answer>
+		<answer id="q1.answer_2">sita</answer>
+		<answer id="q1.answer_3">watano</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Wote">Wanakwenda wapi?</question>
+		<answer id="q2.answer_1">mjini</answer>
+		<answer id="q2.answer_2">baharini</answer>
+		<answer id="q2.answer_3">nyumbani kwa bibi</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="8" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Buibui amekaa kwenye utando wake.</passage>
+		<passage id="p.passage_2">Nzi ameenda kumtembelea.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Buibui">Nani amekaa kwenye utando wake?</question>
+		<answer id="q1.answer_1">buibui</answer>
+		<answer id="q1.answer_2">kiboko</answer>
+		<answer id="q1.answer_3">kipepeo</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Nzi">Nani ameenda kumtembelea?</question>
+		<answer id="q2.answer_1">nzi</answer>
+		<answer id="q2.answer_2">mvulana</answer>
+		<answer id="q2.answer_3">ndege</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="9" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Kima amepata kuni.</passage>
+		<passage id="p.passage_2">Ametengeneza boti.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Kima">Kima amepata nini?</question>
+		<answer id="q1.answer_1">kuni</answer>
+		<answer id="q1.answer_2">Majani</answer>
+		<answer id="q1.answer_3">Maepuli</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Ametengeneza">Kima ametengeneza nini?</question>
+		<answer id="q2.answer_1">Boti</answer>
+		<answer id="q2.answer_2">Nyumba</answer>
+		<answer id="q2.answer_3">Kishada</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="10" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Upepo umekichukua kishada cha Ali.</passage>
+		<passage id="p.passage_2">Amekipata kwenye mti.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Upepo">Nani amekichukua kishada cha Ali?</question>
+		<answer id="q1.answer_1">upepo</answer>
+		<answer id="q1.answer_2">ndege</answer>
+		<answer id="q1.answer_3">mchawi</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Amekipata">Ali amekipata wapi kishada chake?</question>
+		<answer id="q2.answer_1">kwenye mti</answer>
+		<answer id="q2.answer_2">baharini</answer>
+		<answer id="q2.answer_3">angani</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+</cq>
+<cq id="11" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Jabu anapenda kuimba.</passage>
+		<passage id="p.passage_2">Anaimbia familia yake.</passage>
+		<passage id="p.passage_3">Anaimba kuhusu wanyama.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Jabu">Jabu anapenda kufanya nini?</question>
+		<answer id="q1.answer_1">kuimba</answer>
+		<answer id="q1.answer_2">kupiga rangi</answer>
+		<answer id="q1.answer_3">kusoma</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Anaimbia">Anamuimbia nani?</question>
+		<answer id="q2.answer_1">familia yake</answer>
+		<answer id="q2.answer_2">rafiki zake</answer>
+		<answer id="q2.answer_3">wanyama</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Anaimba">Anaimba kuhusu nini?</question>
+		<answer id="q3.answer_1">wanyama</answer>
+		<answer id="q3.answer_2">milima</answer>
+		<answer id="q3.answer_3">ndizi</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+</cq>
+<cq id="12" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Panya alikanyaga kucha la simba.</passage>
+		<passage id="p.passage_2">Simba alilia.</passage>
+		<passage id="p.passage_3">Alibakiwa na makucha matatu zaidi tu.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Panya">Nani alikanyaga kucha ya simba?</question>
+		<answer id="q1.answer_1">Panya</answer>
+		<answer id="q1.answer_2">Sungura</answer>
+		<answer id="q1.answer_3">Tembo</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Simba">Simba alifanya nini?</question>
+		<answer id="q2.answer_1">alilia</answer>
+		<answer id="q2.answer_2">alipiga mluzi</answer>
+		<answer id="q2.answer_3">alipata usingizi</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Alibakiwa">Simba alikuwa na kucha ngapi zaidi?</question>
+		<answer id="q3.answer_1">tatu</answer>
+		<answer id="q3.answer_2">sita</answer>
+		<answer id="q3.answer_3">tisa</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+</cq>
+<cq id="13" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Banda alitafuna epuli.</passage>
+		<passage id="p.passage_2">Kulikuwa na nyungunyungu ndani.</passage>
+		<passage id="p.passage_3">Banda alimpa ndege epuli.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Banda">Banda alitafuna nini?</question>
+		<answer id="q1.answer_1">epuli</answer>
+		<answer id="q1.answer_2">ndizi</answer>
+		<answer id="q1.answer_3">tikiti</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Kulikuwa">Kulikuwa na nini ndani ya epuli?</question>
+		<answer id="q2.answer_1">nyungunyungu</answer>
+		<answer id="q2.answer_2">kipepeo</answer>
+		<answer id="q2.answer_3">ndege</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Banda">Banda alimpa nani epuli?</question>
+		<answer id="q3.answer_1">ndege</answer>
+		<answer id="q3.answer_2">kiboko</answer>
+		<answer id="q3.answer_3">baba yake</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+</cq>
+<cq id="14" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Mamba alikuwa na meno mengi.</passage>
+		<passage id="p.passage_2">Alitabasamu kwa mvulana.</passage>
+		<passage id="p.passage_3">Mvulana alikimbia.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Mamba">Nani alikuwa na meno mengi?</question>
+		<answer id="q1.answer_1">mamba</answer>
+		<answer id="q1.answer_2">ndege</answer>
+		<answer id="q1.answer_3">samaki</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Alitabasamu">Mamba alitabasamu kwa nani?</question>
+		<answer id="q2.answer_1">mvulana</answer>
+		<answer id="q2.answer_2">ndege</answer>
+		<answer id="q2.answer_3">samaki</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Mvulana">Mvulana alifanya nini?</question>
+		<answer id="q3.answer_1">alikimbia</answer>
+		<answer id="q3.answer_2">alitabasamu pia</answer>
+		<answer id="q3.answer_3">alipiga kelele</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+</cq>
+<cq id="15" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Kulikuwa na mawingu ya kijivu jivu angani.</passage>
+		<passage id="p.passage_2">Mvua ilidondosha matone makubwa.</passage>
+		<passage id="p.passage_3">Baba alimwambia Wadi aingie ndani.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Kulikuwa">Nini kilikuwa angani?</question>
+		<answer id="q1.answer_1">mawingu</answer>
+		<answer id="q1.answer_2">kima</answer>
+		<answer id="q1.answer_3">mchanga</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Mvua">Nini kilidondosha matone makubwa makubwa?</question>
+		<answer id="q2.answer_1">mvua</answer>
+		<answer id="q2.answer_2">ndizi</answer>
+		<answer id="q2.answer_3">mawe</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Baba">Nani alimwmabia Wadi aingie ndani?</question>
+		<answer id="q3.answer_1">Baba</answer>
+		<answer id="q3.answer_2">Babu</answer>
+		<answer id="q3.answer_3">Shangazi</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+</cq>
+<cq id="16" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Laila alikwenda kuogelea ziwani.</passage>
+		<passage id="p.passage_2">Aliona samaki watatu.</passage>
+		<passage id="p.passage_3">Alirejea nyumbani jua lilipokuchwa.</passage>
+		<passage id="p.passage_4">Alikula samaki kwa chakula cha usiku.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Laila">Laila alifanya nini ziwani?</question>
+		<answer id="q1.answer_1">kuogelea</answer>
+		<answer id="q1.answer_2">kucheza</answer>
+		<answer id="q1.answer_3">kuimba</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Aliona">Laila aliona samaki wangapi ziwani?</question>
+		<answer id="q2.answer_1">watatu</answer>
+		<answer id="q2.answer_2">saba</answer>
+		<answer id="q2.answer_3">wanne</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Alirejea">Muda gani Laila hurejea nyumbani?</question>
+		<answer id="q3.answer_1">jua lilipokuchwa</answer>
+		<answer id="q3.answer_2">jua lilipochomoza</answer>
+		<answer id="q3.answer_3">mamba alipokuja</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+	<qu id="q4.qu">
+		<question id="q4.question" imagename="Alikula">Laila alikula nini kwa chakula cha usiku?</question>
+		<answer id="q4.answer_1">samaki</answer>
+		<answer id="q4.answer_2">wali</answer>
+		<answer id="q4.answer_3">matunda</answer>
+		<correct id="q4.correct">4</correct>
+	</qu>
+</cq>
+<cq id="17" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Linda alikaa na familia yake pembeni kwa moto.</passage>
+		<passage id="p.passage_2">Walisimuliana hadithi.</passage>
+		<passage id="p.passage_3">Bibi yake Linda alisimulia hadithi ya kobe aliyekuwa hana gamba.</passage>
+		<passage id="p.passage_4">Ilimchekesha kila mtu.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Linda">Linda alikaa na nani pembeni mwa moto?</question>
+		<answer id="q1.answer_1">familia yake</answer>
+		<answer id="q1.answer_2">rafiki zake</answer>
+		<answer id="q1.answer_3">malkia</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Walisimuliana">Walifanya nini pembeni mwa moto?</question>
+		<answer id="q2.answer_1">walisimuliana hadithi</answer>
+		<answer id="q2.answer_2">walihesabu nyota</answer>
+		<answer id="q2.answer_3">waliimba nyimbo</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Bibi">Nani alisimulia hadithi ya kobe?</question>
+		<answer id="q3.answer_1">bibi yake Linda</answer>
+		<answer id="q3.answer_2">mbwa</answer>
+		<answer id="q3.answer_3">mfalme</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+	<qu id="q4.qu">
+		<question id="q4.question" imagename="It">Watu wote walifanya nini waliposikia hadithi?</question>
+		<answer id="q4.answer_1">walicheka</answer>
+		<answer id="q4.answer_2">walilia</answer>
+		<answer id="q4.answer_3">walipata usingizi</answer>
+		<correct id="q4.correct">4</correct>
+	</qu>
+</cq>
+<cq id="18" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Sisimizi alipanda kilima.</passage>
+		<passage id="p.passage_2">Kilima kilikuwa kikubwa na rangi ya kijani.</passage>
+		<passage id="p.passage_3">Sisimizi aliona kishimo na akatambaa humo.</passage>
+		<passage id="p.passage_4">Baadae, mvulana aliona sisimizi kwenye tikitimaji.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Sisimizi">Nini kilitambaa juu ya kilima?</question>
+		<answer id="q1.answer_1">sisimizi</answer>
+		<answer id="q1.answer_2">nge</answer>
+		<answer id="q1.answer_3">samaki</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Kilima">Mlima ulikuwa wa rangi gani?</question>
+		<answer id="q2.answer_1">rangi ya kijani</answer>
+		<answer id="q2.answer_2">rangi ya machungwa</answer>
+		<answer id="q2.answer_3">rangi ya zambarau</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Sisimizi">Sisimizi alitambaa ndani ya nini?</question>
+		<answer id="q3.answer_1">kishimo</answer>
+		<answer id="q3.answer_2">kikombe</answer>
+		<answer id="q3.answer_3">mti</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+	<qu id="q4.qu">
+		<question id="q4.question" imagename="Baadae,">Mvulana alimuona sisimizi wapi?</question>
+		<answer id="q4.answer_1">kwenye tikitimaji lake</answer>
+		<answer id="q4.answer_2">juu ya mguu wake</answer>
+		<answer id="q4.answer_3">nyweleni mwake</answer>
+		<correct id="q4.correct">4</correct>
+	</qu>
+</cq>
+<cq id="19" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Rafiki yangu Karimu anakuja kutembea.</passage>
+		<passage id="p.passage_2">Ana masikio mawili marefu.</passage>
+		<passage id="p.passage_3">Ana mkia mmoja unaotikisika.</passage>
+		<passage id="p.passage_4">Anabweka akisalimia.</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Rafiki">Nani anakuja kutembea?</question>
+		<answer id="q1.answer_1">Karimu</answer>
+		<answer id="q1.answer_2">Alaba</answer>
+		<answer id="q1.answer_3">Faki</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Ana">Karimu ana masikio mangapi?</question>
+		<answer id="q2.answer_1">mawili</answer>
+		<answer id="q2.answer_2">moja</answer>
+		<answer id="q2.answer_3">matatu</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Ana">Nini unatikisa?</question>
+		<answer id="q3.answer_1">mkia wa Karimu</answer>
+		<answer id="q3.answer_2">pua ya Karimu</answer>
+		<answer id="q3.answer_3">mdomo wa Karimu</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+	<qu id="q4.qu">
+		<question id="q4.question" imagename="Anabweka">Karimu anasalimiaje?</question>
+		<answer id="q4.answer_1">anabweka</answer>
+		<answer id="q4.answer_2">anaimba</answer>
+		<answer id="q4.answer_3">anapiga mluzi</answer>
+		<correct id="q4.correct">4</correct>
+	</qu>
+</cq>
+<cq id="20" changetoken="20180215.172002026">
+	<passages id="p.passages">
+		<passage id="p.passage_1">Dami anacheza mchezo na dada yake.</passage>
+		<passage id="p.passage_2">Kwanza, anafunga macho yake dada anapojificha.</passage>
+		<passage id="p.passage_3">Kisha, anajaribu kumtafuta.</passage>
+		<passage id="p.passage_4">Anaweza kumuona chini ya meza!</passage>
+	</passages>
+	<qu id="q1.qu">
+		<question id="q1.question" imagename="Dami">Nani anacheza mchezo?</question>
+		<answer id="q1.answer_1">Dami na dada yake</answer>
+		<answer id="q1.answer_2">Dami na kaka yake</answer>
+		<answer id="q1.answer_3">Juma na dada yake</answer>
+		<correct id="q1.correct">1</correct>
+	</qu>
+	<qu id="q2.qu">
+		<question id="q2.question" imagename="Kwanza,">Dada hufanya nini Dami akifunga macho yake?</question>
+		<answer id="q2.answer_1">anajificha</answer>
+		<answer id="q2.answer_2">anamtekenya</answer>
+		<answer id="q2.answer_3">anakwenda kulala</answer>
+		<correct id="q2.correct">2</correct>
+	</qu>
+	<qu id="q3.qu">
+		<question id="q3.question" imagename="Kisha,">Nini Dami anafanya baadae?</question>
+		<answer id="q3.answer_1">anajaribu kumtafuta dada yake</answer>
+		<answer id="q3.answer_2">anaenda kulala</answer>
+		<answer id="q3.answer_3">anaruka ruka</answer>
+		<correct id="q3.correct">3</correct>
+	</qu>
+	<qu id="q4.qu">
+		<question id="q4.question" imagename="Anaweza">Dami anamuona wapi dada yake?</question>
+		<answer id="q4.answer_1">chini ya meza</answer>
+		<answer id="q4.answer_2">nyuma ya mlango</answer>
+		<answer id="q4.answer_3">nyuma ya mti</answer>
+		<correct id="q4.correct">4</correct>
+	</qu>
+</cq>
+</root>

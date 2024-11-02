@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="د رخ تان" frames="122862">
+		<timing id="0" start="0.256" end="0.879" startframe="11271" framelength="27502" text="د"/>
+		<timing id="1" start="1.062" end="1.744" startframe="46826" framelength="30078" text="رخ"/>
+		<timing id="2" start="1.937" end="2.786" startframe="85419" framelength="37443" text="تان"/>
+	</timings>
+</xml>

@@ -1,7 +1,9 @@
 package org.danakapp.danak.feature.settings.domain.usecase
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.settings.domain.repository.UserListRepository
@@ -31,6 +33,18 @@ class ReportUsersProgress @Inject constructor(
             val reportResult = userListRepository.reportUsersProgress(deviceId)
             userListRepository.updateLocalDatabase(reportResult)
             val serverAssignedDeviceId = reportResult.deviceUniversalId ?: -1
+
+            if (userListRepository.getUnsyncedDiagnosticsActivityCount() > 0) {
+                val reportDiagnosticsActivityResult =
+                    userListRepository.reportUsersDiagnosticsActivity(deviceId)
+
+                withContext(NonCancellable) {
+                    userListRepository.setSyncTimestampForDiagnosticsActivities(
+                        reportDiagnosticsActivityResult
+                    )
+                }
+            }
+
             logger.reportEvent(
                 "Progress Report",
                 mapOf(

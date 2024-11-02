@@ -1,0 +1,8 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="پرنده صورتی است" frames="108480">
+		<timing id="0" start="0.156" end="0.843" startframe="6871" framelength="30295" text="پرنده"/>
+		<timing id="1" start="0.847" end="1.734" startframe="37363" framelength="39112" text="صورتی"/>
+		<timing id="2" start="1.762" end="2.460" startframe="77698" framelength="30782" text="است"/>
+	</timings>
+</xml>

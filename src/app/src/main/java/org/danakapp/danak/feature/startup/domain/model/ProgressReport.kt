@@ -12,6 +12,7 @@ data class ProgressReportUser(
     val universalId: Long?,
     val firstName: String,
     val lastName: String,
+    val isArchived: Boolean,
     val activities: List<Activity>
 )
 

@@ -145,15 +145,15 @@
 		<rectangle id="sequence4" pos="0.829144,0.236669" src="sequence4" fill="181,212,212" zpos="5.003" x="0.741253" y="0.148778" width="0.175781" height="0.175781" />
 	</event>
 	<event id="shapes" >
-		<rectangle id="shape1" pos="0.243429,0.301806" src="shape1" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.003" type="square" x="0.185341" y="0.224355" width="0.116177" height="0.154902" />
-		<circle id="shape2" pos="0.225512,0.632312" src="shape2" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4" type="circle" x="0.119877" y="0.491465" width="0.211269" height="0.281693" />
+		<rectangle id="shape1" pos="0.243429,0.301806" src="shape1" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.003" type="square" x="0.185341" y="0.224355" width="0.116177" height="0.154902" heighttrackswidth="true" pxwidth="154" pxheight="154" />
+		<circle id="shape2" pos="0.225512,0.632312" src="shape2" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4" type="circle" x="0.119877" y="0.491465" width="0.211269" height="0.281693" heighttrackswidth="true" pxwidth="154" pxheight="154" />
 		<path id="shape3" pos="0.505854,0.415021" src="shape3" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.006" type="triangle" d="M0.6134 0.2839c0 0-0.215 0.262-0.215 0.262c-0.000164 0.000264 0.186-0.0309 0.185-0.0302c-0.000931 0.000702 0.0299-0.232 0.0299-0.232Z" />
-		<circle id="shape4" pos="0.44169,0.178459" src="shape4" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.001" type="circle" x="0.373547" y="0.0876007" width="0.136288" height="0.181717" />
-		<rectangle id="shape5" pos="0.806831,0.250722" src="shape5" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.005" type="square" x="0.722301" y="0.138016" width="0.16906" height="0.225413" />
-		<circle id="shape6" pos="0.6516,0.641495" src="shape6" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.002" type="circle" x="0.613125" y="0.590195" width="0.0769501" height="0.1026" />
+		<circle id="shape4" pos="0.44169,0.178459" src="shape4" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.001" type="circle" x="0.373547" y="0.0876007" width="0.136288" height="0.181717" heighttrackswidth="true" pxwidth="181" pxheight="181" />
+		<rectangle id="shape5" pos="0.806831,0.250722" src="shape5" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.005" type="square" x="0.722301" y="0.138016" width="0.16906" height="0.225413" heighttrackswidth="true" pxwidth="225" pxheight="225" />
+		<circle id="shape6" pos="0.6516,0.641495" src="shape6" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.002" type="circle" x="0.613125" y="0.590195" width="0.0769501" height="0.1026" heighttrackswidth="true" pxwidth="102" pxheight="102" />
 		<path id="shape7" pos="0.863262,0.62514" src="shape7" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.007" type="triangle" d="M0.8756 0.4926c0 0-0.102 0.165-0.102 0.166c0 0.000676 0.179 0.0991 0.178 0.0992c-0.000637 0-0.0765-0.265-0.0765-0.265Z" />
 		<path id="shape8" pos="0.702929,0.858485" src="shape8" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.008" type="triangle" d="M0.5854 0.934c0 0 0.235 0.00129 0.235 0.00179c0 0.000498-0.129-0.155-0.129-0.155c-0.000565 0.000366-0.106 0.153-0.106 0.153Z" />
-		<rectangle id="shape9" pos="0.445166,0.822222" src="shape9" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.004" type="square" x="0.377739" y="0.73232" width="0.134853" height="0.179804" />
+		<rectangle id="shape9" pos="0.445166,0.822222" src="shape9" fill="255,255,255" stroke="0,74,128" strokewidth="4" zpos="4.004" type="square" x="0.377739" y="0.73232" width="0.134853" height="0.179804" heighttrackswidth="true" pxwidth="179" pxheight="179" />
 	</event>
 	<event id="debug" >
 		<rectangle id="label1_day1" pos="0.308569,0.0673116" src="label1_day1" fill="0,255,0" stroke="0,74,128" strokewidth="4" zpos="4" x="0.102558" y="0.0412699" width="0.412022" height="0.0520833" />

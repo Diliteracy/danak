@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.user_management.data
 
-import org.danakapp.danak.core.SessionDataUser
 import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.core.database.entity.UserWithActivenessEntity
 import org.danakapp.danak.feature.user_management.domain.model.User
@@ -11,23 +10,11 @@ import org.danakapp.danak.feature.user_management.domain.model.UserWithActivenes
  *
  */
 fun UserEntity.toUser() = User(
-    this.id,
-    this.firstName,
-    this.lastName,
-    null
-)
-
-/**
- * This extension function converts a User object to a SessionDataUser object.
- *
- * @return The converted SessionDataUser object.
- *
- */
-fun User.toSessionDataUser() = SessionDataUser(
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.avatar
+    id = this.id,
+    firstName = this.firstName,
+    lastName = this.lastName,
+    universalId = this.universalId,
+    isArchived = this.isArchived
 )
 
 /**

@@ -75,4 +75,40 @@
 		</phrasegroup>
 	</event>
 
+	<!--    sama    -->
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_lg5_letsplaythelisteninggame</phrase>
+			<phrase>sama_lg5_youllchooseashapetomatchwhatyouhear</phrase>
+			<phrase>sama_lg5_areyouready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_lg5_listenthenchoosetheshape</phrase>
+			<phrase>sama_lg5_thismighthelp</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="PROMPT.REMINDER">
+			<phrase>sama_lg5_listenthenchoosetheshape</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_lg5_verygoodyoumatchedshapestothewordsyouheard</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="shutter_open">
+			<phrase>cf_jawbone_shorter3</phrase>
+		</phrasegroup>
+		<phrasegroup id="shutter_close">
+			<phrase>clunk_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="stars">
+			<phrase>magic_harp_2</phrase>
+		</phrasegroup>
+	</event>
 </audio>

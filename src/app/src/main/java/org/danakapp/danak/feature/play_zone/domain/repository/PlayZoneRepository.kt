@@ -1,6 +1,6 @@
 package org.danakapp.danak.feature.play_zone.domain.repository
 
-import org.danakapp.danak.core.database.entity.UnitEntity
+import org.danakapp.danak.feature.play_zone.domain.model.PlayZoneUnit
 
 interface PlayZoneRepository {
     /**
@@ -8,7 +8,7 @@ interface PlayZoneRepository {
      *
      * @return list of distinct play zone units.
      */
-    suspend fun getDistinctPlayZoneUnits(): List<UnitEntity?>?
+    suspend fun getDistinctPlayZoneUnits(): List<PlayZoneUnit>
 
     /**
      * Returns data about user's saved play zone medias.

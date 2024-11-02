@@ -71,7 +71,7 @@ public class OC_Lg4 extends OC_Lg
             if(pho != null && pho.getClass() == OBWord.class)
             {
                 if(OBImageManager.sharedImageManager().getImgPath(((OBWord) pho).imageName) != null)
-                arr.add(pho);
+                    arr.add(pho);
             }
         }
         return arr;

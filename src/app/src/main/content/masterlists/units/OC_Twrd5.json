@@ -1,0 +1,16 @@
+[
+    {
+        "id": "WWT",
+        "target": "OC_Twrd5",
+        "config": "oc-typing,oc-literacy-gen",
+        "params": "twrd/demo=false/keyaudio=false/letters=ی,ب,ن,ج,س,ص,ط/keyboard=ض,ص,ث,ق,ف,غ,ع,ه,خ,ح,ج,چ;ش,س,ی,ب,ل,ا,آ,ت,ن,م,ک,گ;ظ,ط,ژ,ز,ر,ذ,د,پ,و,َ,ِ,ُ/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2342",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2718"
+    }
+]

@@ -170,4 +170,177 @@
 			<phrase>click_snap_hard</phrase>
 		</phrasegroup>
 	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_intro1">
+		<phrasegroup id="DEMO">
+			<phrase>sama_tph_nowyoulltypephrases</phrase>
+			<phrase>sama_tph_morethanoneword</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_tph_getready</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_intro2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_tph_nowyoulltypephrases</phrase>
+			<phrase>sama_tph_morethanoneword</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_example">
+		<phrasegroup id="DEMO">
+			<phrase>sama_tph_heresthefirstone</phrase>
+			<phrase>sama_tph_watchme</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO2">
+			<phrase>sama_tph_theresaspacebetweenthewords</phrase>
+			<phrase>sama_tph_itouchthisforaspace</phrase>
+		</phrasegroup>
+		<phrasegroup id="DEMO3">
+			<phrase>sama_tph_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1_1">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_typethis</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="FINAL">
+			<phrase>sama_tph_good</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_1_2">
+		<phrasegroup id="DEMO">
+			<phrase>sama_tph_nowseeifyoucantypeitallagain</phrase>
+			<phrase>sama_tph_andrememberyoucanlistenagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2_1">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_letsdosomemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_2_2">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_nowtypeitallagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3_1">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_3_2">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_typeitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_default_1">
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_defaut_2">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_typeitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_last_1">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_andthelastone</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT.REPEAT">
+			<phrase>sama_tph_typewhatyousee</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_last_2">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_tph_typeitagain</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_tph_showthespace</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="DEMO">
+			<phrase>sama_tph_verygoodyoutypedphrases</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="click">
+			<phrase>keyboard_click</phrase>
+		</phrasegroup>
+		<phrasegroup id="wordon">
+			<phrase>snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="lineshow">
+			<phrase>cf_fingersnap</phrase>
+		</phrasegroup>
+		<phrasegroup id="wordoff">
+			<phrase>snap_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="phraseon">
+			<phrase>snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="phraseoff">
+			<phrase>snap_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="sentenceon">
+			<phrase>snap</phrase>
+		</phrasegroup>
+		<phrasegroup id="sentenceoff">
+			<phrase>snap_light</phrase>
+		</phrasegroup>
+		<phrasegroup id="spacebar">
+			<phrase>stapler</phrase>
+		</phrasegroup>
+		<phrasegroup id="fullstop">
+			<phrase>single_click_light_shorter</phrase>
+		</phrasegroup>
+		<phrasegroup id="grey">
+			<phrase>single_click_harsh</phrase>
+		</phrasegroup>
+		<phrasegroup id="keyswitch1">
+			<phrase>light_click_1</phrase>
+		</phrasegroup>
+		<phrasegroup id="keyswitch2">
+			<phrase>click_snap_hard</phrase>
+		</phrasegroup>
+	</event>
 </audio>

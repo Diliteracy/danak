@@ -64,7 +64,80 @@
 	</event>
 	<event id="sfx">
 		<phrasegroup id="touch">
-			<phrase>_click_plastic_single_3</phrase>
+			<phrase>click_plastic_single_3</phrase>
+		</phrasegroup>
+		<phrasegroup id="popon">
+			<phrase>spatter_pop_5</phrase>
+		</phrasegroup>
+	</event>
+
+	<!--    sama    -->
+
+	<event id="sama_a">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th6_letspractiselistening</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_b">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th6_listen</phrase>
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+			<phrase>sama_th6_itouchone</phrase>
+			<phrase>sama_th6_thentheother</phrase>
+			<phrase>sama_th6_rememberthisletsyoulistenagain</phrase>
+			<phrase>sama_th6_yourturn</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_c">
+		<phrasegroup id="DEMO">
+			<phrase>sama_th6_listen</phrase>
+		</phrasegroup>
+		<phrasegroup id="PROMPT">
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+			<phrase>sama_th6_touchonethentouchtheother</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th6_listenagain</phrase>
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+		<phrasegroup id="NONE">
+			<phrase>sama_th6_listenagain</phrase>
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_d">
+		<phrasegroup id="PROMPT">
+			<phrase>sama_th6_nowtrysomemore</phrase>
+		</phrasegroup>
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th6_listenagain</phrase>
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_e">
+		<phrasegroup id="REPEAT">
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+		<phrasegroup id="INCORRECT">
+			<phrase>sama_th6_listenagain</phrase>
+			<phrase>sama_th6_whichtwoplayedthesamesound</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_finale">
+		<phrasegroup id="FINAL">
+			<phrase>sama_th6_excellent</phrase>
+			<phrase>sama_th6_youpractisedlistening</phrase>
+		</phrasegroup>
+	</event>
+	<event id="sama_sfx">
+		<phrasegroup id="touch">
+			<phrase>click_plastic_single_3</phrase>
 		</phrasegroup>
 		<phrasegroup id="popon">
 			<phrase>spatter_pop_5</phrase>

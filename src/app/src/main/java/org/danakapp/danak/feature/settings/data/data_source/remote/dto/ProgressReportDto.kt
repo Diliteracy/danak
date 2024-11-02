@@ -21,6 +21,7 @@ fun ProgressReportDto.toProgressReport() = ProgressReport(
             universalId = user.universalId,
             firstName = user.firstName,
             lastName = user.lastName,
+            isArchived = user.isArchived,
             activities = user.activities.map { activity ->
                 Activity(
                     id = activity.id,

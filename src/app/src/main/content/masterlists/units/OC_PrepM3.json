@@ -1,0 +1,58 @@
+[
+    {
+        "id": "ARZ",
+        "target": "OC_PrepM3",
+        "config": "oc-prepm,oc-numeracy-gen",
+        "params": "prepm3/mode=add/max=10/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepm",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "eds",
+        "target": "OC_PrepM3",
+        "config": "oc-prepm,oc-numeracy-gen",
+        "params": "prepm3/mode=sub/max=10/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepm",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "VGO",
+        "target": "OC_PrepM3",
+        "config": "oc-prepm,oc-numeracy-gen",
+        "params": "prepm3/mode=add/max=20/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepm",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    },
+    {
+        "id": "nmK",
+        "target": "OC_PrepM3",
+        "config": "oc-prepm,oc-numeracy-gen",
+        "params": "prepm3/mode=sub/max=20/presenterName=sama",
+        "targetDuration": "1500",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_prepm",
+        "awardStar": "",
+        "showBack": "0",
+        "catAudio": "",
+        "ubIndex": ""
+    }
+]

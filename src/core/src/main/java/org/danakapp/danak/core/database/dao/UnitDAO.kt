@@ -17,9 +17,12 @@ interface UnitDAO {
     @Query("SELECT COUNT(id) FROM UnitEntity")
     fun countUnits(): Long
 
-    @Query("DELETE FROM unitentity")
-    fun deleteAllUnits()
+    @Query("DELETE FROM UnitEntity")
+    suspend fun deleteAllUnits()
 
     @Query("SELECT * FROM UnitEntity WHERE id = :id")
     suspend fun getUnit(id: String?): UnitEntity?
+
+    @Query("SELECT * FROM UnitEntity")
+    suspend fun getAllUnits(): List<UnitEntity>?
 }

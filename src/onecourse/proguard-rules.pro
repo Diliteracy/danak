@@ -22,5 +22,3 @@
 
 -keep class org.onebillion.onecourse.**,** { *; }
 -keep interface org.onebillion.onecourse.**,** { *; }
--dontshrink
--dontoptimize

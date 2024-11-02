@@ -1,0 +1,9 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="ری یا ضی دان" frames="252913">
+		<timing id="0" start="0.232" end="1.122" startframe="10245" framelength="39227" text="ری"/>
+		<timing id="1" start="1.585" end="2.548" startframe="69903" framelength="42459" text="یا"/>
+		<timing id="2" start="3.141" end="4.153" startframe="138502" framelength="44626" text="ضی"/>
+		<timing id="3" start="4.735" end="5.735" startframe="208795" framelength="44118" text="دان"/>
+	</timings>
+</xml>

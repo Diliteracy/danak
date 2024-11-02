@@ -1,0 +1,10 @@
+<xml>
+	<creator program="PhraseAnal 1.15" user="Mohammad Hanifi" />
+	<timings text="خواهر کوچکتر من ناراحت است" frames="177088">
+		<timing id="0" start="0.260" end="1.038" startframe="11479" framelength="34287" text="خواهر"/>
+		<timing id="1" start="1.060" end="1.917" startframe="46729" framelength="37814" text="کوچکتر"/>
+		<timing id="2" start="1.931" end="2.338" startframe="85179" framelength="17931" text="من"/>
+		<timing id="3" start="2.351" end="3.254" startframe="103680" framelength="39843" text="ناراحت"/>
+		<timing id="4" start="3.271" end="3.956" startframe="144233" framelength="30223" text="است"/>
+	</timings>
+</xml>

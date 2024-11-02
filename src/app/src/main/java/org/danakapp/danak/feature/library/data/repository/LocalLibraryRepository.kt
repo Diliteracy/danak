@@ -32,7 +32,7 @@ class LocalLibraryRepository @Inject constructor(
      * @see UnitEntity
      */
     override suspend fun getLibraryUnits(level: Int): List<UnitEntity?>? {
-        val libraryLists = listDAO.getLibraryUnits()
+        val libraryLists = listDAO.getLibraryLists()
         return unitListDAO.getLibraryUnits(libraryLists!![0]!!.id, level)
     }
 }
