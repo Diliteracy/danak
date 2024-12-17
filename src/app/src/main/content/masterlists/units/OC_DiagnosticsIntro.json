@@ -210,20 +210,6 @@
         "ubIndex": "4486"
     },
     {
-        "id": "Dzt",
-        "target": "OC_DiagnosticsIntro",
-        "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
-        "params": "diagnostics/events=a2,e2,e2,e2,e2,e2/threshold=150/presenterName=sama",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_diagnostics",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "6",
-        "ubIndex": "4486"
-    },
-    {
         "id": "n3T",
         "target": "OC_DiagnosticsIntro",
         "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
@@ -284,20 +270,6 @@
         "target": "OC_DiagnosticsIntro",
         "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
         "params": "diagnostics/events=e2,e2,e2,e2,e2,f2/threshold=1000/presenterName=sama",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_diagnostics",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "6",
-        "ubIndex": "4486"
-    },
-    {
-        "id": "sSF",
-        "target": "OC_DiagnosticsIntro",
-        "config": "oc-diagnostics,oc-literacy-gen,oc-numeracy-gen",
-        "params": "diagnostics/events=f2,e2,f2,e2,e2,f2/threshold=1000/presenterName=sama",
         "targetDuration": "900",
         "passThreshold": "0.5",
         "lang": "fa",
