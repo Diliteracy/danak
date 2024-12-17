@@ -225,4 +225,10 @@ abstract class RepositoryModule {
     abstract fun bindStartUpAboutUsRepository(
         localAboutUsRepository: org.danakapp.danak.feature.startup.data.repository.LocalAboutUsRepository
     ): org.danakapp.danak.feature.startup.domain.repository.AboutUsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsDeviceDataRepository(
+        localDeviceDataRepository: org.danakapp.danak.feature.settings.data.repository.LocalDeviceDataRepository
+    ): org.danakapp.danak.feature.settings.domain.repository.DeviceDataRepository
 }
