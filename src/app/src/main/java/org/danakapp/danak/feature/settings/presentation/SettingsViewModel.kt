@@ -13,7 +13,9 @@ import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.SessionData
 import org.danakapp.danak.feature.settings.domain.model.AdvancedSettingsQuestion
+import org.danakapp.danak.feature.settings.domain.model.DeviceInfo
 import org.danakapp.danak.feature.settings.domain.model.ListProgress
+import org.danakapp.danak.feature.settings.domain.usecase.GetDeviceInfo
 import org.danakapp.danak.feature.settings.domain.usecase.GetUnitDetail
 import org.danakapp.danak.feature.settings.domain.usecase.GetUserProgressInActiveList
 import org.danakapp.danak.feature.settings.domain.usecase.ResetAssetsInfo
@@ -38,13 +40,17 @@ class SettingsViewModel @Inject constructor(
     private val updateUserProgress: UpdateUserProgress,
     private val validateExplorerPassword: ValidateExplorerPassword,
     private val getUserProgressInActiveList: GetUserProgressInActiveList,
-    private val resetAssetsInfo: ResetAssetsInfo
+    private val resetAssetsInfo: ResetAssetsInfo,
+    private val getDeviceInfo: GetDeviceInfo
 ) : ViewModel() {
     private val _uiEvents = Channel<SettingsUiEvents>()
     val uiEvents = _uiEvents.receiveAsFlow()
 
     private val _advancedSettingsQuestion = MutableStateFlow<AdvancedSettingsQuestion?>(null)
     val advancedSettingsQuestion = _advancedSettingsQuestion.asStateFlow()
+
+    private val _deviceInfo = MutableStateFlow<DeviceInfo?>(null)
+    val deviceInfo = _deviceInfo.asStateFlow()
 
     /**
      * This function is used to submit a input and handle various events based on the input submitted.
@@ -230,6 +236,7 @@ class SettingsViewModel @Inject constructor(
                         is ResetAssetsInfo.State.Failed -> {
                             _uiEvents.send(SettingsUiEvents.ErrorWrongAnswer)
                         }
+
                         ResetAssetsInfo.State.Succeed -> {
                             _uiEvents.send(SettingsUiEvents.AssetsPasswordEntered)
                         }
@@ -269,6 +276,18 @@ class SettingsViewModel @Inject constructor(
                 }
 
                 is GetUserProgressInActiveList.State.Failed -> {}
+            }
+        }
+    }
+
+    fun retrieveDeviceInfo() {
+        when (val result = getDeviceInfo()) {
+            is GetDeviceInfo.State.Succeed -> {
+                _deviceInfo.value = result.deviceInfo
+            }
+
+            is GetDeviceInfo.State.Failed -> {
+                _deviceInfo.value = null
             }
         }
     }

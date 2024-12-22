@@ -252,20 +252,6 @@
         "ubIndex": "40"
     },
     {
-        "id": "4uN",
-        "target": "OC_Th2",
-        "config": "oc-lettersandsounds,oc-literacy-gen",
-        "params": "th2/presenter=true/mode=word/showText=false/demo=true/sets=fc_n_چوب,fc_n_چوب,fc_n_چاه;fc_n_چَسب,fc_n_چَشم,fc_n_چَشم;fc_n_چاق,fc_n_چاه,fc_n_چاق;fc_n_چانه,fc_n_چای,fc_n_چای;fc_n_چِکه,fc_n_چِکه,fc_n_چِشمه;fc_n_چَتر,fc_n_چَتر,fc_n_چَپ;fc_n_چِشمه,fc_n_چَکمه,fc_n_چِشمه",
-        "targetDuration": "900",
-        "passThreshold": "0.5",
-        "lang": "fa",
-        "icon": "icon_0006",
-        "awardStar": "-1",
-        "showBack": "",
-        "catAudio": "",
-        "ubIndex": "40"
-    },
-    {
         "id": "CsR",
         "target": "OC_Th2",
         "config": "oc-lettersandsounds,oc-literacy-gen",
