@@ -67,20 +67,10 @@ jobs:
           customHeaders: '{"Content-Type": "application/json"}'
           data: '{"username": "${{ secrets.API_USERNAME }}", "password": "${{ secrets.API_PASSWORD }}", "rememberMe": true}'
 
-      - name: Get assets info
-        id: getAssetsInfo
-        uses: fjogeleit/http-request-action@v1
-        with:
-          url: 'https://api.danakapp.org/api/download-assets?version=${{ env.VERSION_CODE }}&shouldIncludeSize=true'
-          method: 'GET'
-          bearerToken: ${{ fromJson(steps.authentication.outputs.response).id_token }}
-
       - name: Save assets info file
-        env:
-          VERSION_CODE: ${{ env.VERSION_CODE }}
-          ASSETS_INFO: ${{ steps.getAssetsInfo.outputs.response }}
         run: |
-          printf "$ASSETS_INFO" >> src/app/src/main/config/D_$VERSION_CODE.json
+          cd src/app/src/main/config/
+          curl -s -H "Authorization: Bearer ${{ fromJson(steps.authentication.outputs.response).id_token }}" "https://api.danakapp.org/api/download-assets?version=${{ env.VERSION_CODE }}&shouldIncludeSize=true" > "D_${{ env.VERSION_CODE }}.json"
 
       - name: Generate release signed apk
         run: |

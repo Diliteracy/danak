@@ -22,6 +22,7 @@ import com.google.android.material.textview.MaterialTextView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
 import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.night.presentation.NightViewModel
@@ -55,8 +56,10 @@ class SimpleSettingsFragment : Fragment() {
         val advancedSettingsAnswerEditText =
             view.findViewById<TextInputEditText>(R.id.et_advanced_settings_answer)
         val submitButton = view.findViewById<MaterialButton>(R.id.bt_settings_submit)
+        val infoTextView = view.findViewById<MaterialTextView>(R.id.txt_info)
 
         activeUserNameTextView.isSelected = true
+        infoTextView.isSelected = true
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -202,6 +205,30 @@ class SimpleSettingsFragment : Fragment() {
                             viewModel.determineAdvancedSettingsQuestion(
                                 resources.getStringArray(R.array.settings_questions)
                             )
+                        }
+                    }
+                }
+
+                launch {
+                    viewModel.deviceInfo.collectLatest {
+                        if (it != null) {
+                            val universalId = it.deviceUniversalId ?: getString(R.string.undefined)
+                            val internalId = it.deviceInternalId ?: getString(R.string.undefined)
+                            infoTextView.text =
+                                getString(
+                                    R.string.info,
+                                    BuildConfig.VERSION_NAME,
+                                    universalId,
+                                    internalId
+                                )
+                        } else {
+                            infoTextView.text = getString(
+                                R.string.info,
+                                BuildConfig.VERSION_NAME,
+                                getString(R.string.undefined),
+                                getString(R.string.undefined)
+                            )
+                            viewModel.retrieveDeviceInfo()
                         }
                     }
                 }
