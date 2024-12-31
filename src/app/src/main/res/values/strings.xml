@@ -32,6 +32,7 @@
     <string name="user_name">%1$s %2$s</string>
     <string name="percentage">%1$.2f%%</string>
     <string name="completion">%1$d از %2$d</string>
+    <string name="list_completion">%1$d یکانه از %2$d یکانه</string>
     <string name="start_over">آغاز دوباره</string>
     <string name="error_get_study_lists_with_Progress_status">خطا در هنگام دریافت میزان پیشرفت کاربر در لیست‌ها</string>
     <string name="error_change_active_study_list">خطا در هنگام تغییر لیست فعال</string>
@@ -104,6 +105,8 @@
     <string name="error_get_user_progress_in_active_list">خطا در هنگام دریافت مقدار پیشرفت کاربر در لیست فعال</string>
     <string name="advanced_settings"> تنظیمات پیشرفته</string>
     <string name="enter_Advanced_settings"> ورود به تنظیمات پیشرفته</string>
+    <string name="enter">ورود</string>
+    <string name="sync">همگام‌سازی</string>
     <string name="answer">پاسخ…</string>
     <string name="manage_users">مدیریت کاربران</string>
     <string name="manage_courses">مدیریت دوره‌ها</string>

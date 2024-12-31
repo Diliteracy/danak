@@ -173,7 +173,7 @@ class SimpleSettingsFragment : Fragment() {
                                 activeListProgressBar.max = it.listProgress.totalUnitsCount
                                 activeListProgressBar.progress = it.listProgress.completedUnitsCount
                                 activeListProgressTextView.text = getString(
-                                    R.string.completion,
+                                    R.string.list_completion,
                                     it.listProgress.completedUnitsCount,
                                     it.listProgress.totalUnitsCount
                                 )
