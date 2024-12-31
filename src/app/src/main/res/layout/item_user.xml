@@ -11,33 +11,66 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginRight="24dp"
+        android:ellipsize="marquee"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:singleLine="true"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toTopOf="@id/user_sync_time"
+        app:layout_constraintLeft_toRightOf="@id/img_verified"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="محمد حنیفی" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/img_verified"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/name"
+        app:layout_constraintHorizontal_bias="1"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintLeft_toRightOf="@id/status"
+        app:layout_constraintRight_toLeftOf="@id/name"
+        app:layout_constraintTop_toTopOf="@id/name"
+        app:srcCompat="@drawable/ic_baseline_verified_24"
+        app:tint="@color/green"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/user_sync_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="8dp"
         android:layout_marginRight="24dp"
         android:layout_marginBottom="16dp"
         android:ellipsize="marquee"
         android:marqueeRepeatLimit="marquee_forever"
         android:singleLine="true"
-        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/status"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="محمد حنیفی" />
+        app:layout_constraintTop_toBottomOf="@id/name"
+        tools:text="آخرین همگام‌سازی ۱ روز قبل" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/status"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
         android:text="@string/active"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
         android:textColor="@color/green"
         android:visibility="invisible"
-        app:layout_constraintBaseline_toBaselineOf="@id/name"
+        app:layout_constraintBaseline_toBaselineOf="@id/edit_user"
         app:layout_constraintLeft_toRightOf="@id/edit_user"
-        app:layout_constraintRight_toLeftOf="@id/name"
         tools:visibility="visible" />
 
     <com.google.android.material.button.MaterialButton
@@ -45,10 +78,10 @@
         style="@style/Widget.MaterialComponents.Button.Icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginLeft="16dp"
         android:text="@string/edit"
         app:icon="@drawable/ic_baseline_edit_24"
-        app:layout_constraintBaseline_toBaselineOf="@id/name"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toLeftOf="@id/status" />
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
