@@ -40,8 +40,8 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
         holder.setName(String.format("%s %s", item.getUser().getFirstName(), item.getUser().getLastName()));
         holder.setStatus(item.isActive());
 
-        holder.itemView.setOnClickListener((view) -> onItemClickListener.onClick(position));
-        holder.setOnEditButtonClickListener((view) -> onEditUserClickListener.onClick(position));
+        holder.itemView.setOnClickListener((view) -> onItemClickListener.onClick(item.getUser().getId()));
+        holder.setOnEditButtonClickListener((view) -> onEditUserClickListener.onClick(item.getUser().getId()));
     }
 
     public void setOnItemClickListener(OnItemClickListener onItemClickListener) {
@@ -99,10 +99,10 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
     }
 
     public interface OnItemClickListener {
-        void onClick(int index);
+        void onClick(long userId);
     }
 
     public interface OnEditUserClickListener {
-        void onClick(int index);
+        void onClick(long userId);
     }
 }

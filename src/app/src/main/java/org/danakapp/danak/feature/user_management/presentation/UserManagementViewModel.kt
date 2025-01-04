@@ -129,11 +129,11 @@ class UserManagementViewModel @Inject constructor(
     /**
      * Handles the click event when a user item is clicked.
      *
-     * @param user The user object that was clicked.
+     * @param userId The id of the user that was clicked.
      *
      */
-    fun onUserItemClick(user: User) {
-        when (changeActiveUser(user.id)) {
+    fun onUserItemClick(userId: Long) {
+        when (changeActiveUser(userId)) {
             ChangeActiveUser.State.Succeed -> {
                 retrieveUsers()
             }

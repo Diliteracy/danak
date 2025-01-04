@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
 import org.danakapp.danak.util.navigateSafely
@@ -46,6 +45,7 @@ class UserManagementFragment : Fragment() {
     private lateinit var finishButton: AppCompatImageButton
     private lateinit var addNewUserButton: MaterialButton
     private lateinit var recoverUserButton: MaterialButton
+    private lateinit var syncDataButton: MaterialButton
     private lateinit var usersRecyclerView: RecyclerView
     private lateinit var hiddenBox: AppCompatImageView
 
@@ -67,6 +67,7 @@ class UserManagementFragment : Fragment() {
         finishButton = view.findViewById(R.id.finish_button)
         addNewUserButton = view.findViewById(R.id.add_user)
         recoverUserButton = view.findViewById(R.id.recover_user)
+        syncDataButton = view.findViewById(R.id.sync)
         usersRecyclerView = view.findViewById(R.id.user_list)
         hiddenBox = view.findViewById(R.id.hidden_box)
 
@@ -155,22 +156,20 @@ class UserManagementFragment : Fragment() {
                     }
                 }
                 launch {
-                    viewModel.users.collectLatest {
-                        usersRecyclerView.visibility = if (it.isEmpty()) View.GONE else View.VISIBLE
+                    viewModel.users.collectLatest { users ->
+                        usersRecyclerView.visibility = if (users.isEmpty()) View.GONE else View.VISIBLE
 
-                        adapter.setOnItemClickListener { index ->
-                            val item: UserWithActiveness = it[index]
-                            viewModel.onUserItemClick(item.user)
+                        adapter.setOnItemClickListener { userId ->
+                            viewModel.onUserItemClick(userId)
                         }
-                        adapter.setOnEditUserClickListener { index ->
-                            val item: UserWithActiveness = it[index]
+                        adapter.setOnEditUserClickListener { userId ->
                             findNavController().navigateSafely(
                                 UserManagementFragmentDirections
-                                    .actionUserManagementFragmentToEditUserFragment(item.user.id)
+                                    .actionUserManagementFragmentToEditUserFragment(userId)
                             )
                         }
                         usersRecyclerView.adapter = adapter
-                        adapter.submitList(it)
+                        adapter.submitList(users)
                     }
                 }
                 launch {
