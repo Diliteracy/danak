@@ -49,183 +49,298 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class RepositoryModule {
+abstract class ListRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindListRepository(
         localListRepository: LocalListRepository
     ): ListRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class UserRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUserRepository(
         localUserRepository: LocalUserRepository
     ): UserRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupUserRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartupUserRepository(
         localUserRepository: org.danakapp.danak.feature.startup.data.repository.LocalUserRepository
     ): org.danakapp.danak.feature.startup.domain.repository.UserRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StudyRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStudyRepository(
         localStudyRepository: LocalStudyRepository
     ): StudyRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupStudyRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartupStudyRepository(
         localStudyRepository: org.danakapp.danak.feature.startup.data.repository.LocalStudyRepository
     ): org.danakapp.danak.feature.startup.domain.repository.StudyRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class UnitRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUnitRepository(
         localUnitRepository: LocalUnitRepository
     ): UnitRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class SettingsUnitRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsUnitRepository(
         localUnitRepository: org.danakapp.danak.feature.settings.data.repository.LocalUnitRepository
     ): org.danakapp.danak.feature.settings.domain.repository.UnitRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class PlayZoneRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindPlayZoneRepository(
         localPlayZoneRepository: LocalPlayZoneRepository
     ): PlayZoneRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class LibraryRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindLibraryRepository(
         localLibraryRepository: LocalLibraryRepository
     ): LibraryRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class NightRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindNightRepository(
         localNightRepository: LocalNightRepository
-    ): NightRepository
+    ): NightRepository}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupNightRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartupNightRepository(
         localNightRepository: org.danakapp.danak.feature.startup.data.repository.LocalNightRepository
     ): org.danakapp.danak.feature.startup.domain.repository.NightRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class BatteryRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindBatteryRepository(
         localBatteryRepository: LocalBatteryRepository
     ): BatteryRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class UserListRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUserListRepository(
         localUserListRepository: LocalUserListRepository
     ): UserListRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class ExploreRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindExploreRepository(
         localExploreRepository: LocalExploreRepository
     ): ExploreRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class AssetManagementRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAssetManagementRepository(
         localAssetManagementRepository: LocalAssetManagementRepository
     ): AssetManagementRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupAssetManagementRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartupAssetManagementRepository(
         localAssetManagementRepository: org.danakapp.danak.feature.startup.data.repository.LocalAssetManagementRepository
     ): org.danakapp.danak.feature.startup.domain.repository.AssetManagementRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class OfflineAssetDeliveryRepositoryModule {
     @Binds
     @Singleton
     @OfflineInstallation
     abstract fun bindOfflineAssetDeliveryRepository(
         deviceStorageAssetDeliveryRepository: DeviceStorageAssetDeliveryRepository
     ): AssetDeliveryRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class OnlineAssetDeliveryRepositoryModule {
     @Binds
     @Singleton
     @OnlineInstallation
     abstract fun bindOnlineAssetDeliveryRepository(
         http2AssetDeliveryRepository: Http2AssetDeliveryRepository
     ): AssetDeliveryRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class UnitListRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUnitListRepository(
         localUnitListRepository: LocalUnitListRepository
     ): UnitListRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupUnitListRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartupUnitListRepository(
         localUnitListRepository: org.danakapp.danak.feature.startup.data.repository.LocalUnitListRepository
     ): org.danakapp.danak.feature.startup.domain.repository.UnitListRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class ProgressMonitoringRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindProgressMonitoringRepository(
         remoteProgressMonitoringRepository: RemoteProgressMonitoringRepository
     ): ProgressMonitoringRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupInAppUpdateRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartUpInAppUpdateRepository(
         remoteInAppUpdateRepository: RemoteInAppUpdateRepository
     ): InAppUpdateRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class InAppUpdateRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindInAppUpdateRepository(
         remoteInAppUpdateRepository: org.danakapp.danak.feature.in_app_update.data.repository.RemoteInAppUpdateRepository
     ): org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class DeviceDataRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindDeviceDataRepository(
         localDeviceDataRepository: LocalDeviceDataRepository
     ): DeviceDataRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class AssetsRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAssetsRepository(
         localAssetsRepository: LocalAssetsRepository
     ): AssetsRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class TelemetryDeviceDataRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindTelemetryDeviceDataRepository(
         localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
     ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class MediaManagerRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindMediaManager(
         mediaManagerRepository: LocalMediaManagerRepository
     ): MediaManagerRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class AboutUsRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAboutUsRepository(
         localAboutUsRepository: LocalAboutUsRepository
     ): AboutUsRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class StartupAboutUsRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStartUpAboutUsRepository(
         localAboutUsRepository: org.danakapp.danak.feature.startup.data.repository.LocalAboutUsRepository
     ): org.danakapp.danak.feature.startup.domain.repository.AboutUsRepository
+}
 
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class SettingsDeviceDataRepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsDeviceDataRepository(
