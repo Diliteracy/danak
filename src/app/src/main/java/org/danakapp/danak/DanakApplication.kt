@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.graphics.Typeface
 import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.yandex.metrica.YandexMetrica
@@ -20,108 +21,81 @@ import java.io.File
 import javax.inject.Inject
 
 /**
- * The main application class for the Danak application.
+ * This base application is needed for using hilt in tests
+ * because hilt in tests cannot work with an `Application` annotated with `@HiltAndroidApp`
+ *
+ * **See Also:** [@CustomTestApplication value cannot be annotated with @HiltAndroidApp](https://github.com/google/dagger/issues/2033)
  */
-@HiltAndroidApp
-class DanakApplication : Application(), Configuration.Provider {
-    @Inject
-    lateinit var workerFactory: HiltWorkerFactory
-
+open class BaseApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         activateTempo()
         populateAssetProperties()
-        createReportNotificationChannel()
-        createAssetsInstallationNotificationChannel()
-        createInAppUpdateNotificationChannel()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            createReportNotificationChannel()
+            createAssetsInstallationNotificationChannel()
+            createInAppUpdateNotificationChannel()
+        }
         activateAppMetrica()
     }
 
-
     /**
-     * This function is used to get the configuration for the WorkManager.
-     *
-     * @return The WorkManager configuration.
-     *
+     * Creates a notification channel for progress report.
      */
-    override fun getWorkManagerConfiguration() =
-        Configuration.Builder()
-            .setWorkerFactory(workerFactory)
-            .build()
-
-
-    /**
-     * This function is used to create the notification channel for the report.
-     *
-     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
-     *
-     */
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun createReportNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                Constants.REPORT_NOTIFICATION_CHANNEL_ID,
-                getString(R.string.report_children_progress),
-                NotificationManager.IMPORTANCE_HIGH
-            )
-            channel.description = getString(R.string.report_notification_channel_description)
+        val channel = NotificationChannel(
+            Constants.REPORT_NOTIFICATION_CHANNEL_ID,
+            getString(R.string.report_children_progress),
+            NotificationManager.IMPORTANCE_HIGH
+        )
+        channel.description = getString(R.string.report_notification_channel_description)
 
-            val notificationManager =
-                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        val notificationManager =
+            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
     }
 
     /**
-
      * Creates a notification channel for assets installation.
-     * This method should be called to create the notification channel
-     * if the Android version is Oreo (API level 26) or higher.
      *
      * The channel has low importance, meaning that the notifications
      * will not interrupt the user and will be shown silently.
-     *
-     * @see Build.VERSION_CODES
-     * @see NotificationChannel
-     * @see NotificationManager
      */
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun createAssetsInstallationNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID,
-                getString(R.string.assets_installation),
-                NotificationManager.IMPORTANCE_LOW
-            )
-            channel.description =
-                getString(R.string.assets_installation_notification_channel_description)
+        val channel = NotificationChannel(
+            Constants.ASSETS_INSTALLATION_NOTIFICATION_CHANNEL_ID,
+            getString(R.string.assets_installation),
+            NotificationManager.IMPORTANCE_LOW
+        )
+        channel.description =
+            getString(R.string.assets_installation_notification_channel_description)
 
-            val notificationManager =
-                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        val notificationManager =
+            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
     }
 
     /**
      * Creates a notification channel for in app updates.
      *
-     * Note: This function is only executed on devices running Android Oreo (API level 26) or above.
-     *
      * The channel has low importance, meaning that the notifications
      * will not interrupt the user and will be shown silently.
      */
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun createInAppUpdateNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                Constants.IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID,
-                getString(R.string.in_app_update),
-                NotificationManager.IMPORTANCE_LOW
-            )
-            channel.description =
-                getString(R.string.assets_installation_notification_channel_description)
+        val channel = NotificationChannel(
+            Constants.IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID,
+            getString(R.string.in_app_update),
+            NotificationManager.IMPORTANCE_LOW
+        )
+        channel.description =
+            getString(R.string.assets_installation_notification_channel_description)
 
-            val notificationManager =
-                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        val notificationManager =
+            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
     }
 
     /**
@@ -139,7 +113,7 @@ class DanakApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * This function is used to populate asset properties.
+     * Populates asset properties.
      */
     private fun populateAssetProperties() {
         AssetUtils.assetsRoot = File(filesDir, "assets").also { it.mkdirs() }
@@ -154,7 +128,7 @@ class DanakApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * This function is used to activate the Tempo time library.
+     * Activates the Tempo time library.
      */
     private fun activateTempo() {
         Tempo.initialize(
@@ -162,4 +136,23 @@ class DanakApplication : Application(), Configuration.Provider {
             timeSources = listOf(SlackSntpTimeSource(ntpPool = "0.asia.pool.ntp.org"))
         )
     }
+}
+
+/**
+ * The main application class for the Danak application.
+ */
+@HiltAndroidApp
+class DanakApplication : BaseApplication(), Configuration.Provider {
+    @Inject
+    lateinit var workerFactory: HiltWorkerFactory
+
+    /**
+     * Sets up the configuration for the WorkManager.
+     *
+     * @return The WorkManager configuration.
+     */
+    override fun getWorkManagerConfiguration() =
+        Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
 }

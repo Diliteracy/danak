@@ -52,7 +52,7 @@ public class UserListAdapter extends ListAdapter<UserWithActiveness, UserListAda
         this.onEditUserClickListener = onEditUserClickListener;
     }
 
-    static class UserListViewHolder extends RecyclerView.ViewHolder {
+    public static class UserListViewHolder extends RecyclerView.ViewHolder {
         private final AppCompatTextView nameView;
         private final AppCompatTextView statusView;
         private final MaterialButton editButtonView;

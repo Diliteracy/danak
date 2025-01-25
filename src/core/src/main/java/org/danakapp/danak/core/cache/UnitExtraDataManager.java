@@ -16,7 +16,7 @@ import java.util.List;
  * It provides methods to set and retrieve active study lists and current study unit indexes.
  */
 public class UnitExtraDataManager {
-    private final String SHARED_PREFERENCES_NAME = "unit_extra_data";
+    public static final String SHARED_PREFERENCES_NAME = "unit_extra_data";
     private final String ACTIVE_STUDY_LIST_OF_USER = "active_study_list_of_user_";
     private final String CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER = "current_study_unit_index_of_list_of_user_";
     private final String SHOULD_UPDATE_UNITS_IN_DB = "should_update_units_in_db";
