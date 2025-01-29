@@ -3,6 +3,7 @@ package org.danakapp.danak.feature.user_management.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combineTransform
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -70,8 +72,10 @@ class UserManagementViewModel @Inject constructor(
 
     val formRecoverButtonEnable = _formRecoveryPhrase.map { it.isNotBlank() }
 
-    private val _finishButtonVisible = MutableStateFlow(false)
-    val finishButtonVisible = _finishButtonVisible.asStateFlow()
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val finishButtonVisible = users.mapLatest { userList ->
+        userList.any { it.isActive }
+    }
 
     /**
      * Sets the first name value for the form.
@@ -117,7 +121,6 @@ class UserManagementViewModel @Inject constructor(
             when (state) {
                 is GetNonArchivedUsers.State.Succeed -> {
                     _users.value = state.users
-                    _finishButtonVisible.value = state.users.any { it.isActive }
                 }
 
                 GetNonArchivedUsers.State.Loading -> {}
@@ -134,10 +137,7 @@ class UserManagementViewModel @Inject constructor(
      */
     fun onUserItemClick(userId: Long) {
         when (changeActiveUser(userId)) {
-            ChangeActiveUser.State.Succeed -> {
-                retrieveUsers()
-            }
-
+            ChangeActiveUser.State.Succeed -> {}
             is ChangeActiveUser.State.Failed -> {}
         }
     }
@@ -156,7 +156,6 @@ class UserManagementViewModel @Inject constructor(
                         AddEditUserUiEvents.SavedUserSuccessfully(R.string.user_created)
                     )
                     resetForm()
-                    retrieveUsers()
                 }
 
                 SaveUser.State.UserUpdated -> {
@@ -164,7 +163,6 @@ class UserManagementViewModel @Inject constructor(
                         AddEditUserUiEvents.SavedUserSuccessfully(R.string.user_updated)
                     )
                     resetForm()
-                    retrieveUsers()
                 }
 
                 SaveUser.State.UserAlreadyExist -> {
@@ -221,7 +219,6 @@ class UserManagementViewModel @Inject constructor(
                             state.lastName
                         )
                     )
-                    retrieveUsers()
                 }
 
                 is RecoverUser.State.UserUpdated -> {
@@ -234,7 +231,6 @@ class UserManagementViewModel @Inject constructor(
                             state.lastName
                         )
                     )
-                    retrieveUsers()
                 }
 
                 is RecoverUser.State.UserRecovered -> {
@@ -247,7 +243,6 @@ class UserManagementViewModel @Inject constructor(
                             state.lastName
                         )
                     )
-                    retrieveUsers()
                 }
             }
         }.launchIn(viewModelScope)

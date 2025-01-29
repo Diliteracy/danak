@@ -1,7 +1,8 @@
 package org.danakapp.danak.feature.user_management.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.collectLatest
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.repository.UserRepository
@@ -17,21 +18,23 @@ class GetNonArchivedUsers @Inject constructor(
     /**
      * This method is used to get all non archived users.
      *
-     * @return A Flow object representing the result of the operation.
+     * @return A flow representing the result of the operation.
      *
      * @throws CancellationException if the operation is cancelled.
      * @throws Exception if an error occurs during the operation.
      */
-    operator fun invoke() = flow {
+    operator fun invoke() = channelFlow {
         try {
-            emit(State.Loading)
-            emit(State.Succeed(userRepository.getNonArchivedUsers()))
+            send(State.Loading)
+            userRepository.getNonArchivedUsers().collectLatest {
+                send(State.Succeed(it))
+            }
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
             }
             logger.reportError(e.localizedMessage ?: this.javaClass.simpleName, e)
-            emit(State.Failed(e))
+            send(State.Failed(e))
         }
     }
 

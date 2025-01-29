@@ -1,42 +1,29 @@
-package org.danakapp.danak.core.cache;
+package org.danakapp.danak.core.cache
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.content.Context
+import android.content.SharedPreferences
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
 
 /**
  * The UnitExtraDataManager class is responsible for managing preferences related to study units.
  * It provides methods to set and retrieve active study lists and current study unit indexes.
  */
-public class UnitExtraDataManager {
-    public static final String SHARED_PREFERENCES_NAME = "unit_extra_data";
-    private final String ACTIVE_STUDY_LIST_OF_USER = "active_study_list_of_user_";
-    private final String CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER = "current_study_unit_index_of_list_of_user_";
-    private final String SHOULD_UPDATE_UNITS_IN_DB = "should_update_units_in_db";
-    private final String LAST_WORK_DAY_OF_LIST_OF_USER = "last_work_day_of_list_of_user_";
-    private final String IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER = "is_work_day_completed_of_list_of_user_";
-    private final String CURRENT_USER = "current_user";
-    private final String LAST_REACHED_LEVEL_OF_LIST_OF_USER_ = "last_reached_level_of_list_of_user_";
-    private final String SHOULD_SHOW_ABOUT_US = "should_show_about_us_page";
-    private final String UNIT_INDEX_IN_GRID_MENU = "unit_index_in_grid_menu";
-    private final SharedPreferences prefs;
-
-
-    /**
-     * Constructs a new UnitExtraDataManager with the provided context.
-     *
-     * @param context The application context.
-     */
-    protected UnitExtraDataManager(Context context) {
-        this.prefs = context.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-    }
+class UnitExtraDataManager(context: Context) {
+    private val activeStudyListOfUserKey = "active_study_list_of_user_"
+    private val currentStudyUnitIndexOfListOfUserKey =
+        "current_study_unit_index_of_list_of_user_"
+    private val shouldUpdateUnitsInDbKey = "should_update_units_in_db"
+    private val lastWorkDayOfListOfUserKey = "last_work_day_of_list_of_user_"
+    private val isWorkDayCompletedOfListOfUserKey = "is_work_day_completed_of_list_of_user_"
+    private val currentUserKey = "current_user"
+    private val lastReachedLevelOfListOfUserKey = "last_reached_level_of_list_of_user_"
+    private val shouldShowAboutUsKey = "should_show_about_us_page"
+    private val unitIndexInGridMenuKey = "unit_index_in_grid_menu"
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE)
 
     /**
      * Sets the active study list for the specified user.
@@ -44,8 +31,8 @@ public class UnitExtraDataManager {
      * @param userId The ID of the user.
      * @param listId The ID of the study list.
      */
-    public void setActiveStudyList(long userId, long listId) {
-        prefs.edit().putLong(ACTIVE_STUDY_LIST_OF_USER + userId, listId).apply();
+    fun setActiveStudyList(userId: Long, listId: Long) {
+        prefs.edit().putLong(activeStudyListOfUserKey + userId, listId).apply()
     }
 
     /**
@@ -54,8 +41,8 @@ public class UnitExtraDataManager {
      * @param userId The ID of the user.
      * @return The ID of the active study list, or -1 if not found.
      */
-    public long getActiveStudyList(long userId) {
-        return prefs.getLong(ACTIVE_STUDY_LIST_OF_USER + userId, -1);
+    fun getActiveStudyList(userId: Long): Long {
+        return prefs.getLong(activeStudyListOfUserKey + userId, -1)
     }
 
     /**
@@ -65,9 +52,11 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @param index  The index of the current study unit.
      */
-    public void setCurrentStudyUnitIndex(long userId, long listId, int index) {
-        prefs.edit().putInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId,
-                index).apply();
+    fun setCurrentStudyUnitIndex(userId: Long, listId: Long, index: Int) {
+        prefs.edit().putInt(
+            currentStudyUnitIndexOfListOfUserKey + listId + "_" + userId,
+            index
+        ).apply()
     }
 
     /**
@@ -77,8 +66,8 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @return The index of the current study unit, or 1 if not found.
      */
-    public int getCurrentStudyUnitIndex(long userId, long listId) {
-        return prefs.getInt(CURRENT_STUDY_UNIT_INDEX_OF_LIST_OF_USER + listId + "_" + userId, 1);
+    fun getCurrentStudyUnitIndex(userId: Long, listId: Long): Int {
+        return prefs.getInt(currentStudyUnitIndexOfListOfUserKey + listId + "_" + userId, 1)
     }
 
     /**
@@ -86,8 +75,8 @@ public class UnitExtraDataManager {
      *
      * @param shouldUpdateUnitsInDb Whether units should be updated in the database.
      */
-    public void setShouldUpdateUnitsInDb(boolean shouldUpdateUnitsInDb) {
-        prefs.edit().putBoolean(SHOULD_UPDATE_UNITS_IN_DB, shouldUpdateUnitsInDb).apply();
+    fun setShouldUpdateUnitsInDb(shouldUpdateUnitsInDb: Boolean) {
+        prefs.edit().putBoolean(shouldUpdateUnitsInDbKey, shouldUpdateUnitsInDb).apply()
     }
 
     /**
@@ -95,8 +84,8 @@ public class UnitExtraDataManager {
      *
      * @return True if units should be updated, false otherwise.
      */
-    public boolean shouldUpdateUnitsInDb() {
-        return prefs.getBoolean(SHOULD_UPDATE_UNITS_IN_DB, false);
+    fun shouldUpdateUnitsInDb(): Boolean {
+        return prefs.getBoolean(shouldUpdateUnitsInDbKey, false)
     }
 
     /**
@@ -106,8 +95,8 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @param day    The last work day.
      */
-    public void setLastWorkDay(long userId, long listId, long day) {
-        prefs.edit().putLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, day).apply();
+    fun setLastWorkDay(userId: Long, listId: Long, day: Long) {
+        prefs.edit().putLong(lastWorkDayOfListOfUserKey + listId + "_" + userId, day).apply()
     }
 
     /**
@@ -117,8 +106,8 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @return The last work day, or -1 if not found.
      */
-    public long getLastWorkDay(long userId, long listId) {
-        return prefs.getLong(LAST_WORK_DAY_OF_LIST_OF_USER + listId + "_" + userId, -1);
+    fun getLastWorkDay(userId: Long, listId: Long): Long {
+        return prefs.getLong(lastWorkDayOfListOfUserKey + listId + "_" + userId, -1)
     }
 
     /**
@@ -128,9 +117,11 @@ public class UnitExtraDataManager {
      * @param listId     The ID of the study list.
      * @param isComplete True if the work day is completed, false otherwise.
      */
-    public void setWorkDayCompleted(long userId, long listId, boolean isComplete) {
-        prefs.edit().putBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
-                isComplete).apply();
+    fun setWorkDayCompleted(userId: Long, listId: Long, isComplete: Boolean) {
+        prefs.edit().putBoolean(
+            isWorkDayCompletedOfListOfUserKey + listId + "_" + userId,
+            isComplete
+        ).apply()
     }
 
     /**
@@ -140,19 +131,11 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @return True if the work day is completed, false otherwise.
      */
-    public boolean isWorkDayCompleted(long userId, long listId) {
-        return prefs.getBoolean(IS_WORK_DAY_COMPLETED_OF_LIST_OF_USER + listId + "_" + userId,
-                false);
-    }
-
-
-    /**
-     * Sets the current user.
-     *
-     * @param userId The ID of the user.
-     */
-    public void setCurrentUser(long userId) {
-        prefs.edit().putLong(CURRENT_USER, userId).apply();
+    fun isWorkDayCompleted(userId: Long, listId: Long): Boolean {
+        return prefs.getBoolean(
+            isWorkDayCompletedOfListOfUserKey + listId + "_" + userId,
+            false
+        )
     }
 
     /**
@@ -160,8 +143,31 @@ public class UnitExtraDataManager {
      *
      * @return The ID of the current user, or -1 if not found.
      */
-    public long getCurrentUser() {
-        return prefs.getLong(CURRENT_USER, -1);
+    fun getCurrentUser() = prefs.getLong(currentUserKey, -1)
+
+    /**
+     * Sets the current user.
+     *
+     * @param userId The ID of the user.
+     */
+    fun setCurrentUser(userId: Long) = prefs.edit().putLong(currentUserKey, userId).apply()
+
+    /**
+     * Retrieves the current user as a flow.
+     *
+     * @return A channelFlow that sends current value of currentUser.
+     */
+    fun getCurrentUserAsFlow() = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == currentUserKey) {
+                trySend(prefs.getLong(currentUserKey, -1))
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        if (prefs.contains(currentUserKey)) {
+            send(prefs.getLong(currentUserKey, -1))
+        }
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
     /**
@@ -171,8 +177,9 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @param level  The last reached level.
      */
-    public void setLastReachedLevel(long userId, long listId, int level) {
-        prefs.edit().putInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, level).apply();
+    fun setLastReachedLevel(userId: Long, listId: Long, level: Int) {
+        prefs.edit().putInt(lastReachedLevelOfListOfUserKey + listId + "_" + userId, level)
+            .apply()
     }
 
     /**
@@ -182,8 +189,8 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @return The last reached level, or 0 if not found.
      */
-    public int getLastReachedLevel(long userId, long listId) {
-        return prefs.getInt(LAST_REACHED_LEVEL_OF_LIST_OF_USER_ + listId + "_" + userId, 0);
+    fun getLastReachedLevel(userId: Long, listId: Long): Int {
+        return prefs.getInt(lastReachedLevelOfListOfUserKey + listId + "_" + userId, 0)
     }
 
     /**
@@ -191,8 +198,8 @@ public class UnitExtraDataManager {
      *
      * @param shouldShowAboutUs True if the about us should be shown, false otherwise.
      */
-    public void setShouldShowAboutUs(boolean shouldShowAboutUs) {
-        prefs.edit().putBoolean(SHOULD_SHOW_ABOUT_US, shouldShowAboutUs).apply();
+    fun setShouldShowAboutUs(shouldShowAboutUs: Boolean) {
+        prefs.edit().putBoolean(shouldShowAboutUsKey, shouldShowAboutUs).apply()
     }
 
     /**
@@ -200,8 +207,8 @@ public class UnitExtraDataManager {
      *
      * @return True if the about us should be shown, false otherwise.
      */
-    public boolean shouldShowAboutUs() {
-        return prefs.getBoolean(SHOULD_SHOW_ABOUT_US, true);
+    fun shouldShowAboutUs(): Boolean {
+        return prefs.getBoolean(shouldShowAboutUsKey, true)
     }
 
     /**
@@ -211,13 +218,13 @@ public class UnitExtraDataManager {
      * @param userId    The ID of the user.
      * @param listId    The ID of the study list.
      */
-    public void addCompletedGridMenuUnitIndex(int unitIndex, long userId, long listId) {
-        Gson gson = new Gson();
-        List<Integer> unitIndexes = getCompletedGridMenuUnitIndexes(userId, listId);
-        unitIndexes.removeAll(Collections.singletonList(unitIndex));
-        unitIndexes.add(unitIndex);
-        String json = gson.toJson(unitIndexes);
-        prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, json).apply();
+    fun addCompletedGridMenuUnitIndex(unitIndex: Int, userId: Long, listId: Long) {
+        val gson = Gson()
+        val unitIndexes = getCompletedGridMenuUnitIndexes(userId, listId)
+        unitIndexes.removeAll(listOf(unitIndex))
+        unitIndexes.add(unitIndex)
+        val json = gson.toJson(unitIndexes)
+        prefs.edit().putString(unitIndexInGridMenuKey + "_" + listId + userId, json).apply()
     }
 
     /**
@@ -227,16 +234,12 @@ public class UnitExtraDataManager {
      * @param listId The ID of the study list.
      * @return A list of completed unit indexes.
      */
-    public List<Integer> getCompletedGridMenuUnitIndexes(long userId, long listId) {
-        String json = prefs.getString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, "");
-        Gson gson = new Gson();
-        Type type = new TypeToken<ArrayList<Integer>>() {
-        }.getType();
-        List<Integer> result = gson.fromJson(json, type);
-        if (result == null)
-            return new ArrayList<>();
-        else
-            return result;
+    fun getCompletedGridMenuUnitIndexes(userId: Long, listId: Long): MutableList<Int> {
+        val json = prefs.getString(unitIndexInGridMenuKey + "_" + listId + userId, "")
+        val gson = Gson()
+        val type = object : TypeToken<ArrayList<Int?>?>() {}.type
+        val result = gson.fromJson<MutableList<Int>>(json, type)
+        return result ?: ArrayList()
     }
 
     /**
@@ -245,7 +248,11 @@ public class UnitExtraDataManager {
      * @param userId The ID of the user.
      * @param listId The ID of the study list.
      */
-    public void resetCompletedGridMenuUnitIndexes(long userId, long listId) {
-        prefs.edit().putString(UNIT_INDEX_IN_GRID_MENU + "_" + listId + userId, "").apply();
+    fun resetCompletedGridMenuUnitIndexes(userId: Long, listId: Long) {
+        prefs.edit().putString(unitIndexInGridMenuKey + "_" + listId + userId, "").apply()
+    }
+
+    companion object {
+        const val SHARED_PREFERENCES_NAME: String = "unit_extra_data"
     }
 }

@@ -16,7 +16,7 @@ class LocalUserRepository @Inject constructor(
     private val unitExtraDataManager: UnitExtraDataManager
 ) : UserRepository {
     override suspend fun getActiveUser(): User? {
-        val activeUserId = unitExtraDataManager.currentUser
+        val activeUserId = unitExtraDataManager.getCurrentUser()
         if (activeUserId == -1L) {
             return null
         }

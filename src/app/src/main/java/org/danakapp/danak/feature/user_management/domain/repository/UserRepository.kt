@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.user_management.domain.repository
 
+import kotlinx.coroutines.flow.Flow
 import org.danakapp.danak.feature.user_management.domain.model.Activity
 import org.danakapp.danak.feature.user_management.domain.model.User
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
@@ -17,10 +18,10 @@ interface UserRepository {
     /**
      * Returns all non archived users and indicates which one is active.
      *
-     * @return A list of UserWithActivenessEntity objects representing the non archived users
-     * with their activeness status.
+     * @return A flow of list of UserWithActivenessEntity objects representing
+     * the non archived users with their activeness status.
      */
-    suspend fun getNonArchivedUsers(): List<UserWithActiveness>
+    suspend fun getNonArchivedUsers(): Flow<List<UserWithActiveness>>
 
     /**
      * Returns a user using its name.

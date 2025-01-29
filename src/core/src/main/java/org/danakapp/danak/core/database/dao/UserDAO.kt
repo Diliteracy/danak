@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 import org.danakapp.danak.core.database.entity.UserEntity
 
 @Dao
@@ -15,7 +16,7 @@ interface UserDAO {
     suspend fun getUsers(): List<UserEntity?>?
 
     @Query("SELECT * FROM UserEntity WHERE isArchived == 0")
-    suspend fun getNonArchivedUsers(): List<UserEntity?>?
+    fun getNonArchivedUsers(): Flow<List<UserEntity>>
 
     @Query("SELECT * FROM UserEntity WHERE id = :id")
     suspend fun getUser(id: Long): UserEntity?

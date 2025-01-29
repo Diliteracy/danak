@@ -39,7 +39,7 @@ import org.danakapp.danak.util.setOnLongClickListener
  */
 @AndroidEntryPoint
 class UserManagementFragment : Fragment() {
-    private val viewModel: UserManagementViewModel by activityViewModels()
+    private val viewModel: UserManagementViewModel by viewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var finishButton: AppCompatImageButton
