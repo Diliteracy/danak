@@ -61,6 +61,10 @@ class LocalUserRepository @Inject constructor(
         return userDAO.getUserName(firstName, lastName)?.toUser()
     }
 
+    override suspend fun getUserById(id: Long): User? {
+        return userDAO.getUser(id)?.toUser()
+    }
+
     override suspend fun getUserByUniversalId(universalId: Long): User? {
         return userDAO.getUserByUniversalId(universalId)?.toUser()
     }

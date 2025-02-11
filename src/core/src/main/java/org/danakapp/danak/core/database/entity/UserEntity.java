@@ -21,6 +21,15 @@ public class UserEntity {
         this.isArchived = false;
     }
 
+    @Ignore
+    public UserEntity(long id, Long universalId, String firstName, String lastName, boolean isArchived) {
+        this.id = id;
+        this.universalId = universalId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.isArchived = isArchived;
+    }
+
     public long getId() {
         return id;
     }

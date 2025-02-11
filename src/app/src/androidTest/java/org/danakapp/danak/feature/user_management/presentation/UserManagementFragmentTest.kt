@@ -42,7 +42,7 @@ class UserManagementFragmentTest {
     }
 
     @Test
-    fun archiveUserThenSelectAnotherShouldActivateCorrectUser() = runTest {
+    fun givenUserSelectedAfterAnotherUserArchivedShouldActivateCorrectUser() = runTest {
         userManagement {
             var users = createDummyUsers(3)
             val usersFlow =
@@ -71,37 +71,42 @@ class UserManagementFragmentTest {
     }
 
     @Test
-    fun archiveUserThenClickOnEditButtonOfAnotherShouldOpenEditScreenForCorrectUser() = runTest {
-        userManagement {
-            var users = createDummyUsers(3)
-            val usersFlow =
-                MutableStateFlow<GetNonArchivedUsers.State>(GetNonArchivedUsers.State.Succeed(users))
-            every { getNonArchivedUsers() } answers { usersFlow }
-            every { changeActiveUser(any()) } answers { call ->
-                users = users.map {
-                    if (it.user.id == call.invocation.args[0]) {
-                        it.copy(isActive = true)
-                    } else {
-                        it
-                    }
-                }.toMutableList()
-                usersFlow.value = GetNonArchivedUsers.State.Succeed(users)
-                ChangeActiveUser.State.Succeed
-            }
+    fun givenEditButtonOfUserClickedAfterAnotherUserArchivedShouldOpenEditScreenForCorrectUser() =
+        runTest {
+            userManagement {
+                var users = createDummyUsers(3)
+                val usersFlow =
+                    MutableStateFlow<GetNonArchivedUsers.State>(
+                        GetNonArchivedUsers.State.Succeed(
+                            users
+                        )
+                    )
+                every { getNonArchivedUsers() } answers { usersFlow }
+                every { changeActiveUser(any()) } answers { call ->
+                    users = users.map {
+                        if (it.user.id == call.invocation.args[0]) {
+                            it.copy(isActive = true)
+                        } else {
+                            it
+                        }
+                    }.toMutableList()
+                    usersFlow.value = GetNonArchivedUsers.State.Succeed(users)
+                    ChangeActiveUser.State.Succeed
+                }
 
-            launchFragment()
-            users = users.drop(1).toMutableList() // to simulate archiving a user
-            usersFlow.value = GetNonArchivedUsers.State.Succeed(users)
-            val navController = launchFragment() // to apply changes in user list
-            checkUserListSize(2)
-            clickOnEditUserButtonAtPosition(0)
-            checkNavigatedToEditUserScreen(navController)
-            checkCorrectUserIdSuppliedToEditUserScreen(navController, users[0].user.id)
+                launchFragment()
+                users = users.drop(1).toMutableList() // to simulate archiving a user
+                usersFlow.value = GetNonArchivedUsers.State.Succeed(users)
+                val navController = launchFragment() // to apply changes in user list
+                checkUserListSize(2)
+                clickOnEditUserButtonAtPosition(0)
+                checkNavigatedToEditUserScreen(navController)
+                checkCorrectUserIdSuppliedToEditUserScreen(navController, users[0].user.id)
+            }
         }
-    }
 
     @Test
-    fun archiveActiveUserShouldHideFinishButton() = runTest {
+    fun givenActiveUserArchivedShouldHideFinishButton() = runTest {
         userManagement {
             var users = createDummyUsers(3)
             val usersFlow =
@@ -131,7 +136,7 @@ class UserManagementFragmentTest {
     }
 
     @Test
-    fun activateUserWhenNoUserIsActiveShouldShowFinishButton() = runTest {
+    fun givenUserActivatedWhenNoUserWasActiveShouldShowFinishButton() = runTest {
         userManagement {
             var users = createDummyUsers(3)
             val usersFlow =
@@ -158,7 +163,7 @@ class UserManagementFragmentTest {
     }
 
     @Test
-    fun addOneUserToEmptyAndHiddenListShouldShowUserList() = runTest {
+    fun givenOneUserAddedToEmptyAndHiddenListShouldShowUserList() = runTest {
         userManagement {
             var users = emptyList<UserWithActiveness>()
             val usersFlow =

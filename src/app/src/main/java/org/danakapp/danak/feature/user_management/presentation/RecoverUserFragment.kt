@@ -10,7 +10,6 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -31,7 +30,7 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  */
 @AndroidEntryPoint
 class RecoverUserFragment : DialogFragment() {
-    private val viewModel: UserManagementViewModel by activityViewModels()
+    private val viewModel: RecoverUserViewModel by viewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var formError: MaterialTextView
@@ -76,14 +75,14 @@ class RecoverUserFragment : DialogFragment() {
                     }
                 }
                 launch {
-                    viewModel.recoveryUserUiEvents.collectLatest {
+                    viewModel.recoverUserUiEvents.collectLatest {
                         when (it) {
-                            is UserManagementViewModel.RecoveryUserUiEvents.FailedRecoverUser -> {
+                            is RecoverUserViewModel.RecoverUserUiEvents.FailedRecoverUser -> {
                                 formError.text = getString(it.messageId)
                                 formError.visibility = View.VISIBLE
                             }
 
-                            is UserManagementViewModel.RecoveryUserUiEvents.RecoveredUserSuccessfully -> {
+                            is RecoverUserViewModel.RecoverUserUiEvents.RecoveredUserSuccessfully -> {
                                 formError.visibility = View.INVISIBLE
                                 Toast.makeText(
                                     requireContext(),
@@ -120,8 +119,6 @@ class RecoverUserFragment : DialogFragment() {
                 )
             )
         }
-
-        viewModel.resetForm()
     }
 
     override fun onResume() {

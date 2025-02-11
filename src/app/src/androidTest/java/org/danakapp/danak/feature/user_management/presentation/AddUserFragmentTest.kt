@@ -9,7 +9,7 @@ import io.mockk.impl.annotations.RelaxedMockK
 import io.mockk.junit4.MockKRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
-import org.danakapp.danak.feature.user_management.domain.usecase.SaveUser
+import org.danakapp.danak.feature.user_management.domain.usecase.AddUser
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -27,7 +27,7 @@ class AddUserFragmentTest {
 
     @BindValue
     @RelaxedMockK
-    lateinit var saveUser: SaveUser
+    lateinit var addUser: AddUser
 
     @Before
     fun setup() {
@@ -35,7 +35,7 @@ class AddUserFragmentTest {
     }
 
     @Test
-    fun clearingFieldsShouldDisableSaveButton() = runTest {
+    fun givenBothFieldsClearedShouldDisableSaveButton() = runTest {
         addUserRobot {
             launchFragment()
             populateFirstNameFieldWithText("dummyF")
@@ -48,7 +48,7 @@ class AddUserFragmentTest {
     }
 
     @Test
-    fun populateBothFieldsShouldEnableSaveButton() = runTest {
+    fun givenBothFieldsPopulatedShouldEnableSaveButton() = runTest {
         addUserRobot {
             launchFragment()
             checkSaveButtonIsDisable()
@@ -59,20 +59,19 @@ class AddUserFragmentTest {
     }
 
     @Test
-    fun populateFieldsWithDuplicateDataThenClickOnSaveButtonShouldShowDuplicationError() = runTest {
-        addUserRobot {
-            val firstName = "dummyF"
-            val lastName = "dummyL"
-            coEvery { saveUser(null, firstName, lastName) } answers {
-                SaveUser.State.UserAlreadyExist
-            }
+    fun givenAddUserComplainedAboutDuplicateDataAfterClickOnSaveButtonShouldShowDuplicationError() =
+        runTest {
+            addUserRobot {
+                val firstName = "dummyF"
+                val lastName = "dummyL"
+                coEvery { addUser(firstName, lastName) } returns AddUser.State.UserAlreadyExist
 
-            launchFragment()
-            populateFirstNameFieldWithText(firstName)
-            populateLastNameFieldWithText(lastName)
-            checkSaveButtonIsEnable()
-            clickOnSaveButton()
-            checkUserDuplicationErrorIsShown()
+                launchFragment()
+                populateFirstNameFieldWithText(firstName)
+                populateLastNameFieldWithText(lastName)
+                checkSaveButtonIsEnable()
+                clickOnSaveButton()
+                checkUserDuplicationErrorIsShown()
+            }
         }
-    }
 }

@@ -1,6 +1,5 @@
 package org.danakapp.danak.feature.user_management.presentation
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +8,6 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -30,7 +28,7 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  */
 @AndroidEntryPoint
 class AddUserFragment : DialogFragment() {
-    private val viewModel: UserManagementViewModel by activityViewModels()
+    private val viewModel: AddUserViewModel by viewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var formError: MaterialTextView
@@ -51,7 +49,6 @@ class AddUserFragment : DialogFragment() {
         return inflater.inflate(R.layout.fragment_add_user, container, false)
     }
 
-    @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         formError = view.findViewById(R.id.form_error)
         formFirstName = view.findViewById(R.id.et_first_name)
@@ -68,14 +65,14 @@ class AddUserFragment : DialogFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.addEditUserUiEvents.collectLatest {
+                    viewModel.addUserUiEvents.collectLatest {
                         when (it) {
-                            is UserManagementViewModel.AddEditUserUiEvents.FailedSaveUser -> {
+                            is AddUserViewModel.AddUserUiEvents.FailedSaveUser -> {
                                 formError.text = getString(it.messageId)
                                 formError.visibility = View.VISIBLE
                             }
 
-                            is UserManagementViewModel.AddEditUserUiEvents.SavedUserSuccessfully -> {
+                            is AddUserViewModel.AddUserUiEvents.SavedUserSuccessfully -> {
                                 formError.visibility = View.INVISIBLE
                                 Toast.makeText(
                                     requireContext(),
@@ -116,8 +113,6 @@ class AddUserFragment : DialogFragment() {
         formSaveButton.setOnClickListener {
             viewModel.onSaveButtonClick()
         }
-
-        viewModel.resetForm()
     }
 
     override fun onResume() {

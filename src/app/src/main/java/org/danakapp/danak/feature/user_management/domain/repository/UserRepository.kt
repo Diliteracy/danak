@@ -33,6 +33,14 @@ interface UserRepository {
     suspend fun getUserByName(firstName: String, lastName: String): User?
 
     /**
+     * Returns a user using its id.
+     *
+     * @param id The id of the user.
+     * @return The user. null if there is not such a user in database.
+     */
+    suspend fun getUserById(id: Long): User?
+
+    /**
      * Returns a user using its universal id.
      *
      * @param universalId The universal id of the user.

@@ -6,26 +6,21 @@ import org.danakapp.danak.feature.user_management.domain.repository.UserReposito
 import javax.inject.Inject
 
 /**
- * This class represents an operation to save a user.
+ * This class represents an operation to add a user.
  */
-class SaveUser @Inject constructor(
+class AddUser @Inject constructor(
     private val logger: Logger,
     private val userRepository: UserRepository
 ) {
 
     /**
-     * This method is used to save a user.
+     * This method is used to add a user.
      *
-     * @param userId The ID of the user. Can be null if creating a new user.
      * @param firstName The first name of the user.
      * @param lastName The last name of the user.
      * @return State object representing the result of the operation.
      */
-    suspend operator fun invoke(
-        userId: Long?,
-        firstName: String,
-        lastName: String
-    ): State {
+    suspend operator fun invoke(firstName: String, lastName: String): State {
         try {
             // if an archived user exists with the same name,
             // first rename the archived user to avoid conflict
@@ -43,14 +38,10 @@ class SaveUser @Inject constructor(
                     return State.UserAlreadyExist
                 }
             }
-            return if (userId == null) {
-                val createdUserId = userRepository.createUser(firstName, lastName)
-                userRepository.changeActiveUser(createdUserId)
-                State.UserCreated
-            } else {
-                userRepository.updateUser(userId, firstName, lastName)
-                State.UserUpdated
-            }
+
+            val createdUserId = userRepository.createUser(firstName, lastName)
+            userRepository.changeActiveUser(createdUserId)
+            return State.UserCreated
         } catch (e: Exception) {
             if (e is CancellationException) {
                 throw e
@@ -62,7 +53,6 @@ class SaveUser @Inject constructor(
 
     sealed class State {
         object UserCreated : State()
-        object UserUpdated : State()
         object UserAlreadyExist : State()
         data class Failed(val throwable: Throwable) : State()
     }

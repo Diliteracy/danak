@@ -31,9 +31,8 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  */
 @AndroidEntryPoint
 class EditUserFragment : DialogFragment() {
-    private val viewModel: UserManagementViewModel by activityViewModels()
+    private val viewModel: EditUserViewModel by viewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
-    private val args: EditUserFragmentArgs by navArgs()
 
     private lateinit var formError: MaterialTextView
     private lateinit var formFirstName: TextInputEditText
@@ -70,18 +69,27 @@ class EditUserFragment : DialogFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.addEditUserUiEvents.collectLatest {
+                    viewModel.editUserUiEvents.collectLatest {
                         when (it) {
-                            is UserManagementViewModel.AddEditUserUiEvents.FailedSaveUser -> {
+                            is EditUserViewModel.EditUserUiEvents.FailedSaveUser -> {
                                 formError.text = getString(it.messageId)
                                 formError.visibility = View.VISIBLE
                             }
 
-                            is UserManagementViewModel.AddEditUserUiEvents.SavedUserSuccessfully -> {
+                            is EditUserViewModel.EditUserUiEvents.SavedUserSuccessfully -> {
                                 formError.visibility = View.INVISIBLE
                                 Toast.makeText(
                                     requireContext(),
                                     getString(it.messageId),
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                findNavController().navigateUp()
+                            }
+
+                            EditUserViewModel.EditUserUiEvents.FailedRetrieveUserData -> {
+                                Toast.makeText(
+                                    requireContext(),
+                                    getString(R.string.error_retrieve_user_info),
                                     Toast.LENGTH_LONG
                                 ).show()
                                 findNavController().navigateUp()
@@ -115,22 +123,10 @@ class EditUserFragment : DialogFragment() {
             }
         }
 
-        val user = viewModel.retrieveUserInfo(args.userId)
-        if (user == null) {
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.error_retrieve_user_info),
-                Toast.LENGTH_LONG
-            ).show()
-            viewModel.resetForm()
-            findNavController().navigateUp()
-        } else {
-            viewModel.setFirstName(user.firstName)
-            viewModel.setLastName(user.lastName)
-        }
+        viewModel.retrieveUserInfo()
 
         formSaveButton.setOnClickListener {
-            viewModel.onSaveButtonClick(user?.id)
+            viewModel.onSaveButtonClick()
         }
     }
 
