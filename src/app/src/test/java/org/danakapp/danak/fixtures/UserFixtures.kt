@@ -3,6 +3,7 @@ package org.danakapp.danak.fixtures
 import org.danakapp.danak.core.database.entity.UserEntity
 import org.danakapp.danak.feature.user_management.domain.model.Activity
 import org.danakapp.danak.feature.user_management.domain.model.User
+import org.danakapp.danak.feature.user_management.domain.model.UserWithActiveness
 import org.danakapp.danak.feature.user_management.domain.model.UserWithActivity
 
 object UserFixtures {
@@ -24,6 +25,19 @@ object UserFixtures {
                     "dummyF$i",
                     "dummyL$i",
                     false
+                )
+            )
+        }
+        return entities
+    }
+
+    fun getDummyUserWithActiveness(count: Int): List<UserWithActiveness> {
+        val entities = mutableListOf<UserWithActiveness>()
+        for (i in 1..count) {
+            entities.add(
+                UserWithActiveness(
+                    user = getDummyUser(id = i.toLong()),
+                    isActive = false
                 )
             )
         }

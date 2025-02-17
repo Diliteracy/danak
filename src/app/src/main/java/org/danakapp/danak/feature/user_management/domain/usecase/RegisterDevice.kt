@@ -4,7 +4,6 @@ import kotlinx.coroutines.CancellationException
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.core.logger.NetworkCallException
 import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
-import org.danakapp.danak.util.getDeviceName
 import javax.inject.Inject
 
 /**
@@ -30,7 +29,7 @@ class RegisterDevice @Inject constructor(
             deviceDataRepository.registerDeviceOnServer(
                 deviceId = deviceId,
                 deviceAndroidId = deviceAndroidId,
-                deviceModel = getDeviceName()
+                deviceModel = deviceDataRepository.getDeviceModel()
             )
             deviceDataRepository.setDeviceRegistered(deviceId)
             State.DeviceRegistered

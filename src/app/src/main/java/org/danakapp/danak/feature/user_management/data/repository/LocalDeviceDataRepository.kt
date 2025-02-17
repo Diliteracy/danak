@@ -5,6 +5,8 @@ import org.danakapp.danak.di.qualifiers.Api
 import org.danakapp.danak.feature.user_management.data.data_source.RegisterDeviceService
 import org.danakapp.danak.feature.user_management.data.data_source.remote.dto.RegisterDeviceDto
 import org.danakapp.danak.feature.user_management.domain.repository.DeviceDataRepository
+import org.danakapp.danak.util.Device
+import java.util.Locale
 import javax.inject.Inject
 
 /**
@@ -16,20 +18,10 @@ class LocalDeviceDataRepository @Inject constructor(
     private val deviceExtraDataManager: DeviceExtraDataManager,
     @Api private val registerDeviceService: RegisterDeviceService
 ) : DeviceDataRepository {
-    /**
-     * Returns whether the device is registered.
-     *
-     * @see DeviceDataRepository.isDeviceRegistered
-     */
     override fun isDeviceRegistered(): Boolean {
         return deviceExtraDataManager.deviceIdentifier != null
     }
 
-    /**
-     * Registers the device on the server.
-     *
-     * @see DeviceDataRepository.registerDeviceOnServer
-     */
     override suspend fun registerDeviceOnServer(
         deviceId: String,
         deviceAndroidId: String,
@@ -44,31 +36,33 @@ class LocalDeviceDataRepository @Inject constructor(
         )
     }
 
-    /**
-     * Sets the device as registered.
-     *
-     * @see DeviceDataRepository.setDeviceRegistered
-     */
     override fun setDeviceRegistered(deviceId: String) {
         deviceExtraDataManager.deviceIdentifier = deviceId
     }
 
-    /**
-     * Retrieves device id if it is set.
-     *
-     * @return device id if it is set, otherwise null.
-     */
     override fun getDeviceId(): String? {
         return deviceExtraDataManager.deviceIdentifier
     }
 
-    /**
-     * Retrieves device id from server.
-     *
-     * @param androidId the android id that device id will retrieved for.
-     * @return device id saved on server or null nothing saved for given android id.
-     */
     override suspend fun getDeviceIdFromServer(androidId: String): String? {
         return registerDeviceService.retrieveDeviceInfo(androidId).deviceIdentifier
+    }
+
+    override fun getDeviceModel(): String {
+        val manufacturer = Device.manufacturer.orEmpty().replaceFirstChar {
+            it.titlecase(Locale.getDefault())
+        }
+        val model = Device.model.orEmpty().replaceFirstChar {
+            it.titlecase(Locale.getDefault())
+        }
+
+        return when {
+            manufacturer.isEmpty() -> model
+            model.isEmpty() -> manufacturer
+            model.lowercase(Locale.getDefault())
+                .startsWith(manufacturer.lowercase(Locale.getDefault())) -> model
+
+            else -> "$manufacturer $model"
+        }
     }
 }
