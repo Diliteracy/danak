@@ -12,7 +12,7 @@ import org.danakapp.danak.core.database.entity.DiagnosticsQuestionEntity
 import org.danakapp.danak.core.database.entity.DiagnosticsQuestionResultEntity
 import org.danakapp.danak.core.database.entity.RemedialUnitEntity
 import org.danakapp.danak.core.database.entity.UserActivityEntity
-import org.danakapp.danak.core.date.DayHelper
+import org.danakapp.danak.core.time.DayHelper
 import org.danakapp.danak.feature.study.domain.model.DiagnosticsQuestion
 import org.danakapp.danak.feature.study.domain.model.Unit
 import org.danakapp.danak.feature.study.domain.repository.StudyRepository

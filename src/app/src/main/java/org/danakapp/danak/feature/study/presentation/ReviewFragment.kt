@@ -8,7 +8,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
-import androidx.fragment.app.*
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.clearFragmentResult
+import androidx.fragment.app.clearFragmentResultListener
+import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -19,11 +24,12 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
-import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.core.time.LocalNightTimeManager
+import org.danakapp.danak.core.time.NightTimeManager
+import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
-import org.danakapp.danak.feature.night.presentation.NightViewModel
+import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.GridMenu
@@ -38,8 +44,7 @@ import javax.inject.Inject
  *
  */
 @AndroidEntryPoint
-class ReviewFragment : Fragment() {
-    private val nightViewModel: NightViewModel by activityViewModels()
+class ReviewFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
     private val batteryViewModel: BatteryViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: ReviewViewModel by viewModels()
@@ -72,6 +77,18 @@ class ReviewFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerNightTimeManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            onNight = {
+                findNavController().navigateSafely(
+                    ReviewFragmentDirections.actionGlobalNightFragment(
+                        args.sessionData
+                    )
+                )
+            }
+        )
+
         val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
         settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
         settingsButton.clipToOutline = true
@@ -100,20 +117,6 @@ class ReviewFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    nightViewModel.uiEvents.collectLatest {
-                        when (it) {
-                            NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigateSafely(
-                                    ReviewFragmentDirections.actionGlobalNightFragment(
-                                        args.sessionData
-                                    )
-                                )
-                            }
-                            else -> {}
-                        }
-                    }
-                }
-                launch {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
                             BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
@@ -123,6 +126,7 @@ class ReviewFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -147,6 +151,7 @@ class ReviewFragment : Fragment() {
                                     it.levelColors
                                 )
                             }
+
                             is ReviewViewModel.UiEvents.ReadyForStartReviewWithoutPresenter -> {
                                 menu.resetGrid(it.unitIcons)
                                 menu.showGrid()
@@ -155,6 +160,7 @@ class ReviewFragment : Fragment() {
 
                                 menu.setIconsStarColor(it.reviewedUnitIndexes, it.starColors)
                             }
+
                             is ReviewViewModel.UiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
@@ -179,9 +185,11 @@ class ReviewFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is ReviewViewModel.UiEvents.ReviewUnitCompleted -> {
                                 menu.animateStarToSmallIcon(it.unitIndex, it.starColor)
                             }
+
                             ReviewViewModel.UiEvents.ReadyForOpenPlayZone -> {
                                 clearFragmentResult(Constants.PLAYZONE_REQUEST_KEY)
                                 setFragmentResultListener(Constants.PLAYZONE_REQUEST_KEY) { _, bundle ->
@@ -232,7 +240,6 @@ class ReviewFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
-        requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
         requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
@@ -248,10 +255,6 @@ class ReviewFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        requireActivity().registerReceiver(
-            nightViewModel.timeReceiver,
-            IntentFilter(Intent.ACTION_TIME_TICK)
-        )
         requireActivity().registerReceiver(
             batteryViewModel.batteryReceiver,
             IntentFilter(Intent.ACTION_BATTERY_CHANGED)

@@ -7,7 +7,7 @@ import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;
 import org.onebillion.onecourse.OC_Menu;
-import org.danakapp.danak.core.date.DayHelper;
+import org.danakapp.danak.core.time.DayHelper;
 import org.onebillion.utils.ConfigManager;
 import org.onebillion.utils.OBMisc;
 import org.onebillion.utils.OBSystemsManager;

@@ -1,4 +1,4 @@
-package org.danakapp.danak.core.date;
+package org.danakapp.danak.core.time;
 
 import java.util.Calendar;
 

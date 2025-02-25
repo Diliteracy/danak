@@ -25,8 +25,6 @@ import org.danakapp.danak.feature.list_management.domain.repository.ListReposito
 import org.danakapp.danak.feature.list_management.domain.repository.UnitListRepository
 import org.danakapp.danak.feature.media_management.data.repository.LocalMediaManagerRepository
 import org.danakapp.danak.feature.media_management.domin.repository.MediaManagerRepository
-import org.danakapp.danak.feature.night.data.repository.LocalNightRepository
-import org.danakapp.danak.feature.night.domain.repository.NightRepository
 import org.danakapp.danak.feature.play_zone.data.repository.LocalPlayZoneRepository
 import org.danakapp.danak.feature.play_zone.domain.repository.PlayZoneRepository
 import org.danakapp.danak.feature.settings.data.repository.LocalAssetsRepository
@@ -136,15 +134,6 @@ abstract class LibraryRepositoryModule {
         localLibraryRepository: LocalLibraryRepository
     ): LibraryRepository
 }
-
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class NightRepositoryModule {
-    @Binds
-    @Singleton
-    abstract fun bindNightRepository(
-        localNightRepository: LocalNightRepository
-    ): NightRepository}
 
 @Module
 @InstallIn(SingletonComponent::class)

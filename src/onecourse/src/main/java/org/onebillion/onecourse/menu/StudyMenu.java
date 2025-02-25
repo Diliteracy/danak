@@ -11,7 +11,7 @@ import android.util.DisplayMetrics;
 import android.view.View;
 
 import org.danakapp.danak.core.asset.AssetUtils;
-import org.danakapp.danak.core.date.DayHelper;
+import org.danakapp.danak.core.time.DayHelper;
 import org.onebillion.animation.OBAnim;
 import org.onebillion.animation.OBAnimationGroup;
 import org.onebillion.controller.OBMainViewController;

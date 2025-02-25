@@ -21,4 +21,6 @@ object Constants {
     const val IN_APP_UPDATE_NOTIFICATION_CHANNEL_ID = "in_app_update_notification_channel_id"
     const val IN_APP_UPDATE_NOTIFICATION_ID = 4
     const val ASSET_FILE_NOT_FOUND_ERROR = "Asset file not found."
+    const val NIGHT_MODE_START_HOUR = 22
+    const val NIGHT_MODE_END_HOUR = 6
 }

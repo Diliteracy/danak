@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.SessionData
+import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.feature.startup.domain.usecase.ShouldShowAboutUs
 import org.danakapp.danak.feature.startup.data.toSessionDataUser
 import org.danakapp.danak.feature.startup.domain.model.toSessionDataList
@@ -52,8 +53,6 @@ class StartupViewModel @Inject constructor(
     /**
      * This function retrieves session data based on various conditions and sends appropriate events.
      *
-     * @param isNightModeEnable A boolean parameter which indicates if the night mode is enabled or not.
-     *
      * The function performs the following operations in order:
      * - Checks for new update availability. If a new update is available, it cancels all work by tag and sends a `NewUpdateIsAvailable` event.
      * - Checks assets availability. If all assets are not available, it sends an `AssetsNotComplete` event.
@@ -64,7 +63,7 @@ class StartupViewModel @Inject constructor(
      * - Checks if the about us section should be shown. If it should, it sends an `AboutUsDoesNotAlreadyShown` event.
      * - Checks if the study work day is complete. If it is, it sends a `StudyWorkDayIsComplete` event. If not, it checks if the active list is completed. If the active list is completed, it sends an `ActiveListNotFound` event. Otherwise, it sends a `StudyWorkDayIsNotComplete` event.
      */
-    fun retrieveSessionData(isNightModeEnable: Boolean) {
+    fun retrieveSessionData() {
         var sessionData = SessionData()
 
         viewModelScope.launch {
@@ -125,7 +124,7 @@ class StartupViewModel @Inject constructor(
                     return@launch
                 }
             }
-            if (isNightModeEnable) {
+            if (NightTimeManager.isEnable) {
                 when (isCurrentTimeInNightHours()) {
                     IsCurrentTimeInNightHours.State.IsInNightHours -> {
                         _uiEvents.send(

@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.in_app_update.domain.usecase
 
 import kotlinx.coroutines.CancellationException
-import org.danakapp.danak.core.date.DayHelper
+import org.danakapp.danak.core.time.DayHelper
 import org.danakapp.danak.core.logger.Logger
 import org.danakapp.danak.feature.in_app_update.domain.repository.InAppUpdateRepository
 

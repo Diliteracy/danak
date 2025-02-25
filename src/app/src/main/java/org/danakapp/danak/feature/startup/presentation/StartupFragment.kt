@@ -15,7 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -25,7 +24,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.utils.OBLogger
@@ -40,7 +38,6 @@ import org.onebillion.utils.OBLogger
  */
 @AndroidEntryPoint
 class StartupFragment : Fragment() {
-    private val nightViewModel: NightViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: StartupViewModel by viewModels()
 
@@ -118,7 +115,7 @@ class StartupFragment : Fragment() {
             ActivityResultContracts.RequestMultiplePermissions()
         ) { permissionRequestsResult ->
             if (permissionRequestsResult.values.all { isGranted -> isGranted }) {
-                viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+                viewModel.retrieveSessionData()
                 viewModel.startProgressReportWorker()
                 viewModel.startInAppUpdateWorker()
             } else {
@@ -138,7 +135,7 @@ class StartupFragment : Fragment() {
             }
         }
         if (isAllPermissionGranted()) {
-            viewModel.retrieveSessionData(nightViewModel.isNightModeEnable())
+            viewModel.retrieveSessionData()
             viewModel.startProgressReportWorker()
             viewModel.startInAppUpdateWorker()
         } else {

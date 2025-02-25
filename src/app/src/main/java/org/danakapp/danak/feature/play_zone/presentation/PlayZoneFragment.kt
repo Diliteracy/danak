@@ -23,9 +23,10 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.core.time.LocalNightTimeManager
+import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.core.unit.OpenType
 import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
-import org.danakapp.danak.feature.night.presentation.NightViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
@@ -44,8 +45,7 @@ import javax.inject.Inject
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class PlayZoneFragment : Fragment() {
-    private val nightViewModel: NightViewModel by activityViewModels()
+class PlayZoneFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
     private val batteryViewModel: BatteryViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: PlayZoneViewModel by viewModels()
@@ -71,22 +71,20 @@ class PlayZoneFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerNightTimeManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            onNight = {
+                findNavController().navigateSafely(
+                    PlayZoneFragmentDirections.actionGlobalNightFragment(
+                        args.sessionData
+                    )
+                )
+            }
+        )
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    nightViewModel.uiEvents.collectLatest {
-                        when (it) {
-                            NightViewModel.UiEvents.ItIsNightTime -> {
-                                findNavController().navigateSafely(
-                                    PlayZoneFragmentDirections.actionGlobalNightFragment(
-                                        args.sessionData
-                                    )
-                                )
-                            }
-                            else -> {}
-                        }
-                    }
-                }
                 launch {
                     batteryViewModel.uiEvents.collectLatest {
                         when (it) {
@@ -97,6 +95,7 @@ class PlayZoneFragment : Fragment() {
                                     )
                                 )
                             }
+
                             else -> {}
                         }
                     }
@@ -109,6 +108,7 @@ class PlayZoneFragment : Fragment() {
                                 menu.loadMediaThumbnails(it.mediaThumbnails, it.mediaBorderColors)
                                 menu.sayIntroduction()
                             }
+
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForOpenLibrary -> {
                                 clearFragmentResult(Constants.LIBRARY_REQUEST_KEY)
                                 setFragmentResultListener(
@@ -130,6 +130,7 @@ class PlayZoneFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForStartUnit -> {
                                 clearFragmentResult(Constants.UNIT_REQUEST_KEY)
                                 clearFragmentResultListener(Constants.UNIT_REQUEST_KEY)
@@ -165,12 +166,15 @@ class PlayZoneFragment : Fragment() {
                                     )
                                 )
                             }
+
                             is PlayZoneViewModel.PlayZoneUiEvents.ReadyForPlayMedia -> {
                                 menu.playMedia(it.mediaType, it.mediaDetail, it.mediaIndex)
                             }
+
                             is PlayZoneViewModel.PlayZoneUiEvents.NewMediaSaved -> {
                                 menu.animateMediaThumbnailOn(it.thumbnail, it.borderColor)
                             }
+
                             is PlayZoneViewModel.PlayZoneUiEvents.MediaDeleted -> {
                                 menu.deleteMediaThumbnail(it.mediaIndex)
                             }
@@ -223,7 +227,6 @@ class PlayZoneFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
-        requireActivity().unregisterReceiver(nightViewModel.timeReceiver)
         requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
@@ -239,10 +242,6 @@ class PlayZoneFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        requireActivity().registerReceiver(
-            nightViewModel.timeReceiver,
-            IntentFilter(Intent.ACTION_TIME_TICK)
-        )
         requireActivity().registerReceiver(
             batteryViewModel.batteryReceiver,
             IntentFilter(Intent.ACTION_BATTERY_CHANGED)

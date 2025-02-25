@@ -1,7 +1,7 @@
 package org.danakapp.danak.feature.startup.data.repository
 
 import org.danakapp.danak.core.cache.UnitExtraDataManager
-import org.danakapp.danak.core.date.DayHelper
+import org.danakapp.danak.core.time.DayHelper
 import org.danakapp.danak.feature.startup.domain.repository.StudyRepository
 import javax.inject.Inject
 
