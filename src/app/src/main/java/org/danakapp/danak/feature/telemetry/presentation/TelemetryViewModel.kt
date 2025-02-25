@@ -30,6 +30,7 @@ class TelemetryViewModel @Inject constructor(
     @SuppressLint("HardwareIds")
     private val androidId =
         Settings.Secure.getString(AssetUtils.contentResolver, Settings.Secure.ANDROID_ID)
+            ?: "Undefined"
 
     /**
      * This function is used to report the resumption of a screen.

@@ -116,7 +116,7 @@ class RecoverUserFragment : DialogFragment() {
                 Settings.Secure.getString(
                     requireContext().contentResolver,
                     Settings.Secure.ANDROID_ID
-                )
+                ) ?: "Undefined"
             )
         }
     }

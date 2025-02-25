@@ -44,9 +44,11 @@ class ProgressReportWorker @AssistedInject constructor(
      */
     @SuppressLint("HardwareIds")
     override suspend fun doWork(): Result {
-        val deviceId = Settings.Secure
-            .getString(applicationContext.contentResolver, Settings.Secure.ANDROID_ID)
-        return when (reportUsersProgress(deviceId)) {
+        val androidId = Settings.Secure.getString(
+            applicationContext.contentResolver,
+            Settings.Secure.ANDROID_ID
+        ) ?: "Undefined"
+        return when (reportUsersProgress(androidId)) {
             ReportUsersProgress.State.Succeed -> {
                 Result.success()
             }

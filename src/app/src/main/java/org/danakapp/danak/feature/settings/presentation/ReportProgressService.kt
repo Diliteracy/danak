@@ -1,5 +1,6 @@
 package org.danakapp.danak.feature.settings.presentation
 
+import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
@@ -56,6 +57,7 @@ class ReportProgressService : Service() {
      * @param startId A unique integer representing the start request.
      * @return The service's start mode, either [Service.START_STICKY], [Service.START_NOT_STICKY], or [Service.START_REDELIVER_INTENT].
      */
+    @SuppressLint("HardwareIds")
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notification =
             NotificationCompat.Builder(this, Constants.REPORT_NOTIFICATION_CHANNEL_ID)
@@ -66,7 +68,9 @@ class ReportProgressService : Service() {
         val notificationManager =
             getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        reportUsersProgress(Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID))
+        reportUsersProgress(
+            Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "Undefined"
+        )
             .onEach {
                 when (it) {
                     is ReportUsersProgress.State.Failed -> {

@@ -94,7 +94,7 @@ class UserManagementFragment : Fragment() {
                 androidId = Settings.Secure.getString(
                     requireContext().contentResolver,
                     Settings.Secure.ANDROID_ID
-                )
+                ) ?: "Undefined"
             )
         }
 
@@ -116,7 +116,7 @@ class UserManagementFragment : Fragment() {
                                     val androidId = Settings.Secure.getString(
                                         requireContext().contentResolver,
                                         Settings.Secure.ANDROID_ID
-                                    )
+                                    ) ?: "Undefined"
                                     viewModel.registerDeviceInServer(password, androidId)
                                 }
                                 alert.show()
@@ -136,7 +136,7 @@ class UserManagementFragment : Fragment() {
                                     val androidId = Settings.Secure.getString(
                                         requireContext().contentResolver,
                                         Settings.Secure.ANDROID_ID
-                                    )
+                                    ) ?: "Undefined"
                                     viewModel.registerDeviceInServer(password, androidId)
                                 }
                                 alert.show()
