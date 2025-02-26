@@ -1,13 +1,10 @@
 package org.danakapp.danak.feature.battery.presentation
 
-import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -18,6 +15,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
+import org.danakapp.danak.core.battery.BatteryManager
+import org.danakapp.danak.core.battery.LocalBatteryManager
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.LowBatteryMenu
@@ -31,8 +30,7 @@ import javax.inject.Inject
  *
  */
 @AndroidEntryPoint
-class BatteryFragment : Fragment() {
-    private val viewModel: BatteryViewModel by activityViewModels()
+class BatteryFragment : Fragment(), BatteryManager by LocalBatteryManager() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: BatteryFragmentArgs by navArgs()
     private val menu = LowBatteryMenu()
@@ -56,21 +54,15 @@ class BatteryFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiEvents.collectLatest {
-                    when (it) {
-                        BatteryViewModel.UiEvents.BatteryChargedEnough -> {
-                            findNavController().popBackStack(
-                                R.id.startupFragment, false
-                            )
-                        }
-
-                        BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {}
-                    }
-                }
+        registerBatteryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            onChargedEnough = {
+                findNavController().popBackStack(
+                    R.id.startupFragment, false
+                )
             }
-        }
+        )
 
         mainViewController.setOnPrepareListener {
             menu.open(
@@ -82,7 +74,7 @@ class BatteryFragment : Fragment() {
         mainViewController.setOnSectionStartListener {
             viewLifecycleOwner.lifecycleScope.launch {
                 viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    viewModel.isCharging.collectLatest {
+                    getChargingStatus().collectLatest {
                         if (it)
                             menu.showChargingAnimation()
                         else
@@ -99,7 +91,6 @@ class BatteryFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
-        requireActivity().unregisterReceiver(viewModel.batteryReceiver)
     }
 
     override fun onResume() {
@@ -114,9 +105,5 @@ class BatteryFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        requireActivity().registerReceiver(
-            viewModel.batteryReceiver,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        )
     }
 }

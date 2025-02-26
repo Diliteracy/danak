@@ -1,7 +1,5 @@
 package org.danakapp.danak.feature.home.presentation
 
-import android.content.Intent
-import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +7,6 @@ import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -22,9 +19,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
-import org.danakapp.danak.core.time.NightTimeManager
+import org.danakapp.danak.core.battery.BatteryManager
+import org.danakapp.danak.core.battery.LocalBatteryManager
 import org.danakapp.danak.core.time.LocalNightTimeManager
-import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
+import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
@@ -40,8 +38,8 @@ import javax.inject.Inject
  * It extends the Fragment class and is annotated with @AndroidEntryPoint for dependency injection.
  */
 @AndroidEntryPoint
-class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
-    private val batteryViewModel: BatteryViewModel by activityViewModels()
+class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
+    BatteryManager by LocalBatteryManager() {
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: HomeViewModel by viewModels()
     private val args: HomeFragmentArgs by navArgs()
@@ -84,6 +82,17 @@ class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
                 )
             }
         )
+        registerBatteryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            onVeryLowLevel = {
+                findNavController().navigateSafely(
+                    HomeFragmentDirections.actionGlobalBatteryFragment(
+                        sessionData = args.sessionData
+                    )
+                )
+            }
+        )
 
         val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
         settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
@@ -115,19 +124,6 @@ class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    batteryViewModel.uiEvents.collectLatest {
-                        when (it) {
-                            BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigateSafely(
-                                    HomeFragmentDirections.actionGlobalBatteryFragment(sessionData = args.sessionData)
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-                }
                 launch {
                     viewModel.uiEvents.collectLatest { event ->
                         when (event) {
@@ -163,7 +159,6 @@ class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
-        requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
     override fun onResume() {
@@ -178,10 +173,6 @@ class HomeFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        requireActivity().registerReceiver(
-            batteryViewModel.batteryReceiver,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        )
     }
 
     override fun onDestroy() {

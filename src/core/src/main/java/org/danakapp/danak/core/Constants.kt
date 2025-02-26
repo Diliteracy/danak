@@ -23,4 +23,6 @@ object Constants {
     const val ASSET_FILE_NOT_FOUND_ERROR = "Asset file not found."
     const val NIGHT_MODE_START_HOUR = 22
     const val NIGHT_MODE_END_HOUR = 6
+    const val LOW_BATTERY_LEVEL = 15
+    const val ENOUGH_BATTERY_LEVEL = 30
 }

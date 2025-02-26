@@ -1,8 +1,6 @@
 package org.danakapp.danak.feature.explore.presentation
 
 import android.content.Context.INPUT_METHOD_SERVICE
-import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,7 +13,6 @@ import android.widget.FrameLayout
 import android.widget.RadioGroup
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.clearFragmentResult
 import androidx.fragment.app.clearFragmentResultListener
 import androidx.fragment.app.setFragmentResultListener
@@ -36,7 +33,6 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.unit.OpenType
-import org.danakapp.danak.feature.battery.presentation.BatteryViewModel
 import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
@@ -59,7 +55,6 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 class ExploreFragment : Fragment() {
-    private val batteryViewModel: BatteryViewModel by activityViewModels()
     private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val viewModel: ExploreViewModel by viewModels()
     private val args: ExploreFragmentArgs by navArgs()
@@ -173,21 +168,6 @@ class ExploreFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    batteryViewModel.uiEvents.collectLatest {
-                        when (it) {
-                            BatteryViewModel.UiEvents.BatteryLevelIsVeryLow -> {
-                                findNavController().navigateSafely(
-                                    ExploreFragmentDirections.actionGlobalBatteryFragment(
-                                        args.sessionData
-                                    )
-                                )
-                            }
-
-                            else -> {}
-                        }
-                    }
-                }
                 launch {
                     viewModel.uiEvents.collectLatest {
                         when (it) {
@@ -356,7 +336,6 @@ class ExploreFragment : Fragment() {
         mainViewController.onPause()
         glSurfaceView.onPause()
         suspendLock.lock()
-        requireActivity().unregisterReceiver(batteryViewModel.batteryReceiver)
     }
 
     override fun onResume() {
@@ -371,9 +350,5 @@ class ExploreFragment : Fragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        requireActivity().registerReceiver(
-            batteryViewModel.batteryReceiver,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        )
     }
 }

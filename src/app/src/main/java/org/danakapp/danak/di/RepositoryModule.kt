@@ -13,8 +13,6 @@ import org.danakapp.danak.feature.asset_management.data.repository.Http2AssetDel
 import org.danakapp.danak.feature.asset_management.data.repository.LocalAssetManagementRepository
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetDeliveryRepository
 import org.danakapp.danak.feature.asset_management.domain.repository.AssetManagementRepository
-import org.danakapp.danak.feature.battery.data.repository.LocalBatteryRepository
-import org.danakapp.danak.feature.battery.domain.repository.BatteryRepository
 import org.danakapp.danak.feature.explore.data.repository.LocalExploreRepository
 import org.danakapp.danak.feature.explore.domain.repository.ExploreRepository
 import org.danakapp.danak.feature.library.data.repository.LocalLibraryRepository
@@ -143,16 +141,6 @@ abstract class StartupNightRepositoryModule {
     abstract fun bindStartupNightRepository(
         localNightRepository: org.danakapp.danak.feature.startup.data.repository.LocalNightRepository
     ): org.danakapp.danak.feature.startup.domain.repository.NightRepository
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class BatteryRepositoryModule {
-    @Binds
-    @Singleton
-    abstract fun bindBatteryRepository(
-        localBatteryRepository: LocalBatteryRepository
-    ): BatteryRepository
 }
 
 @Module
