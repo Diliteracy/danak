@@ -27,7 +27,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import java.io.File
 
 /**
@@ -40,9 +41,8 @@ import java.io.File
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class InAppUpdateFragment : Fragment() {
+class InAppUpdateFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: InAppUpdateViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private val unknownAppSourceDialog = registerForActivityResult(
         StartActivityForResult()
@@ -61,6 +61,12 @@ class InAppUpdateFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         val titleTextView = view.findViewById<MaterialTextView>(R.id.title)
         val progressBar = view.findViewById<ProgressBar>(R.id.download_apk_progress)
         val updateNowButton = view.findViewById<MaterialButton>(R.id.update_now)
@@ -93,6 +99,7 @@ class InAppUpdateFragment : Fragment() {
                                     R.id.startupFragment, false
                                 )
                             }
+
                             InAppUpdateViewModel.UiEvents.UpdateFailed -> {
                                 Toast.makeText(
                                     requireContext(),
@@ -135,11 +142,6 @@ class InAppUpdateFragment : Fragment() {
                 R.id.startupFragment, false
             )
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun installApk(apkFile: File) {

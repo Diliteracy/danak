@@ -32,8 +32,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.core.unit.OpenType
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.GridMenu
@@ -54,8 +55,7 @@ import javax.inject.Inject
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class ExploreFragment : Fragment() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+class ExploreFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: ExploreViewModel by viewModels()
     private val args: ExploreFragmentArgs by navArgs()
     private val menu = GridMenu()
@@ -93,6 +93,13 @@ class ExploreFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
+        )
+
         val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
         settingsButton.outlineProvider = ViewOutlineProvider.BACKGROUND
         settingsButton.clipToOutline = true
@@ -340,8 +347,6 @@ class ExploreFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

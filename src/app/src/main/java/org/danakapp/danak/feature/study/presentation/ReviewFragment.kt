@@ -24,10 +24,11 @@ import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.battery.BatteryManager
 import org.danakapp.danak.core.battery.LocalBatteryManager
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.core.time.LocalNightTimeManager
 import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.core.unit.OpenType
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.GridMenu
@@ -43,8 +44,7 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 class ReviewFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
-    BatteryManager by LocalBatteryManager() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+    BatteryManager by LocalBatteryManager(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: ReviewViewModel by viewModels()
     private val args: ReviewFragmentArgs by navArgs()
     private val menu = GridMenu()
@@ -96,6 +96,12 @@ class ReviewFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
                     )
                 )
             }
+        )
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
         )
 
         val settingsButton = view.findViewById<MaterialButton>(R.id.btn_settings)
@@ -238,8 +244,6 @@ class ReviewFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

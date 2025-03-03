@@ -277,16 +277,6 @@ abstract class AssetsRepositoryModule {
 
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class TelemetryDeviceDataRepositoryModule {
-    @Binds
-    @Singleton
-    abstract fun bindTelemetryDeviceDataRepository(
-        localDeviceDataRepository: org.danakapp.danak.feature.telemetry.data.repository.LocalDeviceDataRepository
-    ): org.danakapp.danak.feature.telemetry.domain.repository.DeviceDataRepository
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
 abstract class MediaManagerRepositoryModule {
     @Binds
     @Singleton

@@ -5,7 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -17,7 +16,8 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.battery.BatteryManager
 import org.danakapp.danak.core.battery.LocalBatteryManager
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.LowBatteryMenu
 import org.onebillion.opengl.OBGLView
@@ -30,8 +30,8 @@ import javax.inject.Inject
  *
  */
 @AndroidEntryPoint
-class BatteryFragment : Fragment(), BatteryManager by LocalBatteryManager() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+class BatteryFragment : Fragment(), BatteryManager by LocalBatteryManager(),
+    TelemetryManager by AppMetricaTelemetryManager() {
     private val args: BatteryFragmentArgs by navArgs()
     private val menu = LowBatteryMenu()
 
@@ -62,6 +62,12 @@ class BatteryFragment : Fragment(), BatteryManager by LocalBatteryManager() {
                     R.id.startupFragment, false
                 )
             }
+        )
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
         )
 
         mainViewController.setOnPrepareListener {
@@ -95,8 +101,6 @@ class BatteryFragment : Fragment(), BatteryManager by LocalBatteryManager() {
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

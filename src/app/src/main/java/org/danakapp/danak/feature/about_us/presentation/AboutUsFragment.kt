@@ -14,16 +14,15 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 
 /**
  * This class represents a fragment that displays information about the app.
  */
 @AndroidEntryPoint
-class AboutUsFragment : Fragment() {
+class AboutUsFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: AboutUsViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
-
 
     /**
      * Creates and returns the view hierarchy associated with this fragment.
@@ -49,6 +48,12 @@ class AboutUsFragment : Fragment() {
      * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -66,13 +71,5 @@ class AboutUsFragment : Fragment() {
         }
 
         viewModel.startTimer()
-    }
-
-    /**
-     * Called when the fragment is visible to the user and actively running.
-     */
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

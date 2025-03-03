@@ -14,7 +14,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 
 /**
  * This class represents a Fragment for saving lists and units in a database.
@@ -25,9 +26,9 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class InDatabaseSaveListsAndUnitsFragment : Fragment() {
+class InDatabaseSaveListsAndUnitsFragment : Fragment(),
+    TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: InDatabaseSaveListsAndUnitsViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -42,6 +43,12 @@ class InDatabaseSaveListsAndUnitsFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
@@ -59,10 +66,5 @@ class InDatabaseSaveListsAndUnitsFragment : Fragment() {
         }
 
         viewModel.updateDatabase()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

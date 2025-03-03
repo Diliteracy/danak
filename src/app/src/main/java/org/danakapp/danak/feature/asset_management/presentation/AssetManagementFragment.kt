@@ -22,7 +22,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import kotlin.math.roundToInt
 
 
@@ -32,9 +33,8 @@ import kotlin.math.roundToInt
  *
  */
 @AndroidEntryPoint
-class AssetManagementFragment : Fragment() {
+class AssetManagementFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: AssetManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var messageView: MaterialTextView
     private lateinit var errorView: MaterialTextView
@@ -79,6 +79,12 @@ class AssetManagementFragment : Fragment() {
      * @return void
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         messageView = view.findViewById(R.id.message_textview)
         errorView = view.findViewById(R.id.error_textview)
         percentageView = view.findViewById(R.id.percentage_textview)
@@ -208,16 +214,6 @@ class AssetManagementFragment : Fragment() {
 
         viewModel.populateFacts(resources.getStringArray(R.array.facts).asList())
         viewModel.startAssetsInstallation()
-    }
-
-    /**
-     * This method is called when the activity is resumed. It reports the screen resume event to the telemetry view model.
-     *
-     * @see android.app.Activity#onResume()
-     */
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     /**

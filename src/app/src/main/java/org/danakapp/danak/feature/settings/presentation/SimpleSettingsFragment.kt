@@ -23,15 +23,15 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.BuildConfig
 import org.danakapp.danak.R
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.core.unit.OpenType
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.findNavControllerById
 import org.danakapp.danak.util.navigateSafely
 
 @AndroidEntryPoint
-class SimpleSettingsFragment : Fragment() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+class SimpleSettingsFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: SettingsViewModel by viewModels()
     private val args: SimpleSettingsFragmentArgs by navArgs()
 
@@ -44,6 +44,13 @@ class SimpleSettingsFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
+        )
+
         val activeUserNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_user_name)
         val activeListNameTextView = view.findViewById<MaterialTextView>(R.id.tw_active_list_name)
         val activeListProgressBar =
@@ -245,10 +252,5 @@ class SimpleSettingsFragment : Fragment() {
         submitButton.setOnClickListener {
             viewModel.submitUserInput(advancedSettingsAnswerEditText.text.toString())
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

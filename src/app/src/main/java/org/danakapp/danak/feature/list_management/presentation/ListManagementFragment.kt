@@ -20,8 +20,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.feature.list_management.presentation.adapter.ListsRecyclerAdapter
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 
 /**
  * This class represents a fragment for managing lists.
@@ -33,9 +34,8 @@ import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
  * @see Fragment
  */
 @AndroidEntryPoint
-class ListManagementFragment : Fragment() {
+class ListManagementFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: ListManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: ListManagementFragmentArgs by navArgs()
 
     override fun onCreateView(
@@ -47,6 +47,13 @@ class ListManagementFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
+        )
+
         val adapter = ListsRecyclerAdapter()
         val backButton = view.findViewById<AppCompatImageButton>(R.id.back_button)
         val userNameTextView = view.findViewById<MaterialTextView>(R.id.user_name)
@@ -112,10 +119,5 @@ class ListManagementFragment : Fragment() {
         }
 
         viewModel.startListManagement()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

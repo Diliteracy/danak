@@ -22,16 +22,16 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 
 
 /**
  * The RecoverUserFragment class is a Fragment used for recovering users functionality.
  */
 @AndroidEntryPoint
-class RecoverUserFragment : DialogFragment() {
+class RecoverUserFragment : DialogFragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: RecoverUserViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var formError: MaterialTextView
     private lateinit var formRecoveryPhrase: TextInputEditText
@@ -52,6 +52,12 @@ class RecoverUserFragment : DialogFragment() {
 
     @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         formError = view.findViewById(R.id.form_error)
         formRecoveryPhrase = view.findViewById(R.id.et_recovery_phrase)
         formRecoverButton = view.findViewById(R.id.form_recover)
@@ -119,10 +125,5 @@ class RecoverUserFragment : DialogFragment() {
                 ) ?: "Undefined"
             )
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

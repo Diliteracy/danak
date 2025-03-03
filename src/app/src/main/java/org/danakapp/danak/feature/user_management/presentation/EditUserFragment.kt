@@ -9,13 +9,11 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
@@ -23,16 +21,16 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 
 
 /**
  * The EditUserFragment class is a Fragment used for editing users functionality.
  */
 @AndroidEntryPoint
-class EditUserFragment : DialogFragment() {
+class EditUserFragment : DialogFragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: EditUserViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var formError: MaterialTextView
     private lateinit var formFirstName: TextInputEditText
@@ -54,6 +52,12 @@ class EditUserFragment : DialogFragment() {
 
     @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         formError = view.findViewById(R.id.form_error)
         formFirstName = view.findViewById(R.id.et_first_name)
         formLastName = view.findViewById(R.id.et_last_name)
@@ -128,10 +132,5 @@ class EditUserFragment : DialogFragment() {
         formSaveButton.setOnClickListener {
             viewModel.onSaveButtonClick()
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

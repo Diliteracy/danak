@@ -18,7 +18,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
 import org.danakapp.danak.core.Constants
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.unit.oc_diagnostics.OC_DiagnosticsManager
 import org.onebillion.opengl.OBGLView
@@ -32,9 +33,8 @@ import javax.inject.Inject
  *
  */
 @AndroidEntryPoint
-class UnitFragment : Fragment() {
+class UnitFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: UnitViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
     private val args: UnitFragmentArgs by navArgs()
 
     @Inject
@@ -60,6 +60,15 @@ class UnitFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData,
+            openedUnitId = args.unitId,
+            unitOpenType = args.openType
+        )
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiEvents.collectLatest {
@@ -91,7 +100,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnBackButtonClickListener { _, _ ->
-            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
+            reportBackButtonClicked()
             setFragmentResult(
                 Constants.UNIT_REQUEST_KEY,
                 bundleOf("backButtonClicked" to true)
@@ -102,7 +111,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinListener {
-            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+            reportUnitFinished()
 
             if (args.withStar) {
                 try {
@@ -125,7 +134,7 @@ class UnitFragment : Fragment() {
         }
 
         mainViewController.setOnSectionFinWithAdditionalDataListener { controller, additionalData ->
-            telemetryViewModel.reportUnitFinished(javaClass.simpleName)
+            reportUnitFinished()
 
             if (args.withStar) {
                 try {
@@ -169,8 +178,6 @@ class UnitFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

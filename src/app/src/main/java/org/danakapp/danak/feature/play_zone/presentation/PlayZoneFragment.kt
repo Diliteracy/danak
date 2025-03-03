@@ -22,10 +22,11 @@ import kotlinx.coroutines.launch
 import org.danakapp.danak.core.Constants
 import org.danakapp.danak.core.battery.BatteryManager
 import org.danakapp.danak.core.battery.LocalBatteryManager
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.core.time.LocalNightTimeManager
 import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.core.unit.OpenType
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.PlayZoneMenu
@@ -44,8 +45,7 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 class PlayZoneFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
-    BatteryManager by LocalBatteryManager() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+    BatteryManager by LocalBatteryManager(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: PlayZoneViewModel by viewModels()
     private val args: PlayZoneFragmentArgs by navArgs()
     private val menu = PlayZoneMenu()
@@ -90,6 +90,12 @@ class PlayZoneFragment : Fragment(), NightTimeManager by LocalNightTimeManager()
                     )
                 )
             }
+        )
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
         )
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -187,7 +193,7 @@ class PlayZoneFragment : Fragment(), NightTimeManager by LocalNightTimeManager()
             mainViewController.setBottomLeftLabelVisibility(false)
         }
         mainViewController.setOnBackButtonClickListener { _, _ ->
-            telemetryViewModel.reportBackButtonClick(javaClass.simpleName)
+            reportBackButtonClicked()
             setFragmentResult(
                 Constants.PLAYZONE_REQUEST_KEY, bundleOf("backButtonClicked" to true)
             )
@@ -225,8 +231,6 @@ class PlayZoneFragment : Fragment(), NightTimeManager by LocalNightTimeManager()
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

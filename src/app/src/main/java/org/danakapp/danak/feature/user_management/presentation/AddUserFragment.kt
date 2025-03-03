@@ -20,16 +20,16 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 
 
 /**
  * The AddUserFragment class is a Fragment used for adding users functionality.
  */
 @AndroidEntryPoint
-class AddUserFragment : DialogFragment() {
+class AddUserFragment : DialogFragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: AddUserViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var formError: MaterialTextView
     private lateinit var formFirstName: TextInputEditText
@@ -50,6 +50,12 @@ class AddUserFragment : DialogFragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         formError = view.findViewById(R.id.form_error)
         formFirstName = view.findViewById(R.id.et_first_name)
         formLastName = view.findViewById(R.id.et_last_name)
@@ -113,10 +119,5 @@ class AddUserFragment : DialogFragment() {
         formSaveButton.setOnClickListener {
             viewModel.onSaveButtonClick()
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

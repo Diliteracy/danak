@@ -13,7 +13,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -27,7 +26,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter
 import org.danakapp.danak.feature.user_management.presentation.adapter.UserListAdapter.DiffCallback
 import org.danakapp.danak.util.navigateSafely
@@ -38,9 +38,8 @@ import org.danakapp.danak.util.setOnLongClickListener
  * The UserManagementFragment class is a Fragment used for managing user-related functionality.
  */
 @AndroidEntryPoint
-class UserManagementFragment : Fragment() {
+class UserManagementFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: UserManagementViewModel by viewModels()
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
 
     private lateinit var finishButton: AppCompatImageButton
     private lateinit var addNewUserButton: MaterialButton
@@ -64,6 +63,12 @@ class UserManagementFragment : Fragment() {
 
     @SuppressLint("HardwareIds")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         finishButton = view.findViewById(R.id.finish_button)
         addNewUserButton = view.findViewById(R.id.add_user)
         recoverUserButton = view.findViewById(R.id.recover_user)
@@ -157,7 +162,8 @@ class UserManagementFragment : Fragment() {
                 }
                 launch {
                     viewModel.users.collectLatest { users ->
-                        usersRecyclerView.visibility = if (users.isEmpty()) View.GONE else View.VISIBLE
+                        usersRecyclerView.visibility =
+                            if (users.isEmpty()) View.GONE else View.VISIBLE
 
                         adapter.setOnItemClickListener { userId ->
                             viewModel.onUserItemClick(userId)
@@ -192,10 +198,5 @@ class UserManagementFragment : Fragment() {
                 UserManagementFragmentDirections.actionUserManagementFragmentToRecoverUserFragment()
             )
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 }

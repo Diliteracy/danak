@@ -5,15 +5,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import dagger.hilt.android.AndroidEntryPoint
 import org.danakapp.danak.R
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.core.time.LocalNightTimeManager
 import org.danakapp.danak.core.time.NightTimeManager
 import org.danakapp.danak.feature.study.presentation.StudyFragmentDirections
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.controller.OBMainViewController
 import org.onebillion.onecourse.menu.DisallowHourMenu
@@ -32,8 +32,8 @@ import javax.inject.Inject
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class NightFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+class NightFragment : Fragment(), NightTimeManager by LocalNightTimeManager(),
+    TelemetryManager by AppMetricaTelemetryManager() {
     private val args: NightFragmentArgs by navArgs()
     private val menu = DisallowHourMenu()
 
@@ -64,6 +64,12 @@ class NightFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
                     R.id.startupFragment, false
                 )
             }
+        )
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName,
+            sessionData = args.sessionData
         )
 
         mainViewController.setOnPrepareListener {
@@ -97,8 +103,6 @@ class NightFragment : Fragment(), NightTimeManager by LocalNightTimeManager() {
 
     override fun onResume() {
         super.onResume()
-
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
 
         mainViewController.onResume()
         glSurfaceView.onResume()

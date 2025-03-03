@@ -24,7 +24,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.danakapp.danak.R
-import org.danakapp.danak.feature.telemetry.presentation.TelemetryViewModel
+import org.danakapp.danak.core.logger.AppMetricaTelemetryManager
+import org.danakapp.danak.core.logger.TelemetryManager
 import org.danakapp.danak.util.navigateSafely
 import org.onebillion.utils.OBLogger
 
@@ -37,8 +38,7 @@ import org.onebillion.utils.OBLogger
  * @see AndroidEntryPoint
  */
 @AndroidEntryPoint
-class StartupFragment : Fragment() {
-    private val telemetryViewModel: TelemetryViewModel by viewModels()
+class StartupFragment : Fragment(), TelemetryManager by AppMetricaTelemetryManager() {
     private val viewModel: StartupViewModel by viewModels()
 
     private val allPermissions = buildList {
@@ -66,6 +66,12 @@ class StartupFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        registerTelemetryManager(
+            context = requireActivity(),
+            lifecycleOwner = viewLifecycleOwner,
+            screenName = javaClass.simpleName
+        )
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiEvents.collectLatest { event ->
@@ -141,11 +147,6 @@ class StartupFragment : Fragment() {
         } else {
             requestPermissionLauncher.launch(allPermissions)
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        telemetryViewModel.reportScreenResume(javaClass.simpleName)
     }
 
     private fun isAllPermissionGranted(): Boolean {
