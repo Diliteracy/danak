@@ -1,5 +1,49 @@
 # Units Document
 
+Each unit is a distinct section of the app designed to facilitate user learning on various subjects, such as literacy and numeracy. Each unit includes a presenter to guide users through the content.
+
+Each unit is composed of at least one Java class, configuration files, and asset files.  
+
+- The Java classes for the units are located in the `unit` package within the `onecourse` module.  
+- These Java classes are referred to as `targets`.
+- Configuration and asset files are stored under various subdirectories in the `src/app/src/main/content/` directory.
+
+The structure of a single unit is defined in a JSON file located in the `src/app/src/main/content/masterlists/units/` directory. Each unit is categorized by its `target`, with the corresponding JSON file named after the associated target.
+
+Below is an example of a unit structure represented in JSON format:
+
+```json
+[
+    {
+        "id": "Yai",
+        "target": "OC_CountingTo1000_Learn",
+        "config": "oc-countingto1000,oc-numeracy-gen",
+        "params": "countingto1000;learn/demo=true/presenterName=sama",
+        "targetDuration": "900",
+        "passThreshold": "0.5",
+        "lang": "fa",
+        "icon": "icon_2474",
+        "awardStar": "-1",
+        "showBack": "",
+        "catAudio": "",
+        "ubIndex": "2682"
+    },
+    ...
+]
+```
+
+Below is the description of the important fields:
+
+1. **id**: A unique identifier for the unit, exactly three characters long and distinct across the entire app.
+2. **target**: Specifies the Java class associated with the unit.
+3. **config**: Indicates the subdirectories under `src/app/src/main/content/` where the unit's configuration and asset files are located.
+4. **params**: Defines the parameters that dictate how the unit operates. These parameters typically hold critical data distinguishing units with the same `target`.
+5. **icon**: Represents the name of the unit's icon. Icons are available in two sizes and can be found in the `src/app/src/main/content/masterlists/icons/` directory.
+
+There is useful utilities for creating such JSON file in `Danak Utilities` which is located in the `scripts/danak-utilities-script/` directory.
+
+This document includes at least one example of `params` for each `target`, along with detailed descriptions of the parameters’ meanings.
+
 ## OC_2dShapes_S1
 
 ### Example
